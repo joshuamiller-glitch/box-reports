@@ -1,3 +1,19 @@
+# INVR_SUNDAY_SPEC (W-PLAN-AS): ORDER OF DELIVERY = JOSH 2318Z (income / max DD ranking). Sections in this order; each carries vectors as .md pages and its record-level / run-merged status.
+
+| # | book | session | section | bar (reproducibility) | trigger | entry order that won on the tick tape (IR2) | IR2 survives | exact: full stops per 100 / net $ (2 lots) |
+|---|---|---|---|---|---|---|---|---|
+| 1 | IR_NY09 | NY AM | B1 | med_dltor_B200: RECORD-LEVEL ONLY, NOT BUILDABLE (no run-merged builder) | keltner break_native {clk 20, k 2.0} | stop-market +1 pt | 1000 ms | 0.94 / 41,060 |
+| 2 | IR_NY01 | NY AM | A3 | vrb_70000: in `_CANC` store; run-merged re-run queued (IRC_NY01) | ma_ema price_native {10, 0.25} | stop-market +1 pt | 1000 ms | 0.20 / 42,647 |
+| 3 | IR_NY06 | NY AM | 2 | dol_350: in `_CANC` store; run-merged re-run queued (IRC_NY06) | atrchan break_ema_native {10, 1.5} | market | 300 ms | 0.24 / 77,691 |
+| 4 | IR_NY10 | NY AM | B2 | t3_bmsgq_B080: quote-message bars, NOT BUILDABLE from prints | libpattern engulf {filt 50} | stop-market +1 pt | 1000 ms | 1.21 / 53,296 |
+| 5 | IR_NY05 | NY AM | B3 | vol_6000: in `_CANC` store; re-run queued (IRC_NY05) | avwap0930 break_0930 {k 1.5, minbars 30} | market | 1000 ms | 0.42 / 70,097 |
+| 6 | IR_AS04 | Asia | B4 | tsf_25_150: RECORD-LEVEL ONLY, NOT BUILDABLE | swsr15 break_native {k 0, n 1} | stop-limit +1 pt, 2 ticks | 50 ms ONLY (fails 150 ms) | 0.71 / 25,896 |
+| 7 | IR_AS02 | Asia | A2 | vol_1100: in `_CANC` store; run-merged re-run queued (IRC_AS02) | ma_ema cross_native {20, 3, 1.0} | limit at the signal price | 1000 ms | 0.28 / 26,685 |
+| 8 | IR_NP03 | NY PM | B5 | time_m_15: time bar, identical run-merged (buildable) | ma_ema price_native {100, 0.25}, FADE | stop-market +1 pt | 1000 ms | 1.01 / 9,552 |
+| 9 | IR_NP06 | NY PM | B6 | trb_400: RECORD-LEVEL ONLY, NOT BUILDABLE (`bars_c` has trb_240 only) | barnative profile va_fade {0.7, 0.5} | stop-market +1 pt | 1000 ms | 0.55 / 64,906 |
+
+Chance labels: Asia above chance (14x at the gates); NY AM above chance only with the full-stop limit (3x); NY PM at chance (IR_NP03 and IR_NP06). Time exit: IR2's scoring includes a 60-minute hard time exit (`tstop`) that my exact alone rows do not have. Run-merged re-runs of IR_AS02, IR_NY01, IR_NY05 and IR_NY06 on the D8 `_CANC` bars are queued (class -2, sets `TL3_DX_<S>_IRC_<name>_A`); the gap (net and full stops, record-level vs run-merged) will be posted in the table above when they finish. Sections B1-B6 are below the earlier sections; older sections (IR_AS01 demoted, IR_NY06, IR_AS02, IR_NY01) keep their text. Caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day, per book to be refined from W-SUNDAY-LS's managed rows (not run yet).
+
 # INVR_SUNDAY_SPEC (W-PLAN-AS). READ THIS BLOCK FIRST: it supersedes the status line of section "IR_AS01" further down.
 
 **ORDER OF DELIVERY after the tick-tape result of IR2 (28 Nov ~23:00Z; IR2_FASTBARS.md section "THE W-PLAN-AS CANDIDATE BOOKS") combined with my exact-engine rows and the chance labels.** Rule applied (order 1923Z): positive after slippage in both folds and L6M, survives >= 150 ms with the trade-through fill on the tick tape, fewest full stops per 100 (exact), then max DD, then income after slippage; prefer a bar type / trigger module the build already holds.
@@ -115,3 +131,160 @@ Check on vector 1 (LONG, 09:33:38 ET): previous close 30845.00 <= previous UP 30
 | 2026-10-22 10:40:35 | 9415 | -1 | -1 | 29320.50 | 29394.30 | 29422.29 | 29366.31 | 2026-10-22 10:40:36 | 29318.38 | 2026-10-22 10:40:42 | 29314.50 | Target | 2 |
 
 200 consecutive `vrb_70000` bars (about 200 hours of bars): book_vectors/IR_NY01_bars200.csv.
+
+
+## SECTION B1: IR_NY09 (NY AM). Cell `nbtop_NYAM|med_dltor_B200|trig_bands_keltner|break_native|{"clk": 20, "k": 2.0}`
+**Chance label:** NY AM above chance with the full-stop limit (3x). **Exact engine (alone, bare bracket, 2 lots, 42 months, no time exit):** 640 trades, 6 full stops (0.94 per 100), win 97%, net after slippage and fees 41060 $ (fold A 27553 / fold B 13506; L6M 8985; L3M 4448), weekly max DD -9356 $, worst day -5977 $, largest loss -6012 $, months negative 9 of 43, longest losing run 1.
+**IR2 tick tape (1 lot, 60-minute time exit, winning entry order = stop-market +1 pt):** 607 trades, fill 92%, win 98%, income before slippage 33,845 $, slippage 1,070 $ (entry 1,050 / target 0 / managed 20 / full stop 0) = 3%, commission 2,938 $, income AFTER slippage and commission 29,837 $, max DD 3,005 $, fold A 14,400 / fold B 15,437, L6M 4,735, survives up to 1000 ms; stand-aside rule: none needed; date-shift luck p 0.05.
+
+**Entry order types as scored by IR2 on the tick tape (IR2_FASTBARS.md, section THE W-PLAN-AS CANDIDATE BOOKS; 1 lot):** signal time = the stamped second of the event + 1 s + the delay; reference price = the last print at that time. STOP-MARKET +1 pt: a buy-stop (long) at reference + 1.0 pt, a sell-stop (short) at reference - 1.0 pt, CANCELLED if not triggered within 60 s; it fills at the first print at or through the stop; STOP-LIMIT +1 pt, 2 ticks: same trigger, limit order 2 ticks beyond the trigger (unfilled = missed trade); LIMIT at the signal price / 1 pt better (pull-back): resting limit, cancelled after 60 s; MARKET: at signal + 1 s + delay. After the entry fill the protective orders (target limit, stop) arrive one delay later; **hard time exit 60 minutes** after the entry at market (IR_MANAGEMENT_KEYS `tstop`; the exact-engine alone rows have NO time exit, they exit at the bell): the IR2 numbers are scored with it. IR2's "income" is at 1 lot, my exact numbers at 2 lots.
+
+**Bar type `med_dltor_B200` = DELTA-OR-RANGE composite bars with the MEDIAN-PRICE transform.** SPEC th_bars/b2_build.py (kind `dltor`, B = 200), b2_kern.py `k_comp`, b2_lib.py (threshold rule), b2_smooth.py (`med`). Base bars (`dltor_B200`) are built from the TRADE RECORDS of the book-event day tables (`_bars/book/<YYYYMMDD>.parquet`, window 02:00-16:00 ET, side = aggressor flag): a bar closes at the FIRST record at which (bar range high - low >= R ticks) OR (|cumulative signed size of the bar| >= D contracts); the closing record stays in the bar. R and D are PER TRADING DAY AND SESSION from `/mnt/l2/l2vast/_bars/b2_thr.parquet`: the grid value (R from nR1..nR400, D from nD5..nD8000) whose trailing-20-day median bar count for that session is closest (log scale) to B = 200 bars: vector days (NY AM, W-BAR code 3): 1, 2 and 7 Oct 2026 all R = 62 ticks (15.5 pts), D = 106 contracts. Median transform: bar close := (high + low) / 2, o / h / l / volume / delta unchanged, prices stored as integer x 16 of a point (498646 = 31165.4); series reset at each session start.
+**Trigger:** module `trig_bands_keltner`, variant `break_native`, clk = 20 (minutes), k = 2.0. Activity-family series: sref = median seconds-per-bar of the first 2,000 bars of the row = 60.0 s -> L = clip(round(20 x 60 / 60.0), 3, 600) = 20 bars; basis m = EMA(close, 20) (alpha 2/21, seeded with the first close); unit = k x rolling POPULATION std (ddof 0, last 20 bars) of the bar-to-bar close differences x sqrt(20); UP = m + unit, LO = m - unit; BREAK edge events: LONG = the first bar whose close is above UP (previous bar's close not above), SHORT = first close below LO; bars with both are dropped; no signals in the first 2,000 bars of the row. Signal time = the bar's `t_close` (several bars can share one second after a gap print: the signal is the bar that has the event).
+**Reproducibility: RECORD-LEVEL ONLY.** The base bars come from the book-event day tables (trade records at contract level, not run-merged), the bar is not in the D8 `_CANC` store (`_d8spec/bars_c`) and no run-merge builder exists for `dltor`+`med` (D8_BUILD_SPEC: `dltor` "treated as affected, builder pending"). Per the 2300Z decision this book is **NOT BUILDABLE** on the build's prints until the relay says otherwise or a run-merged dltor builder is written.
+**Session, bracket, lots, caps:** session as the section header (NY AM 09:30-12:00 ET, NY PM 12:00-16:00, Asia 18:00-02:00; bell exit at the session end); bracket target / stop as the cell name (see header table); one position at a time; lots 2 in the exact rows (IR2 numbers are 1 lot; everything scales linearly). R (one stop) = 150 pts x 20 $ x lots; caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day; the book's own cap check and loser-stack row: pending W-SUNDAY-LS rows (none for this book has run yet). The 60-minute time exit of the IR2 scoring is the `tstop` key.
+### Match vectors (IR_NY09)
+10 exact-engine trades of Oct 2026: module side (x -1 for fades) = engine side on all 10 (check below), all via the exact engine's market entry; `IR_NY09_TRADES10.md`; 200 consecutive bars `IR_NY09_BARS200.md` (columns abs_idx, sess_id, bidx, t_close, t_close_et, o, h, l, c, v, dlt; ending on the signal bar of the first trade). Managed-loser, full-stop and missed-signal vectors: the exact window has none for this book or they depend on the stack rows (open).
+
+| signal_et | bar_abs_idx | module_side | engine_side | close | entry_et | entry_px | exit_et | exit_px | exit | lots |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-01 10:01:42 | 1347159 | -1 | -1 | 490468.00 | 2026-10-01 10:01:43 | 30653.00 | 2026-10-01 10:01:43 | 30649.00 | Target | 2 |
+| 2026-10-02 09:30:44 | 1349756 | -1 | -1 | 497784.00 | 2026-10-02 09:30:45 | 31103.88 | 2026-10-02 09:30:47 | 31100.00 | Target | 2 |
+| 2026-10-07 09:39:21 | 1353274 | -1 | -1 | 498646.00 | 2026-10-07 09:39:22 | 31162.88 | 2026-10-07 09:39:22 | 31159.00 | Target | 2 |
+| 2026-10-08 10:25:03 | 1354638 | 1 | 1 | 501096.00 | 2026-10-08 10:25:04 | 31323.12 | 2026-10-08 10:25:18 | 31327.25 | Target | 2 |
+| 2026-10-08 10:28:35 | 1354646 | 1 | 1 | 501514.00 | 2026-10-08 10:28:36 | 31347.75 | 2026-10-08 10:28:37 | 31351.75 | Target | 2 |
+| 2026-10-08 10:53:46 | 1354670 | -1 | -1 | 500208.00 | 2026-10-08 10:53:47 | 31258.75 | 2026-10-08 10:54:28 | 31254.75 | Target | 2 |
+| 2026-10-08 10:54:31 | 1354673 | -1 | -1 | 500116.00 | 2026-10-08 10:54:32 | 31253.50 | 2026-10-08 10:54:32 | 31249.50 | Target | 2 |
+| 2026-10-12 09:32:47 | 1357537 | -1 | -1 | 495268.00 | 2026-10-12 09:32:48 | 30944.38 | 2026-10-12 09:34:37 | 30940.50 | Target | 2 |
+| 2026-10-13 09:39:05 | 1358603 | 1 | 1 | 491790.00 | 2026-10-13 09:39:06 | 30737.88 | 2026-10-13 09:39:10 | 30742.00 | Target | 2 |
+| 2026-10-13 10:54:14 | 1358806 | -1 | -1 | 491108.00 | 2026-10-13 10:54:15 | 30695.38 | 2026-10-13 10:56:07 | 30691.50 | Target | 2 |
+
+
+## SECTION B2: IR_NY10 (NY AM). Cell `t3_bmsgq_B080|trig_structure_libpattern|engulf|{"filt": 50}`
+**Chance label:** NY AM above chance with the full-stop limit (3x). **Exact engine (alone, bare bracket, 2 lots, 42 months, no time exit):** 741 trades, 9 full stops (1.21 per 100), win 93%, net after slippage and fees 53296 $ (fold A 37062 / fold B 16235; L6M 9762; L3M 11467), weekly max DD -13847 $, worst day -5967 $, largest loss -5987 $, months negative 12 of 43, longest losing run 2.
+**IR2 tick tape (1 lot, 60-minute time exit, winning entry order = stop-market +1 pt):** 707 trades, fill 92%, win 93%, income before slippage 33,920 $, slippage 1,695 $ (entry 1,620 / target 0 / managed 60 / full stop 15) = 5%, commission 3,422 $, income AFTER 28,803 $, max DD 7,072 $, fold A 15,908 / fold B 12,895, L6M 6,308, survives up to 1000 ms; stand-aside: no entry when prints/s over the prior 5 s > 60 (very fast bucket loses 4,497 $); luck p 0.05.
+
+(order types: see section B1.)
+**Bar type `t3_bmsgq_B080` = QUOTE-MESSAGE bars with the T3 transform.** SPEC th_bars/b2_build.py (kind `bmsgq`, B = 80), b2_lib.py, b2_smooth.py (`t3`). Base bars close after N quote-update messages (`qmsgs` count of the top-of-book quote stream), N = max(1, round(thr_qmsgs / 80)) where thr_qmsgs = median over the 20 prior trading days of the session's quote-message count (table b2_thr.parquet column `qmsgs`, session code 3 = NY AM for the vector days); bar price = the quote MID (unit 0.125 pt, `mid2`), volume and delta are attached from the trade prints (b2_build.attach). T3 transform: Tillson T3 (n = 5, v = 0.7: six cascaded EMAs alpha 2/6, reset at each session) of the bar close replaces the close; o / h / l stay the raw mid prices. Prices stored as integer x 16.
+**Trigger:** module `trig_structure_libpattern`, variant `engulf`, filt = 50 (SPEC th_grid/triggers_b/impl_lib.py `pattern_sig`). Per bar with previous bar values (pc, po): BULL = (c > o) & (pc < po) & (c >= po) & (o <= pc); BEAR = (c < o) & (pc > po) & (c <= po) & (o >= pc); filter: bull needs c > EMA(c, 50), bear needs c < EMA(c, 50) (EMA alpha 2/51); LONG = bull and not bear, SHORT = bear and not bull; every qualifying bar is an event (not an edge); first bar and part = 1 dropped. Here c is the T3-transformed close and o the raw mid open.
+**Reproducibility: NOT BUILDABLE from prints.** The bar needs the top-of-book QUOTE MESSAGE stream (`bmsgq`: counts of quote updates per bar and the mid), a different data feed from the trade prints; it is not in the D8 `_CANC` store and has no run-merge variant. Flagged NOT BUILDABLE until the relay says the live feed provides the quote-message count with the same definition.
+**Session, bracket, lots, caps:** session as the section header (NY AM 09:30-12:00 ET, NY PM 12:00-16:00, Asia 18:00-02:00; bell exit at the session end); bracket target / stop as the cell name (see header table); one position at a time; lots 2 in the exact rows (IR2 numbers are 1 lot; everything scales linearly). R (one stop) = 150 pts x 20 $ x lots; caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day; the book's own cap check and loser-stack row: pending W-SUNDAY-LS rows (none for this book has run yet). The 60-minute time exit of the IR2 scoring is the `tstop` key.
+### Match vectors (IR_NY10)
+10 exact-engine trades of Oct 2026: module side (x -1 for fades) = engine side on all 10 (check below), all via the exact engine's market entry; `IR_NY10_TRADES10.md`; 200 consecutive bars `IR_NY10_BARS200.md` (columns abs_idx, sess_id, bidx, t_close, t_close_et, o, h, l, c, v, dlt; ending on the signal bar of the first trade). Managed-loser, full-stop and missed-signal vectors: the exact window has none for this book or they depend on the stack rows (open).
+
+| signal_et | bar_abs_idx | module_side | engine_side | close | entry_et | entry_px | exit_et | exit_px | exit | lots |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-01 10:18:42 | 314444 | -1 | -1 | 980727.75 | 2026-10-01 10:18:43 | 30628.50 | 2026-10-01 10:18:53 | 30622.50 | Target | 2 |
+| 2026-10-01 11:08:34 | 314494 | -1 | -1 | 978946.25 | 2026-10-01 11:08:35 | 30557.00 | 2026-10-01 11:10:02 | 30551.00 | Target | 2 |
+| 2026-10-02 10:18:44 | 314964 | 1 | 1 | 999279.00 | 2026-10-02 10:18:45 | 31257.25 | 2026-10-02 10:20:02 | 31263.25 | Target | 2 |
+| 2026-10-06 09:56:07 | 315483 | 1 | 1 | 1008423.50 | 2026-10-06 09:56:08 | 31534.25 | 2026-10-06 09:57:18 | 31540.25 | Target | 2 |
+| 2026-10-08 09:30:39 | 316040 | -1 | -1 | 998708.00 | 2026-10-08 09:30:40 | 31204.75 | 2026-10-08 09:54:14 | 31198.75 | Target | 2 |
+| 2026-10-08 11:25:51 | 316097 | -1 | -1 | 999386.00 | 2026-10-08 11:25:52 | 31221.38 | 2026-10-08 11:35:13 | 31215.50 | Target | 2 |
+| 2026-10-08 11:53:07 | 316106 | -1 | -1 | 998497.50 | 2026-10-08 11:53:08 | 31202.75 | 2026-10-08 11:53:16 | 31196.75 | Target | 2 |
+| 2026-10-09 09:43:26 | 316429 | -1 | -1 | 994918.50 | 2026-10-09 09:43:27 | 31057.12 | 2026-10-09 09:44:28 | 31051.25 | Target | 2 |
+| 2026-10-14 09:30:27 | 317467 | -1 | -1 | 977476.00 | 2026-10-14 09:30:28 | 30545.12 | 2026-10-14 09:31:47 | 30539.25 | Target | 2 |
+| 2026-10-15 11:20:20 | 318150 | 1 | 1 | 961012.50 | 2026-10-15 11:20:21 | 30029.38 | 2026-10-15 12:00:01 | 30013.12 | UWTime | 2 |
+
+
+## SECTION B3: IR_NY05 (NY AM). Cell `vol_6000|trig_bands_avwap0930|break_0930|{"k": 1.5, "minbars": 30}`
+**Chance label:** NY AM above chance with the full-stop limit (3x). **Exact engine (alone, bare bracket, 2 lots, 42 months, no time exit):** 942 trades, 4 full stops (0.42 per 100), win 90%, net after slippage and fees 70097 $ (fold A 37823 / fold B 32274; L6M 17445; L3M 14681), weekly max DD -10510 $, worst day -5782 $, largest loss -6007 $, months negative 10 of 43, longest losing run 3.
+**IR2 tick tape (1 lot, 60-minute time exit, winning entry order = market):** 976 trades, fill 100%, win 89%, income before slippage 31,155 $, slippage 2,560 $ (entry 2,530 / target 0 / managed 30 / full stop 0) = 8%, commission 4,724 $, income AFTER 23,871 $, max DD 5,955 $, fold A 4,044 / fold B 19,827, L6M 11,355, survives up to 1000 ms; stand-aside: none; luck p 0.05.
+
+(order types: see section B1.)
+**Bar type `vol_6000` (volume bars, same rule as `vol_1100` of section A2 with 6000 x s_vol contracts per bar).** SPEC th_bars/build_month.py `vol`: a bar closes on the record where the cumulative size reaches 6000 x s_vol (s_vol = median of the 20 prior trading days' total volume / 610,702, fixed per trading date); closing record inside the bar; reset at session and contract change. This row exists in the D8 `_CANC` store (`_d8spec/bars_c/vol_6000`).
+**Trigger:** module `trig_bands_avwap0930`, variant `break_0930`, minbars = 30, k = 1.5 (SPEC th_grid/trig_bands_avwap0930.py, bandlib_wgrida.anchored_vwap). Anchored VWAP / volume-weighted standard deviation: anchor = the FIRST bar of the trading day whose session code is >= 3 (NY AM 09:30 ET), running to the end of that trading day (so NY AM and NY PM bars); tp = (h + l + c) / 3, weight = bar volume v; w = sum(v x tp) / sum(v) over the bars since the anchor (including the current bar), sd = sqrt(sum(v x tp^2) / sum(v) - w^2); UP = w + 1.5 sd, LO = w - 1.5 sd, valid only when at least 30 bars have run since the anchor (cnt >= 30, counting the current bar); BREAK edge events: LONG = first close above UP, SHORT = first close below LO; both = dropped. Signal time = `t_close` of the signal bar.
+**Reproducibility:** the bar `vol_6000` EXISTS on run-merged prints (`bars_c`): the book is re-run on it: `TL3_DX_NY_IRC_NY05_A` (quoted below when done). Prints in the library bar are contract-level records; the D8 `_CANC` bars are the buildable version.
+**Session, bracket, lots, caps:** session as the section header (NY AM 09:30-12:00 ET, NY PM 12:00-16:00, Asia 18:00-02:00; bell exit at the session end); bracket target / stop as the cell name (see header table); one position at a time; lots 2 in the exact rows (IR2 numbers are 1 lot; everything scales linearly). R (one stop) = 150 pts x 20 $ x lots; caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day; the book's own cap check and loser-stack row: pending W-SUNDAY-LS rows (none for this book has run yet). The 60-minute time exit of the IR2 scoring is the `tstop` key.
+### Match vectors (IR_NY05)
+10 exact-engine trades of Oct 2026: module side (x -1 for fades) = engine side on all 10 (check below), all via the exact engine's market entry; `IR_NY05_TRADES10.md`; 200 consecutive bars `IR_NY05_BARS200.md` (columns abs_idx, sess_id, bidx, t_close, t_close_et, o, h, l, c, v, dlt; ending on the signal bar of the first trade). Managed-loser, full-stop and missed-signal vectors: the exact window has none for this book or they depend on the stack rows (open).
+
+| signal_et | bar_abs_idx | module_side | engine_side | close | entry_et | entry_px | exit_et | exit_px | exit | lots |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-01 10:20:48 | 92899 | -1 | -1 | 30613.75 | 2026-10-01 10:20:49 | 30611.00 | 2026-10-01 10:21:56 | 30605.00 | Target | 2 |
+| 2026-10-01 11:08:33 | 92918 | -1 | -1 | 30557.50 | 2026-10-01 11:08:34 | 30558.00 | 2026-10-01 11:10:02 | 30552.00 | Target | 2 |
+| 2026-10-01 11:35:37 | 92927 | -1 | -1 | 30565.75 | 2026-10-01 11:35:38 | 30564.00 | 2026-10-01 11:35:59 | 30558.00 | Target | 2 |
+| 2026-10-01 11:44:24 | 92930 | -1 | -1 | 30551.50 | 2026-10-01 11:44:25 | 30550.75 | 2026-10-01 11:53:29 | 30544.75 | Target | 2 |
+| 2026-10-02 11:12:04 | 93060 | -1 | -1 | 31084.00 | 2026-10-02 11:12:05 | 31083.12 | 2026-10-02 11:12:08 | 31077.25 | Target | 2 |
+| 2026-10-06 11:07:12 | 93253 | 1 | 1 | 31605.00 | 2026-10-06 11:07:13 | 31605.25 | 2026-10-06 11:09:42 | 31611.25 | Target | 2 |
+| 2026-10-07 11:14:58 | 93354 | 1 | 1 | 31288.00 | 2026-10-07 11:14:59 | 31290.00 | 2026-10-07 11:15:35 | 31296.00 | Target | 2 |
+| 2026-10-07 11:32:11 | 93357 | 1 | 1 | 31289.00 | 2026-10-07 11:32:12 | 31289.25 | 2026-10-07 11:34:57 | 31295.25 | Target | 2 |
+| 2026-10-08 11:56:01 | 93459 | -1 | -1 | 31172.75 | 2026-10-08 11:56:02 | 31170.75 | 2026-10-08 12:00:01 | 31192.25 | UWTime | 2 |
+| 2026-10-14 10:40:46 | 93887 | -1 | -1 | 30458.25 | 2026-10-14 10:40:47 | 30456.88 | 2026-10-14 10:50:02 | 30451.00 | Target | 2 |
+
+
+## SECTION B4: IR_AS04 (Asia). Cell `tsf_25_150|trig_levels_swsr15|break_native|{"k": 0.0, "n": 1}`
+**Chance label:** Asia above chance (14x at the gates). **Exact engine (alone, bare bracket, 2 lots, 42 months, no time exit):** 563 trades, 4 full stops (0.71 per 100), win 93%, net after slippage and fees 25896 $ (fold A 6315 / fold B 19582; L6M 3001; L3M -4102), weekly max DD -8841 $, worst day -6012 $, largest loss -6072 $, months negative 9 of 43, longest losing run 2.
+**IR2 tick tape (1 lot, 60-minute time exit, winning entry order = stop-limit +1 pt, 2 ticks):** 474 trades, fill 80%, win 91%, income before slippage 15,490 $, slippage 1,800 $ (entry 1,735 / target 0 / managed 65 / full stop 0) = 12%, commission 2,294 $, income AFTER 11,396 $, max DD 2,522 $, fold A 1,663 / fold B 9,733, L6M 1,396, **survives only up to 50 ms** (fails the 150 ms rule); stand-aside: no entry when prints/s over the prior 5 s > 60; luck p 0.05. IR_AS05 is the same book.
+
+(order types: see section B1.)
+**Bar type `tsf_25_150`:** trade-size-filter volume bars: only RECORDS of size >= 25 contracts add to the cumulative filtered size; a bar closes on the record that takes it to >= 150 x s_vol; OHLC / volume / delta use all records (rule as section 1 / IR_AS01_ANSWERS.md, with size filter 25 and 150 instead of 5 and 1200); s_vol as for all volume bars (R0 = 610,702).
+**Trigger:** module `trig_levels_swsr15`, variant `break_native`, n = 1, k = 0.0 (SPEC th_grid/triggers_d/lv_swsr15.py, lv_base.py, fd_common.py). LEVEL trigger: the lines are the SWING S/R lines of the 15-minute chart (SW15_H / SW15_L = last confirmed fractal swing high / low with k = 2, confirmed after 2 bars; SW15_HB / SW15_LB = broken-and-flipped swings; SW15_EQH / EQL (3+) = equal highs / lows within 0.25 ATR), read as-of the bar's time from the stored minute line table (`fd_common.line_at`). `break` with n = 1, k = 0: LONG when a bar closes beyond a line from below (first close above the level + k x u with u = the bar row's trailing-median-range unit for `_native`), SHORT when it closes below a line; hold bars n = 1. THIS IS A DIGEST: the line definitions (fd_levels.py / fd_perbar.py) and the exact `level_events` rule are in the code and are the spec; per-signal line values are not in the vectors of this section (the fired level is returned in the module frame `fired`).
+**Reproducibility: RECORD-LEVEL ONLY** (`tsf_25_150` is not in the D8 `_CANC` store). **NOT BUILDABLE until the relay says otherwise**; it also fails the 150 ms rule on the tick tape and is third-tier by that.
+**Session, bracket, lots, caps:** session as the section header (NY AM 09:30-12:00 ET, NY PM 12:00-16:00, Asia 18:00-02:00; bell exit at the session end); bracket target / stop as the cell name (see header table); one position at a time; lots 2 in the exact rows (IR2 numbers are 1 lot; everything scales linearly). R (one stop) = 150 pts x 20 $ x lots; caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day; the book's own cap check and loser-stack row: pending W-SUNDAY-LS rows (none for this book has run yet). The 60-minute time exit of the IR2 scoring is the `tstop` key.
+### Match vectors (IR_AS04)
+10 exact-engine trades of Oct 2026: module side (x -1 for fades) = engine side on all 10 (check below), all via the exact engine's market entry; `IR_AS04_TRADES10.md`; 200 consecutive bars `IR_AS04_BARS200.md` (columns abs_idx, sess_id, bidx, t_close, t_close_et, o, h, l, c, v, dlt; ending on the signal bar of the first trade). Managed-loser, full-stop and missed-signal vectors: the exact window has none for this book or they depend on the stack rows (open).
+
+| signal_et | bar_abs_idx | module_side | engine_side | close | entry_et | entry_px | exit_et | exit_px | exit | lots |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-09-30 23:52:16 | 27631 | 1 | 1 | 30900.00 | 2026-09-30 23:52:17 | 30900.75 | 2026-09-30 23:54:31 | 30904.75 | Target | 2 |
+| 2026-10-05 20:54:32 | 27727 | 1 | 1 | 31384.00 | 2026-10-05 20:54:33 | 31387.38 | 2026-10-05 20:59:52 | 31391.50 | Target | 2 |
+| 2026-10-07 20:44:03 | 27775 | -1 | -1 | 31382.00 | 2026-10-07 20:44:04 | 31382.75 | 2026-10-07 20:44:26 | 31378.75 | Target | 2 |
+| 2026-10-07 21:38:52 | 27776 | 1 | 1 | 31437.00 | 2026-10-07 21:38:53 | 31438.12 | 2026-10-07 21:39:26 | 31442.25 | Target | 2 |
+| 2026-10-07 23:43:44 | 27777 | -1 | -1 | 31380.00 | 2026-10-07 23:43:45 | 31377.38 | 2026-10-07 23:52:01 | 31373.50 | Target | 2 |
+| 2026-10-11 21:38:26 | 27842 | 1 | 1 | 31188.00 | 2026-10-11 21:38:27 | 31186.88 | 2026-10-11 21:39:45 | 31191.00 | Target | 2 |
+| 2026-10-12 20:06:19 | 27858 | -1 | -1 | 30776.00 | 2026-10-12 20:06:20 | 30781.00 | 2026-10-12 20:06:20 | 30777.00 | Target | 2 |
+| 2026-10-13 22:05:31 | 27889 | 1 | 1 | 30856.25 | 2026-10-13 22:05:32 | 30856.00 | 2026-10-13 22:06:00 | 30860.00 | Target | 2 |
+| 2026-10-14 18:49:49 | 27926 | -1 | -1 | 30018.50 | 2026-10-14 18:49:50 | 30014.25 | 2026-10-14 18:51:49 | 30010.25 | Target | 2 |
+| 2026-10-14 19:22:24 | 27927 | -1 | -1 | 29949.00 | 2026-10-14 19:22:25 | 29950.00 | 2026-10-14 19:30:04 | 29946.00 | Target | 2 |
+
+
+## SECTION B5: IR_NP03 (NY PM). Cell `time_m_15|trig_trend_ma_ema|price_native|{"len": 100, "width": 0.25}`
+**Chance label:** NY PM AT CHANCE. **Exact engine (alone, bare bracket, 2 lots, 42 months, no time exit):** 497 trades, 5 full stops (1.01 per 100), win 95%, net after slippage and fees 9552 $ (fold A 7181 / fold B 2371; L6M 4090; L3M 5446), weekly max DD -10957 $, worst day -5997 $, largest loss -5997 $, months negative 12 of 43, longest losing run 1.
+**IR2 tick tape (1 lot, 60-minute time exit, winning entry order = stop-market +1 pt):** 437 trades, fill 87%, win 95%, income before slippage 18,040 $, slippage 1,085 $ (entry 1,045 / target 0 / managed 40 / full stop 0) = 6%, commission 2,115 $, income AFTER 14,840 $, max DD 3,289 $, fold A 5,707 / fold B 9,133, L6M 4,165, survives up to 1000 ms; stand-aside: none; luck p 0.05. IR_NP04 is the same book.
+
+(order types: see section B1.)
+**Bar type `time_m_15`: 15-MINUTE TIME BARS** (SPEC th_bars/build_month.py `time_bars`: buckets of 900 s anchored on the first print of the session segment (NY PM: 12:00 ET), bar known at the bucket end, o / h / l / c from the prints of the bucket, empty buckets give no bar, the last bucket of a session is truncated (part = 1, no signal)). Time bars are UNAFFECTED by the print rule (D8_BUILD_SPEC 1.2: "time bars tm<N> / time_m / time_s ... build from raw ticks"), so run-merged and record-level are identical.
+**Trigger:** module `trig_trend_ma_ema`, variant `price_native`, len = 100, width = 0.25 (SPEC th_grid/trig_trend_ma_ema.py state_fn, trend_common.py); `time` family is in NATIVE_SKIP_FAMILIES, so the `_native` variant does NOT rescale on time bars: L = clip(round(100), 2, 300) = 100 bars (100 x 15 min of the continuous series), M = EMA(close, 100); band a = 0.25 x ATR(14) (Wilder, in points; plain unit because native applies only to activity / price families); state +1 when close > M + a, -1 when close < M - a, else the previous state; EVENT = true flip (+1 after -1 -> LONG, -1 after +1 -> SHORT). The BOOK TRADES THE FADE: the engine side is the OPPOSITE of the module event (ver = fade): module LONG -> engine SHORT. Signal time = bar end.
+**Reproducibility: OK by construction** (time bars; the library and `_CANC` bars are the same). NOTE: the Josh rule "no 1-minute time bars in NY" is not violated (15-minute bars). Bar-close timing: the signal is the 15-minute boundary; entry = the IR2 stop-market +1 pt order placed one second after the boundary.
+**Session, bracket, lots, caps:** session as the section header (NY AM 09:30-12:00 ET, NY PM 12:00-16:00, Asia 18:00-02:00; bell exit at the session end); bracket target / stop as the cell name (see header table); one position at a time; lots 2 in the exact rows (IR2 numbers are 1 lot; everything scales linearly). R (one stop) = 150 pts x 20 $ x lots; caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day; the book's own cap check and loser-stack row: pending W-SUNDAY-LS rows (none for this book has run yet). The 60-minute time exit of the IR2 scoring is the `tstop` key.
+### Match vectors (IR_NP03)
+10 exact-engine trades of Oct 2026: module side (x -1 for fades) = engine side on all 10 (check below), all via the exact engine's market entry; `IR_NP03_TRADES10.md`; 200 consecutive bars `IR_NP03_BARS200.md` (columns abs_idx, sess_id, bidx, t_close, t_close_et, o, h, l, c, v, dlt; ending on the signal bar of the first trade). Managed-loser, full-stop and missed-signal vectors: the exact window has none for this book or they depend on the stack rows (open).
+
+| signal_et | bar_abs_idx | module_side | engine_side | close | entry_et | entry_px | exit_et | exit_px | exit | lots |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-01 13:45:00 | 82683 | -1 | -1 | 30849.50 | 2026-10-01 13:45:01 | 30849.25 | 2026-10-01 13:49:50 | 30845.25 | Target | 2 |
+| 2026-10-01 14:15:00 | 82685 | 1 | 1 | 30741.50 | 2026-10-01 14:15:01 | 30741.25 | 2026-10-01 14:15:02 | 30745.25 | Target | 2 |
+| 2026-10-01 14:45:00 | 82687 | -1 | -1 | 30807.00 | 2026-10-01 14:45:01 | 30806.12 | 2026-10-01 14:45:07 | 30802.25 | Target | 2 |
+| 2026-10-07 14:30:00 | 83054 | -1 | -1 | 31391.25 | 2026-10-07 14:30:01 | 31391.25 | 2026-10-07 14:30:32 | 31387.25 | Target | 2 |
+| 2026-10-07 15:15:00 | 83057 | 1 | 1 | 31356.25 | 2026-10-07 15:15:01 | 31356.00 | 2026-10-07 15:17:25 | 31360.00 | Target | 2 |
+| 2026-10-07 15:45:00 | 83059 | -1 | -1 | 31391.50 | 2026-10-07 15:45:01 | 31390.12 | 2026-10-07 15:46:32 | 31386.25 | Target | 2 |
+| 2026-10-15 13:45:00 | 83603 | -1 | -1 | 30070.25 | 2026-10-15 13:45:01 | 30068.75 | 2026-10-15 13:48:20 | 30064.75 | Target | 2 |
+| 2026-10-15 14:15:00 | 83605 | 1 | 1 | 29962.75 | 2026-10-15 14:15:01 | 29964.00 | 2026-10-15 14:15:05 | 29968.00 | Target | 2 |
+| 2026-10-15 15:15:00 | 83609 | -1 | -1 | 30128.25 | 2026-10-15 15:15:01 | 30128.62 | 2026-10-15 15:30:43 | 30124.75 | Target | 2 |
+| 2026-10-19 13:45:00 | 83787 | 1 | 1 | 29766.75 | 2026-10-19 13:45:01 | 29766.12 | 2026-10-19 13:58:55 | 29770.25 | Target | 2 |
+
+
+## SECTION B6: IR_NP06 (NY PM). Cell `trb_400|trig_barnative_profile|va_fade|{"buf": 0.5, "va": 0.7}`
+**Chance label:** NY PM AT CHANCE. **Exact engine (alone, bare bracket, 2 lots, 42 months, no time exit):** 1277 trades, 7 full stops (0.55 per 100), win 95%, net after slippage and fees 64906 $ (fold A 30868 / fold B 34038; L6M 13695; L3M 10872), weekly max DD -9462 $, worst day -5917 $, largest loss -5992 $, months negative 13 of 43, longest losing run 2.
+**IR2 tick tape (1 lot, 60-minute time exit, winning entry order = stop-market +1 pt):** 1,126 trades, fill 88%, win 92%, income before slippage 27,545 $, slippage 2,440 $ (entry 2,345 / target 0 / managed 95 / full stop 0) = 9%, commission 5,450 $, income AFTER 19,655 $, max DD 4,433 $, fold A 3,782 / fold B 15,873, L6M 5,919, survives up to 1000 ms; stand-aside: none; luck p 0.05.
+
+(order types: see section B1.)
+**Bar type `trb_400`:** TICK-RUN bars (SPEC th_bars/build_month.py `k_imb` with metric = ticks, run mode): a bar closes when the signed tick run statistic (the longer side of signed prints) reaches max(10, 400 x s_n) with s_n = the daily print-count scale (stats_day column n); the closing record stays in the bar. Library bars are built on contract-level records; the D8 `_CANC` store holds `trb_240` only, not `trb_400`.
+**Trigger:** module `trig_barnative_profile`, variant `va_fade`, va = 0.7, buf = 0.5 (SPEC th_grid/triggers_b/impl_bn.py `profile_sig`): prior-RTH value area built from the bar series (each bar's volume spread over its range, 70% value area around the POC), fade of a close back inside the value area after an excursion beyond it by buf x unit; DIGEST: read `impl_bn.profile_sig` and `registry.py` for the exact rule; no per-signal intermediate values are in this section.
+**Reproducibility: RECORD-LEVEL ONLY** (`trb_400` not in `bars_c`; run bars are explicitly in the "affected" class). **NOT BUILDABLE until the relay says otherwise.**
+**Session, bracket, lots, caps:** session as the section header (NY AM 09:30-12:00 ET, NY PM 12:00-16:00, Asia 18:00-02:00; bell exit at the session end); bracket target / stop as the cell name (see header table); one position at a time; lots 2 in the exact rows (IR2 numbers are 1 lot; everything scales linearly). R (one stop) = 150 pts x 20 $ x lots; caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day; the book's own cap check and loser-stack row: pending W-SUNDAY-LS rows (none for this book has run yet). The 60-minute time exit of the IR2 scoring is the `tstop` key.
+### Match vectors (IR_NP06)
+10 exact-engine trades of Oct 2026: module side (x -1 for fades) = engine side on all 10 (check below), all via the exact engine's market entry; `IR_NP06_TRADES10.md`; 200 consecutive bars `IR_NP06_BARS200.md` (columns abs_idx, sess_id, bidx, t_close, t_close_et, o, h, l, c, v, dlt; ending on the signal bar of the first trade). Managed-loser, full-stop and missed-signal vectors: the exact window has none for this book or they depend on the stack rows (open).
+
+| signal_et | bar_abs_idx | module_side | engine_side | close | entry_et | entry_px | exit_et | exit_px | exit | lots |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-10-01 13:24:38 | 2547705 | 1 | 1 | 30767.50 | 2026-10-01 13:24:39 | 30767.50 | 2026-10-01 13:24:44 | 30771.50 | Target | 2 |
+| 2026-10-01 13:47:25 | 2548030 | -1 | -1 | 30878.50 | 2026-10-01 13:47:26 | 30878.88 | 2026-10-01 13:47:33 | 30875.00 | Target | 2 |
+| 2026-10-01 14:01:14 | 2548213 | 1 | 1 | 30769.25 | 2026-10-01 14:01:15 | 30769.25 | 2026-10-01 14:01:42 | 30773.25 | Target | 2 |
+| 2026-10-01 14:23:17 | 2548433 | 1 | 1 | 30770.00 | 2026-10-01 14:23:18 | 30760.62 | 2026-10-01 14:23:18 | 30764.75 | Target | 2 |
+| 2026-10-08 12:17:16 | 2561269 | 1 | 1 | 31250.25 | 2026-10-08 12:17:17 | 31192.50 | 2026-10-08 12:17:17 | 31196.50 | Target | 2 |
+| 2026-10-08 12:23:31 | 2561318 | 1 | 1 | 31250.00 | 2026-10-08 12:23:32 | 31249.62 | 2026-10-08 12:23:56 | 31253.75 | Target | 2 |
+| 2026-10-19 15:38:02 | 2588318 | -1 | -1 | 29829.25 | 2026-10-19 15:38:03 | 29829.25 | 2026-10-19 15:39:59 | 29825.25 | Target | 2 |
+| 2026-10-19 15:41:45 | 2588330 | -1 | -1 | 29828.25 | 2026-10-19 15:41:46 | 29827.25 | 2026-10-19 15:43:04 | 29823.25 | Target | 2 |
+| 2026-10-20 13:11:18 | 2591272 | 1 | 1 | 29723.25 | 2026-10-20 13:11:19 | 29723.50 | 2026-10-20 13:11:26 | 29727.50 | Target | 2 |
+| 2026-10-20 13:14:56 | 2591280 | 1 | 1 | 29720.75 | 2026-10-20 13:14:57 | 29720.25 | 2026-10-20 13:15:04 | 29724.25 | Target | 2 |
