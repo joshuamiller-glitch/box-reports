@@ -1,8 +1,10 @@
-# SUNDAY R6 RECENTS (W-SUNDAY-MX) 28 Nov 19:07Z
+# SUNDAY R6 RECENTS (W-SUNDAY-MX) 28 Nov 19:44Z
 
 **ANSWER**
 - NY AM build L3M income $232,825 vs as sent $409,158, max DD -$81,522 vs -$43,563; L6M $840,514 vs $1,015,384, max DD -$81,522 vs -$95,317.
+- Asia build L3M income $119,801 vs as sent $161,182, max DD -$29,225 vs -$31,542; L6M $492,150 vs $495,719, max DD -$29,225 vs -$31,542.
 - NY PM build L3M income $145,814 vs as sent $130,192, max DD -$10,961 vs -$11,657; L6M $195,869 vs $251,457, max DD -$51,740 vs -$34,604.
+- London build L3M income $120,496 vs as sent $225,393, max DD -$46,791 vs -$39,804; L6M $193,584 vs $393,464, max DD -$46,791 vs -$39,804.
 - v40b NY AM last-3-month income $191,363 vs $409,158 as sent: the book that explains most of the gap is NY-VALUE (-$99,886) with the code g67a50.
 
 L3M = 2026-08..10, L6M = 2026-05..10 (newest engine months). Exact engine, p484. Losers = >= 50% of target at the peak then loss; full stops = realised loss >= 90% of stop.
@@ -30,14 +32,17 @@ Per book net income, L3M / L6M (as sent -> build):
 | window | row | income | max DD | worst week | losers | full stops |
 |---|---|---|---|---|---|---|
 | L3M | as sent | $161,182 | -$31,542 | -$8,858 | 76 | 179 |
-| L3M | BUILD | pending |||||
+| L3M | BUILD | $119,801 | -$29,225 | -$11,094 | 52 | 179 |
 | L6M | as sent | $495,719 | -$31,542 | -$12,407 | 201 | 422 |
-| L6M | BUILD | pending |||||
+| L6M | BUILD | $492,150 | -$29,225 | -$11,094 | 131 | 405 |
 
 Per book net income, L3M / L6M (as sent -> build):
 
 | book | L3M net | L6M net | L3M losers | L3M full stops |
 |---|---|---|---|---|
+| AS-NR7 MF1 | $24,047 -> -$1,990 | $208,212 -> $230,458 | 15 -> 0 | 102 -> 105 |
+| AS-RSI MF2 | $84,084 -> $59,646 | $163,968 -> $130,564 | 8 -> 0 | 14 -> 13 |
+| AS-VWAPBRK MF3 | $53,051 -> $62,145 | $123,539 -> $131,129 | 53 -> 52 | 63 -> 61 |
 
 ## NY PM: build vs as sent
 
@@ -60,14 +65,17 @@ Per book net income, L3M / L6M (as sent -> build):
 | window | row | income | max DD | worst week | losers | full stops |
 |---|---|---|---|---|---|---|
 | L3M | as sent | $225,393 | -$39,804 | -$22,234 | 98 | 147 |
-| L3M | BUILD | pending |||||
+| L3M | BUILD | $120,496 | -$46,791 | -$21,050 | 51 | 130 |
 | L6M | as sent | $393,464 | -$39,804 | -$22,234 | 216 | 330 |
-| L6M | BUILD | pending |||||
+| L6M | BUILD | $193,584 | -$46,791 | -$21,050 | 109 | 279 |
 
 Per book net income, L3M / L6M (as sent -> build):
 
 | book | L3M net | L6M net | L3M losers | L3M full stops |
 |---|---|---|---|---|
+| LO-CRUDE MF1 | $124,553 -> $33,790 | $314,851 -> $124,731 | 10 -> 1 | 12 -> 11 |
+| LO MF2 MF2 | $17,530 -> $3,396 | $38,225 -> $28,465 | 38 -> 0 | 118 -> 102 |
+| LO-ZB MF3 | $83,309 -> $83,309 | $40,388 -> $40,388 | 50 -> 50 | 17 -> 17 |
 
 ## Why the v40b NY AM row had last-3-month income 191k vs 409k (as sent)
 
