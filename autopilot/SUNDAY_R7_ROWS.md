@@ -1,4 +1,4 @@
-# SUNDAY R7 ROWS (W-SUNDAY-MX) 28 Nov 20:33Z
+# SUNDAY R7 ROWS (W-SUNDAY-MX) 28 Nov 21:23Z
 
 **ANSWER**
 - NY AM pick = Fcap3_Vg67a70 (TL3_DX_NY_R7_Fcap3_Vg67a70): nearest (misses: L3M income). All-months max DD -$132,465 (as sent -$137,104), worst week -$70,869 (-$93,021), income $2,141,348 ($2,450,021), L3M $232,419 / -$53,232 (as sent $409,158 / -$43,563), L6M $777,078 / -$55,137 ($1,015,384 / -$95,317), losers 546 (1012), folds A -$112,578 / B -$132,465 max DD (as sent -$133,001 / -$137,104), fold-B worst week -$70,869 (-$93,021).
@@ -51,6 +51,7 @@ Cells = income / max DD / worst week / give-back losers (>= 50% of target at the
 | **Cpl50k50_Mg67a70_Zg75a50** | $416,362 / -$104,111 / -$51,473 | -$75,900 | -$58,433 / -$51,473 | $216,004 / -$52,867 | $148,009 / -$28,638 | 245 | no: income, L3M income |
 | ZONE Cpl50k50_Mg67a70_Zg75a50 | $416,362 / -$104,111 / -$51,473 | -$75,900 | -$58,433 / -$51,473 | $216,004 / -$52,867 | $148,009 / -$28,638 | 245 | no: income, L3M income |
 | Cpl50k50_Mtr50_Zg75a50 | $406,950 / -$103,724 / -$50,818 | -$73,295 | -$56,556 / -$50,818 | $220,734 / -$56,478 | $148,947 / -$31,313 | 20 | no: income, L3M income |
+| ZONE Cpl50k50_Mtr50_Zg75a50 | $406,950 / -$103,724 / -$50,818 | -$73,295 | -$56,556 / -$50,818 | $220,734 / -$56,478 | $148,947 / -$31,313 | 20 | no: income, L3M income |
 | Cpl50k50_Mg67a70_Zg67a50 | $342,574 / -$123,123 / -$50,488 | -$79,250 | -$69,664 / -$50,488 | $211,101 / -$55,848 | $140,238 / -$28,678 | 245 | no: all DD, income, L3M income |
 | ZONE Cpl50k50_Mg67a70_Zg67a50 | $342,574 / -$123,123 / -$50,488 | -$79,250 | -$69,664 / -$50,488 | $211,101 / -$55,848 | $140,238 / -$28,678 | 245 | no: all DD, income, L3M income |
 | Cpl50k50_Mg67a70_Zg75a70 | $360,585 / -$135,577 / -$54,059 | -$67,416 | -$101,335 / -$54,059 | $270,457 / -$50,928 | $172,512 / -$31,611 | 387 | no: all DD, income |
@@ -59,26 +60,5 @@ Cells = income / max DD / worst week / give-back losers (>= 50% of target at the
 | ZONE Cpl50k50_Mtr50_Zg67a50 | $333,163 / -$128,606 / -$49,833 | -$77,201 | -$73,079 / -$49,833 | $215,832 / -$57,949 | $141,177 / -$31,353 | 20 | no: all DD, income, L3M income |
 | Cpl50k50_Mtr50_Zg75a70 | $351,174 / -$141,061 / -$53,404 | -$70,634 | -$102,880 / -$53,404 | $275,188 / -$51,152 | $173,450 / -$32,920 | 162 | no: all DD, income |
 | ZONE Cpl50k50_Mtr50_Zg75a70 | $351,174 / -$141,061 / -$53,404 | -$70,634 | -$102,880 / -$53,404 | $275,188 / -$51,152 | $173,450 / -$32,920 | 162 | no: all DD, income |
-| FINAL_ONE | $347,983 / -$115,304 / -$57,469 | -$89,491 | -$64,666 / -$57,469 | $128,978 / -$37,777 | $102,681 / -$33,143 | 27 | no: income, L3M income |
 | build | $310,635 / -$109,423 / -$32,345 | -$102,586 | -$83,324 / -$32,345 | $193,584 / -$46,791 | $120,496 / -$46,791 | 371 | no: A DD, income, L3M income |
-| ZONE Cpl50k50_Mtr50_Zg75a50 | pending |||||||
-| ZONE Cpl60k50_Mtr50_Zg75a50 | pending |||||||
-| ZONE Cpl60k50_Mtr50_Zg75a70 | pending |||||||
-| ZONE Cpl60k50_Mg67a70_Zg75a50 | pending |||||||
-| ZONE Cpl60k50_Mg67a70_Zg67a50 | pending |||||||
-| ZONE Cpl60k50_Mg67a70_Zg75a70 | pending |||||||
-| ZONE Cpl60k67_Mtr50_Zg75a50 | pending |||||||
-| ZONE Cpl60k67_Mtr50_Zg67a50 | pending |||||||
-| ZONE Cpl60k67_Mtr50_Zg75a70 | pending |||||||
-| ZONE Cpl60k67_Mg67a70_Zg75a50 | pending |||||||
-| ZONE Cpl60k67_Mg67a70_Zg67a50 | pending |||||||
-| ZONE Cpl60k67_Mg67a70_Zg75a70 | pending |||||||
-| ZONE Cpl80k50_Mtr50_Zg75a50 | pending |||||||
-| ZONE Cpl80k50_Mtr50_Zg67a50 | pending |||||||
-| ZONE Cpl80k50_Mtr50_Zg75a70 | pending |||||||
-| ZONE Cpl80k50_Mg67a70_Zg75a50 | pending |||||||
-| ZONE Cpl80k50_Mg67a70_Zg67a50 | pending |||||||
-| ZONE Cpl80k50_Mg67a70_Zg75a70 | pending |||||||
-| ZONE FINAL_ONE | pending |||||||
-| ZONE R6 final | pending |||||||
 

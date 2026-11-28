@@ -1,4 +1,4 @@
-# SUNDAY BUILD KEYS FINAL (W-SUNDAY-MX) 28 Nov 20:34Z (rows scored so far; re-run mx_final_block.py when more rows land)
+# SUNDAY BUILD KEYS FINAL (W-SUNDAY-MX) 28 Nov 21:23Z (rows scored so far; re-run mx_final_block.py when more rows land)
 
 Per session the best fold-stable all-books-protected row among the rows tested. Cells = income / max DD / worst week / give-back losers / full stops. Manager designs that passed the 85% judge: NONE of my rows (the only DESK design with an effect, v11 on AS-VWAPBRK as a composite, lowers Asia max DD to -60k from -67k at -46k income but was not judged by the scorecard agent), so every session below is a give-back-key row, not a manager row.
 
