@@ -1,4 +1,4 @@
-# SUNDAY V40B ROWS (W-SUNDAY-MX) 28 Nov 16:33Z
+# SUNDAY V40B ROWS (W-SUNDAY-MX) 28 Nov 16:49Z
 
 ## ANSWER FIRST
 - NY AM: v40b key set max DD -$175,821 vs as-sent -$137,104 vs live -$200,647; income $2,110,525 vs $2,450,021 vs $3,498,291; worst week -$65,925 vs -$93,021; give-back losers (>= 50 pts) 1 (-$1,605) vs 395 (-$1,924,600); full stops 2630 vs 2729.
@@ -27,16 +27,22 @@ Per book (v40b key set vs (a) as sent): book key | trades | net $ (a -> key) | u
 
 Replacement grid (ONE book code replaced inside the v40b mix; whole-session figures): income / max DD / worst week / give-back losers n.
 
-- NY-FIB MF1 (key *g75a30): g50a50: pending | g67a50: pending | g67a70: pending | g75a30*: $2,110,525 / -$175,821 / -$65,925 / 1 | g75a50: pending | g75a70: pending | tr50: pending | tr100: pending
-- NY-VALUE MF2 (key *g67a50): g50a50: pending | g67a50*: $2,110,525 / -$175,821 / -$65,925 / 1 | g67a70: pending | g75a30: pending | g75a50: pending | g75a70: pending | tr50: pending | tr100: pending
-- NY-NODE MF4 (key *g67a70): g50a50: pending | g67a50: pending | g67a70*: $2,110,525 / -$175,821 / -$65,925 / 1 | g75a30: pending | g75a50: pending | g75a70: pending | tr50: pending | tr100: pending
-- NY-OFI MF5 (key *tr50): g50a50: pending | g67a50: pending | g67a70: pending | g75a30: pending | g75a50: pending | g75a70: pending | tr50*: $2,110,525 / -$175,821 / -$65,925 / 1 | tr100: pending
+- NY-FIB MF1 (key *g75a30): g50a50: $1,593,931 / -$166,979 / -$78,376 / 72 | g67a50: $1,716,529 / -$125,696 / -$69,539 / 88 | g67a70: pending | g75a30*: $2,110,525 / -$175,821 / -$65,925 / 1 | g75a50: $2,228,619 / -$176,797 / -$93,396 / 76 | g75a70: $2,087,909 / -$148,779 / -$85,102 / 187 | tr50: $1,552,360 / -$155,906 / -$91,654 / 74 | tr100: $1,951,651 / -$142,979 / -$85,284 / 288
+- NY-VALUE MF2 (key *g67a50): g50a50: $2,105,797 / -$171,815 / -$68,620 / 1 | g67a50*: $2,110,525 / -$175,821 / -$65,925 / 1 | g67a70: $2,357,826 / -$145,046 / -$71,550 / 1 | g75a30: $2,114,041 / -$162,923 / -$78,340 / 1 | g75a50: $2,163,695 / -$194,132 / -$68,519 / 1 | g75a70: $2,197,834 / -$193,888 / -$78,713 / 1 | tr50: $2,254,293 / -$160,472 / -$65,013 / 1 | tr100: $2,237,434 / -$174,576 / -$61,921 / 102
+  -> best code for NY-VALUE: g67a70 (max DD -$145,046 vs key -$175,821; income $2,357,826 vs $2,110,525)
+- NY-NODE MF4 (key *g67a70): g50a50: $1,577,433 / -$239,397 / -$64,361 / 1 | g67a50: $1,638,070 / -$225,992 / -$78,948 / 1 | g67a70*: $2,110,525 / -$175,821 / -$65,925 / 1 | g75a30: $1,405,238 / -$206,927 / -$66,187 / 1 | g75a50: $1,522,795 / -$243,287 / -$80,363 / 1 | g75a70: $1,997,196 / -$187,885 / -$60,090 / 1 | tr50: $1,682,252 / -$175,759 / -$77,532 / 1 | tr100: $1,947,487 / -$199,383 / -$88,603 / 257
+  -> best code for NY-NODE: g67a70 (max DD -$175,821 vs key -$175,821; income $2,110,525 vs $2,110,525) = the v40b key itself (key does not hurt)
+- NY-OFI MF5 (key *tr50): g50a50: $2,085,651 / -$194,120 / -$71,865 / 1 | g67a50: $2,027,712 / -$178,804 / -$75,832 / 1 | g67a70: $1,988,239 / -$157,900 / -$71,537 / 1 | g75a30: $1,844,117 / -$181,698 / -$64,027 / 1 | g75a50: $2,048,027 / -$174,172 / -$74,012 / 1 | g75a70: $2,071,769 / -$151,528 / -$67,087 / 1 | tr50*: $2,110,525 / -$175,821 / -$65,925 / 1 | tr100: $2,038,475 / -$184,454 / -$69,426 / 126
+  -> best code for NY-OFI: g75a70 (max DD -$151,528 vs key -$175,821; income $2,071,769 vs $2,110,525)
 
 Loss-side keys for NY-FIB / NY-VALUE / NY-OFI (added to the NY v40b key set one at a time; base = key set max DD -$175,821, income $2,110,525):
 
-- NY-FIB MF1: sc50_10: pending | zh30: pending | cx60: pending
-- NY-VALUE MF2: zs30: pending | cx80: pending | sc50_10: pending
-- NY-OFI MF5: cx40: pending | cx60: pending | sc50_10: pending
+- NY-FIB MF1: sc50_10: $2,009,799 / -$147,652 / -$60,047 / full stops 2606 | zh30: $2,096,313 / -$170,766 / -$66,031 / full stops 2632 | cx60: $1,846,432 / -$208,075 / -$62,694 / full stops 2582
+  -> best loss key: sc50_10 (max DD -$147,652 vs -$175,821)
+- NY-VALUE MF2: zs30: $2,080,783 / -$146,767 / -$69,191 / full stops 2592 | cx80: $2,103,003 / -$171,044 / -$78,521 / full stops 2532 | sc50_10: $2,187,366 / -$157,758 / -$75,037 / full stops 2535
+  -> best loss key: zs30 (max DD -$146,767 vs -$175,821)
+- NY-OFI MF5: cx40: $2,084,960 / -$176,066 / -$66,524 / full stops 2502 | cx60: $2,070,689 / -$174,671 / -$65,047 / full stops 2490 | sc50_10: $1,939,583 / -$203,599 / -$59,139 / full stops 2491
+  -> best loss key: cx60 (max DD -$174,671 vs -$175,821)
 
 ## Asia
 
