@@ -1,4 +1,4 @@
-# SUNDAY V40C ROWS (W-SUNDAY-MX) 28 Nov 17:38Z
+# SUNDAY V40C ROWS (W-SUNDAY-MX) 28 Nov 17:43Z
 
 **BOTTOM LINE**
 - NY AM: v40c C max DD -$124,011 (as sent -$137,104, live -$200,647), income $2,338,192 ($2,450,021, $3,498,291), worst week -$70,496, give-back losers 395 -> 1, full stops 2729 -> 2763. With loss keys CL: max DD -$134,529, income $2,014,132, full stops 2452 (price of the loss keys: -$324,060 income, -$10,518 max DD).
@@ -74,7 +74,7 @@ Per book (chosen as sent -> v40c C -> v40c CL): book net / give-back losers / la
 | v40b best row | $646,945 | -$115,348 | -$58,882 | $15,832 | $225,393 / -$39,804 | $393,464 / -$39,804 | $156,526 | 73 / -$10,035 | $19,140 | 1402 / -$3,051,040 |
 | v40c C | $311,352 | -$105,731 | -$36,340 | $12,789 | $168,689 / -$44,056 | $208,394 / -$53,677 | $77,831 | 73 / -$10,035 | $16,880 | 1227 / -$2,474,160 |
 | v40c CL (+ loss keys) | $200,879 | -$83,481 | -$30,745 | $11,222 | $107,021 / -$83,481 | $95,993 / -$83,481 | -$68,958 | 75 / -$10,280 | $16,880 | 924 / -$1,319,230 |
-| pending |||||||||||
+| v40c ALT (CRUDE pl70k50, MF2 g67a70) | $470,831 | -$118,798 | -$67,635 | $15,740 | $240,579 / -$38,577 | $312,595 / -$41,797 | $143,778 | 73 / -$10,035 | $20,255 | 1351 / -$2,839,585 |
 
 Per book (chosen as sent -> v40c C -> v40c CL): book net / give-back losers / largest give-back / full stops
 
