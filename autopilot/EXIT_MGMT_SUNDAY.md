@@ -607,3 +607,37 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | LO-ZB MF3 | 120 | none (stop only) | 1,2 | gb=[0.5, 0.75] | none |
 
 <!-- V40G-KEYS-END -->
+
+<!-- FINAL-KEYS-BEGIN -->
+## SUNDAY BUILD KEYS FINAL (W-SUNDAY-MX; draft until 20:00Z Sunday)
+
+### NY AM FINAL = keep the build (v40c row C)   [set TL3_DX_NY_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
+
+### Asia FINAL = build + ONE re-entry at a new session extreme (session key)   [set TL3_DX_AS_R6_BUILD_ONE]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 6 | tr=[0.5, 1.0] + ONE re-entry rule {"mode": "one_new_extreme", "start": "18:00", "sesskey": true} | locks [[0.5, 10.0]]; zone {'dist': 50.0, 'act': 'Half'} |
+| AS-RSI MF2 | 60 | 60 | 6 | gb=[0.5, 0.67] + ONE re-entry rule {"mode": "one_new_extreme", "start": "18:00", "sesskey": true} | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 6 | tr=[0.5, 1.0] + ONE re-entry rule {"mode": "one_new_extreme", "start": "18:00", "sesskey": true} | zone {'dist': 20.0, 'act': 'Skip'} |
+
+### NY PM FINAL = keep the build (v40c row C)   [set TL3_DX_NP_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0}; zone {'dist': 10.0, 'act': 'Half'} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0}; zone {'dist': 30.0, 'act': 'Half'} |
+
+### London FINAL = NOT the build: CRUDE pl60k50, MF2 tr50, ZB g75a50 (best all-months max DD among rows that remove the give-backs)   [set TL3_DX_LO_R6_Cpl60k50_Mtr50_Zg75a50]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.6, 0.5] | none |
+| LO MF2 MF2 | 45 | none (stop only) | 1 | tr=[0.5, 0.5] | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | gb=[0.5, 0.75] | none |
+
+ONE re-entry rule, exact: see autopilot/SUNDAY_R6_BUILD.md section (B) and the vector autopilot/SUNDAY_R6_ONE_VECTOR.md.
+<!-- FINAL-KEYS-END -->
