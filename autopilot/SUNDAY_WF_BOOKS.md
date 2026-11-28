@@ -1,6 +1,7 @@
 # SUNDAY WF BOOKS (W-SUNDAY-MX) 28 Nov 18:14Z
 
 **ANSWER (per book)**
+- NY AM NY-FIB: UNSTABLE (A chose g75a30, B chose g75a50; best in both folds g67a50)
 - NY AM NY-VALUE: UNSTABLE (A chose tr50, B chose g75a50; best in both folds tr50)
 - NY AM NY-NODE: UNSTABLE (A chose g67a50, B chose g50a50; best in both folds g75a30)
 - NY AM NY-OFI: UNSTABLE (A chose tr50, B chose g50a50; best in both folds tr50)
@@ -31,7 +32,7 @@ Folds: A = 2023-04..2025-03 (24 months), B = 2025-04..2026-10 (18 months). Code 
 
 | book | chosen on A | scored on B (income / max DD vs ref; book g90 / g50, largest give-back, price) | chosen on B | scored on A | same code? | verdict | best in BOTH folds |
 |---|---|---|---|---|---|---|---|
-| NY AM NY-FIB | pending |||||||
+| NY AM NY-FIB | g75a30 | g75a30: $1,132,418 / -$175,821 vs $1,500,548 / -$137,104; g90 0, g50 0, gb $18,595, price -$74,690 | g75a50 | g75a50: $880,813 / -$176,797 vs $949,473 / -$133,001; g90 0, g50 0, gb $20,900, price -$29,872 | no | UNSTABLE | g67a50 |
 | NY AM NY-VALUE | tr50 | tr50: $1,135,513 / -$160,472 vs $1,500,548 / -$137,104; g90 0, g50 3, gb $10,695, price -$258,202 | g75a50 | g75a50: $1,027,986 / -$150,308 vs $949,473 / -$133,001; g90 0, g50 0, gb $10,665, price -$80,484 | no | UNSTABLE | tr50 |
 | NY AM NY-NODE | g67a50 | g67a50: $941,342 / -$132,522 vs $1,500,548 / -$137,104; g90 1, g50 3, gb $12,495, price -$191,585 | g50a50 | g50a50: $626,245 / -$239,397 vs $949,473 / -$133,001; g90 0, g50 5, gb $13,525, price -$347,457 | no | UNSTABLE | g75a30 |
 | NY AM NY-OFI | tr50 | tr50: $1,132,418 / -$175,821 vs $1,500,548 / -$137,104; g90 0, g50 1, gb $5,375, price -$28,731 | g50a50 | g50a50: $914,294 / -$169,856 vs $949,473 / -$133,001; g90 0, g50 0, gb $6,280, price $69,143 | no | UNSTABLE | tr50 |
