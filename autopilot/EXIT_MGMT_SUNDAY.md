@@ -274,3 +274,93 @@ Session layers: zones None; stack_caps {'tags': ['MF1', 'MF2', 'MF4', 'MF5'], 'p
 Session layers:  | BookLock/lin {'stackcut_share': None, 'bl': [None, 0.5, None], 'ntz_share': 1.0}
 
 <!-- BUILD-KEYS-END -->
+
+<!-- GB-KEYS-BEGIN -->
+## SUNDAY BUILD KEYS: GIVE-BACK ROWS (W-SUNDAY-MX; stop / target / lots / exit keys per book; nothing to interpret)
+Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x the old target distance (resting stop, ratchets, no target); tr [0.5, 1.0] = trail 1.0 x stop distance behind the best once best >= 0.5 x old target; reentry exit_level_or_15m = after a ratchet exit no same-direction re-entry until price trades back through the exit level or 15 minutes pass; peaklock [arm_R, 0.5] (GUARD) = once best >= arm_R x stop distance (= 70% of the target) the stop keeps 50% of the peak, target stays; LATE50 / LATE75 as in LATE_ENTRY_SPEC.md.
+
+### NY AM ALL   [set TL3_DX_NY_GB_ALL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.5, 0.75] | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
+
+### NY AM ALLSD   [set TL3_DX_NY_GB_ALLSD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] reentry=exit_level_or_15m | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.5, 0.75] reentry=exit_level_or_15m | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] reentry=exit_level_or_15m | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] reentry=exit_level_or_15m | none |
+
+### NY AM GUARD   [set TL3_DX_NY_GB_GUARD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | 120 | 6 | bracket + peaklock [0.7, 0.5] | none |
+| NY-VALUE MF2 | 60 | 60 | 6 | bracket + peaklock [0.7, 0.5] | none |
+| NY-NODE MF4 | 90 | 30 | 6 | bracket + peaklock [0.2333, 0.5] | none |
+| NY-OFI MF5 | 60 | 60 | 3 | bracket + peaklock [0.7, 0.5] | none |
+
+### Asia ALL   [set TL3_DX_AS_GB_ALL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | none (stop only) | 6 | tr=[0.5, 1.0] | none |
+| AS-RSI MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.75] | scratch {'d': 45, 's': 5} |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 6 | tr=[0.5, 1.0] | none |
+
+### Asia ALLSD   [set TL3_DX_AS_GB_ALLSD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | none (stop only) | 6 | tr=[0.5, 1.0] reentry=exit_level_or_15m | none |
+| AS-RSI MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.75] reentry=exit_level_or_15m | scratch {'d': 45, 's': 5} |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 6 | tr=[0.5, 1.0] reentry=exit_level_or_15m | none |
+
+### Asia GUARD   [set TL3_DX_AS_GB_GUARD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 6 | bracket + peaklock [1.4, 0.5] | none |
+| AS-RSI MF2 | 60 | 60 | 6 | bracket + peaklock [0.7, 0.5] | scratch {'d': 45, 's': 5} |
+| AS-VWAPBRK MF3 | 45 | 45 | 6 | bracket + peaklock [0.7, 0.5] | none |
+
+### NY PM ALL   [set TL3_DX_NP_GB_ALL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0} |
+
+### NY PM ALLSD   [set TL3_DX_NP_GB_ALLSD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] reentry=exit_level_or_15m | flat {'d': 96.0} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] reentry=exit_level_or_15m | flat {'d': 80.0} |
+
+### NY PM GUARD   [set TL3_DX_NP_GB_GUARD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | 120 | 3,6 | bracket + peaklock [0.7, 0.5] | flat {'d': 96.0} |
+| NP-YM MF3 | 80 | 40 | 3,6 | bracket + peaklock [0.35, 0.5] | flat {'d': 80.0} |
+
+### London ALL   [set TL3_DX_LO_GB_ALL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.7, 0.67] | none |
+| LO MF2 (1 lot) MF2 | 45 | 45 | 1 | bracket | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | gb=[0.5, 0.75] | none |
+
+### London ALLSD   [set TL3_DX_LO_GB_ALLSD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.7, 0.67] reentry=exit_level_or_15m | none |
+| LO MF2 (1 lot) MF2 | 45 | 45 | 1 | bracket | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | gb=[0.5, 0.75] reentry=exit_level_or_15m | none |
+
+### London GUARD   [set TL3_DX_LO_GB_GUARD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys left |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | 30 | 4,8 | bracket + peaklock [0.2333, 0.5] | none |
+| LO MF2 (1 lot) MF2 | 45 | 45 | 1 | bracket + peaklock [0.7, 0.5] | none |
+| LO-ZB MF3 | 120 | 60 | 1,2 | bracket + peaklock [0.35, 0.5] | none |
+
+<!-- GB-KEYS-END -->
