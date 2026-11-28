@@ -1,4 +1,4 @@
-# DESK_BEST_PER_BOOK (generated 2026-11-28 18:59Z by code/th_algo/ar_bestbook.py; order 1612Z; research only)
+# DESK_BEST_PER_BOOK (generated 2026-11-28 19:14Z by code/th_algo/ar_bestbook.py; order 1612Z; research only)
 
 HEADLINE FORM: per design, which books it HELPS and at what income price, which it HURTS, which it leaves alone. HELPS = max DD shallower OR worst week better, AND the largest single give-back smaller (income cost shown). HURTS = DD deeper AND worst week worse AND give-back not smaller. LEAVES ALONE = DD, worst week and income all within 2% of the reference. PARTIAL = some measures better, some worse. Floors 10/20/30% and the strict PASS stay in DESK_DESIGNS_COMPARED.md as columns for information. Reference: the book on its fixed bracket (alone-bare _A rows) or the live mix as run (in-mix _M rows of v0.7 and the landscape codes). Windows: Asia / London 2023-09..2026-10, NY AM / NY PM 2024-10..2026-10, Nov 2025 out. Designs appear when all window months of a book are DONE.
 
@@ -361,11 +361,12 @@ HEADLINE FORM: per design, which books it HELPS and at what income price, which 
 | HELPS | Asia MF2 (alone) | Asia MF2: DD -78,013 vs -92,225, worst week -20,249 vs -30,707, income 302,526 (-26%), largest give-back 13,964 vs 15,529, trades >50% give-back 246 vs 280, trades up >= 50 pts that closed at a loss 9 vs 15; FOLD A (to 2025-03) True, FOLD B (2025-04 on) True -> ACCEPTED |
 | PARTIAL | Asia MF3 (alone) | Asia MF3: DD -75,638 vs -103,232, worst week -35,990 vs -39,659, income 441,388 (-31%), largest give-back 17,039 vs 12,119, trades >50% give-back 864 vs 1011, trades up >= 50 pts that closed at a loss 0 vs 2; FOLD A (to 2025-03) True, FOLD B (2025-04 on) False -> fold-unstable (A only) |
 
-**E1 continuation re-entry after a ratchet stop-out in profit helps 1 of 7 books: Asia MF2 (income -31%); partial 5 (NY AM MF1, NY AM MF2, NY AM MF4, NY AM MF5, Asia MF1); leaves alone 0; hurts 1 (Asia MF3)**
+**E1 continuation re-entry after a ratchet stop-out in profit helps 2 of 8 books: Asia MF2 (income -31%), NY PM MF3 (income +12%); partial 5 (NY AM MF1, NY AM MF2, NY AM MF4, NY AM MF5, Asia MF1); leaves alone 0; hurts 1 (Asia MF3)**
 
 | class | book | detail |
 |---|---|---|
 | HELPS | Asia MF2 (alone) | Asia MF2: DD -90,790 vs -92,225, worst week -26,596 vs -30,707, income 281,509 (-31%), largest give-back 13,269 vs 15,529, trades >50% give-back 309 vs 280, trades up >= 50 pts that closed at a loss 1 vs 15; FOLD A (to 2025-03) True, FOLD B (2025-04 on) True -> ACCEPTED |
+| HELPS | NY PM MF3 (in mix) | NY PM MF3: DD -113,143 vs -134,363, worst week -39,824 vs -44,139, income 738,957 (+12%), largest give-back 13,899 vs 14,494, trades >50% give-back 340 vs 215, trades up >= 50 pts that closed at a loss 1 vs 0; FOLD A (to 2025-03) True, FOLD B (2025-04 on) True -> ACCEPTED |
 | PARTIAL | NY AM MF1 (alone) | NY AM MF1: DD -193,496 vs -158,282, worst week -74,324 vs -81,412, income 748,971 (-41%), largest give-back 98,349 vs 29,179, trades >50% give-back 676 vs 543, trades up >= 50 pts that closed at a loss 67 vs 167; FOLD A (to 2025-03) False, FOLD B (2025-04 on) False -> neither |
 | PARTIAL | NY AM MF2 (alone) | NY AM MF2: DD -234,573 vs -263,422, worst week -71,010 vs -59,825, income -64,798 (-138%), largest give-back 42,274 vs 15,369, trades >50% give-back 1168 vs 629, trades up >= 50 pts that closed at a loss 9 vs 58; FOLD A (to 2025-03) False, FOLD B (2025-04 on) False -> neither |
 | PARTIAL | NY AM MF4 (alone) | NY AM MF4: DD -149,612 vs -199,315, worst week -91,802 vs -73,124, income 442,888 (+2%), largest give-back 39,134 vs 16,454, trades >50% give-back 1261 vs 549, trades up >= 50 pts that closed at a loss 10 vs 0; FOLD A (to 2025-03) False, FOLD B (2025-04 on) False -> neither |
@@ -712,5 +713,5 @@ ACCEPTANCE RULE (round-2 order, all designs from round 1): a design is accepted 
 
 JOINT ROWS TO BUILD (exact engine, live mix with these books switched to their best design at once; ask W-SUNDAY-MX / W-DYNH): NY AM MF1: TL3_DX_NY_MF1_DK22MAIN_A; NY AM MF2: TL3_DX_NY_MF2_DK20_A; NY AM MF4: TL3_DX_NY_MF4_DK20_A; NY AM MF5: TL3_DX_NY_MF5_DKRW1_A; Asia MF1: TL3_DX_AS_MF1_DKRK3_A; Asia MF2: TL3_DX_AS_MF2_D2_A; Asia MF3: TL3_DX_AS_MF3_DKRPB_A; London MF1: TL3_DX_LO_MF1_DK4REF_A; London MF3: TL3_DX_LO_MF3_DK3MAIN_A; NY PM MF2: TL3_DX_NP_MF2_DK3MAIN_A; NY PM MF3: TL3_DX_NP_MF3_DK20_A
 
-## 4. WALK-FORWARD on per-book picks (trailing 12 months, applied to the next quarter, chained): see autopilot/DESK_JUDGE_BEST_PER_BOOK.md (rule: shallowest trailing max DD among designs whose trailing income >= 50% of the bracket, bracket always eligible; IN-SAMPLE vs WALKED-FORWARD labelled there).
+## 4. WALK-FORWARD on per-book picks (85% rule, base = the build key per book: see the page): see autopilot/DESK_JUDGE_BEST_PER_BOOK.md (rule: shallowest trailing max DD among designs whose trailing income >= 50% of the bracket, bracket always eligible; IN-SAMPLE vs WALKED-FORWARD labelled there).
 

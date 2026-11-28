@@ -1,221 +1,275 @@
-# DESK_JUDGE (generated 2026-11-28 18:59Z by code/th_algo/ar_judge.py; order 1418Z; research only)
+# DESK_JUDGE_BEST_PER_BOOK (generated 2026-11-28 19:14Z by code/th_algo/ar_judge.py, REWRITTEN per order 1849Z; research only)
 
-LABELS: sections marked IN-SAMPLE choose with the whole window and then score on the same window (optimistic, fitting visible). Sections marked WALKED-FORWARD choose each book's design at every quarter start from the TRAILING 12 MONTHS ONLY and apply it to the next quarter; only that table can be used to decide what goes live. Rule (fixed before looking, same at floors 10 / 20 / 30%): among eligible designs whose income over the evaluation period is >= (1 - floor) x the bracket, take the shallowest max DD; the book's own bracket (fix_A) is always eligible, so with nothing clearing the floor the bracket is picked. Eligible designs = alone-bare _A rows of the registered designs (code/th_algo/desk_designs.json) that have every window month DONE for that book; designs with only in-mix _M rows (v0.7 sun_pl70k50, landscape codes) are NOT eligible here (no _A rows). Mix = live mix + sum over books of (chosen design - the book's own bracket), reference = live mix as run, same days. Windows: Asia / London 2023-09..2026-10, NY AM / NY PM 2024-10..2026-10, Nov 2025 out.
+th_algo/ar_judge.py (order 1849Z, REWRITTEN): the walk-forward JUDGE per BOOK on top of the BUILD's give-back keys.
+BASE per book = the build's key for that book (SUNDAY_V40C_ROWS.md row C): NY AM FIB g75a30, VALUE g67a70, NODE g67a70, OFI g75a70; NY PM ZN g75a50, YM g67a70; London ZB tr50; Asia VWAPBRK tr100. Base series = the book on its bracket (fix_A) + (single-key set TL3_DX_<S>_<MF>_ls_<code>_M minus the live mix) = the book's key increment. Where no single-key set exists (London CRUDE: bracket with live keys; Asia NR7 tr100_kt and RSI g67a50_kt: _kt sets not built as single rows) the BASE is the book on its BRACKET (fix_A) and the page says so.
+The manager designs (alone-bare _A rows) ran ON THE BRACKET, not on top of the key: they are compared AGAINST the key base (income vs the base, max DD, worst week, largest give-back vs the base), not stacked on it; stacked rows (R6_ sets) join when they exist.
 
-# Asia: window 202309-202610 (37 months); eligible designs: B2 exhaustion take DKB2, C1 halve-and-hold DKC1, C2 adverse-speed cut DKC2, D2 scale-in entry D2, E1 continuation re-entry after a ratchet stop-out in profit E1, E2 no same-direction re-entry 15 min after a full stop E2, F2 volatility regime F2, R1 K2 loss side + ratchet, target ceiling DKRK2_L0, R1 K2 loss side + ratchet, target ceiling; round-1 change 56 DKRK2, R1 K3 loss side + v0.7 guard DKRK3_L0, R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3, R1 K4 loss side + v0.12 DKRK4_L0, R1 K4 loss side + v0.12; round-1 change 58 DKRK4, R1 PA v0.4 part A alone; round-1 change 50 DKRPA, R1 PB v0.4 part B alone; round-1 change 51 DKRPB, R1 PC v0.4 part C alone; round-1 change 52 DKRPC, R1 PD v0.4 part D alone; round-1 change 53 DKRPD, R1 PE v0.3 loss side alone; round-1 change 54 DKRPE, R1 W3 v0.7 guard at 50% keeping 50%; round-1 change 45 DKRW3, R1 W4 v0.7 guard at 70% keeping two thirds; round-1 change 46 DKRW4, R1 W7 v0.14 first segment = first third of session; round-1 change 49 DKRW7, v0.10 DK10, v0.11 DK11, v0.12 DK12, v0.13 DK13, v0.14 DK14, v0.16 DK16, v0.17 DK17, v0.18 DK18, v0.3 DK3MAIN, v0.4 ratchet-only DK4MAIN, v0.4-ceiling DK4REF, v0.6 ratchet + ABORT DK6, v0.7 bracket + near-target guard DK7, v0.9 DK9; walkable quarters (trailing 12 months with >= 9 window months): 10 of 14 quarters (2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
+RULE: eligible = design keeps >= X% of THAT BOOK's base income over the trailing window (X = 85 headline, 90 and 75 also shown); pick = shallowest trailing max DD among the eligible designs and the base, tie-break smallest largest-give-back; the base is always eligible (so a book keeps its key unless a design is smoother at >= X% of the income).
+WALK-FORWARD (a) trailing 12 months -> next quarter, chained; (b) trailing 6 months -> next month, chained. In-sample whole-window pick shown and labelled. Session mix = live mix + sum over books of (chosen - bracket), reference = the BUILD mix = live + sum of (base - bracket) on the same days (a post-hoc additive sum; the exact build mix is in SUNDAY_V40C_ROWS.md).
 
-## Asia: per-book whole-window table, IN-SAMPLE (each eligible design alone vs the book's own bracket)
+Designs eligible: FOLD-ACCEPTED designs only (helps in fold A to 2025-03 AND fold B 2025-04 on).
 
-| book | design | income (vs bracket) | max DD managed / bracket | worst week managed / bracket | floors 10 / 20 / 30% |
+The previous rule (shallowest DD among designs keeping >= 50% of income vs the bare bracket) is retired; its page is superseded (code kept as ar_judge_v1_50pct.py).
+
+# NY AM: window 202410-202610 (24 months); BASE per book: MF1 = key g75a30 (single-key set); MF2 = key g67a70 (single-key set); MF4 = key g67a70 (single-key set); MF5 = key g75a70 (single-key set)
+
+## NY AM, keep >= 85% of the book's base income, WALKED-FORWARD 12m->quarter (6 quarters walked, 202507-202610 (15 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | key g75a30 (single-key set) | R1 PA v0.4 part A alone DKRPA x2, v0.10 DK10 x1, v0.12 DK12 x1, v0.18 DK18 x1, v0.18b DK18B x1 | 509,690 (-47%) | -158,913 / -127,894 | -50,126 / -60,555 | no / no / no |
+| MF2 | key g67a70 (single-key set) | v0.20 DK20 x3, C2 adverse-speed cut DKC2 x1, v0.14 DK14 x1, R1 K4 loss side + v0.12 DKRK4_L0 x1 | -83,989 (-30%) | -222,335 / -253,019 | -55,928 / -80,391 | no / no / no |
+| MF4 | key g67a70 (single-key set) | v0.20 DK20 x2, BASE x1, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x1, C2 adverse-speed cut DKC2 x1, D2 scale-in entry D2 x1 | 41,781 (-78%) | -245,658 / -235,109 | -41,859 / -67,508 | no (smooth) / no (smooth) / no (smooth) |
+| MF5 | key g75a70 (single-key set) | v0.4-ceiling DK4REF x2, R1 W2 v0.12 arm at 2 units DKRW2 x2, BASE x1, R1 W1 v0.12 arm at 0.5 unit DKRW1 x1 | 87,464 (-58%) | -92,968 / -120,551 | -38,249 / -50,444 | no / no / no |
+
+**NY AM mix walked vs the BUILD mix (same days)**: income 984,568 / 1,726,899 (-43%), max DD -182,155 / -156,331, worst week -58,391 / -106,414, weekly st.dev. 45,547 / 52,101; units where the walked mix is smoother 1, DD no deeper 0, income no lower 1, of 6.
+
+## NY AM, keep >= 85% of the book's base income, WALKED-FORWARD 6m->month (19 months walked, 202503-202610 (19 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | key g75a30 (single-key set) | R1 PA v0.4 part A alone DKRPA x7, R1 K4 loss side + v0.12 DKRK4 x4, v0.18 DK18 x4, v0.3 DK3MAIN x1, v0.18b DK18B x1, v0.10 DK10 x1, BASE x1 | 942,270 (-14%) | -135,596 / -127,894 | -51,543 / -65,594 | no / no / no |
+| MF2 | key g67a70 (single-key set) | v0.20 DK20 x6, C2 adverse-speed cut DKC2 x5, D2 scale-in entry D2 x2, R1 K4 loss side + v0.12 DKRK4_L0 x2, v0.3 DK3MAIN x1, v0.14 DK14 x1, R1 K4 loss side + v0.12 DKRK4 x1, C1 halve-and-hold DKC1 x1 | -41,602 (-131%) | -183,996 / -271,110 | -47,163 / -80,391 | no / no / no |
+| MF4 | key g67a70 (single-key set) | BASE x7, D2 scale-in entry D2 x4, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x3, E2 no same-direction re-entry 15 min aft E2 x2, C2 adverse-speed cut DKC2 x1, R1 K4 loss side + v0.12 DKRK4 x1, R1 PE v0.3 loss side alone DKRPE x1 | 250,629 (-19%) | -137,220 / -235,109 | -38,016 / -67,508 | no (smooth) / YES / YES |
+| MF5 | key g75a70 (single-key set) | R1 W1 v0.12 arm at 0.5 unit DKRW1 x6, v0.4-ceiling DK4REF x4, BASE x4, R1 W2 v0.12 arm at 2 units DKRW2 x2, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x1, v0.7 bracket + near-target guard DK7 x1, R1 K3 loss side + v0.7 guard DKRK3 x1 | 254,548 (+5%) | -88,117 / -120,551 | -32,824 / -50,444 | no / no / no |
+
+**NY AM mix walked vs the BUILD mix (same days)**: income 2,024,071 / 2,245,883 (-10%), max DD -161,620 / -156,331, worst week -55,924 / -106,414, weekly st.dev. 42,867 / 48,973; units where the walked mix is smoother 8, DD no deeper 6, income no lower 8, of 19.
+
+## NY AM, keep >= 90% of the book's base income, WALKED-FORWARD 12m->quarter (6 quarters walked, 202507-202610 (15 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | key g75a30 (single-key set) | R1 PA v0.4 part A alone DKRPA x2, v0.10 DK10 x1, v0.12 DK12 x1, v0.18 DK18 x1, v0.18b DK18B x1 | 509,690 (-47%) | -158,913 / -127,894 | -50,126 / -60,555 | no / no / no |
+| MF2 | key g67a70 (single-key set) | v0.20 DK20 x3, C2 adverse-speed cut DKC2 x1, v0.14 DK14 x1, R1 K4 loss side + v0.12 DKRK4_L0 x1 | -83,989 (-30%) | -222,335 / -253,019 | -55,928 / -80,391 | no / no / no |
+| MF4 | key g67a70 (single-key set) | v0.20 DK20 x2, BASE x1, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x1, C2 adverse-speed cut DKC2 x1, D2 scale-in entry D2 x1 | 41,781 (-78%) | -245,658 / -235,109 | -41,859 / -67,508 | no (smooth) / no (smooth) / no (smooth) |
+| MF5 | key g75a70 (single-key set) | v0.4-ceiling DK4REF x2, BASE x2, R1 W2 v0.12 arm at 2 units DKRW2 x1, R1 W1 v0.12 arm at 0.5 unit DKRW1 x1 | 95,876 (-54%) | -101,398 / -120,551 | -50,444 / -50,444 | no / no / no |
+
+**NY AM mix walked vs the BUILD mix (same days)**: income 992,979 / 1,726,899 (-42%), max DD -182,155 / -156,331, worst week -58,880 / -106,414, weekly st.dev. 45,830 / 52,101; units where the walked mix is smoother 1, DD no deeper 0, income no lower 1, of 6.
+
+## NY AM, keep >= 90% of the book's base income, WALKED-FORWARD 6m->month (19 months walked, 202503-202610 (19 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | key g75a30 (single-key set) | R1 PA v0.4 part A alone DKRPA x6, R1 K4 loss side + v0.12 DKRK4 x4, v0.18 DK18 x4, v0.12 DK12 x2, v0.18b DK18B x1, v0.10 DK10 x1, BASE x1 | 893,841 (-18%) | -135,596 / -127,894 | -48,613 / -65,594 | no / no / no |
+| MF2 | key g67a70 (single-key set) | v0.20 DK20 x7, C2 adverse-speed cut DKC2 x5, R1 K4 loss side + v0.12 DKRK4_L0 x2, D2 scale-in entry D2 x1, v0.3 DK3MAIN x1, v0.14 DK14 x1, R1 K4 loss side + v0.12 DKRK4 x1, C1 halve-and-hold DKC1 x1 | -37,757 (-109%) | -183,996 / -271,110 | -47,163 / -80,391 | no / no / no |
+| MF4 | key g67a70 (single-key set) | BASE x7, D2 scale-in entry D2 x4, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x3, E2 no same-direction re-entry 15 min aft E2 x2, C2 adverse-speed cut DKC2 x1, R1 K4 loss side + v0.12 DKRK4 x1, R1 PE v0.3 loss side alone DKRPE x1 | 250,629 (-19%) | -137,220 / -235,109 | -38,016 / -67,508 | no (smooth) / YES / YES |
+| MF5 | key g75a70 (single-key set) | R1 W1 v0.12 arm at 0.5 unit DKRW1 x6, BASE x4, v0.4-ceiling DK4REF x3, R1 W2 v0.12 arm at 2 units DKRW2 x2, R1 W7 v0.14 first segment = first third  DKRW7 x1, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x1, v0.7 bracket + near-target guard DK7 x1, R1 K3 loss side + v0.7 guard DKRK3 x1 | 231,697 (-5%) | -88,117 / -120,551 | -32,824 / -50,444 | no / no / no |
+
+**NY AM mix walked vs the BUILD mix (same days)**: income 1,956,636 / 2,245,883 (-13%), max DD -161,620 / -156,331, worst week -55,924 / -106,414, weekly st.dev. 41,009 / 48,973; units where the walked mix is smoother 9, DD no deeper 7, income no lower 8, of 19.
+
+## NY AM, keep >= 75% of the book's base income, WALKED-FORWARD 12m->quarter (6 quarters walked, 202507-202610 (15 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | key g75a30 (single-key set) | R1 PA v0.4 part A alone DKRPA x2, v0.10 DK10 x1, v0.12 DK12 x1, v0.18 DK18 x1, v0.18b DK18B x1 | 509,690 (-47%) | -158,913 / -127,894 | -50,126 / -60,555 | no / no / no |
+| MF2 | key g67a70 (single-key set) | v0.20 DK20 x3, C2 adverse-speed cut DKC2 x1, v0.14 DK14 x1, R1 K4 loss side + v0.12 DKRK4_L0 x1 | -83,989 (-30%) | -222,335 / -253,019 | -55,928 / -80,391 | no / no / no |
+| MF4 | key g67a70 (single-key set) | v0.20 DK20 x2, C2 adverse-speed cut DKC2 x2, BASE x1, D2 scale-in entry D2 x1 | 67,691 (-65%) | -219,748 / -235,109 | -41,859 / -67,508 | no (smooth) / no (smooth) / no (smooth) |
+| MF5 | key g75a70 (single-key set) | v0.4-ceiling DK4REF x2, R1 W1 v0.12 arm at 0.5 unit DKRW1 x2, v0.12 DK12 x1, R1 W2 v0.12 arm at 2 units DKRW2 x1 | 68,008 (-68%) | -100,634 / -120,551 | -38,249 / -50,444 | no / no / no |
+
+**NY AM mix walked vs the BUILD mix (same days)**: income 991,022 / 1,726,899 (-43%), max DD -133,740 / -156,331, worst week -48,061 / -106,414, weekly st.dev. 44,023 / 52,101; units where the walked mix is smoother 1, DD no deeper 1, income no lower 2, of 6.
+
+## NY AM, keep >= 75% of the book's base income, WALKED-FORWARD 6m->month (19 months walked, 202503-202610 (19 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | key g75a30 (single-key set) | R1 PA v0.4 part A alone DKRPA x7, R1 K4 loss side + v0.12 DKRK4 x4, v0.18 DK18 x4, v0.10 DK10 x2, v0.3 DK3MAIN x1, BASE x1 | 950,791 (-13%) | -135,596 / -127,894 | -51,543 / -65,594 | no / no / no |
+| MF2 | key g67a70 (single-key set) | C2 adverse-speed cut DKC2 x5, v0.20 DK20 x5, D2 scale-in entry D2 x2, C1 halve-and-hold DKC1 x2, R1 K4 loss side + v0.12 DKRK4_L0 x2, v0.3 DK3MAIN x1, v0.14 DK14 x1, R1 K4 loss side + v0.12 DKRK4 x1 | -38,519 (-113%) | -180,913 / -271,110 | -47,163 / -80,391 | no / no / no |
+| MF4 | key g67a70 (single-key set) | BASE x7, D2 scale-in entry D2 x4, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x3, E2 no same-direction re-entry 15 min aft E2 x2, C2 adverse-speed cut DKC2 x1, R1 K4 loss side + v0.12 DKRK4 x1, C1 halve-and-hold DKC1 x1 | 242,119 (-22%) | -137,220 / -235,109 | -38,016 / -67,508 | no (smooth) / no (smooth) / YES |
+| MF5 | key g75a70 (single-key set) | R1 W1 v0.12 arm at 0.5 unit DKRW1 x7, BASE x4, v0.4-ceiling DK4REF x3, R1 W2 v0.12 arm at 2 units DKRW2 x2, R1 W3 v0.7 guard at 50% keeping 50% DKRW3 x1, R1 W4 v0.7 guard at 70% keeping two thir DKRW4 x1, v0.7 bracket + near-target guard DK7 x1 | 235,190 (-3%) | -88,117 / -120,551 | -32,824 / -50,444 | no / no / no |
+
+**NY AM mix walked vs the BUILD mix (same days)**: income 2,007,806 / 2,245,883 (-11%), max DD -161,620 / -156,331, worst week -60,581 / -106,414, weekly st.dev. 43,277 / 48,973; units where the walked mix is smoother 8, DD no deeper 5, income no lower 8, of 19.
+
+IN-SAMPLE (whole window, 85%) pick per book, labelled in-sample: MF1: v0.18 DK18; MF2: v0.20 DK20; MF4: v0.20 DK20; MF5: v0.19 DK19
+
+# Asia: window 202309-202610 (37 months); BASE per book: MF1 = BRACKET (no single-key set: build key not built as a single-book row); MF2 = BRACKET (no single-key set: build key not built as a single-book row); MF3 = key tr100 (single-key set)
+
+## Asia, keep >= 85% of the book's base income, WALKED-FORWARD 12m->quarter (10 quarters walked, 202407-202610 (27 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: build key not built as a single- | BASE x9, v0.3 DK3MAIN x1 | 722,339 (-4%) | -101,818 / -111,441 | -51,433 / -50,206 | YES / YES / YES |
+| MF2 | BRACKET (no single-key set: build key not built as a single- | BASE x4, v0.9 DK9 x3, B2 exhaustion take DKB2 x2, C1 halve-and-hold DKC1 x1 | 256,196 (-30%) | -145,837 / -92,225 | -30,707 / -30,707 | no / no / no |
+| MF3 | key tr100 (single-key set) | BASE x6, R1 PB v0.4 part B alone DKRPB x2, F2 volatility regime F2 x1, v0.17 DK17 x1 | 595,303 (-16%) | -110,350 / -94,598 | -51,694 / -49,322 | no / no / no |
+
+**Asia mix walked vs the BUILD mix (same days)**: income 637,080 / 893,556 (-29%), max DD -99,157 / -63,287, worst week -59,905 / -39,372, weekly st.dev. 22,546 / 22,437; units where the walked mix is smoother 5, DD no deeper 4, income no lower 3, of 10.
+
+## Asia, keep >= 85% of the book's base income, WALKED-FORWARD 6m->month (32 months walked, 202402-202610 (32 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: build key not built as a single- | BASE x23, v0.3 DK3MAIN x4, C1 halve-and-hold DKC1 x2, R1 K2 loss side + ratchet, target ceilin DKRK2 x1, v0.11 DK11 x1, R1 PA v0.4 part A alone DKRPA x1 | 550,200 (-29%) | -136,451 / -111,441 | -50,206 / -50,206 | no (smooth) / no (smooth) / YES |
+| MF2 | BRACKET (no single-key set: build key not built as a single- | v0.9 DK9 x17, D2 scale-in entry D2 x5, BASE x3, B2 exhaustion take DKB2 x2, R1 K2 loss side + ratchet, target ceilin DKRK2 x2, R1 K3 loss side + v0.7 guard DKRK3 x1, v0.4-ceiling DK4REF x1, R1 W7 v0.14 first segment = first third  DKRW7 x1 | 258,810 (-38%) | -146,923 / -92,225 | -25,749 / -30,707 | no / no / no |
+| MF3 | key tr100 (single-key set) | BASE x10, E2 no same-direction re-entry 15 min aft E2 x6, R1 PB v0.4 part B alone DKRPB x5, v0.11 DK11 x4, C1 halve-and-hold DKC1 x2, R1 PD v0.4 part D alone DKRPD x2, F2 volatility regime F2 x1, v0.13 DK13 x1, v0.18 DK18 x1 | 565,093 (-25%) | -116,135 / -94,598 | -51,694 / -49,322 | no / no / no |
+
+**Asia mix walked vs the BUILD mix (same days)**: income 419,689 / 988,380 (-58%), max DD -156,670 / -63,287, worst week -59,905 / -39,372, weekly st.dev. 20,309 / 21,211; units where the walked mix is smoother 10, DD no deeper 15, income no lower 8, of 32.
+
+## Asia, keep >= 90% of the book's base income, WALKED-FORWARD 12m->quarter (10 quarters walked, 202407-202610 (27 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: build key not built as a single- | BASE x10 | 755,426 (+0%) | -111,441 / -111,441 | -50,206 / -50,206 | YES / YES / YES |
+| MF2 | BRACKET (no single-key set: build key not built as a single- | BASE x4, v0.9 DK9 x3, B2 exhaustion take DKB2 x2, C1 halve-and-hold DKC1 x1 | 256,196 (-30%) | -145,837 / -92,225 | -30,707 / -30,707 | no / no / no |
+| MF3 | key tr100 (single-key set) | BASE x7, F2 volatility regime F2 x1, R1 PB v0.4 part B alone DKRPB x1, v0.17 DK17 x1 | 613,618 (-14%) | -110,350 / -94,598 | -49,322 / -49,322 | no (smooth) / YES / YES |
+
+**Asia mix walked vs the BUILD mix (same days)**: income 688,482 / 893,556 (-23%), max DD -82,042 / -63,287, worst week -37,127 / -39,372, weekly st.dev. 21,373 / 22,437; units where the walked mix is smoother 7, DD no deeper 5, income no lower 6, of 10.
+
+## Asia, keep >= 90% of the book's base income, WALKED-FORWARD 6m->month (32 months walked, 202402-202610 (32 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: build key not built as a single- | BASE x25, v0.3 DK3MAIN x3, C1 halve-and-hold DKC1 x2, R1 K2 loss side + ratchet, target ceilin DKRK2 x1, R1 PA v0.4 part A alone DKRPA x1 | 617,455 (-20%) | -136,451 / -111,441 | -50,206 / -50,206 | no (smooth) / YES / YES |
+| MF2 | BRACKET (no single-key set: build key not built as a single- | v0.9 DK9 x18, BASE x4, D2 scale-in entry D2 x4, B2 exhaustion take DKB2 x2, R1 K2 loss side + ratchet, target ceilin DKRK2 x2, v0.7 bracket + near-target guard DK7 x1, v0.4-ceiling DK4REF x1 | 237,513 (-43%) | -157,988 / -92,225 | -25,749 / -30,707 | no / no / no |
+| MF3 | key tr100 (single-key set) | BASE x14, E2 no same-direction re-entry 15 min aft E2 x6, R1 PB v0.4 part B alone DKRPB x5, v0.11 DK11 x3, C1 halve-and-hold DKC1 x2, v0.17 DK17 x1, R1 PD v0.4 part D alone DKRPD x1 | 617,024 (-18%) | -84,154 / -94,598 | -51,694 / -49,322 | no (smooth) / YES / YES |
+
+**Asia mix walked vs the BUILD mix (same days)**: income 517,579 / 988,380 (-48%), max DD -162,751 / -63,287, worst week -59,905 / -39,372, weekly st.dev. 21,880 / 21,211; units where the walked mix is smoother 12, DD no deeper 15, income no lower 10, of 32.
+
+## Asia, keep >= 75% of the book's base income, WALKED-FORWARD 12m->quarter (10 quarters walked, 202407-202610 (27 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: build key not built as a single- | BASE x8, v0.3 DK3MAIN x2 | 616,535 (-18%) | -101,818 / -111,441 | -51,433 / -50,206 | no (smooth) / YES / YES |
+| MF2 | BRACKET (no single-key set: build key not built as a single- | v0.9 DK9 x3, BASE x3, D2 scale-in entry D2 x2, B2 exhaustion take DKB2 x2 | 223,714 (-39%) | -153,950 / -92,225 | -30,707 / -30,707 | no / no / no |
+| MF3 | key tr100 (single-key set) | BASE x4, R1 PC v0.4 part C alone DKRPC x2, C1 halve-and-hold DKC1 x1, R1 PB v0.4 part B alone DKRPB x1, v0.17 DK17 x1, E2 no same-direction re-entry 15 min aft E2 x1 | 536,351 (-25%) | -97,004 / -94,598 | -51,694 / -49,322 | no / no / no |
+
+**Asia mix walked vs the BUILD mix (same days)**: income 439,841 / 893,556 (-51%), max DD -116,446 / -63,287, worst week -59,905 / -39,372, weekly st.dev. 23,019 / 22,437; units where the walked mix is smoother 2, DD no deeper 2, income no lower 1, of 10.
+
+## Asia, keep >= 75% of the book's base income, WALKED-FORWARD 6m->month (32 months walked, 202402-202610 (32 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: build key not built as a single- | BASE x19, v0.3 DK3MAIN x5, C1 halve-and-hold DKC1 x4, R1 K3 loss side + v0.7 guard DKRK3 x1, R1 K2 loss side + ratchet, target ceilin DKRK2 x1, v0.11 DK11 x1, R1 PB v0.4 part B alone DKRPB x1 | 513,577 (-33%) | -101,818 / -111,441 | -51,433 / -50,206 | no (smooth) / no (smooth) / no (smooth) |
+| MF2 | BRACKET (no single-key set: build key not built as a single- | v0.9 DK9 x16, D2 scale-in entry D2 x6, BASE x3, R1 K2 loss side + ratchet, target ceilin DKRK2 x2, B2 exhaustion take DKB2 x2, R1 K3 loss side + v0.7 guard DKRK3 x1, v0.12 DK12 x1, R1 W7 v0.14 first segment = first third  DKRW7 x1 | 191,030 (-54%) | -148,514 / -92,225 | -25,749 / -30,707 | no / no / no |
+| MF3 | key tr100 (single-key set) | BASE x9, E2 no same-direction re-entry 15 min aft E2 x6, R1 PB v0.4 part B alone DKRPB x5, v0.11 DK11 x4, F2 volatility regime F2 x2, C1 halve-and-hold DKC1 x2, v0.18 DK18 x2, R1 PE v0.3 loss side alone DKRPE x1, R1 PD v0.4 part D alone DKRPD x1 | 478,570 (-37%) | -118,318 / -94,598 | -51,694 / -49,322 | no / no / no |
+
+**Asia mix walked vs the BUILD mix (same days)**: income 228,763 / 988,380 (-77%), max DD -219,023 / -63,287, worst week -59,905 / -39,372, weekly st.dev. 19,653 / 21,211; units where the walked mix is smoother 9, DD no deeper 16, income no lower 6, of 32.
+
+IN-SAMPLE (whole window, 85%) pick per book, labelled in-sample: MF1: BASE; MF2: BASE; MF3: BASE
+
+# London: window 202309-202610 (37 months); BASE per book: MF1 = BRACKET (no single-key set: London CRUDE live keys LK/TK sit on the bracket); MF3 = key tr50 (single-key set)
+
+## London, keep >= 85% of the book's base income, WALKED-FORWARD 12m->quarter (10 quarters walked, 202407-202610 (27 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: London CRUDE live keys LK/TK sit | v0.4-ceiling DK4REF x5, BASE x3, v0.14 DK14 x2 | 259,534 (-15%) | -132,757 / -107,192 | -52,798 / -52,798 | no / no / no |
+| MF3 | key tr50 (single-key set) | BASE x5, v0.3 DK3MAIN x5 | 7,866 (-88%) | -105,021 / -119,732 | -29,509 / -29,509 | no (smooth) / no (smooth) / no (smooth) |
+
+**London mix walked vs the BUILD mix (same days)**: income 409,990 / 513,913 (-20%), max DD -206,397 / -174,548, worst week -74,705 / -73,689, weekly st.dev. 24,447 / 24,067; units where the walked mix is smoother 1, DD no deeper 5, income no lower 4, of 10.
+
+## London, keep >= 85% of the book's base income, WALKED-FORWARD 6m->month (32 months walked, 202402-202610 (32 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: London CRUDE live keys LK/TK sit | v0.4-ceiling DK4REF x11, BASE x10, v0.3 DK3MAIN x8, v0.14 DK14 x2, v0.12 DK12 x1 | 291,705 (-23%) | -117,141 / -107,192 | -52,798 / -52,798 | no / no / no |
+| MF3 | key tr50 (single-key set) | BASE x18, v0.3 DK3MAIN x14 | 16,464 (-73%) | -108,597 / -119,732 | -29,509 / -29,509 | no (smooth) / no (smooth) / no (smooth) |
+
+**London mix walked vs the BUILD mix (same days)**: income 472,949 / 606,408 (-22%), max DD -192,186 / -174,548, worst week -73,689 / -73,689, weekly st.dev. 21,661 / 22,732; units where the walked mix is smoother 20, DD no deeper 24, income no lower 18, of 32.
+
+## London, keep >= 90% of the book's base income, WALKED-FORWARD 12m->quarter (10 quarters walked, 202407-202610 (27 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: London CRUDE live keys LK/TK sit | v0.4-ceiling DK4REF x5, BASE x3, v0.14 DK14 x2 | 259,534 (-15%) | -132,757 / -107,192 | -52,798 / -52,798 | no / no / no |
+| MF3 | key tr50 (single-key set) | BASE x5, v0.3 DK3MAIN x5 | 7,866 (-88%) | -105,021 / -119,732 | -29,509 / -29,509 | no (smooth) / no (smooth) / no (smooth) |
+
+**London mix walked vs the BUILD mix (same days)**: income 409,990 / 513,913 (-20%), max DD -206,397 / -174,548, worst week -74,705 / -73,689, weekly st.dev. 24,447 / 24,067; units where the walked mix is smoother 1, DD no deeper 5, income no lower 4, of 10.
+
+## London, keep >= 90% of the book's base income, WALKED-FORWARD 6m->month (32 months walked, 202402-202610 (32 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: London CRUDE live keys LK/TK sit | BASE x13, v0.4-ceiling DK4REF x9, v0.3 DK3MAIN x6, v0.14 DK14 x3, v0.12 DK12 x1 | 281,347 (-26%) | -142,324 / -107,192 | -52,798 / -52,798 | no / no / no |
+| MF3 | key tr50 (single-key set) | BASE x18, v0.3 DK3MAIN x14 | 16,464 (-73%) | -108,597 / -119,732 | -29,509 / -29,509 | no (smooth) / no (smooth) / no (smooth) |
+
+**London mix walked vs the BUILD mix (same days)**: income 462,592 / 606,408 (-24%), max DD -211,458 / -174,548, worst week -73,689 / -73,689, weekly st.dev. 21,954 / 22,732; units where the walked mix is smoother 20, DD no deeper 22, income no lower 18, of 32.
+
+## London, keep >= 75% of the book's base income, WALKED-FORWARD 12m->quarter (10 quarters walked, 202407-202610 (27 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: London CRUDE live keys LK/TK sit | BASE x3, v0.14 DK14 x2, v0.3 DK3MAIN x2, v0.4-ceiling DK4REF x2, v0.12 DK12 x1 | 159,638 (-48%) | -243,059 / -107,192 | -52,798 / -52,798 | no / no / no |
+| MF3 | key tr50 (single-key set) | BASE x5, v0.3 DK3MAIN x5 | 7,866 (-88%) | -105,021 / -119,732 | -29,509 / -29,509 | no (smooth) / no (smooth) / no (smooth) |
+
+**London mix walked vs the BUILD mix (same days)**: income 310,094 / 513,913 (-40%), max DD -279,533 / -174,548, worst week -90,030 / -73,689, weekly st.dev. 24,945 / 24,067; units where the walked mix is smoother 2, DD no deeper 4, income no lower 3, of 10.
+
+## London, keep >= 75% of the book's base income, WALKED-FORWARD 6m->month (32 months walked, 202402-202610 (32 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF1 | BRACKET (no single-key set: London CRUDE live keys LK/TK sit | v0.4-ceiling DK4REF x10, BASE x9, v0.3 DK3MAIN x9, v0.14 DK14 x3, v0.7 bracket + near-target guard DK7 x1 | 289,046 (-24%) | -115,596 / -107,192 | -52,798 / -52,798 | no / no / no |
+| MF3 | key tr50 (single-key set) | BASE x18, v0.3 DK3MAIN x14 | 16,464 (-73%) | -108,597 / -119,732 | -29,509 / -29,509 | no (smooth) / no (smooth) / no (smooth) |
+
+**London mix walked vs the BUILD mix (same days)**: income 470,291 / 606,408 (-22%), max DD -187,484 / -174,548, worst week -68,986 / -73,689, weekly st.dev. 21,600 / 22,732; units where the walked mix is smoother 19, DD no deeper 23, income no lower 18, of 32.
+
+IN-SAMPLE (whole window, 85%) pick per book, labelled in-sample: MF1: v0.4-ceiling DK4REF; MF3: BASE
+
+# NY PM: window 202410-202610 (24 months); BASE per book: MF2 = key g75a50 (single-key set); MF3 = key g67a70 (single-key set)
+
+## NY PM, keep >= 85% of the book's base income, WALKED-FORWARD 12m->quarter (6 quarters walked, 202507-202610 (15 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF2 | key g75a50 (single-key set) | v0.4-ceiling DK4REF x2, v0.2.2 DK22MAIN x2, v0.5 bank half, run half DK5 x1, v0.19 DK19 x1 | 86,985 (-13%) | -96,947 / -155,460 | -41,926 / -45,601 | no (smooth) / YES / YES |
+| MF3 | key g67a70 (single-key set) | v0.7 bracket + near-target guard DK7 x2, v0.4-ceiling DK4REF x2, v0.20 DK20 x2 | 180,351 (+10%) | -67,280 / -76,633 | -27,293 / -25,278 | no / no / no |
+
+**NY PM mix walked vs the BUILD mix (same days)**: income 380,360 / 376,160 (+1%), max DD -65,910 / -70,867, worst week -58,230 / -47,044, weekly st.dev. 22,046 / 18,567; units where the walked mix is smoother 0, DD no deeper 1, income no lower 3, of 6.
+
+## NY PM, keep >= 85% of the book's base income, WALKED-FORWARD 6m->month (19 months walked, 202503-202610 (19 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF2 | key g75a50 (single-key set) | v0.20 DK20 x6, BASE x4, v0.5 bank half, run half DK5 x4, v0.4-ceiling DK4REF x3, v0.2.2 DK22MAIN x1, v0.19 DK19 x1 | 17,957 (-75%) | -172,189 / -155,460 | -41,926 / -45,601 | no (smooth) / no (smooth) / no (smooth) |
+| MF3 | key g67a70 (single-key set) | v0.4-ceiling DK4REF x8, v0.3 DK3MAIN x5, v0.20 DK20 x5, BASE x1 | 241,278 (-23%) | -72,893 / -76,633 | -29,739 / -29,132 | no / no / no |
+
+**NY PM mix walked vs the BUILD mix (same days)**: income 452,279 / 576,809 (-22%), max DD -127,537 / -70,867, worst week -86,294 / -47,044, weekly st.dev. 22,442 / 19,686; units where the walked mix is smoother 6, DD no deeper 10, income no lower 9, of 19.
+
+## NY PM, keep >= 90% of the book's base income, WALKED-FORWARD 12m->quarter (6 quarters walked, 202507-202610 (15 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF2 | key g75a50 (single-key set) | v0.4-ceiling DK4REF x2, v0.2.2 DK22MAIN x2, v0.5 bank half, run half DK5 x1, v0.19 DK19 x1 | 86,985 (-13%) | -96,947 / -155,460 | -41,926 / -45,601 | no (smooth) / YES / YES |
+| MF3 | key g67a70 (single-key set) | v0.7 bracket + near-target guard DK7 x2, v0.4-ceiling DK4REF x2, v0.20 DK20 x2 | 180,351 (+10%) | -67,280 / -76,633 | -27,293 / -25,278 | no / no / no |
+
+**NY PM mix walked vs the BUILD mix (same days)**: income 380,360 / 376,160 (+1%), max DD -65,910 / -70,867, worst week -58,230 / -47,044, weekly st.dev. 22,046 / 18,567; units where the walked mix is smoother 0, DD no deeper 1, income no lower 3, of 6.
+
+## NY PM, keep >= 90% of the book's base income, WALKED-FORWARD 6m->month (19 months walked, 202503-202610 (19 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF2 | key g75a50 (single-key set) | v0.20 DK20 x6, BASE x4, v0.5 bank half, run half DK5 x4, v0.4-ceiling DK4REF x3, v0.2.2 DK22MAIN x1, v0.19 DK19 x1 | 17,957 (-75%) | -172,189 / -155,460 | -41,926 / -45,601 | no (smooth) / no (smooth) / no (smooth) |
+| MF3 | key g67a70 (single-key set) | v0.4-ceiling DK4REF x8, v0.3 DK3MAIN x5, v0.20 DK20 x5, BASE x1 | 241,278 (-23%) | -72,893 / -76,633 | -29,739 / -29,132 | no / no / no |
+
+**NY PM mix walked vs the BUILD mix (same days)**: income 452,279 / 576,809 (-22%), max DD -127,537 / -70,867, worst week -86,294 / -47,044, weekly st.dev. 22,442 / 19,686; units where the walked mix is smoother 6, DD no deeper 10, income no lower 9, of 19.
+
+## NY PM, keep >= 75% of the book's base income, WALKED-FORWARD 12m->quarter (6 quarters walked, 202507-202610 (15 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF2 | key g75a50 (single-key set) | v0.5 bank half, run half DK5 x2, v0.2.2 DK22MAIN x2, v0.4-ceiling DK4REF x1, v0.20 DK20 x1 | 63,827 (-36%) | -102,503 / -155,460 | -41,926 / -45,601 | no (smooth) / no (smooth) / no (smooth) |
+| MF3 | key g67a70 (single-key set) | v0.7 bracket + near-target guard DK7 x2, v0.4-ceiling DK4REF x2, v0.20 DK20 x2 | 180,351 (+10%) | -67,280 / -76,633 | -27,293 / -25,278 | no / no / no |
+
+**NY PM mix walked vs the BUILD mix (same days)**: income 357,202 / 376,160 (-5%), max DD -65,910 / -70,867, worst week -60,135 / -47,044, weekly st.dev. 22,089 / 18,567; units where the walked mix is smoother 0, DD no deeper 1, income no lower 3, of 6.
+
+## NY PM, keep >= 75% of the book's base income, WALKED-FORWARD 6m->month (19 months walked, 202503-202610 (19 months))
+
+| book | base | picks (how often) | walked income vs base | max DD walked / base | worst week walked / base | floors vs base 10/20/30 |
+|---|---|---|---|---|---|---|
+| MF2 | key g75a50 (single-key set) | v0.20 DK20 x6, v0.5 bank half, run half DK5 x4, BASE x3, v0.4-ceiling DK4REF x3, v0.19 DK19 x2, v0.2.2 DK22MAIN x1 | 35,443 (-51%) | -164,393 / -155,460 | -41,926 / -45,601 | no (smooth) / no (smooth) / no (smooth) |
+| MF3 | key g67a70 (single-key set) | v0.20 DK20 x7, v0.4-ceiling DK4REF x6, v0.3 DK3MAIN x5, BASE x1 | 227,604 (-27%) | -72,893 / -76,633 | -29,739 / -29,132 | no / no / no |
+
+**NY PM mix walked vs the BUILD mix (same days)**: income 456,092 / 576,809 (-21%), max DD -141,386 / -70,867, worst week -86,294 / -47,044, weekly st.dev. 22,314 / 19,686; units where the walked mix is smoother 6, DD no deeper 10, income no lower 9, of 19.
+
+IN-SAMPLE (whole window, 85%) pick per book, labelled in-sample: MF2: v0.5 bank half, run half DK5; MF3: v0.4-ceiling DK4REF
+
+## SUMMARY (walked mix vs build mix; 85% level)
+
+| session | mode | walked / build income | max DD walked / build | worst week | units |
 |---|---|---|---|---|---|
-| MF1 | v0.3 DK3MAIN | 460,151 (-48%) | -101,818 / -111,441 | -51,433 / -50,206 | no / no / no |
-| MF1 | v0.4-ceiling DK4REF | 83,415 (-91%) | -106,582 / -111,441 | -33,340 / -50,206 | no (smooth) / no (smooth) / no (smooth) |
-| MF1 | v0.7 bracket + near-target guard DK7 | 340,241 (-61%) | -90,967 / -111,441 | -41,917 / -50,206 | no / no / no |
-| MF1 | v0.11 DK11 | 328,268 (-63%) | -115,176 / -111,441 | -47,153 / -50,206 | no / no / no |
-| MF1 | v0.12 DK12 | 96,445 (-89%) | -107,382 / -111,441 | -38,073 / -50,206 | no / no / no |
-| MF1 | v0.13 DK13 | 484,406 (-45%) | -109,591 / -111,441 | -47,153 / -50,206 | no / no / no |
-| MF1 | C1 halve-and-hold DKC1 | 350,073 (-60%) | -99,403 / -111,441 | -36,433 / -50,206 | no / no / no |
-| MF1 | v0.17 DK17 | 436,731 (-51%) | -91,980 / -111,441 | -39,472 / -50,206 | no / no / no |
-| MF1 | v0.18 DK18 | 399,945 (-55%) | -112,861 / -111,441 | -47,153 / -50,206 | no / no / no |
-| MF1 | R1 W3 v0.7 guard at 50% keeping 50%; round-1 change 45 DKRW3 | 341,369 (-61%) | -94,117 / -111,441 | -39,321 / -50,206 | no / no / no |
-| MF1 | R1 W4 v0.7 guard at 70% keeping two thirds; round-1 change 46 DKRW4 | 247,560 (-72%) | -119,253 / -111,441 | -42,877 / -50,206 | no / no / no |
-| MF1 | R1 PA v0.4 part A alone; round-1 change 50 DKRPA | 357,762 (-59%) | -93,286 / -111,441 | -32,163 / -50,206 | no / no / no |
-| MF1 | R1 PB v0.4 part B alone; round-1 change 51 DKRPB | 148,550 (-83%) | -132,997 / -111,441 | -36,280 / -50,206 | no / no / no |
-| MF1 | R1 PC v0.4 part C alone; round-1 change 52 DKRPC | 138,610 (-84%) | -89,605 / -111,441 | -30,501 / -50,206 | no / no / no |
-| MF1 | R1 PD v0.4 part D alone; round-1 change 53 DKRPD | 519,699 (-41%) | -109,591 / -111,441 | -47,153 / -50,206 | no / no / no |
-| MF1 | R1 PE v0.3 loss side alone; round-1 change 54 DKRPE | 465,233 (-47%) | -101,818 / -111,441 | -51,433 / -50,206 | no / no / no |
-| MF1 | R1 K2 loss side + ratchet, target ceiling; round-1 change 56 DKRK2 | 48,160 (-95%) | -113,063 / -111,441 | -32,720 / -50,206 | no / no / no |
-| MF1 | R1 K2 loss side + ratchet, target ceiling DKRK2_L0 | 46,041 (-95%) | -112,623 / -111,441 | -32,720 / -50,206 | no / no / no |
-| MF1 | R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3 | 297,637 (-66%) | -84,022 / -111,441 | -37,992 / -50,206 | no / no / no |
-| MF1 | R1 K3 loss side + v0.7 guard DKRK3_L0 | 268,009 (-70%) | -94,325 / -111,441 | -37,992 / -50,206 | no / no / no |
-| MF1 | R1 K4 loss side + v0.12; round-1 change 58 DKRK4 | 106,523 (-88%) | -116,416 / -111,441 | -36,793 / -50,206 | no (smooth) / no (smooth) / no (smooth) |
-| MF1 | R1 K4 loss side + v0.12 DKRK4_L0 | 127,404 (-86%) | -103,343 / -111,441 | -36,793 / -50,206 | no / no / no |
-| MF2 | v0.4 ratchet-only DK4MAIN | 237,506 (-42%) | -95,808 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | v0.4-ceiling DK4REF | 281,152 (-31%) | -83,578 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | v0.6 ratchet + ABORT DK6 | 234,166 (-43%) | -95,808 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | v0.7 bracket + near-target guard DK7 | 236,523 (-42%) | -122,965 / -92,225 | -30,404 / -30,707 | no / no / no |
-| MF2 | v0.9 DK9 | 316,749 (-23%) | -122,840 / -92,225 | -27,333 / -30,707 | no / no / no |
-| MF2 | v0.10 DK10 | 247,083 (-40%) | -88,777 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | v0.12 DK12 | 100,295 (-76%) | -125,644 / -92,225 | -26,493 / -30,707 | no / no / no |
-| MF2 | v0.14 DK14 | 274,267 (-33%) | -80,671 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | B2 exhaustion take DKB2 | 207,658 (-49%) | -97,244 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | C1 halve-and-hold DKC1 | 256,672 (-37%) | -86,390 / -92,225 | -24,349 / -30,707 | no / no / no |
-| MF2 | D2 scale-in entry D2 | 302,526 (-26%) | -78,013 / -92,225 | -20,249 / -30,707 | no / no / no |
-| MF2 | E1 continuation re-entry after a ratchet stop-out in profit E1 | 281,509 (-31%) | -90,790 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | v0.16 DK16 | 238,306 (-42%) | -102,260 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | R1 W7 v0.14 first segment = first third of session; round-1 change 49 DKRW7 | 301,702 (-26%) | -90,931 / -92,225 | -26,596 / -30,707 | no / no / no |
-| MF2 | R1 K2 loss side + ratchet, target ceiling; round-1 change 56 DKRK2 | 227,574 (-44%) | -81,741 / -92,225 | -22,054 / -30,707 | no / no / no |
-| MF2 | R1 K2 loss side + ratchet, target ceiling DKRK2_L0 | 232,117 (-43%) | -82,194 / -92,225 | -22,690 / -30,707 | no / no / no |
-| MF2 | R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3 | 202,676 (-51%) | -105,108 / -92,225 | -29,889 / -30,707 | no / no / no |
-| MF2 | R1 K3 loss side + v0.7 guard DKRK3_L0 | 208,988 (-49%) | -102,111 / -92,225 | -29,889 / -30,707 | no / no / no |
-| MF2 | R1 K4 loss side + v0.12; round-1 change 58 DKRK4 | 59,505 (-85%) | -122,731 / -92,225 | -23,708 / -30,707 | no / no / no |
-| MF2 | R1 K4 loss side + v0.12 DKRK4_L0 | 65,967 (-84%) | -125,625 / -92,225 | -23,708 / -30,707 | no / no / no |
-| MF3 | v0.3 DK3MAIN | 332,919 (-48%) | -115,728 / -103,232 | -37,207 / -39,659 | no / no / no |
-| MF3 | v0.4-ceiling DK4REF | 400,477 (-37%) | -101,338 / -103,232 | -48,974 / -39,659 | no / no / no |
-| MF3 | v0.7 bracket + near-target guard DK7 | 476,015 (-25%) | -94,930 / -103,232 | -46,561 / -39,659 | no / no / no |
-| MF3 | v0.11 DK11 | 672,362 (+6%) | -77,426 / -103,232 | -35,657 / -39,659 | no / no / no |
-| MF3 | v0.13 DK13 | 648,634 (+2%) | -89,611 / -103,232 | -36,171 / -39,659 | no / no / no |
-| MF3 | C1 halve-and-hold DKC1 | 427,065 (-33%) | -72,399 / -103,232 | -28,446 / -39,659 | no / no / no |
-| MF3 | C2 adverse-speed cut DKC2 | 423,171 (-33%) | -99,171 / -103,232 | -40,869 / -39,659 | no / no / no |
-| MF3 | E2 no same-direction re-entry 15 min after a full stop E2 | 656,027 (+3%) | -108,328 / -103,232 | -32,985 / -39,659 | no / no / no |
-| MF3 | F2 volatility regime F2 | 616,829 (-3%) | -91,608 / -103,232 | -55,780 / -39,659 | no / no / no |
-| MF3 | v0.17 DK17 | 572,604 (-10%) | -80,255 / -103,232 | -37,442 / -39,659 | no / no / no |
-| MF3 | v0.18 DK18 | 575,574 (-9%) | -88,154 / -103,232 | -36,171 / -39,659 | no / no / no |
-| MF3 | R1 PA v0.4 part A alone; round-1 change 50 DKRPA | 457,480 (-28%) | -72,208 / -103,232 | -49,530 / -39,659 | no / no / no |
-| MF3 | R1 PB v0.4 part B alone; round-1 change 51 DKRPB | 454,832 (-28%) | -70,763 / -103,232 | -51,694 / -39,659 | no / no / no |
-| MF3 | R1 PC v0.4 part C alone; round-1 change 52 DKRPC | 416,698 (-34%) | -85,924 / -103,232 | -50,054 / -39,659 | no / no / no |
-| MF3 | R1 PD v0.4 part D alone; round-1 change 53 DKRPD | 636,790 (+0%) | -94,018 / -103,232 | -42,983 / -39,659 | no / no / no |
-| MF3 | R1 PE v0.3 loss side alone; round-1 change 54 DKRPE | 440,478 (-31%) | -103,399 / -103,232 | -33,392 / -39,659 | no / no / no |
-| MF3 | R1 K2 loss side + ratchet, target ceiling; round-1 change 56 DKRK2 | 262,334 (-59%) | -89,812 / -103,232 | -37,573 / -39,659 | no / no / no |
-| MF3 | R1 K2 loss side + ratchet, target ceiling DKRK2_L0 | 229,008 (-64%) | -84,522 / -103,232 | -50,752 / -39,659 | no / no / no |
-| MF3 | R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3 | 287,769 (-55%) | -120,643 / -103,232 | -33,936 / -39,659 | no / no / no |
-
-## Asia, floor 50%: WALKED-FORWARD session mix (trailing-12-month picks) vs live mix as run, on the 10 walked quarters (202407-202610 (27 months))
-
-| view | income managed / live (change) | max DD managed / live | worst week managed / live | weekly st.dev. managed / live | largest single give-back (picked designs / bracket books) | quarters better: smoother / shallower DD / more income (of 10) | floors 10 / 20 / 30% |
-|---|---|---|---|---|---|---|---|
-| **WALKED-FORWARD** | -133,478 / 728,364 (-118%) | -269,693 / -67,941 | -59,905 / -37,409 | 21,628 / 21,253 | 15,529 / 15,529 | 1 / 1 / 1 | no / no / no |
-| IN-SAMPLE best-per-book (same days) | 127,669 / 728,364 (-82%) | -215,504 / -67,941 | -62,545 / -37,409 | 24,272 / 21,253 | not computed | not computed | no / no / no |
-
-Picks per book (walked, quarters picked): MF1: BRACKET x3, R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3 x2, R1 PA v0.4 part A alone; round-1 change 50 DKRPA x2, R1 PD v0.4 part D alone; round-1 change 53 DKRPD x1, C1 halve-and-hold DKC1 x1, v0.17 DK17 x1; MF2: v0.9 DK9 x3, D2 scale-in entry D2 x3, B2 exhaustion take DKB2 x2, BRACKET x2; MF3: C1 halve-and-hold DKC1 x6, R1 PC v0.4 part C alone; round-1 change 52 DKRPC x2, R1 PE v0.3 loss side alone; round-1 change 54 DKRPE x1, R1 PB v0.4 part B alone; round-1 change 51 DKRPB x1
-IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: D2 scale-in entry D2, MF3: R1 PB v0.4 part B alone; round-1 change 51 DKRPB
-
-# NY AM: window 202410-202610 (24 months); eligible designs: A2 structure stop at entry DKA2, C1 halve-and-hold DKC1, C2 adverse-speed cut DKC2, D2 scale-in entry D2, E2 no same-direction re-entry 15 min after a full stop E2, R1 K2 loss side + ratchet, target ceiling DKRK2_L0, R1 K2 loss side + ratchet, target ceiling; round-1 change 56 DKRK2, R1 K3 loss side + v0.7 guard DKRK3_L0, R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3, R1 K4 loss side + v0.12 DKRK4_L0, R1 K4 loss side + v0.12; round-1 change 58 DKRK4, R1 PA v0.4 part A alone; round-1 change 50 DKRPA, R1 PB v0.4 part B alone; round-1 change 51 DKRPB, R1 PC v0.4 part C alone; round-1 change 52 DKRPC, R1 PD v0.4 part D alone; round-1 change 53 DKRPD, R1 PE v0.3 loss side alone; round-1 change 54 DKRPE, R1 W1 v0.12 arm at 0.5 unit; round-1 change 43 DKRW1, R1 W2 v0.12 arm at 2 units; round-1 change 44 DKRW2, R1 W3 v0.7 guard at 50% keeping 50%; round-1 change 45 DKRW3, R1 W4 v0.7 guard at 70% keeping two thirds; round-1 change 46 DKRW4, R1 W7 v0.14 first segment = first third of session; round-1 change 49 DKRW7, v0.10 DK10, v0.12 DK12, v0.14 DK14, v0.17 DK17, v0.18 DK18, v0.18b DK18B, v0.19 DK19, v0.2.2 DK22MAIN, v0.20 DK20, v0.3 DK3MAIN, v0.4-ceiling DK4REF, v0.7 bracket + near-target guard DK7; walkable quarters (trailing 12 months with >= 9 window months): 6 of 9 quarters (2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
-
-## NY AM: per-book whole-window table, IN-SAMPLE (each eligible design alone vs the book's own bracket)
-
-| book | design | income (vs bracket) | max DD managed / bracket | worst week managed / bracket | floors 10 / 20 / 30% |
-|---|---|---|---|---|---|
-| MF1 | v0.2.2 DK22MAIN | 622,071 (-51%) | -113,982 / -158,282 | -46,763 / -81,412 | no (smooth) / no (smooth) / no (smooth) |
-| MF1 | v0.3 DK3MAIN | 758,672 (-40%) | -136,263 / -158,282 | -64,062 / -81,412 | no / no / no |
-| MF1 | v0.10 DK10 | 1,182,449 (-6%) | -150,937 / -158,282 | -50,126 / -81,412 | YES / YES / YES |
-| MF1 | v0.12 DK12 | 945,582 (-25%) | -156,817 / -158,282 | -67,899 / -81,412 | no / no / no |
-| MF1 | C1 halve-and-hold DKC1 | 960,088 (-24%) | -120,375 / -158,282 | -71,261 / -81,412 | no / no / no |
-| MF1 | v0.17 DK17 | 1,317,345 (+4%) | -134,650 / -158,282 | -58,461 / -81,412 | no / no / no |
-| MF1 | v0.18 DK18 | 1,170,382 (-7%) | -127,403 / -158,282 | -70,306 / -81,412 | no / no / no |
-| MF1 | v0.18b DK18B | 1,125,961 (-11%) | -127,403 / -158,282 | -70,306 / -81,412 | no / no / no |
-| MF1 | v0.19 DK19 | 1,126,171 (-11%) | -161,015 / -158,282 | -58,461 / -81,412 | no / no / no |
-| MF1 | v0.20 DK20 | 1,202,249 (-5%) | -131,148 / -158,282 | -70,306 / -81,412 | no / no / no |
-| MF1 | R1 PA v0.4 part A alone; round-1 change 50 DKRPA | 1,177,698 (-7%) | -133,937 / -158,282 | -71,445 / -81,412 | no / no / no |
-| MF1 | R1 PC v0.4 part C alone; round-1 change 52 DKRPC | 938,067 (-26%) | -138,165 / -158,282 | -78,219 / -81,412 | no / no / no |
-| MF1 | R1 PD v0.4 part D alone; round-1 change 53 DKRPD | 1,258,948 (-0%) | -128,787 / -158,282 | -70,347 / -81,412 | no / no / no |
-| MF1 | R1 PE v0.3 loss side alone; round-1 change 54 DKRPE | 684,281 (-46%) | -152,221 / -158,282 | -70,636 / -81,412 | no / no / no |
-| MF1 | R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3 | 416,822 (-67%) | -208,032 / -158,282 | -63,061 / -81,412 | no / no / no |
-| MF1 | R1 K3 loss side + v0.7 guard DKRK3_L0 | 408,338 (-68%) | -208,032 / -158,282 | -63,061 / -81,412 | no / no / no |
-| MF1 | R1 K4 loss side + v0.12; round-1 change 58 DKRK4 | 404,601 (-68%) | -212,698 / -158,282 | -60,797 / -81,412 | no / no / no |
-| MF1 | R1 K4 loss side + v0.12 DKRK4_L0 | 454,212 (-64%) | -220,422 / -158,282 | -75,081 / -81,412 | no / no / no |
-| MF2 | v0.3 DK3MAIN | 6,153 (-96%) | -252,359 / -263,422 | -49,914 / -59,825 | no / no / no |
-| MF2 | v0.14 DK14 | -131,579 (-177%) | -212,851 / -263,422 | -62,712 / -59,825 | no / no / no |
-| MF2 | C1 halve-and-hold DKC1 | -16,895 (-110%) | -258,133 / -263,422 | -44,045 / -59,825 | no / no / no |
-| MF2 | C2 adverse-speed cut DKC2 | 74,254 (-56%) | -168,932 / -263,422 | -35,857 / -59,825 | no / no / no |
-| MF2 | D2 scale-in entry D2 | 161,969 (-5%) | -226,468 / -263,422 | -56,404 / -59,825 | no / no / no |
-| MF2 | v0.20 DK20 | 255,079 (+50%) | -151,863 / -263,422 | -55,928 / -59,825 | no / no / no |
-| MF2 | R1 PE v0.3 loss side alone; round-1 change 54 DKRPE | 85,889 (-49%) | -244,204 / -263,422 | -50,559 / -59,825 | no / no / no |
-| MF2 | R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3 | -7,052 (-104%) | -291,639 / -263,422 | -55,582 / -59,825 | no / no / no |
-| MF2 | R1 K3 loss side + v0.7 guard DKRK3_L0 | -17,529 (-110%) | -301,657 / -263,422 | -55,582 / -59,825 | no / no / no |
-| MF2 | R1 K4 loss side + v0.12; round-1 change 58 DKRK4 | 56,989 (-66%) | -171,770 / -263,422 | -47,163 / -59,825 | no / no / no |
-| MF2 | R1 K4 loss side + v0.12 DKRK4_L0 | 58,363 (-66%) | -188,759 / -263,422 | -54,156 / -59,825 | no / no / no |
-| MF4 | v0.3 DK3MAIN | 204,524 (-53%) | -202,867 / -199,315 | -62,974 / -73,124 | no / no / no |
-| MF4 | v0.12 DK12 | 472,623 (+9%) | -158,060 / -199,315 | -64,940 / -73,124 | no / no / no |
-| MF4 | C1 halve-and-hold DKC1 | 211,854 (-51%) | -233,913 / -199,315 | -61,507 / -73,124 | no / no / no |
-| MF4 | C2 adverse-speed cut DKC2 | 255,516 (-41%) | -189,562 / -199,315 | -46,372 / -73,124 | no / no / no |
-| MF4 | D2 scale-in entry D2 | 305,175 (-29%) | -108,214 / -199,315 | -56,694 / -73,124 | no (smooth) / no (smooth) / YES |
-| MF4 | E2 no same-direction re-entry 15 min after a full stop E2 | 519,310 (+20%) | -130,437 / -199,315 | -73,124 / -73,124 | no / no / no |
-| MF4 | v0.17 DK17 | 374,812 (-13%) | -192,333 / -199,315 | -65,315 / -73,124 | no / no / no |
-| MF4 | v0.18 DK18 | 406,356 (-6%) | -193,341 / -199,315 | -70,645 / -73,124 | no / no / no |
-| MF4 | v0.18b DK18B | 408,961 (-6%) | -193,341 / -199,315 | -70,645 / -73,124 | no / no / no |
-| MF4 | v0.20 DK20 | 535,245 (+24%) | -100,175 / -199,315 | -64,297 / -73,124 | no / no / no |
-| MF4 | R1 W1 v0.12 arm at 0.5 unit; round-1 change 43 DKRW1 | 313,585 (-28%) | -186,999 / -199,315 | -65,837 / -73,124 | no / no / no |
-| MF4 | R1 W2 v0.12 arm at 2 units; round-1 change 44 DKRW2 | 408,961 (-6%) | -193,341 / -199,315 | -70,645 / -73,124 | no / no / no |
-| MF4 | R1 W4 v0.7 guard at 70% keeping two thirds; round-1 change 46 DKRW4 | 497,554 (+15%) | -122,852 / -199,315 | -61,697 / -73,124 | no / no / no |
-| MF4 | R1 PA v0.4 part A alone; round-1 change 50 DKRPA | 408,961 (-6%) | -193,341 / -199,315 | -70,645 / -73,124 | no / no / no |
-| MF4 | R1 PB v0.4 part B alone; round-1 change 51 DKRPB | 408,961 (-6%) | -193,341 / -199,315 | -70,645 / -73,124 | no / no / no |
-| MF4 | R1 PC v0.4 part C alone; round-1 change 52 DKRPC | 408,961 (-6%) | -193,341 / -199,315 | -70,645 / -73,124 | no / no / no |
-| MF4 | R1 PE v0.3 loss side alone; round-1 change 54 DKRPE | 284,715 (-34%) | -206,233 / -199,315 | -62,974 / -73,124 | no / no / no |
-| MF4 | R1 K2 loss side + ratchet, target ceiling; round-1 change 56 DKRK2 | 190,659 (-56%) | -189,430 / -199,315 | -62,974 / -73,124 | no / no / no |
-| MF4 | R1 K2 loss side + ratchet, target ceiling DKRK2_L0 | 139,185 (-68%) | -209,954 / -199,315 | -62,974 / -73,124 | no / no / no |
-| MF4 | R1 K4 loss side + v0.12; round-1 change 58 DKRK4 | 299,487 (-31%) | -197,832 / -199,315 | -65,052 / -73,124 | no / no / no |
-| MF4 | R1 K4 loss side + v0.12 DKRK4_L0 | 221,892 (-49%) | -239,348 / -199,315 | -65,052 / -73,124 | no / no / no |
-| MF5 | v0.4-ceiling DK4REF | 218,871 (-15%) | -143,969 / -103,673 | -41,523 / -50,861 | no / no / no |
-| MF5 | v0.7 bracket + near-target guard DK7 | 297,756 (+16%) | -102,212 / -103,673 | -47,174 / -50,861 | no / no / no |
-| MF5 | v0.12 DK12 | 219,390 (-14%) | -79,320 / -103,673 | -32,824 / -50,861 | no / no / no |
-| MF5 | v0.14 DK14 | 234,251 (-9%) | -99,209 / -103,673 | -39,106 / -50,861 | no / no / no |
-| MF5 | A2 structure stop at entry DKA2 | 176,239 (-31%) | -122,389 / -103,673 | -32,380 / -50,861 | no / no / no |
-| MF5 | C1 halve-and-hold DKC1 | 123,218 (-52%) | -105,707 / -103,673 | -38,556 / -50,861 | no / no / no |
-| MF5 | D2 scale-in entry D2 | 209,007 (-18%) | -87,054 / -103,673 | -43,832 / -50,861 | no / no / no |
-| MF5 | E2 no same-direction re-entry 15 min after a full stop E2 | 59,018 (-77%) | -93,410 / -103,673 | -53,981 / -50,861 | no / no / no |
-| MF5 | v0.18 DK18 | 244,687 (-4%) | -97,138 / -103,673 | -48,456 / -50,861 | no / no / no |
-| MF5 | v0.18b DK18B | 239,271 (-7%) | -100,328 / -103,673 | -50,861 / -50,861 | no / no / no |
-| MF5 | v0.19 DK19 | 306,491 (+20%) | -80,463 / -103,673 | -37,671 / -50,861 | no / no / no |
-| MF5 | v0.20 DK20 | 182,590 (-29%) | -56,894 / -103,673 | -28,556 / -50,861 | no (smooth) / no (smooth) / YES |
-| MF5 | R1 W1 v0.12 arm at 0.5 unit; round-1 change 43 DKRW1 | 211,252 (-18%) | -56,763 / -103,673 | -32,824 / -50,861 | no / no / no |
-| MF5 | R1 W2 v0.12 arm at 2 units; round-1 change 44 DKRW2 | 280,012 (+9%) | -92,968 / -103,673 | -38,249 / -50,861 | no / no / no |
-| MF5 | R1 W3 v0.7 guard at 50% keeping 50%; round-1 change 45 DKRW3 | 227,118 (-11%) | -136,265 / -103,673 | -41,703 / -50,861 | no / no / no |
-| MF5 | R1 W4 v0.7 guard at 70% keeping two thirds; round-1 change 46 DKRW4 | 287,818 (+12%) | -113,340 / -103,673 | -45,009 / -50,861 | no / no / no |
-| MF5 | R1 W7 v0.14 first segment = first third of session; round-1 change 49 DKRW7 | 204,236 (-20%) | -120,493 / -103,673 | -48,652 / -50,861 | no / no / no |
-| MF5 | R1 K2 loss side + ratchet, target ceiling; round-1 change 56 DKRK2 | 116,273 (-55%) | -148,574 / -103,673 | -35,593 / -50,861 | no (smooth) / no (smooth) / no (smooth) |
-| MF5 | R1 K2 loss side + ratchet, target ceiling DKRK2_L0 | 140,399 (-45%) | -147,364 / -103,673 | -35,593 / -50,861 | no (smooth) / no (smooth) / no (smooth) |
-| MF5 | R1 K3 loss side + v0.7 guard; round-1 change 57 DKRK3 | 221,136 (-14%) | -105,577 / -103,673 | -37,914 / -50,861 | no / no / no |
-| MF5 | R1 K3 loss side + v0.7 guard DKRK3_L0 | 226,838 (-11%) | -105,577 / -103,673 | -37,914 / -50,861 | no / no / no |
-| MF5 | R1 K4 loss side + v0.12; round-1 change 58 DKRK4 | 181,717 (-29%) | -88,003 / -103,673 | -28,714 / -50,861 | no / no / no |
-| MF5 | R1 K4 loss side + v0.12 DKRK4_L0 | 141,950 (-45%) | -103,236 / -103,673 | -28,428 / -50,861 | no / no / no |
-
-## NY AM, floor 50%: WALKED-FORWARD session mix (trailing-12-month picks) vs live mix as run, on the 6 walked quarters (202507-202610 (15 months))
-
-| view | income managed / live (change) | max DD managed / live | worst week managed / live | weekly st.dev. managed / live | largest single give-back (picked designs / bracket books) | quarters better: smoother / shallower DD / more income (of 6) | floors 10 / 20 / 30% |
-|---|---|---|---|---|---|---|---|
-| **WALKED-FORWARD** | 843,914 / 1,959,030 (-57%) | -159,911 / -163,622 | -54,739 / -97,182 | 43,814 / 57,307 | 27,404 / 28,899 | 3 / 1 / 2 | no / no / no |
-| IN-SAMPLE best-per-book (same days) | 1,812,283 / 1,959,030 (-7%) | -110,660 / -163,622 | -83,954 / -97,182 | 51,185 / 57,307 | not computed | not computed | no / no / no |
-
-Picks per book (walked, quarters picked): MF1: R1 PA v0.4 part A alone; round-1 change 50 DKRPA x2, v0.12 DK12 x2, v0.10 DK10 x1, v0.18 DK18 x1; MF2: v0.20 DK20 x3, C2 adverse-speed cut DKC2 x1, v0.14 DK14 x1, R1 K4 loss side + v0.12 DKRK4_L0 x1; MF4: D2 scale-in entry D2 x2, v0.20 DK20 x2, C2 adverse-speed cut DKC2 x2; MF5: R1 W1 v0.12 arm at 0.5 unit; round-1 change 43 DKRW1 x2, R1 W3 v0.7 guard at 50% keeping 50%; round-1 change 45 DKRW3 x1, v0.4-ceiling DK4REF x1, R1 K4 loss side + v0.12; round-1 change 58 DKRK4 x1, v0.20 DK20 x1
-IN-SAMPLE whole-window picks: MF1: C1 halve-and-hold DKC1, MF2: v0.20 DK20, MF4: v0.20 DK20, MF5: v0.20 DK20
-
-# London: window 202309-202610 (37 months); eligible designs: v0.12 DK12, v0.14 DK14, v0.3 DK3MAIN, v0.4-ceiling DK4REF, v0.7 bracket + near-target guard DK7; walkable quarters (trailing 12 months with >= 9 window months): 10 of 14 quarters (2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
-
-## London: per-book whole-window table, IN-SAMPLE (each eligible design alone vs the book's own bracket)
-
-| book | design | income (vs bracket) | max DD managed / bracket | worst week managed / bracket | floors 10 / 20 / 30% |
-|---|---|---|---|---|---|
-| MF1 | v0.3 DK3MAIN | 222,264 (-56%) | -156,679 / -107,192 | -36,382 / -52,798 | no / no / no |
-| MF1 | v0.4-ceiling DK4REF | 505,442 (-1%) | -103,322 / -107,192 | -46,887 / -52,798 | no / no / no |
-| MF1 | v0.7 bracket + near-target guard DK7 | 350,922 (-31%) | -176,966 / -107,192 | -51,855 / -52,798 | no / no / no |
-| MF1 | v0.12 DK12 | 339,522 (-34%) | -202,708 / -107,192 | -50,764 / -52,798 | no / no / no |
-| MF1 | v0.14 DK14 | 279,477 (-45%) | -258,626 / -107,192 | -52,193 / -52,798 | no / no / no |
-| MF3 | v0.3 DK3MAIN | 41,819 (-77%) | -47,513 / -47,177 | -16,070 / -23,120 | no / no / no |
-
-## London, floor 50%: WALKED-FORWARD session mix (trailing-12-month picks) vs live mix as run, on the 10 walked quarters (202407-202610 (27 months))
-
-| view | income managed / live (change) | max DD managed / live | worst week managed / live | weekly st.dev. managed / live | largest single give-back (picked designs / bracket books) | quarters better: smoother / shallower DD / more income (of 10) | floors 10 / 20 / 30% |
-|---|---|---|---|---|---|---|---|
-| **WALKED-FORWARD** | 344,004 / 586,760 (-41%) | -305,709 / -224,333 | -122,687 / -107,350 | 26,121 / 26,066 | 19,414 / 19,919 | 2 / 3 / 3 | no / no / no |
-| IN-SAMPLE best-per-book (same days) | 595,751 / 586,760 (+2%) | -226,508 / -224,333 | -102,647 / -107,350 | 25,904 / 26,066 | not computed | not computed | no / no / no |
-
-Picks per book (walked, quarters picked): MF1: v0.3 DK3MAIN x3, BRACKET x2, v0.14 DK14 x2, v0.4-ceiling DK4REF x2, v0.12 DK12 x1; MF3: BRACKET x7, v0.3 DK3MAIN x3
-IN-SAMPLE whole-window picks: MF1: v0.4-ceiling DK4REF, MF3: BRACKET
-
-# NY PM: window 202410-202610 (24 months); eligible designs: v0.19 DK19, v0.2.2 DK22MAIN, v0.20 DK20, v0.3 DK3MAIN, v0.4-ceiling DK4REF, v0.5 bank half, run half DK5, v0.7 bracket + near-target guard DK7; walkable quarters (trailing 12 months with >= 9 window months): 6 of 9 quarters (2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
-
-## NY PM: per-book whole-window table, IN-SAMPLE (each eligible design alone vs the book's own bracket)
-
-| book | design | income (vs bracket) | max DD managed / bracket | worst week managed / bracket | floors 10 / 20 / 30% |
-|---|---|---|---|---|---|
-| MF2 | v0.2.2 DK22MAIN | -36,355 (-115%) | -113,521 / -165,629 | -23,729 / -41,926 | no (smooth) / no (smooth) / no (smooth) |
-| MF2 | v0.4-ceiling DK4REF | 274,861 (+17%) | -156,572 / -165,629 | -43,148 / -41,926 | no / no / no |
-| MF2 | v0.5 bank half, run half DK5 | 353,325 (+50%) | -140,869 / -165,629 | -43,148 / -41,926 | no / no / no |
-| MF2 | v0.19 DK19 | 158,253 (-33%) | -172,034 / -165,629 | -41,926 / -41,926 | no (smooth) / no (smooth) / no (smooth) |
-| MF2 | v0.20 DK20 | 119,644 (-49%) | -128,781 / -165,629 | -39,272 / -41,926 | no (smooth) / no (smooth) / no (smooth) |
-| MF3 | v0.3 DK3MAIN | 221,462 (-47%) | -70,389 / -75,125 | -29,739 / -28,888 | no / no / no |
-| MF3 | v0.4-ceiling DK4REF | 412,114 (-1%) | -67,280 / -75,125 | -30,263 / -28,888 | no / no / no |
-| MF3 | v0.7 bracket + near-target guard DK7 | 364,881 (-12%) | -67,969 / -75,125 | -30,263 / -28,888 | no / no / no |
-| MF3 | v0.20 DK20 | 282,668 (-32%) | -50,123 / -75,125 | -28,825 / -28,888 | no / no / no |
-
-## NY PM, floor 50%: WALKED-FORWARD session mix (trailing-12-month picks) vs live mix as run, on the 6 walked quarters (202507-202610 (15 months))
-
-| view | income managed / live (change) | max DD managed / live | worst week managed / live | weekly st.dev. managed / live | largest single give-back (picked designs / bracket books) | quarters better: smoother / shallower DD / more income (of 6) | floors 10 / 20 / 30% |
-|---|---|---|---|---|---|---|---|
-| **WALKED-FORWARD** | 444,649 / 429,095 (+4%) | -76,707 / -88,173 | -57,323 / -44,139 | 21,282 / 18,237 | 27,814 / 27,954 | 1 / 2 / 3 | no / no / no |
-| IN-SAMPLE best-per-book (same days) | 338,424 / 429,095 (-21%) | -154,551 / -88,173 | -62,618 / -44,139 | 18,206 / 18,237 | not computed | not computed | no / no / no |
-
-Picks per book (walked, quarters picked): MF2: v0.5 bank half, run half DK5 x3, v0.4-ceiling DK4REF x1, v0.2.2 DK22MAIN x1, v0.20 DK20 x1; MF3: v0.20 DK20 x5, v0.4-ceiling DK4REF x1
-IN-SAMPLE whole-window picks: MF2: v0.20 DK20, MF3: v0.20 DK20
-
+| NY AM | 12m->quarter | 984,568 / 1,726,899 (-43%) | -182,155 / -156,331 | -58,391 / -106,414 | 6 |
+| NY AM | 6m->month | 2,024,071 / 2,245,883 (-10%) | -161,620 / -156,331 | -55,924 / -106,414 | 19 |
+| Asia | 12m->quarter | 637,080 / 893,556 (-29%) | -99,157 / -63,287 | -59,905 / -39,372 | 10 |
+| Asia | 6m->month | 419,689 / 988,380 (-58%) | -156,670 / -63,287 | -59,905 / -39,372 | 32 |
+| London | 12m->quarter | 409,990 / 513,913 (-20%) | -206,397 / -174,548 | -74,705 / -73,689 | 10 |
+| London | 6m->month | 472,949 / 606,408 (-22%) | -192,186 / -174,548 | -73,689 / -73,689 | 32 |
+| NY PM | 12m->quarter | 380,360 / 376,160 (+1%) | -65,910 / -70,867 | -58,230 / -47,044 | 6 |
+| NY PM | 6m->month | 452,279 / 576,809 (-22%) | -127,537 / -70,867 | -86,294 / -47,044 | 19 |
