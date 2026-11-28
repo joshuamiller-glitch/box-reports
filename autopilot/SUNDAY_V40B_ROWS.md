@@ -108,3 +108,35 @@ Replacement grid (ONE book code replaced inside the v40b mix; whole-session figu
 - LO-ZB MF3 (key *tr50): g50a50: $573,685 / -$127,248 / -$66,881 / 0 | g67a50: $616,353 / -$136,138 / -$66,120 / 0 | g67a70: $603,829 / -$135,487 / -$65,786 / 0 | g75a30: $595,907 / -$134,856 / -$61,464 / 0 | g75a50: $690,141 / -$125,147 / -$65,810 / 0 | g75a70: $634,365 / -$129,787 / -$65,116 / 0 | tr50*: $646,945 / -$115,348 / -$58,882 / 73 | tr100: $689,999 / -$130,040 / -$57,737 / 155
   -> best code for LO-ZB: tr50 (max DD -$115,348 vs key -$115,348; income $646,945 vs $646,945) = the v40b key itself (key does not hurt)
 
+<!-- W2-BEGIN -->
+## WAVE 2: best all-books-protected row per session (28 Nov 16:55Z)
+
+Codes: NY AM FIB g75a30 (+ loss key scratch 50%/10%), VALUE g67a70 (+ loss key zone skip 30), NODE g67a70, OFI g75a70; NY PM ZN g75a50, YM g67a70; London ZB tr50 (CRUDE and MF2 on the live bracket: the London engine set has no LK/TK/NFT keys); Asia VWAPBRK tr100 (NR7 / RSI on their live locks and takes). BEST row for London and Asia = the v40b key set itself (the key is already the best code). _SD = no same-direction re-entry after a ratchet exit until price trades back through the exit level or 15 minutes pass; _ONE = one same-direction re-entry per session day, only at a new session extreme (hook mx_algo; Asia start 18:00 ET, London 02:00, NY PM 12:00, NY AM 08:30; entries after midnight in Asia / London compare against a start that is later on the calendar and are treated as not at an extreme, so ONE is stricter there).
+
+| session | row | income | max DD | worst week | weekly st.dev | L3M inc / DD | L6M inc / DD | NQ-down wks income | up >= 50 pts then LOSS n / $ | largest give-back $ | full stops n / $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| NY AM | chosen as sent | $2,450,021 | -$137,104 | -$93,021 | $40,204 | $409,158 / -$43,563 | $1,015,384 / -$95,317 | $1,130,503 | 395 / -$1,924,600 | $28,645 | 2729 / -$13,821,165 |
+| NY AM | v40b key | $2,110,525 | -$175,821 | -$65,925 | $35,137 | $191,363 / -$72,640 | $800,333 / -$72,640 | $1,089,548 | 1 / -$1,605 | $18,710 | 2630 / -$14,151,785 |
+| NY AM | BEST | pending |||||||||||
+| NY AM | BESTNL | pending |||||||||||
+| NY AM | BEST_SD | pending |||||||||||
+| NY AM | BEST_ONE | pending |||||||||||
+| Asia | chosen as sent | $1,157,521 | -$60,946 | -$36,691 | $18,820 | $161,182 / -$31,542 | $495,719 / -$31,542 | $467,377 | 78 / -$148,605 | $12,000 | 1308 / -$3,739,660 |
+| Asia | v40b key | $1,157,521 | -$60,946 | -$36,691 | $18,820 | $161,182 / -$31,542 | $495,719 / -$31,542 | $467,377 | 78 / -$148,605 | $12,000 | 1308 / -$3,739,660 |
+| Asia | BEST_SD | pending |||||||||||
+| Asia | BEST_ONE | pending |||||||||||
+| NY PM | chosen as sent | $894,829 | -$54,114 | -$31,009 | $11,355 | $130,192 / -$11,657 | $251,457 / -$34,604 | $430,917 | 66 / -$250,413 | $24,126 | 221 / -$1,202,441 |
+| NY PM | v40b key | $599,399 | -$85,019 | -$30,562 | $11,031 | $93,388 / -$20,315 | $112,350 / -$48,764 | $310,247 | 0 / $0 | $16,176 | 202 / -$1,105,427 |
+| NY PM | BEST | pending |||||||||||
+| NY PM | BEST_SD | pending |||||||||||
+| NY PM | BEST_ONE | pending |||||||||||
+| London | chosen as sent | $727,063 | -$128,414 | -$59,316 | $16,920 | $191,895 / -$38,910 | $419,327 / -$38,910 | $238,739 | 48 / -$91,930 | $19,140 | 1477 / -$3,297,800 |
+| London | v40b key | $646,945 | -$115,348 | -$58,882 | $15,832 | $225,393 / -$39,804 | $393,464 / -$39,804 | $156,526 | 73 / -$10,035 | $19,140 | 1402 / -$3,051,040 |
+| London | BEST_SD | pending |||||||||||
+| London | BEST_ONE | pending |||||||||||
+
+LEAD TO JOSH (W-SUNDAY-MX, NY AM): every book on a give-back key, mix max DD -$175,821 vs sent -$137,104, income $2,110,525 vs $2,450,021, give-back losers (>= 50 pts) 395 -> 1, largest give-back $18,710, full stops 2729 -> 2630. Per book (price = change in that book net income): NY-FIB g75a30: g75a30 (price -$15,437 of book income; give-back losers 227 -> 1); NY-VALUE g67a70: g67a70 (price -$390,395 of book income; give-back losers 69 -> 0); NY-NODE g67a70: g67a70 (price -$12,247 of book income; give-back losers 0 -> 0); NY-OFI g75a70: g75a70 (price $78,582 of book income; give-back losers 99 -> 0).
+LEAD TO JOSH (W-SUNDAY-MX, Asia): every book on a give-back key, mix max DD -$60,946 vs sent -$60,946, income $1,157,521 vs $1,157,521, give-back losers (>= 50 pts) 78 -> 78, largest give-back $12,000, full stops 1308 -> 1308. Per book (price = change in that book net income): AS-NR7 live key: live key (price $0 of book income; give-back losers 61 -> 61); AS-RSI live key: live key (price $0 of book income; give-back losers 17 -> 17); AS-VWAPBRK tr100: tr100 (price $0 of book income; give-back losers 0 -> 0).
+LEAD TO JOSH (W-SUNDAY-MX, NY PM): every book on a give-back key, mix max DD -$85,019 vs sent -$54,114, income $599,399 vs $894,829, give-back losers (>= 50 pts) 66 -> 0, largest give-back $16,176, full stops 221 -> 202. Per book (price = change in that book net income): NP-ZN g75a50: g75a50 (price -$303,218 of book income; give-back losers 66 -> 0); NP-YM g67a70: g67a70 (price $7,789 of book income; give-back losers 0 -> 0).
+LEAD TO JOSH (W-SUNDAY-MX, London): every book on a give-back key, mix max DD -$115,348 vs sent -$128,414, income $646,945 vs $727,063, give-back losers (>= 50 pts) 48 -> 73, largest give-back $19,140, full stops 1477 -> 1402. Per book (price = change in that book net income): LO-CRUDE live key: live key (price $0 of book income; give-back losers 0 -> 0); LO MF2 live key: live key (price $0 of book income; give-back losers 0 -> 0); LO-ZB tr50: tr50 (price -$80,118 of book income; give-back losers 48 -> 73).
+<!-- W2-END -->

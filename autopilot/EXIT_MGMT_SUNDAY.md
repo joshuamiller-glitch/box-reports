@@ -364,3 +364,86 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | LO-ZB MF3 | 120 | 60 | 1,2 | bracket + peaklock [0.35, 0.5] | none |
 
 <!-- GB-KEYS-END -->
+
+<!-- V40B-KEYS-BEGIN -->
+## SUNDAY BUILD KEYS: v40b best all-books-protected rows (W-SUNDAY-MX; stop / target / lots / exit keys per book). Key strings as in the GB block above; loss-side keys: scratch {d: 50% of stop, s: 10% of stop} = exit when the open loss reaches d with a scratch buffer s; zone Skip 30 = skip entries within 30 pts of the zone level (dist 30, act Skip).
+
+### NY AM BEST   [set TL3_DX_NY_V40B_BEST]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] | scratch {'d': 60.0, 's': 12.0} |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] | zone {'dist': 30.0, 'act': 'Skip'} |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
+
+### NY AM BESTNL   [set TL3_DX_NY_V40B_BESTNL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
+
+### NY AM BEST_SD   [set TL3_DX_NY_V40B_BEST_SD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] reentry=exit_level_or_15m | scratch {'d': 60.0, 's': 12.0} |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] reentry=exit_level_or_15m | zone {'dist': 30.0, 'act': 'Skip'} |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] reentry=exit_level_or_15m | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] reentry=exit_level_or_15m | none |
+
+### NY AM BEST_ONE   [set TL3_DX_NY_V40B_BEST_ONE]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] mxre=one_new_extreme | scratch {'d': 60.0, 's': 12.0} |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] mxre=one_new_extreme | zone {'dist': 30.0, 'act': 'Skip'} |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] mxre=one_new_extreme | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] mxre=one_new_extreme | none |
+
+### Asia BEST_SD   [set TL3_DX_AS_V40B_BEST_SD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 6 | bracket (live) | locks [[0.8, 10.0]]; zone {'dist': 50.0, 'act': 'Half'} |
+| AS-RSI MF2 | 60 | 60 | 6 | bracket (live) | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 6 | tr=[0.5, 1.0] reentry=exit_level_or_15m | zone {'dist': 20.0, 'act': 'Skip'} |
+
+### Asia BEST_ONE   [set TL3_DX_AS_V40B_BEST_ONE]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 6 | bracket (live) | locks [[0.8, 10.0]]; zone {'dist': 50.0, 'act': 'Half'} |
+| AS-RSI MF2 | 60 | 60 | 6 | bracket (live) | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 6 | tr=[0.5, 1.0] mxre=one_new_extreme | zone {'dist': 20.0, 'act': 'Skip'} |
+
+### NY PM BEST   [set TL3_DX_NP_V40B_BEST]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0}; zone {'dist': 10.0, 'act': 'Half'} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0}; zone {'dist': 30.0, 'act': 'Half'} |
+
+### NY PM BEST_SD   [set TL3_DX_NP_V40B_BEST_SD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] reentry=exit_level_or_15m | flat {'d': 96.0}; zone {'dist': 10.0, 'act': 'Half'} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] reentry=exit_level_or_15m | flat {'d': 80.0}; zone {'dist': 30.0, 'act': 'Half'} |
+
+### NY PM BEST_ONE   [set TL3_DX_NP_V40B_BEST_ONE]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] mxre=one_new_extreme | flat {'d': 96.0}; zone {'dist': 10.0, 'act': 'Half'} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] mxre=one_new_extreme | flat {'d': 80.0}; zone {'dist': 30.0, 'act': 'Half'} |
+
+### London BEST_SD   [set TL3_DX_LO_V40B_BEST_SD]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | 30 | 4,8 | bracket (live) | none |
+| LO MF2 MF2 | 45 | 45 | 1 | bracket (live) | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] reentry=exit_level_or_15m | none |
+
+### London BEST_ONE   [set TL3_DX_LO_V40B_BEST_ONE]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | 30 | 4,8 | bracket (live) | none |
+| LO MF2 MF2 | 45 | 45 | 1 | bracket (live) | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] mxre=one_new_extreme | none |
+
+<!-- V40B-KEYS-END -->
