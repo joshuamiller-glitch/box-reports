@@ -231,6 +231,95 @@ Reading: books = the 94 candidate books above (selected because they qualified a
 | ur_8 | 1134 | 18 | 1.6% | 1134 | 0 | 0.0% |
 
 Reading: a placebo rate close to or above the real rate means that config's qualifiers come from the target / stop geometry and the 6-month drift, not from the trigger; a real rate far above the placebo rate (cr_20, ur_30) means the trigger adds something; judge per config. The date-shift luck test and the walk-forward gate on every qualifier follow in the section below when the full-history tape has finished loading.
+## WALK-FORWARD GATE AND DATE-SHIFT LUCK TEST ON THE WAVE-1 QUALIFIERS (history 202304 .. 202610, 43 months)
+
+Gate: positive in fold A (2023-04..2025-03) AND fold B (2025-04..2026-10) AND walk-forward persistence >= 0.58 (each quarter from the 5th where the trailing 4 quarters were positive: share of those next quarters that were positive; >= 4 such quarters), after slippage and commission, at the stated delay. Luck test: the same entries (same time of day, same direction, same order type and bracket, 0 ms) placed on dates shifted by -10..-1 and +1..+10 calendar days (same session, price must exist there); p = (1 + shifted placements with income >= real) / 21; SURVIVOR = passes the gate at 0 ms and p <= 0.10. Of 218 qualifier cells (L6M pilot rule): 7 pass the gate at 0 ms, 7 are SURVIVORS (gate + luck).
+
+| bar | trigger | T/S pt | entry | trades (history) | fold A $ | fold B $ | WF persistence (hits/picks) | luck p (date shift) | real vs shifted median / max $ | gate passes at (ms) | SURVIVES up to | L6M income before slippage $ | slippage $ entry|target|managed|stop | slippage total $ | commission $ (L6M) | L6M income after $ | L6M max DD $ | VERDICT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| vol_1000 | fade3 | 10/150 | stplim2 | 4,720 | 18,034 | 34,141 | 9/11 = 0.82 | 0.05 | 46,190 / -16,848 / 17,827 | 0,150,500,1000 | 1000 ms | 29,880 | 3,455|0|180|55 | 3,690 | 6,307 | 21,533 | 20,866 | SURVIVOR |
+| vol_1000 | fade3 | 10/150 | stpmkt | 4,735 | 18,040 | 32,793 | 9/11 = 0.82 | 0.05 | 45,252 / -15,598 / 18,548 | 0,150,500,1000 | 1000 ms | 29,880 | 5,020|0|180|60 | 5,260 | 6,331 | 22,429 | 20,871 | SURVIVOR |
+| vol_1000 | fade3 | 10/150 | stplim4 | 4,729 | 18,040 | 31,647 | 9/11 = 0.82 | 0.05 | 44,081 / -15,531 / 17,988 | 0,150,500,1000 | 1000 ms | 29,880 | 4,355|0|180|60 | 4,595 | 6,316 | 21,864 | 20,871 | SURVIVOR |
+| ur_20 | fade4 | 15/150 | mkt | 7,838 | 23,607 | 23,067 | 4/6 = 0.67 | 0.05 | 46,674 / -31,995 / 33,582 | 0 | 0 ms | 71,625 | 1,100|0|780|355 | 2,235 | 11,471 | 62,579 | 29,995 | SURVIVOR |
+| vol_1000 | fade3 | 10/150 | stplim0 | 4,653 | 16,063 | 29,672 | 8/10 = 0.80 | 0.05 | 39,969 / -22,980 / 13,114 | 0,150,500,1000 | 1000 ms | 29,880 | 0|0|170|40 | 210 | 6,186 | 20,004 | 20,806 | SURVIVOR |
+| ur_20 | fade4 | 15/90 | mkt | 8,194 | 27,862 | 8,389 | 3/5 = 0.60 | 0.10 | 36,251 / -31,162 / 37,972 | 0 | 0 ms | 70,135 | 1,550|0|575|480 | 2,605 | 12,008 | 62,292 | 24,273 | SURVIVOR |
+| vol_1000 | fade3 | 15/150 | stplim0 | 4,361 | 38 | 34,775 | 5/7 = 0.71 | 0.05 | 24,556 / -14,983 / 22,838 | 0,150,500 | 500 ms | 27,845 | 0|0|205|60 | 265 | 5,837 | 17,583 | 17,069 | SURVIVOR |
+| vol_1000 | fade3 | 15/150 | stplim2 | 4,422 | -3,326 | 43,423 | 6/8 = 0.75 | 1.00 | 0 / 0 / 0 | none | none | 27,845 | 3,280|0|220|60 | 3,560 | 5,939 | 20,626 | 17,124 | fails gate |
+| vol_1000 | fade3 | 15/150 | stpmkt | 4,435 | -3,081 | 42,880 | 6/8 = 0.75 | 1.00 | 0 / 0 / 0 | none | none | 27,845 | 4,780|0|220|70 | 5,070 | 5,958 | 21,697 | 17,129 | fails gate |
+| vol_1000 | fade3 | 15/150 | stplim4 | 4,429 | -3,081 | 41,159 | 5/7 = 0.71 | 1.00 | 0 / 0 / 0 | none | none | 27,845 | 4,135|0|220|70 | 4,425 | 5,944 | 20,846 | 17,129 | fails gate |
+| ur_20 | fade4 | 10/150 | lim0 | 7,793 | 14,820 | 13,697 | 2/6 = 0.33 | 0.05 | 33,466 / -67,037 / 3,151 | none | none | 56,315 | 0|0|525|210 | 735 | 11,422 | 44,158 | 25,273 | fails gate |
+| vol_1000 | fade3 | 15/90 | stplim2 | 4,667 | -7,696 | 32,742 | 5/7 = 0.71 | 1.00 | 0 / 0 / 0 | none | none | 21,900 | 3,450|0|145|210 | 3,805 | 6,326 | 11,914 | 19,180 | fails gate |
+| ur_20 | fade4 | 10/150 | mkt | 7,985 | 16,132 | 7,305 | 2/5 = 0.40 | 0.05 | 23,438 / -38,149 / 20,376 | none | none | 69,985 | 1,125|0|525|255 | 1,905 | 11,689 | 42,161 | 23,999 | fails gate |
+| vol_1000 | fade3 | 15/90 | stplim4 | 4,674 | -7,391 | 29,538 | 5/7 = 0.71 | 1.00 | 0 / 0 / 0 | none | none | 21,900 | 4,355|0|150|220 | 4,725 | 6,331 | 12,184 | 18,585 | fails gate |
+| vol_1000 | fade3 | 15/90 | stpmkt | 4,681 | -7,401 | 29,245 | 5/7 = 0.71 | 1.00 | 0 / 0 / 0 | none | none | 21,900 | 5,035|0|150|210 | 5,395 | 6,350 | 13,340 | 17,714 | fails gate |
+| cr_20 | fade4 | 15/150 | lim05 | 2,791 | 13,226 | 8,350 | 4/7 = 0.57 | 0.19 | 15,482 / -6,862 / 30,501 | none | none | 25,970 | 0|0|200|165 | 365 | 4,259 | 21,346 | 21,932 | fails gate |
+| mr_20 | cont3 | 15/150 | mkt | 11,335 | 4,633 | 16,890 | 2/6 = 0.33 | 0.10 | 21,524 / -57,675 / 58,450 | 500 | none | 68,105 | 13,950|0|1,220|200 | 15,370 | 15,449 | 46,676 | 19,346 | fails gate |
+| ur_30 | fade4 | 15/150 | mkt | 3,374 | 11,628 | 5,117 | 3/7 = 0.43 | 0.10 | 16,745 / -8,335 / 18,431 | none | none | 28,735 | -1,180|0|335|145 | -700 | 5,000 | 24,035 | 19,380 | fails gate |
+| cr_20 | cont3 | 15/150 | lim05 | 3,914 | 10,658 | 3,763 | 2/5 = 0.40 | 0.10 | 12,634 / -25,770 / 17,817 | none | none | 40,755 | 0|0|295|165 | 460 | 6,244 | 34,051 | 16,584 | fails gate |
+| rg_30 | fade3 | 10/150 | stplim2 | 1,160 | -9,709 | 24,064 | 4/6 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 16,810 | 1,430|0|25|35 | 1,490 | 2,009 | 13,121 | 14,296 | fails gate |
+| ur_20 | fade4 | 15/150 | lim0 | 7,647 | 16,595 | -2,357 | 3/5 = 0.60 | 1.00 | 0 / 0 / 0 | none | none | 62,970 | 0|0|790|290 | 1,080 | 11,205 | 50,685 | 28,741 | fails gate |
+| mr_30 | fade4 | 15/150 | mkt | 3,216 | 7,377 | 3,173 | 2/4 = 0.50 | 0.24 | 10,550 / -12,872 / 41,371 | 500 | none | 43,680 | -1,005|0|250|100 | -655 | 4,700 | 41,215 | 16,740 | fails gate |
+| cr_20 | fade4 | 10/150 | lim05 | 2,823 | 10,597 | -101 | 2/7 = 0.29 | 1.00 | 0 / 0 / 0 | none | none | 21,240 | 0|0|130|115 | 245 | 4,288 | 16,707 | 14,682 | fails gate |
+| rg_30 | fade3 | 10/150 | stplim0 | 1,135 | -8,894 | 18,016 | 3/5 = 0.60 | 1.00 | 0 / 0 / 0 | none | none | 16,810 | 0|0|20|35 | 55 | 1,921 | 11,199 | 14,481 | fails gate |
+| cr_20 | fade4 | 15/90 | stplim4 | 1,394 | -17,794 | 24,622 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 33,875 | 2,015|0|45|135 | 2,195 | 2,289 | 28,911 | 6,136 | fails gate |
+| cr_20 | fade4 | 15/90 | stplim2 | 1,385 | -17,774 | 24,190 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 33,875 | 1,490|0|45|105 | 1,640 | 2,270 | 27,785 | 6,126 | fails gate |
+| ur_20 | fade4 | 10/90 | mkt | 8,258 | 22,705 | -17,118 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 71,305 | 1,575|0|370|390 | 2,335 | 12,100 | 45,540 | 21,990 | fails gate |
+| rg_20 | fade4 | 15/150 | stpmkt | 2,256 | -14,423 | 19,554 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 35,685 | 3,445|0|150|75 | 3,670 | 3,659 | 28,996 | 12,283 | fails gate |
+| ur_20 | fade4 | 15/90 | lim0 | 7,998 | 20,520 | -15,830 | 3/5 = 0.60 | 1.00 | 0 / 0 / 0 | none | none | 59,495 | 0|0|580|525 | 1,105 | 11,742 | 46,648 | 26,774 | fails gate |
+| rg_20 | fade4 | 15/150 | stplim2 | 2,230 | -11,293 | 15,445 | 3/5 = 0.60 | 1.00 | 0 / 0 / 0 | none | none | 35,685 | 2,160|0|135|65 | 2,360 | 3,615 | 29,900 | 11,623 | fails gate |
+| cr_20 | fade4 | 15/45 | stplim4 | 1,394 | -10,714 | 13,162 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 18,350 | 2,015|0|25|330 | 2,370 | 2,289 | 12,961 | 11,765 | fails gate |
+| cr_20 | fade4 | 15/90 | stpmkt | 1,401 | -17,794 | 20,228 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 33,875 | 3,770|0|45|185 | 4,000 | 2,294 | 24,951 | 7,401 | fails gate |
+| rg_20 | fade4 | 15/150 | stplim4 | 2,241 | -14,928 | 16,887 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 35,685 | 2,795|0|145|75 | 3,015 | 3,630 | 29,540 | 12,283 | fails gate |
+| cr_20 | fade4 | 10/90 | stplim2 | 1,385 | -11,119 | 12,380 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 25,260 | 1,490|0|25|85 | 1,600 | 2,270 | 19,840 | 5,918 | fails gate |
+| cr_20 | fade4 | 10/90 | stplim4 | 1,394 | -11,134 | 12,022 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 25,260 | 2,015|0|25|120 | 2,160 | 2,289 | 20,571 | 5,928 | fails gate |
+| rg_20 | fade4 | 15/150 | stplim0 | 2,190 | -12,679 | 13,549 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 35,685 | 0|0|130|80 | 210 | 3,538 | 26,762 | 9,936 | fails gate |
+| cr_20 | fade4 | 15/45 | stpmkt | 1,402 | -10,714 | 11,223 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 18,350 | 3,770|0|25|930 | 4,725 | 2,294 | 10,251 | 14,465 | fails gate |
+| cr_20 | fade4 | 15/45 | stplim2 | 1,385 | -10,699 | 10,665 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 18,350 | 1,490|0|25|270 | 1,785 | 2,270 | 11,850 | 11,720 | fails gate |
+| mr_30 | fade4 | 15/150 | lim0 | 3,130 | 5,452 | -6,156 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 45,045 | 0|0|255|45 | 300 | 4,617 | 40,128 | 17,735 | fails gate |
+| cr_20 | fade4 | 10/45 | stplim4 | 1,394 | -7,539 | 6,197 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 16,380 | 2,015|0|15|270 | 2,300 | 2,289 | 12,491 | 6,465 | fails gate |
+| cr_20 | fade4 | 15/90 | stplim0 | 1,367 | -18,004 | 16,543 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 33,875 | 0|0|40|130 | 170 | 2,241 | 26,544 | 5,289 | fails gate |
+| cr_20 | fade4 | 10/45 | stpmkt | 1,402 | -7,539 | 6,053 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 16,380 | 3,770|0|15|840 | 4,625 | 2,294 | 9,916 | 9,035 | fails gate |
+| cr_20 | fade4 | 10/90 | stpmkt | 1,402 | -11,134 | 9,448 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 25,260 | 3,770|0|25|155 | 3,950 | 2,294 | 16,731 | 7,786 | fails gate |
+| ur_20 | fade4 | 6/150 | mkt | 8,115 | 10,776 | -12,913 | 4/6 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 36,280 | 1,310|0|280|155 | 1,745 | 11,868 | 20,552 | 21,939 | fails gate |
+| mr_20 | fade3 | 15/45 | lim05 | 5,477 | -4,592 | 1,858 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 46,445 | 0|0|55|870 | 925 | 8,683 | 36,837 | 10,776 | fails gate |
+| cr_20 | fade4 | 10/90 | stplim0 | 1,367 | -11,294 | 8,383 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 25,260 | 0|0|20|90 | 110 | 2,241 | 17,024 | 6,722 | fails gate |
+| rg_30 | fade3 | 10/90 | stplim2 | 1,186 | -19,148 | 16,213 | 3/3 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 21,210 | 1,490|0|5|40 | 1,535 | 2,081 | 17,474 | 7,326 | fails gate |
+| cr_20 | fade4 | 10/45 | stplim2 | 1,385 | -7,524 | 4,570 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 16,380 | 1,490|0|15|215 | 1,720 | 2,270 | 11,765 | 6,440 | fails gate |
+| cr_20 | fade4 | 15/45 | stplim0 | 1,368 | -10,974 | 7,798 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 18,350 | 0|0|20|165 | 185 | 2,241 | 11,839 | 12,240 | fails gate |
+| ur_20 | fade4 | 15/45 | mkt | 8,337 | 9,872 | -14,658 | 1/3 = 0.33 | 1.00 | 0 / 0 / 0 | none | none | 43,835 | 1,625|0|170|1,290 | 3,085 | 12,245 | 34,305 | 22,628 | fails gate |
+| ur_20 | fade4 | 10/90 | lim0 | 8,061 | 16,117 | -20,992 | 3/5 = 0.60 | 1.00 | 0 / 0 / 0 | none | none | 55,655 | 0|0|370|365 | 735 | 11,839 | 43,081 | 17,326 | fails gate |
+| ur_20 | fade3 | 15/150 | lim05 | 6,004 | 30,581 | -36,380 | 4/6 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 32,325 | 0|0|560|165 | 725 | 9,341 | 22,259 | 34,924 | fails gate |
+| rg_20 | fade4 | 10/90 | stplim2 | 2,386 | 6,526 | -13,044 | 3/6 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 12,290 | 2,330|0|50|300 | 2,680 | 3,887 | 4,033 | 14,184 | fails gate |
+| rg_20 | fade4 | 10/90 | stpmkt | 2,414 | 6,641 | -13,599 | 3/6 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 12,290 | 3,675|0|50|345 | 4,070 | 3,930 | 3,735 | 13,613 | fails gate |
+| mr_30 | fade3 | 6/150 | lim05 | 1,661 | -766 | -6,623 | 2/5 = 0.40 | 1.00 | 0 / 0 / 0 | none | none | 11,825 | 0|0|25|65 | 90 | 2,580 | 9,155 | 10,912 | fails gate |
+| ur_20 | fade4 | 15/90 | lim05 | 3,431 | 1,106 | -8,802 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 36,915 | 0|0|140|390 | 530 | 5,474 | 30,911 | 16,294 | fails gate |
+| cr_20 | fade3 | 10/150 | stplim2 | 1,887 | -3,106 | -5,137 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 9,840 | 2,150|0|65|50 | 2,265 | 3,161 | 7,269 | 16,076 | fails gate |
+| rg_20 | fade4 | 10/90 | stplim4 | 2,397 | 6,501 | -14,977 | 3/6 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 12,290 | 2,995|0|50|310 | 3,355 | 3,901 | 4,599 | 13,809 | fails gate |
+| rg_30 | fade3 | 10/90 | stplim0 | 1,160 | -18,328 | 9,569 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 21,210 | 0|0|5|45 | 50 | 1,989 | 15,771 | 7,326 | fails gate |
+| cr_20 | fade3 | 10/150 | stplim4 | 1,899 | -2,926 | -6,345 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 9,840 | 2,850|0|60|45 | 2,955 | 3,165 | 7,385 | 16,081 | fails gate |
+| rg_30 | fade3 | 15/150 | stplim2 | 1,122 | -1,529 | -9,687 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 15,175 | 1,405|0|40|70 | 1,515 | 1,970 | 10,640 | 13,172 | fails gate |
+| cr_20 | cont3 | 10/150 | lim05 | 4,069 | 4,922 | -16,491 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 51,645 | 0|0|195|150 | 345 | 6,553 | 44,747 | 11,826 | fails gate |
+| rg_30 | fade3 | 15/150 | stplim4 | 1,131 | -1,574 | -10,320 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 15,175 | 1,890|0|40|70 | 2,000 | 1,994 | 12,076 | 13,182 | fails gate |
+| rg_30 | fade3 | 15/150 | stpmkt | 1,146 | -1,058 | -10,988 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 15,175 | 3,820|0|35|70 | 3,925 | 2,009 | 12,946 | 13,187 | fails gate |
+| ur_20 | fade4 | 15/45 | lim05 | 3,536 | 7,270 | -19,929 | 1/5 = 0.20 | 1.00 | 0 / 0 / 0 | none | none | 10,980 | 0|0|30|625 | 655 | 5,643 | 4,682 | 15,211 | fails gate |
+| cr_20 | fade4 | 6/45 | stplim2 | 1,385 | -9,829 | -3,225 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 13,020 | 1,490|0|5|180 | 1,675 | 2,270 | 6,895 | 5,290 | fails gate |
+| rg_30 | fade3 | 15/45 | stplim4 | 1,222 | -7,217 | -5,887 | 1/1 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 22,600 | 2,075|0|10|255 | 2,340 | 2,178 | 18,827 | 5,004 | fails gate |
+| rg_20 | fade3 | 10/150 | stplim4 | 4,242 | -8,569 | -5,227 | 1/3 = 0.33 | 1.00 | 0 / 0 / 0 | none | none | 26,885 | 6,165|0|170|120 | 6,455 | 7,231 | 20,309 | 19,270 | fails gate |
+| ur_20 | fade3 | 6/150 | lim05 | 6,617 | 27,959 | -41,780 | 3/5 = 0.60 | 1.00 | 0 / 0 / 0 | none | none | 31,140 | 0|0|185|80 | 265 | 10,435 | 20,440 | 20,703 | fails gate |
+| rg_30 | fade3 | 15/90 | stpmkt | 1,194 | -9,363 | -4,581 | 1/1 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 24,765 | 3,890|0|15|75 | 3,980 | 2,101 | 22,469 | 6,920 | fails gate |
+| vol_2000 | fade3 | 6/150 | stpmkt | 1,206 | -12,182 | -2,055 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 14,425 | 1,225|0|5|45 | 1,275 | 1,897 | 8,723 | 10,723 | fails gate |
+| rg_30 | fade3 | 15/45 | stplim2 | 1,213 | -7,217 | -7,028 | 2/2 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 22,600 | 1,545|0|10|265 | 1,820 | 2,154 | 18,941 | 5,310 | fails gate |
+| vol_2000 | fade3 | 6/150 | stplim4 | 1,205 | -12,182 | -2,075 | 1/2 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 14,425 | 1,155|0|10|45 | 1,210 | 1,897 | 8,813 | 10,633 | fails gate |
+| vol_2000 | fade3 | 6/90 | stpmkt | 1,226 | -6,871 | -7,492 | 0/0 = n/a | 1.00 | 0 / 0 / 0 | none | none | 13,300 | 1,240|0|0|40 | 1,280 | 1,926 | 9,414 | 6,698 | fails gate |
+| vol_2000 | fade3 | 6/90 | stplim4 | 1,225 | -6,871 | -7,558 | 0/0 = n/a | 1.00 | 0 / 0 / 0 | none | none | 13,300 | 1,170|0|0|35 | 1,205 | 1,926 | 9,419 | 6,693 | fails gate |
+| vol_2000 | fade3 | 6/90 | stplim2 | 1,224 | -6,871 | -7,668 | 0/0 = n/a | 1.00 | 0 / 0 / 0 | none | none | 13,300 | 985|0|0|35 | 1,020 | 1,926 | 11,339 | 5,193 | fails gate |
+| rg_30 | fade3 | 10/90 | lim05 | 4,024 | -5,723 | -8,958 | 2/4 = 0.50 | 1.00 | 0 / 0 / 0 | none | none | 23,220 | 0|0|55|285 | 340 | 6,428 | 16,452 | 19,429 | fails gate |
+| cr_20 | fade4 | 10/150 | stplim4 | 1,366 | -6,439 | -8,367 | 2/3 = 0.67 | 1.00 | 0 / 0 / 0 | none | none | 17,095 | 1,980|0|55|20 | 2,055 | 2,246 | 12,074 | 8,783 | fails gate |
+| vol_2000 | fade3 | 6/150 | stplim2 | 1,204 | -12,182 | -2,755 | 0/0 = n/a | 1.00 | 0 / 0 / 0 | none | none | 14,425 | 970|0|5|45 | 1,020 | 1,897 | 11,378 | 8,068 | fails gate |
+| rg_30 | fade3 | 15/90 | stplim4 | 1,178 | -9,858 | -5,258 | 1/1 = 1.00 | 1.00 | 0 / 0 / 0 | none | none | 24,765 | 1,960|0|20|70 | 2,050 | 2,086 | 21,604 | 6,915 | fails gate |
+
+(first 80 rows, survivors first, then by fold A + fold B income; all rows in ir2/IR2_surv.pkl). The table above this gate is the pilot rule only; only the SURVIVOR rows are survivor books.
+
 ## L3 (ORDER BY ORDER) vs WITHOUT, split by target size and hold time (MBO replay of limit entries on 12 sampled days, 2026-05..2026-10; 6 bar configs ur_3 ur_5 ur_20 rg_6 vol_100 vol_300; fade after 3 bars; stop 90 pt; delays 0/150/500 ms)
 
 Method: each limit order is placed at its arrival time into the exact book rebuilt from the MBO records (code/mbo_book); queue ahead = every order resting at our price at that moment; cancels, fills and priority-losing modifies ahead move us forward; we fill when the queue is empty and a trade prints at our price, or price trades through, or an order behind us fills; marketable on arrival fills at the limit price. Cancel after 60 s or 3 bars. Exits are played on the print tape with the same delay. Stop-market / stop-limit TRIGGER fills take liquidity and are not queue problems; they are not replayed here. Slippage here is the target / managed / stop legs only (a resting limit has no entry slippage: entry leg 0 by construction).
