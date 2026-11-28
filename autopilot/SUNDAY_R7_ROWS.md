@@ -1,4 +1,4 @@
-# SUNDAY R7 ROWS (W-SUNDAY-MX) 28 Nov 20:25Z
+# SUNDAY R7 ROWS (W-SUNDAY-MX) 28 Nov 20:33Z
 
 **ANSWER**
 - NY AM pick = Fcap3_Vg67a70 (TL3_DX_NY_R7_Fcap3_Vg67a70): nearest (misses: L3M income). All-months max DD -$132,465 (as sent -$137,104), worst week -$70,869 (-$93,021), income $2,141,348 ($2,450,021), L3M $232,419 / -$53,232 (as sent $409,158 / -$43,563), L6M $777,078 / -$55,137 ($1,015,384 / -$95,317), losers 546 (1012), folds A -$112,578 / B -$132,465 max DD (as sent -$133,001 / -$137,104), fold-B worst week -$70,869 (-$93,021).

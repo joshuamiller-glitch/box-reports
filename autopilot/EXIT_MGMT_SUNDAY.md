@@ -618,6 +618,14 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
 | NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
 | NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
+### NY AM ROUND 7 ALTERNATIVE = Fcap3_Vg67a70   [set TL3_DX_NY_R7_Fcap3_Vg67a70]
+| book | exit-management key |
+|---|---|
+| NY-FIB MF1 | gb=[0.3, 0.75] + {"mode": "cap_only", "cap": 3} |
+| NY-VALUE MF2 | gb=[0.7, 0.67] |
+| NY-NODE MF4 | gb=[0.7, 0.67] |
+| NY-OFI MF5 | gb=[0.7, 0.75] |
+
 
 ### Asia FINAL = build + ONE re-entry at a new session extreme (session key)   [set TL3_DX_AS_R6_BUILD_ONE]
 | book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
@@ -631,6 +639,12 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 |---|---|---|---|---|---|
 | NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0}; zone {'dist': 10.0, 'act': 'Half'} |
 | NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0}; zone {'dist': 30.0, 'act': 'Half'} |
+### NY PM ROUND 7 ALTERNATIVE = Zg75a50cap2_Yg67a70   [set TL3_DX_NP_R7_Zg75a50cap2_Yg67a70]
+| book | exit-management key |
+|---|---|
+| NP-ZN MF2 | gb=[0.5, 0.75] + {"mode": "cap_only", "cap": 2} |
+| NP-YM MF3 | gb=[0.7, 0.67] |
+
 
 ### London FINAL = NOT the build: CRUDE pl60k50, MF2 tr50, ZB g75a50 (best all-months max DD among rows that remove the give-backs)   [set TL3_DX_LO_R6_Cpl60k50_Mtr50_Zg75a50]
 | book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
@@ -638,6 +652,13 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.6, 0.5] | none |
 | LO MF2 MF2 | 45 | none (stop only) | 1 | tr=[0.5, 0.5] | none |
 | LO-ZB MF3 | 120 | none (stop only) | 1,2 | gb=[0.5, 0.75] | none |
+### London ROUND 7 ALTERNATIVE = Cpl50k50_Mg67a70_Zg75a50   [set TL3_DX_LO_R7_Cpl50k50_Mg67a70_Zg75a50]
+| book | exit-management key |
+|---|---|
+| LO-CRUDE MF1 | gb=[0.5, 0.5] |
+| LO MF2 MF2 | gb=[0.7, 0.67] |
+| LO-ZB MF3 | gb=[0.5, 0.75] |
+
 
 ONE re-entry rule, exact: see autopilot/SUNDAY_R6_BUILD.md section (B) and the vector autopilot/SUNDAY_R6_ONE_VECTOR.md.
 <!-- FINAL-KEYS-END -->
