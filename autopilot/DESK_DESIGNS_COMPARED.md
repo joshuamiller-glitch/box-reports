@@ -315,3 +315,196 @@ DESIGNS DONE (books with every window month DONE, per session): v0.2.2 Asia 3/3 
 | best single landscape code per book (MF1 g75a30, MF2 tr50, MF4 g67a70, MF5 x7) | MF4 (in mix) | 2,850,996 (+0%) | -158,564 / -163,622 | -118,756 / -110,130 | 52,064 / 54,746 | 13,189 / 16,454 | 389 / 549 | 4/9, 3/7, 5/7 | no / no / no |
 | best single landscape code per book (MF1 g75a30, MF2 tr50, MF4 g67a70, MF5 x7) | MF5 (in mix) | 2,850,593 (+0%) | -167,262 / -163,622 | -100,355 / -110,130 | 54,321 / 54,746 | 6,100 / 8,125 | 539 / 712 | 3/9, 2/7, 5/7 | no / no / no |
 
+# London: window 202309-202610 (37 months)
+
+## London: SESSION MIX
+
+| design | books in the mix / not complete | income managed (vs bracket) | max DD managed / bracket | worst week managed / bracket | weekly st.dev. managed / bracket | largest single give-back $ managed / bracket | trades giving back > 50% of a peak >= $500, managed / bracket | smoother quarters all, up, down | floors 10 / 20 / 30% |
+|---|---|---|---|---|---|---|---|---|---|
+| v0.2.2 (DK22 main) | MF1, MF3 | 284,800 (-68%) | -336,126 / -224,333 | -82,790 / -107,350 | 19,661 / 23,472 | 22,529 / 19,919 | 1484 / 923 | 6/14, 5/11, 4/12 | no / no / no |
+| v0.3 (DK3 main) | MF1, MF3 | 449,142 (-49%) | -274,932 / -224,333 | -67,484 / -107,350 | 19,410 / 23,472 | 17,239 / 19,919 | 1398 / 923 | 6/14, 2/11, 4/12 | no / no / no |
+| v0.4 ratchet-only | MF1, MF3 | 639,210 (-27%) | -333,975 / -224,333 | -127,907 / -107,350 | 25,654 / 23,472 | 26,819 / 19,919 | 1306 / 923 | 1/14, 2/11, 0/12 | no / no / no |
+| v0.4-ceiling (own target as ceiling) | MF1, MF3 | 883,652 (+0%) | -244,175 / -224,333 | -106,687 / -107,350 | 23,197 / 23,472 | 19,179 / 19,919 | 966 / 923 | 8/14, 5/11, 8/12 | no / no / no |
+| v0.5 bank half, run half | MF1, MF3 | 727,136 (-17%) | -267,977 / -224,333 | -111,256 / -107,350 | 23,365 / 23,472 | 30,414 / 19,919 | 1215 / 923 | 1/14, 3/11, 0/12 | no / no / no |
+| v0.6 ratchet + ABORT | MF1, MF3 | 625,315 (-29%) | -348,763 / -224,333 | -117,276 / -107,350 | 25,413 / 23,472 | 26,819 / 19,919 | 1316 / 923 | 2/14, 2/11, 1/12 | no / no / no |
+| v0.7 bracket + near-target guard (pl70k50) | MF1, MF3 | 575,916 (-35%) | -272,902 / -224,333 | -104,866 / -107,350 | 23,409 / 23,472 | 18,039 / 19,919 | 1411 / 923 | 6/14, 2/11, 3/12 | no / no / no |
+| v0.8 (scale out in thirds) | none complete | not run yet |||||||| 
+| v0.9 (volatility-sized give-back) | none complete | not run yet |||||||| 
+| v0.10 (level-anchored stop) | none complete | not run yet |||||||| 
+| v0.11 (trend day vs range day) | none complete | not run yet |||||||| 
+| v0.12 (momentum roll-over) | none complete | not run yet |||||||| 
+| v0.13 (tape-led defence (Asia, London only)) | none complete | not run yet |||||||| 
+| v0.14 (time of session) | none complete | not run yet |||||||| 
+| v0.15 (per-book winner profile) | none complete | not run yet |||||||| 
+| A1 volatility stop at entry (2 x s5, same lots-risk, own target; compare in $ and DD, lots differ); post-result change 22 | none complete | not run yet |||||||| 
+| A2 structure stop at entry (capped at own stop, own lots); post-result change 23 | none complete | not run yet |||||||| 
+| A3 chandelier trail (3 x ATR5, no target); post-result change 24 | none complete | not run yet |||||||| 
+| A4 EMA21 trail once up 1 unit (no target); post-result change 25 | none complete | not run yet |||||||| 
+| A5 parabolic-SAR trail (no target); post-result change 26 | none complete | not run yet |||||||| 
+| B1 R-multiple ladder (thirds at 1R/2R, ratchet runner); post-result change 27 | none complete | not run yet |||||||| 
+| B2 exhaustion take (RSI14 80/20 turn, half); post-result change 28 | none complete | not run yet |||||||| 
+| B3 VWAP-band take (+/-2 sd, half); post-result change 29 | none complete | not run yet |||||||| 
+| C1 halve-and-hold (cut half at -50% of stop); post-result change 30 | none complete | not run yet |||||||| 
+| C2 adverse-speed cut (1 unit in 60 s); post-result change 31 | none complete | not run yet |||||||| 
+| D1 pyramid into a winner (+1R add half once, stop to entry, ratchet) | none complete | not run yet |||||||| 
+| D2 scale-in entry (half first, add half if up 0.5 unit in median time) | none complete | not run yet |||||||| 
+| E1 continuation re-entry after a ratchet stop-out in profit | none complete | not run yet |||||||| 
+| E2 no same-direction re-entry 15 min after a full stop | none complete | not run yet |||||||| 
+| F1 calendar-aware (ratchet 2 min before top-tier release, no entries -5/+5 min) | none complete | not run yet |||||||| 
+| F2 volatility regime (high -> no target + ratchet; low -> bracket) | none complete | not run yet |||||||| 
+| F3 day-of-week / opex / month-end (table first, one design only if it shows something) | none complete | not run yet |||||||| 
+| G1 DAY PROFIT RATCHET (never give back half the session peak above 1.0x median winning day) | none complete | not run yet |||||||| 
+| G2 same-direction crowd (3+ books in profit: bank the oldest, ratchet the rest) | none complete | not run yet |||||||| 
+| G3 opposite books may not add | none complete | not run yet |||||||| 
+| G4 loss-streak brake (after 3 full stops, half lots) | none complete | not run yet |||||||| 
+| v0.16 (the screens set the leash; post-result change 19) | none complete | not run yet |||||||| 
+| v0.17 (the screens choose the day; post-result change 20) | none complete | not run yet |||||||| 
+| v0.18 (slow divergence at the highs; post-result change 21) | none complete | not run yet |||||||| 
+| v0.16b (screens set the leash + breadth; post-result change 32; rule LP) | none complete | not run yet |||||||| 
+| v0.18b (slow divergence + breadth; post-result change 33; rule DB) | none complete | not run yet |||||||| 
+| v0.16b PRE (NY 2023-09..2024-09 pre-window, separate row; only if built) | none complete | not run yet |||||||| 
+| best single landscape code per book (MF1 tr100, MF3 so0) | MF1, MF3 | 778,909 (-12%) | -319,212 / -224,333 | -76,627 / -107,350 | 25,852 / 23,472 | 20,265 / 19,919 | 999 / 923 | 3/14, 2/11, 3/12 | no / no / no |
+
+## London: PER BOOK
+
+| design | book (row type) | income managed (vs bracket) | max DD managed / bracket | worst week managed / bracket | weekly st.dev. managed / bracket | largest single give-back $ managed / bracket | trades giving back > 50% of a peak >= $500, managed / bracket | smoother quarters all, up, down | floors 10 / 20 / 30% |
+|---|---|---|---|---|---|---|---|---|---|
+| v0.2.2 (DK22 main) | MF1 (alone) | 198,554 (-61%) | -213,104 / -107,192 | -40,155 / -52,798 | 12,176 / 16,123 | 22,529 / 19,919 | 548 / 321 | 9/14, 7/11, 7/12 | no / no / no |
+| v0.2.2 (DK22 main) | MF3 (alone) | -98,813 (-153%) | -153,491 / -47,177 | -13,866 / -23,120 | 4,755 / 6,993 | 8,310 / 7,190 | 936 / 602 | 8/14, 6/11, 7/12 | no / no / no |
+| v0.3 (DK3 main) | MF1 (alone) | 222,264 (-56%) | -156,679 / -107,192 | -36,382 / -52,798 | 11,948 / 16,123 | 17,239 / 19,919 | 531 / 321 | 9/14, 7/11, 7/12 | no / no / no |
+| v0.3 (DK3 main) | MF3 (alone) | 41,819 (-77%) | -47,513 / -47,177 | -16,070 / -23,120 | 5,809 / 6,993 | 6,755 / 7,190 | 867 / 602 | 7/14, 4/11, 4/12 | no / no / no |
+| v0.4 ratchet-only | MF1 (alone) | 336,401 (-34%) | -238,574 / -107,192 | -61,368 / -52,798 | 17,726 / 16,123 | 26,819 / 19,919 | 590 / 321 | 1/14, 3/11, 2/12 | no / no / no |
+| v0.4 ratchet-only | MF3 (alone) | 117,749 (-36%) | -68,905 / -47,177 | -27,550 / -23,120 | 6,784 / 6,993 | 9,010 / 7,190 | 716 / 602 | 6/14, 6/11, 3/12 | no / no / no |
+| v0.4-ceiling (own target as ceiling) | MF1 (alone) | 505,442 (-1%) | -103,322 / -107,192 | -46,887 / -52,798 | 16,210 / 16,123 | 19,179 / 19,919 | 341 / 321 | 8/14, 8/11, 8/12 | no / no / no |
+| v0.4-ceiling (own target as ceiling) | MF3 (alone) | 193,150 (+4%) | -54,519 / -47,177 | -23,030 / -23,120 | 7,160 / 6,993 | 7,155 / 7,190 | 625 / 602 | 9/14, 6/11, 10/12 | no / no / no |
+| v0.5 bank half, run half | MF1 (alone) | 424,262 (-17%) | -150,243 / -107,192 | -55,033 / -52,798 | 15,705 / 16,123 | 30,414 / 19,919 | 594 / 321 | 4/14, 5/11, 2/12 | no / no / no |
+| v0.5 bank half, run half | MF3 (alone) | 117,814 (-36%) | -64,812 / -47,177 | -27,395 / -23,120 | 6,528 / 6,993 | 19,690 / 7,190 | 621 / 602 | 9/14, 6/11, 4/12 | no / no / no |
+| v0.6 ratchet + ABORT | MF1 (alone) | 319,553 (-37%) | -255,421 / -107,192 | -61,368 / -52,798 | 17,789 / 16,123 | 26,819 / 19,919 | 591 / 321 | 1/14, 3/11, 2/12 | no / no / no |
+| v0.6 ratchet + ABORT | MF3 (alone) | 120,702 (-35%) | -68,727 / -47,177 | -27,550 / -23,120 | 6,733 / 6,993 | 9,010 / 7,190 | 725 / 602 | 8/14, 6/11, 4/12 | no / no / no |
+| v0.7 bracket + near-target guard (pl70k50) | MF1 (alone) | 350,922 (-31%) | -176,966 / -107,192 | -51,855 / -52,798 | 15,954 / 16,123 | 18,039 / 19,919 | 539 / 321 | 5/14, 4/11, 6/12 | no / no / no |
+| v0.7 bracket + near-target guard (pl70k50) | MF3 (alone) | 39,935 (-78%) | -90,945 / -47,177 | -27,950 / -23,120 | 7,272 / 6,993 | 6,640 / 7,190 | 872 / 602 | 2/14, 2/11, 4/12 | no / no / no |
+| v0.8 (scale out in thirds) | MF1 (alone) | 256,718 (-50%) | -157,289 / -107,192 | -56,292 / -52,798 | 13,321 / 16,123 | 49,599 / 19,919 | 861 / 321 | 9/14, 6/11, 6/12 | no / no / no |
+| best single landscape code per book (MF1 tr100, MF3 so0) | MF1 (in mix) | 784,656 (-11%) | -371,371 / -224,333 | -71,741 / -107,350 | 26,303 / 23,472 | 16,919 / 19,919 | 504 / 321 | 5/14, 1/11, 4/12 | no / no / no |
+| best single landscape code per book (MF1 tr100, MF3 so0) | MF3 (in mix) | 875,308 (-1%) | -193,751 / -224,333 | -111,154 / -107,350 | 23,561 / 23,472 | 20,265 / 7,190 | 495 / 602 | 3/14, 6/11, 2/12 | no / no / no |
+
+# NY PM: window 202410-202610 (24 months)
+
+## NY PM: SESSION MIX
+
+| design | books in the mix / not complete | income managed (vs bracket) | max DD managed / bracket | worst week managed / bracket | weekly st.dev. managed / bracket | largest single give-back $ managed / bracket | trades giving back > 50% of a peak >= $500, managed / bracket | smoother quarters all, up, down | floors 10 / 20 / 30% |
+|---|---|---|---|---|---|---|---|---|---|
+| v0.2.2 (DK22 main) | MF2, MF3 | 158,436 (-76%) | -110,164 / -134,363 | -42,993 / -44,139 | 16,414 / 20,021 | 24,499 / 28,539 | 744 / 454 | 6/9, 6/7, 1/7 | no / no / no |
+| v0.3 (DK3 main) | MF2, MF3 | 422,023 (-36%) | -112,257 / -134,363 | -35,926 / -44,139 | 18,062 / 20,021 | 25,779 / 28,539 | 678 / 454 | 6/9, 5/7, 2/7 | no / no / no |
+| v0.4 ratchet-only | MF2, MF3 | 726,210 (+10%) | -99,650 / -134,363 | -44,469 / -44,139 | 21,881 / 20,021 | 21,829 / 28,539 | 629 / 454 | 2/9, 1/7, 3/7 | no / no / no |
+| v0.4-ceiling (own target as ceiling) | MF2, MF3 | 605,915 (-8%) | -109,320 / -134,363 | -44,139 / -44,139 | 19,947 / 20,021 | 21,829 / 28,539 | 458 / 454 | 2/9, 0/7, 5/7 | no / no / no |
+| v0.5 bank half, run half | MF2, MF3 | 681,839 (+4%) | -101,387 / -134,363 | -43,934 / -44,139 | 21,500 / 20,021 | 22,819 / 28,539 | 488 / 454 | 1/9, 0/7, 3/7 | no / no / no |
+| v0.6 ratchet + ABORT | MF2, MF3 | 727,261 (+11%) | -99,650 / -134,363 | -44,469 / -44,139 | 21,905 / 20,021 | 21,829 / 28,539 | 630 / 454 | 2/9, 1/7, 3/7 | no / no / no |
+| v0.7 bracket + near-target guard (pl70k50) | MF2, MF3 | 553,095 (-16%) | -133,019 / -134,363 | -45,519 / -44,139 | 19,285 / 20,021 | 25,309 / 28,539 | 558 / 454 | 1/9, 0/7, 3/7 | no / no / no |
+| v0.8 (scale out in thirds) | none complete (MF3 not complete) | not run yet |||||||| 
+| v0.9 (volatility-sized give-back) | none complete | not run yet |||||||| 
+| v0.10 (level-anchored stop) | none complete | not run yet |||||||| 
+| v0.11 (trend day vs range day) | none complete | not run yet |||||||| 
+| v0.12 (momentum roll-over) | none complete | not run yet |||||||| 
+| v0.13 (tape-led defence (Asia, London only)) | none complete | not run yet |||||||| 
+| v0.14 (time of session) | none complete | not run yet |||||||| 
+| v0.15 (per-book winner profile) | none complete (MF2 not complete) | not run yet |||||||| 
+| A1 volatility stop at entry (2 x s5, same lots-risk, own target; compare in $ and DD, lots differ); post-result change 22 | none complete | not run yet |||||||| 
+| A2 structure stop at entry (capped at own stop, own lots); post-result change 23 | none complete | not run yet |||||||| 
+| A3 chandelier trail (3 x ATR5, no target); post-result change 24 | none complete | not run yet |||||||| 
+| A4 EMA21 trail once up 1 unit (no target); post-result change 25 | none complete | not run yet |||||||| 
+| A5 parabolic-SAR trail (no target); post-result change 26 | none complete | not run yet |||||||| 
+| B1 R-multiple ladder (thirds at 1R/2R, ratchet runner); post-result change 27 | none complete | not run yet |||||||| 
+| B2 exhaustion take (RSI14 80/20 turn, half); post-result change 28 | none complete | not run yet |||||||| 
+| B3 VWAP-band take (+/-2 sd, half); post-result change 29 | none complete | not run yet |||||||| 
+| C1 halve-and-hold (cut half at -50% of stop); post-result change 30 | none complete | not run yet |||||||| 
+| C2 adverse-speed cut (1 unit in 60 s); post-result change 31 | none complete | not run yet |||||||| 
+| D1 pyramid into a winner (+1R add half once, stop to entry, ratchet) | none complete | not run yet |||||||| 
+| D2 scale-in entry (half first, add half if up 0.5 unit in median time) | none complete | not run yet |||||||| 
+| E1 continuation re-entry after a ratchet stop-out in profit | none complete | not run yet |||||||| 
+| E2 no same-direction re-entry 15 min after a full stop | none complete | not run yet |||||||| 
+| F1 calendar-aware (ratchet 2 min before top-tier release, no entries -5/+5 min) | none complete | not run yet |||||||| 
+| F2 volatility regime (high -> no target + ratchet; low -> bracket) | none complete | not run yet |||||||| 
+| F3 day-of-week / opex / month-end (table first, one design only if it shows something) | none complete | not run yet |||||||| 
+| G1 DAY PROFIT RATCHET (never give back half the session peak above 1.0x median winning day) | none complete | not run yet |||||||| 
+| G2 same-direction crowd (3+ books in profit: bank the oldest, ratchet the rest) | none complete | not run yet |||||||| 
+| G3 opposite books may not add | none complete | not run yet |||||||| 
+| G4 loss-streak brake (after 3 full stops, half lots) | none complete | not run yet |||||||| 
+| v0.16 (the screens set the leash; post-result change 19) | none complete | not run yet |||||||| 
+| v0.17 (the screens choose the day; post-result change 20) | none complete | not run yet |||||||| 
+| v0.18 (slow divergence at the highs; post-result change 21) | none complete | not run yet |||||||| 
+| v0.16b (screens set the leash + breadth; post-result change 32; rule LP) | none complete | not run yet |||||||| 
+| v0.18b (slow divergence + breadth; post-result change 33; rule DB) | none complete | not run yet |||||||| 
+| v0.16b PRE (NY 2023-09..2024-09 pre-window, separate row; only if built) | none complete (MF2 not complete) | not run yet |||||||| 
+| best single landscape code per book (MF2 xi15all, MF3 x7) | MF2, MF3 | 543,807 (-17%) | -79,217 / -134,363 | -47,044 / -44,139 | 19,579 / 20,021 | 18,575 / 28,539 | 336 / 454 | 3/9, 0/7, 3/7 | no / no / no |
+
+## NY PM: PER BOOK
+
+| design | book (row type) | income managed (vs bracket) | max DD managed / bracket | worst week managed / bracket | weekly st.dev. managed / bracket | largest single give-back $ managed / bracket | trades giving back > 50% of a peak >= $500, managed / bracket | smoother quarters all, up, down | floors 10 / 20 / 30% |
+|---|---|---|---|---|---|---|---|---|---|
+| v0.2.2 (DK22 main) | MF2 (alone) | -36,355 (-115%) | -113,521 / -165,629 | -23,729 / -41,926 | 8,485 / 18,229 | 24,499 / 28,539 | 357 / 239 | 8/9, 7/7, 6/7 | no (smooth) / no (smooth) / no (smooth) |
+| v0.2.2 (DK22 main) | MF3 (alone) | 52,793 (-87%) | -106,151 / -75,125 | -28,499 / -28,888 | 8,526 / 14,432 | 18,829 / 14,494 | 387 / 215 | 6/9, 4/7, 3/7 | no / no / no |
+| v0.3 (DK3 main) | MF2 (alone) | 70,585 (-70%) | -86,179 / -165,629 | -29,665 / -41,926 | 12,631 / 18,229 | 25,779 / 28,539 | 309 / 239 | 7/9, 6/7, 5/7 | no (smooth) / no (smooth) / no (smooth) |
+| v0.3 (DK3 main) | MF3 (alone) | 221,462 (-47%) | -70,389 / -75,125 | -29,739 / -28,888 | 10,095 / 14,432 | 14,044 / 14,494 | 369 / 215 | 6/9, 4/7, 3/7 | no / no / no |
+| v0.4 ratchet-only | MF2 (alone) | 392,175 (+67%) | -134,559 / -165,629 | -43,148 / -41,926 | 20,046 / 18,229 | 21,829 / 28,539 | 240 / 239 | 2/9, 4/7, 1/7 | no / no / no |
+| v0.4 ratchet-only | MF3 (alone) | 512,234 (+23%) | -75,185 / -75,125 | -30,643 / -28,888 | 16,126 / 14,432 | 16,889 / 14,494 | 389 / 215 | 2/9, 1/7, 1/7 | no / no / no |
+| v0.4-ceiling (own target as ceiling) | MF2 (alone) | 274,861 (+17%) | -156,572 / -165,629 | -43,148 / -41,926 | 19,145 / 18,229 | 21,829 / 28,539 | 235 / 239 | 6/9, 4/7, 4/7 | no / no / no |
+| v0.4-ceiling (own target as ceiling) | MF3 (alone) | 412,114 (-1%) | -67,280 / -75,125 | -30,263 / -28,888 | 14,457 / 14,432 | 14,084 / 14,494 | 223 / 215 | 4/9, 3/7, 2/7 | no / no / no |
+| v0.5 bank half, run half | MF2 (alone) | 353,325 (+50%) | -140,869 / -165,629 | -43,148 / -41,926 | 19,151 / 18,229 | 22,029 / 28,539 | 232 / 239 | 4/9, 4/7, 2/7 | no / no / no |
+| v0.5 bank half, run half | MF3 (alone) | 460,498 (+11%) | -67,275 / -75,125 | -31,734 / -28,888 | 14,682 / 14,432 | 22,819 / 14,494 | 256 / 215 | 2/9, 1/7, 1/7 | no / no / no |
+| v0.6 ratchet + ABORT | MF2 (alone) | 386,555 (+64%) | -134,559 / -165,629 | -43,148 / -41,926 | 19,967 / 18,229 | 21,829 / 28,539 | 241 / 239 | 2/9, 4/7, 1/7 | no / no / no |
+| v0.6 ratchet + ABORT | MF3 (alone) | 512,234 (+23%) | -75,185 / -75,125 | -30,643 / -28,888 | 16,126 / 14,432 | 16,889 / 14,494 | 389 / 215 | 2/9, 1/7, 1/7 | no / no / no |
+| v0.7 bracket + near-target guard (pl70k50) | MF2 (alone) | 113,645 (-52%) | -167,293 / -165,629 | -41,926 / -41,926 | 17,979 / 18,229 | 25,309 / 28,539 | 252 / 239 | 7/9, 5/7, 4/7 | no / no / no |
+| v0.7 bracket + near-target guard (pl70k50) | MF3 (alone) | 364,881 (-12%) | -67,969 / -75,125 | -30,263 / -28,888 | 13,325 / 14,432 | 14,084 / 14,494 | 306 / 215 | 3/9, 2/7, 3/7 | no / no / no |
+| best single landscape code per book (MF2 xi15all, MF3 x7) | MF2 (in mix) | 633,457 (-4%) | -94,366 / -134,363 | -44,139 / -44,139 | 19,669 / 20,021 | 18,575 / 28,539 | 191 / 239 | 1/9, 1/7, 3/7 | no / no / no |
+| best single landscape code per book (MF2 xi15all, MF3 x7) | MF3 (in mix) | 568,406 (-14%) | -103,870 / -134,363 | -47,239 / -44,139 | 20,271 / 20,021 | 12,119 / 14,494 | 145 / 215 | 1/9, 0/7, 3/7 | no / no / no |
+
+## G. DESK-LEVEL ROWS (whole-mix sets TL3_DX_<S>_G<n>_M vs the live mix as run, same windows; G1 first)
+
+| row | session | window | income managed / live (change) | max DD managed / live | worst DAY managed / live | worst week managed / live | weekly st.dev. | largest single DAY give-back (peak minus end of day, managed) | rule fired (days / entries) | floors 10 / 20 / 30% |
+|---|---|---|---|---|---|---|---|---|---|---|
+| G1 | Asia | 202309-202610 (37 months) | 202,004 / 893,671 (-77%) | -124,132 / -67,941 | -18,351 / -18,351 | -29,664 / -37,409 | 11,158 / 18,895 | 19,929 | g1halt 443, crowdbanks 0, g3blocks 0, fullstops>=3 118, entry:g1 443 of 798 days | no / no / no |
+| G1 | NY AM | 202410-202610 (24 months) | 1,812,484 / 2,847,328 (-36%) | -159,401 / -163,622 | -49,899 / -49,899 | -67,602 / -110,130 | 34,750 / 54,746 | 57,615 | g1halt 253, crowdbanks 0, g3blocks 0, fullstops>=3 254, entry:g1 253 of 519 days | no (smooth) / no (smooth) / no (smooth) |
+| G1 | London | 202309-202610 (37 months) | 452,712 / 881,056 (-49%) | -181,590 / -224,333 | -46,565 / -81,817 | -56,467 / -107,350 | 16,548 / 23,472 | 49,638 | entry:g1 319, g1halt 319, crowdbanks 0, g3blocks 0, fullstops>=3 101 of 798 days | no / no / no |
+| G1 | NY PM | 202410-202610 (24 months) | 456,142 / 658,056 (-31%) | -102,281 / -134,363 | -52,096 / -52,096 | -43,719 / -44,139 | 16,912 / 20,021 | 52,192 | entry:g1 183, g1halt 183, crowdbanks 0, g3blocks 0, fullstops>=3 174 of 519 days | no / no / no |
+| G2 | Asia | 202309-202610 (37 months) | 632,026 / 893,671 (-29%) | -109,531 / -67,941 | -18,329 / -18,351 | -37,847 / -37,409 | 17,477 / 18,895 | 0 | g1halt 0, crowdbanks 424, g3blocks 0, fullstops>=3 276, entry:g2 424 of 798 days | no / no / no |
+| G2 | NY AM | 202410-202610 (24 months) | 1,043,226 / 2,847,328 (-63%) | -154,118 / -163,622 | -45,277 / -49,899 | -72,873 / -110,130 | 36,901 / 54,746 | 0 | entry:g2 2488, g1halt 0, crowdbanks 2488, g3blocks 0, fullstops>=3 395 of 519 days | no (smooth) / no (smooth) / no (smooth) |
+| G2 | London | 202309-202610 (37 months) | 382,039 / 881,056 (-57%) | -311,162 / -224,333 | -81,817 / -81,817 | -102,422 / -107,350 | 22,232 / 23,472 | 0 | g1halt 0, crowdbanks 173, g3blocks 0, fullstops>=3 192, entry:g2 173 of 798 days | no / no / no |
+| G2 | NY PM | 202410-202610 (24 months) | 511,330 / 658,056 (-22%) | -112,531 / -134,363 | -52,096 / -52,096 | -44,139 / -44,139 | 18,974 / 20,021 | 0 | entry:g2 156, g1halt 0, crowdbanks 156, g3blocks 0, fullstops>=3 252 of 519 days | no / no / no |
+| G3 | Asia | 202309-202610 (37 months) | 887,922 / 893,671 (-1%) | -71,273 / -67,941 | -17,883 / -18,351 | -36,645 / -37,409 | 18,513 / 18,895 | 0 | entry:g3 14522, g1halt 0, crowdbanks 0, g3blocks 14522, fullstops>=3 245 of 798 days | no / no / no |
+| G3 | NY AM | 202410-202610 (24 months) | 2,209,885 / 2,847,328 (-22%) | -168,152 / -163,622 | -51,680 / -49,899 | -106,861 / -110,130 | 47,208 / 54,746 | 0 | entry:g3 55031, g1halt 0, crowdbanks 0, g3blocks 55031, fullstops>=3 300 of 519 days | no / no / no |
+| G3 | London | 202309-202610 (37 months) | 616,701 / 881,056 (-30%) | -191,147 / -224,333 | -62,096 / -81,817 | -96,161 / -107,350 | 21,373 / 23,472 | 0 | g1halt 0, crowdbanks 0, g3blocks 39290, fullstops>=3 175, entry:g3 39290 of 798 days | no / no / no |
+| G3 | NY PM | 202410-202610 (24 months) | 589,565 / 658,056 (-10%) | -136,206 / -134,363 | -39,326 / -52,096 | -50,597 / -44,139 | 20,189 / 20,021 | 0 | entry:g3 13428, g1halt 0, crowdbanks 0, g3blocks 13428, fullstops>=3 216 of 519 days | no / no / no |
+| G4 | Asia | 202309-202610 (37 months) | 797,931 / 893,671 (-11%) | -65,749 / -67,941 | -17,616 / -18,351 | -35,758 / -37,409 | 17,260 / 18,895 | 0 | g1halt 0, crowdbanks 0, g3blocks 0, fullstops>=3 248 of 798 days | no / no / no |
+| G4 | NY AM | 202410-202610 (24 months) | 2,657,666 / 2,847,328 (-7%) | -148,237 / -163,622 | -50,740 / -49,899 | -91,959 / -110,130 | 47,317 / 54,746 | 0 | g1halt 0, crowdbanks 0, g3blocks 0, fullstops>=3 365 of 519 days | YES / YES / YES |
+| G4 | London | 202309-202610 (37 months) | 817,811 / 881,056 (-7%) | -191,047 / -224,333 | -47,625 / -81,817 | -61,455 / -107,350 | 20,786 / 23,472 | 0 | g1halt 0, crowdbanks 0, g3blocks 0, fullstops>=3 184 of 798 days | no / no / no |
+| G4 | NY PM | 202410-202610 (24 months) | 670,466 / 658,056 (+2%) | -132,103 / -134,363 | -37,527 / -52,096 | -41,496 / -44,139 | 18,832 / 20,021 | 0 | g1halt 0, crowdbanks 0, g3blocks 0, fullstops>=3 255 of 519 days | no / no / no |
+
+G3 (opposite books may not add): the cost / saving is the net of the live mix trades at the blocked entry times (kind g3 records: t, tag, side); matched list to be added when the first G3 rows exist (this generator reports the whole-mix result and the block counts). Rows are shown per session as the sets finish; ZZDEFG* smoke sets are not scored.
+
+## CONTEXT DESIGNS v0.16 - v0.18 (post-result changes 19-21): availability and how often the context changed the action
+
+Availability file: present, first lines: book,window,n,v16_avail,v16_loose,v16_mixed,v16_tight,v16_na,v17_avail,v17_UP,v17_DOWN,v17_MIXED,v17_NA,v18_avail / Asia MF1,window,150,0.92,0.11333333333333333,0.8,0.006666666666666667,0.08,0.9466666666666667,0.02,0.013333333333333334,0.9133333333333333,0.05333333333333334,0.41333333333333333 / Asia MF2,window,150,0.92,0.31333333333333335,0.6,0.006666666666666667,0.08,0.8266666666666667,0.006666666666666667,0.013333333333333334,0.8066666666666666,0.17333333333333334,0.16666666666666666 / Asia MF3,window,150,0.8533333333333334,0.16,0.6266666666666667,0.06666666666666667,0.14666666666666667,0.88,0.013333333333333334,0.013333333333333334,0.8533333333333334,0.12,0.15333333333333332 / NY AM MF1,window,150,1.0,0.2,0.6866666666666666,0.11333333333333333,0.0,0.9933333333333333,0.02,0.02,0.9533333333333334,0.006666666666666667,0.9866666666666667 / NY AM MF1,pre-2024-10,150,1.0,0.14,0.68,0.18,0.0,0.74,0.0,0.0,0.74,0.26,0.0
+
+Breadth availability (v16b / v18b members, tick / add valid share): see autopilot/DESK_CTX_AVAILABILITY_B.csv (per book, window and pre-window rows)
+| design | session | context AVAILABILITY share (mean over books, DESK_CTX_AVAILABILITY.csv) | trades with a context rule id (TR / HL / DV / LP / DB) or AGR:L/M/T in the log, share (of trades, books complete) |
+|---|---|---|---|
+| v0.16 (the screens set the leash; post-result change 19) | Asia | 90% | 4303 of 4316 trades = 99.7% (3 of 3 books complete) |
+| v0.16 (the screens set the leash; post-result change 19) | NY AM | 100% | 6209 of 6212 trades = 100.0% (4 of 4 books complete) |
+| v0.16 (the screens set the leash; post-result change 19) | London | 47% | no complete rows yet |
+| v0.16 (the screens set the leash; post-result change 19) | NY PM | 100% | no complete rows yet |
+| v0.17 (the screens choose the day; post-result change 20) | Asia | 88% | 340 of 3736 trades = 9.1% (3 of 3 books complete) |
+| v0.17 (the screens choose the day; post-result change 20) | NY AM | 87% | 400 of 6303 trades = 6.3% (4 of 4 books complete) |
+| v0.17 (the screens choose the day; post-result change 20) | London | 62% | no complete rows yet |
+| v0.17 (the screens choose the day; post-result change 20) | NY PM | 69% | no complete rows yet |
+| v0.18 (slow divergence at the highs; post-result change 21) | Asia | 24% | 201 of 3776 trades = 5.3% (3 of 3 books complete) |
+| v0.18 (slow divergence at the highs; post-result change 21) | NY AM | 50% | 544 of 6394 trades = 8.5% (4 of 4 books complete) |
+| v0.18 (slow divergence at the highs; post-result change 21) | London | 37% | no complete rows yet |
+| v0.18 (slow divergence at the highs; post-result change 21) | NY PM | 49% | no complete rows yet |
+| v0.16b (screens set the leash + breadth; post-result change 32; rule LP) | Asia | 90% | no complete rows yet |
+| v0.16b (screens set the leash + breadth; post-result change 32; rule LP) | NY AM | 100% | no complete rows yet |
+| v0.16b (screens set the leash + breadth; post-result change 32; rule LP) | London | 47% | no complete rows yet |
+| v0.16b (screens set the leash + breadth; post-result change 32; rule LP) | NY PM | 100% | no complete rows yet |
+| v0.18b (slow divergence + breadth; post-result change 33; rule DB) | Asia | 24% | no complete rows yet |
+| v0.18b (slow divergence + breadth; post-result change 33; rule DB) | NY AM | 50% | no complete rows yet |
+| v0.18b (slow divergence + breadth; post-result change 33; rule DB) | London | 37% | no complete rows yet |
+| v0.18b (slow divergence + breadth; post-result change 33; rule DB) | NY PM | 49% | no complete rows yet |
