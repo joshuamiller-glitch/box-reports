@@ -1,4 +1,4 @@
-# SUNDAY R5 JOINT (W-SUNDAY-MX) 28 Nov 21:23Z
+# SUNDAY R5 JOINT (W-SUNDAY-MX) 28 Nov 21:29Z
 
 **ANSWER**
 - NY AM v40f = v40c C (TL3_DX_NY_V40C_C): QUALIFIES in both folds; fold A max DD -$124,011 income $1,011,718 losers 261; fold B max DD -$120,672 income $1,326,474 losers 282 (as sent: A -$133,001 / $949,473 / 457, B -$137,104 / $1,500,548 / 555).
