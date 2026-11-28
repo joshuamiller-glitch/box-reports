@@ -277,3 +277,6 @@ A1 (volatility stop = 2 x s5, 'same lots-risk' as ordered) multiplies lots 3-5x 
 
 ## v0.17 'screens choose the day' will be mostly the bracket (LEAD, 14:58Z 28 Nov; relay)
 Under the fixed definition a TREND class (UP or DOWN) occurs at only about 1-6% of entries (about 0% in London and NY PM), so DK17 = the book's own bracket on ~95% of trades. Not tuned. Also: RISK-OFF was read as the same trend test applied downward; the reference is measured from 5 minutes after the session open (first YM quote of a Globex reopen is stale). If the relay wants a looser trend definition, it must be written and counted as a NEW design.
+
+## London MF2 'zone Half 50' key format (D-G agent, 19:01Z 28 Nov; relay)
+The relay's build string for London MF2 includes a zone Half 50 key. The R6 desk-level rows could not replicate it: no format found in the engine config. Relay: please send the exact key string/definition (or point to the engine key name) so the build base can be matched exactly.

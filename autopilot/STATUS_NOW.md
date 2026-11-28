@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-28 18:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-28 19:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-28 18:45Z | box1: busy 98%, load1 39.50, workers 14, MemAvail 79 GB | server2: busy 100%, load1 98.55, workers 44, MemAvail 910 GB | pending box1-eligible 492330 / server2-eligible 15456 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 179.52, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 1001 GB | serverB: busy 99%, load1 173.02, workers 105 (grid) + 99 (engine), 128 threads, MemAvail 957 GB | serverC: busy 100%, load1 137.56, workers 1 (grid) + 136 (engine), 128 threads, MemAvail 1453 GB | serverD: busy 100%, load1 144.91, workers 1 (grid) + 143 (engine), 64 threads, MemAvail 1453 GB
+LATEST CORES.md LINE: 2026-11-28 19:00Z | box1: busy 99%, load1 61.74, workers 16, MemAvail 58 GB | server2: busy 99%, load1 100.72, workers 41, MemAvail 1062 GB | pending box1-eligible 492234 / server2-eligible 28234 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 163.23, workers 105 (grid) + 99 (engine), 128 threads, MemAvail 943 GB | serverB: busy 100%, load1 195.35, workers 105 (grid) + 94 (engine), 128 threads, MemAvail 898 GB | serverC: busy 100%, load1 139.20, workers 1 (grid) + 131 (engine), 128 threads, MemAvail 1369 GB | serverD: busy 100%, load1 146.14, workers 1 (grid) + 148 (engine), 64 threads, MemAvail 1361 GB
 
 ## UTC TIME WRITTEN
-2026-11-28 18:45Z
+2026-11-28 19:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-28 18:45Z | box1: busy 98%, load1 39.50, workers 1
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 78.5 GB; live reservations 0 (0 GB); workers 14, of which TP-adopted 14 (RSS 19.4 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 39.50, 52.59, 55.75
-  by tag: NYR quota 12 running 14 hungry False RSS 19.4 GB PSS 16.1 GB
+Server 1 (this box): MemAvail 56.6 GB; live reservations 7 (7 GB); workers 16, of which TP-adopted 16 (RSS 21.3 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 61.74, 62.43, 59.57
+  by tag: NYR quota 12 running 12 hungry False RSS 16.6 GB PSS 14.3 GB; REST quota 0 running 4 hungry False RSS 4.7 GB PSS 3.7 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_Lac6063ae_ALNCT70m (x12);TL3_NYE_Lac6063ae_ALNCT63m (x12);TL3_NYE_Lac6063ae_ALNCT77m (x4);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 99.51, 102.07, 102.31|/dev/md2         28T  2.8T   26T  10% /mnt/l2|80|
+  top running jobs: TL3_NYE_L2bf211c5_ALNCT21p (x12);TL3_NYE_L2bf211c5_ALNCT28p (x10);TL3_NYE_L2bf211c5_ALNCT14p (x10);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 94.86, 95.18, 97.60|/dev/md2         28T  2.8T   26T  10% /mnt/l2|83|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 99.51, 102.07, 102.31|/dev/
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261128_1604Z_Josh-score-v04-v07-now-and-keep-queue-above-3h.md 20261128_1612Z_Josh-report-per-book-best-version-not-pass-fail.md 20261128_1618Z_Josh-give-back-rule-on-EVERY-book-in-the-chosen-mixes.md 20261128_1611Z_Josh-v40b-exact-keys.md 20261128_1621Z_Josh-standing-order-mac-offline.md
+20261128_1618Z_Josh-give-back-rule-on-EVERY-book-in-the-chosen-mixes.md 20261128_1611Z_Josh-v40b-exact-keys.md 20261128_1621Z_Josh-standing-order-mac-offline.md 20261128_1849Z_Josh-manager-judge-85pct-on-build-keys.md 20261128_1852Z_Josh-addendum-recents-asia-leash.md
