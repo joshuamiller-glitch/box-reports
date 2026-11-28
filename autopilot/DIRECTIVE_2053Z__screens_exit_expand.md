@@ -1,0 +1,12 @@
+# Josh: the "screens turn against the trade" loser exit - expand it and get it ready for the build
+
+Josh, 28 Nov 20:51Z, verbatim: "1. is great"
+(He is answering the relay's summary of IR_MANAGEMENT_PAGE.md item 1: the ES / RTY screens exit "xs" cuts full stops at no income cost on LO-ZB 13.5 -> 5.9 per 100 trades, NP-YM 18.3 -> 12.1, NP-MACD 14.5 -> 8.6 with more income; the time stop "tstop" on NY-NODE 18.0 -> 15.1 with more income; "scr" on LO-CRUDE 10.3 -> 7.3 at -6%.)
+
+(relay) Written by the relay (Claude), not typed by Josh, from here down. Research order only. Top class beside the Sunday items: this is a candidate for Sunday's build.
+
+1. EVERY BOOK, not five: run xs, tstop, scr (and spd) on every book of the build (NY-FIB, NY-VALUE, NY-NODE, NY-OFI; AS-NR7, AS-RSI, AS-VWAPBRK with FX / copper / ES as the Asia screens; LO-CRUDE, LO MF2, LO-ZB; NP-ZN, NP-YM) ON TOP OF the build's give-back keys (the build Josh has), per book: full stops per 100 trades, income, largest loss, and the session mix max DD / worst week. Last 3 and 6 months first, then both folds, then all months (check the drawdown across the fold seam).
+2. WIDEN xs: which screen (ES, RTY, YM, each alone and 2 of 3), the size and speed of the turn that triggers it, how long it must persist, whether NQ itself must also be against the trade, only-when-under-water vs any time, and the combination xs + tstop + scr as a stack; two or three settings each, no fine grid. Pick per book by: fewest full stops among settings keeping >= 95% of the book's income (also show 90% and 100%).
+3. THE SESSION ROW for Sunday: the build's keys + the best loser exit per book, jointly, per session; if it is not worse than the build on max DD and worst week in both folds and in the last 6 months, add it to SUNDAY BUILD KEYS FINAL.
+4. SPEC FOR THE RELAY, as soon as item 1 has numbers (do not wait for the widening): IR_MANAGEMENT_KEYS.md must give for xs, tstop, scr the exact definition a coder needs: which instruments and contracts, bar / second sampling, the formula and thresholds, the evaluation order against the stop / ratchet / lock, what happens on a missing screen feed, and 3 match vectors per key (one that exits, one that nearly exits, one full stop) with per-second state. The build already receives ES, RTY, YM, CL, ZB, ZN, 6J and the megacaps live.
+5. The same three keys are the first management stack for the new inverted-R candidates (IR_FIRST_LOOK.md): run them there next.
