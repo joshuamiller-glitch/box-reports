@@ -1,4 +1,4 @@
-# DESK_BEST_PER_BOOK (generated 2026-11-28 16:11Z by code/th_algo/ar_bestbook.py; order 1612Z; research only)
+# DESK_BEST_PER_BOOK (generated 2026-11-28 16:20Z by code/th_algo/ar_bestbook.py; order 1612Z; research only)
 
 HEADLINE FORM: per design, which books it HELPS and at what income price, which it HURTS, which it leaves alone. HELPS = max DD shallower OR worst week better, AND the largest single give-back smaller (income cost shown). HURTS = DD deeper AND worst week worse AND give-back not smaller. LEAVES ALONE = DD, worst week and income all within 2% of the reference. PARTIAL = some measures better, some worse. Floors 10/20/30% and the strict PASS stay in DESK_DESIGNS_COMPARED.md as columns for information. Reference: the book on its fixed bracket (alone-bare _A rows) or the live mix as run (in-mix _M rows of v0.7 and the landscape codes). Windows: Asia / London 2023-09..2026-10, NY AM / NY PM 2024-10..2026-10, Nov 2025 out. Designs appear when all window months of a book are DONE.
 
@@ -209,6 +209,30 @@ HEADLINE FORM: per design, which books it HELPS and at what income price, which 
 | PARTIAL | Asia MF3 (alone) | Asia MF3: DD -101,907 vs -103,232, worst week -52,309 vs -39,659, income 445,539 (-30%), largest give-back 33,439 vs 12,119, trades >50% give-back 1009 vs 1011 |
 | HURTS | NY AM MF2 (alone) | NY AM MF2: DD -366,955 vs -263,422, worst week -67,948 vs -59,825, income -343,655 (-302%), largest give-back 52,554 vs 15,369, trades >50% give-back 966 vs 629 |
 
+**A1 volatility stop at entry (2 x s5, same lots-risk, own target; compare in $ and DD, lots differ); post-result change 22 helps 0 of 7 books; partial 1 (NY AM MF5); leaves alone 0; hurts 6 (NY AM MF1, NY AM MF2, NY AM MF4, Asia MF1, Asia MF2, Asia MF3)**
+
+| class | book | detail |
+|---|---|---|
+| PARTIAL | NY AM MF5 (alone) | NY AM MF5: DD -84,625 vs -103,673, worst week -45,470 vs -50,861, income 341,651 (+33%), largest give-back 16,918 vs 8,125, trades >50% give-back 732 vs 712 |
+| HURTS | NY AM MF1 (alone) | NY AM MF1: DD -950,510 vs -158,282, worst week -144,820 vs -81,412, income 234,813 (-81%), largest give-back 101,357 vs 29,179, trades >50% give-back 774 vs 543 |
+| HURTS | NY AM MF2 (alone) | NY AM MF2: DD -480,768 vs -263,422, worst week -93,524 vs -59,825, income -210,342 (-224%), largest give-back 30,337 vs 15,369, trades >50% give-back 761 vs 629 |
+| HURTS | NY AM MF4 (alone) | NY AM MF4: DD -554,281 vs -199,315, worst week -94,942 vs -73,124, income -83,998 (-119%), largest give-back 32,004 vs 16,454, trades >50% give-back 936 vs 549 |
+| HURTS | Asia MF1 (alone) | Asia MF1: DD -153,602 vs -111,441, worst week -82,557 vs -50,206, income 615,182 (-30%), largest give-back 47,635 vs 14,634, trades >50% give-back 641 vs 1054 |
+| HURTS | Asia MF2 (alone) | Asia MF2: DD -465,323 vs -92,225, worst week -43,961 vs -30,707, income -16,626 (-104%), largest give-back 32,237 vs 15,529, trades >50% give-back 284 vs 280 |
+| HURTS | Asia MF3 (alone) | Asia MF3: DD -893,802 vs -103,232, worst week -119,562 vs -39,659, income -423,328 (-167%), largest give-back 35,222 vs 12,119, trades >50% give-back 1383 vs 1011 |
+
+**A2 structure stop at entry (capped at own stop, own lots); post-result change 23 helps 5 of 7 books: NY AM MF2 (income -112%), NY AM MF4 (income -139%), NY AM MF5 (income -31%), Asia MF1 (income -57%), Asia MF2 (income -50%); partial 2 (NY AM MF1, Asia MF3); leaves alone 0; hurts 0**
+
+| class | book | detail |
+|---|---|---|
+| HELPS | NY AM MF2 (alone) | NY AM MF2: DD -235,155 vs -263,422, worst week -60,300 vs -59,825, income -20,561 (-112%), largest give-back 14,379 vs 15,369, trades >50% give-back 814 vs 629 |
+| HELPS | NY AM MF4 (alone) | NY AM MF4: DD -400,103 vs -199,315, worst week -72,405 vs -73,124, income -170,717 (-139%), largest give-back 14,544 vs 16,454, trades >50% give-back 994 vs 549 |
+| HELPS | NY AM MF5 (alone) | NY AM MF5: DD -122,389 vs -103,673, worst week -32,380 vs -50,861, income 176,239 (-31%), largest give-back 7,115 vs 8,125, trades >50% give-back 818 vs 712 |
+| HELPS | Asia MF1 (alone) | Asia MF1: DD -99,823 vs -111,441, worst week -45,034 vs -50,206, income 375,912 (-57%), largest give-back 13,439 vs 14,634, trades >50% give-back 685 vs 1054 |
+| HELPS | Asia MF2 (alone) | Asia MF2: DD -80,993 vs -92,225, worst week -20,509 vs -30,707, income 205,617 (-50%), largest give-back 14,264 vs 15,529, trades >50% give-back 225 vs 280 |
+| PARTIAL | NY AM MF1 (alone) | NY AM MF1: DD -255,948 vs -158,282, worst week -81,623 vs -81,412, income 361,177 (-71%), largest give-back 28,454 vs 29,179, trades >50% give-back 850 vs 543 |
+| PARTIAL | Asia MF3 (alone) | Asia MF3: DD -151,593 vs -103,232, worst week -62,377 vs -39,659, income 140,259 (-78%), largest give-back 10,919 vs 12,119, trades >50% give-back 1275 vs 1011 |
+
 **A3 chandelier trail (3 x ATR5, no target); post-result change 24 helps 0 of 6 books; partial 1 (Asia MF2); leaves alone 0; hurts 5 (NY AM MF1, NY AM MF2, NY AM MF5, Asia MF1, Asia MF3)**
 
 | class | book | detail |
@@ -304,6 +328,17 @@ HEADLINE FORM: per design, which books it HELPS and at what income price, which 
 | HELPS | Asia MF3 (alone) | Asia MF3: DD -99,171 vs -103,232, worst week -40,869 vs -39,659, income 423,171 (-33%), largest give-back 10,889 vs 12,119, trades >50% give-back 810 vs 1011 |
 | PARTIAL | NY AM MF1 (alone) | NY AM MF1: DD -179,975 vs -158,282, worst week -84,257 vs -81,412, income 1,083,066 (-14%), largest give-back 28,674 vs 29,179, trades >50% give-back 468 vs 543 |
 
+**D1 pyramid into a winner (+1R add half once, stop to entry, ratchet) helps 0 of 6 books; partial 5 (NY AM MF1, NY AM MF4, NY AM MF5, Asia MF1, Asia MF2); leaves alone 0; hurts 1 (NY AM MF2)**
+
+| class | book | detail |
+|---|---|---|
+| PARTIAL | NY AM MF1 (alone) | NY AM MF1: DD -188,456 vs -158,282, worst week -68,510 vs -81,412, income 894,284 (-29%), largest give-back 147,584 vs 29,179, trades >50% give-back 671 vs 543 |
+| PARTIAL | NY AM MF4 (alone) | NY AM MF4: DD -182,403 vs -199,315, worst week -68,498 vs -73,124, income 332,904 (-23%), largest give-back 58,749 vs 16,454, trades >50% give-back 1265 vs 549 |
+| PARTIAL | NY AM MF5 (alone) | NY AM MF5: DD -156,110 vs -103,673, worst week -43,523 vs -50,861, income 183,032 (-29%), largest give-back 33,984 vs 8,125, trades >50% give-back 1246 vs 712 |
+| PARTIAL | Asia MF1 (alone) | Asia MF1: DD -96,940 vs -111,441, worst week -34,113 vs -50,206, income 105,705 (-88%), largest give-back 21,739 vs 14,634, trades >50% give-back 778 vs 1054 |
+| PARTIAL | Asia MF2 (alone) | Asia MF2: DD -113,453 vs -92,225, worst week -26,596 vs -30,707, income 207,784 (-49%), largest give-back 18,889 vs 15,529, trades >50% give-back 263 vs 280 |
+| HURTS | NY AM MF2 (alone) | NY AM MF2: DD -391,435 vs -263,422, worst week -72,320 vs -59,825, income -284,761 (-268%), largest give-back 63,449 vs 15,369, trades >50% give-back 1125 vs 629 |
+
 **v0.16 helps 1 of 7 books: Asia MF2 (income -42%); partial 4 (NY AM MF1, NY AM MF4, NY AM MF5, Asia MF1); leaves alone 0; hurts 2 (NY AM MF2, Asia MF3)**
 
 | class | book | detail |
@@ -355,7 +390,7 @@ HEADLINE FORM: per design, which books it HELPS and at what income price, which 
 | Asia MF1 | best | v0.7 bracket + near-target guard (pl70k50) | 340,241 (-61%) | -90,967 / -111,441 | -41,917 / -50,206 | 12,034 / 14,634 | 621 / 1054 | -4,952 / 71,511, DD -53,768 / -72,079 | 170,502 / 367,427, DD -85,060 / -72,079 |
 | Asia MF1 | second | v0.17 (the screens choose the day; post-result change 20) | 436,731 (-51%) | -91,980 / -111,441 | -39,472 / -50,206 | 14,469 / 14,634 | 550 / 1054 | 50,951 / 71,511, DD -61,620 / -72,079 | 210,969 / 367,427, DD -82,808 / -72,079 |
 | Asia MF2 | best | v0.14 (time of session) | 274,267 (-33%) | -80,671 / -92,225 | -26,596 / -30,707 | 13,269 / 15,529 | 246 / 280 | 110,462 / 178,128, DD -12,904 / -11,707 | 219,706 / 334,423, DD -12,904 / -11,707 |
-| Asia MF2 | second | v0.4-ceiling (own target as ceiling) | 281,152 (-31%) | -83,578 / -92,225 | -26,596 / -30,707 | 13,269 / 15,529 | 224 / 280 | 99,689 / 178,128, DD -13,694 / -11,707 | 227,384 / 334,423, DD -13,694 / -11,707 |
+| Asia MF2 | second | A2 structure stop at entry (capped at own stop, own lots); post-result change 23 | 205,617 (-50%) | -80,993 / -92,225 | -20,509 / -30,707 | 14,264 / 15,529 | 225 / 280 | 79,295 / 178,128, DD -30,606 / -11,707 | 133,348 / 334,423, DD -30,880 / -11,707 |
 | Asia MF3 | best | C1 halve-and-hold (cut half at -50% of stop); post-result change 30 | 427,065 (-33%) | -72,399 / -103,232 | -28,446 / -39,659 | 10,309 / 12,119 | 1149 / 1011 | 51,959 / 100,134, DD -46,988 / -43,634 | 82,332 / 233,114, DD -57,059 / -45,501 |
 | Asia MF3 | second | v0.11 (trend day vs range day) | 672,362 (+6%) | -77,426 / -103,232 | -35,657 / -39,659 | 11,744 / 12,119 | 990 / 1011 | 135,027 / 100,134, DD -36,856 / -43,634 | 244,923 / 233,114, DD -55,552 / -45,501 |
 | London MF1 | best | v0.4-ceiling (own target as ceiling) | 505,442 (-1%) | -103,322 / -107,192 | -46,887 / -52,798 | 19,179 / 19,919 | 341 / 321 | 106,829 / 101,534, DD -28,998 / -31,600 | 312,196 / 305,211, DD -31,796 / -31,796 |

@@ -1,8 +1,8 @@
-# DESK_JUDGE (generated 2026-11-28 16:11Z by code/th_algo/ar_judge.py; order 1418Z; research only)
+# DESK_JUDGE (generated 2026-11-28 16:20Z by code/th_algo/ar_judge.py; order 1418Z; research only)
 
 LABELS: sections marked IN-SAMPLE choose with the whole window and then score on the same window (optimistic, fitting visible). Sections marked WALKED-FORWARD choose each book's design at every quarter start from the TRAILING 12 MONTHS ONLY and apply it to the next quarter; only that table can be used to decide what goes live. Rule (fixed before looking, same at floors 10 / 20 / 30%): among eligible designs whose income over the evaluation period is >= (1 - floor) x the bracket, take the shallowest max DD; the book's own bracket (fix_A) is always eligible, so with nothing clearing the floor the bracket is picked. Eligible designs = alone-bare _A rows of the registered designs (code/th_algo/desk_designs.json) that have every window month DONE for that book; designs with only in-mix _M rows (v0.7 sun_pl70k50, landscape codes) are NOT eligible here (no _A rows). Mix = live mix + sum over books of (chosen design - the book's own bracket), reference = live mix as run, same days. Windows: Asia / London 2023-09..2026-10, NY AM / NY PM 2024-10..2026-10, Nov 2025 out.
 
-# Asia: window 202309-202610 (37 months); eligible designs: A1 volatility stop at entry DKA1, A2 structure stop at entry DKA2, A3 chandelier trail DKA3, A4 EMA21 trail once up 1 unit DKA4, A5 parabolic-SAR trail DKA5, B1 R-multiple ladder DKB1, B2 exhaustion take DKB2, B3 VWAP-band take DKB3, C1 halve-and-hold DKC1, C2 adverse-speed cut DKC2, v0.10 DK10, v0.11 DK11, v0.12 DK12, v0.13 DK13, v0.14 DK14, v0.15 DK15, v0.16 DK16, v0.17 DK17, v0.18 DK18, v0.2.2 DK22MAIN, v0.3 DK3MAIN, v0.4 ratchet-only DK4MAIN, v0.4-ceiling DK4REF, v0.5 bank half, run half DK5, v0.6 ratchet + ABORT DK6, v0.7 bracket + near-target guard DK7, v0.8 DK8, v0.9 DK9; walkable quarters (trailing 12 months with >= 9 window months): 10 of 14 quarters (2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
+# Asia: window 202309-202610 (37 months); eligible designs: A1 volatility stop at entry DKA1, A2 structure stop at entry DKA2, A3 chandelier trail DKA3, A4 EMA21 trail once up 1 unit DKA4, A5 parabolic-SAR trail DKA5, B1 R-multiple ladder DKB1, B2 exhaustion take DKB2, B3 VWAP-band take DKB3, C1 halve-and-hold DKC1, C2 adverse-speed cut DKC2, D1 pyramid into a winner D1, v0.10 DK10, v0.11 DK11, v0.12 DK12, v0.13 DK13, v0.14 DK14, v0.15 DK15, v0.16 DK16, v0.17 DK17, v0.18 DK18, v0.2.2 DK22MAIN, v0.3 DK3MAIN, v0.4 ratchet-only DK4MAIN, v0.4-ceiling DK4REF, v0.5 bank half, run half DK5, v0.6 ratchet + ABORT DK6, v0.7 bracket + near-target guard DK7, v0.8 DK8, v0.9 DK9; walkable quarters (trailing 12 months with >= 9 window months): 10 of 14 quarters (2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
 
 ## Asia: per-book whole-window table, IN-SAMPLE (each eligible design alone vs the book's own bracket)
 
@@ -33,6 +33,7 @@ LABELS: sections marked IN-SAMPLE choose with the whole window and then score on
 | MF1 | B3 VWAP-band take DKB3 | 20,291 (-98%) | -111,913 / -111,441 | -35,384 / -50,206 | no / no / no |
 | MF1 | C1 halve-and-hold DKC1 | 350,073 (-60%) | -99,403 / -111,441 | -36,433 / -50,206 | no / no / no |
 | MF1 | C2 adverse-speed cut DKC2 | 473,937 (-46%) | -119,321 / -111,441 | -42,954 / -50,206 | no / no / no |
+| MF1 | D1 pyramid into a winner D1 | 105,705 (-88%) | -96,940 / -111,441 | -34,113 / -50,206 | no (smooth) / no (smooth) / no (smooth) |
 | MF1 | v0.16 DK16 | 110,447 (-87%) | -90,163 / -111,441 | -31,895 / -50,206 | no (smooth) / no (smooth) / no (smooth) |
 | MF1 | v0.17 DK17 | 436,731 (-51%) | -91,980 / -111,441 | -39,472 / -50,206 | no / no / no |
 | MF1 | v0.18 DK18 | 399,945 (-55%) | -112,861 / -111,441 | -47,153 / -50,206 | no / no / no |
@@ -61,6 +62,7 @@ LABELS: sections marked IN-SAMPLE choose with the whole window and then score on
 | MF2 | B3 VWAP-band take DKB3 | 185,889 (-55%) | -97,969 / -92,225 | -25,559 / -30,707 | no (smooth) / no (smooth) / no (smooth) |
 | MF2 | C1 halve-and-hold DKC1 | 256,672 (-37%) | -86,390 / -92,225 | -24,349 / -30,707 | no / no / no |
 | MF2 | C2 adverse-speed cut DKC2 | 324,088 (-21%) | -97,616 / -92,225 | -28,024 / -30,707 | no / no / no |
+| MF2 | D1 pyramid into a winner D1 | 207,784 (-49%) | -113,453 / -92,225 | -26,596 / -30,707 | no / no / no |
 | MF2 | v0.16 DK16 | 238,306 (-42%) | -102,260 / -92,225 | -26,596 / -30,707 | no / no / no |
 | MF2 | v0.17 DK17 | 260,219 (-36%) | -117,932 / -92,225 | -31,714 / -30,707 | no / no / no |
 | MF2 | v0.18 DK18 | 275,048 (-33%) | -132,054 / -92,225 | -31,714 / -30,707 | no / no / no |
@@ -80,6 +82,7 @@ LABELS: sections marked IN-SAMPLE choose with the whole window and then score on
 | MF3 | v0.14 DK14 | 568,662 (-10%) | -99,482 / -103,232 | -50,005 / -39,659 | no / no / no |
 | MF3 | v0.15 DK15 | 445,539 (-30%) | -101,907 / -103,232 | -52,309 / -39,659 | no / no / no |
 | MF3 | A1 volatility stop at entry DKA1 | -423,328 (-167%) | -893,802 / -103,232 | -119,562 / -39,659 | no / no / no |
+| MF3 | A2 structure stop at entry DKA2 | 140,259 (-78%) | -151,593 / -103,232 | -62,377 / -39,659 | no / no / no |
 | MF3 | A3 chandelier trail DKA3 | 556,825 (-12%) | -196,738 / -103,232 | -66,213 / -39,659 | no / no / no |
 | MF3 | A4 EMA21 trail once up 1 unit DKA4 | 23,599 (-96%) | -146,750 / -103,232 | -48,198 / -39,659 | no / no / no |
 | MF3 | A5 parabolic-SAR trail DKA5 | -253,121 (-140%) | -395,930 / -103,232 | -54,137 / -39,659 | no / no / no |
@@ -102,7 +105,7 @@ LABELS: sections marked IN-SAMPLE choose with the whole window and then score on
 Picks per book (walked, quarters picked): MF1: BRACKET x4, A2 structure stop at entry DKA2 x3, C1 halve-and-hold DKC1 x1, v0.9 DK9 x1, v0.17 DK17 x1; MF2: BRACKET x3, v0.9 DK9 x2, A2 structure stop at entry DKA2 x1, A3 chandelier trail DKA3 x1, B2 exhaustion take DKB2 x1, B3 VWAP-band take DKB3 x1, C2 adverse-speed cut DKC2 x1; MF3: C1 halve-and-hold DKC1 x6, v0.10 DK10 x2, A3 chandelier trail DKA3 x1, v0.5 bank half, run half DK5 x1
 IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-and-hold DKC1
 
-# NY AM: window 202410-202610 (24 months); eligible designs: A3 chandelier trail DKA3, A4 EMA21 trail once up 1 unit DKA4, A5 parabolic-SAR trail DKA5, B1 R-multiple ladder DKB1, B2 exhaustion take DKB2, B3 VWAP-band take DKB3, C1 halve-and-hold DKC1, C2 adverse-speed cut DKC2, v0.10 DK10, v0.11 DK11, v0.12 DK12, v0.14 DK14, v0.15 DK15, v0.16 DK16, v0.17 DK17, v0.18 DK18, v0.2.2 DK22MAIN, v0.3 DK3MAIN, v0.4 ratchet-only DK4MAIN, v0.4-ceiling DK4REF, v0.5 bank half, run half DK5, v0.6 ratchet + ABORT DK6, v0.7 bracket + near-target guard DK7, v0.8 DK8, v0.9 DK9; walkable quarters (trailing 12 months with >= 9 window months): 6 of 9 quarters (2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
+# NY AM: window 202410-202610 (24 months); eligible designs: A1 volatility stop at entry DKA1, A2 structure stop at entry DKA2, A3 chandelier trail DKA3, A4 EMA21 trail once up 1 unit DKA4, A5 parabolic-SAR trail DKA5, B1 R-multiple ladder DKB1, B2 exhaustion take DKB2, B3 VWAP-band take DKB3, C1 halve-and-hold DKC1, C2 adverse-speed cut DKC2, D1 pyramid into a winner D1, v0.10 DK10, v0.11 DK11, v0.12 DK12, v0.14 DK14, v0.15 DK15, v0.16 DK16, v0.17 DK17, v0.18 DK18, v0.2.2 DK22MAIN, v0.3 DK3MAIN, v0.4 ratchet-only DK4MAIN, v0.4-ceiling DK4REF, v0.5 bank half, run half DK5, v0.6 ratchet + ABORT DK6, v0.7 bracket + near-target guard DK7, v0.8 DK8, v0.9 DK9; walkable quarters (trailing 12 months with >= 9 window months): 6 of 9 quarters (2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
 
 ## NY AM: per-book whole-window table, IN-SAMPLE (each eligible design alone vs the book's own bracket)
 
@@ -122,6 +125,8 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF1 | v0.12 DK12 | 945,582 (-25%) | -156,817 / -158,282 | -67,899 / -81,412 | no / no / no |
 | MF1 | v0.14 DK14 | 835,156 (-34%) | -160,570 / -158,282 | -67,205 / -81,412 | no / no / no |
 | MF1 | v0.15 DK15 | 711,716 (-44%) | -165,662 / -158,282 | -66,670 / -81,412 | no / no / no |
+| MF1 | A1 volatility stop at entry DKA1 | 234,813 (-81%) | -950,510 / -158,282 | -144,820 / -81,412 | no / no / no |
+| MF1 | A2 structure stop at entry DKA2 | 361,177 (-71%) | -255,948 / -158,282 | -81,623 / -81,412 | no / no / no |
 | MF1 | A3 chandelier trail DKA3 | 282,360 (-78%) | -246,932 / -158,282 | -95,082 / -81,412 | no / no / no |
 | MF1 | A4 EMA21 trail once up 1 unit DKA4 | 361,394 (-71%) | -141,162 / -158,282 | -76,234 / -81,412 | no / no / no |
 | MF1 | A5 parabolic-SAR trail DKA5 | 70,120 (-94%) | -301,881 / -158,282 | -75,011 / -81,412 | no / no / no |
@@ -130,6 +135,7 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF1 | B3 VWAP-band take DKB3 | 582,445 (-54%) | -139,605 / -158,282 | -82,838 / -81,412 | no / no / no |
 | MF1 | C1 halve-and-hold DKC1 | 960,088 (-24%) | -120,375 / -158,282 | -71,261 / -81,412 | no / no / no |
 | MF1 | C2 adverse-speed cut DKC2 | 1,083,066 (-14%) | -179,975 / -158,282 | -84,257 / -81,412 | no / no / no |
+| MF1 | D1 pyramid into a winner D1 | 894,284 (-29%) | -188,456 / -158,282 | -68,510 / -81,412 | no / no / no |
 | MF1 | v0.16 DK16 | 720,718 (-43%) | -185,149 / -158,282 | -69,360 / -81,412 | no / no / no |
 | MF1 | v0.17 DK17 | 1,317,345 (+4%) | -134,650 / -158,282 | -58,461 / -81,412 | no / no / no |
 | MF1 | v0.18 DK18 | 1,170,382 (-7%) | -127,403 / -158,282 | -70,306 / -81,412 | no / no / no |
@@ -147,6 +153,8 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF2 | v0.12 DK12 | 110,252 (-35%) | -171,564 / -263,422 | -49,689 / -59,825 | no / no / no |
 | MF2 | v0.14 DK14 | -131,579 (-177%) | -212,851 / -263,422 | -62,712 / -59,825 | no / no / no |
 | MF2 | v0.15 DK15 | -343,655 (-302%) | -366,955 / -263,422 | -67,948 / -59,825 | no / no / no |
+| MF2 | A1 volatility stop at entry DKA1 | -210,342 (-224%) | -480,768 / -263,422 | -93,524 / -59,825 | no / no / no |
+| MF2 | A2 structure stop at entry DKA2 | -20,561 (-112%) | -235,155 / -263,422 | -60,300 / -59,825 | no / no / no |
 | MF2 | A3 chandelier trail DKA3 | -232,047 (-237%) | -332,823 / -263,422 | -71,239 / -59,825 | no / no / no |
 | MF2 | A4 EMA21 trail once up 1 unit DKA4 | -128,491 (-176%) | -250,638 / -263,422 | -73,090 / -59,825 | no / no / no |
 | MF2 | A5 parabolic-SAR trail DKA5 | -87,154 (-151%) | -285,997 / -263,422 | -57,786 / -59,825 | no / no / no |
@@ -155,6 +163,7 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF2 | B3 VWAP-band take DKB3 | -227,644 (-234%) | -252,362 / -263,422 | -70,067 / -59,825 | no / no / no |
 | MF2 | C1 halve-and-hold DKC1 | -16,895 (-110%) | -258,133 / -263,422 | -44,045 / -59,825 | no / no / no |
 | MF2 | C2 adverse-speed cut DKC2 | 74,254 (-56%) | -168,932 / -263,422 | -35,857 / -59,825 | no / no / no |
+| MF2 | D1 pyramid into a winner D1 | -284,761 (-268%) | -391,435 / -263,422 | -72,320 / -59,825 | no / no / no |
 | MF2 | v0.16 DK16 | -344,419 (-303%) | -367,486 / -263,422 | -66,424 / -59,825 | no / no / no |
 | MF2 | v0.17 DK17 | 182,092 (+7%) | -238,461 / -263,422 | -52,225 / -59,825 | no / no / no |
 | MF2 | v0.18 DK18 | 154,615 (-9%) | -274,991 / -263,422 | -54,690 / -59,825 | no / no / no |
@@ -172,6 +181,8 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF4 | v0.12 DK12 | 472,623 (+9%) | -158,060 / -199,315 | -64,940 / -73,124 | no / no / no |
 | MF4 | v0.14 DK14 | 278,645 (-36%) | -258,105 / -199,315 | -91,576 / -73,124 | no / no / no |
 | MF4 | v0.15 DK15 | 291,222 (-33%) | -143,810 / -199,315 | -52,976 / -73,124 | no / no / no |
+| MF4 | A1 volatility stop at entry DKA1 | -83,998 (-119%) | -554,281 / -199,315 | -94,942 / -73,124 | no / no / no |
+| MF4 | A2 structure stop at entry DKA2 | -170,717 (-139%) | -400,103 / -199,315 | -72,405 / -73,124 | no / no / no |
 | MF4 | A4 EMA21 trail once up 1 unit DKA4 | 131,204 (-70%) | -383,533 / -199,315 | -85,863 / -73,124 | no / no / no |
 | MF4 | A5 parabolic-SAR trail DKA5 | -94,499 (-122%) | -268,958 / -199,315 | -77,593 / -73,124 | no / no / no |
 | MF4 | B1 R-multiple ladder DKB1 | 213,222 (-51%) | -169,600 / -199,315 | -58,960 / -73,124 | no / no / no |
@@ -179,6 +190,7 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF4 | B3 VWAP-band take DKB3 | 121,727 (-72%) | -157,399 / -199,315 | -53,245 / -73,124 | no / no / no |
 | MF4 | C1 halve-and-hold DKC1 | 211,854 (-51%) | -233,913 / -199,315 | -61,507 / -73,124 | no / no / no |
 | MF4 | C2 adverse-speed cut DKC2 | 255,516 (-41%) | -189,562 / -199,315 | -46,372 / -73,124 | no / no / no |
+| MF4 | D1 pyramid into a winner D1 | 332,904 (-23%) | -182,403 / -199,315 | -68,498 / -73,124 | no / no / no |
 | MF4 | v0.16 DK16 | 170,277 (-61%) | -173,670 / -199,315 | -66,325 / -73,124 | no / no / no |
 | MF4 | v0.17 DK17 | 374,812 (-13%) | -192,333 / -199,315 | -65,315 / -73,124 | no / no / no |
 | MF4 | v0.18 DK18 | 406,356 (-6%) | -193,341 / -199,315 | -70,645 / -73,124 | no / no / no |
@@ -196,6 +208,8 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF5 | v0.12 DK12 | 219,390 (-14%) | -79,320 / -103,673 | -32,824 / -50,861 | no / no / no |
 | MF5 | v0.14 DK14 | 234,251 (-9%) | -99,209 / -103,673 | -39,106 / -50,861 | no / no / no |
 | MF5 | v0.15 DK15 | 194,586 (-24%) | -134,171 / -103,673 | -43,523 / -50,861 | no / no / no |
+| MF5 | A1 volatility stop at entry DKA1 | 341,651 (+33%) | -84,625 / -103,673 | -45,470 / -50,861 | no / no / no |
+| MF5 | A2 structure stop at entry DKA2 | 176,239 (-31%) | -122,389 / -103,673 | -32,380 / -50,861 | no / no / no |
 | MF5 | A3 chandelier trail DKA3 | -103,377 (-140%) | -231,143 / -103,673 | -78,281 / -50,861 | no / no / no |
 | MF5 | A4 EMA21 trail once up 1 unit DKA4 | -191,365 (-175%) | -290,090 / -103,673 | -34,419 / -50,861 | no / no / no |
 | MF5 | A5 parabolic-SAR trail DKA5 | -25,950 (-110%) | -99,899 / -103,673 | -39,638 / -50,861 | no / no / no |
@@ -204,6 +218,7 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 | MF5 | B3 VWAP-band take DKB3 | 221,814 (-13%) | -104,249 / -103,673 | -42,963 / -50,861 | no / no / no |
 | MF5 | C1 halve-and-hold DKC1 | 123,218 (-52%) | -105,707 / -103,673 | -38,556 / -50,861 | no / no / no |
 | MF5 | C2 adverse-speed cut DKC2 | 61,283 (-76%) | -89,685 / -103,673 | -23,474 / -50,861 | no / no / no |
+| MF5 | D1 pyramid into a winner D1 | 183,032 (-29%) | -156,110 / -103,673 | -43,523 / -50,861 | no / no / no |
 | MF5 | v0.16 DK16 | 206,307 (-19%) | -137,452 / -103,673 | -42,958 / -50,861 | no / no / no |
 | MF5 | v0.17 DK17 | 213,744 (-17%) | -117,447 / -103,673 | -50,861 / -50,861 | no / no / no |
 | MF5 | v0.18 DK18 | 244,687 (-4%) | -97,138 / -103,673 | -48,456 / -50,861 | no / no / no |
@@ -212,10 +227,10 @@ IN-SAMPLE whole-window picks: MF1: v0.17 DK17, MF2: v0.14 DK14, MF3: C1 halve-an
 
 | view | income managed / live (change) | max DD managed / live | worst week managed / live | weekly st.dev. managed / live | largest single give-back (picked designs / bracket books) | quarters better: smoother / shallower DD / more income (of 6) | floors 10 / 20 / 30% |
 |---|---|---|---|---|---|---|---|
-| **WALKED-FORWARD** | 888,453 / 1,959,030 (-55%) | -232,824 / -163,622 | -101,602 / -97,182 | 49,392 / 57,307 | 48,854 / 28,899 | 1 / 2 / 2 | no / no / no |
+| **WALKED-FORWARD** | 868,825 / 1,959,030 (-56%) | -246,034 / -163,622 | -101,602 / -97,182 | 47,606 / 57,307 | 48,854 / 28,899 | 1 / 2 / 2 | no / no / no |
 | IN-SAMPLE best-per-book (same days) | 1,634,185 / 1,959,030 (-17%) | -115,316 / -163,622 | -81,623 / -97,182 | 48,734 / 57,307 | not computed | not computed | no / no / no |
 
-Picks per book (walked, quarters picked): MF1: v0.10 DK10 x2, v0.12 DK12 x2, v0.11 DK11 x1, v0.18 DK18 x1; MF2: C2 adverse-speed cut DKC2 x2, v0.2.2 DK22MAIN x2, v0.11 DK11 x1, v0.14 DK14 x1; MF4: C1 halve-and-hold DKC1 x1, v0.12 DK12 x1, C2 adverse-speed cut DKC2 x1, v0.5 bank half, run half DK5 x1, v0.15 DK15 x1, v0.3 DK3MAIN x1; MF5: v0.4-ceiling DK4REF x2, v0.12 DK12 x2, C1 halve-and-hold DKC1 x1, A5 parabolic-SAR trail DKA5 x1
+Picks per book (walked, quarters picked): MF1: v0.10 DK10 x2, v0.12 DK12 x2, v0.11 DK11 x1, v0.18 DK18 x1; MF2: C2 adverse-speed cut DKC2 x2, v0.11 DK11 x1, v0.14 DK14 x1, A2 structure stop at entry DKA2 x1, v0.2.2 DK22MAIN x1; MF4: C1 halve-and-hold DKC1 x1, v0.12 DK12 x1, C2 adverse-speed cut DKC2 x1, v0.5 bank half, run half DK5 x1, v0.15 DK15 x1, v0.3 DK3MAIN x1; MF5: v0.4-ceiling DK4REF x2, v0.12 DK12 x2, C1 halve-and-hold DKC1 x1, A5 parabolic-SAR trail DKA5 x1
 IN-SAMPLE whole-window picks: MF1: C1 halve-and-hold DKC1, MF2: v0.12 DK12, MF4: B2 exhaustion take DKB2, MF5: v0.12 DK12
 
 # London: window 202309-202610 (37 months); eligible designs: v0.2.2 DK22MAIN, v0.3 DK3MAIN, v0.4 ratchet-only DK4MAIN, v0.4-ceiling DK4REF, v0.5 bank half, run half DK5, v0.6 ratchet + ABORT DK6, v0.7 bracket + near-target guard DK7, v0.8 DK8; walkable quarters (trailing 12 months with >= 9 window months): 10 of 14 quarters (2024Q3, 2024Q4, 2025Q1, 2025Q2, 2025Q3, 2025Q4, 2026Q1, 2026Q2, 2026Q3, 2026Q4)
