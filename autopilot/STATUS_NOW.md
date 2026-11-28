@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-28 16:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-28 16:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-28 16:15Z | box1: busy 99%, load1 61.41, workers 13, MemAvail 78 GB | server2: busy 100%, load1 101.91, workers 42, MemAvail 818 GB | pending box1-eligible 493352 / server2-eligible 20475 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 183.93, workers 105 (grid) + 100 (engine), 128 threads, MemAvail 950 GB | serverB: busy 100%, load1 187.15, workers 105 (grid) + 100 (engine), 128 threads, MemAvail 899 GB | serverC: busy 100%, load1 139.74, workers 1 (grid) + 139 (engine), 128 threads, MemAvail 1386 GB | serverD: busy 100%, load1 148.41, workers 1 (grid) + 149 (engine), 64 threads, MemAvail 1359 GB
+LATEST CORES.md LINE: 2026-11-28 16:30Z | box1: busy 100%, load1 65.09, workers 15, MemAvail 61 GB | server2: busy 100%, load1 105.77, workers 42, MemAvail 657 GB | pending box1-eligible 493244 / server2-eligible 24540 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 160.76, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 935 GB | serverB: busy 100%, load1 198.67, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 864 GB | serverC: busy 100%, load1 139.05, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 1356 GB | serverD: busy 100%, load1 147.99, workers 1 (grid) + 147 (engine), 64 threads, MemAvail 1349 GB
 
 ## UTC TIME WRITTEN
-2026-11-28 16:15Z
+2026-11-28 16:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-28 16:15Z | box1: busy 99%, load1 61.41, workers 1
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 77.5 GB; live reservations 0 (0 GB); workers 13, of which TP-adopted 13 (RSS 20.4 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 62.50, 68.32, 65.66
-  by tag: NYR quota 12 running 13 hungry False RSS 20.4 GB PSS 16.0 GB
+Server 1 (this box): MemAvail 60.4 GB; live reservations 1 (1 GB); workers 15, of which TP-adopted 15 (RSS 19.4 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 65.09, 62.83, 61.99
+  by tag: NYR quota 12 running 14 hungry False RSS 17.8 GB PSS 15.1 GB; NYE quota 16 running 1 hungry False RSS 1.5 GB PSS 1.4 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_L4407508c_ALNCT70p (x12);TL3_NYE_L4407508c_ALNCT77p (x6);TL3_NYE_L4407508c_ALNCT63p (x6);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 102.18, 101.83, 100.49|/dev/md2         28T  2.8T   26T  10% /mnt/l2|80|
+  top running jobs: TL3_NYE_L4407508c_ALNCT91m (x12);TL3_NYE_L4407508c_ALNCT84m (x12);TL3_NYE_L4407508c_ALNCT77m (x6);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 104.86, 102.33, 100.63|/dev/md2         28T  2.8T   26T  10% /mnt/l2|83|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 102.18, 101.83, 100.49|/dev
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261128_1503Z_Josh-internals-export-time-zone-central.md 20261128_1604Z_Josh-score-v04-v07-now-and-keep-queue-above-3h.md 20261128_1612Z_Josh-report-per-book-best-version-not-pass-fail.md 20261128_1618Z_Josh-give-back-rule-on-EVERY-book-in-the-chosen-mixes.md 20261128_1611Z_Josh-v40b-exact-keys.md
+20261128_1604Z_Josh-score-v04-v07-now-and-keep-queue-above-3h.md 20261128_1612Z_Josh-report-per-book-best-version-not-pass-fail.md 20261128_1618Z_Josh-give-back-rule-on-EVERY-book-in-the-chosen-mixes.md 20261128_1611Z_Josh-v40b-exact-keys.md 20261128_1621Z_Josh-standing-order-mac-offline.md
