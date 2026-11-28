@@ -280,3 +280,6 @@ Under the fixed definition a TREND class (UP or DOWN) occurs at only about 1-6% 
 
 ## London MF2 'zone Half 50' key format (D-G agent, 19:01Z 28 Nov; relay)
 The relay's build string for London MF2 includes a zone Half 50 key. The R6 desk-level rows could not replicate it: no format found in the engine config. Relay: please send the exact key string/definition (or point to the engine key name) so the build base can be matched exactly.
+
+## Breadth-dependent designs before 2024-10 (W-GRIDOPS, 28 Nov, LEAD order)
+To run the 2023-04..2024-09 months of the breadth-dependent designs we would need single-stock/ETF history and UW QQQ options flow for that period (purchase or none): or accept the 2024-10+ window. (1,797 rows / 176 sets parked for cause in _dynexit/parked_gaveup_breadth_feed_empty_20261128.txt; Josh's internals export is already in the feeds as tick_/internals_ and does not supply stocks_/etf_tide_QQQ_.)
