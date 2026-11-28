@@ -586,12 +586,12 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
 | NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
 
-### Asia v40g = v40d   [set TL3_DX_AS_R3B_D]
+### Asia v40g = Ntr100a50_kt_Rtr50_kt_Vg67a50_L50   [set TL3_DX_AS_R6_Ntr100a50_kt_Rtr50_kt_Vg67a50_L50]
 | book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
 |---|---|---|---|---|---|
 | AS-NR7 MF1 | 40 | 80 | 3,6 | tr=[0.5, 1.0] | flat {'d': 24.0} ctx ['fresh']; locks [[0.8, 10.0]] |
-| AS-RSI MF2 | 60 | 60 | 3,6 | gb=[0.5, 0.67] | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
-| AS-VWAPBRK MF3 | 45 | none (stop only) | 3,6 | tr=[0.5, 1.0] | none |
+| AS-RSI MF2 | 60 | 60 | 3,6 | tr=[0.5, 0.5] | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 3,6 | gb=[0.5, 0.67] | none |
 
 ### NY PM v40g = v40c C   [set TL3_DX_NP_V40C_C]
 | book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
@@ -599,11 +599,11 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0} |
 | NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0} |
 
-### London v40g = v40e   [set TL3_DX_LO_V40E]
+### London v40g = Ctr100_kt_Mg67a70_Zg75a50   [set TL3_DX_LO_R6_Ctr100_kt_Mg67a70_Zg75a50]
 | book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
 |---|---|---|---|---|---|
-| LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.5, 0.67] stuck=[30, 0.25] | none |
-| LO MF2 MF2 | 45 | none (stop only) | 1 | tr=[0.5, 0.5] stuck=[30, 0.25] | none |
+| LO-CRUDE MF1 | 90 | 30 | 4,8 | tr=[0.5, 1.0] | none |
+| LO MF2 MF2 | 45 | none (stop only) | 1 | gb=[0.7, 0.67] | none |
 | LO-ZB MF3 | 120 | none (stop only) | 1,2 | gb=[0.5, 0.75] | none |
 
 <!-- V40G-KEYS-END -->
