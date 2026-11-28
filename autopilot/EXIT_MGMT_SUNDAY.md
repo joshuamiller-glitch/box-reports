@@ -508,3 +508,36 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] | flat {'d': 96.0} ctx ['fresh'] |
 
 <!-- V40C-KEYS-END -->
+
+<!-- V40D-KEYS-BEGIN -->
+## SUNDAY BUILD KEYS: v40d candidate (W-SUNDAY-MX). Key strings as in the v40c block (gb / tr / stuck / cutat / rules flat / nft); late50 in Asia v40d = lots halved when planned hold < expanding p50 of that book winners holds (LATE_ENTRY_SPEC.md); London late75; NY PM late50 (v40c C).
+
+### NY AM v40d   [set TL3_DX_NY_R3B_D]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] cutat=[15, 0.5] | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] cutat=[15, 0.5] | none |
+
+### Asia v40d   [set TL3_DX_AS_R3B_D]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 3,6 | tr=[0.5, 1.0] | flat {'d': 24.0} ctx ['fresh']; locks [[0.8, 10.0]] |
+| AS-RSI MF2 | 60 | 60 | 3,6 | gb=[0.5, 0.67] | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 3,6 | tr=[0.5, 1.0] | none |
+
+### NY PM v40d   [set TL3_DX_NP_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0} |
+
+### London v40d   [set TL3_DX_LO_R3B_D]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | 30 | 4,8 | tr=[0.5, 1.0] | none |
+| LO MF2 MF2 | 45 | none (stop only) | 1 | gb=[0.7, 0.67] stuck=[30, 0.25] | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] | flat {'d': 96.0} ctx ['fresh'] |
+
+<!-- V40D-KEYS-END -->
