@@ -447,3 +447,64 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] mxre=one_new_extreme | none |
 
 <!-- V40B-KEYS-END -->
+
+<!-- V40C-KEYS-BEGIN -->
+## SUNDAY BUILD KEYS: v40c candidate rows C and CL (W-SUNDAY-MX; exact key strings per book). Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x old target (no target unless the bracket target is listed); tr [a, k] = trail k x stop behind best once best >= a x old target; stuck [min, R] = after min minutes, best open profit < R x risk and under water -> exit at market; cutat [min, R] = at min minutes, open loss >= R x risk -> exit at market; rules flat {d} = exit when open loss reaches d points (ctx fresh = only in a fresh context); nft {X, N} = no-follow-through exit.
+
+### NY AM v40c C   [set TL3_DX_NY_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
+
+### NY AM v40c CL   [set TL3_DX_NY_V40C_CL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] stuck=[30, 0.25] | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] cutat=[15, 0.5] | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | flat {'d': 36.0} ctx ['fresh'] |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] cutat=[15, 0.5] | none |
+
+### Asia v40c C   [set TL3_DX_AS_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 6 | tr=[0.5, 1.0] | locks [[0.8, 10.0]] |
+| AS-RSI MF2 | 60 | 60 | 6 | gb=[0.5, 0.67] | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 6 | tr=[0.5, 1.0] | none |
+
+### Asia v40c CL   [set TL3_DX_AS_V40C_CL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 6 | tr=[0.5, 1.0] | flat {'d': 24.0} ctx ['fresh']; locks [[0.8, 10.0]] |
+| AS-RSI MF2 | 60 | 60 | 6 | gb=[0.5, 0.67] | flat {'d': 24.0}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 6 | tr=[0.5, 1.0] stuck=[30, 0.25] | none |
+
+### NY PM v40c C   [set TL3_DX_NP_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0} |
+
+### NY PM v40c CL   [set TL3_DX_NP_V40C_CL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] cutat=[15, 0.5] | flat {'d': 96.0} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | nft {'X': 8.0, 'N': 20} |
+
+### London v40c C   [set TL3_DX_LO_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.5, 0.67] | none |
+| LO MF2 MF2 | 45 | none (stop only) | 1 | tr=[0.5, 0.5] | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] | none |
+
+### London v40c CL   [set TL3_DX_LO_V40C_CL]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health / loss keys |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.5, 0.67] stuck=[30, 0.25] | none |
+| LO MF2 MF2 | 45 | none (stop only) | 1 | tr=[0.5, 0.5] stuck=[30, 0.25] | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] | flat {'d': 96.0} ctx ['fresh'] |
+
+<!-- V40C-KEYS-END -->
