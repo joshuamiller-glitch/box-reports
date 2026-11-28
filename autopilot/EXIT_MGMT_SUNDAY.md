@@ -541,3 +541,36 @@ Key strings: gb [a, keep] = stop keeps `keep` of the peak once the peak >= a x t
 | LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] | flat {'d': 96.0} ctx ['fresh'] |
 
 <!-- V40D-KEYS-END -->
+
+<!-- V40F-KEYS-BEGIN -->
+## SUNDAY BUILD KEYS: v40f candidate (W-SUNDAY-MX; joint choice that holds in both walk-forward folds). Key strings as in the v40c block; plAAkBB = once best >= AA% of the old target the stop keeps BB% of the peak; _kt = bracket target and live lock / take kept.
+
+### NY AM v40f = v40c C   [set TL3_DX_NY_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NY-FIB MF1 | 120 | none (stop only) | 6 | gb=[0.3, 0.75] | none |
+| NY-VALUE MF2 | 60 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-NODE MF4 | 90 | none (stop only) | 6 | gb=[0.7, 0.67] | none |
+| NY-OFI MF5 | 60 | none (stop only) | 3 | gb=[0.7, 0.75] | none |
+
+### Asia v40f = v40d   [set TL3_DX_AS_R3B_D]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| AS-NR7 MF1 | 40 | 80 | 3,6 | tr=[0.5, 1.0] | flat {'d': 24.0}; locks [[0.8, 10.0]] |
+| AS-RSI MF2 | 60 | 60 | 3,6 | gb=[0.5, 0.67] | scratch {'d': 45, 's': 5}; takes [0.95, 30]; locks [[0.8, 0.0]] |
+| AS-VWAPBRK MF3 | 45 | none (stop only) | 3,6 | tr=[0.5, 1.0] | none |
+
+### NY PM v40f = v40c C   [set TL3_DX_NP_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| NP-ZN MF2 | 120 | none (stop only) | 3,6 | gb=[0.5, 0.75] | flat {'d': 96.0} |
+| NP-YM MF3 | 80 | none (stop only) | 3,6 | gb=[0.7, 0.67] | flat {'d': 80.0} |
+
+### London v40f = v40c C   [set TL3_DX_LO_V40C_C]
+| book | stop pts | target pts | lots (event) | exit-management key | Trade Health keys |
+|---|---|---|---|---|---|
+| LO-CRUDE MF1 | 90 | none (stop only) | 4,8 | gb=[0.5, 0.67] | none |
+| LO MF2 MF2 | 45 | none (stop only) | 1 | tr=[0.5, 0.5] | none |
+| LO-ZB MF3 | 120 | none (stop only) | 1,2 | tr=[0.5, 0.5] | none |
+
+<!-- V40F-KEYS-END -->
