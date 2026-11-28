@@ -53,11 +53,12 @@ All tested give-back codes (inc gap / DD gap / n90 / full): be50 -266k/-31k/33/8
 
 | row | code | inc | max DD | worst wk | L6M | L3M | n50 / $50 | maxGB | n90 | full |
 |---|---|---|---|---|---|---|---|---|---|---|
-| CHEAPEST n90 REMOVER | pl50k50 | -209k | -6k | -7k | -73k / -4k | -48k / -4k | 4 / $2k | $5k | 0 / 64 | 1120 / $3957k |
+| BEST g/tr | g67a30 | -313k | +14k | +10k | -149k / -5k | -72k / -5k | 2 / $2k | $22k | 0 / 64 | 1036 / $3660k |
+| CHEAPEST n90 REMOVER | tr50 | -106k | -2k | +1k | -30k / -2k | -43k / +0k | 22 / $4k | $4k | 0 / 64 | 1042 / $3679k |
 
-Keys: BEST: none run; REMOVER `pl50k50` = bracket target KEPT; {"rec": {"peaklock": [0.5, 0.5]}}.
+Keys: BEST `g67a30` = NO target, own stop; resting stop keeps 67% of the peak once peak >= 30% of the old target distance (14 pts); peaklock [arm_R 0.300, keep 0.67] in ls_mgr / dx_algo; REMOVER `tr50` = NO target, own stop; resting trail 0.50 x S0 = 22 pts behind the best once best >= 0.5 x T0 (22 pts); trail k_R 0.50.
 
-All tested give-back codes (inc gap / DD gap / n90 / full): be80 +24k/+2k/48/1134; be70 -47k/-1k/46/1112; pl50k50 -209k/-6k/0/1120; be50 -89k/-8k/46/1039; pl70k50 -72k/-8k/1/1162; pl50k67 -240k/-10k/0/1152; pl50k75 -235k/-23k/1/1166; nt80k25 -14k/-23k/1/1180; nt80k15 -121k/-24k/1/1195; nt70k25 -73k/-26k/1/1183; pl70k67 -110k/-27k/1/1183; nt70k15 -154k/-29k/1/1202; pl70k75 -109k/-33k/1/1194
+All tested give-back codes (inc gap / DD gap / n90 / full): g67a30 -313k/+14k/0/1036; be80 +24k/+2k/48/1134; be70 -47k/-1k/46/1112; tr50 -106k/-2k/0/1042; g67a50 -161k/-2k/0/1128; pl50k50 -209k/-6k/0/1120; be50 -89k/-8k/46/1039; g50a50 -181k/-8k/0/1024; pl70k50 -72k/-8k/1/1162; g67a70 -84k/-10k/1/1143; pl50k67 -240k/-10k/0/1152; g75a50 -201k/-19k/1/1165; g75a30 -407k/-19k/0/1060; tr100 +2k/-20k/82/802; pl50k75 -235k/-23k/1/1166; nt80k25 -14k/-23k/1/1180; nt80k15 -121k/-24k/1/1195; nt70k25 -73k/-26k/1/1183; pl70k67 -110k/-27k/1/1183; g75a70 -125k/-28k/1/1184; nt70k15 -154k/-29k/1/1202; pl70k75 -109k/-33k/1/1194; g50a30 -347k/-38k/0/962
 
 ## LO-ZB (S0 120 / T0 60; live: n50 206 / $475k, n90 27, full stops 237 / $1123k; live mix income $914k, max DD $-213k)
 

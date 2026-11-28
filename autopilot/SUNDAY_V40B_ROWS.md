@@ -1,4 +1,4 @@
-# SUNDAY V40B ROWS (W-SUNDAY-MX) 28 Nov 16:49Z
+# SUNDAY V40B ROWS (W-SUNDAY-MX) 28 Nov 16:52Z
 
 ## ANSWER FIRST
 - NY AM: v40b key set max DD -$175,821 vs as-sent -$137,104 vs live -$200,647; income $2,110,525 vs $2,450,021 vs $3,498,291; worst week -$65,925 vs -$93,021; give-back losers (>= 50 pts) 1 (-$1,605) vs 395 (-$1,924,600); full stops 2630 vs 2729.
@@ -83,7 +83,7 @@ Per book (v40b key set vs (a) as sent): book key | trades | net $ (a -> key) | u
 Replacement grid (ONE book code replaced inside the v40b mix; whole-session figures): income / max DD / worst week / give-back losers n.
 
 - NP-ZN MF2 (key *g75a30): g50a50: $731,653 / -$68,900 / -$33,344 / 19 | g67a50: $784,261 / -$73,820 / -$32,639 / 20 | g67a70: $816,623 / -$55,625 / -$32,489 / 51 | g75a30*: $599,399 / -$85,019 / -$30,562 / 0 | g75a50: $854,472 / -$59,225 / -$32,738 / 19 | g75a70: $888,728 / -$55,175 / -$32,489 / 49 | tr50: $836,752 / -$56,124 / -$34,744 / 18 | tr100: $732,687 / -$58,390 / -$32,489 / 85
-  -> best code for NP-ZN: g75a70 (max DD -$55,175 vs key -$85,019; income $888,728 vs $599,399)
+  -> best code for NP-ZN: g75a30 (max DD -$85,019 vs key -$85,019; income $599,399 vs $599,399) = the v40b key itself (key does not hurt)
 - NP-YM MF3 (key *g67a70): g50a50: $492,736 / -$55,977 / -$31,182 / 0 | g67a50: $434,062 / -$73,527 / -$30,727 / 0 | g67a70*: $599,399 / -$85,019 / -$30,562 / 0 | g75a30: $354,856 / -$119,355 / -$24,877 / 0 | g75a50: $424,892 / -$70,492 / -$31,317 / 0 | g75a70: $561,815 / -$97,674 / -$30,822 / 0 | tr50: $585,344 / -$122,318 / -$31,942 / 0 | tr100: $670,107 / -$102,310 / -$30,876 / 106
   -> best code for NP-YM: g67a70 (max DD -$85,019 vs key -$85,019; income $599,399 vs $599,399) = the v40b key itself (key does not hurt)
 
