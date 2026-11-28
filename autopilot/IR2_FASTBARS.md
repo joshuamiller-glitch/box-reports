@@ -414,6 +414,92 @@ Placement and pull rules (pull-back limit, total income $ over the sample, all t
 
 WHICH PARTS NEED L3 (order by order) vs ONLY L2 (depth): the queue-ahead size at placement is L2 (displayed depth); L3 is needed only to know WHICH cancels were ahead of us (L2-only minus L3 column) and to run the pull-cancel rule. If the L2-only minus L3 column is near zero the live order can be placed from depth alone. MBO history exists 2026-05..10 (this sample) and 2023-04..2026-04 (not replayed).
 
+## THE W-PLAN-AS CANDIDATE BOOKS (manifest IR_manifest_c1, 40 books, their OWN triggers) RE-SCORED ON THE TICK TAPE: window 202304 .. 202610, 5 entry order types x delays 0/50/150/300/500/1000 ms
+
+Signal time = the stamped second of the event + 1 s (the earliest instant the event file allows; the delay ladder is added on top, so "0 ms" here is the engine's own entry second, not a zero-latency fill). Entry geometry for the order types (the events carry no bar): reference price = last print at that time; STOP-MARKET and STOP-LIMIT trigger 1 pt beyond it in the trade direction (stop-limit offset 2 ticks); LIMIT at the reference price and LIMIT 1 pt better (pull-back); cancel after 60 s. Bracket = the manifest target / stop (points), hard time exit 60 minutes (IR_MANAGEMENT_KEYS tstop), one position at a time per book, 1 lot (the event files carry 2 lots: double every $). PASS = positive in fold A (2023-04..2025-03), fold B (2025-04..2026-10) and L6M, >= 150 trades; NO walk-forward persistence gate, NO luck test here (W-PLAN-AS owns chance cover). Several manifest books are duplicates of each other (IR_AS04 = IR_AS05, IR_NY01..04 identical event sets, IR_AS09 ~ IR_AS10, IR_NP03 = IR_NP04): they give identical rows. Speed buckets are prints per second over the 5 s before the signal: slow < 5.2, normal 5.2-25.0, fast 25.0-60.2, very fast > 60.2. Skipped signals (no print within 5 s: pre-open windows dropped from this tape): 16 of 30,891.
+
+### ANSWER: 29 of 40 books pass the pilot rule at 0 ms with at least one of the five entry order types; survival ms is the slowest delay at which the SAME order type still passes in both folds and L6M.
+
+| book | session | with/fade | T/S pt | best entry order | trades | fill rate | win% | income BEFORE slippage $ | slippage $ entry|target|managed|full stop | slippage total $ | % of before | commission $ | income AFTER slippage and commission $ | max DD $ | fold A $ | fold B $ | L6M $ | survives up to | stops in speed bucket (net by slow|normal|fast|very fast) | stand-aside rule | price |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| IR_AS04 | Asia | with | 4/150 | stop-limit +1pt, 2 ticks | 474 | 80% | 91% | 15,490 | 1,735|0|65|0 | 1,800 | 12% | 2,294 | 11,396 | 2,522 | 1,663 | 9,733 | 1,396 | 50 ms | 1,830/8,765/1,956/-1,155 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 1,155 |
+| IR_AS05 | Asia | with | 4/150 | stop-limit +1pt, 2 ticks | 474 | 80% | 91% | 15,490 | 1,735|0|65|0 | 1,800 | 12% | 2,294 | 11,396 | 2,522 | 1,663 | 9,733 | 1,396 | 50 ms | 1,830/8,765/1,956/-1,155 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 1,155 |
+| IR_AS02 | Asia | with | 4/150 | limit at signal price | 333 | 91% | 88% | 9,460 | 0|0|85|0 | 85 | 1% | 1,612 | 7,763 | 1,921 | 561 | 7,202 | 3,313 | 1000 ms | 7,723/449/-408/0 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 408 |
+| IR_AS01 | Asia | with | 4/150 | limit 1 pt pull-back | 228 | 70% | 90% | 7,920 | 0|0|45|0 | 45 | 1% | 1,104 | 6,771 | 2,663 | -1,345 | 8,116 | 4,059 | FAILS (best shown) | 5,366/955/451/0 | none needed | 0 |
+| IR_AS07 | Asia | with | 4/150 | market | 457 | 100% | 87% | 9,165 | 270|0|150|0 | 420 | 5% | 2,212 | 6,533 | 5,421 | 3,424 | 3,109 | 3,914 | 0 ms ONLY | 948/4,312/1,274/0 | none needed | 0 |
+| IR_AS08 | Asia | with | 4/150 | stop-market +1pt | 269 | 82% | 89% | 9,855 | 1,995|0|70|30 | 2,095 | 21% | 1,302 | 6,458 | 3,035 | 3,182 | 3,276 | 4,136 | 1000 ms | 5,016/3,725/-2,434/150 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,283 |
+| IR_AS03 | Asia | fade | 4/150 | market | 284 | 100% | 90% | 6,660 | 400|0|65|0 | 465 | 7% | 1,375 | 4,820 | 2,840 | 1,735 | 3,085 | 1,786 | 0 ms ONLY | 2,331/2,317/172/0 | none needed | 0 |
+| IR_AS06 | Asia | with | 4/150 | market | 485 | 100% | 86% | 6,435 | -735|0|90|15 | -630 | -10% | 2,347 | 4,718 | 6,886 | -4,095 | 8,813 | 6,752 | FAILS (best shown) | -2,892/5,869/1,515/225 | none needed | 0 |
+| IR_AS09 | Asia | with | 4/150 | market | 936 | 100% | 87% | 6,025 | -520|0|240|25 | -255 | -4% | 4,530 | 1,750 | 9,475 | -4,487 | 6,237 | 9,598 | FAILS (best shown) | -6,458/6,573/1,560/75 | none needed | 0 |
+| IR_AS10 | Asia | with | 4/150 | market | 935 | 100% | 87% | 5,945 | -520|0|240|25 | -255 | -4% | 4,525 | 1,675 | 9,475 | -4,562 | 6,237 | 9,598 | FAILS (best shown) | -6,458/6,498/1,560/75 | none needed | 0 |
+| IR_LO07 | London | with | 4/150 | market | 2,435 | 100% | 87% | 34,635 | 6,225|0|380|30 | 6,635 | 19% | 11,785 | 16,215 | 8,964 | 296 | 15,919 | 9,496 | 300 ms | 7,921/9,949/-1,806/150 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 1,656 |
+| IR_LO02 | London | fade | 4/150 | stop-market +1pt | 775 | 83% | 90% | 20,590 | 3,190|0|85|0 | 3,275 | 16% | 3,751 | 13,564 | 4,212 | 2,332 | 11,232 | 6,787 | 1000 ms | 1,538/9,449/1,976/601 | none needed | 0 |
+| IR_LO05 | London | fade | 6/150 | stop-market +1pt | 628 | 83% | 86% | 19,245 | 2,975|0|175|0 | 3,150 | 16% | 3,040 | 13,055 | 4,757 | 3,001 | 10,054 | 5,556 | 1000 ms | 5,422/4,467/2,360/806 | none needed | 0 |
+| IR_LO08 | London | fade | 4/150 | stop-market +1pt | 892 | 84% | 90% | 17,350 | 3,600|0|175|25 | 3,800 | 22% | 4,317 | 9,233 | 6,929 | 3,719 | 5,514 | 3,687 | 1000 ms | 9,470/-1,978/1,439/301 | no entry when prints/s over the prior 5 s > 5 (stand aside in: normal, fast, very fast) | 238 |
+| IR_LO03 | London | with | 8/150 | stop-market +1pt | 410 | 80% | 77% | 11,065 | 1,250|0|215|5 | 1,470 | 13% | 1,984 | 7,611 | 6,128 | -1,602 | 9,213 | 2,195 | FAILS (best shown) | 6,050/1,942/2,088/-2,469 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 2,469 |
+| IR_LO04 | London | fade | 4/150 | market | 452 | 100% | 92% | 9,555 | 1,290|0|60|5 | 1,355 | 14% | 2,188 | 6,012 | 5,779 | 1,766 | 4,246 | 4,221 | 1000 ms | 6,188/1,857/752/-2,784 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 2,784 |
+| IR_LO06 | London | with | 4/150 | market | 1,478 | 100% | 87% | 16,500 | 3,430|0|310|0 | 3,740 | 23% | 7,154 | 5,606 | 7,924 | 888 | 4,719 | 5,225 | 500 ms | -7,842/14,347/-525/-374 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 899 |
+| IR_LO01 | London | with | 4/150 | limit at signal price | 349 | 94% | 89% | 1,875 | 0|0|80|0 | 80 | 4% | 1,689 | 106 | 4,289 | -838 | 944 | 2,090 | FAILS (best shown) | 1,640/631/-961/-1,204 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,166 |
+| IR_LO10 | London | with | 6/150 | stop-market +1pt | 573 | 78% | 82% | 4,770 | 1,960|0|185|5 | 2,150 | 45% | 2,773 | -153 | 7,926 | 3,888 | -4,041 | -67 | FAILS (best shown) | 517/1,658/-2,270/-59 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,329 |
+| IR_LO09 | London | with | 6/150 | stop-market +1pt | 590 | 78% | 82% | 4,725 | 1,990|0|185|5 | 2,180 | 46% | 2,856 | -311 | 8,298 | 3,115 | -3,426 | 208 | FAILS (best shown) | 2,629/-957/-1,924/-59 | no entry when prints/s over the prior 5 s > 5 (stand aside in: normal, fast, very fast) | 2,940 |
+| IR_NY09 | NY AM | with | 4/150 | stop-market +1pt | 607 | 92% | 98% | 33,845 | 1,050|0|20|0 | 1,070 | 3% | 2,938 | 29,837 | 3,005 | 14,400 | 15,437 | 4,735 | 1000 ms | 0/4,091/9,693/16,053 | none needed | 0 |
+| IR_NY10 | NY AM | with | 6/150 | stop-market +1pt | 707 | 92% | 93% | 33,920 | 1,620|0|60|15 | 1,695 | 5% | 3,422 | 28,803 | 7,072 | 15,908 | 12,895 | 6,308 | 1000 ms | 949/16,229/16,122/-4,497 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 4,497 |
+| IR_NY08 | NY AM | with | 4/150 | stop-market +1pt | 970 | 93% | 96% | 31,255 | 1,440|0|20|0 | 1,460 | 5% | 4,695 | 25,100 | 14,958 | 5,846 | 19,254 | 8,719 | 1000 ms | 0/1,022/11,169/12,909 | none needed | 0 |
+| IR_NY07 | NY AM | with | 4/150 | stop-market +1pt | 557 | 92% | 96% | 28,275 | 1,355|0|10|0 | 1,365 | 5% | 2,696 | 24,214 | 2,934 | 3,515 | 20,700 | 11,199 | 1000 ms | 121/4,784/16,216/3,093 | none needed | 0 |
+| IR_NY05 | NY AM | with | 6/150 | market | 976 | 100% | 89% | 31,155 | 2,530|0|30|0 | 2,560 | 8% | 4,724 | 23,871 | 5,955 | 4,044 | 19,827 | 11,355 | 1000 ms | 403/16,585/4,842/2,042 | none needed | 0 |
+| IR_NY06 | NY AM | with | 4/150 | market | 889 | 100% | 94% | 29,535 | 2,885|0|20|0 | 2,905 | 10% | 4,303 | 22,327 | 4,297 | 8,925 | 13,402 | 5,477 | 300 ms | -640/3,599/5,069/14,299 | none needed | 0 |
+| IR_NY01 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
+| IR_NY02 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
+| IR_NY03 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
+| IR_NY04 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
+| IR_NP06 | NY PM | with | 4/150 | stop-market +1pt | 1,126 | 88% | 92% | 27,545 | 2,345|0|95|0 | 2,440 | 9% | 5,450 | 19,655 | 4,433 | 3,782 | 15,873 | 5,919 | 1000 ms | 6/18,028/-1,755/3,376 | none needed | 0 |
+| IR_NP01 | NY PM | with | 6/150 | limit 1 pt pull-back | 393 | 86% | 92% | 20,465 | 0|0|40|0 | 40 | 0% | 1,902 | 18,523 | 8,043 | 1,114 | 17,409 | 7,140 | 1000 ms | 1,589/11,244/5,145/544 | none needed | 0 |
+| IR_NP03 | NY PM | fade | 4/150 | stop-market +1pt | 437 | 87% | 95% | 18,040 | 1,045|0|40|0 | 1,085 | 6% | 2,115 | 14,840 | 3,289 | 5,707 | 9,133 | 4,165 | 1000 ms | -2,397/12,389/4,397/451 | none needed | 0 |
+| IR_NP04 | NY PM | fade | 4/150 | stop-market +1pt | 437 | 87% | 95% | 18,040 | 1,045|0|40|0 | 1,085 | 6% | 2,115 | 14,840 | 3,289 | 5,707 | 9,133 | 4,165 | 1000 ms | -2,397/12,389/4,397/451 | none needed | 0 |
+| IR_NP08 | NY PM | fade | 4/150 | market | 697 | 100% | 93% | 17,715 | -290|0|55|0 | -235 | -1% | 3,373 | 14,577 | 8,688 | -1,180 | 15,756 | 3,837 | FAILS (best shown) | -645/11,344/377/3,501 | none needed | 0 |
+| IR_NP10 | NY PM | fade | 8/150 | stop-limit +1pt, 2 ticks | 541 | 86% | 88% | 16,400 | 905|0|90|0 | 995 | 6% | 2,618 | 12,787 | 10,340 | -4,705 | 17,492 | 7,226 | FAILS (best shown) | -217/12,584/-822/1,241 | none needed | 0 |
+| IR_NP02 | NY PM | with | 4/150 | market | 610 | 100% | 94% | 17,350 | 1,595|0|25|40 | 1,660 | 10% | 2,952 | 12,738 | 4,565 | 9,370 | 3,367 | 4,322 | 1000 ms | -122/12,290/3,575/-3,004 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 3,004 |
+| IR_NP07 | NY PM | with | 4/150 | stop-limit +1pt, 2 ticks | 688 | 88% | 93% | 13,600 | 1,050|0|85|15 | 1,150 | 8% | 3,330 | 9,120 | 4,923 | -302 | 9,422 | 3,007 | FAILS (best shown) | 9/10,996/-1,717/-169 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 1,885 |
+| IR_NP05 | NY PM | fade | 4/150 | stop-market +1pt | 812 | 86% | 91% | 11,330 | 1,795|0|55|5 | 1,855 | 16% | 3,930 | 5,545 | 8,138 | 2,354 | 3,191 | 1,861 | 1000 ms | 3,038/-6,477/7,523/1,461 | none needed | 0 |
+| IR_NP09 | NY PM | fade | 4/150 | stop-market +1pt | 576 | 85% | 94% | 7,550 | 1,180|0|55|0 | 1,235 | 16% | 2,788 | 3,527 | 7,673 | 1,826 | 1,701 | 921 | 300 ms | -1,326/3,394/1,158/301 | none needed | 0 |
+
+### By order type across all 40 books (unbiased: every book, every order type)
+
+| delay ms | entry order | books passing | median net $/trade | share of books with net > 0 | mean fill rate |
+|---|---|---|---|---|---|
+| 0 | market | 22 of 40 | 15.77 | 85% | 100% |
+| 0 | stop-market +1pt | 23 of 40 | 17.48 | 80% | 85% |
+| 0 | limit at signal price | 14 of 40 | 8.12 | 68% | 95% |
+| 0 | limit 1 pt pull-back | 16 of 40 | 10.84 | 68% | 82% |
+| 0 | stop-limit +1pt, 2 ticks | 25 of 40 | 17.79 | 88% | 84% |
+| 50 | market | 19 of 40 | 13.22 | 85% | 100% |
+| 50 | stop-market +1pt | 22 of 40 | 17.39 | 82% | 85% |
+| 50 | limit at signal price | 13 of 40 | 7.73 | 68% | 95% |
+| 50 | limit 1 pt pull-back | 16 of 40 | 10.50 | 68% | 82% |
+| 50 | stop-limit +1pt, 2 ticks | 23 of 40 | 16.59 | 85% | 84% |
+| 150 | market | 21 of 40 | 13.24 | 82% | 100% |
+| 150 | stop-market +1pt | 23 of 40 | 18.19 | 80% | 85% |
+| 150 | limit at signal price | 13 of 40 | 4.38 | 68% | 94% |
+| 150 | limit 1 pt pull-back | 16 of 40 | 10.38 | 68% | 82% |
+| 150 | stop-limit +1pt, 2 ticks | 23 of 40 | 16.25 | 80% | 84% |
+| 300 | market | 23 of 40 | 12.26 | 80% | 100% |
+| 300 | stop-market +1pt | 24 of 40 | 15.99 | 82% | 85% |
+| 300 | limit at signal price | 12 of 40 | 4.12 | 62% | 94% |
+| 300 | limit 1 pt pull-back | 16 of 40 | 10.04 | 68% | 82% |
+| 300 | stop-limit +1pt, 2 ticks | 23 of 40 | 14.44 | 80% | 84% |
+| 500 | market | 18 of 40 | 10.92 | 88% | 100% |
+| 500 | stop-market +1pt | 23 of 40 | 14.68 | 88% | 84% |
+| 500 | limit at signal price | 12 of 40 | 1.37 | 55% | 93% |
+| 500 | limit 1 pt pull-back | 12 of 40 | 6.40 | 65% | 81% |
+| 500 | stop-limit +1pt, 2 ticks | 20 of 40 | 14.59 | 85% | 83% |
+| 1000 | market | 17 of 40 | 11.38 | 82% | 100% |
+| 1000 | stop-market +1pt | 21 of 40 | 15.51 | 82% | 84% |
+| 1000 | limit at signal price | 9 of 40 | -1.86 | 48% | 92% |
+| 1000 | limit 1 pt pull-back | 11 of 40 | 4.88 | 62% | 81% |
+| 1000 | stop-limit +1pt, 2 ticks | 20 of 40 | 14.62 | 82% | 82% |
+
+Full table: ir2/IR2_events_c1_full.csv.
+
 ## WAVE 2: THE IR3 BAR LIBRARY (every non-time bar family, 30 bar configs scored so far; L6M; same rule, same fill model, entries market / stop-market / limit 1/2-brick / stop-limit 2 ticks, delays 0 / 150 / 500 ms; brick geometry for stop and pull-back levels = median bar range of the config)
 
 Per family: cells with >= 300 trades at 0 ms, how many pass the pilot rule, how many of those still pass at 500 ms; best book net after slippage and commission (1 lot, 6 months). The IR3 sessions differ from wave 1 (Asia 18-03 ET, London 03-08:30, NY AM 08:30-12), I use the tape session of the print only for exit horizon; bars reset on IR3 sessions.
