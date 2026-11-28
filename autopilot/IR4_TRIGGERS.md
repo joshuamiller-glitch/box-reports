@@ -1,0 +1,17 @@
+# IR4_TRIGGERS (W-IR4, order 2325Z: the NQ books' own trigger families on the other instruments; refreshed 28 Nov 23:39Z)
+Research only; nothing bought. Triggers = code/th_grid trig_*.py unchanged (Keltner break/fade, trend ma_ema price/cross, atrchan break_ema/break_ext/fade_ext, avwap-0930 break/fade, swing S/R 5 and 15 break/reject, structure pd/on reject + pd break, profile value-area reject/false-break; 62 parameter sets, evenly sub-sampled from each module GRID; non-native variants only; the FULL trigger pool is the next step). Price given to the modules = ticks/4. Bars built from the instrument's own prints: uni-renko, classic renko, range, volume, dollar, delta, 2 sizes each (sizes = NQ sizes scaled by volatility / volume / dollar ratio). Each trigger is traded WITH its side and AGAINST it (fade); 9 brackets (volatility-scaled ticks, wave-1 grid V); entry orders stop-market, limit at close, stop-limit +2 (distance on activity bars = median bar body, not bar volume); fills by trade-through, 150 ms delay; 30 min time exit; own tick value and fee (FEES.md standard, PROXY outside ES/NQ/6E). Month-by-month runs: indicators restart at each month start (small warm-up loss). Window 2025-05..2026-10 (18 months; A = first 9, B = last 9) for every instrument in this table.
+TRIALS per instrument = 12 bar configs x 62 trigger sets x 2 directions x 9 brackets x 3 entries = 40824 cells. LUCK: same-day random-side null (side randomised on the same signals, 4 worlds paired to 2 so that it matches the with/against choice; stop-limit +2 cells): p = (1 + worlds whose best min(A,B) >= the real best) / 3, so the smallest possible p is 0.33: this is a weak luck label, NOT a test; stated as such. QUALIFIES = net after slippage and fees > 0, A > 0, B > 0, last 6 months > 0, >= 55% months positive, >= 100 fills. Ranked by net / max DD.
+
+## 1. Summary
+| instrument | window | cells | with >= 100 fills | net > 0 | A>0 and B>0 | QUALIFY | real best min(A,B) $ | null world bests $ | p |
+|---|---|---|---|---|---|---|---|---|---|
+| ZB | 202605..202605 (1/1 mo) | 40824 | 10004 | 1817 | 0 | 0 | -1742 | [0.0, 0.0] | n/a (best not positive) |
+
+## 2. Best books per instrument (qualifiers first by net/maxDD, else least-bad), slippage its own column, 1 lot, 18 months
+| instrument | cell | fills | win % | full stops/100 | income BEFORE slippage | slippage | fees | income AFTER | maxDD | A | B | L6M | daily corr build | daily corr NQ sleeve | weekly corr build | P&L on build worst-20 days (build lost) | neg of 20 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| ZB (no qualifier) | dol35298097 trend_ma_ema/cross#11 fade  T4 S17 lim0 | 115 | 36.5 | 0.00 | 62 | 1031 | 557 | -1525 | 1900 | -1525 | 0 | -1525 | -0.13 | 0.31 | -0.59 | -1403 (204001) | 12 |
+| ZB (no qualifier) | dol35298097 trend_ma_ema/cross#11 fade  T4 S24 lim0 | 115 | 36.5 | 0.00 | 62 | 1031 | 557 | -1525 | 1900 | -1525 | 0 | -1525 | -0.13 | 0.31 | -0.59 | -1403 (204001) | 12 |
+| ZB (no qualifier) | dlt138 trend_ma_ema/price#11 fade  T3 S12 lim0 | 141 | 44.7 | 1.42 | 219 | 1062 | 682 | -1526 | 2152 | -1526 | 0 | -1526 | -0.15 | -0.32 | 0.32 | -1517 (204001) | 10 |
+
+Files: outputs/ir4/IR4T_res_<SYM>.npz, IR4T_cells_<SYM>.csv, IR4T_summary.csv; code/ir4/IR4T_run.py, IR4T_report.py. Build = the four final-draft session rows of IR5 (2023-04..2026-10); NQ inverted-R sleeve = IR5's five live inverted-R test books with their cheap loser keys (the only exact sleeve that exists today).
