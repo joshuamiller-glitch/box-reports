@@ -1,6 +1,9 @@
 # IR_BY_TARGET_SIZE (W-PLAN-AS, order 2313Z): does a 10-20 pt target do worse than 4-6? PART 1: the whole stored pool, quick-sim (1-s path, through-1-tick fill, 2 lots), gate-passing combinations only
 
 
+**ANSWER FIRST (Josh 2313Z: "so 10-20 pt targets not faring as well?").** Quick-sim on the whole stored pool (all gates), income after slippage at 2 lots. (1) 10-25 pt targets do NOT fare worse on income per unit of drawdown: the median income / max DD of gate-passing combinations RISES with the target in Asia (1.9 at T4-6, 3.1-3.5 at T10-12, 3.9-4.4 at T20-25) and is flat to slightly higher in NY AM (2.3-3.1 at T4-12, 3.1-3.7 at T20-25); in London and NY PM it is flat (about 1.7-2.8). (2) The price is FULL STOPS: the median full stops per 100 trades climbs from 0.6-1.3 at T4 to 6-8 at T15 and 8-16 at T20-25 (Asia 16 at T25), and the max DD in dollars doubles to triples (Asia -9.5k at T4 to -30k at T25). (3) SAME CELL (top 20 cells per session by income / max DD, all 48 brackets re-scored): the best 10-20 pt target beats the best 4-6 pt target on income / max DD in 13 of 13 Asia cells, 12 of 15 NY AM, 12 of 13 London, 16 of 17 NY PM, with a median of 5-9 full stops per 100 at the 10-20 target against 2-3 at the 4-6 target. (4) CHANCE (3 shuffled replicates, same gates): Asia real / shuffled RISES with the target (9x at T4 to 25x at T25); NY AM FALLS (4.0x at T4, 2.5x at T6-8, 1.4-2.1x at T10-15, below 1x at T20-25: the large-target NY AM pass count is what shuffled timing gives); London and NY PM are at chance at every target size. So 10-20 pt books are legitimate sleeve candidates in ASIA (better income / max DD with more full stops) and not in NY AM beyond about T12, London or NY PM. (5) Both rankings side by side in PART 3 (fewest full stops vs income / max DD): the top 60 on both lists are few (Asia 0, NY AM 5, London 2, NY PM 7 combinations): the two rules pick different books. Exact rows exist for the 40 candidate books only (their scorecard is in IR_FIRST_LOOK.md); everything here is quick-sim labelled.
+
+
 ## Asia
 
 | target | stop | combos passing all gates (real) | shuffled mean (3 reps) | real / shuffled | median net after slippage $ | best net $ | median slippage $ (% of gross) | income / trade $ | median max DD $ | median income / max DD | median full stops / 100 | median win % | median L6M $ |
@@ -148,3 +151,147 @@
 | 25 | 90 | 10 | 19.0 | 0.5x | 134712 | 215924 | 30900 (16%) | 51.2 | -62004 | 2.2 | 13.39 | 73 | 74723 |
 | 25 | 120 | 20 | 42.0 | 0.5x | 165241 | 244886 | 31525 (15%) | 53.6 | -67557 | 2.3 | 8.93 | 75 | 83734 |
 | 25 | 150 | 18 | 51.7 | 0.3x | 117780 | 269870 | 19720 (11%) | 76.7 | -52713 | 3.4 | 5.54 | 76 | 72354 |
+
+# PART 2: THE SAME CELL (bars + trigger + side version) ACROSS TARGET SIZES, top 20 cells per session by best income / max DD (quick-sim, all 48 brackets re-scored on the full history; 2 lots; income after slippage)
+For each cell and target T the best stop of {60, 90, 120, 150} by income / max DD (only net > 0). The table gives, over the cells, the MEDIAN of that best value by target and how often T >= 10 beats T in {4, 6} on the same cell.
+
+
+## Asia (20 cells)
+
+| target | cells with a positive stop | median net $ | median max DD $ | median income / max DD | median full stops / 100 | median win % | median stop of the best |
+|---|---|---|---|---|---|---|---|
+| 4 | 6 | 11117 | -17787 | 0.54 | 3.23 | 90 | 60 |
+| 6 | 13 | 28622 | -20623 | 1.25 | 3.27 | 88 | 90 |
+| 8 | 16 | 61360 | -24284 | 2.10 | 5.95 | 85 | 60 |
+| 10 | 18 | 56667 | -21871 | 2.71 | 7.21 | 82 | 60 |
+| 12 | 20 | 63853 | -21175 | 3.86 | 8.62 | 80 | 60 |
+| 15 | 20 | 117521 | -21886 | 5.72 | 10.48 | 76 | 60 |
+| 20 | 20 | 150113 | -17208 | 8.53 | 13.05 | 72 | 60 |
+| 25 | 20 | 197723 | -17296 | 11.59 | 14.92 | 68 | 60 |
+
+Same-cell comparison: of 13 cells with a positive result at both ends, the best of T 10-20 beats the best of T 4-6 on income / max DD in 13 (100%); full stops per 100 at the best 10-20 target vs the best 4-6 target (median): 9.05 vs 3.27.
+
+## NY AM (20 cells)
+
+| target | cells with a positive stop | median net $ | median max DD $ | median income / max DD | median full stops / 100 | median win % | median stop of the best |
+|---|---|---|---|---|---|---|---|
+| 4 | 11 | 32979 | -20992 | 1.55 | 1.83 | 96 | 120 |
+| 6 | 15 | 52340 | -19541 | 2.43 | 2.94 | 93 | 120 |
+| 8 | 20 | 62790 | -23336 | 2.82 | 3.09 | 92 | 120 |
+| 10 | 20 | 89527 | -23291 | 3.53 | 4.62 | 89 | 120 |
+| 12 | 20 | 107879 | -25221 | 4.78 | 5.47 | 87 | 120 |
+| 15 | 20 | 116361 | -22996 | 5.23 | 5.81 | 85 | 120 |
+| 20 | 20 | 130295 | -28301 | 5.46 | 7.59 | 81 | 120 |
+| 25 | 20 | 174257 | -33731 | 6.22 | 7.86 | 78 | 120 |
+
+Same-cell comparison: of 15 cells with a positive result at both ends, the best of T 10-20 beats the best of T 4-6 on income / max DD in 12 (80%); full stops per 100 at the best 10-20 target vs the best 4-6 target (median): 6.13 vs 2.22.
+
+## London (20 cells)
+
+| target | cells with a positive stop | median net $ | median max DD $ | median income / max DD | median full stops / 100 | median win % | median stop of the best |
+|---|---|---|---|---|---|---|---|
+| 4 | 12 | 20049 | -14798 | 1.66 | 2.26 | 93 | 90 |
+| 6 | 13 | 27433 | -17854 | 2.40 | 2.46 | 90 | 120 |
+| 8 | 13 | 42263 | -18792 | 2.55 | 3.47 | 87 | 90 |
+| 10 | 19 | 41589 | -21493 | 1.58 | 2.88 | 84 | 120 |
+| 12 | 20 | 41721 | -26172 | 1.68 | 3.41 | 81 | 120 |
+| 15 | 20 | 77500 | -25036 | 3.10 | 7.80 | 78 | 75 |
+| 20 | 20 | 101181 | -17911 | 4.99 | 6.46 | 74 | 105 |
+| 25 | 20 | 121032 | -17750 | 7.18 | 11.42 | 69 | 75 |
+
+Same-cell comparison: of 13 cells with a positive result at both ends, the best of T 10-20 beats the best of T 4-6 on income / max DD in 12 (92%); full stops per 100 at the best 10-20 target vs the best 4-6 target (median): 5.04 vs 2.46.
+
+## NY PM (20 cells)
+
+| target | cells with a positive stop | median net $ | median max DD $ | median income / max DD | median full stops / 100 | median win % | median stop of the best |
+|---|---|---|---|---|---|---|---|
+| 4 | 13 | 11659 | -12489 | 0.73 | 2.65 | 94 | 90 |
+| 6 | 17 | 31552 | -12636 | 2.86 | 3.03 | 92 | 120 |
+| 8 | 17 | 45226 | -13013 | 3.10 | 2.80 | 90 | 120 |
+| 10 | 20 | 57307 | -17952 | 4.01 | 2.95 | 88 | 120 |
+| 12 | 20 | 80820 | -18632 | 3.99 | 5.11 | 86 | 120 |
+| 15 | 20 | 88526 | -21609 | 4.44 | 6.17 | 83 | 120 |
+| 20 | 20 | 107647 | -19529 | 4.93 | 7.19 | 79 | 120 |
+| 25 | 20 | 111339 | -25210 | 4.86 | 7.06 | 75 | 120 |
+
+Same-cell comparison: of 17 cells with a positive result at both ends, the best of T 10-20 beats the best of T 4-6 on income / max DD in 16 (94%); full stops per 100 at the best 10-20 target vs the best 4-6 target (median): 5.28 vs 2.65.
+
+
+# PART 3: SECOND RANKING by income / max DD after slippage (target and stop size do not matter), next to the fewest-full-stops ranking; all gates passed (net > 0, both folds, L6M and L3M, walk-forward >= 0.58, through-2-ticks > 0); quick-sim, 2 lots
+
+
+## Asia: top 12 by income / max DD (rank by fewest full stops in the last column; 2731 gate-passing combinations in total)
+
+| cell | ver | T/S | trades | net after slippage $ | slippage $ (% gross) | max DD $ | income / max DD | full stops per 100 | net per full stop in R | win % | L6M $ | fold A / fold B $ | rank by fewest full stops |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dib_2000/trig_trend_ma_ema/price_native/{"len": 50, "width": 1.0} | with | 25/60 | 1169 | 193844 | 13400 (6%) | -9938 | 19.5 | 14.63 | 0.5 | 69 | 90679 | 40965 / 152879 | 1724 |
+| vol_2600/trig_book_cancel/net_follow_native/{"L": 3600, "z": 1.0} | with | 25/60 | 2425 | 292766 | 28160 (8%) | -15464 | 18.9 | 16.12 | 0.3 | 68 | 149494 | 47989 / 244777 | 1882 |
+| vol_2600/trig_book_cancel/net_follow_native/{"L": 3600, "z": 1.0} | with | 25/120 | 2093 | 332920 | 22070 (6%) | -20114 | 16.6 | 5.45 | 0.6 | 73 | 168913 | 60746 / 272174 | 905 |
+| vol_2600/trig_book_cancel/net_follow_native/{"L": 3600, "z": 1.0} | with | 25/150 | 2025 | 343128 | 20910 (5%) | -21373 | 16.1 | 3.26 | 0.9 | 74 | 175464 | 59903 / 283225 | 490 |
+| tsf_10_30/trig_levels_profile_nodes/break/{"k": 0.25, "n": 2} | with | 25/120 | 1456 | 269496 | 15250 (5%) | -16880 | 16.0 | 4.74 | 0.8 | 73 | 129396 | 55425 / 214071 | 778 |
+| tsf_25_150/trig_levels_piv_wf/break/{"k": 0.0, "n": 1} | with | 25/45 | 571 | 118673 | 6840 (5%) | -7515 | 15.8 | 19.79 | 0.6 | 69 | 40491 | 32988 / 85685 | 2140 |
+| tsf_25_150/trig_levels_piv_wf/break_native/{"k": 0.0, "n": 1} | with | 25/45 | 571 | 118673 | 6840 (5%) | -7515 | 15.8 | 19.79 | 0.6 | 69 | 40491 | 32988 / 85685 | 2139 |
+| vol_1100/trig_momentum_mvote/v4of5_native/{"scale": 0.5, "thr": 0.25} | with | 20/60 | 1917 | 203653 | 21850 (9%) | -13708 | 14.9 | 13.98 | 0.3 | 72 | 65306 | 96239 / 107414 | 1675 |
+| vol_1100/trig_pullback_st/st/{"arm": 10, "ema": 30, "st_mult": 2.0} | with | 10/60 | 1549 | 119596 | 16530 (11%) | -8130 | 14.7 | 6.71 | 0.5 | 82 | 54380 | 19260 / 100335 | 1078 |
+| tsf_5_400/trig_levels_piv_wf/break_native/{"k": 0.25, "n": 2} | with | 25/45 | 1202 | 136325 | 14370 (9%) | -9803 | 13.9 | 19.55 | 0.3 | 64 | 37853 | 33231 / 103094 | 2126 |
+| vol_2600/trig_momentum_stoch/zone_break/{"len": 14, "lvl": 90} | with | 25/45 | 1708 | 210787 | 20770 (8%) | -15363 | 13.7 | 21.60 | 0.3 | 65 | 80450 | 51904 / 158883 | 2219 |
+| vol_1100/trig_pullback_st/st/{"arm": 10, "ema": 30, "st_mult": 2.0} | with | 15/60 | 1422 | 135055 | 15650 (10%) | -10153 | 13.3 | 10.06 | 0.4 | 76 | 56564 | 29791 / 105264 | 1404 |
+
+Top 60 on BOTH lists: 0 combinations (0 cells); targets of those: {}.
+
+## NY AM: top 12 by income / max DD (rank by fewest full stops in the last column; 586 gate-passing combinations in total)
+
+| cell | ver | T/S | trades | net after slippage $ | slippage $ (% gross) | max DD $ | income / max DD | full stops per 100 | net per full stop in R | win % | L6M $ | fold A / fold B $ | rank by fewest full stops |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| nbtop_NYAM/drb_25000/trig_levels_round/break_native/{"k": 0.5, "n": 2} | with | 6/120 | 695 | 77002 | 7030 (8%) | -4962 | 15.5 | 1.15 | 2.0 | 94 | 18454 | 39561 / 37441 | 29 |
+| nbtop_NYAM/ha_micro_B080/trig_bands_atrchan/break_ema/{"atr": 14, "k": | with | 12/90 | 2035 | 150241 | 21930 (11%) | -12058 | 12.5 | 7.76 | 0.3 | 87 | 46943 | 66326 / 83915 | 378 |
+| pasl_10/trig_barnative_avwap/break/{"anchor": "sess", "k": 1.5} | with | 25/150 | 4706 | 576316 | 50720 (8%) | -46512 | 12.4 | 7.78 | 0.3 | 81 | 140017 | 234821 / 341495 | 381 |
+| pasl_10/trig_bands_avwap0930/break_0930/{"k": 1.5, "minbars": 5} | with | 25/150 | 4703 | 566335 | 50700 (8%) | -46512 | 12.2 | 7.80 | 0.3 | 81 | 140017 | 224840 / 341495 | 384 |
+| nbtop_NYAM/drb_25000/trig_levels_round/break_native/{"k": 0.5, "n": 2} | with | 6/90 | 695 | 71772 | 7090 (8%) | -6011 | 11.9 | 2.01 | 1.4 | 94 | 15804 | 35811 / 35961 | 83 |
+| vol_4000/trig_book_ofi/follow_sm/{"L": 50, "sm": 3, "z": 2.0} | with | 20/60 | 2734 | 252855 | 32330 (10%) | -21936 | 11.5 | 18.25 | 0.2 | 75 | 42749 | 142686 / 110169 | 537 |
+| vol_4000/trig_book_ofi/follow_sm/{"L": 50, "sm": 3, "z": 2.0} | with | 20/90 | 2538 | 287322 | 28170 (8%) | -25418 | 11.3 | 10.99 | 0.3 | 80 | 54234 | 164067 / 123255 | 457 |
+| vsess_50/trig_trend_ma_ema/cross/{"hyst": 0.0, "len": 20, "width": 3} | with | 25/90 | 879 | 178971 | 9860 (5%) | -16694 | 10.7 | 12.17 | 0.5 | 78 | 52579 | 80040 / 98931 | 473 |
+| nbtop_NYAM/drb_25000/trig_levels_round/break_native/{"k": 0.5, "n": 2} | with | 8/90 | 694 | 81642 | 7130 (7%) | -7876 | 10.4 | 2.74 | 1.2 | 92 | 15304 | 45561 / 36081 | 122 |
+| nbtop_NYAM/drb_25000/trig_levels_round/break_native/{"k": 0.5, "n": 2} | with | 8/120 | 694 | 86242 | 7060 (7%) | -8746 | 9.9 | 1.73 | 1.5 | 92 | 15634 | 52121 / 34121 | 52 |
+| lbrk_3_20/trig_trend_ma_ema/cross_native/{"len": 20, "ratio": 3, "widt | fade | 6/90 | 873 | 65529 | 8980 (11%) | -6799 | 9.6 | 2.86 | 0.7 | 94 | 12889 | 30566 / 34963 | 130 |
+| nbtop_NYAM/ha_qmid_B080/trig_bands_atrchan/break_ema/{"atr": 14, "k":  | with | 12/90 | 2019 | 137756 | 21770 (12%) | -14336 | 9.6 | 7.83 | 0.2 | 87 | 46943 | 53602 / 84154 | 387 |
+
+Top 60 on BOTH lists: 5 combinations (3 cells); targets of those: {4: 1, 6: 2, 8: 2}.
+
+## London: top 12 by income / max DD (rank by fewest full stops in the last column; 1007 gate-passing combinations in total)
+
+| cell | ver | T/S | trades | net after slippage $ | slippage $ (% gross) | max DD $ | income / max DD | full stops per 100 | net per full stop in R | win % | L6M $ | fold A / fold B $ | rank by fewest full stops |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lbrk_3_20/trig_xmarket_commod/against_CL/{"thr": 2.0, "w": 15} | with | 25/60 | 942 | 169951 | 10890 (6%) | -13610 | 12.5 | 15.61 | 0.5 | 70 | 48832 | 87018 / 82933 | 872 |
+| vib_1200/trig_xmarket_rates/with_ZB/{"thr": 2.0, "w": 5} | with | 20/45 | 2370 | 187628 | 27960 (12%) | -16688 | 11.2 | 17.97 | 0.2 | 67 | 61831 | 65636 / 121992 | 898 |
+| dchg_20/trig_levels_vwap/reject_native/{"conf": "body", "tol": 0.5} | with | 25/150 | 2541 | 319703 | 26360 (7%) | -31110 | 10.3 | 3.74 | 0.6 | 75 | 98258 | 142505 / 177198 | 500 |
+| kagi_20/trig_levels_vwap/reject_native/{"conf": "body", "tol": 0.5} | with | 25/150 | 2541 | 319703 | 26360 (7%) | -31110 | 10.3 | 3.74 | 0.6 | 75 | 98258 | 142505 / 177198 | 501 |
+| rng_28/trig_xmarket_commod/against_CL/{"thr": 2.0, "w": 15} | with | 25/90 | 1554 | 192157 | 16950 (8%) | -19255 | 10.0 | 9.07 | 0.4 | 71 | 82258 | 56807 / 135350 | 748 |
+| renko_20/trig_trend_ma_ema/cross/{"hyst": 0.0, "len": 30, "width": 2} | with | 20/120 | 609 | 107915 | 6340 (5%) | -11353 | 9.5 | 4.11 | 0.9 | 78 | 39443 | 13850 / 94065 | 540 |
+| trend_20/trig_trend_ma_ema/cross/{"hyst": 0.0, "len": 30, "width": 2} | with | 20/120 | 609 | 107915 | 6340 (5%) | -11353 | 9.5 | 4.11 | 0.9 | 78 | 39443 | 13850 / 94065 | 539 |
+| nbtop_London/t3_volor_B200/trig_momentum_cci/brk_native/{"len": 20, "l | with | 15/30 | 741 | 87187 | 9100 (9%) | -9182 | 9.5 | 22.81 | 0.4 | 73 | 22716 | 36627 / 50560 | 946 |
+| vib_1200/trig_xmarket_rates/with_ZB/{"thr": 2.0, "w": 5} | with | 20/60 | 2233 | 176045 | 25120 (11%) | -18561 | 9.5 | 12.49 | 0.3 | 69 | 72166 | 62141 / 113903 | 815 |
+| dol_6000/trig_levels_piv_floor/reject/{"conf": "body", "tol": 0.0} | with | 25/60 | 864 | 120816 | 9950 (7%) | -13097 | 9.2 | 15.16 | 0.4 | 69 | 44750 | 38992 / 81824 | 856 |
+| dol_6000/trig_levels_piv_floor/reject_native/{"conf": "body", "tol": 0 | with | 25/60 | 864 | 120816 | 9950 (7%) | -13097 | 9.2 | 15.16 | 0.4 | 69 | 44750 | 38992 / 81824 | 855 |
+| trend_20/trig_trend_ma_ema/cross/{"hyst": 0.0, "len": 30, "width": 2} | with | 15/120 | 637 | 86964 | 6590 (7%) | -9966 | 8.7 | 3.45 | 0.8 | 82 | 43364 | 4365 / 82599 | 459 |
+
+Top 60 on BOTH lists: 2 combinations (2 cells); targets of those: {6: 1, 15: 1}.
+
+## NY PM: top 12 by income / max DD (rank by fewest full stops in the last column; 441 gate-passing combinations in total)
+
+| cell | ver | T/S | trades | net after slippage $ | slippage $ (% gross) | max DD $ | income / max DD | full stops per 100 | net per full stop in R | win % | L6M $ | fold A / fold B $ | rank by fewest full stops |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| time_m_90/trig_levels_profile_nodes/break_native/{"k": 0.25, "n": 2} | fade | 20/150 | 470 | 108790 | 4800 (4%) | -11464 | 9.5 | 2.13 | 1.8 | 80 | 28765 | 48932 / 59859 | 94 |
+| time_m_90/trig_levels_profile_nodes/break/{"k": 0.0, "n": 2} | fade | 20/150 | 461 | 82748 | 4700 (5%) | -10188 | 8.1 | 1.95 | 1.5 | 80 | 25374 | 42222 / 40526 | 80 |
+| time_m_90/trig_levels_profile_nodes/break_native/{"k": 0.25, "n": 2} | fade | 25/150 | 462 | 106268 | 4730 (4%) | -14564 | 7.3 | 2.38 | 1.6 | 75 | 25155 | 46440 / 59828 | 108 |
+| nbtop_NYPM/drb_2000/trig_confluence_user/cci_lvl/{"k": 2, "w": 1} | with | 8/120 | 567 | 52161 | 5780 (9%) | -7754 | 6.7 | 1.94 | 1.0 | 90 | 16294 | 20212 / 31950 | 78 |
+| time_m_90/trig_levels_profile_nodes/break/{"k": 0.0, "n": 2} | fade | 25/150 | 453 | 88045 | 4640 (5%) | -13525 | 6.5 | 2.43 | 1.3 | 75 | 30964 | 46700 / 41345 | 117 |
+| vsess_120/trig_trend_ma_ema/price/{"len": 100, "width": 0.5} | with | 10/120 | 1919 | 136424 | 19750 (11%) | -21026 | 6.5 | 2.92 | 0.5 | 87 | 36127 | 55819 / 80605 | 143 |
+| nbtop_NYPM/drb_2000/trig_confluence_user/cci_lvl/{"k": 2, "w": 1} | with | 15/60 | 536 | 57582 | 6000 (9%) | -9264 | 6.2 | 11.94 | 0.4 | 79 | 18083 | 13445 / 44136 | 378 |
+| time_m_15/trig_trend_ma_ema/price/{"len": 100, "width": 0.25} | fade | 12/150 | 499 | 65330 | 5090 (7%) | -10595 | 6.2 | 2.00 | 1.1 | 89 | 13441 | 37920 / 27410 | 88 |
+| time_m_15/trig_trend_ma_ema/price_native/{"len": 100, "width": 0.25} | fade | 12/150 | 499 | 65330 | 5090 (7%) | -10595 | 6.2 | 2.00 | 1.1 | 89 | 13441 | 37920 / 27410 | 87 |
+| time_m_90/trig_levels_profile_nodes/break_native/{"k": 0.25, "n": 2} | fade | 15/150 | 478 | 80303 | 4870 (5%) | -13271 | 6.1 | 1.88 | 1.5 | 84 | 20535 | 45553 / 34750 | 74 |
+| time_m_90/trig_levels_profile_nodes/break_native/{"k": 0.25, "n": 2} | fade | 15/120 | 478 | 76193 | 4910 (6%) | -12630 | 6.0 | 2.72 | 1.2 | 84 | 20165 | 44943 / 31250 | 131 |
+| tick_1300/trig_levels_vwap/retest/{"M": 6, "tol": 0.5} | with | 25/60 | 2618 | 212018 | 31890 (12%) | -35244 | 6.0 | 21.81 | 0.2 | 70 | 62213 | 64191 / 147827 | 426 |
+
+Top 60 on BOTH lists: 7 combinations (4 cells); targets of those: {4: 2, 6: 1, 8: 1, 10: 2, 12: 1}.
