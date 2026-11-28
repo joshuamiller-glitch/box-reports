@@ -1,17 +1,14 @@
 # IR2_FASTBARS: execution realism for inverted-R books on fast and slow non-time bars (W-IR2, started 19:10Z 28 Nov; research only)
 
-**INTERIM (21:25Z): the VOLUME-bar rows on this page (vol_*) are INVALID (brick-geometry bug, fixed, re-run in progress); this banner disappears when the auto-rebuild (IR2_autofinish.sh) rewrites the page after the re-run, the placebo, the IR3-library wave and the W-PLAN-AS manifest re-score finish. Non-volume rows are valid.**
-
-
 Window of this first pass: L6M = 2026-05-01 .. 2026-10-30, NQ, 1 lot, $4.84 round-trip commission, signals from bars built from the GLBX trade-print tape exactly as a live feed (a bar exists only from the print that completes it). PILOT QUALITY: positive after slippage and commission in both half-windows (May-Jul and Aug-Oct) and in >= 4 of 6 months, >= 150 trades; NO walk-forward persistence gate, NO date-shift luck test, so every line below is a candidate, not a verified book. W-PLAN-AS owns the verified league table.
 
 ## ANSWER FIRST
 
-- Scored 52,164 cells (48 bar configs x 3 triggers x 9 brackets x 7 entry order types x 6 order delays 0/50/150/300/500/1000 ms). At 0 ms 240 cells qualify under the pilot rule (203 with >= 300 trades) = 2.8% of cells; with 8,694 hypotheses at 0 ms a share of these is luck (see placebo below).
-- How long the qualifiers (>= 300 trades) survive added order delay: survive 0 ms only: 39 | up to 50 ms: 15 | 150 ms: 13 | 300 ms: 17 | 500 ms: 22 | 1000 ms (all delays tested): 97 books.
-- By bar speed: range fast (<=8 pt): 3 qualifiers, 1 survive the full 1,000 ms ladder; range slow (>=10 pt): 51 qualifiers, 31 survive the full 1,000 ms ladder; renko fast (<=8 pt): 12 qualifiers, 3 survive the full 1,000 ms ladder; renko slow (>=10 pt): 119 qualifiers, 57 survive the full 1,000 ms ladder; volume (50-2000 contracts): 18 qualifiers, 5 survive the full 1,000 ms ladder.
+- Scored 53,298 cells (48 bar configs x 3 triggers x 9 brackets x 7 entry order types x 6 order delays 0/50/150/300/500/1000 ms). At 0 ms 255 cells qualify under the pilot rule (218 with >= 300 trades) = 2.9% of cells; with 8,694 hypotheses at 0 ms a share of these is luck (see placebo below).
+- How long the qualifiers (>= 300 trades) survive added order delay: survive 0 ms only: 39 | up to 50 ms: 12 | 150 ms: 13 | 300 ms: 15 | 500 ms: 25 | 1000 ms (all delays tested): 114 books.
+- By bar speed: range fast (<=8 pt): 3 qualifiers, 1 survive the full 1,000 ms ladder; range slow (>=10 pt): 51 qualifiers, 31 survive the full 1,000 ms ladder; renko fast (<=8 pt): 12 qualifiers, 3 survive the full 1,000 ms ladder; renko slow (>=10 pt): 119 qualifiers, 57 survive the full 1,000 ms ladder; volume (50-2000 contracts): 33 qualifiers, 22 survive the full 1,000 ms ladder.
 - PLAIN READING: the books that survive delays are the SLOW bars (renko 15-30 pt, range 20-30 pt, medium renko 20-30 pt): a brick lasts minutes, the signal is still valid a second later, so the order delay hardly matters and market order at the bar close is as good as anything. The FAST bars (2-8 pt) almost never qualify at all, and those that do (see books below) rely on stop / stop-limit entries whose result decays with delay.
-- ORDER TYPE (same signals, all four types): per-trade shortfall of the real fill against the ideal backtest fill is smallest for LIMIT entries by slippage but they MISS trades (filled trades are the losers: adverse selection, shown as missed-value columns); stop-limit with offset 0 inherits the same adverse selection (fills only if price comes back to the trigger); stop-market always fills and pays 1.3 ticks average at 0 ms, rising with delay; market at the close pays about 0.3 ticks at 0 ms. Details per book below and the aggregate slippage table.
+- ORDER TYPE (same signals, all entry types): LIMIT entries (at the close, 1/2-brick pull-back) have the smallest slippage but suffer adverse selection: the signals they MISS would have made +$56 (pull-back) to +$147 (close) each at a market entry (see the order-type table). STOP entries (stop-market, stop-limit) are the opposite: they fill only after price confirms (runs through the next-brick level) and the signals they miss would have LOST about $28-31 each, so the trigger works as a confirmation filter; stop-market pays 1.2 ticks of slippage on average at 0 ms and more with delay, stop-limit offset 0 pays none but fills only when price comes back to the trigger (15% fill rate across all candidate books, lower income than offset 2-4); market at the bar close pays about 0.25 ticks at 0 ms and 0.9 ticks at 150 ms. Per-book best type and what the stop-limit costs or saves: table below.
 - L3 (order-by-order) vs without: see section L3. On 12 sampled days the queue-aware limit fill is about 2 percentage points MORE fills and about $3 per fill better than the print-tape "through by one tick" rule (L3 beats the conservative rule, and is close to the optimistic touch bound); step-in placement and pull-cancel changed almost nothing; L2-depth-only queue = L3 queue to the dollar for these orders. So: L3 is needed to PROVE the queue position, L2 depth is enough to USE it.
 
 ## BOOKS (top candidates by net at 0 ms per bar group; best entry order type per book; all $ over the 6-month window, 1 lot)
@@ -32,10 +29,10 @@ Window of this first pass: L6M = 2026-05-01 .. 2026-10-30, NQ, 1 lot, $4.84 roun
 | ur_20 | fade4 | 15/150 | market at bar close | 2,370 | 100% | 83% | 3.2 | 71,625 | 1,100|0|780|355 | 2,235 | 3% | 16,285 | 11,471 | 62,579 | 29,995 | 5 | 1000 ms | very fast | no entry when bricks/min >= 6 | 8,150 |
 | ur_20 | fade4 | 15/90 | market at bar close | 2,481 | 100% | 82% | 8.1 | 70,135 | 1,550|0|575|480 | 2,605 | 4% | 17,460 | 12,008 | 62,292 | 24,273 | 5 | 1000 ms | very fast | no entry when bricks/min >= 15 | 49 |
 | cr_20 | fade3 | 10/90 | market at bar close | 3,070 | 100% | 87% | 6.2 | 70,645 | 4,030|0|475|490 | 4,995 | 7% | 22,395 | 14,859 | 47,811 | 29,925 | 4 | 1000 ms | fast | no entry when bricks/min >= 6 | 1,590 |
-| vol_100 | cont3 | 15/150 | stop-market at next-brick level | 354 | 0% | 86% | 3.7 | 25,830 | 2,095|0|80|30 | 2,205 | 9% | 4,235 | 1,713 | 19,922 | 10,352 | 4 | 1000 ms | none | none needed | 0 |
-| vol_100 | cont3 | 10/150 | stop-market at next-brick level | 359 | 0% | 90% | 2.5 | 16,695 | 2,120|0|60|30 | 2,210 | 13% | 4,185 | 1,738 | 14,722 | 9,457 | 5 | 150 ms | slow | none needed | 0 |
-| vol_100 | cont3 | 15/90 | stop-market at next-brick level | 357 | 0% | 83% | 8.7 | 17,505 | 2,120|0|70|225 | 2,415 | 14% | 4,510 | 1,728 | 12,947 | 12,490 | 4 | 500 ms | none | none needed | 0 |
-| vol_100 | cont3 | 6/150 | stop-market at next-brick level | 367 | 0% | 94% | 1.9 | 9,430 | 2,145|0|30|20 | 2,195 | 23% | 4,135 | 1,776 | 6,314 | 8,570 | 5 | 0 ms ONLY | slow | no entry when bricks/min >= 15 | 6,496 |
+| vol_500 | fade4 | 15/90 | limit pull-back 1/2 brick | 3,583 | 52% | 81% | 8.6 | nan | 0|0|765|735 | 1,500 | n/a | 5,145 | 17,342 | 56,473 | 20,923 | 5 | 1000 ms | slow | no entry when bricks/min >= 6 | 5,649 |
+| vol_500 | cont3 | 10/90 | stop-limit offset 2 ticks | 3,574 | 26% | 87% | 7.0 | nan | 6,170|0|380|470 | 7,020 | n/a | 9,320 | 17,298 | 24,337 | 21,646 | 4 | 150 ms | normal | no entry when bricks/min >= 15 | 1,917 |
+| vol_1000 | fade3 | 10/150 | stop-market at next-brick level | 1,308 | 17% | 90% | 3.1 | nan | 5,020|0|180|60 | 5,260 | n/a | 12,470 | 6,331 | 22,429 | 20,871 | 4 | 1000 ms | none | none needed | 0 |
+| vol_1000 | fade3 | 15/150 | stop-market at next-brick level | 1,231 | 16% | 86% | 4.9 | nan | 4,780|0|220|70 | 5,070 | n/a | 12,140 | 5,958 | 21,697 | 17,129 | 4 | 1000 ms | normal | no entry when bricks/min >= 6 | 2,009 |
 
 Columns: INCOME before slippage = the same cell scored with every fill at its intended price and no delay (the backtest-style number; commission excluded). Slippage legs are measured on the tape: market and stop fills pay the spread (a buyer pays the ask, estimated from the aggressor side of the fill print), stop-limit fills are bounded by the offset, resting limit and target fills are at their own price (target leg = 0 by construction, shown). The remainder between before-slippage income and after-slippage income that is NOT a leg is path/selection (which trades fill at all; what a delayed bracket sees); it is inside the "after" number and shown in the per-order-type table. Months + of 6 and survives-up-to use the pilot qualifier rule.
 
@@ -57,45 +54,78 @@ Columns: INCOME before slippage = the same cell scored with every fill at its in
 | ur_20 | fade4 | 15/150 | mkt | 21,497 / 16,766 | -640 / -8,300 | 25,340 / 41,844 | 16,382 / 5,696 | 1000 ms |
 | ur_20 | fade4 | 15/90 | mkt | 17,184 / 12,708 | 3,386 / -3,424 | 20,341 / 22,090 | 21,381 / 8,171 | 1000 ms |
 | cr_20 | fade3 | 10/90 | mkt | 15,777 / 9,032 | 14,759 / 10,254 | 15,200 / 4,634 | 2,074 / -260 | 1000 ms |
-| vol_100 | cont3 | 15/150 | stpmkt | 9,288 / 8,141 | 1,866 / -675 | 6,979 / 6,277 | 1,790 / -2,047 | 1000 ms |
-| vol_100 | cont3 | 10/150 | stpmkt | 5,873 / 3,927 | 3,096 / 2,635 | 6,464 / 4,534 | -710 / -1,100 | 150 ms |
-| vol_100 | cont3 | 15/90 | stpmkt | 8,093 / 6,817 | -1,334 / -2,125 | 4,814 / 3,338 | 1,375 / -986 | 500 ms |
-| vol_100 | cont3 | 6/150 | stpmkt | 2,643 / 2,643 | 4,341 / 4,341 | -1,570 / -1,570 | 900 / 900 | 0 ms |
+| vol_500 | fade4 | 15/90 | lim05 | -7,005 / -8,065 | -780 / -1,055 | 34,665 / 26,078 | 29,593 / 29,175 | 1000 ms |
+| vol_500 | cont3 | 10/90 | stplim2 | 5,687 / 6,982 | -2,233 / -2,783 | 45,034 / 42,083 | -24,152 / -24,702 | 150 ms |
+| vol_1000 | fade3 | 10/150 | stpmkt | -2,652 / -4,942 | 323 / 518 | 21,448 / 21,393 | 3,310 / 3,170 | 1000 ms |
+| vol_1000 | fade3 | 15/150 | stpmkt | -307 / -2,702 | 1,278 / 1,493 | 18,358 / 18,143 | 2,369 / 1,969 | 1000 ms |
 
 ## ORDER TYPE COMPARISON on the same signals (all 7 entry variants; sums over qualifiers-bearing books at their own bracket; $ per trade)
 
 | delay ms | entry order | books | trades | fill rate | ideal gross $/trade | slip entry $/tr | slip target $/tr | slip managed $/tr | slip full stop $/tr | slip total $/tr (measured) | extra if conservative $/tr | commission $/tr | NET after all $/tr | missed signals: what a market entry at 0 ms would have made per missed signal $ | NET $ total |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 0 | limit at signal-bar close | 88 | 408,896 | 96.6% | -7.73 | 0.00 | 0.00 | 0.29 | 0.19 | 0.48 | 1.01 | 4.84 | -13.05 | 147.3 | -5,338,007 |
-| 0 | limit pull-back 1/2 brick | 88 | 213,082 | 32.7% | 0.64 | 0.00 | 0.00 | 0.25 | 0.21 | 0.46 | 0.92 | 4.84 | -4.66 | 55.6 | -993,677 |
-| 0 | market at bar close | 88 | 422,099 | 100.0% | 0.42 | -0.23 | 0.00 | 0.28 | 0.20 | 0.26 | 5.98 | 4.84 | -4.82 | 0.0 | -2,036,024 |
-| 0 | stop-limit offset 0 | 85 | 118,916 | 15.0% | 14.31 | 0.00 | 0.00 | 0.27 | 0.21 | 0.47 | 0.96 | 4.84 | -0.52 | -28.1 | -61,653 |
-| 0 | stop-limit offset 2 ticks | 85 | 122,400 | 15.6% | 13.90 | 3.12 | 0.00 | 0.27 | 0.21 | 3.59 | 0.94 | 4.84 | 2.61 | -29.7 | 319,214 |
-| 0 | stop-limit offset 4 ticks | 85 | 123,475 | 15.8% | 13.78 | 4.23 | 0.00 | 0.26 | 0.21 | 4.71 | 0.94 | 4.84 | 3.32 | -30.3 | 409,481 |
-| 0 | stop-market at next-brick level | 85 | 124,141 | 15.9% | 13.70 | 6.22 | 0.00 | 0.26 | 0.23 | 6.71 | 5.94 | 4.84 | 3.11 | -30.7 | 385,643 |
-| 150 | limit at signal-bar close | 88 | 394,786 | 92.1% | -8.01 | 0.00 | 0.00 | 0.29 | 0.21 | 0.50 | 1.05 | 4.84 | -23.52 | 144.8 | -9,285,009 |
-| 150 | limit pull-back 1/2 brick | 88 | 211,065 | 32.1% | 0.64 | 0.00 | 0.00 | 0.24 | 0.21 | 0.45 | 0.93 | 4.84 | -7.11 | 55.4 | -1,499,725 |
-| 150 | market at bar close | 88 | 421,887 | 100.0% | 0.42 | 0.46 | 0.00 | 0.29 | 0.19 | 0.94 | 5.98 | 4.84 | -5.81 | 20.2 | -2,452,478 |
-| 150 | stop-limit offset 0 | 85 | 118,009 | 14.8% | 14.42 | 0.00 | 0.00 | 0.27 | 0.19 | 0.45 | 0.96 | 4.84 | -0.32 | -27.9 | -37,919 |
-| 150 | stop-limit offset 2 ticks | 85 | 121,580 | 15.4% | 13.99 | 3.16 | 0.00 | 0.28 | 0.19 | 3.62 | 0.95 | 4.84 | 1.86 | -29.4 | 225,783 |
-| 150 | stop-limit offset 4 ticks | 85 | 122,691 | 15.6% | 13.87 | 4.31 | 0.00 | 0.27 | 0.19 | 4.77 | 0.95 | 4.84 | 2.75 | -30.1 | 337,321 |
-| 150 | stop-market at next-brick level | 85 | 123,484 | 15.8% | 13.78 | 6.26 | 0.00 | 0.27 | 0.20 | 6.72 | 5.94 | 4.84 | 2.99 | -30.6 | 369,182 |
-| 500 | limit at signal-bar close | 88 | 387,963 | 89.3% | -8.15 | 0.00 | 0.00 | 0.29 | 0.25 | 0.54 | 1.07 | 4.84 | -28.57 | 130.0 | -11,083,626 |
-| 500 | limit pull-back 1/2 brick | 88 | 209,859 | 31.6% | 0.65 | 0.00 | 0.00 | 0.21 | 0.23 | 0.44 | 0.94 | 4.84 | -8.52 | 54.9 | -1,787,513 |
-| 500 | market at bar close | 88 | 421,173 | 100.0% | 0.42 | -0.08 | 0.00 | 0.30 | 0.20 | 0.41 | 5.98 | 4.84 | -5.13 | 20.4 | -2,161,607 |
-| 500 | stop-limit offset 0 | 85 | 116,920 | 14.5% | 14.55 | 0.00 | 0.00 | 0.28 | 0.19 | 0.47 | 0.96 | 4.84 | -1.90 | -27.0 | -221,933 |
-| 500 | stop-limit offset 2 ticks | 85 | 120,572 | 15.1% | 14.11 | 3.22 | 0.00 | 0.27 | 0.19 | 3.68 | 0.95 | 4.84 | 1.09 | -28.6 | 130,872 |
-| 500 | stop-limit offset 4 ticks | 85 | 121,687 | 15.3% | 13.98 | 4.44 | 0.00 | 0.25 | 0.19 | 4.88 | 0.95 | 4.84 | 2.49 | -29.3 | 303,195 |
-| 500 | stop-market at next-brick level | 85 | 122,769 | 15.6% | 13.86 | 6.99 | 0.00 | 0.25 | 0.20 | 7.43 | 5.95 | 4.84 | 2.51 | -30.0 | 308,573 |
-| 1000 | limit at signal-bar close | 88 | 381,190 | 85.8% | -8.29 | 0.00 | 0.00 | 0.29 | 0.27 | 0.57 | 1.09 | 4.84 | -33.39 | 115.0 | -12,727,190 |
-| 1000 | limit pull-back 1/2 brick | 88 | 208,232 | 30.8% | 0.65 | 0.00 | 0.00 | 0.22 | 0.26 | 0.48 | 0.94 | 4.84 | -10.11 | 54.6 | -2,104,738 |
-| 1000 | market at bar close | 88 | 420,350 | 100.0% | 0.42 | -0.48 | 0.00 | 0.28 | 0.22 | 0.01 | 5.99 | 4.84 | -5.73 | 27.5 | -2,406,559 |
-| 1000 | stop-limit offset 0 | 85 | 115,453 | 14.1% | 14.74 | 0.00 | 0.00 | 0.27 | 0.19 | 0.46 | 0.97 | 4.84 | -4.60 | -26.3 | -530,998 |
-| 1000 | stop-limit offset 2 ticks | 85 | 119,044 | 14.7% | 14.29 | 3.29 | 0.00 | 0.27 | 0.19 | 3.76 | 0.96 | 4.84 | -2.23 | -28.6 | -265,263 |
-| 1000 | stop-limit offset 4 ticks | 85 | 120,266 | 15.0% | 14.15 | 4.62 | 0.00 | 0.25 | 0.19 | 5.06 | 0.96 | 4.84 | -0.94 | -29.2 | -112,572 |
-| 1000 | stop-market at next-brick level | 85 | 121,501 | 15.2% | 14.00 | 7.85 | 0.00 | 0.24 | 0.22 | 8.31 | 5.96 | 4.84 | -0.29 | -29.9 | -35,465 |
+| 0 | limit at signal-bar close | 94 | 385,519 | 97.0% | -5.11 | 0.00 | 0.00 | 0.28 | 0.20 | 0.48 | 1.02 | 4.84 | -11.56 | 155.7 | -4,457,502 |
+| 0 | limit pull-back 1/2 brick | 94 | 217,519 | 49.9% | 1.21 | 0.00 | 0.00 | 0.24 | 0.20 | 0.45 | 0.92 | 4.84 | -3.51 | 108.5 | -763,012 |
+| 0 | market at bar close | 94 | 396,717 | 100.0% | 0.96 | -0.32 | 0.00 | 0.28 | 0.21 | 0.17 | 5.99 | 4.84 | -3.71 | 0.0 | -1,472,505 |
+| 0 | stop-limit offset 0 | 91 | 132,355 | 26.6% | 12.28 | 0.00 | 0.00 | 0.25 | 0.19 | 0.45 | 0.92 | 4.84 | -0.71 | -54.0 | -94,263 |
+| 0 | stop-limit offset 2 ticks | 91 | 136,038 | 27.8% | 11.95 | 3.03 | 0.00 | 0.25 | 0.20 | 3.48 | 0.91 | 4.84 | 2.39 | -58.0 | 324,951 |
+| 0 | stop-limit offset 4 ticks | 91 | 137,124 | 28.2% | 11.85 | 4.08 | 0.00 | 0.25 | 0.20 | 4.53 | 0.91 | 4.84 | 2.90 | -59.3 | 398,330 |
+| 0 | stop-market at next-brick level | 91 | 137,809 | 28.5% | 11.79 | 5.89 | 0.00 | 0.25 | 0.22 | 6.36 | 5.91 | 4.84 | 2.73 | -60.5 | 376,464 |
+| 150 | limit at signal-bar close | 94 | 372,633 | 92.7% | -5.29 | 0.00 | 0.00 | 0.27 | 0.22 | 0.49 | 1.06 | 4.84 | -22.09 | 149.2 | -8,232,149 |
+| 150 | limit pull-back 1/2 brick | 94 | 215,479 | 48.9% | 1.22 | 0.00 | 0.00 | 0.25 | 0.20 | 0.46 | 0.93 | 4.84 | -5.99 | 106.5 | -1,289,688 |
+| 150 | market at bar close | 94 | 396,515 | 100.0% | 0.96 | 0.28 | 0.00 | 0.27 | 0.20 | 0.74 | 6.00 | 4.84 | -4.94 | 18.7 | -1,958,453 |
+| 150 | stop-limit offset 0 | 91 | 131,492 | 26.1% | 12.36 | 0.00 | 0.00 | 0.25 | 0.18 | 0.43 | 0.92 | 4.84 | -0.46 | -53.0 | -59,926 |
+| 150 | stop-limit offset 2 ticks | 91 | 135,268 | 27.3% | 12.01 | 3.06 | 0.00 | 0.26 | 0.18 | 3.50 | 0.91 | 4.84 | 1.80 | -57.0 | 243,783 |
+| 150 | stop-limit offset 4 ticks | 91 | 136,391 | 27.7% | 11.92 | 4.15 | 0.00 | 0.25 | 0.18 | 4.58 | 0.91 | 4.84 | 2.51 | -58.5 | 342,238 |
+| 150 | stop-market at next-brick level | 91 | 137,190 | 28.1% | 11.85 | 5.91 | 0.00 | 0.25 | 0.19 | 6.35 | 5.91 | 4.84 | 2.72 | -59.8 | 372,745 |
+| 500 | limit at signal-bar close | 94 | 367,085 | 90.1% | -5.37 | 0.00 | 0.00 | 0.27 | 0.26 | 0.53 | 1.08 | 4.84 | -26.99 | 133.6 | -9,908,651 |
+| 500 | limit pull-back 1/2 brick | 94 | 214,291 | 47.9% | 1.23 | 0.00 | 0.00 | 0.22 | 0.22 | 0.44 | 0.94 | 4.84 | -7.32 | 104.1 | -1,569,278 |
+| 500 | market at bar close | 94 | 396,007 | 100.0% | 0.97 | -0.29 | 0.00 | 0.28 | 0.20 | 0.19 | 6.00 | 4.84 | -4.25 | 21.3 | -1,682,599 |
+| 500 | stop-limit offset 0 | 91 | 130,450 | 25.4% | 12.46 | 0.00 | 0.00 | 0.27 | 0.18 | 0.45 | 0.93 | 4.84 | -1.86 | -50.9 | -242,368 |
+| 500 | stop-limit offset 2 ticks | 91 | 134,300 | 26.7% | 12.10 | 3.12 | 0.00 | 0.25 | 0.18 | 3.56 | 0.92 | 4.84 | 1.08 | -54.9 | 144,398 |
+| 500 | stop-limit offset 4 ticks | 91 | 135,426 | 27.1% | 12.00 | 4.27 | 0.00 | 0.24 | 0.18 | 4.69 | 0.91 | 4.84 | 2.25 | -56.5 | 304,823 |
+| 500 | stop-market at next-brick level | 91 | 136,524 | 27.6% | 11.90 | 6.60 | 0.00 | 0.24 | 0.19 | 7.02 | 5.91 | 4.84 | 2.30 | -58.2 | 313,619 |
+| 1000 | limit at signal-bar close | 94 | 361,236 | 86.7% | -5.45 | 0.00 | 0.00 | 0.29 | 0.28 | 0.57 | 1.09 | 4.84 | -31.66 | 117.9 | -11,437,532 |
+| 1000 | limit pull-back 1/2 brick | 94 | 212,701 | 46.5% | 1.24 | 0.00 | 0.00 | 0.22 | 0.26 | 0.48 | 0.94 | 4.84 | -9.07 | 101.0 | -1,928,463 |
+| 1000 | market at bar close | 94 | 395,583 | 100.0% | 0.97 | -0.72 | 0.00 | 0.27 | 0.22 | -0.22 | 6.00 | 4.84 | -4.88 | 24.0 | -1,931,792 |
+| 1000 | stop-limit offset 0 | 91 | 129,019 | 24.5% | 12.60 | 0.00 | 0.00 | 0.26 | 0.18 | 0.44 | 0.93 | 4.84 | -4.31 | -48.9 | -555,867 |
+| 1000 | stop-limit offset 2 ticks | 91 | 132,813 | 25.9% | 12.24 | 3.19 | 0.00 | 0.26 | 0.18 | 3.63 | 0.93 | 4.84 | -1.93 | -54.1 | -256,420 |
+| 1000 | stop-limit offset 4 ticks | 91 | 134,046 | 26.3% | 12.12 | 4.43 | 0.00 | 0.24 | 0.18 | 4.85 | 0.92 | 4.84 | -0.83 | -55.6 | -111,393 |
+| 1000 | stop-market at next-brick level | 91 | 135,304 | 26.8% | 12.01 | 7.40 | 0.00 | 0.22 | 0.20 | 7.83 | 5.92 | 4.84 | -0.21 | -57.3 | -29,041 |
 
-Reading: books = the 88 candidate books above. "missed" = signals the order never filled; the last-but-one column is what a delay-0 market entry would have made on them (positive = the order type misses winners; negative = it avoids losers).
+### Unbiased order-type view: ALL cells with >= 300 trades (not only the candidate books)
+
+| delay ms | entry order | cells | share with net > 0 | median net $/trade | share passing the pilot rule |
+|---|---|---|---|---|---|
+| 0 | market at bar close | 1269 | 7.5% | -11.59 | 2.0% |
+| 0 | stop-market at next-brick level | 1170 | 8.8% | -12.23 | 3.2% |
+| 0 | limit at signal-bar close | 1269 | 5.0% | -19.17 | 1.3% |
+| 0 | limit pull-back 1/2 brick | 1260 | 9.9% | -15.56 | 2.9% |
+| 0 | stop-limit offset 0 | 1170 | 6.8% | -15.46 | 2.3% |
+| 0 | stop-limit offset 2 ticks | 1170 | 8.6% | -12.95 | 3.2% |
+| 0 | stop-limit offset 4 ticks | 1170 | 9.5% | -12.28 | 3.2% |
+| 150 | market at bar close | 1269 | 5.9% | -12.01 | 1.5% |
+| 150 | stop-market at next-brick level | 1170 | 9.0% | -11.48 | 2.9% |
+| 150 | limit at signal-bar close | 1269 | 1.3% | -27.84 | 0.3% |
+| 150 | limit pull-back 1/2 brick | 1260 | 8.3% | -18.19 | 2.5% |
+| 150 | stop-limit offset 0 | 1170 | 6.6% | -15.10 | 2.2% |
+| 150 | stop-limit offset 2 ticks | 1170 | 8.3% | -12.74 | 2.8% |
+| 150 | stop-limit offset 4 ticks | 1170 | 9.4% | -11.94 | 2.9% |
+| 500 | market at bar close | 1269 | 6.6% | -12.08 | 1.3% |
+| 500 | stop-market at next-brick level | 1170 | 8.5% | -11.52 | 2.6% |
+| 500 | limit at signal-bar close | 1269 | 0.8% | -32.17 | 0.1% |
+| 500 | limit pull-back 1/2 brick | 1260 | 7.9% | -19.94 | 2.2% |
+| 500 | stop-limit offset 0 | 1170 | 6.2% | -15.41 | 1.7% |
+| 500 | stop-limit offset 2 ticks | 1170 | 7.9% | -13.20 | 2.6% |
+| 500 | stop-limit offset 4 ticks | 1170 | 8.7% | -12.29 | 2.7% |
+| 1000 | market at bar close | 1269 | 6.1% | -12.82 | 1.3% |
+| 1000 | stop-market at next-brick level | 1170 | 7.4% | -12.11 | 2.1% |
+| 1000 | limit at signal-bar close | 1269 | 0.5% | -36.51 | 0.0% |
+| 1000 | limit pull-back 1/2 brick | 1260 | 6.9% | -22.40 | 1.7% |
+| 1000 | stop-limit offset 0 | 1170 | 5.8% | -16.02 | 1.6% |
+| 1000 | stop-limit offset 2 ticks | 1170 | 7.1% | -13.81 | 2.2% |
+| 1000 | stop-limit offset 4 ticks | 1170 | 8.0% | -12.88 | 2.5% |
+
+Reading: books = the 94 candidate books above (selected because they qualified at 0 ms, so the net columns of THIS table are biased upward; use the unbiased table above for order-type conclusions). "missed" = signals the order never filled; the last-but-one column is what a delay-0 market entry would have made on them (positive = the order type misses winners; negative = it avoids losers).
 
 ### Best order type per book (net $) and what the stop-limit costs or saves against it
 
@@ -115,10 +145,10 @@ Reading: books = the 88 candidate books above. "missed" = signals the order neve
 | ur_20 | fade4 | 15/150 | mkt 62,579 | stop-limit best stplim0 3,450 (-59,129) | mkt 50,468 | stop-limit best stplim0 3,285 (-47,183) | mkt 63,943 | stop-limit best stplim0 3,260 (-60,683) |
 | ur_20 | fade4 | 15/90 | mkt 62,292 | stop-limit best stplim0 11,613 (-50,679) | mkt 46,535 | stop-limit best stplim0 11,463 (-35,072) | mkt 59,506 | stop-limit best stplim0 11,468 (-48,038) |
 | cr_20 | fade3 | 10/90 | mkt 47,811 | stop-limit best stplim4 43 (-47,768) | mkt 19,680 | stop-limit best stplim4 -2,173 (-21,853) | mkt 43,925 | stop-limit best stplim4 -2,078 (-46,003) |
-| vol_100 | cont3 | 15/150 | stpmkt 19,922 | stop-limit best stplim4 19,631 (-290) | stpmkt 15,240 | stop-limit best stplim4 14,064 (-1,176) | stpmkt 15,933 | stop-limit best stplim4 15,053 (-880) |
-| vol_100 | cont3 | 10/150 | stpmkt 14,722 | stop-limit best stplim4 14,532 (-190) | stpmkt 9,996 | stop-limit best stplim4 9,220 (-776) | stpmkt 7,334 | stop-limit best stplim4 6,753 (-580) |
-| vol_100 | cont3 | 15/90 | stpmkt 12,947 | stop-limit best stplim4 12,647 (-300) | stpmkt 7,831 | stop-limit best stplim0 6,896 (-934) | stpmkt 7,044 | stop-limit best stplim4 6,153 (-890) |
-| vol_100 | cont3 | 6/150 | stpmkt 6,314 | stop-limit best stplim4 6,204 (-110) | stplim2 741 | stop-limit best stplim2 741 (+0) | stplim2 -762 | stop-limit best stplim2 -762 (+0) |
+| vol_500 | fade4 | 15/90 | lim05 56,473 | stop-limit best stplim2 -9,606 (-66,080) | lim05 53,812 | stop-limit best stplim0 -9,297 (-63,109) | lim05 52,750 | stop-limit best stplim2 -10,527 (-63,277) |
+| vol_500 | cont3 | 10/90 | stplim2 24,337 | stop-limit best stplim2 24,337 (+0) | stplim2 21,581 | stop-limit best stplim2 21,581 (+0) | stplim2 16,789 | stop-limit best stplim2 16,789 (+0) |
+| vol_1000 | fade3 | 10/150 | stpmkt 22,429 | stop-limit best stplim4 21,864 (-565) | stpmkt 20,104 | stop-limit best stplim4 19,799 (-305) | stpmkt 19,919 | stop-limit best stplim4 19,464 (-455) |
+| vol_1000 | fade3 | 15/150 | stpmkt 21,697 | stop-limit best stplim4 20,846 (-850) | stpmkt 19,257 | stop-limit best stplim4 18,666 (-590) | stpmkt 19,017 | stop-limit best stplim4 18,276 (-740) |
 
 ## MARKET-SPEED BUCKETS (prints/s over the 5 s before the signal: slow < 5.2, normal 5.2-25.0, fast 25.0-60.2, very fast > 60.2; print-weighted quartiles 25/75/95 of the tape; bricks per minute buckets <6, 6-15, 15-30, >30)
 
@@ -152,120 +182,192 @@ Reading: books = the 88 candidate books above. "missed" = signals the order neve
 | ur_20 | fade4 | 15/90 | mkt | 500 | 13,056 (446 tr) | 25,842 (1,104 tr) | 21,593 (737 tr) | -985 (186 tr) | very fast | no entry when bricks/min >= 15 | 34 |
 | cr_20 | fade3 | 10/90 | mkt | 150 | 15,232 (606 tr) | 24,618 (1,392 tr) | -24,561 (868 tr) | 4,392 (199 tr) | fast | no entry when bricks/min >= 6 | 1,590 |
 | cr_20 | fade3 | 10/90 | mkt | 500 | 18,997 (607 tr) | 33,198 (1,394 tr) | -17,407 (864 tr) | 9,137 (198 tr) | fast | no entry when bricks/min >= 15 | 1,269 |
-| vol_100 | cont3 | 15/150 | stpmkt | 150 | 1,510 (92 tr) | 10,014 (148 tr) | 5,168 (81 tr) | -1,451 (23 tr) | none | none needed | 0 |
-| vol_100 | cont3 | 15/150 | stpmkt | 500 | 1,080 (91 tr) | 8,258 (141 tr) | 5,048 (79 tr) | 1,549 (22 tr) | none | none needed | 0 |
-| vol_100 | cont3 | 10/150 | stpmkt | 150 | -1,150 (93 tr) | 11,024 (149 tr) | -17 (82 tr) | 139 (25 tr) | slow | none needed | 0 |
-| vol_100 | cont3 | 10/150 | stpmkt | 500 | -1,450 (92 tr) | 9,643 (142 tr) | -602 (79 tr) | -256 (23 tr) | slow | none needed | 0 |
-| vol_100 | cont3 | 15/90 | stpmkt | 150 | 2,305 (92 tr) | 3,824 (149 tr) | 3,313 (83 tr) | -1,611 (23 tr) | none | none needed | 0 |
-| vol_100 | cont3 | 15/90 | stpmkt | 500 | 1,875 (91 tr) | 2,078 (142 tr) | 2,898 (80 tr) | 194 (22 tr) | none | none needed | 0 |
-| vol_100 | cont3 | 6/150 | stpmkt | 150 | -475 (94 tr) | 8,730 (154 tr) | -6,062 (83 tr) | -1,586 (26 tr) | slow | no entry when bricks/min >= 15 | 6,496 |
-| vol_100 | cont3 | 6/150 | stpmkt | 500 | -590 (93 tr) | 7,924 (147 tr) | -6,407 (80 tr) | -1,936 (23 tr) | slow | no entry when bricks/min >= 15 | 7,192 |
+| vol_500 | fade4 | 15/90 | lim05 | 150 | -10,632 (516 tr) | 56,282 (1,729 tr) | 12,576 (1,039 tr) | -4,414 (289 tr) | slow | no entry when bricks/min >= 6 | 5,649 |
+| vol_500 | fade4 | 15/90 | lim05 | 500 | -9,638 (515 tr) | 57,811 (1,727 tr) | 9,986 (1,037 tr) | -5,409 (285 tr) | slow | no entry when bricks/min >= 6 | 6,025 |
+| vol_500 | cont3 | 10/90 | stplim2 | 150 | 11,550 (343 tr) | -4,684 (1,695 tr) | 14,310 (1,218 tr) | 405 (312 tr) | normal | no entry when bricks/min >= 15 | 1,917 |
+| vol_500 | cont3 | 10/90 | stplim2 | 500 | 11,345 (342 tr) | -1,089 (1,693 tr) | 8,274 (1,215 tr) | -1,741 (309 tr) | normal | no entry when bricks/min >= 15 | 1,917 |
+| vol_1000 | fade3 | 10/150 | stpmkt | 150 | 1,766 (70 tr) | 600 (529 tr) | 8,927 (544 tr) | 8,811 (165 tr) | none | none needed | 0 |
+| vol_1000 | fade3 | 10/150 | stpmkt | 500 | 1,736 (70 tr) | 615 (529 tr) | 8,787 (544 tr) | 8,781 (165 tr) | none | none needed | 0 |
+| vol_1000 | fade3 | 15/150 | stpmkt | 150 | 6,601 (69 tr) | -1,995 (497 tr) | 2,801 (506 tr) | 11,850 (159 tr) | normal | no entry when bricks/min >= 6 | 2,009 |
+| vol_1000 | fade3 | 15/150 | stpmkt | 500 | 6,571 (69 tr) | -2,075 (497 tr) | 2,701 (506 tr) | 11,820 (159 tr) | normal | no entry when bricks/min >= 6 | 1,994 |
 
 ## HOW LONG A SIGNAL STAYS INFORMATIVE (mean NQ move in points IN THE TRADE DIRECTION after the signal print; positive = signal right; all sessions, L6M; the first 8 sizes shown)
 
-| bar | trigger | signals | 1 s | 2 s | 5 s | 10 s | 30 s | 60 s |
-|---|---|---|---|---|---|---|---|---|
-| ur_3 | fade3 | 216,035 | -0.03 (47%) | 0.01 (49%) | 0.08 (51%) | 0.12 (51%) | 0.15 (51%) | 0.14 (51%) |
-| ur_3 | cont3 | 216,035 | 0.03 (45%) | -0.01 (45%) | -0.08 (46%) | -0.12 (47%) | -0.15 (48%) | -0.14 (49%) |
-| ur_5 | fade3 | 80,512 | -0.01 (48%) | 0.04 (50%) | 0.10 (51%) | 0.14 (52%) | 0.19 (51%) | 0.18 (51%) |
-| ur_5 | cont3 | 80,512 | 0.01 (44%) | -0.04 (45%) | -0.10 (46%) | -0.14 (47%) | -0.19 (48%) | -0.18 (48%) |
-| rg_6 | fade3 | 86,829 | -0.08 (47%) | -0.03 (49%) | 0.05 (51%) | 0.10 (51%) | 0.17 (51%) | 0.14 (51%) |
-| rg_6 | cont3 | 86,829 | 0.08 (45%) | 0.03 (45%) | -0.05 (46%) | -0.10 (47%) | -0.17 (48%) | -0.14 (48%) |
-| ur_8 | fade3 | 32,045 | 0.06 (50%) | 0.12 (51%) | 0.23 (52%) | 0.27 (52%) | 0.34 (52%) | 0.41 (51%) |
-| ur_8 | cont3 | 32,045 | -0.06 (44%) | -0.12 (44%) | -0.23 (45%) | -0.27 (46%) | -0.34 (47%) | -0.41 (48%) |
-| ur_20 | fade3 | 4,989 | 0.09 (51%) | 0.20 (53%) | 0.35 (53%) | 0.20 (52%) | 0.27 (52%) | 0.02 (51%) |
-| ur_20 | cont3 | 4,989 | -0.09 (44%) | -0.20 (43%) | -0.35 (44%) | -0.20 (46%) | -0.27 (47%) | -0.02 (48%) |
-| cr_20 | fade3 | 3,099 | 0.03 (51%) | -0.02 (52%) | 0.17 (54%) | 0.14 (53%) | 0.28 (52%) | 0.29 (51%) |
-| cr_20 | cont3 | 3,099 | -0.03 (44%) | 0.02 (45%) | -0.17 (44%) | -0.14 (45%) | -0.28 (46%) | -0.29 (48%) |
-| rg_30 | fade3 | 4,305 | -0.07 (51%) | -0.01 (51%) | 0.08 (53%) | 0.12 (52%) | 0.53 (53%) | 0.50 (51%) |
-| rg_30 | cont3 | 4,305 | 0.07 (44%) | 0.01 (45%) | -0.08 (45%) | -0.12 (46%) | -0.53 (46%) | -0.50 (48%) |
-| vol_100 | fade3 | 81,964 | -0.05 (46%) | -0.02 (48%) | 0.03 (50%) | 0.04 (50%) | 0.12 (51%) | 0.13 (50%) |
-| vol_100 | cont3 | 81,964 | 0.05 (44%) | 0.02 (45%) | -0.03 (47%) | -0.04 (47%) | -0.12 (48%) | -0.13 (48%) |
-| vol_500 | fade3 | 16,931 | -0.03 (46%) | -0.02 (47%) | 0.01 (49%) | 0.03 (49%) | 0.08 (50%) | 0.09 (50%) |
-| vol_500 | cont3 | 16,931 | 0.03 (44%) | 0.02 (46%) | -0.01 (48%) | -0.03 (48%) | -0.08 (48%) | -0.09 (49%) |
+| bar | trigger | signals | 1 s | 2 s | 5 s | 10 s | 30 s | 60 s | share of the 60 s move already made by 1 s | by 5 s |
+|---|---|---|---|---|---|---|---|---|---|---|
+| ur_3 | fade3 | 216,035 | -0.03 (47%) | 0.01 (49%) | 0.08 (51%) | 0.12 (51%) | 0.15 (51%) | 0.14 (51%) | -19% | 54% |
+| ur_3 | cont3 | 216,035 | 0.03 (45%) | -0.01 (45%) | -0.08 (46%) | -0.12 (47%) | -0.15 (48%) | -0.14 (49%) | no drift | no drift |
+| ur_5 | fade3 | 80,512 | -0.01 (48%) | 0.04 (50%) | 0.10 (51%) | 0.14 (52%) | 0.19 (51%) | 0.18 (51%) | -7% | 55% |
+| ur_5 | cont3 | 80,512 | 0.01 (44%) | -0.04 (45%) | -0.10 (46%) | -0.14 (47%) | -0.19 (48%) | -0.18 (48%) | no drift | no drift |
+| rg_6 | fade3 | 86,829 | -0.08 (47%) | -0.03 (49%) | 0.05 (51%) | 0.10 (51%) | 0.17 (51%) | 0.14 (51%) | -56% | 34% |
+| rg_6 | cont3 | 86,829 | 0.08 (45%) | 0.03 (45%) | -0.05 (46%) | -0.10 (47%) | -0.17 (48%) | -0.14 (48%) | no drift | no drift |
+| ur_8 | fade3 | 32,045 | 0.06 (50%) | 0.12 (51%) | 0.23 (52%) | 0.27 (52%) | 0.34 (52%) | 0.41 (51%) | 15% | 56% |
+| ur_8 | cont3 | 32,045 | -0.06 (44%) | -0.12 (44%) | -0.23 (45%) | -0.27 (46%) | -0.34 (47%) | -0.41 (48%) | no drift | no drift |
+| ur_20 | fade3 | 4,989 | 0.09 (51%) | 0.20 (53%) | 0.35 (53%) | 0.20 (52%) | 0.27 (52%) | 0.02 (51%) | no drift | no drift |
+| ur_20 | cont3 | 4,989 | -0.09 (44%) | -0.20 (43%) | -0.35 (44%) | -0.20 (46%) | -0.27 (47%) | -0.02 (48%) | no drift | no drift |
+| cr_20 | fade3 | 3,099 | 0.03 (51%) | -0.02 (52%) | 0.17 (54%) | 0.14 (53%) | 0.28 (52%) | 0.29 (51%) | 11% | 56% |
+| cr_20 | cont3 | 3,099 | -0.03 (44%) | 0.02 (45%) | -0.17 (44%) | -0.14 (45%) | -0.28 (46%) | -0.29 (48%) | no drift | no drift |
+| rg_30 | fade3 | 4,305 | -0.07 (51%) | -0.01 (51%) | 0.08 (53%) | 0.12 (52%) | 0.53 (53%) | 0.50 (51%) | -14% | 17% |
+| rg_30 | cont3 | 4,305 | 0.07 (44%) | 0.01 (45%) | -0.08 (45%) | -0.12 (46%) | -0.53 (46%) | -0.50 (48%) | no drift | no drift |
+| vol_100 | fade3 | 81,964 | -0.05 (46%) | -0.02 (48%) | 0.03 (50%) | 0.04 (50%) | 0.12 (51%) | 0.13 (50%) | -35% | 22% |
+| vol_100 | cont3 | 81,964 | 0.05 (44%) | 0.02 (45%) | -0.03 (47%) | -0.04 (47%) | -0.12 (48%) | -0.13 (48%) | no drift | no drift |
+| vol_500 | fade3 | 16,931 | -0.03 (46%) | -0.02 (47%) | 0.01 (49%) | 0.03 (49%) | 0.08 (50%) | 0.09 (50%) | -28% | 8% |
+| vol_500 | cont3 | 16,931 | 0.03 (44%) | 0.02 (46%) | -0.01 (48%) | -0.03 (48%) | -0.08 (48%) | -0.09 (49%) | no drift | no drift |
 
-(in brackets: share of signals with a positive move at that horizon). Full table: ir2/IR2_info.csv.
-
-
-## L3 (ORDER BY ORDER) vs WITHOUT: limit entries replayed into the real MBO book (12 sampled days: 2 per month May-Oct 2026, 6 bar configs ur_3 ur_5 ur_20 rg_6 vol_100 vol_300, fade after 3 bars, targets 6/10/15 with stop 90 pt, limit at the signal close and 1/2-brick pull-back, delays 0/150/500 ms)
-
-Method: each limit order is placed at its arrival time into the exact book rebuilt from the MBO records (code/mbo_book), size ahead = every order resting at our price at that moment; cancels, fills and priority-losing modifies of those orders move us forward; we fill when the queue ahead is empty and a trade prints at our price against our side, or price trades through, or an order that joined after us is filled; an order marketable on arrival fills at its limit price (conservative). Cancel after 60 s or 3 bars. Exits are then played on the print tape with the same delays. The stop-market and stop-limit TRIGGER fills are not queue problems (they take liquidity) and are not replayed here.
-
-| order | delay ms | fill model | signals | fill rate | missed | income after slippage and commission $ (12 days, all cells) | $/fill | missed signal value if entered at market 0 ms $/signal | orders cancelled by pull rule |
-|---|---|---|---|---|---|---|---|---|---|
-| lim0 | 0 | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 30,541 | 96.0% | 1,212 | -902,732 | -30.78 | 115.4 | 0 |
-| lim0 | 0 | optimistic bound: fills when price touches | 30,426 | 97.5% | 758 | -855,038 | -28.82 | 106.6 | 0 |
-| lim0 | 0 | WITH L3: queue position from order-by-order book | 30,655 | 97.7% | 717 | -811,905 | -27.12 | 81.7 | 0 |
-| lim0 | 0 | WITH L3 + step in 1 tick when >= 30 lots queue | 30,654 | 97.7% | 714 | -811,655 | -27.11 | 81.8 | 0 |
-| lim0 | 0 | WITH L3 + cancel when >= 50% of the size ahead is pulled | 30,655 | 97.7% | 717 | -811,905 | -27.12 | 81.7 | 30 |
-| lim0 | 0 | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 30,655 | 97.7% | 717 | -811,905 | -27.12 | 81.7 | 0 |
-| lim0 | 150 | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 31,156 | 90.1% | 3,069 | -1,101,846 | -39.23 | 84.3 | 0 |
-| lim0 | 150 | optimistic bound: fills when price touches | 31,001 | 91.7% | 2,561 | -1,029,245 | -36.19 | 83.7 | 0 |
-| lim0 | 150 | WITH L3: queue position from order-by-order book | 31,203 | 90.8% | 2,861 | -1,047,055 | -36.94 | 78.3 | 0 |
-| lim0 | 150 | WITH L3 + step in 1 tick when >= 30 lots queue | 31,203 | 90.8% | 2,861 | -1,047,060 | -36.94 | 78.3 | 0 |
-| lim0 | 150 | WITH L3 + cancel when >= 50% of the size ahead is pulled | 31,223 | 90.8% | 2,884 | -1,048,971 | -37.02 | 77.6 | 189 |
-| lim0 | 150 | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 31,203 | 90.8% | 2,861 | -1,047,055 | -36.94 | 78.3 | 0 |
-| lim0 | 500 | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 32,024 | 85.5% | 4,647 | -1,133,800 | -41.41 | 42.6 | 0 |
-| lim0 | 500 | optimistic bound: fills when price touches | 31,893 | 86.9% | 4,178 | -1,079,836 | -38.96 | 33.0 | 0 |
-| lim0 | 500 | WITH L3: queue position from order-by-order book | 32,037 | 86.1% | 4,453 | -1,110,137 | -40.25 | 34.2 | 0 |
-| lim0 | 500 | WITH L3 + step in 1 tick when >= 30 lots queue | 32,037 | 86.1% | 4,453 | -1,110,142 | -40.25 | 34.2 | 0 |
-| lim0 | 500 | WITH L3 + cancel when >= 50% of the size ahead is pulled | 32,067 | 85.9% | 4,506 | -1,110,380 | -40.29 | 34.5 | 267 |
-| lim0 | 500 | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 32,037 | 86.1% | 4,453 | -1,110,137 | -40.25 | 34.2 | 0 |
-| lim05 | 0 | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 51,678 | 38.1% | 31,979 | -572,033 | -29.04 | 24.4 | 0 |
-| lim05 | 0 | optimistic bound: fills when price touches | 51,362 | 39.4% | 31,125 | -473,047 | -23.38 | 23.1 | 0 |
-| lim05 | 0 | WITH L3: queue position from order-by-order book | 52,076 | 38.4% | 32,090 | -497,172 | -24.88 | 23.0 | 0 |
-| lim05 | 0 | WITH L3 + step in 1 tick when >= 30 lots queue | 52,076 | 38.4% | 32,090 | -497,172 | -24.88 | 23.0 | 0 |
-| lim05 | 0 | WITH L3 + cancel when >= 50% of the size ahead is pulled | 52,201 | 38.3% | 32,221 | -479,083 | -23.98 | 22.7 | 1,389 |
-| lim05 | 0 | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 52,078 | 38.4% | 32,096 | -497,813 | -24.91 | 23.0 | 0 |
-| lim05 | 150 | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 52,222 | 36.9% | 32,974 | -627,190 | -32.58 | 23.0 | 0 |
-| lim05 | 150 | optimistic bound: fills when price touches | 51,935 | 38.1% | 32,159 | -539,186 | -27.26 | 22.7 | 0 |
-| lim05 | 150 | WITH L3: queue position from order-by-order book | 52,616 | 37.1% | 33,098 | -552,617 | -28.31 | 22.5 | 0 |
-| lim05 | 150 | WITH L3 + step in 1 tick when >= 30 lots queue | 52,622 | 37.1% | 33,103 | -552,502 | -28.31 | 22.5 | 0 |
-| lim05 | 150 | WITH L3 + cancel when >= 50% of the size ahead is pulled | 52,657 | 37.0% | 33,197 | -558,566 | -28.70 | 22.3 | 1,290 |
-| lim05 | 150 | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 52,618 | 37.1% | 33,102 | -553,027 | -28.34 | 22.5 | 0 |
-| lim05 | 500 | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 53,357 | 35.6% | 34,345 | -596,153 | -31.36 | 19.1 | 0 |
-| lim05 | 500 | optimistic bound: fills when price touches | 53,120 | 36.8% | 33,571 | -503,677 | -25.76 | 19.2 | 0 |
-| lim05 | 500 | WITH L3: queue position from order-by-order book | 53,642 | 35.8% | 34,436 | -533,172 | -27.76 | 17.6 | 0 |
-| lim05 | 500 | WITH L3 + step in 1 tick when >= 30 lots queue | 53,648 | 35.8% | 34,441 | -533,057 | -27.75 | 17.7 | 0 |
-| lim05 | 500 | WITH L3 + cancel when >= 50% of the size ahead is pulled | 53,670 | 35.7% | 34,524 | -542,877 | -28.35 | 17.8 | 1,278 |
-| lim05 | 500 | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 53,644 | 35.8% | 34,440 | -533,582 | -27.78 | 17.7 | 0 |
-
-Both folds (May-Jul vs Aug-Oct sample days), same table by fold and by market speed:
-
-| fold | fill model | signals | fill rate | income $ | $/fill |
-|---|---|---|---|---|---|
-| A (May-Jul days) | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 158,854 | 62.0% | -3,661,458 | -37.18 |
-| A (May-Jul days) | WITH L3: queue position from order-by-order book | 158,854 | 62.0% | -3,661,228 | -37.18 |
-| A (May-Jul days) | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 157,778 | 61.7% | -3,898,585 | -40.02 |
-| A (May-Jul days) | optimistic bound: fills when price touches | 156,916 | 63.1% | -3,607,226 | -36.45 |
-| B (Aug-Oct days) | L2-depth only: queue = displayed size, cancels ahead NOT seen (needs only depth) | 93,381 | 49.4% | -892,061 | -19.36 |
-| B (Aug-Oct days) | WITH L3: queue position from order-by-order book | 93,375 | 49.4% | -890,830 | -19.33 |
-| B (Aug-Oct days) | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 93,200 | 48.7% | -1,035,169 | -22.83 |
-| B (Aug-Oct days) | optimistic bound: fills when price touches | 92,821 | 50.0% | -872,802 | -18.80 |
-
-| speed bucket | fill model | signals | fill rate | income $ | $/fill |
-|---|---|---|---|---|---|
-| slow | WITH L3: queue position from order-by-order book | 72,758 | 62.8% | -783,351 | -17.15 |
-| slow | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 72,738 | 62.2% | -861,977 | -19.07 |
-| normal | WITH L3: queue position from order-by-order book | 110,228 | 55.8% | -2,577,318 | -41.92 |
-| normal | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 109,581 | 55.2% | -2,680,865 | -44.29 |
-| fast | WITH L3: queue position from order-by-order book | 56,788 | 55.2% | -1,154,427 | -36.81 |
-| fast | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 56,462 | 55.0% | -1,344,744 | -43.33 |
-| very fast | WITH L3: queue position from order-by-order book | 12,455 | 48.6% | -36,962 | -6.11 |
-| very fast | WITHOUT L3: print tape, fills when price trades THROUGH by 1 tick | 12,197 | 49.0% | -46,169 | -7.73 |
-
-READING (L3): the print-tape rule "fills only when price trades through our price by one tick" is the conservative one. Against the queue-aware replay it understates the fill rate of the at-the-close limit by about 2 percentage points (96% vs 98% at 0 ms) and of the 1/2-brick pull-back limit by about 0.3 points, and understates income by about $3.7 (close) to $4.2 (pull-back) per fill; fold A and fold B both improve. The replay lands between the through-by-one-tick rule and the optimistic touch bound (touch is better again by about $2 per fill), so for these short-lived limits the queue is rarely the binding thing: an order is either marketable at once or fills only when price goes through. Placement behind or in front of size (step-in at >= 30 lots) changed the result by under $300 over 12 days. Cancel-when-the-size-we-lean-on-is-pulled (>= 50% of the size ahead cancelled) is NOT a consistent gain: +$18k on the pull-back limit at 0 ms (+3.6%), -$6k at 150 ms and -$10k at 500 ms. The L2-only variant (queue = displayed depth at arrival, cancels ahead not seen) matches the L3 replay to within about $650 on the pull-back limit (0.1%) over the 12 days: what needs L3 (order by order) is only PROVING which cancels were ahead of us and the pull-cancel rule; what the live order needs is L2 depth at the moment of placement. MBO queue position is held 2026-05..2026-10 in this pass (12 sampled days only; older MBO months not replayed).
+(in brackets: share of signals with a positive move at that horizon). If the share already made at 1 s is large the edge is captured in the first second and the entry order must be in the book in that time; where the move keeps building past 5-10 s (share small at 1 s) a reaction time of a few hundred ms costs little. Full table incl. per speed bucket: ir2/IR2_info.csv.
 
 ## LUCK CHECK (placebo): same cells, trade direction of every signal replaced by a coin flip (seeded)
 
 | bar config | cells (real) | qualifiers real | real rate | cells placebo | qualifiers placebo | placebo rate |
 |---|---|---|---|---|---|---|
 | cr_20 | 1134 | 231 | 20.4% | 1134 | 113 | 10.0% |
+| mr_2 | 1134 | 10 | 0.9% | 1134 | 0 | 0.0% |
+| mr_20 | 1134 | 58 | 5.1% | 1134 | 141 | 12.4% |
 | rg_30 | 1134 | 142 | 12.5% | 1134 | 174 | 15.3% |
 | ur_20 | 1134 | 77 | 6.8% | 1134 | 79 | 7.0% |
+| ur_30 | 1134 | 238 | 21.0% | 1134 | 21 | 1.9% |
+| ur_6 | 1134 | 34 | 3.0% | 1134 | 28 | 2.5% |
 | ur_8 | 1134 | 18 | 1.6% | 1134 | 0 | 0.0% |
 
 A placebo rate well below the real rate means the qualifiers are not just the effect of the target / stop geometry alone; a placebo rate close to the real rate means that config's qualifiers are luck / geometry. Judge per config.
+## L3 (ORDER BY ORDER) vs WITHOUT, split by target size and hold time (MBO replay of limit entries on 12 sampled days, 2026-05..2026-10; 6 bar configs ur_3 ur_5 ur_20 rg_6 vol_100 vol_300; fade after 3 bars; stop 90 pt; delays 0/150/500 ms)
+
+Method: each limit order is placed at its arrival time into the exact book rebuilt from the MBO records (code/mbo_book); queue ahead = every order resting at our price at that moment; cancels, fills and priority-losing modifies ahead move us forward; we fill when the queue is empty and a trade prints at our price, or price trades through, or an order behind us fills; marketable on arrival fills at the limit price. Cancel after 60 s or 3 bars. Exits are played on the print tape with the same delay. Stop-market / stop-limit TRIGGER fills take liquidity and are not queue problems; they are not replayed here. Slippage here is the target / managed / stop legs only (a resting limit has no entry slippage: entry leg 0 by construction).
+
+All target sizes pooled (4..25 pt):
+
+| order | delay ms | fill model | signals x targets | fill rate | income after slippage and commission $ | $ per fill |
+|---|---|---|---|---|---|---|
+| lim0 | 0 | WITHOUT L3: print tape (trade through by 1 tick) | 78,774 | 96.1% | -2,465,837 | -32.58 |
+| lim0 | 0 | optimistic bound (touch) | 78,541 | 97.5% | -2,367,432 | -30.90 |
+| lim0 | 0 | WITH L3 queue | 79,070 | 97.7% | -2,275,643 | -29.47 |
+| lim0 | 0 | L2-depth-only queue | 79,070 | 97.7% | -2,275,643 | -29.47 |
+| lim0 | 0 | L3 + step-in | 79,070 | 97.7% | -2,274,082 | -29.44 |
+| lim0 | 0 | L3 + pull-cancel | 79,069 | 97.7% | -2,275,319 | -29.46 |
+| lim0 | 150 | WITHOUT L3: print tape (trade through by 1 tick) | 80,164 | 90.1% | -2,958,931 | -40.96 |
+| lim0 | 150 | optimistic bound (touch) | 79,911 | 91.8% | -2,783,282 | -37.96 |
+| lim0 | 150 | WITH L3 queue | 80,358 | 90.9% | -2,819,046 | -38.60 |
+| lim0 | 150 | L2-depth-only queue | 80,360 | 90.9% | -2,819,111 | -38.61 |
+| lim0 | 150 | L3 + step-in | 80,359 | 90.9% | -2,818,421 | -38.59 |
+| lim0 | 150 | L3 + pull-cancel | 80,409 | 90.8% | -2,819,215 | -38.62 |
+| lim0 | 500 | WITHOUT L3: print tape (trade through by 1 tick) | 82,391 | 85.5% | -2,970,091 | -42.15 |
+| lim0 | 500 | optimistic bound (touch) | 82,121 | 87.0% | -2,850,419 | -39.90 |
+| lim0 | 500 | WITH L3 queue | 82,735 | 86.1% | -2,876,437 | -40.38 |
+| lim0 | 500 | L2-depth-only queue | 82,736 | 86.1% | -2,876,183 | -40.38 |
+| lim0 | 500 | L3 + step-in | 82,735 | 86.1% | -2,875,962 | -40.37 |
+| lim0 | 500 | L3 + pull-cancel | 82,820 | 86.0% | -2,868,191 | -40.29 |
+| lim05 | 0 | WITHOUT L3: print tape (trade through by 1 tick) | 95,501 | 69.2% | -1,745,718 | -26.41 |
+| lim05 | 0 | optimistic bound (touch) | 95,045 | 71.7% | -1,371,813 | -20.14 |
+| lim05 | 0 | WITH L3 queue | 96,304 | 69.9% | -1,530,159 | -22.73 |
+| lim05 | 0 | L2-depth-only queue | 96,310 | 69.9% | -1,529,526 | -22.72 |
+| lim05 | 0 | L3 + step-in | 96,302 | 69.9% | -1,530,309 | -22.73 |
+| lim05 | 0 | L3 + pull-cancel | 96,679 | 69.5% | -1,514,686 | -22.55 |
+| lim05 | 150 | WITHOUT L3: print tape (trade through by 1 tick) | 96,931 | 67.0% | -1,933,862 | -29.76 |
+| lim05 | 150 | optimistic bound (touch) | 96,395 | 69.2% | -1,589,832 | -23.82 |
+| lim05 | 150 | WITH L3 queue | 97,539 | 67.6% | -1,740,147 | -26.40 |
+| lim05 | 150 | L2-depth-only queue | 97,547 | 67.6% | -1,741,343 | -26.42 |
+| lim05 | 150 | L3 + step-in | 97,537 | 67.6% | -1,740,292 | -26.40 |
+| lim05 | 150 | L3 + pull-cancel | 97,702 | 67.3% | -1,772,246 | -26.97 |
+| lim05 | 500 | WITHOUT L3: print tape (trade through by 1 tick) | 99,695 | 64.3% | -1,844,434 | -28.76 |
+| lim05 | 500 | optimistic bound (touch) | 99,243 | 66.4% | -1,503,177 | -22.82 |
+| lim05 | 500 | WITH L3 queue | 100,159 | 64.8% | -1,685,254 | -25.96 |
+| lim05 | 500 | L2-depth-only queue | 100,167 | 64.8% | -1,686,450 | -25.98 |
+| lim05 | 500 | L3 + step-in | 100,157 | 64.8% | -1,685,399 | -25.97 |
+| lim05 | 500 | L3 + pull-cancel | 100,340 | 64.5% | -1,718,436 | -26.56 |
+
+### By target size (income after slippage and commission, $ per fill; gain = WITH L3 queue minus WITHOUT)
+
+| order | target pt | fill rate WITHOUT L3 | fill rate WITH L3 | $/fill WITHOUT | $/fill WITH L3 | L3 gain $/fill | L3 gain total $ (12 days) | L2-only minus L3 $/fill | touch bound minus L3 $/fill |
+|---|---|---|---|---|---|---|---|---|---|
+| lim0 | 4 | 91.0% | 92.0% | -34.09 | -30.84 | 3.25 | 110,884 | 0.00 | -0.92 |
+| lim0 | 6 | 90.9% | 91.9% | -32.23 | -29.22 | 3.01 | 91,360 | 0.00 | -1.07 |
+| lim0 | 8 | 90.5% | 91.5% | -41.49 | -37.64 | 3.85 | 97,426 | -0.01 | -0.68 |
+| lim0 | 10 | 90.3% | 91.3% | -40.08 | -37.50 | 2.58 | 57,846 | 0.00 | 0.52 |
+| lim0 | 12 | 90.5% | 91.3% | -37.28 | -36.97 | 0.31 | 416 | -0.02 | 1.10 |
+| lim0 | 15 | 90.0% | 90.9% | -41.27 | -40.09 | 1.18 | 20,075 | 0.00 | 1.39 |
+| lim0 | 20 | 89.6% | 90.5% | -46.56 | -45.36 | 1.20 | 17,484 | 0.00 | 0.19 |
+| lim0 | 25 | 90.1% | 91.3% | -45.16 | -43.16 | 2.01 | 28,242 | 0.05 | -0.18 |
+| lim05 | 4 | 68.3% | 68.9% | -26.66 | -22.98 | 3.68 | 119,926 | -0.01 | 1.82 |
+| lim05 | 6 | 67.7% | 68.3% | -22.53 | -18.30 | 4.23 | 125,800 | 0.03 | 0.91 |
+| lim05 | 8 | 67.2% | 67.8% | -27.03 | -21.79 | 5.24 | 135,539 | -0.02 | 0.77 |
+| lim05 | 10 | 67.0% | 67.4% | -31.83 | -26.72 | 5.12 | 115,855 | -0.03 | 3.41 |
+| lim05 | 12 | 66.6% | 67.1% | -28.70 | -25.77 | 2.93 | 59,870 | 0.17 | 4.41 |
+| lim05 | 15 | 65.8% | 66.2% | -25.35 | -21.11 | 4.23 | 77,221 | -0.15 | 1.96 |
+| lim05 | 20 | 64.8% | 65.2% | -29.33 | -32.55 | -3.22 | -53,412 | -0.08 | 5.42 |
+| lim05 | 25 | 64.1% | 64.9% | -44.95 | -45.85 | -0.90 | -12,346 | -0.12 | 8.21 |
+
+### By hold time (all targets pooled; hold = fill to exit)
+
+| order | hold time | trades WITHOUT L3 | trades WITH L3 | $/trade WITHOUT | $/trade WITH L3 | L3 gain $/trade | L3 gain total $ | L2-only minus L3 $/trade |
+|---|---|---|---|---|---|---|---|---|
+| lim0 | < 30 s | 70,734 | 73,146 | 140.86 | 140.23 | -0.63 | 293,396 | -0.00 |
+| lim0 | 30 s - 2 min | 47,255 | 47,741 | 99.60 | 101.11 | 1.50 | 120,228 | -0.01 |
+| lim0 | 2 - 10 min | 54,171 | 54,316 | -79.47 | -80.07 | -0.60 | -44,242 | -0.01 |
+| lim0 | > 10 min | 46,219 | 46,289 | -405.90 | -404.11 | 1.79 | 54,351 | 0.04 |
+| lim05 | < 30 s | 68,627 | 71,004 | 142.29 | 141.81 | -0.48 | 304,480 | 0.00 |
+| lim05 | 30 s - 2 min | 42,052 | 42,257 | 99.46 | 101.86 | 2.40 | 121,753 | 0.04 |
+| lim05 | 2 - 10 min | 46,950 | 47,021 | -84.99 | -83.21 | 1.78 | 77,616 | -0.02 |
+| lim05 | > 10 min | 37,599 | 37,874 | -411.74 | -407.05 | 4.70 | 64,604 | -0.07 |
+
+### By fold and market speed
+
+| split | bucket | fill rate WITHOUT | fill rate WITH L3 | $/fill WITHOUT | $/fill WITH L3 | gain $/fill | L2-only minus L3 $/fill |
+|---|---|---|---|---|---|---|---|
+| half | A (May-Jul days) | 79.3% | 79.7% | -39.75 | -37.27 | 2.47 | 0.02 |
+| half | B (Aug-Oct days) | 74.1% | 75.5% | -21.05 | -17.49 | 3.56 | -0.06 |
+| spd | slow | 75.9% | 76.9% | -18.14 | -15.43 | 2.70 | -0.04 |
+| spd | normal | 79.1% | 79.9% | -43.06 | -41.08 | 1.98 | 0.03 |
+| spd | fast | 79.1% | 79.7% | -39.72 | -35.19 | 4.53 | -0.01 |
+| spd | very fast | 67.7% | 66.9% | -22.61 | -18.47 | 4.15 | -0.07 |
+
+Placement and pull rules (pull-back limit, total income $ over the sample, all targets): delay 0: L3 -1,530,159, step-in -1,530,309, pull-cancel -1,514,686; delay 150: L3 -1,740,147, step-in -1,740,292, pull-cancel -1,772,246; delay 500: L3 -1,685,254, step-in -1,685,399, pull-cancel -1,718,436.
+
+WHICH PARTS NEED L3 (order by order) vs ONLY L2 (depth): the queue-ahead size at placement is L2 (displayed depth); L3 is needed only to know WHICH cancels were ahead of us (L2-only minus L3 column) and to run the pull-cancel rule. If the L2-only minus L3 column is near zero the live order can be placed from depth alone. MBO history exists 2026-05..10 (this sample) and 2023-04..2026-04 (not replayed).
+
+## WAVE 2: THE IR3 BAR LIBRARY (every non-time bar family, 30 bar configs scored so far; L6M; same rule, same fill model, entries market / stop-market / limit 1/2-brick / stop-limit 2 ticks, delays 0 / 150 / 500 ms; brick geometry for stop and pull-back levels = median bar range of the config)
+
+Per family: cells with >= 300 trades at 0 ms, how many pass the pilot rule, how many of those still pass at 500 ms; best book net after slippage and commission (1 lot, 6 months). The IR3 sessions differ from wave 1 (Asia 18-03 ET, London 03-08:30, NY AM 08:30-12), I use the tape session of the print only for exit horizon; bars reset on IR3 sessions.
+
+| family | name | configs | cells >=300 tr | qualify at 0 ms | still qualify at 500 ms | best book |
+|---|---|---|---|---|---|---|
+| dlt | delta | 6 | 495 | 19 | 14 | dlt_60 cont3 15/150 lim05 net 119,680 |
+| cdr | cumulative-delta range | 5 | 405 | 15 | 9 | cdr_120 fade3 15/150 stpmkt net 61,386 |
+| dol | dollar | 4 | 378 | 13 | 13 | dol_2000 fade3 15/150 stpmkt net 27,003 |
+| bav | bid/ask volume | 6 | 648 | 7 | 7 | bav_240 fade4 10/90 stpmkt net 26,645 |
+| dib | dollar imbalance | 6 | 648 | 3 | 2 | dib_800 cont3 15/150 mkt net 82,821 |
+| vol | volume | 1 | 108 | 0 | 0 | - |
+
+### Top 25 qualifiers across all IR3 families (>= 300 trades, net at 0 ms)
+
+| bar | trigger | T/S | entry | trades | fill rate | win% | stops/100 | before slippage $ | slippage $ entry|target|managed|stop | slippage total $ | commission $ | NET after $ | max DD $ | months + | survives (of 0/150/500) | net at 150 | net at 500 |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dlt_60 | cont3 | 15/150 | lim05 | 5,595 | 53% | 80% | 2.6 | 149,040 | 0|0|2,075|205 | 2,280 | 27,080 | 119,680 | 35,760 | 5 | 500 ms | 107,515 | 101,727 |
+| dlt_60 | cont3 | 10/150 | lim05 | 6,438 | 53% | 86% | 1.9 | 144,330 | 0|0|1,505|180 | 1,685 | 31,160 | 111,485 | 27,575 | 6 | 500 ms | 103,144 | 93,132 |
+| dib_800 | cont3 | 15/150 | mkt | 7,316 | 100% | 78% | 2.2 | 108,350 | -13,545|0|3,360|305 | -9,880 | 35,409 | 82,821 | 26,672 | 5 | 0 ms ONLY | 45,419 | 5,748 |
+| cdr_120 | fade3 | 15/150 | stpmkt | 1,633 | 19% | 85% | 3.9 | 76,610 | 6,900|0|305|115 | 7,320 | 7,904 | 61,386 | 14,020 | 4 | 500 ms | 61,316 | 61,326 |
+| cdr_60 | cont3 | 15/150 | stpmkt | 4,626 | 27% | 81% | 2.7 | 92,520 | 12,265|0|1,530|325 | 14,120 | 22,390 | 56,010 | 48,083 | 5 | 500 ms | 45,829 | 38,405 |
+| dlt_120 | fade3 | 15/150 | stplim2 | 1,000 | 16% | 87% | 3.6 | 50,755 | 2,745|0|220|100 | 3,065 | 4,840 | 42,850 | 19,156 | 5 | 500 ms | 45,710 | 45,810 |
+| cdr_120 | fade3 | 15/90 | stpmkt | 1,756 | 20% | 83% | 10.1 | 58,930 | 7,505|0|160|255 | 7,920 | 8,499 | 42,511 | 22,463 | 5 | 500 ms | 42,571 | 42,065 |
+| dlt_120 | fade4 | 15/150 | stpmkt | 651 | 17% | 87% | 3.7 | 43,975 | 2,535|0|115|60 | 2,710 | 3,151 | 38,114 | 14,325 | 5 | 500 ms | 38,044 | 34,749 |
+| dlt_120 | fade4 | 10/150 | stplim2 | 663 | 17% | 92% | 2.7 | 39,020 | 1,840|0|55|40 | 1,935 | 3,209 | 33,876 | 8,992 | 4 | 500 ms | 33,831 | 27,196 |
+| dol_2000 | fade3 | 15/150 | stpmkt | 610 | 10% | 88% | 4.9 | 32,020 | 1,920|0|60|85 | 2,065 | 2,952 | 27,003 | 22,265 | 5 | 500 ms | 26,858 | 26,943 |
+| bav_240 | fade4 | 10/90 | stpmkt | 2,341 | 25% | 88% | 7.0 | 47,190 | 8,640|0|230|345 | 9,215 | 11,330 | 26,645 | 21,051 | 4 | 500 ms | 26,544 | 26,579 |
+| dlt_240 | fade4 | 10/90 | mkt | 1,197 | 100% | 85% | 4.8 | 35,280 | 6,190|0|210|135 | 6,535 | 5,793 | 22,952 | 11,494 | 5 | 500 ms | 28,152 | 14,451 |
+| dlt_120 | fade4 | 15/90 | stpmkt | 680 | 17% | 84% | 9.7 | 28,715 | 2,715|0|50|110 | 2,875 | 3,291 | 22,549 | 18,236 | 4 | 500 ms | 22,564 | 20,564 |
+| dlt_240 | fade4 | 10/150 | mkt | 1,178 | 100% | 86% | 1.9 | 34,405 | 6,035|0|285|10 | 6,330 | 5,702 | 22,373 | 17,585 | 4 | 150 ms | 24,368 | 7,368 |
+| dol_2000 | fade4 | 15/150 | lim05 | 898 | 31% | 85% | 3.9 | 26,860 | 0|0|180|95 | 275 | 4,346 | 22,239 | 16,535 | 4 | 500 ms | 22,074 | 21,764 |
+| dlt_120 | fade4 | 6/150 | stpmkt | 692 | 17% | 95% | 1.6 | 27,655 | 2,775|0|35|15 | 2,825 | 3,349 | 21,481 | 7,702 | 4 | 500 ms | 18,266 | 15,086 |
+| bav_240 | fade4 | 6/90 | stpmkt | 2,470 | 25% | 93% | 4.4 | 42,275 | 8,980|0|125|240 | 9,345 | 11,955 | 20,975 | 22,616 | 4 | 500 ms | 19,865 | 19,704 |
+| bav_480 | fade4 | 15/90 | lim05 | 1,746 | 39% | 82% | 9.8 | 27,070 | 0|0|265|365 | 630 | 8,451 | 17,989 | 19,605 | 5 | 500 ms | 15,049 | 14,764 |
+| dol_2000 | fade4 | 15/90 | lim05 | 926 | 31% | 83% | 9.9 | 22,630 | 0|0|95|120 | 215 | 4,482 | 17,933 | 16,089 | 5 | 500 ms | 17,813 | 17,628 |
+| dlt_120 | fade4 | 10/90 | stplim2 | 683 | 17% | 90% | 7.2 | 23,000 | 1,900|0|15|50 | 1,965 | 3,306 | 17,729 | 13,376 | 5 | 150 ms | 17,704 | 13,489 |
+| cdr_240 | cont3 | 15/150 | lim05 | 815 | 26% | 85% | 4.3 | 20,935 | 0|0|175|65 | 240 | 3,945 | 16,750 | 13,419 | 4 | 500 ms | 16,840 | 17,225 |
+| cdr_120 | fade3 | 10/150 | stpmkt | 1,746 | 19% | 90% | 3.3 | 32,400 | 7,285|0|200|80 | 7,565 | 8,451 | 16,384 | 28,720 | 5 | 500 ms | 12,779 | 12,739 |
+| cdr_240 | fade3 | 15/90 | lim05 | 825 | 26% | 85% | 10.8 | 19,565 | 0|0|55|175 | 230 | 3,993 | 15,342 | 15,579 | 4 | 0 ms ONLY | 9,696 | 9,786 |
+| dib_1600 | fade4 | 6/90 | stpmkt | 1,861 | 29% | 93% | 4.7 | 28,720 | 6,560|0|50|170 | 6,780 | 9,007 | 12,933 | 19,096 | 4 | 500 ms | 14,632 | 10,447 |
+| dol_2000 | cont3 | 6/90 | stpmkt | 636 | 10% | 94% | 4.2 | 17,405 | 1,350|0|20|70 | 1,440 | 3,078 | 12,887 | 6,557 | 4 | 500 ms | 8,957 | 6,957 |
+
+Full cell table: ir2/IR2_cells3.csv. Cells scored: 9,720.
 
 ## WHAT THE BUILD'S EXECUTION NEEDS (plain words, for the relay)
 
@@ -277,19 +379,21 @@ Fast-bar qualifiers of this pass (bars of 2-8 points, or volume bars), with the 
 | mr_2 | fade4 | 15/150 | STOP-LIMIT offset 4 ticks (pre-staged) | 65,216 | 500 ms | order in the book within 500 ms of the completing print | 57% |
 | rg_3 | fade3 | 15/90 | STOP-MARKET resting at the next-brick level (pre-staged) | 57,062 | 0 ms ONLY | order must be in the book at the instant the bar completes (pre-staged); no reaction time available | 43% |
 | ur_6 | cont3 | 10/150 | STOP-MARKET resting at the next-brick level (pre-staged) | 56,665 | 150 ms | order in the book within 150 ms of the completing print | 52% |
+| vol_500 | fade4 | 15/90 | LIMIT pull-back 1/2 brick | 56,473 | 1000 ms | insensitive up to 1,000 ms | 52% |
 | ur_5 | cont3 | 15/150 | MARKET at the bar close | 36,333 | 0 ms ONLY | order must be in the book at the instant the bar completes (pre-staged); no reaction time available | 100% |
 | ur_6 | fade4 | 15/150 | STOP-LIMIT offset 2 ticks (pre-staged) | 28,978 | 500 ms | order in the book within 500 ms of the completing print | 48% |
 | rg_8 | fade3 | 15/150 | STOP-MARKET resting at the next-brick level (pre-staged) | 26,505 | 1000 ms | insensitive up to 1,000 ms | 31% |
-| vol_100 | cont3 | 15/150 | STOP-MARKET resting at the next-brick level (pre-staged) | 19,922 | 1000 ms | insensitive up to 1,000 ms | 0% |
-| vol_100 | cont3 | 10/150 | STOP-MARKET resting at the next-brick level (pre-staged) | 14,722 | 150 ms | order in the book within 150 ms of the completing print | 0% |
-| vol_100 | cont3 | 15/90 | STOP-MARKET resting at the next-brick level (pre-staged) | 12,947 | 500 ms | order in the book within 500 ms of the completing print | 0% |
-| vol_100 | cont3 | 6/150 | STOP-MARKET resting at the next-brick level (pre-staged) | 6,314 | 0 ms ONLY | order must be in the book at the instant the bar completes (pre-staged); no reaction time available | 0% |
-| vol_100 | cont3 | 6/90 | STOP-MARKET resting at the next-brick level (pre-staged) | 5,279 | 0 ms ONLY | order must be in the book at the instant the bar completes (pre-staged); no reaction time available | 0% |
+| vol_500 | cont3 | 10/90 | STOP-LIMIT offset 2 ticks (pre-staged) | 24,337 | 150 ms | order in the book within 150 ms of the completing print | 26% |
+| vol_1000 | fade3 | 10/150 | STOP-MARKET resting at the next-brick level (pre-staged) | 22,429 | 1000 ms | insensitive up to 1,000 ms | 17% |
+| vol_1000 | fade3 | 15/150 | STOP-MARKET resting at the next-brick level (pre-staged) | 21,697 | 1000 ms | insensitive up to 1,000 ms | 16% |
+| vol_2000 | fade3 | 15/150 | STOP-LIMIT offset 0 | 20,219 | 1000 ms | insensitive up to 1,000 ms | 9% |
+| vol_500 | fade3 | 6/150 | LIMIT pull-back 1/2 brick | 19,514 | 500 ms | order in the book within 500 ms of the completing print | 50% |
+| vol_1000 | fade4 | 10/90 | STOP-MARKET resting at the next-brick level (pre-staged) | 15,377 | 1000 ms | insensitive up to 1,000 ms | 18% |
 
 - SLOW bars (renko 15-30 pt, range 20-30 pt, medium renko 20-30 pt): any order type works, a market order within 1 second of the bar close is as good as a pre-staged one; ordinary on-bar-close processing in NT8 is enough. These carry most of the qualifiers and nearly all the books that survive the full 1,000 ms ladder.
 - FAST bars: the only qualifiers use STOP or STOP-LIMIT entries resting at the next-brick level. The level is known as soon as the previous brick closes, so the order should be PRE-STAGED (placed before the signal brick completes, as a resting stop with its limit offset 2-4 ticks) with the target and stop attached as an OCO that activates on the fill; on-tick processing is needed only to move that resting order when the previous brick completes. A book marked "0 ms ONLY" cannot be traded with a reaction time at all: it exists only as a resting order that is already in the exchange book when the brick completes.
 - A delay of 150-500 ms after the completing print cuts the fast-bar books above by the amounts in the order-type table; the speed-bucket table says in which market-speed bucket they stop and the stand-aside rule (no entry when bricks per minute reaches K) gives the price of standing aside.
-- MaxAlgo's stop-limit: on the same signals the stop-limit with offset 0 fills only when price comes back to the trigger (adverse selection: missed signals are mostly the winners); an offset of 2-4 ticks recovers most of the fills for a few dollars of slippage per trade. See "Best order type per book" for the book-by-book answer, including what the stop-limit costs or saves against the best type.
+- MaxAlgo's stop-limit: a stop-limit with offset 0 fills only if price comes back to the trigger after running through it; across the candidate books that is about 15% of signals and the income is lower than with an offset of 2-4 ticks, which fills more and pays $3-5 per trade of slippage. The misses of a stop entry are on average LOSING signals (the trigger acts as a confirmation filter), unlike limit entries whose misses are winners. See "Best order type per book" for the book-by-book answer, including what the stop-limit costs or saves against the best type.
 
 ## DATA USED AND WHAT THE TAPE CAN AND CANNOT SUPPORT
 
