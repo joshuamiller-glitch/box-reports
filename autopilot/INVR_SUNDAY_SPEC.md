@@ -7,10 +7,26 @@
 | 3 | IR_NY06 | NY AM | 2 | dol_350: in `_CANC` store; run-merged re-run queued (IRC_NY06) | atrchan break_ema_native {10, 1.5} | market | 300 ms | 0.24 / 77,691 |
 | 4 | IR_NY10 | NY AM | B2 | t3_bmsgq_B080: quote-message bars, NOT BUILDABLE from prints | libpattern engulf {filt 50} | stop-market +1 pt | 1000 ms | 1.21 / 53,296 |
 | 5 | IR_NY05 | NY AM | B3 | vol_6000: in `_CANC` store; re-run queued (IRC_NY05) | avwap0930 break_0930 {k 1.5, minbars 30} | market | 1000 ms | 0.42 / 70,097 |
-| 6 | IR_AS04 | Asia | B4 | tsf_25_150: RECORD-LEVEL ONLY, NOT BUILDABLE | swsr15 break_native {k 0, n 1} | stop-limit +1 pt, 2 ticks | 50 ms ONLY (fails 150 ms) | 0.71 / 25,896 |
-| 7 | IR_AS02 | Asia | A2 | vol_1100: in `_CANC` store; run-merged re-run queued (IRC_AS02) | ma_ema cross_native {20, 3, 1.0} | limit at the signal price | 1000 ms | 0.28 / 26,685 |
+| 6 | IR_AS02 | Asia | A2 | vol_1100: in `_CANC` store; run-merged re-run queued (IRC_AS02) | ma_ema cross_native {20, 3, 1.0} | limit at the signal price | 1000 ms | 0.28 / 26,685 |
+| 7 | IR_AS04 | Asia | B4 | tsf_25_150: RECORD-LEVEL ONLY, NOT BUILDABLE | swsr15 break_native {k 0, n 1} | stop-limit +1 pt, 2 ticks | 50 ms ONLY (fails 150 ms) | 0.71 / 25,896 |
 | 8 | IR_NP03 | NY PM | B5 | time_m_15: time bar, identical run-merged (buildable) | ma_ema price_native {100, 0.25}, FADE | stop-market +1 pt | 1000 ms | 1.01 / 9,552 |
 | 9 | IR_NP06 | NY PM | B6 | trb_400: RECORD-LEVEL ONLY, NOT BUILDABLE (`bars_c` has trb_240 only) | barnative profile va_fade {0.7, 0.5} | stop-market +1 pt | 1000 ms | 0.55 / 64,906 |
+
+
+**BOTH EXIT VERSIONS (IR2_FASTBARS.md RANKING, table R1, 150 ms delay, 1 lot, tick tape, original brackets): the 60-minute time exit and the HOLD-TO-BELL exit, winning entry order per exit.** The exit choice goes to Josh (QUESTIONS_FOR_JOSH.md); every number below is income after slippage and commission, max DD, income / max DD.
+| book | 60-minute exit: order, T/S, net $, max DD $, net / DD | hold to bell: order, T/S, net $, max DD $, net / DD |
+|---|---|---|
+| IR_NY09 | stop-market +1 pt, 4/150: 32,752 / 3,005 / 10.9 | stop-market +1 pt, 4/150: 35,102 / 3,005 / 11.7 |
+| IR_NY01 | market, 4/150: 18,994 / 4,419 / 4.3 | market, 4/150: 20,734 / 4,254 / 4.9 |
+| IR_NY06 | market, 4/150: 21,691 / 4,307 / 5.0 | market, 4/150: 18,311 / 4,712 / 3.9 |
+| IR_NY10 | stop-market +1 pt, 6/150: 28,843 / 7,072 / 4.1 | stop-market +1 pt, 6/150: 31,608 / 7,072 / 4.5 |
+| IR_NY05 | market, 6/150: 22,576 / 5,960 / 3.8 | market, 6/150: 24,061 / 5,965 / 4.0 |
+| IR_AS02 | limit at the signal price, 4/150: 7,793 / 1,921 / 4.1 | limit 1 pt pull-back, 4/150: 12,092 / 2,094 / 5.8 |
+| IR_AS04 | fails the gates at 4/150 (passes only at 25/60 market: 39,573 / 8,268 / 4.8) | fails the gates at 4/150 |
+| IR_NP03 | stop-market +1 pt, 4/150: 13,974 / 3,299 / 4.2 | limit at the signal price, 4/150: 13,727 / 3,171 / 4.3 |
+| IR_NP06 | stop-market +1 pt, 4/150: 21,209 / 4,443 / 4.8 | stop-market +1 pt, 4/150: 25,382 / 4,998 / 5.1 |
+| IR_AS01 | fails the gates (40 of 327 trades hit the 60-minute exit as scratches) | limit 1 pt pull-back, 4/150: 11,816 / 756 / 15.6 (market: income / DD 10.3) |
+**SECTION 0: IR_AS01 is VALID WITH THE BELL EXIT ONLY** (relay correction 2330Z, IR2 reconciliation): hold-to-bell exit, market entry at 150 ms gives 15.1k $ at 1 lot (fold A +4.7k, fold B +10.4k, 0 full stops, DD 1.5k), in line with the engine's 31.1k at 2 lots; it fails only under the 60-minute exit. Its full section (trigger, bars, vectors, caps) is "SECTION 1: IR_AS01" further down in this file and in IR_AS01_ANSWERS.md; the demotion wording in that section is superseded by this paragraph. Record-level status: tsf_5_1200 is RECORD-LEVEL (not in the `_CANC` store); the run-merged rebuild (`tsf_5_1200` on merged prints) is being built with the Asia books below.
 
 Chance labels: Asia above chance (14x at the gates); NY AM above chance only with the full-stop limit (3x); NY PM at chance (IR_NP03 and IR_NP06). Time exit: IR2's scoring includes a 60-minute hard time exit (`tstop`) that my exact alone rows do not have. Run-merged re-runs of IR_AS02, IR_NY01, IR_NY05 and IR_NY06 on the D8 `_CANC` bars are queued (class -2, sets `TL3_DX_<S>_IRC_<name>_A`); the gap (net and full stops, record-level vs run-merged) will be posted in the table above when they finish. Sections B1-B6 are below the earlier sections; older sections (IR_AS01 demoted, IR_NY06, IR_AS02, IR_NY01) keep their text. Caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day, per book to be refined from W-SUNDAY-LS's managed rows (not run yet).
 
