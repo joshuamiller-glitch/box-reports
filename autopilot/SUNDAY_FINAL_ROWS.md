@@ -118,7 +118,7 @@ Session layers:  | BookLock/lin {'stackcut_share': None, 'bl': [None, 0.5, None]
 <!-- BUILD-KEYS-END -->
 
 <!-- REENT-BEGIN -->
-## NY AM: NY-FIB g75a30 with a re-entry rule after a ratchet exit (DIRECTIVE_1604Z item 2c; 28 Nov 16:05Z)
+## NY AM: NY-FIB g75a30 with a re-entry rule after a ratchet exit (DIRECTIVE_1604Z item 2c; 28 Nov 17:06Z)
 
 NY AM chosen mix = drift removed + NY-NODE g67a70; only NY-FIB (MF1) changes. Exact engine, 42 months, p484. (a) dx_algo protection-exit gate: after the ratcheted stop fills, no same-direction re-entry until price trades back through the exit level or 15 minutes pass. (b) hook mx_algo: after a ratchet exit, ONE same-direction re-entry per session day, allowed only when the signal is at a new session extreme (last print at/above the highest, or at/below the lowest, since 08:30 ET); other direction free.
 
@@ -127,6 +127,10 @@ NY AM chosen mix = drift removed + NY-NODE g67a70; only NY-FIB (MF1) changes. Ex
 | NY-FIB on its bracket (chosen row) | $2,450,021 | -$137,104 | -$93,021 | $40,204 | $409,158 / -$43,563 | $1,015,384 / -$95,317 | 1677 | 227 / -$1,436,595 | 238.7 / $28,645 |
 | NY-FIB g75a30 (no re-entry rule) | $2,342,869 | -$193,041 | -$72,965 | $37,548 | $274,965 / -$64,988 | $893,608 / -$83,591 | 3732 | 1 / -$1,605 | 155.9 / $18,710 |
 | NY-FIB g75a70 | $2,302,204 | -$213,157 | -$92,775 | $39,804 | $352,255 / -$58,886 | $972,833 / -$58,886 | 2019 | 187 / -$1,122,635 | 202.9 / $24,345 |
-| g75a30 + (a) STAND-DOWN after a ratchet exit (exit level or 15 min) | pending |||||||||
-| g75a30 + (b) ONE re-entry, new session extreme only | pending |||||||||
+| g75a30 + (a) STAND-DOWN after a ratchet exit (exit level or 15 min) | $2,398,501 | -$195,966 | -$72,965 | $37,185 | $242,462 / -$64,988 | $912,269 / -$64,988 | 3726 | 1 / -$1,605 | 155.9 / $18,710 |
+| g75a30 + (b) ONE re-entry, new session extreme only | $1,834,322 | -$178,638 | -$87,271 | $31,871 | $399,018 / -$44,559 | $814,833 / -$44,559 | 3165 | 0 / $0 | 155.0 / $18,595 |
+
+ANSWER (a): max DD -$195,966 vs bracket -$137,104 (NOT back to the bracket DD); give-back losers 1 / -$1,605; largest give-back 156 pts / $18,710; NY-FIB trades 3726 vs 1677 (g75a30 without rule: 3732); income $2,398,501 vs bracket $2,450,021.
+
+ANSWER (b): max DD -$178,638 vs bracket -$137,104 (NOT back to the bracket DD); give-back losers 0 / $0; largest give-back 155 pts / $18,595; NY-FIB trades 3165 vs 1677 (g75a30 without rule: 3732); income $1,834,322 vs bracket $2,450,021.
 <!-- REENT-END -->
