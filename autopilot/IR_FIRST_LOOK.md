@@ -64,6 +64,20 @@ Slippage is its own column (entry 1 tick on every trade and 0.25 pt more on a fu
 | IR_AS09 | cusum_80/trig_levels_opens/retest/{"M": 6, "tol": 0.0} | with | 4/150 | 869 | 35230 | 8720 (25%) | 8412 | 18098 | 3, 0.35, 0.07 | 91 | 150 / -1346 | -6020 | 2 | 19 of 43 | 12314 / 23633 | 1706 / 16392 | 0.71 | -17783 | -5810 / -5819 | -78 / 826 |
 | IR_AS10 | cusum_80/trig_levels_opens/retest_native/{"M": 6, "tol": 0.0} | with | 4/150 | 868 | 35060 | 8710 (25%) | 8402 | 17948 | 3, 0.35, 0.07 | 91 | 150 / -1346 | -6020 | 2 | 20 of 43 | 12314 / 23633 | 1555 / 16392 | 0.71 | -17783 | -5810 / -5819 | -78 / 826 |
 
+## CHANCE-CHARGED GATE COUNTS (added after the 3 same-day shuffled replicates; same screen, same stage 2, same gates on the shuffled pool)
+Real = all 395 event files (3,268,224 combinations; stage-1 pass 24,794). Shuffled = same-day shuffled replicates (random time inside the session, side labels permuted), stage-1 pass 21,944 / 22,658 / 21,857.
+
+| gates | Asia real vs shuffled (3 reps) | London | NY PM | NY AM |
+|---|---|---|---|---|
+| stage-1 pass | 8,106 vs 2,307-2,440 | 6,793 vs 8,980-9,243 | 5,167 vs 4,046-4,684 | 4,728 vs 6,033-6,625 |
+| all gates (net > 0, both folds, L6M/L3M, WF >= 0.58, through-2-ticks) | **2,731 vs 157-195** | 1,007 vs 909-1,070 | 441 vs 584-675 | 586 vs 357-448 |
+| all gates + full stops <= 1 per 100 | **81 vs 3-10** | 88 vs 37-76 | 18 vs 8-22 | **24 vs 6-8** |
+| all gates + full stops <= 2 per 100 | **214 vs 23-42** | 255 vs 182-274 | 83 vs 57-82 | **79 vs 21-40** |
+| + session-benchmark gate | 11 vs 0-2 | 132 vs 98-132 | 0 vs 0 | 1 vs 0 |
+
+**Reading (this is the honest result):** only ASIA carries an inverted-R signal beyond chance (about 14x at the gates, 6-12x with the full-stop limit); NY AM is above chance with the full-stop limit (2.5-3x); LONDON and NY PM are at chance level (their shuffled pools pass as many combinations as the real ones: the London book list is mostly drift of the session: a small target on a rising market). So: Asia first for the Sunday sleeve, NY AM second; London and NY PM candidates stay in the list as 'no evidence beyond chance' until exact rows and the L2/L3 keys say otherwise.
+What the Asia survivors look like (gates + full stops <= 2: 214 combinations, 86 cells): 208 of 214 are the 'with' version (the cell's own side, not the fade); targets 4-15 (25 of 214 target 20-25); stops 120-150; trigger families trend ma_ema (37), levels opens (26), levels zones (18), fvg5 (11), profile nodes (10), profile va (8), avwap (8), atrchan (7); bar rows tsf_10, vol, tsf_25, mom, cusum, time_m, tsf_5, rng. Median net 48k at 2 lots over 3.6 years, median weekly max DD -14k, win rate 80-90%.
+
 ## What to read
 - The full-stop rate of the best books is 0.4 to 1.0 per 100 trades because the stop is 120-150 points and rarely touched; the price is a long tail: one full stop at 150 points on 2 lots = -6,020 $ (the worst-day figure of many rows) against a +160 to +480 $ target.
 - Tail check: for the listed books the 20 worst NQ days and weeks were mostly PROFITABLE in this sample (last columns), because most are trend-following 'with' books; the fades have the opposite exposure and are the ones to read on the tail columns.
