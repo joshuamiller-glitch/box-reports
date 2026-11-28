@@ -416,52 +416,52 @@ WHICH PARTS NEED L3 (order by order) vs ONLY L2 (depth): the queue-ahead size at
 
 ## THE W-PLAN-AS CANDIDATE BOOKS (manifest IR_manifest_c1, 40 books, their OWN triggers) RE-SCORED ON THE TICK TAPE: window 202304 .. 202610, 5 entry order types x delays 0/50/150/300/500/1000 ms
 
-Signal time = the stamped second of the event + 1 s (the earliest instant the event file allows; the delay ladder is added on top, so "0 ms" here is the engine's own entry second, not a zero-latency fill). Entry geometry for the order types (the events carry no bar): reference price = last print at that time; STOP-MARKET and STOP-LIMIT trigger 1 pt beyond it in the trade direction (stop-limit offset 2 ticks); LIMIT at the reference price and LIMIT 1 pt better (pull-back); cancel after 60 s. Bracket = the manifest target / stop (points), hard time exit 60 minutes (IR_MANAGEMENT_KEYS tstop), one position at a time per book, 1 lot (the event files carry 2 lots: double every $). PASS = positive in fold A (2023-04..2025-03), fold B (2025-04..2026-10) and L6M, >= 150 trades; NO walk-forward persistence gate, NO luck test here (W-PLAN-AS owns chance cover). Several manifest books are duplicates of each other (IR_AS04 = IR_AS05, IR_NY01..04 identical event sets, IR_AS09 ~ IR_AS10, IR_NP03 = IR_NP04): they give identical rows. Speed buckets are prints per second over the 5 s before the signal: slow < 5.2, normal 5.2-25.0, fast 25.0-60.2, very fast > 60.2. Skipped signals (no print within 5 s: pre-open windows dropped from this tape): 16 of 30,891.
+Signal time = the stamped second of the event + 1 s (the earliest instant the event file allows; the delay ladder is added on top, so "0 ms" here is the engine's own entry second, not a zero-latency fill). Entry geometry for the order types (the events carry no bar): reference price = last print at that time; STOP-MARKET and STOP-LIMIT trigger 1 pt beyond it in the trade direction (stop-limit offset 2 ticks); LIMIT at the reference price and LIMIT 1 pt better (pull-back); cancel after 60 s. Bracket = the manifest target / stop (points), hard time exit 60 minutes (IR_MANAGEMENT_KEYS tstop), one position at a time per book, 1 lot (the event files carry 2 lots: double every $). SURVIVOR = PASS and date-shift luck p <= 0.10 (same events moved by -10..-1 and +1..+10 days, same direction, same order type, 0 ms; p = (1 + shifted placements with income >= real) / 21). PASS = positive in fold A (2023-04..2025-03), fold B (2025-04..2026-10) and L6M, >= 150 trades; the walk-forward persistence gate is NOT applied to these books (folds A / B / L6M only; W-PLAN-AS owns the persistence gate and the shuffled chance cover). Several manifest books are duplicates of each other (IR_AS04 = IR_AS05, IR_NY01..04 identical event sets, IR_AS09 ~ IR_AS10, IR_NP03 = IR_NP04): they give identical rows. Speed buckets are prints per second over the 5 s before the signal: slow < 5.2, normal 5.2-25.0, fast 25.0-60.2, very fast > 60.2. Skipped signals (no print within 5 s: pre-open windows dropped from this tape): 16 of 30,891.
 
 ### ANSWER: 29 of 40 books pass the pilot rule at 0 ms with at least one of the five entry order types; survival ms is the slowest delay at which the SAME order type still passes in both folds and L6M.
 
-| book | session | with/fade | T/S pt | best entry order | trades | fill rate | win% | income BEFORE slippage $ | slippage $ entry|target|managed|full stop | slippage total $ | % of before | commission $ | income AFTER slippage and commission $ | max DD $ | fold A $ | fold B $ | L6M $ | survives up to | stops in speed bucket (net by slow|normal|fast|very fast) | stand-aside rule | price |
-|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| IR_AS04 | Asia | with | 4/150 | stop-limit +1pt, 2 ticks | 474 | 80% | 91% | 15,490 | 1,735|0|65|0 | 1,800 | 12% | 2,294 | 11,396 | 2,522 | 1,663 | 9,733 | 1,396 | 50 ms | 1,830/8,765/1,956/-1,155 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 1,155 |
-| IR_AS05 | Asia | with | 4/150 | stop-limit +1pt, 2 ticks | 474 | 80% | 91% | 15,490 | 1,735|0|65|0 | 1,800 | 12% | 2,294 | 11,396 | 2,522 | 1,663 | 9,733 | 1,396 | 50 ms | 1,830/8,765/1,956/-1,155 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 1,155 |
-| IR_AS02 | Asia | with | 4/150 | limit at signal price | 333 | 91% | 88% | 9,460 | 0|0|85|0 | 85 | 1% | 1,612 | 7,763 | 1,921 | 561 | 7,202 | 3,313 | 1000 ms | 7,723/449/-408/0 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 408 |
-| IR_AS01 | Asia | with | 4/150 | limit 1 pt pull-back | 228 | 70% | 90% | 7,920 | 0|0|45|0 | 45 | 1% | 1,104 | 6,771 | 2,663 | -1,345 | 8,116 | 4,059 | FAILS (best shown) | 5,366/955/451/0 | none needed | 0 |
-| IR_AS07 | Asia | with | 4/150 | market | 457 | 100% | 87% | 9,165 | 270|0|150|0 | 420 | 5% | 2,212 | 6,533 | 5,421 | 3,424 | 3,109 | 3,914 | 0 ms ONLY | 948/4,312/1,274/0 | none needed | 0 |
-| IR_AS08 | Asia | with | 4/150 | stop-market +1pt | 269 | 82% | 89% | 9,855 | 1,995|0|70|30 | 2,095 | 21% | 1,302 | 6,458 | 3,035 | 3,182 | 3,276 | 4,136 | 1000 ms | 5,016/3,725/-2,434/150 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,283 |
-| IR_AS03 | Asia | fade | 4/150 | market | 284 | 100% | 90% | 6,660 | 400|0|65|0 | 465 | 7% | 1,375 | 4,820 | 2,840 | 1,735 | 3,085 | 1,786 | 0 ms ONLY | 2,331/2,317/172/0 | none needed | 0 |
-| IR_AS06 | Asia | with | 4/150 | market | 485 | 100% | 86% | 6,435 | -735|0|90|15 | -630 | -10% | 2,347 | 4,718 | 6,886 | -4,095 | 8,813 | 6,752 | FAILS (best shown) | -2,892/5,869/1,515/225 | none needed | 0 |
-| IR_AS09 | Asia | with | 4/150 | market | 936 | 100% | 87% | 6,025 | -520|0|240|25 | -255 | -4% | 4,530 | 1,750 | 9,475 | -4,487 | 6,237 | 9,598 | FAILS (best shown) | -6,458/6,573/1,560/75 | none needed | 0 |
-| IR_AS10 | Asia | with | 4/150 | market | 935 | 100% | 87% | 5,945 | -520|0|240|25 | -255 | -4% | 4,525 | 1,675 | 9,475 | -4,562 | 6,237 | 9,598 | FAILS (best shown) | -6,458/6,498/1,560/75 | none needed | 0 |
-| IR_LO07 | London | with | 4/150 | market | 2,435 | 100% | 87% | 34,635 | 6,225|0|380|30 | 6,635 | 19% | 11,785 | 16,215 | 8,964 | 296 | 15,919 | 9,496 | 300 ms | 7,921/9,949/-1,806/150 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 1,656 |
-| IR_LO02 | London | fade | 4/150 | stop-market +1pt | 775 | 83% | 90% | 20,590 | 3,190|0|85|0 | 3,275 | 16% | 3,751 | 13,564 | 4,212 | 2,332 | 11,232 | 6,787 | 1000 ms | 1,538/9,449/1,976/601 | none needed | 0 |
-| IR_LO05 | London | fade | 6/150 | stop-market +1pt | 628 | 83% | 86% | 19,245 | 2,975|0|175|0 | 3,150 | 16% | 3,040 | 13,055 | 4,757 | 3,001 | 10,054 | 5,556 | 1000 ms | 5,422/4,467/2,360/806 | none needed | 0 |
-| IR_LO08 | London | fade | 4/150 | stop-market +1pt | 892 | 84% | 90% | 17,350 | 3,600|0|175|25 | 3,800 | 22% | 4,317 | 9,233 | 6,929 | 3,719 | 5,514 | 3,687 | 1000 ms | 9,470/-1,978/1,439/301 | no entry when prints/s over the prior 5 s > 5 (stand aside in: normal, fast, very fast) | 238 |
-| IR_LO03 | London | with | 8/150 | stop-market +1pt | 410 | 80% | 77% | 11,065 | 1,250|0|215|5 | 1,470 | 13% | 1,984 | 7,611 | 6,128 | -1,602 | 9,213 | 2,195 | FAILS (best shown) | 6,050/1,942/2,088/-2,469 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 2,469 |
-| IR_LO04 | London | fade | 4/150 | market | 452 | 100% | 92% | 9,555 | 1,290|0|60|5 | 1,355 | 14% | 2,188 | 6,012 | 5,779 | 1,766 | 4,246 | 4,221 | 1000 ms | 6,188/1,857/752/-2,784 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 2,784 |
-| IR_LO06 | London | with | 4/150 | market | 1,478 | 100% | 87% | 16,500 | 3,430|0|310|0 | 3,740 | 23% | 7,154 | 5,606 | 7,924 | 888 | 4,719 | 5,225 | 500 ms | -7,842/14,347/-525/-374 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 899 |
-| IR_LO01 | London | with | 4/150 | limit at signal price | 349 | 94% | 89% | 1,875 | 0|0|80|0 | 80 | 4% | 1,689 | 106 | 4,289 | -838 | 944 | 2,090 | FAILS (best shown) | 1,640/631/-961/-1,204 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,166 |
-| IR_LO10 | London | with | 6/150 | stop-market +1pt | 573 | 78% | 82% | 4,770 | 1,960|0|185|5 | 2,150 | 45% | 2,773 | -153 | 7,926 | 3,888 | -4,041 | -67 | FAILS (best shown) | 517/1,658/-2,270/-59 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,329 |
-| IR_LO09 | London | with | 6/150 | stop-market +1pt | 590 | 78% | 82% | 4,725 | 1,990|0|185|5 | 2,180 | 46% | 2,856 | -311 | 8,298 | 3,115 | -3,426 | 208 | FAILS (best shown) | 2,629/-957/-1,924/-59 | no entry when prints/s over the prior 5 s > 5 (stand aside in: normal, fast, very fast) | 2,940 |
-| IR_NY09 | NY AM | with | 4/150 | stop-market +1pt | 607 | 92% | 98% | 33,845 | 1,050|0|20|0 | 1,070 | 3% | 2,938 | 29,837 | 3,005 | 14,400 | 15,437 | 4,735 | 1000 ms | 0/4,091/9,693/16,053 | none needed | 0 |
-| IR_NY10 | NY AM | with | 6/150 | stop-market +1pt | 707 | 92% | 93% | 33,920 | 1,620|0|60|15 | 1,695 | 5% | 3,422 | 28,803 | 7,072 | 15,908 | 12,895 | 6,308 | 1000 ms | 949/16,229/16,122/-4,497 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 4,497 |
-| IR_NY08 | NY AM | with | 4/150 | stop-market +1pt | 970 | 93% | 96% | 31,255 | 1,440|0|20|0 | 1,460 | 5% | 4,695 | 25,100 | 14,958 | 5,846 | 19,254 | 8,719 | 1000 ms | 0/1,022/11,169/12,909 | none needed | 0 |
-| IR_NY07 | NY AM | with | 4/150 | stop-market +1pt | 557 | 92% | 96% | 28,275 | 1,355|0|10|0 | 1,365 | 5% | 2,696 | 24,214 | 2,934 | 3,515 | 20,700 | 11,199 | 1000 ms | 121/4,784/16,216/3,093 | none needed | 0 |
-| IR_NY05 | NY AM | with | 6/150 | market | 976 | 100% | 89% | 31,155 | 2,530|0|30|0 | 2,560 | 8% | 4,724 | 23,871 | 5,955 | 4,044 | 19,827 | 11,355 | 1000 ms | 403/16,585/4,842/2,042 | none needed | 0 |
-| IR_NY06 | NY AM | with | 4/150 | market | 889 | 100% | 94% | 29,535 | 2,885|0|20|0 | 2,905 | 10% | 4,303 | 22,327 | 4,297 | 8,925 | 13,402 | 5,477 | 300 ms | -640/3,599/5,069/14,299 | none needed | 0 |
-| IR_NY01 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
-| IR_NY02 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
-| IR_NY03 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
-| IR_NY04 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 |
-| IR_NP06 | NY PM | with | 4/150 | stop-market +1pt | 1,126 | 88% | 92% | 27,545 | 2,345|0|95|0 | 2,440 | 9% | 5,450 | 19,655 | 4,433 | 3,782 | 15,873 | 5,919 | 1000 ms | 6/18,028/-1,755/3,376 | none needed | 0 |
-| IR_NP01 | NY PM | with | 6/150 | limit 1 pt pull-back | 393 | 86% | 92% | 20,465 | 0|0|40|0 | 40 | 0% | 1,902 | 18,523 | 8,043 | 1,114 | 17,409 | 7,140 | 1000 ms | 1,589/11,244/5,145/544 | none needed | 0 |
-| IR_NP03 | NY PM | fade | 4/150 | stop-market +1pt | 437 | 87% | 95% | 18,040 | 1,045|0|40|0 | 1,085 | 6% | 2,115 | 14,840 | 3,289 | 5,707 | 9,133 | 4,165 | 1000 ms | -2,397/12,389/4,397/451 | none needed | 0 |
-| IR_NP04 | NY PM | fade | 4/150 | stop-market +1pt | 437 | 87% | 95% | 18,040 | 1,045|0|40|0 | 1,085 | 6% | 2,115 | 14,840 | 3,289 | 5,707 | 9,133 | 4,165 | 1000 ms | -2,397/12,389/4,397/451 | none needed | 0 |
-| IR_NP08 | NY PM | fade | 4/150 | market | 697 | 100% | 93% | 17,715 | -290|0|55|0 | -235 | -1% | 3,373 | 14,577 | 8,688 | -1,180 | 15,756 | 3,837 | FAILS (best shown) | -645/11,344/377/3,501 | none needed | 0 |
-| IR_NP10 | NY PM | fade | 8/150 | stop-limit +1pt, 2 ticks | 541 | 86% | 88% | 16,400 | 905|0|90|0 | 995 | 6% | 2,618 | 12,787 | 10,340 | -4,705 | 17,492 | 7,226 | FAILS (best shown) | -217/12,584/-822/1,241 | none needed | 0 |
-| IR_NP02 | NY PM | with | 4/150 | market | 610 | 100% | 94% | 17,350 | 1,595|0|25|40 | 1,660 | 10% | 2,952 | 12,738 | 4,565 | 9,370 | 3,367 | 4,322 | 1000 ms | -122/12,290/3,575/-3,004 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 3,004 |
-| IR_NP07 | NY PM | with | 4/150 | stop-limit +1pt, 2 ticks | 688 | 88% | 93% | 13,600 | 1,050|0|85|15 | 1,150 | 8% | 3,330 | 9,120 | 4,923 | -302 | 9,422 | 3,007 | FAILS (best shown) | 9/10,996/-1,717/-169 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 1,885 |
-| IR_NP05 | NY PM | fade | 4/150 | stop-market +1pt | 812 | 86% | 91% | 11,330 | 1,795|0|55|5 | 1,855 | 16% | 3,930 | 5,545 | 8,138 | 2,354 | 3,191 | 1,861 | 1000 ms | 3,038/-6,477/7,523/1,461 | none needed | 0 |
-| IR_NP09 | NY PM | fade | 4/150 | stop-market +1pt | 576 | 85% | 94% | 7,550 | 1,180|0|55|0 | 1,235 | 16% | 2,788 | 3,527 | 7,673 | 1,826 | 1,701 | 921 | 300 ms | -1,326/3,394/1,158/301 | none needed | 0 |
+| book | session | with/fade | T/S pt | best entry order | trades | fill rate | win% | income BEFORE slippage $ | slippage $ entry|target|managed|full stop | slippage total $ | % of before | commission $ | income AFTER slippage and commission $ | max DD $ | fold A $ | fold B $ | L6M $ | survives up to | stops in speed bucket (net by slow|normal|fast|very fast) | stand-aside rule | price | date-shift luck p (real / shifted median / max $) | VERDICT |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| IR_AS04 | Asia | with | 4/150 | stop-limit +1pt, 2 ticks | 474 | 80% | 91% | 15,490 | 1,735|0|65|0 | 1,800 | 12% | 2,294 | 11,396 | 2,522 | 1,663 | 9,733 | 1,396 | 50 ms | 1,830/8,765/1,956/-1,155 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 1,155 | 0.05 (11,396 / -993 / 6,753) | SURVIVOR |
+| IR_AS05 | Asia | with | 4/150 | stop-limit +1pt, 2 ticks | 474 | 80% | 91% | 15,490 | 1,735|0|65|0 | 1,800 | 12% | 2,294 | 11,396 | 2,522 | 1,663 | 9,733 | 1,396 | 50 ms | 1,830/8,765/1,956/-1,155 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 1,155 | 0.05 (11,396 / -993 / 6,753) | SURVIVOR |
+| IR_AS02 | Asia | with | 4/150 | limit at signal price | 333 | 91% | 88% | 9,460 | 0|0|85|0 | 85 | 1% | 1,612 | 7,763 | 1,921 | 561 | 7,202 | 3,313 | 1000 ms | 7,723/449/-408/0 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 408 | 0.05 (7,763 / -3,716 / 4,581) | SURVIVOR |
+| IR_AS01 | Asia | with | 4/150 | limit 1 pt pull-back | 228 | 70% | 90% | 7,920 | 0|0|45|0 | 45 | 1% | 1,104 | 6,771 | 2,663 | -1,345 | 8,116 | 4,059 | FAILS (best shown) | 5,366/955/451/0 | none needed | 0 | 0.05 (6,771 / -2,157 / 3,504) | fails folds |
+| IR_AS07 | Asia | with | 4/150 | market | 457 | 100% | 87% | 9,165 | 270|0|150|0 | 420 | 5% | 2,212 | 6,533 | 5,421 | 3,424 | 3,109 | 3,914 | 0 ms ONLY | 948/4,312/1,274/0 | none needed | 0 | 0.05 (6,533 / -2,572 / 4,886) | SURVIVOR |
+| IR_AS08 | Asia | with | 4/150 | stop-market +1pt | 269 | 82% | 89% | 9,855 | 1,995|0|70|30 | 2,095 | 21% | 1,302 | 6,458 | 3,035 | 3,182 | 3,276 | 4,136 | 1000 ms | 5,016/3,725/-2,434/150 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,283 | 0.05 (6,458 / -1,278 / 3,133) | SURVIVOR |
+| IR_AS03 | Asia | fade | 4/150 | market | 284 | 100% | 90% | 6,660 | 400|0|65|0 | 465 | 7% | 1,375 | 4,820 | 2,840 | 1,735 | 3,085 | 1,786 | 0 ms ONLY | 2,331/2,317/172/0 | none needed | 0 | 0.10 (4,820 / -2,302 / 4,986) | SURVIVOR |
+| IR_AS06 | Asia | with | 4/150 | market | 485 | 100% | 86% | 6,435 | -735|0|90|15 | -630 | -10% | 2,347 | 4,718 | 6,886 | -4,095 | 8,813 | 6,752 | FAILS (best shown) | -2,892/5,869/1,515/225 | none needed | 0 | 0.05 (4,718 / -4,290 / 3,663) | fails folds |
+| IR_AS09 | Asia | with | 4/150 | market | 936 | 100% | 87% | 6,025 | -520|0|240|25 | -255 | -4% | 4,530 | 1,750 | 9,475 | -4,487 | 6,237 | 9,598 | FAILS (best shown) | -6,458/6,573/1,560/75 | none needed | 0 | 0.05 (1,750 / -9,773 / 48) | fails folds |
+| IR_AS10 | Asia | with | 4/150 | market | 935 | 100% | 87% | 5,945 | -520|0|240|25 | -255 | -4% | 4,525 | 1,675 | 9,475 | -4,562 | 6,237 | 9,598 | FAILS (best shown) | -6,458/6,498/1,560/75 | none needed | 0 | 0.05 (1,675 / -9,810 / 48) | fails folds |
+| IR_LO07 | London | with | 4/150 | market | 2,435 | 100% | 87% | 34,635 | 6,225|0|380|30 | 6,635 | 19% | 11,785 | 16,215 | 8,964 | 296 | 15,919 | 9,496 | 300 ms | 7,921/9,949/-1,806/150 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 1,656 | 0.05 (16,215 / -12,506 / -2,779) | SURVIVOR |
+| IR_LO02 | London | fade | 4/150 | stop-market +1pt | 775 | 83% | 90% | 20,590 | 3,190|0|85|0 | 3,275 | 16% | 3,751 | 13,564 | 4,212 | 2,332 | 11,232 | 6,787 | 1000 ms | 1,538/9,449/1,976/601 | none needed | 0 | 0.05 (13,564 / -3,808 / 7,432) | SURVIVOR |
+| IR_LO05 | London | fade | 6/150 | stop-market +1pt | 628 | 83% | 86% | 19,245 | 2,975|0|175|0 | 3,150 | 16% | 3,040 | 13,055 | 4,757 | 3,001 | 10,054 | 5,556 | 1000 ms | 5,422/4,467/2,360/806 | none needed | 0 | 0.05 (13,055 / -2,988 / 9,696) | SURVIVOR |
+| IR_LO08 | London | fade | 4/150 | stop-market +1pt | 892 | 84% | 90% | 17,350 | 3,600|0|175|25 | 3,800 | 22% | 4,317 | 9,233 | 6,929 | 3,719 | 5,514 | 3,687 | 1000 ms | 9,470/-1,978/1,439/301 | no entry when prints/s over the prior 5 s > 5 (stand aside in: normal, fast, very fast) | 238 | 0.05 (9,233 / -4,199 / 6,179) | SURVIVOR |
+| IR_LO03 | London | with | 8/150 | stop-market +1pt | 410 | 80% | 77% | 11,065 | 1,250|0|215|5 | 1,470 | 13% | 1,984 | 7,611 | 6,128 | -1,602 | 9,213 | 2,195 | FAILS (best shown) | 6,050/1,942/2,088/-2,469 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 2,469 | 0.05 (7,611 / -2,197 / 6,582) | fails folds |
+| IR_LO04 | London | fade | 4/150 | market | 452 | 100% | 92% | 9,555 | 1,290|0|60|5 | 1,355 | 14% | 2,188 | 6,012 | 5,779 | 1,766 | 4,246 | 4,221 | 1000 ms | 6,188/1,857/752/-2,784 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 2,784 | 0.05 (6,012 / -2,995 / 1,871) | SURVIVOR |
+| IR_LO06 | London | with | 4/150 | market | 1,478 | 100% | 87% | 16,500 | 3,430|0|310|0 | 3,740 | 23% | 7,154 | 5,606 | 7,924 | 888 | 4,719 | 5,225 | 500 ms | -7,842/14,347/-525/-374 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 899 | 0.14 (5,606 / -9,703 / 6,481) | passes folds, luck NOT beaten |
+| IR_LO01 | London | with | 4/150 | limit at signal price | 349 | 94% | 89% | 1,875 | 0|0|80|0 | 80 | 4% | 1,689 | 106 | 4,289 | -838 | 944 | 2,090 | FAILS (best shown) | 1,640/631/-961/-1,204 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,166 | 0.43 (106 / -4,536 / 4,589) | fails folds |
+| IR_LO10 | London | with | 6/150 | stop-market +1pt | 573 | 78% | 82% | 4,770 | 1,960|0|185|5 | 2,150 | 45% | 2,773 | -153 | 7,926 | 3,888 | -4,041 | -67 | FAILS (best shown) | 517/1,658/-2,270/-59 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 2,329 | 0.29 (-153 / -3,847 / 7,528) | fails folds |
+| IR_LO09 | London | with | 6/150 | stop-market +1pt | 590 | 78% | 82% | 4,725 | 1,990|0|185|5 | 2,180 | 46% | 2,856 | -311 | 8,298 | 3,115 | -3,426 | 208 | FAILS (best shown) | 2,629/-957/-1,924/-59 | no entry when prints/s over the prior 5 s > 5 (stand aside in: normal, fast, very fast) | 2,940 | 0.33 (-311 / -3,602 / 7,202) | fails folds |
+| IR_NY09 | NY AM | with | 4/150 | stop-market +1pt | 607 | 92% | 98% | 33,845 | 1,050|0|20|0 | 1,070 | 3% | 2,938 | 29,837 | 3,005 | 14,400 | 15,437 | 4,735 | 1000 ms | 0/4,091/9,693/16,053 | none needed | 0 | 0.05 (29,837 / -4,055 / 14,332) | SURVIVOR |
+| IR_NY10 | NY AM | with | 6/150 | stop-market +1pt | 707 | 92% | 93% | 33,920 | 1,620|0|60|15 | 1,695 | 5% | 3,422 | 28,803 | 7,072 | 15,908 | 12,895 | 6,308 | 1000 ms | 949/16,229/16,122/-4,497 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 4,497 | 0.05 (28,803 / -9,162 / 18,524) | SURVIVOR |
+| IR_NY08 | NY AM | with | 4/150 | stop-market +1pt | 970 | 93% | 96% | 31,255 | 1,440|0|20|0 | 1,460 | 5% | 4,695 | 25,100 | 14,958 | 5,846 | 19,254 | 8,719 | 1000 ms | 0/1,022/11,169/12,909 | none needed | 0 | 0.05 (25,100 / -7,638 / 11,681) | SURVIVOR |
+| IR_NY07 | NY AM | with | 4/150 | stop-market +1pt | 557 | 92% | 96% | 28,275 | 1,355|0|10|0 | 1,365 | 5% | 2,696 | 24,214 | 2,934 | 3,515 | 20,700 | 11,199 | 1000 ms | 121/4,784/16,216/3,093 | none needed | 0 | 0.05 (24,214 / -6,227 / 13,750) | SURVIVOR |
+| IR_NY05 | NY AM | with | 6/150 | market | 976 | 100% | 89% | 31,155 | 2,530|0|30|0 | 2,560 | 8% | 4,724 | 23,871 | 5,955 | 4,044 | 19,827 | 11,355 | 1000 ms | 403/16,585/4,842/2,042 | none needed | 0 | 0.05 (23,871 / -7,009 / 14,049) | SURVIVOR |
+| IR_NY06 | NY AM | with | 4/150 | market | 889 | 100% | 94% | 29,535 | 2,885|0|20|0 | 2,905 | 10% | 4,303 | 22,327 | 4,297 | 8,925 | 13,402 | 5,477 | 300 ms | -640/3,599/5,069/14,299 | none needed | 0 | 0.05 (22,327 / -5,365 / 8,574) | SURVIVOR |
+| IR_NY01 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 | 0.05 (20,772 / -487 / 10,290) | SURVIVOR |
+| IR_NY02 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 | 0.05 (20,772 / -487 / 10,290) | SURVIVOR |
+| IR_NY03 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 | 0.05 (20,772 / -487 / 10,290) | SURVIVOR |
+| IR_NY04 | NY AM | with | 4/150 | stop-market +1pt | 482 | 91% | 96% | 24,305 | 1,185|0|15|0 | 1,200 | 5% | 2,333 | 20,772 | 3,325 | 9,517 | 11,255 | 4,572 | 1000 ms | -1,449/9,766/10,649/1,805 | none needed | 0 | 0.05 (20,772 / -487 / 10,290) | SURVIVOR |
+| IR_NP06 | NY PM | with | 4/150 | stop-market +1pt | 1,126 | 88% | 92% | 27,545 | 2,345|0|95|0 | 2,440 | 9% | 5,450 | 19,655 | 4,433 | 3,782 | 15,873 | 5,919 | 1000 ms | 6/18,028/-1,755/3,376 | none needed | 0 | 0.05 (19,655 / -2,340 / 6,170) | SURVIVOR |
+| IR_NP01 | NY PM | with | 6/150 | limit 1 pt pull-back | 393 | 86% | 92% | 20,465 | 0|0|40|0 | 40 | 0% | 1,902 | 18,523 | 8,043 | 1,114 | 17,409 | 7,140 | 1000 ms | 1,589/11,244/5,145/544 | none needed | 0 | 0.05 (18,523 / -2,385 / 8,968) | SURVIVOR |
+| IR_NP03 | NY PM | fade | 4/150 | stop-market +1pt | 437 | 87% | 95% | 18,040 | 1,045|0|40|0 | 1,085 | 6% | 2,115 | 14,840 | 3,289 | 5,707 | 9,133 | 4,165 | 1000 ms | -2,397/12,389/4,397/451 | none needed | 0 | 0.05 (14,840 / -2,582 / 7,118) | SURVIVOR |
+| IR_NP04 | NY PM | fade | 4/150 | stop-market +1pt | 437 | 87% | 95% | 18,040 | 1,045|0|40|0 | 1,085 | 6% | 2,115 | 14,840 | 3,289 | 5,707 | 9,133 | 4,165 | 1000 ms | -2,397/12,389/4,397/451 | none needed | 0 | 0.05 (14,840 / -2,582 / 7,118) | SURVIVOR |
+| IR_NP08 | NY PM | fade | 4/150 | market | 697 | 100% | 93% | 17,715 | -290|0|55|0 | -235 | -1% | 3,373 | 14,577 | 8,688 | -1,180 | 15,756 | 3,837 | FAILS (best shown) | -645/11,344/377/3,501 | none needed | 0 | 0.05 (14,577 / -4,627 / 7,870) | fails folds |
+| IR_NP10 | NY PM | fade | 8/150 | stop-limit +1pt, 2 ticks | 541 | 86% | 88% | 16,400 | 905|0|90|0 | 995 | 6% | 2,618 | 12,787 | 10,340 | -4,705 | 17,492 | 7,226 | FAILS (best shown) | -217/12,584/-822/1,241 | none needed | 0 | 0.05 (12,787 / -504 / 8,805) | fails folds |
+| IR_NP02 | NY PM | with | 4/150 | market | 610 | 100% | 94% | 17,350 | 1,595|0|25|40 | 1,660 | 10% | 2,952 | 12,738 | 4,565 | 9,370 | 3,367 | 4,322 | 1000 ms | -122/12,290/3,575/-3,004 | no entry when prints/s over the prior 5 s > 60 (stand aside in: very fast) | 3,004 | 0.05 (12,738 / -7,255 / 9,040) | SURVIVOR |
+| IR_NP07 | NY PM | with | 4/150 | stop-limit +1pt, 2 ticks | 688 | 88% | 93% | 13,600 | 1,050|0|85|15 | 1,150 | 8% | 3,330 | 9,120 | 4,923 | -302 | 9,422 | 3,007 | FAILS (best shown) | 9/10,996/-1,717/-169 | no entry when prints/s over the prior 5 s > 25 (stand aside in: fast, very fast) | 1,885 | 0.05 (9,120 / -3,617 / 6,935) | fails folds |
+| IR_NP05 | NY PM | fade | 4/150 | stop-market +1pt | 812 | 86% | 91% | 11,330 | 1,795|0|55|5 | 1,855 | 16% | 3,930 | 5,545 | 8,138 | 2,354 | 3,191 | 1,861 | 1000 ms | 3,038/-6,477/7,523/1,461 | none needed | 0 | 0.10 (5,545 / -2,382 / 6,018) | SURVIVOR |
+| IR_NP09 | NY PM | fade | 4/150 | stop-market +1pt | 576 | 85% | 94% | 7,550 | 1,180|0|55|0 | 1,235 | 16% | 2,788 | 3,527 | 7,673 | 1,826 | 1,701 | 921 | 300 ms | -1,326/3,394/1,158/301 | none needed | 0 | 0.14 (3,527 / -4,474 / 6,156) | passes folds, luck NOT beaten |
 
 ### By order type across all 40 books (unbiased: every book, every order type)
 
@@ -500,18 +500,40 @@ Signal time = the stamped second of the event + 1 s (the earliest instant the ev
 
 Full table: ir2/IR2_events_c1_full.csv.
 
-## WAVE 2: THE IR3 BAR LIBRARY (every non-time bar family, 30 bar configs scored so far; L6M; same rule, same fill model, entries market / stop-market / limit 1/2-brick / stop-limit 2 ticks, delays 0 / 150 / 500 ms; brick geometry for stop and pull-back levels = median bar range of the config)
+## WAVE 2: THE IR3 BAR LIBRARY (every non-time bar family, 213 bar configs scored so far; L6M; same rule, same fill model, entries market / stop-market / limit 1/2-brick / stop-limit 2 ticks, delays 0 / 150 / 500 ms; brick geometry for stop and pull-back levels = median bar range of the config)
 
 Per family: cells with >= 300 trades at 0 ms, how many pass the pilot rule, how many of those still pass at 500 ms; best book net after slippage and commission (1 lot, 6 months). The IR3 sessions differ from wave 1 (Asia 18-03 ET, London 03-08:30, NY AM 08:30-12), I use the tape session of the print only for exit horizon; bars reset on IR3 sessions.
 
 | family | name | configs | cells >=300 tr | qualify at 0 ms | still qualify at 500 ms | best book |
 |---|---|---|---|---|---|---|
+| med | median renko | 8 | 846 | 38 | 26 | med_16 cont3 15/150 stpmkt net 59,881 |
+| fpv | footprint volume | 6 | 567 | 36 | 32 | fpv_1600 cont3 15/150 mkt net 35,807 |
+| tik | tick-count | 8 | 783 | 36 | 24 | tik_640 fade4 15/150 stpmkt net 50,037 |
+| vol | volume | 8 | 783 | 36 | 32 | vol_1600 cont3 15/150 mkt net 35,807 |
+| trb | tick run | 6 | 594 | 31 | 26 | trb_50 fade4 15/150 stplim2 net 82,357 |
+| rkatr | ATR renko | 6 | 513 | 28 | 21 | rkatr_0p45 cont3 15/150 stpmkt net 78,254 |
+| rng | range | 10 | 1062 | 27 | 21 | rng_30 fade4 15/150 mkt net 49,155 |
+| unatr | ATR uni-renko | 6 | 549 | 27 | 14 | unatr_0p7 cont3 15/150 mkt net 80,410 |
+| rk | renko classic | 10 | 1017 | 26 | 17 | rk_20 fade3 10/90 mkt net 63,906 |
+| vrb | volume run | 6 | 594 | 22 | 22 | vrb_400 cont3 15/45 stpmkt net 50,866 |
+| rngsr | session-range range | 6 | 594 | 20 | 14 | rngsr_0p1 fade3 15/150 stplim2 net 40,384 |
 | dlt | delta | 6 | 495 | 19 | 14 | dlt_60 cont3 15/150 lim05 net 119,680 |
+| vses | session volume clock | 6 | 342 | 18 | 12 | vses_30 cont3 15/150 mkt net 30,267 |
+| dol | dollar | 8 | 810 | 16 | 16 | dol_250 fade4 10/150 stpmkt net 28,481 |
 | cdr | cumulative-delta range | 5 | 405 | 15 | 9 | cdr_120 fade3 15/150 stpmkt net 61,386 |
-| dol | dollar | 4 | 378 | 13 | 13 | dol_2000 fade3 15/150 stpmkt net 27,003 |
+| rksr | session-range renko | 6 | 549 | 15 | 13 | rksr_0p1 fade3 15/150 mkt net 56,042 |
+| drb | dollar run | 6 | 594 | 12 | 12 | drb_400 fade3 15/150 stpmkt net 50,814 |
+| flex | flex renko | 8 | 864 | 12 | 5 | flex_24 fade4 15/90 mkt net 26,538 |
+| rngatr | ATR range | 6 | 585 | 12 | 5 | rngatr_0p7 fade4 10/150 mkt net 75,105 |
+| uni | uni-renko | 8 | 846 | 11 | 9 | uni_8 fade4 15/150 stplim2 net 52,059 |
+| mean | mean renko | 8 | 864 | 10 | 7 | mean_24 fade4 15/90 lim05 net 49,674 |
+| rko50 | grid renko 0.5 offset | 6 | 648 | 8 | 7 | rko50_4 fade3 15/90 stplim2 net 52,191 |
 | bav | bid/ask volume | 6 | 648 | 7 | 7 | bav_240 fade4 10/90 stpmkt net 26,645 |
 | dib | dollar imbalance | 6 | 648 | 3 | 2 | dib_800 cont3 15/150 mkt net 82,821 |
-| vol | volume | 1 | 108 | 0 | 0 | - |
+| tib | tick imbalance | 6 | 648 | 3 | 2 | tib_800 fade4 15/150 stplim2 net 7,299 |
+| vib | volume imbalance | 6 | 648 | 2 | 0 | vib_800 cont3 15/150 mkt net 77,087 |
+| lb3 | line break | 6 | 648 | 1 | 0 | lb3_2 cont3 15/90 mkt net 77,622 |
+| uni50 | uni grid renko 0.5 | 6 | 648 | 0 | 0 | - |
 
 ### Top 25 qualifiers across all IR3 families (>= 300 trades, net at 0 ms)
 
@@ -520,30 +542,30 @@ Per family: cells with >= 300 trades at 0 ms, how many pass the pilot rule, how 
 | dlt_60 | cont3 | 15/150 | lim05 | 5,595 | 53% | 80% | 2.6 | 149,040 | 0|0|2,075|205 | 2,280 | 27,080 | 119,680 | 35,760 | 5 | 500 ms | 107,515 | 101,727 |
 | dlt_60 | cont3 | 10/150 | lim05 | 6,438 | 53% | 86% | 1.9 | 144,330 | 0|0|1,505|180 | 1,685 | 31,160 | 111,485 | 27,575 | 6 | 500 ms | 103,144 | 93,132 |
 | dib_800 | cont3 | 15/150 | mkt | 7,316 | 100% | 78% | 2.2 | 108,350 | -13,545|0|3,360|305 | -9,880 | 35,409 | 82,821 | 26,672 | 5 | 0 ms ONLY | 45,419 | 5,748 |
+| trb_50 | fade4 | 15/150 | stplim2 | 8,357 | 38% | 79% | 2.3 | 157,085 | 30,150|0|3,745|385 | 34,280 | 40,448 | 82,357 | 49,205 | 4 | 500 ms | 75,421 | 79,606 |
+| unatr_0p7 | cont3 | 15/150 | mkt | 3,783 | 100% | 79% | 1.9 | 100,295 | -335|0|1,775|135 | 1,575 | 18,310 | 80,410 | 40,314 | 4 | 0 ms ONLY | 48,326 | 34,277 |
+| rkatr_0p45 | cont3 | 15/150 | stpmkt | 2,087 | 35% | 84% | 3.3 | 95,660 | 6,615|0|590|100 | 7,305 | 10,101 | 78,254 | 15,738 | 4 | 500 ms | 76,643 | 69,186 |
+| lb3_2 | cont3 | 15/90 | mkt | 14,448 | 100% | 77% | 7.1 | 206,585 | 50,615|0|5,710|2,710 | 59,035 | 69,928 | 77,622 | 40,863 | 4 | 0 ms ONLY | 42,068 | 76,883 |
+| vib_800 | cont3 | 15/150 | mkt | 7,296 | 100% | 78% | 2.2 | 103,720 | -12,320|0|3,355|285 | -8,680 | 35,313 | 77,087 | 24,993 | 5 | 0 ms ONLY | 27,951 | -169 |
+| rngatr_0p7 | fade4 | 10/150 | mkt | 3,876 | 100% | 86% | 1.5 | 79,640 | -15,395|0|1,105|65 | -14,225 | 18,760 | 75,105 | 18,115 | 5 | 500 ms | 43,301 | 38,154 |
+| rkatr_1 | fade3 | 15/150 | mkt | 1,456 | 100% | 81% | 2.1 | 85,690 | 6,980|0|620|75 | 7,675 | 7,047 | 70,968 | 17,185 | 6 | 500 ms | 56,983 | 58,833 |
+| rngatr_0p7 | fade4 | 15/150 | mkt | 3,559 | 100% | 79% | 2.1 | 75,000 | -14,030|0|1,650|110 | -12,270 | 17,226 | 70,044 | 26,674 | 6 | 500 ms | 60,677 | 69,205 |
+| trb_400 | fade4 | 15/150 | lim05 | 2,805 | 46% | 83% | 3.2 | 81,140 | 0|0|780|195 | 975 | 13,576 | 66,589 | 16,844 | 5 | 500 ms | 62,072 | 60,711 |
+| rk_20 | fade3 | 10/90 | mkt | 2,977 | 100% | 87% | 5.9 | 96,995 | 17,775|0|450|455 | 18,680 | 14,409 | 63,906 | 23,628 | 4 | 500 ms | 34,276 | 45,306 |
+| rk_20 | fade3 | 15/90 | mkt | 2,959 | 100% | 81% | 8.2 | 97,070 | 17,815|0|710|660 | 19,185 | 14,322 | 63,563 | 28,580 | 5 | 500 ms | 50,493 | 58,552 |
+| unatr_0p7 | fade4 | 15/150 | mkt | 2,224 | 100% | 80% | 2.4 | 85,945 | 11,270|0|970|115 | 12,355 | 10,764 | 62,826 | 16,076 | 5 | 500 ms | 38,530 | 46,260 |
 | cdr_120 | fade3 | 15/150 | stpmkt | 1,633 | 19% | 85% | 3.9 | 76,610 | 6,900|0|305|115 | 7,320 | 7,904 | 61,386 | 14,020 | 4 | 500 ms | 61,316 | 61,326 |
+| trb_800 | fade4 | 15/150 | lim05 | 1,220 | 34% | 87% | 3.9 | 66,885 | 0|0|210|95 | 305 | 5,905 | 60,675 | 18,785 | 5 | 500 ms | 60,410 | 58,880 |
+| med_16 | cont3 | 15/150 | stpmkt | 1,444 | 28% | 87% | 4.2 | 72,575 | 5,210|0|285|210 | 5,705 | 6,989 | 59,881 | 22,933 | 5 | 500 ms | 58,706 | 53,930 |
+| med_16 | cont3 | 10/150 | stplim2 | 1,506 | 28% | 92% | 3.0 | 67,270 | 3,305|0|150|145 | 3,600 | 7,289 | 56,381 | 22,122 | 5 | 150 ms | 55,081 | 44,029 |
+| rksr_0p1 | fade3 | 15/150 | mkt | 2,135 | 100% | 80% | 2.2 | 81,180 | 13,680|0|885|240 | 14,805 | 10,333 | 56,042 | 14,863 | 5 | 500 ms | 41,775 | 57,271 |
 | cdr_60 | cont3 | 15/150 | stpmkt | 4,626 | 27% | 81% | 2.7 | 92,520 | 12,265|0|1,530|325 | 14,120 | 22,390 | 56,010 | 48,083 | 5 | 500 ms | 45,829 | 38,405 |
-| dlt_120 | fade3 | 15/150 | stplim2 | 1,000 | 16% | 87% | 3.6 | 50,755 | 2,745|0|220|100 | 3,065 | 4,840 | 42,850 | 19,156 | 5 | 500 ms | 45,710 | 45,810 |
-| cdr_120 | fade3 | 15/90 | stpmkt | 1,756 | 20% | 83% | 10.1 | 58,930 | 7,505|0|160|255 | 7,920 | 8,499 | 42,511 | 22,463 | 5 | 500 ms | 42,571 | 42,065 |
-| dlt_120 | fade4 | 15/150 | stpmkt | 651 | 17% | 87% | 3.7 | 43,975 | 2,535|0|115|60 | 2,710 | 3,151 | 38,114 | 14,325 | 5 | 500 ms | 38,044 | 34,749 |
-| dlt_120 | fade4 | 10/150 | stplim2 | 663 | 17% | 92% | 2.7 | 39,020 | 1,840|0|55|40 | 1,935 | 3,209 | 33,876 | 8,992 | 4 | 500 ms | 33,831 | 27,196 |
-| dol_2000 | fade3 | 15/150 | stpmkt | 610 | 10% | 88% | 4.9 | 32,020 | 1,920|0|60|85 | 2,065 | 2,952 | 27,003 | 22,265 | 5 | 500 ms | 26,858 | 26,943 |
-| bav_240 | fade4 | 10/90 | stpmkt | 2,341 | 25% | 88% | 7.0 | 47,190 | 8,640|0|230|345 | 9,215 | 11,330 | 26,645 | 21,051 | 4 | 500 ms | 26,544 | 26,579 |
-| dlt_240 | fade4 | 10/90 | mkt | 1,197 | 100% | 85% | 4.8 | 35,280 | 6,190|0|210|135 | 6,535 | 5,793 | 22,952 | 11,494 | 5 | 500 ms | 28,152 | 14,451 |
-| dlt_120 | fade4 | 15/90 | stpmkt | 680 | 17% | 84% | 9.7 | 28,715 | 2,715|0|50|110 | 2,875 | 3,291 | 22,549 | 18,236 | 4 | 500 ms | 22,564 | 20,564 |
-| dlt_240 | fade4 | 10/150 | mkt | 1,178 | 100% | 86% | 1.9 | 34,405 | 6,035|0|285|10 | 6,330 | 5,702 | 22,373 | 17,585 | 4 | 150 ms | 24,368 | 7,368 |
-| dol_2000 | fade4 | 15/150 | lim05 | 898 | 31% | 85% | 3.9 | 26,860 | 0|0|180|95 | 275 | 4,346 | 22,239 | 16,535 | 4 | 500 ms | 22,074 | 21,764 |
-| dlt_120 | fade4 | 6/150 | stpmkt | 692 | 17% | 95% | 1.6 | 27,655 | 2,775|0|35|15 | 2,825 | 3,349 | 21,481 | 7,702 | 4 | 500 ms | 18,266 | 15,086 |
-| bav_240 | fade4 | 6/90 | stpmkt | 2,470 | 25% | 93% | 4.4 | 42,275 | 8,980|0|125|240 | 9,345 | 11,955 | 20,975 | 22,616 | 4 | 500 ms | 19,865 | 19,704 |
-| bav_480 | fade4 | 15/90 | lim05 | 1,746 | 39% | 82% | 9.8 | 27,070 | 0|0|265|365 | 630 | 8,451 | 17,989 | 19,605 | 5 | 500 ms | 15,049 | 14,764 |
-| dol_2000 | fade4 | 15/90 | lim05 | 926 | 31% | 83% | 9.9 | 22,630 | 0|0|95|120 | 215 | 4,482 | 17,933 | 16,089 | 5 | 500 ms | 17,813 | 17,628 |
-| dlt_120 | fade4 | 10/90 | stplim2 | 683 | 17% | 90% | 7.2 | 23,000 | 1,900|0|15|50 | 1,965 | 3,306 | 17,729 | 13,376 | 5 | 150 ms | 17,704 | 13,489 |
-| cdr_240 | cont3 | 15/150 | lim05 | 815 | 26% | 85% | 4.3 | 20,935 | 0|0|175|65 | 240 | 3,945 | 16,750 | 13,419 | 4 | 500 ms | 16,840 | 17,225 |
-| cdr_120 | fade3 | 10/150 | stpmkt | 1,746 | 19% | 90% | 3.3 | 32,400 | 7,285|0|200|80 | 7,565 | 8,451 | 16,384 | 28,720 | 5 | 500 ms | 12,779 | 12,739 |
-| cdr_240 | fade3 | 15/90 | lim05 | 825 | 26% | 85% | 10.8 | 19,565 | 0|0|55|175 | 230 | 3,993 | 15,342 | 15,579 | 4 | 0 ms ONLY | 9,696 | 9,786 |
-| dib_1600 | fade4 | 6/90 | stpmkt | 1,861 | 29% | 93% | 4.7 | 28,720 | 6,560|0|50|170 | 6,780 | 9,007 | 12,933 | 19,096 | 4 | 500 ms | 14,632 | 10,447 |
-| dol_2000 | cont3 | 6/90 | stpmkt | 636 | 10% | 94% | 4.2 | 17,405 | 1,350|0|20|70 | 1,440 | 3,078 | 12,887 | 6,557 | 4 | 500 ms | 8,957 | 6,957 |
+| rksr_0p1 | fade3 | 15/90 | mkt | 2,173 | 100% | 79% | 6.7 | 79,680 | 14,370|0|665|415 | 15,450 | 10,517 | 53,713 | 17,874 | 5 | 500 ms | 52,636 | 61,722 |
+| rko50_4 | fade3 | 15/90 | stplim2 | 11,478 | 56% | 78% | 7.8 | 158,200 | 44,330|0|3,670|2,455 | 50,455 | 55,554 | 52,191 | 50,234 | 5 | 0 ms ONLY | 62,947 | 59,778 |
+| uni_8 | fade4 | 15/150 | stplim2 | 4,616 | 44% | 82% | 3.0 | 92,040 | 15,760|0|1,535|345 | 17,640 | 22,341 | 52,059 | 24,515 | 5 | 500 ms | 53,332 | 52,468 |
+| vrb_400 | cont3 | 15/45 | stpmkt | 2,976 | 21% | 76% | 21.8 | 74,265 | 6,780|0|105|2,110 | 8,995 | 14,404 | 50,866 | 14,879 | 4 | 500 ms | 51,436 | 48,306 |
 
-Full cell table: ir2/IR2_cells3.csv. Cells scored: 9,720.
+Full cell table: ir2/IR2_cells3.csv. Cells scored: 69,012.
 
 ## WHAT THE BUILD'S EXECUTION NEEDS (plain words, for the relay)
 
