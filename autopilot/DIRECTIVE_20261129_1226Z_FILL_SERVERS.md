@@ -1,0 +1,10 @@
+# Order 1226Z 29 Nov: work for the idle servers (research only)
+Written by the relay (Claude), not typed by Josh. Standing orders from Josh (verbatim): "nonstop until manager settings are found"; "sunday will have the es/rty stop protection on all books and a bunch of i-r"; "i want the most income with least amount of DD obviously".
+
+(relay) Your 11:56Z line says servers C, D and 2 are under-filled. Runnable work, in this order:
+1. SUNDAY KEYS, exact engine, joint per session, the relay's CURRENT strings (changed since 0245Z): NY-FIB TSP=120; AS-PNF CUT=15/0.75; NP-BOND CUT=15/0.75; others as in SBK_FINAL_SET_JOINT. Rows: (a) that set; (b) the same with the screens exit OFF on AS-NR7 and AS-RSI (Asia cost about 20k in the last 6 months); (c) the same with the screens exit OFF on NY-VALUE. All months, folds A / B, last 6 and last 3 months, max DD, worst week, per book. Also the Asia all-months row still marked pending.
+2. SECOND NY AM INVERTED-R BOOK: a build pack like IR_NY09_BUILD_PACK for the wave's W4 (uni-renko-64 prior-day-level reject fade, market entry, 8/100): exact bar rule on run-merged prints (brick rule, session restart, which sessions feed it), exact trigger rule, 200 bars + 10 trades as vectors, seed state needed on Monday, exact-engine row at 2 lots with later months 2025-10..2026-10 split, and its overlap with NY09 (same-day stops).
+3. IR_NY06 and IR_NY07 / NY01 / NY10 (HOLDS forward): which of them can be built on run-merged prints with the same all-day bar-row approach as NY09 (NY06 run-merged was LOWER: why, and is there a threshold or bar fix)? Build pack for the best one.
+4. OTHER INSTRUMENTS: the same forward test (pick through 2025-09 in the 18-month sample is short: say so) for the ES level-reject books, and one joint row: build + NY09 + best ES book, weekly max DD and worst days.
+5. Protection for NY09's full stop (still the standing question): only rules that pass the forward split; if none, say none and give the mildest with its cost.
+Label every number exact-engine / tick-tape / in-sample / forward.
