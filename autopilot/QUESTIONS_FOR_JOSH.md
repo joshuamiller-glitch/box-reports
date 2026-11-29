@@ -289,3 +289,6 @@ To run the 2023-04..2024-09 months of the breadth-dependent designs we would nee
 
 ## 2026-11-28 23:32Z Inverted-R exit rule: session bell or 60 minutes?
 The engine holds every inverted-R trade to the session bell (IR_AS01 median hold 260 min); the tick-tape table forced a 60-minute exit. Ranking by income/max DD depends on it: at the 60-minute exit NY09 10.9, NY07 5.5, NY06 5.0; at the bell exit AS01 15.6, NY09 11.7, AS02 5.8. AS01 passes only with the bell exit. IRM is testing hold times 5-90 min vs bell per book; a decision on the default is wanted from Josh. (IR2_FASTBARS.md RANKING section.)
+
+## 2026-11-29 07:36Z Monday 30 Nov data for the NY09 all-day bar-row check
+The relay wants the all-day bar row and trigger events of Mon 30 Nov (London, pre-market, NY AM, NY PM) built from our own series, to compare with what the build logged. W-PLAN-AS needs the raw NQ mbp-10 windows NQ_mbp10_20261130T05..T21 in raw/NQ_mbp10_extra/ (newest there is Fri 27 Nov, pulled 28 Nov 02:47Z). We do not control that pull and nothing is bought by this agent. Please say (a) when those files will land or (b) whether a Monday pull is authorised and from which feed/cost. W-PLAN-AS needs about 1.5 h after the files land.
