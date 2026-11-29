@@ -11,7 +11,7 @@ IMPORTANT build note for `part`: it must run on the 1-second manager clock. 44% 
 
 ## trend0.5 (entry side, new; relay 1911Z "still to add")
 - Definition: at the signal, trade direction d = +1 / -1; M = (signal-time print - first print of the session segment) x d, in points, where the session segment is the engine's session (Asia 18:00-02:00 ET, London 02:00-08:30, NY AM 09:30-12:00, NY PM 12:00-16:00; the segment open = its first print); F = median over the previous 20 sessions of the SAME session code of (high - low of the segment), needs >= 5 sessions else the gate is off. BLOCK (signal dropped, not delayed) when M <= -0.5 x F: no entry against a day that has already moved 0.5 typical sessions the other way.
-- NY09: 27 of 605 signals blocked; it cost $397 and cut max DD 1,557 -> 905 in-sample (see the affected-trades table); it was not picked on fold A (the fold-A pick used recov10pt_b2), so treat as LEAD.
+- NY09: 27 of 605 entries removed (32 signals meet the line); it cost $397 and cut max DD 1,557 -> 905 in-sample (see the affected-trades table); it was not picked on fold A (the fold-A pick used recov10pt_b2), so treat as LEAD.
 
 ## cutat (relay key cutat, exists as CUT [15, 0.5])
 - One check at the first decision second after 15 min in the trade: open P&L <= -75 pt (-0.5 R) -> market exit (ExAlgoAll_cutat). Key form in the build: cutat [15, 0.5]. IRM variants: cut5m_20pt = [5 min, -20 pt], cut5m_10pt = [5 min, -10 pt], cut15m_30pt, cut30m_30pt.
@@ -36,7 +36,7 @@ IMPORTANT build note for `part`: it must run on the 1-second manager clock. 44% 
 - pull_scratch_fix15m: at the first decision second at or after 15 min in the trade, if the target has not filled: if open P&L >= 0 leave at market; else move the target to the entry price (scratch when offered) and the stop to (worst adverse excursion so far + 1 tick) beyond entry. pull_mkt_fix30m: at 30 min leave at market. Variants from the book's own winners' time-to-target (p75 / p90 / p95, expanding window, only winners already closed, >= 30 winners) replace the fixed minutes: the table rows pull_{mkt,scratch,uw}_{p75,p90,p95}. These pulls LOSE income on every ranked book alone (late winners are worth more than the losers released); only fixed 15 / 30 min inside the NP03 / NP06 in-sample stacks, NOT picked out-of-sample.
 
 ## kmax2 (relay key kmax)
-- No entry after 2 managed losses in the session day (day rolled at 18:00 ET): a managed loss = an exit at a loss by a manager market exit (time cap, ExAlgo* exits) or a tightened stop; a full stop (the 150 pt stop) counts in dcap / cool, not kmax. A blocked signal is dropped. NP06: 5 signals dropped in 42 months, +$919.
+- No entry after 2 managed losses in the session day (day rolled at 18:00 ET): a managed loss = an exit at a loss by a manager market exit (time cap, ExAlgo* exits) or a tightened stop; a full stop (the 150 pt stop) counts in dcap / cool, not kmax. A blocked signal is dropped. NP06: 5 signals dropped in 42 months inside the stack part5pt + pull_scratch_fix15m (+$919); alone it never fires in the bare NP06 book.
 
 ## Hold time
 - hold to the session bell = no tstop key (relay TSP = none); 60 min = tstop 60. Per-book rows in IRM_PROTECTION.md section 2.
@@ -46,7 +46,7 @@ IMPORTANT build note for `part`: it must run on the 1-second manager clock. 44% 
 - imb / sup2: checked against code/th_ls/ir_mgr.py: imb needs open < 0 and imb10 against by >= thr in EACH of the last N seconds (rows sec - 0 .. sec - N + 1, each read at lag); sup: own-side 3-level size (bs3 long / as3 short) < frac x mean of the 3 s before the fill (entry value >= 6) in each of the last N seconds, open < 0. IRM first read the L2 feed at lag 0 (AS02 stack 26.5, AS04 22.8); with the engine's documented 2 s lag (feed bucket start + 1 s + 1 s) they are 14.0 and 21.6: the sup2 key on AS02 now costs income (-$2,295) and is no longer in the delivery.
 
 
-# VECTORS (per-second traces on real trades)
+# VECTORS (per-second traces on real trades; sampled rows: first 3 seconds, every 60 s, last 12 seconds)
 
 Each trace: seconds since the fill, first-print NQ price, open P&L in points in the trade direction, best / worst open P&L so far, the key's own level, and the decision. The manager evaluates once per second at the first print of the second; market exits fill at that print + 150 ms (est. fill on the book side); resting stops are checked on every print (so the exit may precede the last listed second). Trades are sampled from the stack runs (hold-to-bell base).
 
@@ -640,12 +640,17 @@ Trade: fill 2024-03-04 20:45:01 UTC, side long, entry 18285.75, bare net $-550 -
 | 2024-11-01 14:43:45 | short | -113.25 | 171.25 | -85.62 | BLOCK |
 | 2024-11-18 16:52:58 | short | -100.00 | 168.88 | -84.44 | BLOCK |
 
-32 blocked signals in 42 months (of 605 taken by the bare book); gain/cost: see IRM_affected.md.
+32 signals meet the block line in 42 months (27 of them would have been entries of the bare book; the rest fell inside an open trade); gain/cost: IRM_affected.md.
 
 
-## kmax2 on IR_NP06 (entry side): the entries dropped after 2 managed losses in the session day (day = ET day rolled at 18:00; here shown with the bare exits as the losses)
+## kmax2 on IR_NP06 (entry side): the entries dropped after 2 managed losses in the session day (day = ET day rolled at 18:00; shown inside the stack part5pt + pull_scratch_fix15m, whose exits make the losses)
 
 | dropped signal (UTC) | day key | managed losses already taken that day (entry UTC : $) |
 |---|---|---|
+| 2023-08-22 19:41:03 | 20230822 | 16:16:27 : -422; 17:15:19 : -342 |
+| 2023-08-22 19:44:55 | 20230822 | 16:16:27 : -422; 17:15:19 : -342 |
+| 2024-08-27 19:32:50 | 20240827 | 17:15:17 : -535; 19:04:34 : -285 |
+| 2024-08-27 19:53:43 | 20240827 | 17:15:17 : -535; 19:04:34 : -285 |
+| 2024-12-26 20:59:54 | 20241226 | 18:01:48 : -350; 19:34:49 : -482 |
 
-0 signals dropped in 42 months.
+5 signals dropped in 42 months.

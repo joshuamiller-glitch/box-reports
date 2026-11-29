@@ -2,6 +2,7 @@
 
 Basis: tick tape 2023-04..2026-10 (43 months), each book at its manifest target / 150 pt stop and the entry order that won on the tick tape (stop-market +1 pt etc.), 150 ms order delay on entry, protective orders and managed market exits, 1 lot, commission $4.84 per round trip, slippage in every fill. Manager clock = once per second after the fill (as the engine manager), resting stop/target checked on every print. Bare row reproduces the IR2 ranking table to the dollar (NY09 32,752 / DD 3,005). Code: code/irm/IRM_core.py (+ IRM_cfg / IRM_run / IRM_greedy / IRM_final / IRM_steps). Data: irm/IRM_singles.csv (every key alone, every book), irm/IRM_stops.csv, irm/IRM_vec_<book>_bell.csv (trade-by-trade vector of the delivered stack).
 Judge: income after slippage and commission / max DD first; fold A (2023-04..2025-03) and fold B (2025-04..2026-10) and last 6 months all positive; date-shift luck (20 shifts of +-1..10 days, same management, minimum possible p = 0.048). "Stop-outs" = exits at the resting stop at its original level; "losing non-target exits" = every loser that did not leave at target (stop, time, bell, managed).
+**SUPERSEDED IN PART BY ADDENDUM B (end of file): out-of-sample, run-merged and priced results; ADDENDUM A (1-lot stacks) is withdrawn; IR_AS02 and IR_AS04 stack numbers in their sections are the pre-correction ones.**
 READ FIRST (honest limits): these books win 88-98% of trades at a 4-6 pt target, so each has only 14-110 losing exits in 42 months. Keys are picked among ~230 variants on those few losers: the pick is in-sample. The checks are (a) fold A-only pick tested on fold B, (b) the date-shift luck run on the picked stack, (c) the lift being the same sign on both folds. A pick is a LEAD, not proof. The hold-to-bell exit is a first-class baseline beside 60 min (coordinator note 00:00Z): the bell row is shown for every book.
 Event books carry no own bar type, so "time-to-target in bars" is not defined for them; bar-book survivors follow in a later pass. The in-time rules use minutes (and fixed 2/5/10/15/30 min references).
 Key mapping used below: part = relay key `part` (half the lots at market; needs >= 2 lots, live books run 2); cutat = relay key `cutat`; trend = entry-side trend gate (relay 1911Z "still to add"); tstop/TSP = time exit; others as IR_MANAGEMENT_KEYS.
@@ -3920,4 +3921,585 @@ Relay keys at the relay's exact values (R = 150 pt):
 Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 0.7 -> part5pt 12.0 -> pull_scratch_fix30m 13.5 -> imb10s_0.2 14.3
 
 Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell -1000000000.0 -> part5pt 7.2 -> pull_scratch_fix30m 11.8 -> imb10s_0.2 12.8 -> trend0.25 13.6 -> cut30m_30pt 14.1
+
+
+
+---
+
+# ADDENDUM B (01:45Z-02:30Z Sun 29 Nov): OUT-OF-SAMPLE, WALK-FORWARD, RUN-MERGED, PRICED EXITS, EXACT DEFINITIONS (answers the LEAD ack: items 1-4)
+
+Definitions and per-second vectors of every delivered key: autopilot/IRM_KEY_DEFINITIONS.md (+ autopilot/IRM_VECTORS.md). Code: code/irm/IRM_oos.py, IRM_wf.py, IRM_affected.py, IRM_rm.py, IRM_rm2.py, IRM_mxd.py, IRM_vec.py. Data: irm/IRM_oos_part.pkl, IRM_oos_nopart.pkl, IRM_affected.md, IRM_rm.md.
+
+## B0. ANSWER FIRST
+
+1. **The half-lot cut at -5 pt (part5pt, 2 lots) is out-of-sample robust; almost nothing else is.** Stack search run on fold A only (2023-04..2025-03; candidates, greedy steps and the half-year stability check all inside fold A), then read on fold B (2025-04..2026-10) and L6M never seen by the search. Every one of the ten ranked books stays far above its bare rows on fold B with part5pt alone: income/DD on B bare 60 min 0.8-5.8 -> part5pt 5.3-25.5 (NY09 5.1 -> 11.0, NY01 2.0 -> 5.4, NY06 2.7 -> 8.6, NY10 1.8 -> 8.0, NY05 3.1 -> 13.8, AS04 0.8 -> 5.3, AS02 4.5 -> 25.5, NP03 5.6 -> 11.9, NP06 4.2 -> 15.1, NY07 5.8 -> 11.9) and on L6M similarly (table B2).
+2. **Extra keys on top of part5pt (the fold-A greedy) help out-of-sample on 5 of 10 books and hurt on the others:** better than part5pt alone on fold B and L6M: NY01 (+chand3 +trend0.25 +imb: B 6.8 vs 5.4, L6M 2.6 vs 1.6), NY06 (+tx30m: B 10.0 vs 8.6, L6M 6.7 vs 2.5), NY05 (+tstep10m_25: B 18.0 vs 13.8, L6M 10.6 vs 8.2), NP06 (+step_f25_g10pt +kmax2: B 18.7 vs 15.1, L6M 13.2 vs 12.7), NY10 (+xs2_uw5: B 11.7 vs 8.0, L6M 5.0 vs 5.8: mixed). WORSE: NY09 (+recov10pt_b2: B 9.5 vs 11.0), NY07 (+stuck +spd: B 10.1 vs 11.9), AS04 (search did not pick part5pt at all: B 0.9), AS02 (B 5.9 vs 25.5), NP03 (stack collapses to 57 trades in B: 3.5 vs 11.9). So the long in-sample stacks of the first report (ratios 22-46) are NOT the thing to code; the in-sample ratios overstate the gain by a factor of 2-4.
+3. **Without the half-lot cut (1 lot) nothing survives out-of-sample.** The fold-A pick without PART has fold-B ratios of 0.6-4.2 on nine of ten books, mostly below the bare rows (table B3). ADDENDUM A (1-lot stacks) is WITHDRAWN: do not code a 1-lot protection stack from this work; at 1 lot the only supported rule is the exit choice (bell vs 60 min per book) with the 150 pt stop.
+4. **Walk-forward (trailing 12 months -> next quarter, single keys + bare + bell; 11 test quarters 2024-04..2026-10): the pick procedure itself is unstable** (table B4). With PART allowed it chooses part5pt in 7-11 of 11 quarters on NY06, NY05, NP06, NY10, NY01, but on NY09 it never picks it (picks step-in or scratch keys on a 12-month window that holds 1-2 losers) and ends at 6.3 vs the fixed part5pt 18.5. Without PART the walk-forward picks give ratios 0.6-6.6, below bare 60 min on 8 of 10 books. Reading: choose by rule (part5pt, fixed), do not re-pick keys by trailing results.
+5. **Price of the half-lot exit (table B6, B7):** extra adverse fill of 8 ticks (2 pt) on the half-lot exit costs 1-3% of the gain, 16 ticks (4 pt, a gap through the book) 2-9% (NY09 25.1 -> 24.1; NY05 21.4 -> 19.2; run-merged NY06 10.6 -> 9.4). A 0.5 / 1 / 2 s manager-exit latency changes the ratio by less than 1 point (NY09 25.1 -> 24.9 / 24.9 / 25.0). 85-95% of the 2-5x gain survives every priced case. The gain is NOT from the fills: it is from the persistent adverse moves (the 13-104 trades per book that are still -5 pt against at a one-second sample go on to lose 40-150 pt).
+6. **Run-merged basis (IRR_NY09, IRC_NY05, IRC_NY06, IRC_AS02, tick tape, same entry orders): part5pt holds on all four; the record-level add-on stacks do not all transfer.** income/DD run-merged: bare 60 min / bell -> part5pt (bell): NY09 11.8 / 11.8 -> 25.1; NY05 1.9 / 2.2 -> 15.9; NY06 1.6 / 1.9 -> 10.6; AS02 0.8 / 3.1 -> 8.4. Add-on stacks on run-merged: NY05 +tstep10m_25 28.7 (holds), NY09 fold-A stack (+recov10pt_b2) 20.7 (below part5pt alone 25.1), NY06 +tx30m 8.3 (below part5pt alone 10.6; the in-sample stack with tstep gives 6.6), AS02 fold-A stack 4.1 (below 8.4). On the run-merged basis deliver part5pt alone except NY05.
+7. **Keys that rest on a handful of trades (table B5):** the part5pt gain is 13 trades on NY09 (top 3 trades = 75% of +$3,942), 20 on NY01, 44 on NY06 (22%), 46 on NY10, 104 on NY05 (14%), 66 on NP06 (20%), 23 on AS04, 27 on AS02, 14 on NP03, 23 on NY07. Every later key in the in-sample stacks moves 0-49 trades, and 11 of the 18 later keys REDUCE income (cost $145-$8,779) in exchange for a lower drawdown; the ones that add income are small (+$56 to +$919) and rest on 1-5 trades (top-3 share above 100%). This is the evidence for B0 item 2.
+8. **Corrections to the first report (new SBK xs reading, L2 lag 2 s, checked against ir_mgr.py):** (a) IR_AS02 stack: sup0.4_3s + part5pt was 16,868 / DD 636 = 26.5; with the engine's L2 lag it is 15,413 / 1,104 = 14.0 and sup2 now costs income (-$2,295); deliver part5pt alone (17,853 / 1,363 = 13.1, bell). (b) IR_AS04 stack: imb10s_0.3 step was 19,046 / 835 = 22.8, now 18,011 / 835 = 21.6; part5pt alone 20,444 / 2,651 = 7.7. (c) xs: evaluation gate now "first under-water second, then >= 15 s after the last evaluation", ES / RTY / YM read at lag 1 s; the xs singles were re-run (no book picks xs on fold A except NY10 xs2_uw5 and NY07 in nopart). All other numbers of the first report are unchanged (they do not use xs / L2 keys).
+
+## B1. HAND-OFF TO W-PLAN-AS (per-book management for INVR_SUNDAY_SPEC; 2 lots; hold-to-bell unless stated; every row has the fold-B and L6M numbers in B2)
+
+Core table: part5pt alone, 60-min exit vs hold to bell (income after slippage and commission / max DD = ratio, full 42 months, 1 lot equivalent):
+
+| book | bare 60 min (inc / DD = ratio) | part5pt + 60-min exit | part5pt + hold to bell | worst day / largest loss with part5pt + bell | stop-outs per 100 bare -> part5pt |
+|---|---|---|---|---|---|
+| IR_NY09 | 32,752 / 3,005 = 10.9 | 37,664 / 1,557 = 24.2 (A 20,533, B 17,132, L6M 4,735) | 39,044 / 1,557 = 25.1 (A 21,863, B 17,182, L6M 4,735) | -1,482 / -1,557 | 0.2 -> 0.2 |
+| IR_NY01 | 17,692 / 4,145 = 4.3 | 24,832 / 2,182 = 11.4 (A 13,349, B 11,483, L6M 3,455) | 25,787 / 2,182 = 11.8 (A 14,089, B 11,698, L6M 3,455) | -2,182 / -1,557 | 0.2 -> 0.2 |
+| IR_NY06 | 21,691 / 4,307 = 5.0 | 39,261 / 1,815 = 21.6 (A 21,077, B 18,184, L6M 5,054) | 37,591 / 2,017 = 18.6 (A 20,150, B 17,442, L6M 4,647) | -1,655 / -1,655 | 0.3 -> 0.6 |
+| IR_NY10 | 28,843 / 7,072 = 4.1 | 48,778 / 2,809 = 17.4 (A 26,190, B 22,588, L6M 9,268) | 50,828 / 2,809 = 18.1 (A 28,405, B 22,423, L6M 9,268) | -1,635 / -1,635 | 0.8 -> 0.8 |
+| IR_NY05 | 22,576 / 5,960 = 3.8 | 53,818 / 2,562 = 21.0 (A 24,724, B 29,095, L6M 13,508) | 54,791 / 2,562 = 21.4 (A 26,574, B 28,217, L6M 12,653) | -1,757 / -1,872 | 0.4 -> 0.5 |
+| IR_AS04 | 5,885 / 5,523 = 1.1 | 16,063 / 1,996 = 8.0 (A 3,535, B 12,527, L6M 3,816) | 20,444 / 2,651 = 7.7 (A 6,458, B 13,987, L6M 5,918) | -2,240 / -1,630 | 0.2 -> 0.6 |
+| IR_AS02 | 7,793 / 1,921 = 4.1 | 12,426 / 916 = 13.6 (A 2,746, B 9,679, L6M 4,230) | 17,853 / 1,363 = 13.1 (A 4,789, B 13,064, L6M 5,203) | -1,070 / -1,070 | 0.0 -> 0.0 |
+| IR_NP03 | 13,974 / 3,299 = 4.2 | 21,172 / 1,626 = 13.0 (A 10,672, B 10,500, L6M 4,400) | 22,899 / 1,555 = 14.7 (A 12,089, B 10,810, L6M 4,400) | -1,329 / -1,555 | 0.2 -> 0.2 |
+| IR_NP06 | 21,209 / 4,443 = 4.8 | 44,587 / 2,143 = 20.8 (A 21,529, B 23,058, L6M 7,097) | 47,587 / 2,431 = 19.6 (A 22,737, B 24,849, L6M 7,454) | -1,490 / -1,565 | 0.1 -> 0.4 |
+| IR_NY07 | 20,079 / 3,628 = 5.5 | 28,251 / 1,642 = 17.2 (A 8,755, B 19,497, L6M 9,406) | 28,366 / 1,865 = 15.2 (A 8,869, B 19,497, L6M 9,406) | -1,642 / -1,642 | 0.2 -> 0.5 |
+
+| book | CODE (key form) | optional add-on, validated out-of-sample on fold B + L6M | do NOT add |
+|---|---|---|---|
+| IR_NY09 | part [-0.033 R, half lots], hold to bell | none validated. In-sample LEAD only: trend 0.5 + cutat [15, 0.5] (45.8 in-sample; fold-A pick chose recov10pt_b2, worse than part alone on B) | pulls, trails, tight stops |
+| IR_NY01 | part [-0.033 R, half], hold to bell | chand 3.0 (1-min bars) + trend 0.25 + imb [10 s, 0.30] (B 6.8 vs 5.4). NOT buildable on run-merged (IRC_NY01 fails both folds, IR_RECORD_VS_RUNMERGED) | scr60_b2 (in-sample only) |
+| IR_NY06 | part [-0.033 R, half], hold to bell (run-merged 10.6) | record level: + 30-min time exit (B 10.0 vs 8.6); on run-merged it does NOT transfer (8.3 vs 10.6) | tstep (in-sample 26.8, does not transfer to run-merged: 6.6) |
+| IR_NY10 | part [-0.033 R, half], hold to bell | + xs 2.0 sigma, uw 5 pt (B 11.7 vs 8.0, L6M 5.0 vs 5.8: mixed). Record-level data only (IRR_NY10 fails run-merged) | stop120 / tstep5m (in-sample only) |
+| IR_NY05 | part [-0.033 R, half], hold to bell | + tstep [10 min, 25%] (B 18.0 vs 13.8, L6M 10.6 vs 8.2; run-merged 28.7 vs 15.9) | none |
+| IR_AS04 | part [-0.033 R, half], hold to bell (fold B 5.3 vs bare 0.8, L6M 2.6 vs -0.2) | none validated | cut5m_20pt + imb (in-sample only). AS04 run-merged fails (IR_RECORD_VS_RUNMERGED): not buildable on a trades feed |
+| IR_AS02 | part [-0.033 R, half], hold to bell (B 25.5 vs bell 15.8, L6M 13.6 vs 7.3; run-merged 8.4) | none | sup2 (costs income under the engine lag), xs, imb |
+| IR_NP03 | part [-0.033 R, half], hold to bell (B 11.9 vs 5.8) | none (the fold-A stack collapses to 57 trades in B) | spd, step, vol, cancel |
+| IR_NP06 | part [-0.033 R, half], 60-min or bell (19.6-20.8) | + step [25% of the target -> stop to entry - 10 pt] + kmax 2 (B 18.7 vs 15.1; L6M 13.2 vs 12.7). Record-level only (IRR_NP06 fails run-merged) | pull_scratch_fix15m (in-sample only) |
+| IR_NY07 (ref) | part [-0.033 R, half], 60-min exit (bell is worse here: 15.2 vs 17.2) | none | stuck / spd |
+
+Honest status of every row: part5pt = out-of-sample confirmed on fold B and L6M (and on run-merged for NY09, NY05, NY06, AS02); add-ons = fold-A pick checked on fold B / L6M (LEAD, not proof, 5 books); in-sample-only keys are listed in the first report, not here. Full stops per 100: 0.0-0.8 bare, 0.0-0.6 with part5pt: the 150 pt stop is not what hurts these books; the large losses are 60-min / bell exits at a loss, which part5pt halves.
+
+## B2. Fold-A-only pick, read on fold B and L6M (WITH the half-lot cut allowed, 2 lots)
+**Fold-A-only pick WITH the half-lot cut allowed (2 lots). Search ran on entries 2023-04..2025-03 only (candidates, greedy steps, 3% rule, and the half-year stability check all inside fold A); fold B 2025-04..2026-10 and L6M were never seen. Income $ / max DD $ = ratio, 1 lot equivalent.**
+
+| book | keys picked on fold A only | window | bare 60 min | bare bell | part5pt alone (hold to bell) | fold-A stack |
+|---|---|---|---|---|---|---|
+| IR_NY09 | part5pt+recov10pt_b2 | A | 17,325 / 1,884 = 9.2 | 19,575 / 1,685 = 11.6 | 21,863 / 905 = 24.2 | 20,048 / 667 = 30.0 |
+| IR_NY09 |  | B | 15,427 / 3,005 = 5.1 | 15,527 / 3,005 = 5.2 | 17,182 / 1,557 = 11.0 | 14,782 / 1,557 = 9.5 |
+| IR_NY09 |  | L6M | 4,735 / 0 = no DD | 4,735 / 0 = no DD | 4,735 / 0 = no DD | 3,935 / 205 = 19.2 |
+| IR_NY01 | part5pt+chand3+trend0.25+imb10s_0.3 | A | 9,502 / 3,325 = 2.9 | 10,777 / 2,950 = 3.7 | 14,089 / 1,159 = 12.2 | 11,109 / 687 = 16.2 |
+| IR_NY01 |  | B | 8,190 / 4,145 = 2.0 | 8,620 / 4,145 = 2.1 | 11,698 / 2,182 = 5.4 | 10,402 / 1,527 = 6.8 |
+| IR_NY01 |  | L6M | 1,492 / 4,145 = 0.4 | 1,492 / 4,145 = 0.4 | 3,455 / 2,182 = 1.6 | 4,035 / 1,527 = 2.6 |
+| IR_NY06 | part5pt+tx30m | A | 10,265 / 3,167 = 3.2 | 8,370 / 3,605 = 2.3 | 20,150 / 1,567 = 12.9 | 20,180 / 1,280 = 15.8 |
+| IR_NY06 |  | B | 11,427 / 4,307 = 2.7 | 9,942 / 4,712 = 2.1 | 17,442 / 2,017 = 8.6 | 17,227 / 1,715 = 10.0 |
+| IR_NY06 |  | L6M | 3,502 / 2,813 = 1.2 | 2,687 / 3,628 = 0.7 | 4,647 / 1,826 = 2.5 | 5,307 / 790 = 6.7 |
+| IR_NY10 | part5pt+xs2_uw5 | A | 15,923 / 4,592 = 3.5 | 19,018 / 5,273 = 3.6 | 28,405 / 2,516 = 11.3 | 26,478 / 1,155 = 22.9 |
+| IR_NY10 |  | B | 12,920 / 7,072 = 1.8 | 12,590 / 7,072 = 1.8 | 22,423 / 2,809 = 8.0 | 23,088 / 1,967 = 11.7 |
+| IR_NY10 |  | L6M | 6,308 / 3,005 = 2.1 | 6,308 / 3,005 = 2.1 | 9,268 / 1,600 = 5.8 | 9,933 / 1,967 = 5.0 |
+| IR_NY05 | part5pt+tstep10m_25 | A | 3,914 / 5,939 = 0.7 | 7,154 / 5,269 = 1.4 | 26,574 / 2,562 = 10.4 | 27,042 / 1,917 = 14.1 |
+| IR_NY05 |  | B | 18,662 / 5,960 = 3.1 | 16,907 / 5,965 = 2.8 | 28,217 / 2,047 = 13.8 | 28,618 / 1,586 = 18.0 |
+| IR_NY05 |  | L6M | 11,230 / 1,295 = 8.7 | 9,520 / 3,005 = 3.2 | 12,653 / 1,535 = 8.2 | 12,335 / 1,165 = 10.6 |
+| IR_AS04 | step_f50_g0pt+trend0.5+tinst25 | A | 1,308 / 1,816 = 0.7 | 4,518 / 2,329 = 1.9 | 6,458 / 1,217 = 5.3 | 4,867 / 249 = 19.5 |
+| IR_AS04 |  | B | 4,577 / 5,523 = 0.8 | 6,372 / 6,431 = 1.0 | 13,987 / 2,651 = 5.3 | 4,754 / 5,415 = 0.9 |
+| IR_AS04 |  | L6M | -524 / 3,417 = -0.2 | 3,045 / 4,325 = 0.7 | 5,918 / 2,315 = 2.6 | 615 / 3,034 = 0.2 |
+| IR_AS02 | imb5s_0.4+part5pt+xs1.5_uw15 | A | 526 / 1,921 = 0.3 | 2,096 / 3,138 = 0.7 | 4,789 / 1,363 = 3.5 | 5,536 / 506 = 10.9 |
+| IR_AS02 |  | B | 7,267 / 1,599 = 4.5 | 12,292 / 779 = 15.8 | 13,064 / 512 = 25.5 | 5,872 / 997 = 5.9 |
+| IR_AS02 |  | L6M | 3,313 / 1,599 = 2.1 | 4,843 / 665 = 7.3 | 5,203 / 382 = 13.6 | 2,060 / 997 = 2.1 |
+| IR_NP03 | part5pt+spd25pt_60s+step_f50_g0pt+vol1.5+cancel5s | A | 4,992 / 3,299 = 1.5 | 6,537 / 3,801 = 1.7 | 12,089 / 1,555 = 7.8 | 3,579 / 97 = 36.9 |
+| IR_NP03 |  | B | 8,983 / 1,610 = 5.6 | 9,403 / 1,610 = 5.8 | 10,810 / 905 = 11.9 | 1,189 / 337 = 3.5 |
+| IR_NP03 |  | L6M | 4,165 / 570 = 7.3 | 4,165 / 570 = 7.3 | 4,400 / 335 = 13.1 | 849 / 94 = 9.0 |
+| IR_NP06 | part5pt+step_f25_g10pt+kmax2 | A | 5,346 / 4,443 = 1.2 | 6,050 / 4,998 = 1.2 | 22,737 / 2,431 = 9.4 | 16,553 / 813 = 20.4 |
+| IR_NP06 |  | B | 15,863 / 3,764 = 4.2 | 19,332 / 3,324 = 5.8 | 24,849 / 1,649 = 15.1 | 12,352 / 662 = 18.7 |
+| IR_NP06 |  | L6M | 5,924 / 1,300 = 4.6 | 6,639 / 1,065 = 6.2 | 7,454 / 587 = 12.7 | 4,424 / 335 = 13.2 |
+| IR_NY07 | part5pt+stuck30m_best37.5+spd37.5pt_30s | A | 2,535 / 3,628 = 0.7 | 2,434 / 4,934 = 0.5 | 8,869 / 1,865 = 4.8 | 9,800 / 849 = 11.5 |
+| IR_NY07 |  | B | 17,544 / 3,005 = 5.8 | 17,544 / 3,005 = 5.8 | 19,497 / 1,642 = 11.9 | 12,397 / 1,227 = 10.1 |
+| IR_NY07 |  | L6M | 8,044 / 3,005 = 2.7 | 8,044 / 3,005 = 2.7 | 9,406 / 1,642 = 5.7 | 6,144 / 1,085 = 5.7 |
+
+
+
+## B3. Fold-A-only pick WITHOUT the half-lot cut (1 lot) - nothing survives
+**Fold-A-only pick WITHOUT the half-lot cut (1 lot). Same procedure.**
+
+| book | keys picked on fold A only | window | bare 60 min | bare bell | - | fold-A stack |
+|---|---|---|---|---|---|---|
+| IR_NY09 | scr10_b0 | A | 17,325 / 1,884 = 9.2 | 19,575 / 1,685 = 11.6 | - | 18,201 / 1,000 = 18.2 |
+| IR_NY09 |  | B | 15,427 / 3,005 = 5.1 | 15,527 / 3,005 = 5.2 | - | 12,737 / 3,010 = 4.2 |
+| IR_NY09 |  | L6M | 4,735 / 0 = no DD | 4,735 / 0 = no DD | - | 3,895 / 70 = 55.8 |
+| IR_NY01 | cancel5s+xs1.5_uw5+imb10s_0.3+vol2+tinst50 | A | 9,502 / 3,325 = 2.9 | 10,777 / 2,950 = 3.7 | - | 8,557 / 630 = 13.6 |
+| IR_NY01 |  | B | 8,190 / 4,145 = 2.0 | 8,620 / 4,145 = 2.1 | - | 1,576 / 2,500 = 0.6 |
+| IR_NY01 |  | L6M | 1,492 / 4,145 = 0.4 | 1,492 / 4,145 = 0.4 | - | -545 / 2,500 = -0.2 |
+| IR_NY06 | tx30m+tinst50 | A | 10,265 / 3,167 = 3.2 | 8,370 / 3,605 = 2.3 | - | 10,603 / 2,531 = 4.2 |
+| IR_NY06 |  | B | 11,427 / 4,307 = 2.7 | 9,942 / 4,712 = 2.1 | - | 9,630 / 4,224 = 2.3 |
+| IR_NY06 |  | L6M | 3,502 / 2,813 = 1.2 | 2,687 / 3,628 = 0.7 | - | 4,031 / 1,487 = 2.7 |
+| IR_NY10 | xs1.5_uw5+step_f75_g75pt+tinst50 | A | 15,923 / 4,592 = 3.5 | 19,018 / 5,273 = 3.6 | - | 16,413 / 1,969 = 8.3 |
+| IR_NY10 |  | B | 12,920 / 7,072 = 1.8 | 12,590 / 7,072 = 1.8 | - | 7,041 / 3,560 = 2.0 |
+| IR_NY10 |  | L6M | 6,308 / 3,005 = 2.1 | 6,308 / 3,005 = 2.1 | - | 5,948 / 3,560 = 1.7 |
+| IR_NY05 | vol2+tinst50+tstep10m_25+stop120+recov30pt_b7.5 | A | 3,914 / 5,939 = 0.7 | 7,154 / 5,269 = 1.4 | - | 14,853 / 3,932 = 3.8 |
+| IR_NY05 |  | B | 18,662 / 5,960 = 3.1 | 16,907 / 5,965 = 2.8 | - | 5,803 / 4,794 = 1.2 |
+| IR_NY05 |  | L6M | 11,230 / 1,295 = 8.7 | 9,520 / 3,005 = 3.2 | - | 2,751 / 1,805 = 1.5 |
+| IR_AS04 | step_f50_g0pt+trend0.5+tinst25 | A | 1,308 / 1,816 = 0.7 | 4,518 / 2,329 = 1.9 | - | 4,867 / 249 = 19.5 |
+| IR_AS04 |  | B | 4,577 / 5,523 = 0.8 | 6,372 / 6,431 = 1.0 | - | 4,754 / 5,415 = 0.9 |
+| IR_AS04 |  | L6M | -524 / 3,417 = -0.2 | 3,045 / 4,325 = 0.7 | - | 615 / 3,034 = 0.2 |
+| IR_AS02 | imb5s_0.4+xs1.5_uw15 | A | 526 / 1,921 = 0.3 | 2,096 / 3,138 = 0.7 | - | 4,291 / 884 = 4.9 |
+| IR_AS02 |  | B | 7,267 / 1,599 = 4.5 | 12,292 / 779 = 15.8 | - | 2,777 / 2,027 = 1.4 |
+| IR_AS02 |  | L6M | 3,313 / 1,599 = 2.1 | 4,843 / 665 = 7.3 | - | 593 / 2,027 = 0.3 |
+| IR_NP03 | chand1+kmax1+tinst25+sup0.5_5s | A | 4,992 / 3,299 = 1.5 | 6,537 / 3,801 = 1.7 | - | 4,921 / 628 = 7.8 |
+| IR_NP03 |  | B | 8,983 / 1,610 = 5.6 | 9,403 / 1,610 = 5.8 | - | 2,910 / 1,794 = 1.6 |
+| IR_NP03 |  | L6M | 4,165 / 570 = 7.3 | 4,165 / 570 = 7.3 | - | 1,970 / 830 = 2.4 |
+| IR_NP06 | step_f25_g10pt+kmax2+tinst50 | A | 5,346 / 4,443 = 1.2 | 6,050 / 4,998 = 1.2 | - | 11,323 / 1,453 = 7.8 |
+| IR_NP06 |  | B | 15,863 / 3,764 = 4.2 | 19,332 / 3,324 = 5.8 | - | 10,409 / 1,026 = 10.1 |
+| IR_NP06 |  | L6M | 5,924 / 1,300 = 4.6 | 6,639 / 1,065 = 6.2 | - | 4,179 / 504 = 8.3 |
+| IR_NY07 | stuck30m_best2+vol1.25+xs2_uw15+tinst50 | A | 2,535 / 3,628 = 0.7 | 2,434 / 4,934 = 0.5 | - | 6,589 / 1,305 = 5.1 |
+| IR_NY07 |  | B | 17,544 / 3,005 = 5.8 | 17,544 / 3,005 = 5.8 | - | 4,596 / 1,773 = 2.6 |
+| IR_NY07 |  | L6M | 8,044 / 3,005 = 2.7 | 8,044 / 3,005 = 2.7 | - | 3,181 / 0 = no DD |
+
+## B4. Walk-forward, trailing 12 months -> next quarter (key picked by income/DD on the trailing 12 months among every single key + bare + bell; stacks not walk-forwarded)
+
+**Walk-forward, trailing 12 months -> next quarter, singles + bare + bell, with the half-lot cut allowed (2 lots).** Test span 2024-04..2026-10 (11 quarters). Income / max DD (ratio):
+
+| book | walk-forward pick | fixed part5pt | bare 60 min | bare bell | picks by quarter |
+|---|---|---|---|---|---|
+| IR_AS02 | 9,291 / 1,581 = 5.9 | 10,973 / 794 = 13.8 | 6,843 / 1,921 = 3.6 | 12,553 / 3,138 = 4.0 | struct2pt struct2pt cut5m_10pt cut5m_10pt part5pt part5pt part5pt tx_none tx_none part5pt vol1.25 |
+| IR_AS04 | 9,178 / 2,329 = 3.9 | 14,883 / 1,996 = 7.5 | 5,351 / 5,523 = 1.0 | 8,955 / 6,431 = 1.4 | pull_scratch_fix2m ts5m tx_none ts5m part5pt part5pt recov10pt_b2 part5pt part5pt spd10pt_30s spd10pt_30s |
+| IR_NP03 | 10,324 / 1,562 = 6.6 | 17,130 / 1,555 = 11.0 | 13,588 / 3,005 = 4.5 | 14,203 / 3,005 = 4.7 | part5pt chand1 step_f50_g0pt step_f50_g0pt step_f50_g0pt step_f50_g0pt bar2 part5pt part5pt step_f75_g0pt cancel3s |
+| IR_NP06 | 27,093 / 1,830 = 14.8 | 34,477 / 1,830 = 18.8 | 18,075 / 3,764 = 4.8 | 23,798 / 4,968 = 4.8 | part5pt part5pt part5pt part5pt part5pt part5pt part5pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f50_g0pt |
+| IR_NY01 | 16,509 / 2,182 = 7.6 | 18,132 / 2,182 = 8.3 | 12,597 / 4,145 = 3.0 | 13,402 / 4,145 = 3.2 | imb10s_0.3 part5pt part5pt part5pt part5pt step_f25_g0pt part5pt part5pt part5pt part5pt step_f75_g0pt |
+| IR_NY05 | 34,189 / 4,619 = 7.4 | 40,431 / 2,562 = 15.8 | 18,688 / 5,960 = 3.1 | 19,048 / 5,965 = 3.2 | part5pt part5pt step_f25_g0pt part5pt part5pt part5pt part5pt part5pt part5pt part5pt part5pt |
+| IR_NY06 | 30,873 / 1,815 = 17.0 | 30,873 / 1,815 = 17.0 | 18,908 / 4,307 = 4.4 | 15,683 / 4,712 = 3.3 | part5pt part5pt part5pt part5pt part5pt part5pt part5pt part5pt part5pt part5pt part5pt |
+| IR_NY07 | 13,654 / 2,553 = 5.3 | 23,843 / 1,642 = 14.5 | 17,103 / 3,005 = 5.7 | 17,568 / 3,259 = 5.4 | scr10_b0 scr10_b0 part5pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt part5pt scr60_b15 scr60_b15 |
+| IR_NY09 | 18,815 / 3,005 = 6.3 | 28,858 / 1,557 = 18.5 | 26,365 / 3,005 = 8.8 | 28,175 / 3,005 = 9.4 | step_f25_g0pt step_f25_g0pt scr10_b0 scr10_b0 tx90m tx90m tx90m tx90m step_f50_g0pt step_f50_g0pt cancel3s |
+| IR_NY10 | 28,893 / 2,809 = 10.3 | 39,550 / 2,809 = 14.1 | 26,250 / 7,072 = 3.7 | 25,790 / 7,072 = 3.6 | part5pt xs1.5_uw15 part5pt part5pt step_f50_g0pt step_f25_g0pt part5pt part5pt part5pt part5pt vol1.25 |
+
+**Walk-forward, trailing 12 months -> next quarter, singles + bare + bell, without PART (1 lot).** Test span 2024-04..2026-10 (11 quarters). Income / max DD (ratio):
+
+| book | walk-forward pick | fixed part5pt | bare 60 min | bare bell | picks by quarter |
+|---|---|---|---|---|---|
+| IR_AS02 | 6,531 / 2,851 = 2.3 | 10,973 / 794 = 13.8 | 6,843 / 1,921 = 3.6 | 12,553 / 3,138 = 4.0 | struct2pt struct2pt cut5m_10pt cut5m_10pt cut5m_10pt tx90m tx90m tx_none tx_none tx_none vol1.25 |
+| IR_AS04 | 2,791 / 4,766 = 0.6 | 14,883 / 1,996 = 7.5 | 5,351 / 5,523 = 1.0 | 8,955 / 6,431 = 1.4 | pull_scratch_fix2m ts5m tx_none ts5m step_f50_g5pt scr10_b2 recov10pt_b2 scr10_b2 cut15m_30pt spd10pt_30s spd10pt_30s |
+| IR_NP03 | 8,357 / 1,562 = 5.4 | 17,130 / 1,555 = 11.0 | 13,588 / 3,005 = 4.5 | 14,203 / 3,005 = 4.7 | xs1_uw5 chand1 step_f50_g0pt step_f50_g0pt step_f50_g0pt step_f50_g0pt bar2 step_f50_g0pt step_f50_g10pt step_f75_g0pt cancel3s |
+| IR_NP06 | 11,889 / 2,298 = 5.2 | 34,477 / 1,830 = 18.8 | 18,075 / 3,764 = 4.8 | 23,798 / 4,968 = 4.8 | xs1.5_uw15 xs1.5_uw15 xs1.5_uw15 step_f25_g10pt step_f25_g10pt step_f25_g10pt step_f25_g10pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f50_g0pt |
+| IR_NY01 | 10,808 / 4,145 = 2.6 | 18,132 / 2,182 = 8.3 | 12,597 / 4,145 = 3.0 | 13,402 / 4,145 = 3.2 | imb10s_0.3 tx90m cancel3s cancel5s cancel5s step_f25_g0pt tx_none tx_none tx_none ts15m step_f75_g0pt |
+| IR_NY05 | 5,452 / 8,233 = 0.7 | 40,431 / 2,562 = 15.8 | 18,688 / 5,960 = 3.1 | 19,048 / 5,965 = 3.2 | ts10m ts5m step_f25_g0pt tstep10m_25 tstep10m_25 tstep10m_25 vol1.5 scr30_b15 step_f50_g0pt step_f50_g0pt tstep15m_50 |
+| IR_NY06 | 8,923 / 5,728 = 1.6 | 30,873 / 1,815 = 17.0 | 18,908 / 4,307 = 4.4 | 15,683 / 4,712 = 3.3 | trend0.25 chand4 chand4 stop90 pull_scratch_fix30m step_f75_g20pt step_f75_g0pt step_f75_g0pt tstep10m_50 pull_mkt_p90 xs1.5_uw15 |
+| IR_NY07 | 8,314 / 3,005 = 2.8 | 23,843 / 1,642 = 14.5 | 17,103 / 3,005 = 5.7 | 17,568 / 3,259 = 5.4 | scr10_b0 scr10_b0 scr20_b0 step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt scr60_b15 scr60_b15 |
+| IR_NY09 | 18,815 / 3,005 = 6.3 | 28,858 / 1,557 = 18.5 | 26,365 / 3,005 = 8.8 | 28,175 / 3,005 = 9.4 | step_f25_g0pt step_f25_g0pt scr10_b0 scr10_b0 tx90m tx90m tx90m tx90m step_f50_g0pt step_f50_g0pt cancel3s |
+| IR_NY10 | 11,862 / 7,072 = 1.7 | 39,550 / 2,809 = 14.1 | 26,250 / 7,072 = 3.7 | 25,790 / 7,072 = 3.6 | xs1.5_uw15 xs1.5_uw15 recov20pt_b2 step_f50_g0pt step_f50_g0pt step_f25_g0pt tinst50 tx45m xs2_uw5 vol1.25 vol1.25 |
+
+## B5. How many trades each key touches (in-sample stacks, step by step)
+"changed" = trades present in both steps whose net differs by > 0.5 tick; "removed/added" = entries blocked or newly taken (entry-side keys, busy-time shifts); delta = change of income $; top-3 share = the three largest single-trade improvements as a share of the positive delta (high = the gain rests on a handful of trades); trades hit with a loss reduction >= $500 counted separately.
+
+| book | key (step) | changed | removed | added | delta income $ | top-3 share of delta | trades improved >= $500 | trades worsened >= $500 | worsened $ total |
+|---|---|---|---|---|---|---|---|---|---|
+| IR_NY09 | part5pt (1) | 13 | 0 | 0 | 3,942 | 75% | 3 | 0 | 0 |
+| IR_NY09 | trend0.5 (2) | 0 | 27 | 0 | -397 | n/a | 0 | 0 | 0 |
+| IR_NY09 | cut15m_75pt (3) | 1 | 0 | 0 | 75 | 100% | 0 | 0 | 0 |
+| IR_NY01 | part5pt (1) | 20 | 0 | 0 | 6,390 | 43% | 5 | 0 | 0 |
+| IR_NY01 | scr60_b2 (2) | 9 | 0 | 0 | 192 | 769% | 1 | 0 | 0 |
+| IR_NY01 | chand3 (3) | 22 | 0 | 0 | -4,102 | n/a | 0 | 3 | -1,985 |
+| IR_NY06 | part5pt (1) | 44 | 0 | 0 | 19,280 | 22% | 14 | 0 | 0 |
+| IR_NY06 | tstep10m_25 (2) | 28 | 0 | 6 | 56 | 3659% | 4 | 6 | -4,360 |
+| IR_NY10 | part5pt (1) | 46 | 0 | 0 | 19,220 | 23% | 16 | 0 | 0 |
+| IR_NY10 | tstep5m_25 (2) | 49 | 0 | 5 | -3,554 | n/a | 4 | 9 | -5,852 |
+| IR_NY10 | stop120 (3) | 31 | 0 | 1 | -1,585 | n/a | 0 | 3 | -2,630 |
+| IR_NY05 | part5pt (1) | 104 | 0 | 0 | 30,730 | 14% | 20 | 0 | 0 |
+| IR_NY05 | tstep10m_25 (2) | 45 | 0 | 10 | 869 | 289% | 7 | 9 | -5,320 |
+| IR_AS04 | part5pt (1) | 23 | 0 | 0 | 9,555 | 45% | 8 | 0 | 0 |
+| IR_AS04 | cut5m_20pt (2) | 14 | 0 | 3 | -145 | n/a | 3 | 1 | -508 |
+| IR_AS04 | imb10s_0.3 (3) | 34 | 0 | 5 | -2,289 | n/a | 2 | 0 | 0 |
+| IR_AS02 | sup0.4_3s (1) | 23 | 0 | 0 | -2,295 | n/a | 1 | 2 | -1,290 |
+| IR_AS02 | part5pt (2) | 27 | 0 | 0 | 3,320 | 53% | 1 | 0 | 0 |
+| IR_NP03 | part5pt (1) | 14 | 0 | 0 | 6,960 | 47% | 7 | 0 | 0 |
+| IR_NP03 | spd25pt_60s (2) | 15 | 0 | 0 | -4,185 | n/a | 2 | 5 | -3,065 |
+| IR_NP03 | step_f75_g10pt (3) | 27 | 0 | 0 | 197 | 857% | 3 | 0 | 0 |
+| IR_NP03 | pull_mkt_fix30m (4) | 12 | 0 | 0 | -1,338 | n/a | 1 | 0 | 0 |
+| IR_NP06 | part5pt (1) | 66 | 0 | 0 | 22,205 | 20% | 13 | 0 | 0 |
+| IR_NP06 | pull_scratch_fix15m (2) | 100 | 0 | 51 | -8,779 | n/a | 6 | 12 | -8,768 |
+| IR_NP06 | kmax2 (3) | 0 | 5 | 0 | 919 | 0% | 0 | 0 | 0 |
+| IR_NY07 | part5pt (1) | 23 | 0 | 0 | 8,388 | 51% | 6 | 0 | 0 |
+| IR_NY07 | cut5m_10pt (2) | 37 | 0 | 4 | -6,997 | n/a | 5 | 7 | -5,788 |
+| IR_NY07 | recov30pt_b7.5 (3) | 3 | 0 | 1 | 218 | 326% | 1 | 1 | -508 |
+
+## B6. Run-merged basis, and the priced half-lot exit (extra adverse ticks on the half-lot market exit; stack = the in-sample hold-to-bell stack of the record book)
+
+### IR_NY09 (record level, for comparison)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 605 | 32,752 | 3,005 | 10.9 | 17,325 | 15,427 | 4,735 | 1 (0.2) | 2.3 | -3,005 | -2,930 |
+| bell | 605 | 35,102 | 3,005 | 11.7 | 19,575 | 15,527 | 4,735 | 1 (0.2) | 2.0 | -3,005 | -2,930 |
+| part5pt_slip0 | 605 | 39,044 | 1,557 | 25.1 | 21,863 | 17,182 | 4,735 | 1 (0.2) | 2.1 | -1,557 | -1,482 |
+| part5pt_slip1 | 605 | 39,012 | 1,560 | 25.0 | 21,840 | 17,172 | 4,735 | 1 (0.2) | 2.1 | -1,560 | -1,485 |
+| part5pt_slip2 | 605 | 38,979 | 1,562 | 24.9 | 21,818 | 17,162 | 4,735 | 1 (0.2) | 2.1 | -1,562 | -1,487 |
+| part5pt_slip4 | 605 | 38,914 | 1,567 | 24.8 | 21,773 | 17,142 | 4,735 | 1 (0.2) | 2.1 | -1,567 | -1,492 |
+| part5pt_slip8 | 605 | 38,784 | 1,577 | 24.6 | 21,683 | 17,102 | 4,735 | 1 (0.2) | 2.1 | -1,577 | -1,502 |
+| part5pt_slip16 | 605 | 38,524 | 1,597 | 24.1 | 21,503 | 17,022 | 4,735 | 1 (0.2) | 2.1 | -1,597 | -1,522 |
+| stack_slip0 | 578 | 38,722 | 845 | 45.8 | 20,885 | 17,837 | 4,735 | 0 (0.0) | 2.1 | -845 | -845 |
+| stack_slip1 | 578 | 38,692 | 847 | 45.7 | 20,863 | 17,830 | 4,735 | 0 (0.0) | 2.1 | -847 | -847 |
+| stack_slip2 | 578 | 38,662 | 850 | 45.5 | 20,840 | 17,822 | 4,735 | 0 (0.0) | 2.1 | -850 | -850 |
+| stack_slip4 | 578 | 38,602 | 855 | 45.2 | 20,795 | 17,807 | 4,735 | 0 (0.0) | 2.1 | -855 | -855 |
+| stack_slip8 | 578 | 38,482 | 865 | 44.5 | 20,705 | 17,777 | 4,735 | 0 (0.0) | 2.1 | -865 | -865 |
+| stack_slip16 | 578 | 38,242 | 885 | 43.2 | 20,525 | 17,717 | 4,735 | 0 (0.0) | 2.1 | -885 | -885 |
+
+### IRR_NY09 (run-merged)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 611 | 35,398 | 3,005 | 11.8 | 16,994 | 18,403 | 4,961 | 1 (0.2) | 2.0 | -3,005 | -3,005 |
+| bell | 611 | 35,563 | 3,005 | 11.8 | 17,159 | 18,403 | 4,961 | 1 (0.2) | 2.0 | -3,005 | -3,005 |
+| part5pt_slip0 | 611 | 39,490 | 1,575 | 25.1 | 20,389 | 19,101 | 4,961 | 1 (0.2) | 2.1 | -1,575 | -1,575 |
+| part5pt_slip1 | 611 | 39,458 | 1,577 | 25.0 | 20,364 | 19,093 | 4,961 | 1 (0.2) | 2.1 | -1,577 | -1,577 |
+| part5pt_slip2 | 611 | 39,425 | 1,580 | 25.0 | 20,339 | 19,086 | 4,961 | 1 (0.2) | 2.1 | -1,580 | -1,580 |
+| part5pt_slip4 | 611 | 39,360 | 1,585 | 24.8 | 20,289 | 19,071 | 4,961 | 1 (0.2) | 2.1 | -1,585 | -1,585 |
+| part5pt_slip8 | 611 | 39,230 | 1,595 | 24.6 | 20,189 | 19,041 | 4,961 | 1 (0.2) | 2.1 | -1,595 | -1,595 |
+| part5pt_slip16 | 611 | 38,970 | 1,615 | 24.1 | 19,989 | 18,981 | 4,961 | 1 (0.2) | 2.1 | -1,615 | -1,615 |
+| stack_slip0 | 587 | 37,686 | 1,575 | 23.9 | 19,487 | 18,199 | 4,961 | 1 (0.2) | 2.2 | -1,575 | -1,575 |
+| stack_slip1 | 587 | 37,654 | 1,577 | 23.9 | 19,462 | 18,191 | 4,961 | 1 (0.2) | 2.2 | -1,577 | -1,577 |
+| stack_slip2 | 587 | 37,621 | 1,580 | 23.8 | 19,437 | 18,184 | 4,961 | 1 (0.2) | 2.2 | -1,580 | -1,580 |
+| stack_slip4 | 587 | 37,556 | 1,585 | 23.7 | 19,387 | 18,169 | 4,961 | 1 (0.2) | 2.2 | -1,585 | -1,585 |
+| stack_slip8 | 587 | 37,426 | 1,595 | 23.5 | 19,287 | 18,139 | 4,961 | 1 (0.2) | 2.2 | -1,595 | -1,595 |
+| stack_slip16 | 587 | 37,166 | 1,615 | 23.0 | 19,087 | 18,079 | 4,961 | 1 (0.2) | 2.2 | -1,615 | -1,615 |
+
+### IR_NY05 (record level, for comparison)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 975 | 22,576 | 5,960 | 3.8 | 3,914 | 18,662 | 11,230 | 4 (0.4) | 10.8 | -3,005 | -3,005 |
+| bell | 975 | 24,061 | 5,965 | 4.0 | 7,154 | 16,907 | 9,520 | 5 (0.5) | 10.6 | -3,005 | -3,005 |
+| part5pt_slip0 | 975 | 54,791 | 2,562 | 21.4 | 26,574 | 28,217 | 12,653 | 5 (0.5) | 11.1 | -1,872 | -1,757 |
+| part5pt_slip1 | 975 | 54,531 | 2,567 | 21.2 | 26,404 | 28,127 | 12,628 | 5 (0.5) | 11.1 | -1,875 | -1,760 |
+| part5pt_slip2 | 975 | 54,271 | 2,572 | 21.1 | 26,234 | 28,037 | 12,603 | 5 (0.5) | 11.1 | -1,877 | -1,762 |
+| part5pt_slip4 | 975 | 53,751 | 2,582 | 20.8 | 25,894 | 27,857 | 12,553 | 5 (0.5) | 11.1 | -1,882 | -1,767 |
+| part5pt_slip8 | 975 | 52,711 | 2,602 | 20.3 | 25,214 | 27,497 | 12,453 | 5 (0.5) | 11.1 | -1,892 | -1,777 |
+| part5pt_slip16 | 975 | 50,631 | 2,642 | 19.2 | 23,854 | 26,777 | 12,253 | 5 (0.5) | 11.1 | -1,912 | -1,797 |
+| stack_slip0 | 985 | 55,660 | 1,917 | 29.0 | 27,042 | 28,618 | 12,335 | 0 (0.0) | 11.9 | -1,497 | -1,382 |
+| stack_slip1 | 985 | 55,380 | 1,935 | 28.6 | 26,860 | 28,520 | 12,308 | 0 (0.0) | 11.9 | -1,500 | -1,385 |
+| stack_slip2 | 985 | 55,100 | 1,952 | 28.2 | 26,677 | 28,423 | 12,280 | 0 (0.0) | 11.9 | -1,502 | -1,387 |
+| stack_slip4 | 985 | 54,540 | 1,987 | 27.4 | 26,312 | 28,228 | 12,225 | 0 (0.0) | 11.9 | -1,507 | -1,392 |
+| stack_slip8 | 985 | 53,420 | 2,057 | 26.0 | 25,582 | 27,838 | 12,115 | 0 (0.0) | 11.9 | -1,517 | -1,402 |
+| stack_slip16 | 985 | 51,180 | 2,197 | 23.3 | 24,122 | 27,058 | 11,895 | 0 (0.0) | 11.9 | -1,537 | -1,422 |
+
+### IRC_NY05 (run-merged)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 978 | 17,726 | 9,346 | 1.9 | 628 | 17,098 | 10,681 | 4 (0.4) | 10.7 | -3,010 | -3,005 |
+| bell | 978 | 17,676 | 8,010 | 2.2 | 2,418 | 15,258 | 8,891 | 5 (0.5) | 10.5 | -3,010 | -3,010 |
+| part5pt_slip0 | 978 | 51,644 | 3,251 | 15.9 | 24,196 | 27,448 | 12,396 | 5 (0.5) | 11.1 | -1,857 | -1,742 |
+| part5pt_slip1 | 978 | 51,381 | 3,258 | 15.8 | 24,026 | 27,356 | 12,371 | 5 (0.5) | 11.1 | -1,860 | -1,745 |
+| part5pt_slip2 | 978 | 51,119 | 3,266 | 15.7 | 23,856 | 27,263 | 12,346 | 5 (0.5) | 11.1 | -1,862 | -1,747 |
+| part5pt_slip4 | 978 | 50,594 | 3,281 | 15.4 | 23,516 | 27,078 | 12,296 | 5 (0.5) | 11.1 | -1,867 | -1,752 |
+| part5pt_slip8 | 978 | 49,544 | 3,311 | 15.0 | 22,836 | 26,708 | 12,196 | 5 (0.5) | 11.1 | -1,877 | -1,762 |
+| part5pt_slip16 | 978 | 47,444 | 3,371 | 14.1 | 21,476 | 25,968 | 11,996 | 5 (0.5) | 11.1 | -1,897 | -1,782 |
+| stack_slip0 | 988 | 53,191 | 1,852 | 28.7 | 25,969 | 27,221 | 12,063 | 0 (0.0) | 12.0 | -1,480 | -1,365 |
+| stack_slip1 | 988 | 52,906 | 1,870 | 28.3 | 25,787 | 27,119 | 12,036 | 0 (0.0) | 12.0 | -1,482 | -1,367 |
+| stack_slip2 | 988 | 52,621 | 1,887 | 27.9 | 25,604 | 27,016 | 12,008 | 0 (0.0) | 12.0 | -1,485 | -1,370 |
+| stack_slip4 | 988 | 52,051 | 1,922 | 27.1 | 25,239 | 26,811 | 11,953 | 0 (0.0) | 12.0 | -1,490 | -1,375 |
+| stack_slip8 | 988 | 50,911 | 1,992 | 25.6 | 24,509 | 26,401 | 11,843 | 0 (0.0) | 12.0 | -1,500 | -1,385 |
+| stack_slip16 | 988 | 48,631 | 2,132 | 22.8 | 23,049 | 25,581 | 11,623 | 0 (0.0) | 12.0 | -1,520 | -1,405 |
+
+### IR_NY06 (record level, for comparison)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 884 | 21,691 | 4,307 | 5.0 | 10,265 | 11,427 | 3,502 | 3 (0.3) | 5.3 | -3,005 | -2,930 |
+| bell | 882 | 18,311 | 4,712 | 3.9 | 8,370 | 9,942 | 2,687 | 5 (0.6) | 5.2 | -3,005 | -3,005 |
+| part5pt_slip0 | 882 | 37,591 | 2,017 | 18.6 | 20,150 | 17,442 | 4,647 | 5 (0.6) | 5.2 | -1,655 | -1,655 |
+| part5pt_slip1 | 882 | 37,476 | 2,022 | 18.5 | 20,082 | 17,394 | 4,634 | 5 (0.6) | 5.2 | -1,657 | -1,657 |
+| part5pt_slip2 | 882 | 37,361 | 2,027 | 18.4 | 20,015 | 17,347 | 4,622 | 5 (0.6) | 5.2 | -1,660 | -1,660 |
+| part5pt_slip4 | 882 | 37,131 | 2,037 | 18.2 | 19,880 | 17,252 | 4,597 | 5 (0.6) | 5.2 | -1,665 | -1,665 |
+| part5pt_slip8 | 882 | 36,671 | 2,057 | 17.8 | 19,610 | 17,062 | 4,547 | 5 (0.6) | 5.2 | -1,675 | -1,675 |
+| part5pt_slip16 | 882 | 35,751 | 2,097 | 17.0 | 19,070 | 16,682 | 4,447 | 5 (0.6) | 5.2 | -1,695 | -1,695 |
+| stack_slip0 | 888 | 37,647 | 1,407 | 26.8 | 19,058 | 18,589 | 5,567 | 0 (0.0) | 6.1 | -1,225 | -1,117 |
+| stack_slip1 | 888 | 37,512 | 1,412 | 26.6 | 18,975 | 18,537 | 5,554 | 0 (0.0) | 6.1 | -1,227 | -1,120 |
+| stack_slip2 | 888 | 37,377 | 1,417 | 26.4 | 18,893 | 18,484 | 5,542 | 0 (0.0) | 6.1 | -1,230 | -1,122 |
+| stack_slip4 | 888 | 37,107 | 1,427 | 26.0 | 18,728 | 18,379 | 5,517 | 0 (0.0) | 6.1 | -1,235 | -1,127 |
+| stack_slip8 | 888 | 36,567 | 1,447 | 25.3 | 18,398 | 18,169 | 5,467 | 0 (0.0) | 6.1 | -1,245 | -1,137 |
+| stack_slip16 | 888 | 35,487 | 1,487 | 23.9 | 17,738 | 17,749 | 5,367 | 0 (0.0) | 6.1 | -1,265 | -1,157 |
+
+### IRC_NY06 (run-merged)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 849 | 11,876 | 7,391 | 1.6 | 5,058 | 6,818 | 3,252 | 4 (0.5) | 6.1 | -3,005 | -3,005 |
+| bell | 849 | 14,021 | 7,391 | 1.9 | 7,858 | 6,163 | 3,252 | 5 (0.6) | 5.8 | -3,005 | -3,005 |
+| part5pt_slip0 | 849 | 34,083 | 3,201 | 10.6 | 19,033 | 15,051 | 5,267 | 5 (0.6) | 5.8 | -1,577 | -1,577 |
+| part5pt_slip1 | 849 | 33,961 | 3,213 | 10.6 | 18,953 | 15,008 | 5,259 | 5 (0.6) | 5.8 | -1,580 | -1,580 |
+| part5pt_slip2 | 849 | 33,838 | 3,226 | 10.5 | 18,873 | 14,966 | 5,252 | 5 (0.6) | 5.8 | -1,582 | -1,582 |
+| part5pt_slip4 | 849 | 33,593 | 3,251 | 10.3 | 18,713 | 14,881 | 5,237 | 5 (0.6) | 5.8 | -1,587 | -1,587 |
+| part5pt_slip8 | 849 | 33,103 | 3,301 | 10.0 | 18,393 | 14,711 | 5,207 | 5 (0.6) | 5.8 | -1,597 | -1,597 |
+| part5pt_slip16 | 849 | 32,123 | 3,401 | 9.4 | 17,753 | 14,371 | 5,147 | 5 (0.6) | 5.8 | -1,617 | -1,617 |
+| stack_slip0 | 850 | 26,208 | 3,966 | 6.6 | 14,553 | 11,656 | 3,732 | 1 (0.1) | 7.1 | -1,577 | -1,577 |
+| stack_slip1 | 850 | 26,058 | 3,981 | 6.5 | 14,458 | 11,601 | 3,722 | 1 (0.1) | 7.1 | -1,580 | -1,580 |
+| stack_slip2 | 850 | 25,908 | 3,996 | 6.5 | 14,363 | 11,546 | 3,712 | 1 (0.1) | 7.1 | -1,582 | -1,582 |
+| stack_slip4 | 850 | 25,608 | 4,026 | 6.4 | 14,173 | 11,436 | 3,692 | 1 (0.1) | 7.1 | -1,587 | -1,587 |
+| stack_slip8 | 850 | 25,008 | 4,086 | 6.1 | 13,793 | 11,216 | 3,652 | 1 (0.1) | 7.1 | -1,597 | -1,597 |
+| stack_slip16 | 850 | 23,808 | 4,206 | 5.7 | 13,033 | 10,776 | 3,572 | 1 (0.1) | 7.1 | -1,617 | -1,617 |
+
+### IR_AS02 (record level, for comparison)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 333 | 7,793 | 1,921 | 4.1 | 526 | 7,267 | 3,313 | 0 (0.0) | 12.0 | -1,160 | -1,160 |
+| bell | 333 | 14,388 | 3,138 | 4.6 | 2,096 | 12,292 | 4,843 | 0 (0.0) | 5.7 | -2,020 | -2,020 |
+| part5pt_slip0 | 333 | 17,853 | 1,363 | 13.1 | 4,789 | 13,064 | 5,203 | 0 (0.0) | 5.7 | -1,070 | -1,070 |
+| part5pt_slip1 | 333 | 17,808 | 1,370 | 13.0 | 4,756 | 13,052 | 5,198 | 0 (0.0) | 5.7 | -1,072 | -1,072 |
+| part5pt_slip2 | 333 | 17,763 | 1,378 | 12.9 | 4,724 | 13,039 | 5,193 | 0 (0.0) | 5.7 | -1,075 | -1,075 |
+| part5pt_slip4 | 333 | 17,673 | 1,393 | 12.7 | 4,659 | 13,014 | 5,183 | 0 (0.0) | 5.7 | -1,080 | -1,080 |
+| part5pt_slip8 | 333 | 17,493 | 1,423 | 12.3 | 4,529 | 12,964 | 5,163 | 0 (0.0) | 5.7 | -1,090 | -1,090 |
+| part5pt_slip16 | 333 | 17,133 | 1,483 | 11.6 | 4,269 | 12,864 | 5,123 | 0 (0.0) | 5.7 | -1,110 | -1,110 |
+| stack_slip0 | 333 | 15,413 | 1,104 | 14.0 | 4,309 | 11,104 | 4,160 | 0 (0.0) | 10.2 | -1,070 | -1,070 |
+| stack_slip1 | 333 | 15,341 | 1,109 | 13.8 | 4,266 | 11,074 | 4,148 | 0 (0.0) | 10.2 | -1,072 | -1,072 |
+| stack_slip2 | 333 | 15,268 | 1,114 | 13.7 | 4,224 | 11,044 | 4,135 | 0 (0.0) | 10.2 | -1,075 | -1,075 |
+| stack_slip4 | 333 | 15,123 | 1,124 | 13.5 | 4,139 | 10,984 | 4,110 | 0 (0.0) | 10.2 | -1,080 | -1,080 |
+| stack_slip8 | 333 | 14,833 | 1,144 | 13.0 | 3,969 | 10,864 | 4,060 | 0 (0.0) | 10.2 | -1,090 | -1,090 |
+| stack_slip16 | 333 | 14,253 | 1,184 | 12.0 | 3,629 | 10,624 | 3,960 | 0 (0.0) | 10.2 | -1,110 | -1,110 |
+
+### IRC_AS02 (run-merged)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 269 | 2,838 | 3,518 | 0.8 | 3,335 | -497 | -584 | 1 (0.4) | 9.7 | -3,005 | -2,930 |
+| bell | 268 | 10,753 | 3,464 | 3.1 | 4,975 | 5,778 | 4,631 | 2 (0.7) | 4.1 | -3,015 | -2,940 |
+| part5pt_slip0 | 268 | 14,373 | 1,717 | 8.4 | 5,522 | 8,851 | 4,673 | 2 (0.7) | 4.1 | -1,607 | -1,532 |
+| part5pt_slip1 | 268 | 14,345 | 1,722 | 8.3 | 5,510 | 8,836 | 4,668 | 2 (0.7) | 4.1 | -1,610 | -1,535 |
+| part5pt_slip2 | 268 | 14,318 | 1,727 | 8.3 | 5,497 | 8,821 | 4,663 | 2 (0.7) | 4.1 | -1,612 | -1,537 |
+| part5pt_slip4 | 268 | 14,263 | 1,737 | 8.2 | 5,472 | 8,791 | 4,653 | 2 (0.7) | 4.1 | -1,617 | -1,542 |
+| part5pt_slip8 | 268 | 14,153 | 1,757 | 8.1 | 5,422 | 8,731 | 4,633 | 2 (0.7) | 4.1 | -1,627 | -1,552 |
+| part5pt_slip16 | 268 | 13,933 | 1,797 | 7.8 | 5,322 | 8,611 | 4,593 | 2 (0.7) | 4.1 | -1,647 | -1,572 |
+| stack_slip0 | 269 | 12,986 | 1,717 | 7.6 | 4,145 | 8,841 | 4,128 | 1 (0.4) | 8.2 | -1,607 | -1,532 |
+| stack_slip1 | 269 | 12,936 | 1,722 | 7.5 | 4,120 | 8,816 | 4,121 | 1 (0.4) | 8.2 | -1,610 | -1,535 |
+| stack_slip2 | 269 | 12,886 | 1,727 | 7.5 | 4,095 | 8,791 | 4,113 | 1 (0.4) | 8.2 | -1,612 | -1,537 |
+| stack_slip4 | 269 | 12,786 | 1,737 | 7.4 | 4,045 | 8,741 | 4,098 | 1 (0.4) | 8.2 | -1,617 | -1,542 |
+| stack_slip8 | 269 | 12,586 | 1,757 | 7.2 | 3,945 | 8,641 | 4,068 | 1 (0.4) | 8.2 | -1,627 | -1,552 |
+| stack_slip16 | 269 | 12,186 | 1,797 | 6.8 | 3,745 | 8,441 | 4,008 | 1 (0.4) | 8.2 | -1,647 | -1,572 |
+
+
+Compact view (rows: bare / bell / part5pt at +0, +4 (1 pt), +8 (2 pt), +16 (4 pt) ticks / in-sample stack at +0 and +16):
+
+#### IR_NY09 (record level, for comparison)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 605 | 32,752 | 3,005 | 10.9 | 17,325 | 15,427 | 4,735 | 1 (0.2) | 2.3 | -3,005 | -2,930 |
+| bell | 605 | 35,102 | 3,005 | 11.7 | 19,575 | 15,527 | 4,735 | 1 (0.2) | 2.0 | -3,005 | -2,930 |
+| part5pt_slip0 | 605 | 39,044 | 1,557 | 25.1 | 21,863 | 17,182 | 4,735 | 1 (0.2) | 2.1 | -1,557 | -1,482 |
+| part5pt_slip4 | 605 | 38,914 | 1,567 | 24.8 | 21,773 | 17,142 | 4,735 | 1 (0.2) | 2.1 | -1,567 | -1,492 |
+| part5pt_slip8 | 605 | 38,784 | 1,577 | 24.6 | 21,683 | 17,102 | 4,735 | 1 (0.2) | 2.1 | -1,577 | -1,502 |
+| part5pt_slip16 | 605 | 38,524 | 1,597 | 24.1 | 21,503 | 17,022 | 4,735 | 1 (0.2) | 2.1 | -1,597 | -1,522 |
+| stack_slip0 | 578 | 38,722 | 845 | 45.8 | 20,885 | 17,837 | 4,735 | 0 (0.0) | 2.1 | -845 | -845 |
+| stack_slip16 | 578 | 38,242 | 885 | 43.2 | 20,525 | 17,717 | 4,735 | 0 (0.0) | 2.1 | -885 | -885 |
+
+#### IRR_NY09 (run-merged)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 611 | 35,398 | 3,005 | 11.8 | 16,994 | 18,403 | 4,961 | 1 (0.2) | 2.0 | -3,005 | -3,005 |
+| bell | 611 | 35,563 | 3,005 | 11.8 | 17,159 | 18,403 | 4,961 | 1 (0.2) | 2.0 | -3,005 | -3,005 |
+| part5pt_slip0 | 611 | 39,490 | 1,575 | 25.1 | 20,389 | 19,101 | 4,961 | 1 (0.2) | 2.1 | -1,575 | -1,575 |
+| part5pt_slip4 | 611 | 39,360 | 1,585 | 24.8 | 20,289 | 19,071 | 4,961 | 1 (0.2) | 2.1 | -1,585 | -1,585 |
+| part5pt_slip8 | 611 | 39,230 | 1,595 | 24.6 | 20,189 | 19,041 | 4,961 | 1 (0.2) | 2.1 | -1,595 | -1,595 |
+| part5pt_slip16 | 611 | 38,970 | 1,615 | 24.1 | 19,989 | 18,981 | 4,961 | 1 (0.2) | 2.1 | -1,615 | -1,615 |
+| stack_slip0 | 587 | 37,686 | 1,575 | 23.9 | 19,487 | 18,199 | 4,961 | 1 (0.2) | 2.2 | -1,575 | -1,575 |
+| stack_slip16 | 587 | 37,166 | 1,615 | 23.0 | 19,087 | 18,079 | 4,961 | 1 (0.2) | 2.2 | -1,615 | -1,615 |
+
+#### IR_NY05 (record level, for comparison)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 975 | 22,576 | 5,960 | 3.8 | 3,914 | 18,662 | 11,230 | 4 (0.4) | 10.8 | -3,005 | -3,005 |
+| bell | 975 | 24,061 | 5,965 | 4.0 | 7,154 | 16,907 | 9,520 | 5 (0.5) | 10.6 | -3,005 | -3,005 |
+| part5pt_slip0 | 975 | 54,791 | 2,562 | 21.4 | 26,574 | 28,217 | 12,653 | 5 (0.5) | 11.1 | -1,872 | -1,757 |
+| part5pt_slip4 | 975 | 53,751 | 2,582 | 20.8 | 25,894 | 27,857 | 12,553 | 5 (0.5) | 11.1 | -1,882 | -1,767 |
+| part5pt_slip8 | 975 | 52,711 | 2,602 | 20.3 | 25,214 | 27,497 | 12,453 | 5 (0.5) | 11.1 | -1,892 | -1,777 |
+| part5pt_slip16 | 975 | 50,631 | 2,642 | 19.2 | 23,854 | 26,777 | 12,253 | 5 (0.5) | 11.1 | -1,912 | -1,797 |
+| stack_slip0 | 985 | 55,660 | 1,917 | 29.0 | 27,042 | 28,618 | 12,335 | 0 (0.0) | 11.9 | -1,497 | -1,382 |
+| stack_slip16 | 985 | 51,180 | 2,197 | 23.3 | 24,122 | 27,058 | 11,895 | 0 (0.0) | 11.9 | -1,537 | -1,422 |
+
+#### IRC_NY05 (run-merged)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 978 | 17,726 | 9,346 | 1.9 | 628 | 17,098 | 10,681 | 4 (0.4) | 10.7 | -3,010 | -3,005 |
+| bell | 978 | 17,676 | 8,010 | 2.2 | 2,418 | 15,258 | 8,891 | 5 (0.5) | 10.5 | -3,010 | -3,010 |
+| part5pt_slip0 | 978 | 51,644 | 3,251 | 15.9 | 24,196 | 27,448 | 12,396 | 5 (0.5) | 11.1 | -1,857 | -1,742 |
+| part5pt_slip4 | 978 | 50,594 | 3,281 | 15.4 | 23,516 | 27,078 | 12,296 | 5 (0.5) | 11.1 | -1,867 | -1,752 |
+| part5pt_slip8 | 978 | 49,544 | 3,311 | 15.0 | 22,836 | 26,708 | 12,196 | 5 (0.5) | 11.1 | -1,877 | -1,762 |
+| part5pt_slip16 | 978 | 47,444 | 3,371 | 14.1 | 21,476 | 25,968 | 11,996 | 5 (0.5) | 11.1 | -1,897 | -1,782 |
+| stack_slip0 | 988 | 53,191 | 1,852 | 28.7 | 25,969 | 27,221 | 12,063 | 0 (0.0) | 12.0 | -1,480 | -1,365 |
+| stack_slip16 | 988 | 48,631 | 2,132 | 22.8 | 23,049 | 25,581 | 11,623 | 0 (0.0) | 12.0 | -1,520 | -1,405 |
+
+#### IR_NY06 (record level, for comparison)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 884 | 21,691 | 4,307 | 5.0 | 10,265 | 11,427 | 3,502 | 3 (0.3) | 5.3 | -3,005 | -2,930 |
+| bell | 882 | 18,311 | 4,712 | 3.9 | 8,370 | 9,942 | 2,687 | 5 (0.6) | 5.2 | -3,005 | -3,005 |
+| part5pt_slip0 | 882 | 37,591 | 2,017 | 18.6 | 20,150 | 17,442 | 4,647 | 5 (0.6) | 5.2 | -1,655 | -1,655 |
+| part5pt_slip4 | 882 | 37,131 | 2,037 | 18.2 | 19,880 | 17,252 | 4,597 | 5 (0.6) | 5.2 | -1,665 | -1,665 |
+| part5pt_slip8 | 882 | 36,671 | 2,057 | 17.8 | 19,610 | 17,062 | 4,547 | 5 (0.6) | 5.2 | -1,675 | -1,675 |
+| part5pt_slip16 | 882 | 35,751 | 2,097 | 17.0 | 19,070 | 16,682 | 4,447 | 5 (0.6) | 5.2 | -1,695 | -1,695 |
+| stack_slip0 | 888 | 37,647 | 1,407 | 26.8 | 19,058 | 18,589 | 5,567 | 0 (0.0) | 6.1 | -1,225 | -1,117 |
+| stack_slip16 | 888 | 35,487 | 1,487 | 23.9 | 17,738 | 17,749 | 5,367 | 0 (0.0) | 6.1 | -1,265 | -1,157 |
+
+#### IRC_NY06 (run-merged)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 849 | 11,876 | 7,391 | 1.6 | 5,058 | 6,818 | 3,252 | 4 (0.5) | 6.1 | -3,005 | -3,005 |
+| bell | 849 | 14,021 | 7,391 | 1.9 | 7,858 | 6,163 | 3,252 | 5 (0.6) | 5.8 | -3,005 | -3,005 |
+| part5pt_slip0 | 849 | 34,083 | 3,201 | 10.6 | 19,033 | 15,051 | 5,267 | 5 (0.6) | 5.8 | -1,577 | -1,577 |
+| part5pt_slip4 | 849 | 33,593 | 3,251 | 10.3 | 18,713 | 14,881 | 5,237 | 5 (0.6) | 5.8 | -1,587 | -1,587 |
+| part5pt_slip8 | 849 | 33,103 | 3,301 | 10.0 | 18,393 | 14,711 | 5,207 | 5 (0.6) | 5.8 | -1,597 | -1,597 |
+| part5pt_slip16 | 849 | 32,123 | 3,401 | 9.4 | 17,753 | 14,371 | 5,147 | 5 (0.6) | 5.8 | -1,617 | -1,617 |
+| stack_slip0 | 850 | 26,208 | 3,966 | 6.6 | 14,553 | 11,656 | 3,732 | 1 (0.1) | 7.1 | -1,577 | -1,577 |
+| stack_slip16 | 850 | 23,808 | 4,206 | 5.7 | 13,033 | 10,776 | 3,572 | 1 (0.1) | 7.1 | -1,617 | -1,617 |
+
+#### IR_AS02 (record level, for comparison)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 333 | 7,793 | 1,921 | 4.1 | 526 | 7,267 | 3,313 | 0 (0.0) | 12.0 | -1,160 | -1,160 |
+| bell | 333 | 14,388 | 3,138 | 4.6 | 2,096 | 12,292 | 4,843 | 0 (0.0) | 5.7 | -2,020 | -2,020 |
+| part5pt_slip0 | 333 | 17,853 | 1,363 | 13.1 | 4,789 | 13,064 | 5,203 | 0 (0.0) | 5.7 | -1,070 | -1,070 |
+| part5pt_slip4 | 333 | 17,673 | 1,393 | 12.7 | 4,659 | 13,014 | 5,183 | 0 (0.0) | 5.7 | -1,080 | -1,080 |
+| part5pt_slip8 | 333 | 17,493 | 1,423 | 12.3 | 4,529 | 12,964 | 5,163 | 0 (0.0) | 5.7 | -1,090 | -1,090 |
+| part5pt_slip16 | 333 | 17,133 | 1,483 | 11.6 | 4,269 | 12,864 | 5,123 | 0 (0.0) | 5.7 | -1,110 | -1,110 |
+| stack_slip0 | 333 | 15,413 | 1,104 | 14.0 | 4,309 | 11,104 | 4,160 | 0 (0.0) | 10.2 | -1,070 | -1,070 |
+| stack_slip16 | 333 | 14,253 | 1,184 | 12.0 | 3,629 | 10,624 | 3,960 | 0 (0.0) | 10.2 | -1,110 | -1,110 |
+
+#### IRC_AS02 (run-merged)
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 269 | 2,838 | 3,518 | 0.8 | 3,335 | -497 | -584 | 1 (0.4) | 9.7 | -3,005 | -2,930 |
+| bell | 268 | 10,753 | 3,464 | 3.1 | 4,975 | 5,778 | 4,631 | 2 (0.7) | 4.1 | -3,015 | -2,940 |
+| part5pt_slip0 | 268 | 14,373 | 1,717 | 8.4 | 5,522 | 8,851 | 4,673 | 2 (0.7) | 4.1 | -1,607 | -1,532 |
+| part5pt_slip4 | 268 | 14,263 | 1,737 | 8.2 | 5,472 | 8,791 | 4,653 | 2 (0.7) | 4.1 | -1,617 | -1,542 |
+| part5pt_slip8 | 268 | 14,153 | 1,757 | 8.1 | 5,422 | 8,731 | 4,633 | 2 (0.7) | 4.1 | -1,627 | -1,552 |
+| part5pt_slip16 | 268 | 13,933 | 1,797 | 7.8 | 5,322 | 8,611 | 4,593 | 2 (0.7) | 4.1 | -1,647 | -1,572 |
+| stack_slip0 | 269 | 12,986 | 1,717 | 7.6 | 4,145 | 8,841 | 4,128 | 1 (0.4) | 8.2 | -1,607 | -1,532 |
+| stack_slip16 | 269 | 12,186 | 1,797 | 6.8 | 3,745 | 8,441 | 4,008 | 1 (0.4) | 8.2 | -1,647 | -1,572 |
+
+
+## B7. Delay of the managed market exits (engine LAT_FILL is 1.0 s; base rows 150 ms)
+
+### IR_NY09
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 605 | 39,044 | 1,557 | 25.1 | 21,863 | 17,182 | 4,735 | 1 (0.2) | 2.1 | -1,557 | -1,482 |
+| stack_mxd150 | 578 | 38,722 | 845 | 45.8 | 20,885 | 17,837 | 4,735 | 0 (0.0) | 2.1 | -845 | -845 |
+| part_mxd500 | 605 | 39,042 | 1,565 | 24.9 | 21,870 | 17,172 | 4,735 | 1 (0.2) | 2.1 | -1,565 | -1,490 |
+| stack_mxd500 | 578 | 38,727 | 845 | 45.8 | 20,893 | 17,835 | 4,735 | 0 (0.0) | 2.1 | -845 | -845 |
+| part_mxd1000 | 605 | 39,049 | 1,567 | 24.9 | 21,875 | 17,174 | 4,735 | 1 (0.2) | 2.1 | -1,567 | -1,492 |
+| stack_mxd1000 | 578 | 38,737 | 845 | 45.9 | 20,898 | 17,840 | 4,735 | 0 (0.0) | 2.1 | -845 | -845 |
+| part_mxd2000 | 605 | 39,069 | 1,562 | 25.0 | 21,895 | 17,174 | 4,735 | 1 (0.2) | 2.1 | -1,562 | -1,487 |
+| stack_mxd2000 | 578 | 38,750 | 847 | 45.7 | 20,915 | 17,835 | 4,735 | 0 (0.0) | 2.1 | -847 | -847 |
+
+### IRR_NY09
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 611 | 39,490 | 1,575 | 25.1 | 20,389 | 19,101 | 4,961 | 1 (0.2) | 2.1 | -1,575 | -1,575 |
+| stack_mxd150 | 587 | 37,686 | 1,575 | 23.9 | 19,487 | 18,199 | 4,961 | 1 (0.2) | 2.2 | -1,575 | -1,575 |
+| part_mxd500 | 611 | 39,448 | 1,595 | 24.7 | 20,369 | 19,078 | 4,961 | 1 (0.2) | 2.1 | -1,595 | -1,595 |
+| stack_mxd500 | 587 | 37,644 | 1,595 | 23.6 | 19,467 | 18,176 | 4,961 | 1 (0.2) | 2.2 | -1,595 | -1,595 |
+| part_mxd1000 | 611 | 39,445 | 1,592 | 24.8 | 20,374 | 19,071 | 4,961 | 1 (0.2) | 2.1 | -1,592 | -1,592 |
+| stack_mxd1000 | 587 | 37,641 | 1,592 | 23.6 | 19,472 | 18,169 | 4,961 | 1 (0.2) | 2.2 | -1,592 | -1,592 |
+| part_mxd2000 | 611 | 39,450 | 1,627 | 24.2 | 20,364 | 19,086 | 4,961 | 1 (0.2) | 2.1 | -1,627 | -1,627 |
+| stack_mxd2000 | 587 | 37,646 | 1,627 | 23.1 | 19,462 | 18,184 | 4,961 | 1 (0.2) | 2.2 | -1,627 | -1,627 |
+
+### IR_NY05
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 975 | 54,791 | 2,562 | 21.4 | 26,574 | 28,217 | 12,653 | 5 (0.5) | 11.1 | -1,872 | -1,757 |
+| stack_mxd150 | 985 | 55,660 | 1,917 | 29.0 | 27,042 | 28,618 | 12,335 | 0 (0.0) | 11.9 | -1,497 | -1,382 |
+| part_mxd500 | 975 | 54,854 | 2,544 | 21.6 | 26,584 | 28,270 | 12,638 | 5 (0.5) | 11.1 | -1,855 | -1,740 |
+| stack_mxd500 | 985 | 55,630 | 1,930 | 28.8 | 27,002 | 28,628 | 12,308 | 0 (0.0) | 11.9 | -1,480 | -1,365 |
+| part_mxd1000 | 975 | 54,731 | 2,509 | 21.8 | 26,639 | 28,092 | 12,490 | 5 (0.5) | 11.1 | -1,835 | -1,720 |
+| stack_mxd1000 | 985 | 55,493 | 1,942 | 28.6 | 27,005 | 28,488 | 12,168 | 0 (0.0) | 11.9 | -1,460 | -1,345 |
+| part_mxd2000 | 975 | 54,586 | 2,544 | 21.5 | 26,529 | 28,057 | 12,560 | 5 (0.5) | 11.1 | -1,825 | -1,710 |
+| stack_mxd2000 | 985 | 55,360 | 1,940 | 28.5 | 26,877 | 28,483 | 12,260 | 0 (0.0) | 11.9 | -1,450 | -1,335 |
+
+### IRC_NY05
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 978 | 51,644 | 3,251 | 15.9 | 24,196 | 27,448 | 12,396 | 5 (0.5) | 11.1 | -1,857 | -1,742 |
+| stack_mxd150 | 988 | 53,191 | 1,852 | 28.7 | 25,969 | 27,221 | 12,063 | 0 (0.0) | 12.0 | -1,480 | -1,365 |
+| part_mxd500 | 978 | 51,611 | 3,223 | 16.0 | 24,156 | 27,456 | 12,358 | 5 (0.5) | 11.1 | -1,840 | -1,725 |
+| stack_mxd500 | 988 | 53,131 | 1,827 | 29.1 | 25,877 | 27,254 | 12,013 | 0 (0.0) | 12.0 | -1,462 | -1,347 |
+| part_mxd1000 | 978 | 51,534 | 3,198 | 16.1 | 24,211 | 27,323 | 12,253 | 5 (0.5) | 11.1 | -1,820 | -1,705 |
+| stack_mxd1000 | 988 | 53,071 | 1,850 | 28.7 | 25,904 | 27,166 | 11,916 | 0 (0.0) | 12.0 | -1,442 | -1,327 |
+| part_mxd2000 | 978 | 51,451 | 3,231 | 15.9 | 24,138 | 27,313 | 12,301 | 5 (0.5) | 11.1 | -1,810 | -1,695 |
+| stack_mxd2000 | 988 | 52,998 | 1,852 | 28.6 | 25,827 | 27,171 | 11,986 | 0 (0.0) | 12.0 | -1,432 | -1,317 |
+
+### IR_NY06
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 882 | 37,591 | 2,017 | 18.6 | 20,150 | 17,442 | 4,647 | 5 (0.6) | 5.2 | -1,655 | -1,655 |
+| stack_mxd150 | 888 | 37,647 | 1,407 | 26.8 | 19,058 | 18,589 | 5,567 | 0 (0.0) | 6.1 | -1,225 | -1,117 |
+| part_mxd500 | 882 | 37,461 | 2,030 | 18.5 | 20,082 | 17,379 | 4,624 | 5 (0.6) | 5.2 | -1,645 | -1,645 |
+| stack_mxd500 | 888 | 37,512 | 1,415 | 26.5 | 18,985 | 18,527 | 5,544 | 0 (0.0) | 6.1 | -1,237 | -1,142 |
+| part_mxd1000 | 882 | 37,329 | 2,017 | 18.5 | 20,082 | 17,247 | 4,504 | 5 (0.6) | 5.2 | -1,730 | -1,730 |
+| stack_mxd1000 | 888 | 37,370 | 1,402 | 26.7 | 18,965 | 18,404 | 5,434 | 0 (0.0) | 6.1 | -1,252 | -1,147 |
+| part_mxd2000 | 882 | 37,296 | 2,022 | 18.4 | 20,030 | 17,267 | 4,514 | 5 (0.6) | 5.2 | -1,765 | -1,765 |
+| stack_mxd2000 | 888 | 37,450 | 1,405 | 26.7 | 19,028 | 18,422 | 5,444 | 0 (0.0) | 6.1 | -1,245 | -1,140 |
+
+### IRC_NY06
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 849 | 34,083 | 3,201 | 10.6 | 19,033 | 15,051 | 5,267 | 5 (0.6) | 5.8 | -1,577 | -1,577 |
+| stack_mxd150 | 850 | 26,208 | 3,966 | 6.6 | 14,553 | 11,656 | 3,732 | 1 (0.1) | 7.1 | -1,577 | -1,577 |
+| part_mxd500 | 849 | 33,986 | 3,231 | 10.5 | 18,958 | 15,028 | 5,272 | 5 (0.6) | 5.8 | -1,587 | -1,587 |
+| stack_mxd500 | 850 | 26,101 | 3,988 | 6.5 | 14,473 | 11,628 | 3,737 | 1 (0.1) | 7.1 | -1,587 | -1,587 |
+| part_mxd1000 | 849 | 33,973 | 3,268 | 10.4 | 18,958 | 15,016 | 5,249 | 5 (0.6) | 5.8 | -1,592 | -1,592 |
+| stack_mxd1000 | 850 | 26,033 | 3,998 | 6.5 | 14,410 | 11,623 | 3,737 | 1 (0.1) | 7.1 | -1,590 | -1,590 |
+| part_mxd2000 | 849 | 33,921 | 3,301 | 10.3 | 18,975 | 14,946 | 5,257 | 5 (0.6) | 5.8 | -1,615 | -1,615 |
+| stack_mxd2000 | 850 | 26,063 | 4,053 | 6.4 | 14,493 | 11,571 | 3,719 | 1 (0.1) | 7.1 | -1,597 | -1,597 |
+
+### IR_AS02
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 333 | 17,853 | 1,363 | 13.1 | 4,789 | 13,064 | 5,203 | 0 (0.0) | 5.7 | -1,070 | -1,070 |
+| stack_mxd150 | 333 | 15,413 | 1,104 | 14.0 | 4,309 | 11,104 | 4,160 | 0 (0.0) | 10.2 | -1,070 | -1,070 |
+| part_mxd500 | 333 | 17,906 | 1,365 | 13.1 | 4,789 | 13,117 | 5,218 | 0 (0.0) | 5.7 | -1,070 | -1,070 |
+| stack_mxd500 | 333 | 15,461 | 1,104 | 14.0 | 4,316 | 11,144 | 4,168 | 0 (0.0) | 10.2 | -1,070 | -1,070 |
+| part_mxd1000 | 333 | 17,918 | 1,355 | 13.2 | 4,796 | 13,122 | 5,218 | 0 (0.0) | 5.7 | -1,062 | -1,062 |
+| stack_mxd1000 | 333 | 15,413 | 1,097 | 14.1 | 4,329 | 11,084 | 4,120 | 0 (0.0) | 10.2 | -1,062 | -1,062 |
+| part_mxd2000 | 333 | 17,796 | 1,363 | 13.1 | 4,811 | 12,984 | 5,223 | 0 (0.0) | 5.7 | -1,070 | -1,070 |
+| stack_mxd2000 | 333 | 15,263 | 1,127 | 13.5 | 4,324 | 10,939 | 4,113 | 0 (0.0) | 10.2 | -1,070 | -1,070 |
+
+### IRC_AS02
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| part_mxd150 | 268 | 14,373 | 1,717 | 8.4 | 5,522 | 8,851 | 4,673 | 2 (0.7) | 4.1 | -1,607 | -1,532 |
+| stack_mxd150 | 269 | 12,986 | 1,717 | 7.6 | 4,145 | 8,841 | 4,128 | 1 (0.4) | 8.2 | -1,607 | -1,532 |
+| part_mxd500 | 268 | 14,378 | 1,717 | 8.4 | 5,522 | 8,856 | 4,673 | 2 (0.7) | 4.1 | -1,607 | -1,532 |
+| stack_mxd500 | 269 | 12,993 | 1,717 | 7.6 | 4,140 | 8,853 | 4,126 | 1 (0.4) | 8.2 | -1,607 | -1,532 |
+| part_mxd1000 | 268 | 14,355 | 1,717 | 8.4 | 5,520 | 8,836 | 4,673 | 2 (0.7) | 4.1 | -1,607 | -1,532 |
+| stack_mxd1000 | 269 | 13,018 | 1,717 | 7.6 | 4,177 | 8,841 | 4,133 | 1 (0.4) | 8.2 | -1,607 | -1,532 |
+| part_mxd2000 | 268 | 14,380 | 1,712 | 8.4 | 5,527 | 8,853 | 4,671 | 2 (0.7) | 4.1 | -1,607 | -1,532 |
+| stack_mxd2000 | 269 | 13,098 | 1,712 | 7.7 | 4,222 | 8,876 | 4,118 | 1 (0.4) | 7.8 | -1,607 | -1,532 |
+
+
+## B8. Fold-A-only stacks applied unchanged to the run-merged event files
+### IR_NY09 / IRR_NY09: keys part5pt+recov10pt_b2
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| IR_NY09 (record level) | 607 | 34,830 | 1,557 | 22.4 | 20,048 | 14,782 | 3,935 | 1 (0.2) | 5.3 | -1,557 | -1,482 |
+| IRR_NY09 (run-merged) | 612 | 32,665 | 1,575 | 20.7 | 17,657 | 15,008 | 3,543 | 1 (0.2) | 5.9 | -1,575 | -1,575 |
+
+### IR_NY05 / IRC_NY05: keys part5pt+tstep10m_25
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| IR_NY05 (record level) | 985 | 55,660 | 1,917 | 29.0 | 27,042 | 28,618 | 12,335 | 0 (0.0) | 11.9 | -1,497 | -1,382 |
+| IRC_NY05 (run-merged) | 988 | 53,191 | 1,852 | 28.7 | 25,969 | 27,221 | 12,063 | 0 (0.0) | 12.0 | -1,480 | -1,365 |
+
+### IR_NY06 / IRC_NY06: keys part5pt+tx30m
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| IR_NY06 (record level) | 885 | 37,407 | 1,715 | 21.8 | 20,180 | 17,227 | 5,307 | 1 (0.1) | 6.7 | -1,600 | -1,374 |
+| IRC_NY06 (run-merged) | 850 | 27,088 | 3,261 | 8.3 | 14,190 | 12,898 | 5,214 | 3 (0.4) | 7.4 | -1,577 | -1,577 |
+
+### IR_AS02 / IRC_AS02: keys imb5s_0.4+part5pt+xs1.5_uw15
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| IR_AS02 (record level) | 333 | 11,408 | 997 | 11.4 | 5,536 | 5,872 | 2,060 | 0 (0.0) | 14.4 | -360 | -565 |
+| IRC_AS02 (run-merged) | 269 | 7,746 | 1,868 | 4.1 | 5,197 | 2,548 | -324 | 0 (0.0) | 11.9 | -1,120 | -1,045 |
 
