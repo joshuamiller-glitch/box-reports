@@ -95,8 +95,12 @@ Fixed = R 62 ticks / D 106 contracts for every day; median pair = the all-histor
 | variant | trades | net | max_DD_weekly | net_per_DD | full_stops_per_100 | win | fold_A | fold_B | L6M |
 |---|---|---|---|---|---|---|---|---|---|
 | per-day rule (reference) | 644 | 38945 | -9057 | 4.3 | 0.93 | 96 | 20000 | 18945 | 9610 |
+| fixed R 62 / D 106 | 634 | -3941 | -29729 | -0.1 | 1.58 | 95 | 6045 | -9987 | -5726 |
+| all-history median pair R 51 / D 106 | 707 | 51341 | -10801 | 4.8 | 0.85 | 97 | 30124 | 21217 | 9460 |
+| 2-week refresh | 596 | 33128 | -8757 | 3.8 | 1.01 | 96 | 17682 | 15447 | 9610 |
 
-Tick-tape scoring of the three variants (IR2, 150 ms, both exits): requested from IR2; the event files are `ev/IRV_FX1.parquet`, `IRV_MD1`, `IRV_RF1` (manifests `IR_manifest_IRV_*.tsv`).
+**Tick tape (IR2, 150 ms, 1 lot, both exits, same gates; autopilot/IR2_FASTBARS.md section IRV):** per-day thresholds (reference) PASS: 35.4k / 35.6k, DD 3.0k, income / DD 11.8 / 11.8 (60 min / bell), folds +17.0k / +18.4k, luck p 0.05, survives 1,000 ms. FIXED 62 / 106 FAILS both exits (income -1.1k / +3.4k, DD 9.2k / 8.2k, ratio -0.1 / 0.4, walk-forward 2/4, luck p 0.29 / 0.19). MEDIAN PAIR 51 / 106 FAILS both exits (income -4.8k / -1.0k, DD 16.5k / 15.6k, fold B and L6M negative). 2-week refresh: IR2 is scoring it.
+**READING (honest):** the two engines DISAGREE on the median pair: the exact engine says R 51 / D 106 makes MORE (net 51.3k, net / DD 4.8) while the tick tape says it fails, and both agree that FIXED 62 / 106 fails (exact -3.9k, folds +6.0k / -10.0k). A book whose sign flips between R 62 and R 51 (and between engines) is fragile to its bar edges: the result depends on exactly which bars exist, so the threshold rule must be the per-day rule with its trailing 20-day calibration, coded exactly as in section 1; do NOT ship fixed R / D. The 2-week refresh keeps 85% of the exact net (33.1k, net / DD 3.8, folds 17.7k / 15.4k, L6M 9.6k, full stops 1.0 per 100) and the exact fold B is still positive; tick-tape result pending IR2. Recommendation for the relay: code the per-day rule first (it is cheap: 56 counts per day), 2-week refresh only as a fallback if IR2's tick tape also passes it.
 
 ## 2. HALF-LOT CUT (`part`): exact definition, vectors, corrected scoring
 **Definition (SPEC `th_ls/ir_mgr.py` `part` key, evaluated by `th_dynexit/dx_algo.py` hook; exact engine):**

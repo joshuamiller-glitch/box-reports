@@ -504,6 +504,8 @@ Same gates as the RANKING section (folds A and B, L6M, walk-forward >= 0.58, dat
 | IRV_FX1 | bell | stpmkt | 597 | 3,376 | 3,055 | 8,237 | 0.4 | 2,184 | 1,192 | 1,658 | 3/4 | 1.5 | 0.19 | fails gates | FAILS |
 | IRV_MD1 | 60min | lim0 | 723 | -4,819 | -15 | 16,512 | -0.3 | 240 | -5,059 | -2,573 | 2/5 | 1.7 | 0.38 | fails gates | FAILS |
 | IRV_MD1 | bell | lim0 | 722 | -989 | 5 | 15,617 | -0.1 | 3,305 | -4,294 | -2,253 | 3/6 | 1.7 | 0.19 | fails gates | FAILS |
+| IRV_RF1 | 60min | stpmkt | 573 | 23,512 | 2,535 | 3,702 | 6.4 | 10,111 | 13,401 | 4,885 | 10/11 | 0.5 | 0.05 | 1000 ms | PASS |
+| IRV_RF1 | bell | stpmkt | 573 | 23,267 | 2,535 | 3,702 | 6.3 | 9,866 | 13,401 | 4,885 | 10/11 | 0.5 | 0.05 | 1000 ms | PASS |
 | IRR_NY09 | 60min | stpmkt | 611 | 35,398 | 2,840 | 3,005 | 11.8 | 16,994 | 18,403 | 4,961 | 10/11 | 0.2 | 0.05 | 1000 ms | PASS |
 | IRR_NY09 | bell | stpmkt | 611 | 35,563 | 2,830 | 3,005 | 11.8 | 17,159 | 18,403 | 4,961 | 10/11 | 0.2 | 0.05 | 1000 ms | PASS |
 ## RUN-MERGED (IRC_ / IRR_) BOOKS RE-SCORED ON THE TICK TAPE (request of W-PLAN-AS): winning entry order, survival, income / max DD under both exits

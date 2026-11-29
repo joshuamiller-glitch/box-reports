@@ -1,6 +1,6 @@
 # IRL2_L2_ONLY: which inverted-R books and management keys need order-by-order (L3) and which run on price-level depth (L2) only
 
-Research only. Nothing bought, nothing connected, nothing coded for live. Written 01:28Z 28 Nov 2026 (first table page; results sections fill in as the re-scores finish). Order: autopilot/DIRECTIVE_20261128_2308Z_L2_ONLY_LIVE.md.
+Research only. Nothing bought, nothing connected, nothing coded for live. Written 04:59Z 28 Nov 2026 (first table page; results sections fill in as the re-scores finish). Order: autopilot/DIRECTIVE_20261128_2308Z_L2_ONLY_LIVE.md.
 
 ## ANSWER FIRST
 
@@ -10,7 +10,7 @@ Research only. Nothing bought, nothing connected, nothing coded for live. Writte
 
 **The queue-position (limit order) question is already measured: the L3 replay of limit entries gains $3-5 per fill over the print-tape fill rule, and the L2-only estimate of the queue (displayed size ahead, no knowledge of which orders cancel) is within $0.00 to $0.17 per fill of the L3 queue at every target size (IR2_FASTBARS section "L3 vs WITHOUT"). Market and stop entries have no queue.**
 
-**RESULT: the L2-only message clock does NOT keep the edge: IR_LO04 +25,474 $ (L3) vs -23,667 $ (L2), IR_NY07 +46,733 vs +10,196 (fails fold A, L3M, persistence), IR_NY10 +52,340 vs -66,600; L3 adds about $162k net on the three books over 42 months at 2 lots (quick-sim). So these three NEED L3 AS BUILT and the relay must not code them from L2; but an edge that vanishes when the clock counts depth updates instead of order messages is fragile, so no L3 purchase is recommended on their account. Keys sup3 / swp / abs3: L2 feed within $1,400 of the L3 feed and none of them helps either way (section 6). Details in sections 4 to 6. Nothing here asks for an L3 feed; the open question is in QUESTIONS_FOR_JOSH.md (what data would have to be live, not historical).**
+**RESULT: the L2-only message clock does NOT keep the edge: IR_LO04 +25,474 $ (L3) vs -23,667 $ (L2), IR_NY07 +46,733 vs +10,196 (fails fold A, L3M, persistence), IR_NY10 +52,340 vs -66,600; L3 adds about $204,618 net (49,141 + 36,537 + 118,940; quick-sim, corrected from an arithmetic slip of $162k) on the three books over 42 months at 2 lots (quick-sim). So these three NEED L3 AS BUILT and the relay must not code them from L2; but an edge that vanishes when the clock counts depth updates instead of order messages is fragile, so no L3 purchase is recommended on their account. Keys sup3 / swp / abs3: L2 feed within $1,400 of the L3 feed and none of them helps either way (section 6). Details in sections 4 to 6. Nothing here asks for an L3 feed; the open question is in QUESTIONS_FOR_JOSH.md (what data would have to be live, not historical).**
 
 ## 1. What the live strategy has and what the research used (coverage)
 
