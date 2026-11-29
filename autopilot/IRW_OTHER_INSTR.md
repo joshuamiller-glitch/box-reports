@@ -1,4 +1,4 @@
-# IRW_OTHER_INSTR: non-NQ trigger books, finalists re-run exact (IRW_ agent, 29 Nov 06:14Z)
+# IRW_OTHER_INSTR: non-NQ trigger books, finalists re-run exact (IRW_ agent, 29 Nov 06:27Z)
 
 Research only. Source = IR4T trigger run (NQ books' trigger families on each instrument's own bars, 18 months 2025-05..2026-10, 62 trigger sets x 12 bar configs x with/fade x 9 brackets x 3 entry orders, 150 ms delay, trade-through fills, 30-min time exit). Finalists = top 10 qualifiers (net > 0, both halves > 0, last 6 months > 0, >= 55% months positive, >= 100 fills) by income / max DD, duplicates removed. Re-run exactly: max DD is the trade-level equity drawdown (IR4T lists were already exact; the re-run net matches the IR4T net to the cent). **Luck test = date-shift**: the same signals (same direction, bracket, entry order) moved by -10..-1, +1..+10 calendar days inside the same tape month, same session; p = (1 + shifted placements with net >= the unshifted pseudo-placement) / 21 (floor 0.048). **Half-lot cut**: half the position is sold at market (150 ms delay) once price is H ticks against the fill, the other half keeps the bracket; H = 3 / 5 / 8 NQ-point equivalents scaled by the instrument's 5-min range (ticks shown); per-lot fee unchanged. T/S are in ticks of the instrument. Slippage is its own column (entry + exit legs, $).
 
@@ -30,6 +30,20 @@ Research only. Source = IR4T trigger run (NQ books' trigger families on each ins
 | cr6 | structure_level/on_reject#2 | fade | 6/157 | stpmkt | 115 | 0.00 | 2,440 | 340 | 557 | 1,543 | 442 | 3.5 | 952 | 591 | 681 | 0.05 | -0.05 | -0.05 | 226 (0) | 0.9 / 1.0 / 1.1 (63 of 115) |
 | cr6 | structure_level/on_reject#2 | fade | 6/157 | stplim2 | 113 | 0.00 | 2,255 | 215 | 547 | 1,493 | 442 | 3.4 | 952 | 541 | 656 | 0.05 | -0.06 | -0.06 | 226 (0) | 0.8 / 0.8 / 0.8 (64 of 113) |
 | dlt20 | structure_level/pd_reject#2 | with | 10/157 | stplim2 | 227 | 0.44 | 5,280 | 620 | 1,099 | 3,561 | 1,135 | 3.1 | 911 | 2,650 | 2,353 | 0.05 | 0.07 | -0.02 | 542 (0) | 1.1 / 1.1 / 1.0 (155 of 227) |
+## CL
+
+| bars | trigger | ver | T/S ticks | entry | fills | full stops /100 | income BEFORE slip $ | slippage $ | fees $ | income AFTER $ | exact max DD $ | after / DD | A $ | B $ | L6M $ | date-shift p | corr daily build | corr daily NQ IR sleeve | P&L on build worst 20 days $ (neg days of 20) | half-cut 3 / 5 / 8: after / DD (cuts of fills at 5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| dlt21 | structure_level/pd_reject#2 | with | 5/69 | stplim2 | 160 | 1.88 | 3,730 | 720 | 774 | 2,236 | 1,174 | 1.9 | 1,085 | 1,151 | 1,330 | 0.05 | -0.07 | 0.01 | 267 (1) | 0.3 / 0.5 / 1.1 (94 of 160) |
+| vol51 | structure_level/pd_reject#1 | with | 11/115 | stplim2 | 375 | 1.33 | 7,410 | 1,780 | 1,815 | 3,815 | 2,638 | 1.4 | 2,194 | 1,621 | 938 | 0.05 | 0.02 | -0.02 | -1,636 (6) | 0.1 / 0.2 / 0.6 (265 of 375) |
+| ur8 | bands_avwap0930/fade_0930#7 | with | 8/69 | stpmkt | 1458 | 6.24 | 17,740 | 5,900 | 7,057 | 4,783 | 5,762 | 0.8 | 1,249 | 3,534 | 1,758 | 0.05 | 0.00 | -0.03 | 975 (6) | -0.7 / -0.7 / -0.7 (1023 of 1458) |
+| dlt21 | structure_level/pd_reject#2 | with | 5/69 | stpmkt | 161 | 2.48 | 3,550 | 1,270 | 779 | 1,501 | 1,879 | 0.8 | 1,085 | 416 | 605 | 0.29 | -0.05 | -0.02 | 267 (1) | -0.2 / -0.0 / 0.3 (93 of 161) |
+| dlt21 | structure_level/pd_reject#2 | with | 8/69 | stplim2 | 158 | 3.16 | 3,080 | 860 | 765 | 1,455 | 2,081 | 0.7 | 625 | 831 | 2,280 | 0.19 | -0.04 | 0.05 | 527 (1) | -0.1 / -0.0 / 0.3 (110 of 158) |
+| ur8 | bands_avwap0930/fade_0930#7 | with | 8/69 | stplim2 | 1447 | 6.29 | 15,680 | 4,550 | 7,003 | 4,127 | 6,127 | 0.7 | 1,344 | 2,783 | 1,231 | 0.05 | -0.00 | -0.03 | 900 (6) | -0.7 / -0.7 / -0.7 (1014 of 1447) |
+| dlt21 | structure_level/pd_reject#2 | with | 5/115 | stplim2 | 160 | 1.25 | 2,620 | 720 | 774 | 1,126 | 2,284 | 0.5 | 1,085 | 41 | 1,140 | 0.24 | -0.05 | 0.03 | 267 (1) | -0.3 / -0.1 / 0.3 (94 of 160) |
+| dlt21 | structure_level/pd_reject#2 | with | 8/115 | stplim2 | 158 | 1.27 | 2,690 | 850 | 765 | 1,075 | 2,461 | 0.4 | 625 | 451 | 2,090 | 0.24 | -0.04 | 0.06 | 527 (1) | -0.2 / -0.1 / 0.2 (110 of 158) |
+| dlt21 | structure_level/pd_reject#2 | with | 5/34 | stplim2 | 161 | 7.45 | 2,250 | 720 | 779 | 751 | 1,769 | 0.4 | 675 | 76 | 300 | 0.10 | -0.11 | -0.04 | 267 (1) | -0.4 / -0.3 / 0.1 (95 of 161) |
+| rg8 | structure_level/on_reject#2 | with | 8/115 | lim0 | 151 | 1.99 | 1,820 | 200 | 731 | 889 | 2,324 | 0.4 | 605 | 284 | 507 | 0.43 | -0.02 | 0.07 | -403 (1) | -0.6 / -0.6 / -0.7 (118 of 151) |
 ## GC
 
 | bars | trigger | ver | T/S ticks | entry | fills | full stops /100 | income BEFORE slip $ | slippage $ | fees $ | income AFTER $ | exact max DD $ | after / DD | A $ | B $ | L6M $ | date-shift p | corr daily build | corr daily NQ IR sleeve | P&L on build worst 20 days $ (neg days of 20) | half-cut 3 / 5 / 8: after / DD (cuts of fills at 5) |
