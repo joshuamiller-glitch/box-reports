@@ -1,5 +1,7 @@
 # IRX_N6D_SEED_ROWS (W-PLAN-AS, relay order 1528Z, 29 Nov 2026; research only). Seed rows and rule confirmations for NY06-D (dol_350 + atrchan break_ema_native clk 5 k 2.0), answered from the code (th_bars/stats.py, build_month.py, common.py, th_grid/bandlib_wgrida.py, ind.py, replica/sim.py, th_combo/mf_multi.py)
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 ## 1. The 20 `stats_day.dol` rows behind Monday 30 Nov's S (one per line: trading date,value; value = sum over all prints of the trading date of price_ticks x 5 x size, integer dollars; full digits)
 ```
 20261028,358490414505

@@ -1,5 +1,7 @@
 # IRX_W4_BUILD_PACK (W-PLAN-AS, relay order 1226Z item 2, 29 Nov 2026; research only). W4 = IRW wave NY AM "uni-renko 64 prior-day-level reject FADE, market entry, 8/100"
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **ANSWER FIRST (exact engine decides): W4 does NOT hold on the exact engine; ship it, if at all, as a LEAD, not as a second NY AM book next to NY09.** Exact engine, alone, 2 lots, run-merged prints, 42 months, 8 / 100, hold to the bell: 245 trades, net +19,932, weekly max DD -10,101, **11 full stops (4.5 per 100)**, win 91.8%. EARLIER 2023-04..2025-09: 141 trades, net +18,812, DD -5,059, 4 full stops. **FORWARD 2025-10..2026-10: 104 trades, net +1,120, DD -10,101, 7 full stops (6.7 per 100), worst trade -4,017; 7 of 12 months positive, 5 negative.** The tick-tape result in IRV_WAVE_VALIDATION.md (12.9 / 12.8, 236 trades, $25.9k, one to three full stops) does not reproduce: the same trades are targets on the tape and stops on the exact engine in 8 cases (section 6). Labels: EXACT ENGINE = L2 exact engine rows `TL3_DX_NY_IRX_W4B_A` (hold to the bell) and `TL3_DX_NY_IRX_W4M_A` (60 min); TICK TAPE = IRV / IRW numbers; the bracket 8 / 100 and the cell were picked from 5.8M tests (in-sample); forward split by entry date as in IR_NY09_FORWARD.md.
 
 ## 1. Bars: exact rule (code `ir2/IR2_core.renko_bars`, called with B = 64 ticks, R = 64, O = 0; prints from `ir2/IR2_loadtape.py`)

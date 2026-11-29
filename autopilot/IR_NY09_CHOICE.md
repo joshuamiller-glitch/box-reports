@@ -1,5 +1,7 @@
 # IR_NY09_CHOICE (W-PLAN-AS, relay order 1447Z item 4, 29 Nov 2026; research only): one table, five NY09 brackets
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **Label on EVERY number: EXACT ENGINE (L2 exact engine, alone, 2 lots, run-merged IRR_NY09 bars, per-day R / D rule, B 200, hold to the bell), IN-SAMPLE for the choice among the five rows (the 27-cell grid is in IR_NY09_PLATEAU.md). EARLIER = entries 2023-04..2025-09, LATER (forward) = 2025-10..2026-10. FEE BASIS: engine `net_fee` = gross minus the engine fee of $2.36 per 2-lot trade. The tick tape charges $4.84 per lot = $9.68 per 2-lot trade: subtract $7.32 per trade from every net below to put it on that basis (e.g. 4/150 bare: 38,945 - 644 x 7.32 = 34,231). Weekly DD = max drawdown of cumulative weekly (Sunday) sums of daily P&L from 0, engine fee basis. Full stops = exits named Stop (the resting stop); the cut exits of row 3 are not counted.**
 
 | bracket (T / S, bell) | ALL: trades / net $ / weekly DD $ / worst day $ / full stops | win % | EARLIER: trades / net / DD / full stops | LATER: trades / net / DD / worst day / full stops | net / DD (all) |

@@ -1,5 +1,7 @@
 # IRX_NY09_T15_PACK (W-PLAN-AS, relay 1708Z, 29 Nov 2026; research only): NY09 with a 15 pt target / 150 pt stop
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **LABEL: EXACT ENGINE (2 lots, alone, run-merged IRR_NY09 bars, per-day R / D rule, hold to the bell, engine fee $2.36 per 2-lot trade; the tick tape's $4.84 per lot is $7.32 per trade more), IN-SAMPLE for the choice of cell (8 targets x 4 stops tried on one history), EARLIER = 2023-04..2025-09, FORWARD = 2025-10..2026-10. Set: `TL3_DX_NY_IRL_N9_15_150_A`.**
 
 ## Result first (pick on EARLIER only, read FORWARD)

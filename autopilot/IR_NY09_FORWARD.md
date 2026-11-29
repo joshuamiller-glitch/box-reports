@@ -1,5 +1,7 @@
 # IR_NY09_FORWARD (W-PLAN-AS, relay order 1036Z item 3, 29 Nov 2026; research only)
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **Label: EXACT ENGINE (alone, bare bracket target 4 / stop 150, 2 lots, engine fee basis $2.36 per 2-lot trade, run-merged-print bars with PER-DAY thresholds = set `TL3_DX_NY_IRR_NY09_A`, 42-month run 2023-04..2026-10, no refit inside). "FORWARD" = trades entered 2025-10-01 .. 2026-10-31 (13 months), "EARLIER" = 2023-04-01 .. 2025-09-30 (30 months), split by entry date (ET + 7 h). It is a split of ONE fixed-rule run, NOT a pre-registered forward test: the bracket 4/150, trigger and threshold rule were chosen on the full history (including these months) in the IR_ search, so the forward months are in-sample for the selection; they are only "later in time".** Weekly max DD = drawdown of cumulative weekly (Sunday) sums of daily P&L from 0 within each window. Full stop = exit named Stop.
 
 | window | trades | net $ | weekly max DD $ | full stops (per 100) | worst day $ | worst trade $ | win % |

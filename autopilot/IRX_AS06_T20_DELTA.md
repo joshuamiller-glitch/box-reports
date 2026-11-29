@@ -1,5 +1,7 @@
 # IRX_AS06_T20_DELTA: AS06 (continuous) ladder cells (W-PLAN-AS, relay 1708Z / IRJ_TEN, 29 Nov 2026; research only)
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **LABEL: EXACT ENGINE, 2 lots, alone, hold to the bell, engine fee $2.36 per 2-lot trade (tick tape $4.84 per lot = $7.32 per trade more: subtract it to compare with IRJ's tables), IN-SAMPLE for the choice of cell (16 cells per book read once), EARLIER 2023-04..2025-09, LATER 2025-10..2026-10.** Bars, triggers, thresholds and Monday seeds are the ones already delivered in the pack named below: ONLY the two bracket numbers change.
 
 Reference pack (bars / trigger / seed): IRX_AS06_VECTORS.md + IRX_ASIA_BOOKS.md

@@ -1,5 +1,7 @@
 # IR_NY09_OPTIONS (W-PLAN-AS, LEAD decision 2, 29 Nov 2026; research only): the two NY09 options for the build, with the cost side
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **Labels: EXACT ENGINE, 2 lots, alone, run-merged IRR_NY09, 42 months, weekly DD, engine fee basis; EARLIER 2023-04..2025-09, FORWARD 2025-10..2026-10. The candidates were found by the pick-on-EARLIER / read-on-FORWARD split; 11 rule variants were read on ONE history with 6 full stops in it, and the stop distances are not monotone (150: 38.9k, 120: 46.3k, 100: 41.0k, 90: 41.8k), so stop 120 is best-of-4 and NOT proven.** The relay decides what to ship.
 
 ## What changes and what does not

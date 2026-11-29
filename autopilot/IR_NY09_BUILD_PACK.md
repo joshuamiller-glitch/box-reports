@@ -1,5 +1,7 @@
 # IR_NY09_BUILD_PACK (W-PLAN-AS, order 0158Z items 1, 2, 4; research only): everything the relay needs to code IR_NY09 (run-merged IRR_NY09: med_dltor_B200 + keltner break_native {clk 20, k 2.0}, target 4 / stop 150, stop-market +1 pt entry, hold to the bell)
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 ## 1. R (range ticks) and D (delta contracts) per day: a rule the build computes from its own NQ prints
 **Rule (SPEC `th_bars/b2_lib.py` `pick`, `thresholds`; `b2_kern.k_comp`; checked on run-merged prints; B = 200 target bars per session).**
 - **Bar:** a bar closes at the FIRST print at which (bar high - low >= R ticks) OR (|cumulative signed size of the bar| >= D contracts); the closing print stays in the bar; the last unfinished bar of the session is dropped (no signal); a session is one trading date's NY AM segment 09:30:00-12:00:00 ET; prints = the run-merged prints (consecutive same price and same side merged, first timestamp kept, never across a session or contract change); signed size = size x side (buy +1, sell -1, unclassified 0).

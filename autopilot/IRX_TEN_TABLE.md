@@ -1,5 +1,7 @@
 # IRX_TEN_TABLE (IRX_, order 1708Z, 29 Nov 2026; research only): ten inverted-R books at 10-25 pt, EXACT ENGINE, 2 lots each, dollar table
 
+**WARNING (19:40Z): every number in this table is an ENGINE number; the engine prices market entries at the book of the START of the signal second (up to 1 s before the bar closes), which inflates fast momentum books (see IRX_ENGINE_VS_TAPE.md: H011 tape $175k vs engine $385k, F019 turns negative on the tape, F005 tape $75k vs $116k, F006 $94-115k vs $128k, F018 $24-31k vs $67k). Use as an upper bound until the causal re-runs IRX_Z01..Z12 are read.**
+
 **ALL NUMBERS EXACT-ENGINE** (class -3 / -2 rows, 2 lots, book alone and bare; engine fee $2.36 per 2-lot trade; weekly DD on entry day ET + 7 h; 42 months 2023-04..2026-10, Nov 2025 absent; worst week = most negative Sunday-ending week; "per month" over the 41 months with data). EARLIER = to 2025-09, LATER = from 2025-10 (13 months). **HONEST COUNT: 5 books pass every rule of the order (A / A-): clean pick or pick-earlier on a train window, run-merged buildable with CONTINUOUS indicators, exact positive in EARLIER and LATER windows. 4 more (tier B) are buildable and exact-positive but weak on one rule; the tenth (C) fails the clean-pick rule. London: none (IRX_G002 continuous LO02 rows are queued, not run).** Tier legend: A = all rules; A- = all rules except the chance charge (not available for this cell); B = see note; C = fails the clean-pick rule.
 
 ## Ten books, per book (EXACT-ENGINE)

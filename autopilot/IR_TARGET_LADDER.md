@@ -1,5 +1,7 @@
 # IR_TARGET_LADDER (W-PLAN-AS, relay 1705Z / 1708Z, 29 Nov 2026; research only): do 10-25 pt targets beat 4-6 pt on the five build books?
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **LABEL: EXACT ENGINE, 2 lots, alone (each cell is its own 42-month run on the same signals), run-merged signals / bars as in each book's pack, hold to the bell; IN-SAMPLE for the grid (8 targets x 2 stops read once per book); EARLIER = entries 2023-04..2025-09, LATER (forward) = 2025-10..2026-10. FEE BASIS: engine `net_fee` (gross minus $2.36 per 2-lot trade); the tick tape charges $4.84 per lot, i.e. $7.32 more per trade. DD = weekly (Sunday) max drawdown of the cumulative weekly P&L, dollars; worst week = most negative weekly sum; full stops = exits named Stop; bell-exit losses = trades that ran to the bell and lost (n / total $); largest loss = worst single trade. Stops 100 and 200 pt were queued but are NOT scored yet (the relay deferred them: only stops 120 and 150 below); cells = 8 targets x stops 120 / 150. The pick is "best EARLIER net / EARLIER weekly DD over the 16 cells of a book", read on LATER.**
 
 ## IRR_NY09 (NY AM, `TL3_DX_NY_IRR_NY09_A`; IRL cells `TL3_DX_NY_IRL_N9_<T>_<S>_A`, the 4/6/8 cells reuse `IRX_P200_*`)

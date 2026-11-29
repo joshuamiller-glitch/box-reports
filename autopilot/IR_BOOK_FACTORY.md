@@ -1,5 +1,7 @@
 # IR_BOOK_FACTORY (IRX_, running table, started 29 Nov 2026 17:25Z; research only)
 
+**NOTE 19:40Z: engine nets are upper bounds (entry priced at the start of the signal second); see IRX_ENGINE_VS_TAPE.md. IRX_F019 and H011 are not accepted.**
+
 Format for IRJ: a book is listed as ACCEPT only on its own line that contains the word "accept" and the set name TL3_DX_<S>_<name>_A. Lines below with status "pending" or "rejected" deliberately do not use that word.
 
 ## Rule set (orders 1658Z, 1702Z, 1708Z)

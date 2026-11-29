@@ -1,5 +1,7 @@
 # IR_NY09_PLATEAU (W-PLAN-AS, order "plateau check", 29 Nov 2026; research only)
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **Label: EXACT ENGINE, 2 lots, alone, run-merged IRR_NY09 bars (`med_dltor_B<B>`, per-day R / D rule with target B bars per session, library trailing-20 thresholds), trigger keltner break_native {clk 20, k 2.0}, hold to the bell, engine fee basis, weekly max DD of cumulative weekly sums, 42 months. EARLIER 2023-04..2025-09, FORWARD 2025-10..2026-10. 27 cells = B {150, 200, 300} x target T {4, 6, 8} pt x stop S {120, 150, 200} pt; the cell under test is B 200 / T 4 / S 150 (IRR_NY09_A). Each entry: trades / net $ / weekly max DD $ / full stops (exit named Stop). In-sample for the whole grid; nothing here is picked.**
 
 ## B = 150

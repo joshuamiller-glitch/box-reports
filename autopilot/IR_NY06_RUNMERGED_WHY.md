@@ -1,5 +1,7 @@
 # IR_NY06_RUNMERGED_WHY (W-PLAN-AS, relay order 1226Z item 3, 29 Nov 2026; research only). Which NY AM inverted-R books can be built on run-merged prints, and why NY06 fell
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **Labels: EXACT ENGINE (L2 engine, alone, 2 lots, 42 months, hold to the bell, engine fee basis, weekly DD); EARLIER 2023-04..2025-09, FORWARD 2025-10..2026-10; run-merged = D8 print rule (`_CANC` store `_d8spec/bars_c`).**
 
 ## 1. Why IRC_NY06 (run-merged dol_350 + atrchan break_ema_native {10, 1.5}, 4/150) is lower: it is the FULL STOPS, not the bars

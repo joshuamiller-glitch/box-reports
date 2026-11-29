@@ -1,5 +1,7 @@
 # IR_NY09_PROTECT_EXACT (W-PLAN-AS, IRM Addendum E request, 29 Nov 2026; research only)
 
+**BANNER: every engine net in this page is an UPPER BOUND (entry-timing bias of the event replay, IRX_ENGINE_VS_TAPE.md); causal +1 s re-run = IRX_Z* / IRZ_* sets, results in IR_CAUSAL_RERUN.md.**
+
 **Label: EXACT ENGINE, 2 lots, alone, per-day thresholds (set `TL3_DX_NY_IRR_NY09_A` = IRR_NY09, run-merged), 42 months, target 4 / stop 150, hold to the bell, engine fee basis. Split by entry date (ET + 7 h): EARLIER 2023-04..2025-09 (30 months), FORWARD 2025-10..2026-10 (13 months). Weekly max DD from the cumulative weekly (Sunday) sums of daily P&L. "Full stops" = trades that exit on the original 150 pt resting stop (exit name `Stop`); the trades closed by a managed rule are listed under their own exit name. Pick rule (IRM): picked on EARLIER only (income >= 97% of the EARLIER base, income / DD not below the base, largest EARLIER loss not worse); then read on FORWARD: passes if FORWARD income >= 97% of base and no new full stop and no deeper loss. Same-engine rows, one at a time (6 asked + 5 extra marked EXTRA, charged as 11 trials, in-sample).**
 
 Base (hold to the bell): EARLIER 469 trades, net 26,948, DD -9,057, full stops 4, worst trade -6,012, worst day -5,977. FORWARD 175 trades, net 11,997, DD -5,805, full stops 2, worst trade -5,992, worst day -5,835. ALL 644 trades, net 38,945, DD -9,057, 6 full stops.
