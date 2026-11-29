@@ -8,6 +8,10 @@ Clean pick through 2025-06 AND 2025-09 on the library pool with 3 shuffled repli
 ## ACCEPTED (one per line; set name in the TL3_DX_<S>_<name>_A form)
 - ACCEPT TL3_DX_AS_IRX_F005_A : Asia vol_1100 + Supertrend(10, 4.0) flip, with, 12/150. EXACT-ENGINE 762 trades, $115.7k, weekly DD $13.8k, 9 stops (all in the later window), 126 bell-exit losses; earlier (to 2025-06) +$67.5k DD $4.7k 0 stops, later +$48.2k; clean pick p 0.026 / 0.017; joint sleeve +$115.7k and weekly DD slightly better (-$11,456 vs -$12,116). Pack: IRX_F005_BUILD_PACK.md.
 
+- ACCEPT TL3_DX_AS_IRX_F006_A : Asia lbrk_3_40 + profile-nodes retest (PRF1/PRF5 HVN/LVN/single-print lines), with, 25/120. EXACT-ENGINE 500 trades, $127.7k, weekly DD $10.4k, 19 stops (15 later), 103 bell-exit losses; earlier +$64.8k DD $7.5k, later +$62.9k; joint sleeve +$127.7k with weekly DD slightly BETTER; clean pick on the run-merged re-score at both cuts but NOT chance-charged (library pool does not hold this cell at both cuts). Pack: IRX_F006_BUILD_PACK.md.
+
+- ACCEPT TL3_DX_AS_IRL_A6_20_120_A : Asia dlt_200 + ADX(10) cross>=25 (the AS06 / AS11 trigger, continuous events) with, 20/120 (addendum IRX_AS06_T20_ADDENDUM.md). EXACT-ENGINE 770 trades, $119.2k, weekly DD $13.5k, 36 stops, 137 bell-exit losses; picked on months to 2025-09 (2nd of the ladder), later +$56.6k; added to NY09 + N6D + AS02 + NP01 + F005 + F006 it cuts the sleeve weekly DD from $11.4k to $8.3k and the worst week from $11.4k to $5.8k.
+
 (other lines below are not accepted)
 
 Previous line: First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G002_A) are queued; the first read is expected about 18:00-18:30Z.
@@ -26,3 +30,8 @@ Previous line: First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G0
 | IRX_AS01 vol_150, AS03 tik_600, AS04 tik_4000 | exact: DD $11.1k / forward negative / forward $0.7k |
 | IRX_AS06 (monthly-restart events) | superseded by the continuous IRX_AS11 (EXACT-ENGINE 830 trades, $48.4k, DD $9.5k, 4 stops, 4 pt target) |
 | IRX_LO01, LO03, NP03 | forward negative / DD $27k |
+
+| IRX_F001 (NY AM vsess_30 mvote v3of5 25/90), IRX_F030 (Asia vsess_30 mvote 12/60) | exact income large ($312k / $130k) but 14% / 10% full stops and weekly DD $25.6k / $19.0k: the joint sleeve DD doubles (22.9k) / rises 50% (17.2k); momentum-vote style, not inverted-R: rejected for the ten (pack removed) |
+| IRX_F019 (NY dlt_70 mvote), F027 (NY vol_750 mvote), F004 (Asia vol_750 mvote) | thousands of trades, weekly DD $31k / $132k / $60k, later windows negative (F027, F004): rejected |
+| IRX_F002 (Asia vol_750 keltner walk_native 25/150) | earlier +$91k / later +$9.9k with weekly DD $27.8k and all 17 stops later: rejected |
+| IRX_F003 (Asia wrenko_10 prior_day break), F033 (vsess_80 momentum_er), F012 (NY PM vsess_80 ma_ema), F014 | later windows near zero ($17k / $0.3k / $5.3k / $3.6k) with weekly DD $57.6k / $59.7k / $41.0k / $47.7k: rejected |
