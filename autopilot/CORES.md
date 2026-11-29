@@ -1,10 +1,3 @@
-2026-11-29 12:00Z | WARNING server2 below 85% busy for 81 readings in a row with jobs pending
-2026-11-29 12:00Z | AUTO-FILL step run: dispatcher alive pid 2288034/2288035
-2026-11-29 12:00Z | HOST serverA PRODUCING NOTHING (E-ENGINE host serverA slots 0/102)
-2026-11-29 12:05Z | box1: busy 99%, load1 67.38, workers 13, MemAvail 39 GB | server2: busy 75%, load1 51.71, workers 0, MemAvail 899 GB | pending box1-eligible 486713 / server2-eligible 153 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 53.32, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1029 GB | serverB: busy 50%, load1 65.46, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 978 GB | serverC: busy 61%, load1 76.45, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1432 GB | serverD: busy 0%, load1 0.36, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1491 GB
-2026-11-29 12:05Z | WARNING serverA below 85% busy for 82 readings in a row with jobs pending
-2026-11-29 12:05Z | WARNING serverB below 85% busy for 82 readings in a row with jobs pending
-2026-11-29 12:05Z | WARNING serverC below 85% busy for 74 readings in a row with jobs pending
 2026-11-29 12:05Z | WARNING serverD below 85% busy for 82 readings in a row with jobs pending
 2026-11-29 12:05Z | WARNING server2 below 85% busy for 82 readings in a row with jobs pending
 2026-11-29 12:05Z | AUTO-FILL step run: dispatcher alive pid 2288034/2288035
@@ -298,3 +291,13 @@
 2026-11-29 15:25Z | WARNING serverD below 85% busy for 122 readings in a row with jobs pending
 2026-11-29 15:25Z | WARNING server2 below 85% busy for 4 readings in a row with jobs pending
 2026-11-29 15:25Z | AUTO-FILL step run: dispatcher alive pid 3407172/3407173
+2026-11-29 15:30Z | box1: busy 94%, load1 51.97, workers 16, MemAvail 45 GB | server2: busy 67%, load1 46.44, workers 0, MemAvail 1074 GB | pending box1-eligible 485529 / server2-eligible 153 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 53.51, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1029 GB | serverB: busy 63%, load1 68.71, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 986 GB | serverC: busy 7%, load1 1.09, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1480 GB | serverD: busy 0%, load1 0.15, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1486 GB
+2026-11-29 15:30Z | WARNING serverA below 85% busy for 3 readings in a row with jobs pending
+2026-11-29 15:30Z | WARNING serverB below 85% busy for 6 readings in a row with jobs pending
+2026-11-29 15:30Z | WARNING serverC below 85% busy for 30 readings in a row with jobs pending
+2026-11-29 15:30Z | WARNING serverD below 85% busy for 123 readings in a row with jobs pending
+2026-11-29 15:30Z | WARNING server2 below 85% busy for 5 readings in a row with jobs pending
+2026-11-29 15:30Z | AUTO-FILL step run: dispatcher alive pid 3407172/3407173
+2026-11-29 15:30Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-11-29 15:30Z | HOST serverA PRODUCING NOTHING (E-ENGINE host serverA slots 0/102)
+2026-11-29 15:30Z | HOST SLOT_HEAL PRODUCING NOTHING (15:28Z W-GRIDOPS SELF-HEAL: serverA engine slots 0 of 102 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3173589, supervisor restarts it (once per 30 min per ho)
