@@ -492,6 +492,20 @@ Reading: books = the 94 candidate books above (selected because they qualified a
 | ur_8 | 1134 | 18 | 1.6% | 1134 | 0 | 0.0% |
 
 Reading: a placebo rate close to or above the real rate means that config's qualifiers come from the target / stop geometry and the 6-month drift, not from the trigger; a real rate far above the placebo rate (cr_20, ur_30) means the trigger adds something; judge per config. The date-shift luck test and the walk-forward gate on every qualifier follow in the section below when the full-history tape has finished loading.
+## IR_NY09 THRESHOLD VARIANTS (IRV_FX1 fixed R/D, IRV_MD1 all-history median, IRV_RF1 14-day refresh; reference IRR_NY09 per-day) ON THE TICK TAPE: winning entry order, survival, income / max DD under both exits
+
+Same gates as the RANKING section (folds A and B, L6M, walk-forward >= 0.58, date-shift luck p <= 0.10 at 150 ms), 1 lot, 2023-04..2026-10, manifest bracket. Survives up to = slowest delay of 0/150/500/1000 ms at which the same entry order still passes folds + walk-forward.
+
+| book | exit | best entry order (150 ms) | trades | income after slippage and commission $ | slippage $ | max DD $ | income / DD | fold A $ | fold B $ | L6M $ | WF hits/picks | full stops per 100 | luck p | survives up to | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| IRV_FX | 60min | stpmkt | 597 | -1,069 | 3,145 | 9,225 | -0.1 | -161 | -908 | 1,658 | 2/4 | 1.3 | 0.29 | fails gates | FAILS |
+| IRV_FX | bell | stpmkt | 597 | 3,376 | 3,055 | 8,237 | 0.4 | 2,184 | 1,192 | 1,658 | 3/4 | 1.5 | 0.19 | fails gates | FAILS |
+| IRV_FX1 | 60min | stpmkt | 597 | -1,069 | 3,145 | 9,225 | -0.1 | -161 | -908 | 1,658 | 2/4 | 1.3 | 0.29 | fails gates | FAILS |
+| IRV_FX1 | bell | stpmkt | 597 | 3,376 | 3,055 | 8,237 | 0.4 | 2,184 | 1,192 | 1,658 | 3/4 | 1.5 | 0.19 | fails gates | FAILS |
+| IRV_MD1 | 60min | lim0 | 723 | -4,819 | -15 | 16,512 | -0.3 | 240 | -5,059 | -2,573 | 2/5 | 1.7 | 0.38 | fails gates | FAILS |
+| IRV_MD1 | bell | lim0 | 722 | -989 | 5 | 15,617 | -0.1 | 3,305 | -4,294 | -2,253 | 3/6 | 1.7 | 0.19 | fails gates | FAILS |
+| IRR_NY09 | 60min | stpmkt | 611 | 35,398 | 2,840 | 3,005 | 11.8 | 16,994 | 18,403 | 4,961 | 10/11 | 0.2 | 0.05 | 1000 ms | PASS |
+| IRR_NY09 | bell | stpmkt | 611 | 35,563 | 2,830 | 3,005 | 11.8 | 17,159 | 18,403 | 4,961 | 10/11 | 0.2 | 0.05 | 1000 ms | PASS |
 ## RUN-MERGED (IRC_ / IRR_) BOOKS RE-SCORED ON THE TICK TAPE (request of W-PLAN-AS): winning entry order, survival, income / max DD under both exits
 
 Same gates as the RANKING section (folds A and B, L6M, walk-forward >= 0.58, date-shift luck p <= 0.10 at 150 ms), 1 lot, 2023-04..2026-10, manifest bracket. Survives up to = slowest delay of 0/150/500/1000 ms at which the same entry order still passes folds + walk-forward.
