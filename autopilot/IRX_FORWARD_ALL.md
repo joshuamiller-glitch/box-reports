@@ -1,5 +1,7 @@
 # IRX_FORWARD_ALL: clean forward test of the IR leads (IRX_ agent, 29 Nov 2026, first full page ~13:45Z; research only, nothing bought, nothing live touched)
 
+**UPDATE (order 1447Z item 2): Asia / NY PM / London books with exact-engine rows and Asia build packs are in autopilot/IRX_ASIA_BOOKS.md.**
+
 Labels on every number. **TT-RM** = tick-tape estimator on run-merged prints, 1 lot, $4.84 round trip, 150 ms (IRW method). **1-s quick-sim** = the W-PLAN-AS stage-2 path (1-second bars, target counted when traded through by one tick, entry +1 tick, stop slip 0.25 pt, fee 0.242 pt), **money at 2 lots ($40 per point)**, the same simulator that picked the original books. **Neither is the exact engine**; no exact-engine row was run here. **In-sample / train** = months used for the pick; **forward** = later months not used for any choice. "Full stops" = trades that hit the stop. Verdict rule (as IRV): HOLDS = forward income per month >= 70% of train income per month and net > 0; LOWER = positive but below 70%; LUCK = forward net <= 0.
 
 ## PLAIN-WORDS TABLE
