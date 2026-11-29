@@ -1,4 +1,4 @@
-# SBK_FINAL_SET_JOINT: the relay final loser-key set scored jointly per session, milder swaps, and the half-lot cut (agent SBK, orders 0245Z and 0158Z item 3) 29 Nov 05:39Z
+# SBK_FINAL_SET_JOINT: the relay final loser-key set scored jointly per session, milder swaps, and the half-lot cut (agent SBK, orders 0245Z and 0158Z item 3) 29 Nov 05:40Z
 
 WHICH SBK ROWS STAND (bookkeeping check, 29 Nov, after the IRM half-cut bug): on 740 set-months of 20 sets (every SBK row given to Josh: the 4 recommended single-book sets, the joint rows JW80 / J90, the final-set rows, with their bases) the engine trade count in DONE equals the rows of trades.parquet in every month (0 mismatches), every trade gross recomputes exactly from side x (exit - entry) x lots x 20 (largest error 1.1e-10 dollars), no non-finite fees, and none of these sets contains a partial exit (no half-lot cut in any SBK row). The SBK rows STAND. Note for reading them: a loser key also changes WHICH later signals are taken (chain effects: e.g. the NY AM VALUE key leaves 175 build entries untaken and adds 680 new ones over 37 months), so the session income gaps include those trades; London SBK2_FINAL equals the earlier SBK_J90 row exactly (an independent re-run of the same keys). The half-lot cut is NOT used as a base anywhere (order 0310Z); its rows (section D) are ordinary low-priority candidates.
 
@@ -89,8 +89,8 @@ NY AM F2: NY-FIB TSP=120 (others final). Asia F2: AS-VWAPBRK CUT=15/0.75. NY PM 
 | NY AM | F2 | fold B | $1,326,474 / -$120,672 / -$70,496 / 22.2 | $1,375,526 / -$113,020 / -$53,947 / 19.1 | $49,052 / $7,651 / $16,549 | DD and worst week not worse |
 | NY AM | F2 | L6M | $840,514 / -$81,522 / -$44,883 / 21.7 | $843,582 / -$78,756 / -$42,625 / 19.4 | $3,068 / $2,766 / $2,259 | DD and worst week not worse |
 | NY AM | F2 | L3M | $232,825 / -$81,522 / -$44,883 / 21.7 | $200,536 / -$78,756 / -$42,577 / 19.0 | -$32,289 / $2,766 / $2,306 | DD and worst week not worse |
-| Asia | F2 | all months | $1,069,786 / -$51,104 / -$36,512 / 27.4 | pending | pending |  |
-| Asia | F2 | fold A | $284,132 / -$48,323 / -$30,665 / 23.0 | pending | pending |  |
+| Asia | F2 | all months | $1,069,786 / -$51,104 / -$36,512 / 27.4 | $1,054,232 / -$49,249 / -$36,512 / 26.1 | -$15,554 / $1,854 / $0 | DD and worst week not worse |
+| Asia | F2 | fold A | $284,132 / -$48,323 / -$30,665 / 23.0 | $273,392 / -$43,590 / -$30,246 / 21.4 | -$10,740 / $4,733 / $419 | DD and worst week not worse |
 | Asia | F2 | fold B | $785,654 / -$51,104 / -$36,512 / 29.9 | $780,840 / -$49,249 / -$36,512 / 28.8 | -$4,814 / $1,854 / $0 | DD and worst week not worse |
 | Asia | F2 | L6M | $442,923 / -$31,290 / -$14,177 / 30.6 | $430,801 / -$30,079 / -$12,867 / 29.6 | -$12,122 / $1,212 / $1,310 | DD and worst week not worse |
 | Asia | F2 | L3M | $78,826 / -$31,290 / -$14,177 / 32.1 | $67,498 / -$30,079 / -$12,867 / 31.0 | -$11,328 / $1,212 / $1,310 | DD and worst week not worse |
