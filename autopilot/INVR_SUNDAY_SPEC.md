@@ -31,6 +31,21 @@
 
 **RUN-MERGED STATUS (see IR_RECORD_VS_RUNMERGED.md): BUILDABLE on print-level data: IR_NY09 (no gap), IR_NY05 (60-minute exit only), IR_NY06 and IR_AS02 (weaker); NOT BUILDABLE: IR_NY01, IR_AS01, IR_AS04, IR_NP06, IR_NY10 (record-level only; the re-tuned run-merged versions fail).** Vectors for the run-merged versions: IRR_NY09_*, IRC_NY05_*, IRC_NY06_*, IRC_AS02_* (.md pages).
 
+
+**MANAGEMENT STACK PER BOOK (in-sample, pending OOS check) from IRM_PROTECTION.md (W-IRM; tick tape, 1 lot, 150 ms, 2023-04..2026-10; keys picked among about 230 variants on only 14-110 losing exits per book = a LEAD, not proof; IRM is running the fold-A-pick / fold-B check and a run-merged re-score for NY09, NY05, NY06 and AS02 and will give exact key definitions and vectors: this block is replaced when that lands; the plain-order spec in every section stays valid meanwhile).** Dominant key everywhere: `part5pt` = half the lots leave at market when the trade is 5 pt against the entry (needs >= 2 lots; live books run 2); alone it lifts income / max DD 2-5x (NY09 10.9 -> 24.2, NY05 3.8 -> 21.0, NP06 4.8 -> 20.8) and halves the largest loss. Ratios = income after slippage and commission / max DD on the record-level books; the bell exit beats 60 minutes on most books (NY06 and NY07 are the exceptions as bare rows).
+| book | bare 60 min -> bare bell (income / DD) | best stack, hold-to-bell base: income / DD = ratio (fold A / fold B / L6M $) | stop-outs per 100 bare -> stack | largest loss $ bare -> stack | same stack from the 60-minute base |
+|---|---|---|---|---|---|
+| IR_NY09 | 10.9 -> 11.7 | part5pt + trend0.5 + cut15m_75pt: 38,722 / 845 = 45.8 (20,885 / 17,837 / 4,735) | 0.2 -> 0.0 | -3,005 -> -845 | ratio 45.8 (with tx90m) |
+| IR_NY01 | 4.3 -> 4.7 | part5pt + scr60_b2 + chand3: 21,877 / 855 = 25.6 (10,982 / 10,895 / 4,817) | 0.2 -> 0.0 | -3,005 -> -855 | 25.6 |
+| IR_NY06 | 5.0 -> 3.9 | part5pt + tstep10m_25: 37,647 / 1,407 = 26.8 (19,058 / 18,589 / 5,567) | 0.3 -> 0.0 | -3,005 -> -1,225 | 26.8 |
+| IR_NY10 | 4.1 -> 4.5 | part5pt + tstep5m_25 + stop120: 45,689 / 1,389 = 32.9 | 0.8 -> 0.3 | -3,020 -> -1,335 | 32.9 |
+| IR_NY05 | 3.8 -> 4.0 | part5pt + tstep10m_25: 55,660 / 1,917 = 29.0 (27,042 / 28,618 / 12,335) | 0.4 -> 0.0 | -3,005 -> -1,497 | 29.0 |
+| IR_AS04 | 1.1 -> 1.7 | part5pt + cut5m_20pt + imb10s_0.3: 19,046 / 835 = 22.8 | 0.2 -> 0.0 | -3,005 -> -835 | 21.7 |
+| IR_AS02 | 4.1 -> 4.6 | sup0.4_3s + part5pt: 16,868 / 636 = 26.5 (5,409 / 11,459 / 4,375) | 0.0 -> 0.0 | -1,160 -> -585 | 17.3 |
+| IR_NP03 | 4.2 -> 4.2 | part5pt + spd25pt_60s + step_f75_g10pt + pull_mkt_fix30m: 17,574 / 671 = 26.2 | 0.2 -> 0.0 | -3,005 -> -552 | 24.0 |
+| IR_NP06 | 4.8 -> 5.1 | part5pt + pull_scratch_fix15m + kmax2: 39,726 / 1,460 = 27.2 | 0.1 -> 0.0 | -3,005 -> -1,202 | 27.2 |
+Caveats: (1) these stacks are scored on the RECORD-LEVEL books; for the buildable run-merged versions (IRR_NY09, IRC_NY05, IRC_NY06, IRC_AS02) only the plain-order numbers above are run-merged: the stack on run-merged bars is pending IRM's re-score. (2) Key names are IRM's (`part5pt`, `trend0.5`, `cut15m_75pt`, `tstep10m_25`, `scr60_b2`, `chand3`, `sup0.4_3s`, ...): exact definitions are in IRM_PROTECTION.md and will be re-posted by IRM with vectors; I have not re-derived them. (3) With the stack the stop-outs fall to 0-0.3 per 100 and the daily-cap question changes: the caps table below is for the PLAIN order.
+
 **PER-BOOK CAPS (exact-engine daily series, run-merged sets where buildable; R = 150 pts x 20 $ x 2 lots = 6,000 $; scales with lots).** Daily loss cap = after the day's realized loss reaches the cap, no further entry that session (sequential simulation on the real trade order; the cap cannot prevent the FIRST full stop, which is about 1 R by itself). Full-stops-per-day cap: the maximum observed is 1 full stop per day for every book (no day with 2 or more in 3.6 years), so a cap of 1 never binds and is pure insurance.
 | book | days traded | worst day (R) | days worse than -0.25 R / -0.5 R / -1 R | days with a full stop | net uncapped $ | net with cap 0.25 R or 0.5 R $ (entries skipped) | net with cap 1 R $ (skipped) |
 |---|---|---|---|---|---|---|---|

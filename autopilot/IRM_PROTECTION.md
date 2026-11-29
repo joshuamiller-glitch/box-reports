@@ -1877,3 +1877,2047 @@ Same method, same tape, same rule (income/DD first, folds A, B, L6M positive); o
 
 Missing here: IR_AS04. Reading: the median winner fills in 12-110 s but p90 is 4-20 minutes and p95 10-32 minutes, so a pull at the winners' own p75/p90/p95 cuts winners that were still on their way; this is why every pull row in the book sections lowers income (the rows show what the pulled trades would have made left alone).
 IR_AS04 (not in the IR2T table, computed by IRM from the same 150 ms trades): 469 trades, win 90%, winners time-to-target p50 / p75 / p90 / p95 = 45 / 213 / 824 / 1556 s, 42% of wins <= 30 s.
+
+
+---
+
+# OTHER TICK-TAPE SURVIVORS (same pipeline, same rule; manifest books that pass the 150 ms gates; duplicate event files NY02-04, AS05, NP04, LO10 are the same trades as NY01, AS04, NP03 and are not repeated)
+**Reading the table for these books:** IR_AS03 (bare fails folds: fold B -2,520, L6M -3,954) and IR_NP05 (stack luck p 0.19: NOT beaten) must not be coded; IR_LO07 bare fold A is negative (-5,248) so its stack passes all folds only because of the half-lot cut and a 60 pt stop. Stacks are greedy in-sample picks as above.
+
+
+---
+
+## IR_AS07 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 1.0 ($5,438 / DD $5,416) vs bell 0.8 ($5,085 / DD $6,537); best time exit alone by income/DD = tx45m (1.3). Pull rules from the book's own winners' time-to-target: best row pull_uw_p95 = 2.0 (income $6,105, DD $3,056) beats the bare 60-min row (1.0) and the bell row (0.8).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $13,661, DD $2,494, income/DD 5.5, largest loss $-1,237, worst day $-1,237; fold-A-only pick = part5pt (fold B $8,319).
+**Best stack:** part5pt+pull_uw_p95+step_f75_g20pt+cut30m_30pt -> income $12,946, max DD $769, income/DD 16.8, fold A $3,058, fold B $9,888, L6M $5,472, stop-outs 0.0 per 100, largest loss $-750, worst day $-750, date-shift luck p 0.05 (real 12,946 vs shifted median 3,505 / max 6,113).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** STRUCT, SUP, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. pull_uw_p95: PULL (time-to-target, p95 of the book's past winners, expanding window, no look-ahead): if the target has not filled by then: exit at market only if under water, else one more window
+3. step_f75_g20pt: STEP (relay key step): best open profit >= 75% of the target -> resting stop to entry - 20 pt
+4. cut30m_30pt: CUTAT (relay key cutat): one check at the first second after 30 min in the trade: open P&L <= -30 pt -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 438 | 5,085 | 6,537 | 0.8 | 2,697 | 2,388 | 6,154 | 2 (0.5) | 8.0 | -3,005 | -3,005 |
+| + part5pt | 438 | 15,258 | 3,172 | 4.8 | 5,937 | 9,320 | 7,272 | 2 (0.5) | 8.4 | -1,755 | -1,755 |
+| + pull_uw_p95 | 471 | 12,993 | 1,163 | 11.2 | 3,423 | 9,570 | 5,690 | 0 (0.0) | 21.7 | -932 | -857 |
+| + step_f75_g20pt | 473 | 12,996 | 825 | 15.7 | 3,213 | 9,783 | 5,445 | 0 (0.0) | 22.6 | -815 | -815 |
+| + cut30m_30pt | 473 | 12,946 | 769 | 16.8 | 3,058 | 9,888 | 5,472 | 0 (0.0) | 22.6 | -750 | -750 |
+
+
+Vector: irm/IRM_vec_IR_AS07_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_AS07 detail tables
+
+## IR_AS07 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| hold to bell (no time exit) | 438 | 5,085 | 6,537 | 0.8 | 2,697 | 2,388 | 6,154 | 2 (0.5) | 8.0 | -3,005 | -3,005 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 476 | -874 | 4,630 | -0.2 | -1,075 | 201 | 2,920 | 0 (0.0) | 34.2 | -1,110 | -1,110 |
+| tx10m | 476 | 1,791 | 3,756 | 0.5 | 605 | 1,186 | 3,315 | 0 (0.0) | 29.0 | -1,720 | -1,720 |
+| tx15m | 476 | -214 | 4,386 | -0.0 | -320 | 106 | 2,660 | 0 (0.0) | 25.6 | -1,900 | -1,900 |
+| tx30m | 473 | 3,696 | 3,176 | 1.2 | 1,260 | 2,436 | 3,000 | 0 (0.0) | 17.5 | -1,440 | -1,280 |
+| tx45m | 465 | 5,059 | 4,006 | 1.3 | 2,444 | 2,615 | 3,320 | 0 (0.0) | 15.3 | -1,935 | -1,935 |
+| tx60m (bare) | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| tx90m | 454 | 6,228 | 6,595 | 0.9 | 3,999 | 2,229 | 5,624 | 1 (0.2) | 11.2 | -3,005 | -3,005 |
+| bell (none) | 438 | 5,085 | 6,537 | 0.8 | 2,697 | 2,388 | 6,154 | 2 (0.5) | 8.0 | -3,005 | -3,005 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 476 | 276 | 4,931 | 0.1 | -125 | 401 | 3,490 | 0 (0.0) | 27.9 | -1,820 | -1,820 | 147 | -24,121 | -18,208 |
+| pull_mkt_p90 | 472 | 4,451 | 3,334 | 1.3 | 1,520 | 2,930 | 3,975 | 0 (0.0) | 22.5 | -1,420 | -1,205 | 113 | -21,852 | -20,113 |
+| pull_mkt_p95 | 471 | 6,100 | 3,056 | 2.0 | 2,195 | 3,905 | 3,845 | 0 (0.0) | 20.2 | -1,700 | -1,625 | 99 | -20,259 | -20,245 |
+| pull_mkt_fix2m | 476 | -3,189 | 6,025 | -0.5 | -1,890 | -1,299 | 2,095 | 0 (0.0) | 38.0 | -1,710 | -1,710 | 253 | -19,825 | -10,596 |
+| pull_mkt_fix5m | 476 | -799 | 4,540 | -0.2 | -1,065 | 266 | 2,905 | 0 (0.0) | 34.2 | -1,110 | -1,110 | 200 | -21,418 | -14,505 |
+| pull_mkt_fix10m | 476 | 1,846 | 3,756 | 0.5 | 605 | 1,241 | 3,370 | 0 (0.0) | 29.0 | -1,720 | -1,720 | 150 | -22,391 | -17,972 |
+| pull_mkt_fix15m | 476 | -224 | 4,386 | -0.1 | -320 | 96 | 2,650 | 0 (0.0) | 25.6 | -1,870 | -1,870 | 134 | -25,599 | -19,110 |
+| pull_mkt_fix30m | 473 | 3,681 | 3,176 | 1.2 | 1,245 | 2,436 | 3,015 | 0 (0.0) | 17.5 | -1,440 | -1,280 | 89 | -23,821 | -21,237 |
+| pull_scratch_p75 | 474 | 691 | 5,657 | 0.1 | 1,715 | -1,024 | 3,080 | 0 (0.0) | 19.2 | -2,065 | -2,065 | 98 | -22,544 | -18,275 |
+| pull_scratch_p90 | 468 | 5,660 | 4,410 | 1.3 | 3,185 | 2,475 | 3,360 | 0 (0.0) | 16.5 | -1,665 | -1,590 | 67 | -13,619 | -14,230 |
+| pull_scratch_p95 | 465 | 5,054 | 4,601 | 1.1 | 3,245 | 1,809 | 3,170 | 0 (0.0) | 16.8 | -1,825 | -1,825 | 65 | -14,740 | -14,175 |
+| pull_scratch_fix2m | 476 | -889 | 3,775 | -0.2 | -950 | 61 | 2,145 | 0 (0.0) | 25.0 | -2,065 | -2,065 | 187 | -16,820 | -7,991 |
+| pull_scratch_fix5m | 476 | 1,021 | 3,880 | 0.3 | -220 | 1,241 | 3,995 | 0 (0.0) | 20.4 | -2,065 | -2,065 | 130 | -18,874 | -15,715 |
+| pull_scratch_fix10m | 476 | 786 | 4,561 | 0.2 | 765 | 21 | 2,855 | 0 (0.0) | 18.3 | -2,065 | -2,065 | 98 | -22,874 | -18,430 |
+| pull_scratch_fix15m | 474 | 1,101 | 3,852 | 0.3 | 140 | 960 | 3,220 | 0 (0.0) | 16.0 | -1,060 | -1,025 | 82 | -21,167 | -17,173 |
+| pull_scratch_fix30m | 466 | 4,710 | 4,366 | 1.1 | 2,255 | 2,455 | 3,210 | 0 (0.0) | 12.2 | -1,665 | -1,590 | 46 | -16,678 | -15,263 |
+| pull_uw_p75 | 476 | 541 | 4,646 | 0.1 | -145 | 686 | 3,490 | 0 (0.0) | 29.0 | -1,820 | -1,820 | 140 | -24,383 | -18,734 |
+| pull_uw_p90 | 472 | 3,981 | 3,334 | 1.2 | 1,425 | 2,555 | 3,975 | 0 (0.0) | 23.7 | -1,420 | -1,205 | 109 | -22,168 | -19,958 |
+| pull_uw_p95 | 471 | 6,105 | 3,056 | 2.0 | 2,065 | 4,040 | 3,845 | 0 (0.0) | 21.2 | -1,700 | -1,625 | 96 | -20,480 | -20,470 |
+| pull_uw_fix2m | 476 | -3,014 | 5,955 | -0.5 | -2,095 | -919 | 2,115 | 0 (0.0) | 43.7 | -1,710 | -1,710 | 210 | -22,881 | -13,828 |
+| pull_uw_fix5m | 476 | -1,119 | 4,575 | -0.2 | -1,035 | -84 | 2,555 | 0 (0.0) | 36.3 | -1,110 | -1,110 | 174 | -23,692 | -16,384 |
+| pull_uw_fix10m | 476 | 2,086 | 3,756 | 0.6 | 845 | 1,241 | 3,370 | 0 (0.0) | 29.2 | -1,720 | -1,720 | 137 | -23,128 | -18,949 |
+| pull_uw_fix15m | 476 | -119 | 4,166 | -0.0 | -435 | 316 | 2,650 | 0 (0.0) | 25.8 | -1,870 | -1,870 | 121 | -26,471 | -20,087 |
+| pull_uw_fix30m | 473 | 3,776 | 3,176 | 1.2 | 1,735 | 2,041 | 3,015 | 0 (0.0) | 17.8 | -1,440 | -1,280 | 78 | -23,988 | -21,498 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 476 | -5,554 | 5,737 | -1.0 | -1,830 | -3,724 | -885 | 277 (58.2) | 58.4 | -695 | -695 |
+| stop5 | 476 | -4,744 | 5,437 | -0.9 | -2,000 | -2,744 | -105 | 214 (45.0) | 45.4 | -695 | -695 |
+| stop7.5 | 476 | -3,639 | 4,551 | -0.8 | -505 | -3,134 | -740 | 161 (33.8) | 35.3 | -695 | -695 |
+| stop10 | 475 | -4,799 | 6,281 | -0.8 | -1,130 | -3,669 | -145 | 134 (28.2) | 30.9 | -695 | -695 |
+| stop12.5 | 475 | -4,259 | 6,351 | -0.7 | -885 | -3,374 | 1,135 | 110 (23.2) | 26.5 | -695 | -794 |
+| stop15 | 474 | -2,074 | 4,907 | -0.4 | 275 | -2,349 | 1,525 | 88 (18.6) | 23.0 | -695 | -894 |
+| stop20 | 473 | -164 | 4,301 | -0.0 | 1,255 | -1,419 | 1,905 | 61 (12.9) | 18.6 | -835 | -835 |
+| stop30 | 470 | -1,010 | 6,006 | -0.2 | 1,950 | -2,960 | 2,070 | 40 (8.5) | 16.0 | -835 | -1,135 |
+| stop45 | 463 | 2,724 | 4,188 | 0.7 | 3,409 | -685 | 2,350 | 15 (3.2) | 14.3 | -1,080 | -1,574 |
+| stop60 | 461 | 4,884 | 4,110 | 1.2 | 3,409 | 1,474 | 3,425 | 7 (1.5) | 13.7 | -1,220 | -1,220 |
+| stop90 | 459 | 3,163 | 5,790 | 0.5 | 3,409 | -246 | 3,974 | 4 (0.9) | 13.7 | -1,815 | -1,810 |
+| stop120 | 457 | 2,863 | 5,594 | 0.5 | 3,409 | -546 | 3,974 | 2 (0.4) | 13.8 | -2,405 | -2,405 |
+| stop150 (bare) | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 476 | 1,866 | 2,057 | 0.9 | -720 | 2,586 | 2,775 | 0 (0.0) | 34.0 | -1,570 | -1,570 |
+| cancel3s | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| chand4 | 472 | 5,791 | 1,838 | 3.2 | 2,485 | 3,305 | 2,624 | 0 (0.0) | 17.8 | -1,050 | -1,050 |
+| cool5m | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| cut30m_30pt | 461 | 5,864 | 4,326 | 1.4 | 3,229 | 2,634 | 3,480 | 0 (0.0) | 13.4 | -1,440 | -1,280 |
+| dcap1 | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| imb5s_0.4 | 464 | 5,589 | 3,129 | 1.8 | 2,709 | 2,880 | 3,465 | 0 (0.0) | 15.1 | -1,960 | -1,960 |
+| kmax3 | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| part5pt | 457 | 13,661 | 2,494 | 5.5 | 5,342 | 8,319 | 5,717 | 0 (0.0) | 14.0 | -1,237 | -1,237 |
+| pull_uw_p95 | 471 | 6,105 | 3,056 | 2.0 | 2,065 | 4,040 | 3,845 | 0 (0.0) | 21.2 | -1,700 | -1,625 |
+| recov10pt_b2 | 459 | 5,343 | 4,167 | 1.3 | 3,114 | 2,229 | 2,994 | 0 (0.0) | 15.0 | -2,310 | -2,310 |
+| scr60_b0 | 457 | 5,418 | 5,416 | 1.0 | 3,409 | 2,009 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| spd25pt_60s | 459 | 4,128 | 4,346 | 0.9 | 3,409 | 719 | 3,224 | 0 (0.0) | 14.2 | -1,520 | -1,584 |
+| step_f25_g5pt | 473 | 4,381 | 1,557 | 2.8 | 1,275 | 3,105 | 1,979 | 0 (0.0) | 32.8 | -1,025 | -1,025 |
+| struct4pt X | 473 | 931 | 4,802 | 0.2 | 2,485 | -1,554 | 1,495 | 0 (0.0) | 22.0 | -1,025 | -1,189 |
+| stuck30m_best2 | 467 | 5,810 | 4,581 | 1.3 | 3,015 | 2,795 | 4,075 | 0 (0.0) | 15.0 | -2,310 | -2,310 |
+| sup0.4_3s X | 461 | 469 | 7,787 | 0.1 | 3,695 | -3,226 | 3,584 | 0 (0.0) | 24.1 | -2,310 | -2,310 |
+| swing1pt X | 476 | 2,761 | 2,572 | 1.1 | -470 | 3,231 | 4,025 | 0 (0.0) | 29.2 | -1,570 | -1,570 |
+| tinst50 | 457 | 7,148 | 5,196 | 1.4 | 4,364 | 2,784 | 3,684 | 0 (0.0) | 15.3 | -2,310 | -2,310 |
+| trend1 | 452 | 6,067 | 5,416 | 1.1 | 4,264 | 1,803 | 3,824 | 0 (0.0) | 13.3 | -2,310 | -2,310 |
+| ts30m | 457 | 5,348 | 5,540 | 1.0 | 3,409 | 1,939 | 3,919 | 0 (0.0) | 16.0 | -2,310 | -2,310 |
+| tstep15m_25 | 463 | 5,889 | 4,336 | 1.4 | 3,464 | 2,425 | 3,365 | 0 (0.0) | 13.4 | -1,505 | -1,430 |
+| vol1.5 X | 219 | 1,380 | 1,382 | 1.0 | 1,435 | -54 | 329 | 0 (0.0) | 19.6 | -1,025 | -1,025 |
+| xs2_uw15 X | 460 | 1,834 | 6,838 | 0.3 | 3,125 | -1,291 | 3,904 | 0 (0.0) | 14.8 | -2,185 | -2,185 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 473 | -2,324 | 4,697 | -0.5 | 435 | -2,759 | 240 | 0 (0.0) | 29.0 | -1,115 | -1,214 |
+| relay_L2 | 462 | -2,146 | 4,944 | -0.4 | 459 | -2,606 | 869 | 0 (0.0) | 29.0 | -1,115 | -1,145 |
+| relay_L3 | 461 | -3,666 | 6,449 | -0.6 | 445 | -4,111 | 869 | 0 (0.0) | 29.7 | -925 | -1,145 |
+| relay_T1 | 472 | 2,946 | 2,833 | 1.0 | -155 | 3,101 | 2,420 | 0 (0.0) | 33.9 | -2,255 | -2,255 |
+| relay_T2 | 476 | 831 | 2,925 | 0.3 | -960 | 1,791 | 2,855 | 0 (0.0) | 41.8 | -1,570 | -1,570 |
+| relay_LT | 454 | -5,202 | 6,061 | -0.9 | -576 | -4,626 | -216 | 0 (0.0) | 43.4 | -1,730 | -1,730 |
+| relay_scr | 457 | 5,093 | 5,416 | 0.9 | 3,409 | 1,684 | 3,974 | 0 (0.0) | 13.8 | -2,310 | -2,310 |
+| relay_spd | 457 | 3,133 | 5,469 | 0.6 | 3,409 | -276 | 3,974 | 0 (0.0) | 14.0 | -2,310 | -2,310 |
+| relay_struct | 473 | -2,234 | 4,607 | -0.5 | 435 | -2,669 | 240 | 0 (0.0) | 29.0 | -1,025 | -1,214 |
+| relay_part | 457 | 5,871 | 4,573 | 1.3 | 3,409 | 2,461 | 3,584 | 0 (0.0) | 13.6 | -1,662 | -1,662 |
+| relay_xs | 466 | 260 | 7,130 | 0.0 | 2,940 | -2,680 | 2,829 | 0 (0.0) | 16.1 | -1,395 | -1,299 |
+| relay_ts | 457 | 5,348 | 5,540 | 1.0 | 3,409 | 1,939 | 3,919 | 0 (0.0) | 16.0 | -2,310 | -2,310 |
+| relay_cutat | 457 | 4,593 | 6,240 | 0.7 | 3,409 | 1,184 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| relay_stuck | 473 | 3,776 | 3,176 | 1.2 | 1,735 | 2,041 | 3,015 | 0 (0.0) | 17.8 | -1,440 | -1,280 |
+| relay_recov | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| relay_tstep | 470 | 3,815 | 4,234 | 0.9 | 1,590 | 2,225 | 3,180 | 0 (0.0) | 15.7 | -2,255 | -2,255 |
+| relay_imb | 461 | 5,814 | 3,274 | 1.8 | 3,659 | 2,154 | 3,699 | 0 (0.0) | 15.8 | -1,380 | -1,380 |
+| relay_sup2 | 461 | 469 | 7,787 | 0.1 | 3,695 | -3,226 | 3,584 | 0 (0.0) | 24.1 | -2,310 | -2,310 |
+| relay_cool | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| relay_kmax | 455 | 5,288 | 5,470 | 1.0 | 3,334 | 1,954 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+| relay_dcap | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0 (0.0) | 13.6 | -2,310 | -2,310 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 457 | 5,438 | 5,416 | 1.0 | 3,409 | 2,029 | 3,974 | 0.0 | -2,310 | -2,310 | 0.05 (5,438 / -3,083 / 3,865) |
+| bell | 438 | 5,085 | 6,537 | 0.8 | 2,697 | 2,388 | 6,154 | 0.5 | -3,005 | -3,005 | 0.05 (5,085 / -6,490 / 3,687) |
+| best_single:part5pt | 457 | 13,661 | 2,494 | 5.5 | 5,342 | 8,319 | 5,717 | 0.0 | -1,237 | -1,237 | 0.05 (13,661 / 4,433 / 8,393) |
+| stack_b60:part5pt+step_f75_g20pt+tx90m | 459 | 15,138 | 854 | 17.7 | 5,634 | 9,504 | 5,637 | 0.0 | -767 | -767 | 0.05 (15,138 / 5,121 / 7,916) |
+| stack_bell:part5pt+pull_uw_p95+step_f75_g20pt+cut30m_30pt | 473 | 12,946 | 769 | 16.8 | 3,058 | 9,888 | 5,472 | 0.0 | -750 | -750 | 0.05 (12,946 / 3,505 / 6,113) |
+| foldApick:part5pt | 457 | 13,661 | 2,494 | 5.5 | 5,342 | 8,319 | 5,717 | 0.0 | -1,237 | -1,237 | 0.05 (13,661 / 4,433 / 8,393) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 1.0 -> part5pt 5.5 -> step_f75_g20pt 13.8 -> tx90m 17.7
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 0.8 -> part5pt 4.8 -> pull_uw_p95 11.2 -> step_f75_g20pt 15.7 -> cut30m_30pt 16.8
+
+
+---
+
+## IR_AS08 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 2.1 ($6,413 / DD $3,005) vs bell 0.8 ($5,133 / DD $6,686); best time exit alone by income/DD = tx60m (2.1). Pull rules from the book's own winners' time-to-target: best row pull_scratch_p90 = 1.6 (income $4,918, DD $3,005) does not beat the bare 60-min row (2.1) and the bell row (0.8).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $9,990, DD $1,965, income/DD 5.1, largest loss $-1,965, worst day $-1,890; fold-A-only pick = pull_scratch_p90 (fold B $2,025).
+**Best stack:** part5pt+ts30m+spd37.5pt_30s+sup0.5_5s -> income $8,801, max DD $925, income/DD 9.5, fold A $2,163, fold B $6,638, L6M $4,199, stop-outs 0.0 per 100, largest loss $-925, worst day $-850, date-shift luck p 0.05 (real 8,801 vs shifted median 2,774 / max 5,221).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CHAND, STRUCT, STUCK, SWING.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. ts30m: TS (relay key ts): at 30 min: in profit/flat -> stop to entry; under water -> leave at market when back at entry
+3. spd37.5pt_30s: SPD (relay key spd): open P&L < 0 and price 30 s ago is >= 37.5 pt against relative to now -> market exit
+4. sup0.5_5s: SUP (relay key sup2, L2-only): under water and the resting size at the first 3 own-side levels (bs3 / as3 of the per-second L2 feed) has stayed below 50% of its mean over the 3 s before the fill (entry value >= 6) for 5 consecutive seconds -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 266 | 5,133 | 6,686 | 0.8 | -753 | 5,885 | 5,036 | 2 (0.8) | 6.8 | -4,170 | -4,095 |
+| + part5pt | 266 | 10,433 | 3,476 | 3.0 | 2,507 | 7,925 | 5,036 | 2 (0.8) | 6.8 | -2,142 | -2,067 |
+| + ts30m | 266 | 9,523 | 1,965 | 4.8 | 2,995 | 6,528 | 4,761 | 1 (0.4) | 15.4 | -1,965 | -1,890 |
+| + spd37.5pt_30s | 267 | 9,593 | 1,517 | 6.3 | 2,450 | 7,143 | 4,761 | 0 (0.0) | 15.7 | -925 | -912 |
+| + sup0.5_5s | 270 | 8,801 | 925 | 9.5 | 2,163 | 6,638 | 4,199 | 0 (0.0) | 20.0 | -925 | -850 |
+
+
+Vector: irm/IRM_vec_IR_AS08_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_AS08 detail tables
+
+## IR_AS08 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| hold to bell (no time exit) | 266 | 5,133 | 6,686 | 0.8 | -753 | 5,885 | 5,036 | 2 (0.8) | 6.8 | -4,170 | -4,095 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 269 | -1,162 | 4,732 | -0.2 | 632 | -1,794 | 1,911 | 1 (0.4) | 27.1 | -3,005 | -2,930 |
+| tx10m | 269 | -1,092 | 5,886 | -0.2 | 1,552 | -2,644 | 1,951 | 1 (0.4) | 23.4 | -3,005 | -2,930 |
+| tx15m | 269 | 843 | 4,688 | 0.2 | 1,862 | -1,019 | 2,686 | 1 (0.4) | 18.6 | -3,005 | -2,930 |
+| tx30m | 268 | 2,578 | 3,541 | 0.7 | 1,947 | 630 | 3,191 | 1 (0.4) | 15.7 | -3,005 | -2,930 |
+| tx45m | 268 | 3,378 | 3,232 | 1.0 | 1,562 | 1,815 | 3,566 | 1 (0.4) | 13.4 | -3,005 | -2,930 |
+| tx60m (bare) | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| tx90m | 266 | 1,533 | 6,036 | 0.3 | -1,193 | 2,725 | 3,331 | 2 (0.8) | 9.4 | -4,170 | -4,095 |
+| bell (none) | 266 | 5,133 | 6,686 | 0.8 | -753 | 5,885 | 5,036 | 2 (0.8) | 6.8 | -4,170 | -4,095 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 269 | -272 | 5,581 | -0.0 | 2,537 | -2,809 | 1,396 | 1 (0.4) | 24.9 | -3,005 | -2,930 | 84 | -10,947 | -4,187 |
+| pull_mkt_p90 | 269 | 2,438 | 4,443 | 0.5 | 2,772 | -334 | 3,131 | 1 (0.4) | 20.1 | -3,005 | -2,930 | 67 | -8,864 | -4,814 |
+| pull_mkt_p95 | 268 | 3,248 | 3,677 | 0.9 | 2,467 | 780 | 3,156 | 1 (0.4) | 19.4 | -3,005 | -2,930 | 62 | -8,355 | -5,190 |
+| pull_mkt_fix2m | 269 | -3,542 | 4,602 | -0.8 | 37 | -3,579 | 226 | 1 (0.4) | 39.0 | -3,005 | -2,930 | 141 | -10,082 | -52 |
+| pull_mkt_fix5m | 269 | -1,197 | 4,732 | -0.3 | 632 | -1,829 | 1,911 | 1 (0.4) | 27.1 | -3,005 | -2,930 | 101 | -10,594 | -2,909 |
+| pull_mkt_fix10m | 269 | -1,112 | 5,886 | -0.2 | 1,532 | -2,644 | 1,951 | 1 (0.4) | 23.8 | -3,005 | -2,930 | 74 | -12,538 | -4,938 |
+| pull_mkt_fix15m | 269 | 838 | 4,688 | 0.2 | 1,857 | -1,019 | 2,686 | 1 (0.4) | 18.6 | -3,005 | -2,930 | 55 | -11,226 | -5,576 |
+| pull_mkt_fix30m | 268 | 2,578 | 3,541 | 0.7 | 1,947 | 630 | 3,191 | 1 (0.4) | 15.7 | -3,005 | -2,930 | 38 | -10,489 | -6,654 |
+| pull_scratch_p75 | 269 | 2,398 | 4,006 | 0.6 | 2,617 | -219 | 2,156 | 1 (0.4) | 17.5 | -3,005 | -2,930 | 62 | -7,670 | -3,385 |
+| pull_scratch_p90 | 268 | 4,918 | 3,005 | 1.6 | 2,892 | 2,025 | 2,916 | 1 (0.4) | 14.6 | -3,005 | -2,930 | 48 | -4,172 | -1,677 |
+| pull_scratch_p95 | 268 | 4,433 | 3,005 | 1.5 | 2,637 | 1,795 | 2,676 | 1 (0.4) | 14.9 | -3,005 | -2,930 | 43 | -4,123 | -1,168 |
+| pull_scratch_fix2m | 269 | -3,182 | 4,637 | -0.7 | 182 | -3,364 | 271 | 1 (0.4) | 24.2 | -3,005 | -2,930 | 101 | -9,529 | -1,459 |
+| pull_scratch_fix5m | 269 | -1,572 | 5,248 | -0.3 | 722 | -2,294 | 2,051 | 1 (0.4) | 17.5 | -3,005 | -2,930 | 74 | -10,578 | -4,318 |
+| pull_scratch_fix10m | 269 | 943 | 4,006 | 0.2 | 1,207 | -264 | 2,111 | 1 (0.4) | 14.9 | -3,005 | -2,930 | 44 | -9,548 | -5,463 |
+| pull_scratch_fix15m | 269 | 2,958 | 3,005 | 1.0 | 2,077 | 881 | 2,886 | 1 (0.4) | 12.6 | -3,005 | -2,930 | 34 | -8,305 | -4,685 |
+| pull_scratch_fix30m | 268 | 3,098 | 3,005 | 1.0 | 1,617 | 1,480 | 2,676 | 1 (0.4) | 12.3 | -3,005 | -2,930 | 22 | -7,501 | -4,311 |
+| pull_uw_p75 | 269 | -167 | 5,571 | -0.0 | 2,632 | -2,799 | 1,396 | 1 (0.4) | 28.3 | -3,005 | -2,930 | 76 | -11,443 | -4,788 |
+| pull_uw_p90 | 269 | 2,688 | 4,368 | 0.6 | 2,947 | -259 | 3,131 | 1 (0.4) | 22.7 | -3,005 | -2,930 | 58 | -9,166 | -5,366 |
+| pull_uw_p95 | 268 | 3,353 | 3,677 | 0.9 | 2,572 | 780 | 3,156 | 1 (0.4) | 22.0 | -3,005 | -2,930 | 57 | -8,626 | -5,566 |
+| pull_uw_fix2m | 269 | -3,652 | 4,452 | -0.8 | -288 | -3,364 | 336 | 1 (0.4) | 43.9 | -3,005 | -2,930 | 116 | -11,921 | -1,781 |
+| pull_uw_fix5m | 269 | -1,102 | 4,732 | -0.2 | 522 | -1,624 | 1,976 | 1 (0.4) | 30.5 | -3,005 | -2,930 | 80 | -12,077 | -4,487 |
+| pull_uw_fix10m | 269 | -932 | 5,851 | -0.2 | 1,677 | -2,609 | 1,951 | 1 (0.4) | 24.2 | -3,005 | -2,930 | 65 | -13,035 | -5,615 |
+| pull_uw_fix15m | 269 | 963 | 4,688 | 0.2 | 1,982 | -1,019 | 2,686 | 1 (0.4) | 19.0 | -3,005 | -2,930 | 47 | -11,702 | -6,177 |
+| pull_uw_fix30m | 268 | 2,733 | 3,541 | 0.8 | 1,952 | 780 | 3,191 | 1 (0.4) | 14.9 | -3,005 | -2,930 | 34 | -10,480 | -6,800 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 272 | -3,821 | 3,938 | -1.0 | -1,512 | -2,309 | -649 | 160 (58.8) | 59.2 | -430 | -770 |
+| stop5 | 272 | -4,841 | 4,852 | -1.0 | -1,657 | -3,184 | -1,084 | 133 (48.9) | 49.3 | -430 | -770 |
+| stop7.5 | 272 | -3,911 | 3,911 | -1.0 | -477 | -3,434 | -844 | 101 (37.1) | 37.5 | -430 | -770 |
+| stop10 | 272 | -2,621 | 2,621 | -1.0 | -477 | -2,144 | -449 | 77 (28.3) | 30.1 | -430 | -770 |
+| stop12.5 | 272 | -761 | 2,619 | -0.3 | 1,093 | -1,854 | -829 | 58 (21.3) | 24.6 | -430 | -779 |
+| stop15 | 272 | 1,274 | 1,979 | 0.6 | 1,138 | 136 | -564 | 45 (16.5) | 20.2 | -430 | -919 |
+| stop20 | 272 | 3,934 | 1,455 | 2.7 | 2,028 | 1,906 | 851 | 28 (10.3) | 15.4 | -495 | -804 |
+| stop30 | 272 | 3,739 | 1,967 | 1.9 | 1,718 | 2,021 | 2,451 | 16 (5.9) | 13.6 | -895 | -1,465 |
+| stop45 | 271 | 4,608 | 2,047 | 2.3 | 2,128 | 2,481 | 3,221 | 8 (3.0) | 12.2 | -1,055 | -1,865 |
+| stop60 | 270 | 3,693 | 2,517 | 1.5 | 1,888 | 1,806 | 2,781 | 6 (2.2) | 11.9 | -1,295 | -1,215 |
+| stop90 | 268 | 3,838 | 2,792 | 1.4 | 3,182 | 655 | 2,176 | 3 (1.1) | 11.6 | -1,810 | -1,810 |
+| stop120 | 268 | 7,003 | 2,415 | 2.9 | 3,182 | 3,820 | 4,061 | 1 (0.4) | 10.8 | -2,415 | -2,340 |
+| stop150 (bare) | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 269 | -2,942 | 5,653 | -0.5 | -558 | -2,384 | 2,161 | 1 (0.4) | 32.0 | -3,005 | -2,930 |
+| cancel30s | 248 | 5,605 | 3,005 | 1.9 | 2,750 | 2,855 | 3,986 | 1 (0.4) | 10.5 | -3,005 | -2,930 |
+| chand4 | 268 | 3,258 | 4,198 | 0.8 | 1,807 | 1,450 | 2,821 | 1 (0.4) | 15.3 | -3,005 | -2,930 |
+| cool5m | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| cut15m_75pt | 268 | 4,498 | 4,017 | 1.1 | 3,182 | 1,315 | 4,061 | 1 (0.4) | 11.2 | -3,005 | -2,930 |
+| dcap1 | 267 | 6,338 | 3,019 | 2.1 | 3,182 | 3,155 | 4,061 | 1 (0.4) | 10.9 | -3,005 | -3,005 |
+| imb10s_0.3 | 269 | 6,638 | 3,005 | 2.2 | 2,947 | 3,691 | 4,101 | 1 (0.4) | 11.9 | -3,005 | -2,930 |
+| kmax2 | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| part5pt | 268 | 9,990 | 1,965 | 5.1 | 3,937 | 6,053 | 4,526 | 1 (0.4) | 11.2 | -1,965 | -1,890 |
+| pull_scratch_p90 | 268 | 4,918 | 3,005 | 1.6 | 2,892 | 2,025 | 2,916 | 1 (0.4) | 14.6 | -3,005 | -2,930 |
+| recov20pt_b2 | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| scr20_b0 | 268 | 6,433 | 3,005 | 2.1 | 3,422 | 3,010 | 3,716 | 1 (0.4) | 11.2 | -3,005 | -2,930 |
+| spd37.5pt_60s | 269 | 6,753 | 2,104 | 3.2 | 2,313 | 4,440 | 4,061 | 0 (0.0) | 11.5 | -1,400 | -1,400 |
+| step_f75_g75pt | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| struct4pt X | 269 | -1,957 | 4,471 | -0.4 | 52 | -2,009 | 1,716 | 1 (0.4) | 39.4 | -3,005 | -2,930 |
+| stuck30m_best2 | 268 | 2,998 | 3,753 | 0.8 | 2,522 | 475 | 3,191 | 1 (0.4) | 13.4 | -3,005 | -2,930 |
+| sup0.5_5s | 269 | 6,568 | 3,005 | 2.2 | 2,327 | 4,241 | 4,086 | 1 (0.4) | 17.1 | -3,005 | -2,930 |
+| swing1pt X | 269 | -1,142 | 5,623 | -0.2 | 602 | -1,744 | 2,821 | 1 (0.4) | 26.4 | -3,005 | -2,930 |
+| tinst50 | 268 | 7,908 | 3,005 | 2.6 | 3,367 | 4,540 | 4,696 | 1 (0.4) | 11.2 | -3,005 | -2,930 |
+| trend0.25 | 258 | 6,931 | 3,019 | 2.3 | 3,522 | 3,409 | 3,836 | 1 (0.4) | 10.5 | -3,005 | -3,005 |
+| ts15m | 268 | 6,013 | 3,005 | 2.0 | 2,882 | 3,130 | 3,991 | 1 (0.4) | 17.5 | -3,005 | -2,930 |
+| tstep15m_25 | 268 | 3,368 | 3,687 | 0.9 | 3,067 | 300 | 2,621 | 1 (0.4) | 11.6 | -3,005 | -2,930 |
+| vol2 | 165 | 3,891 | 1,377 | 2.8 | 1,824 | 2,067 | 1,130 | 0 (0.0) | 15.2 | -1,050 | -900 |
+| xs1_uw15 | 269 | 4,658 | 1,472 | 3.2 | 2,897 | 1,761 | 1,211 | 0 (0.0) | 15.2 | -1,050 | -900 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 269 | -2,564 | 3,674 | -0.7 | -688 | -1,877 | 376 | 1 (0.4) | 48.3 | -2,747 | -2,672 |
+| relay_L2 | 262 | -1,986 | 3,209 | -0.6 | -553 | -1,432 | 376 | 1 (0.4) | 48.9 | -2,747 | -2,747 |
+| relay_L3 | 264 | -958 | 1,641 | -0.6 | -1,423 | 465 | 376 | 0 (0.0) | 48.9 | -925 | -850 |
+| relay_T1 | 269 | -1,042 | 4,342 | -0.2 | 1,177 | -2,219 | 836 | 1 (0.4) | 33.5 | -3,005 | -2,930 |
+| relay_T2 | 269 | -1,042 | 4,802 | -0.2 | 877 | -1,919 | 1,606 | 1 (0.4) | 39.4 | -3,005 | -2,930 |
+| relay_LT | 261 | -2,756 | 3,664 | -0.8 | -1,123 | -1,633 | 436 | 1 (0.4) | 53.3 | -2,747 | -2,747 |
+| relay_scr | 268 | 5,458 | 3,005 | 1.8 | 2,907 | 2,550 | 3,696 | 1 (0.4) | 11.9 | -3,005 | -2,930 |
+| relay_spd | 269 | 6,753 | 2,104 | 3.2 | 2,313 | 4,440 | 4,061 | 0 (0.0) | 11.5 | -1,400 | -1,400 |
+| relay_struct | 269 | -3,042 | 4,151 | -0.7 | -688 | -2,354 | 376 | 1 (0.4) | 48.3 | -3,005 | -2,930 |
+| relay_part | 268 | 6,570 | 2,747 | 2.4 | 3,182 | 3,388 | 4,084 | 1 (0.4) | 10.8 | -2,747 | -2,672 |
+| relay_xs | 269 | 5,078 | 3,066 | 1.7 | 3,417 | 1,661 | 2,746 | 1 (0.4) | 13.0 | -3,005 | -2,930 |
+| relay_ts | 268 | 5,983 | 3,005 | 2.0 | 2,807 | 3,175 | 4,051 | 1 (0.4) | 13.4 | -3,005 | -2,930 |
+| relay_cutat | 268 | 4,498 | 4,017 | 1.1 | 3,182 | 1,315 | 4,061 | 1 (0.4) | 11.2 | -3,005 | -2,930 |
+| relay_stuck | 268 | 2,733 | 3,541 | 0.8 | 1,952 | 780 | 3,191 | 1 (0.4) | 14.9 | -3,005 | -2,930 |
+| relay_recov | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| relay_tstep | 269 | 1,858 | 4,069 | 0.5 | 1,822 | 36 | 2,881 | 1 (0.4) | 14.1 | -3,005 | -2,930 |
+| relay_imb | 269 | 6,638 | 3,005 | 2.2 | 2,947 | 3,691 | 4,101 | 1 (0.4) | 11.9 | -3,005 | -2,930 |
+| relay_sup2 | 268 | 5,073 | 3,005 | 1.7 | 1,827 | 3,245 | 4,276 | 1 (0.4) | 15.7 | -3,005 | -2,930 |
+| relay_cool | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| relay_kmax | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 1 (0.4) | 10.8 | -3,005 | -2,930 |
+| relay_dcap | 267 | 6,338 | 3,019 | 2.1 | 3,182 | 3,155 | 4,061 | 1 (0.4) | 10.9 | -3,005 | -3,005 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 268 | 6,413 | 3,005 | 2.1 | 3,182 | 3,230 | 4,061 | 0.4 | -3,005 | -2,930 | 0.05 (6,413 / -1,228 / 2,515) |
+| bell | 266 | 5,133 | 6,686 | 0.8 | -753 | 5,885 | 5,036 | 0.8 | -4,170 | -4,095 | 0.05 (5,133 / -224 / 4,499) |
+| best_single:part5pt | 268 | 9,990 | 1,965 | 5.1 | 3,937 | 6,053 | 4,526 | 0.4 | -1,965 | -1,890 | 0.05 (9,990 / 2,937 / 5,562) |
+| stack_b60:part5pt+spd37.5pt_30s+trend0.25 | 259 | 9,881 | 942 | 10.5 | 3,545 | 6,337 | 4,301 | 0.0 | -925 | -925 | 0.05 (9,881 / 2,218 / 4,348) |
+| stack_bell:part5pt+ts30m+spd37.5pt_30s+sup0.5_5s | 270 | 8,801 | 925 | 9.5 | 2,163 | 6,638 | 4,199 | 0.0 | -925 | -850 | 0.05 (8,801 / 2,774 / 5,221) |
+| foldApick:pull_scratch_p90 | 268 | 4,918 | 3,005 | 1.6 | 2,892 | 2,025 | 2,916 | 0.4 | -3,005 | -2,930 | 0.05 (4,918 / -812 / 3,702) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 2.1 -> part5pt 5.1 -> spd37.5pt_30s 9.1 -> trend0.25 10.5
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell -1000000000.0 -> part5pt 3.0 -> ts30m 4.8 -> spd37.5pt_30s 6.3 -> sup0.5_5s 9.5
+
+
+---
+
+## IR_AS03 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD -0.1 ($-720 / DD $7,561) vs bell -0.0 ($-345 / DD $7,994); best time exit alone by income/DD = tx90m (0.2). Pull rules from the book's own winners' time-to-target: best row pull_scratch_fix30m = -0.2 (income $-1,775, DD $7,601) does not beat the bare 60-min row (-0.1) and the bell row (-0.0).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $6,970, DD $2,835, income/DD 2.5, largest loss $-1,750, worst day $-1,750; fold-A-only pick = part5pt (fold B $2,980).
+**Best stack:** part5pt+cut15m_75pt+tx90m -> income $8,683, max DD $1,750, income/DD 5.0, fold A $4,703, fold B $3,980, L6M $813, stop-outs 0.4 per 100, largest loss $-1,750, worst day $-1,750, date-shift luck p 0.05 (real 8,683 vs shifted median 2,276 / max 8,151).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CANCEL, CHAND, COOL, DCAP, IMB, KMAX, PULL, SCR, STRUCT, STUCK, SUP, SWING, TREND, TS, TSTEP, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. cut15m_75pt: CUTAT (relay key cutat): one check at the first second after 15 min in the trade: open P&L <= -75 pt -> market exit
+3. tx90m: TIME EXIT 90 min
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 284 | -345 | 7,994 | -0.0 | 2,260 | -2,605 | -2,474 | 2 (0.7) | 7.4 | -3,030 | -3,030 |
+| + part5pt | 284 | 8,173 | 2,587 | 3.2 | 4,943 | 3,230 | 568 | 2 (0.7) | 7.4 | -1,750 | -1,750 |
+| + cut15m_75pt | 284 | 8,770 | 1,990 | 4.4 | 4,943 | 3,828 | 1,166 | 1 (0.4) | 7.4 | -1,750 | -1,750 |
+| + tx90m | 284 | 8,683 | 1,750 | 5.0 | 4,703 | 3,980 | 813 | 1 (0.4) | 9.9 | -1,750 | -1,750 |
+
+
+Vector: irm/IRM_vec_IR_AS03_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_AS03 detail tables
+
+## IR_AS03 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| hold to bell (no time exit) | 284 | -345 | 7,994 | -0.0 | 2,260 | -2,605 | -2,474 | 2 (0.7) | 7.4 | -3,030 | -3,030 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 284 | -4,895 | 8,206 | -0.6 | -215 | -4,680 | -2,809 | 1 (0.4) | 25.0 | -3,030 | -3,030 |
+| tx10m | 284 | -4,050 | 8,524 | -0.5 | 715 | -4,765 | -3,659 | 1 (0.4) | 19.4 | -3,030 | -3,030 |
+| tx15m | 284 | -3,795 | 8,578 | -0.4 | 465 | -4,260 | -3,979 | 1 (0.4) | 18.7 | -3,030 | -3,030 |
+| tx30m | 284 | -3,540 | 8,371 | -0.4 | 940 | -4,480 | -4,134 | 1 (0.4) | 15.5 | -3,030 | -3,030 |
+| tx45m | 284 | -1,435 | 8,181 | -0.2 | 1,520 | -2,955 | -2,819 | 1 (0.4) | 13.4 | -3,030 | -3,030 |
+| tx60m (bare) | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| tx90m | 284 | 1,200 | 6,309 | 0.2 | 2,730 | -1,530 | -2,829 | 1 (0.4) | 9.9 | -3,030 | -3,030 |
+| bell (none) | 284 | -345 | 7,994 | -0.0 | 2,260 | -2,605 | -2,474 | 2 (0.7) | 7.4 | -3,030 | -3,030 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 284 | -5,455 | 8,146 | -0.7 | -1,120 | -4,335 | -2,624 | 1 (0.4) | 26.4 | -3,030 | -3,030 | 85 | -16,111 | -11,376 |
+| pull_mkt_p90 | 284 | -5,835 | 8,803 | -0.7 | -380 | -5,455 | -4,309 | 1 (0.4) | 22.2 | -3,030 | -3,030 | 69 | -17,654 | -12,539 |
+| pull_mkt_p95 | 284 | -3,865 | 8,461 | -0.5 | 25 | -3,890 | -3,724 | 1 (0.4) | 21.8 | -3,030 | -3,030 | 67 | -15,834 | -12,689 |
+| pull_mkt_fix2m | 284 | -5,665 | 7,161 | -0.8 | -755 | -4,910 | -3,809 | 1 (0.4) | 35.6 | -3,030 | -3,030 | 140 | -13,318 | -8,373 |
+| pull_mkt_fix5m | 284 | -5,000 | 8,276 | -0.6 | -250 | -4,750 | -2,809 | 1 (0.4) | 25.0 | -3,030 | -3,030 | 96 | -15,705 | -11,425 |
+| pull_mkt_fix10m | 284 | -4,040 | 8,514 | -0.5 | 715 | -4,755 | -3,659 | 1 (0.4) | 19.4 | -3,030 | -3,030 | 65 | -16,200 | -12,880 |
+| pull_mkt_fix15m | 284 | -3,830 | 8,578 | -0.4 | 460 | -4,290 | -3,979 | 1 (0.4) | 18.7 | -3,030 | -3,030 | 58 | -16,516 | -13,406 |
+| pull_mkt_fix30m | 284 | -3,520 | 8,351 | -0.4 | 940 | -4,460 | -4,139 | 1 (0.4) | 15.5 | -3,030 | -3,030 | 44 | -17,218 | -14,418 |
+| pull_scratch_p75 | 284 | -6,180 | 9,326 | -0.7 | -650 | -5,530 | -3,889 | 1 (0.4) | 19.0 | -3,030 | -3,030 | 63 | -15,735 | -11,190 |
+| pull_scratch_p90 | 284 | -5,730 | 9,058 | -0.6 | -425 | -5,305 | -5,174 | 1 (0.4) | 16.9 | -3,030 | -3,030 | 50 | -15,287 | -11,247 |
+| pull_scratch_p95 | 284 | -2,430 | 7,336 | -0.3 | -60 | -2,370 | -3,754 | 1 (0.4) | 15.1 | -3,030 | -3,030 | 39 | -9,879 | -9,089 |
+| pull_scratch_fix2m | 284 | -6,835 | 8,476 | -0.8 | -1,810 | -5,025 | -3,554 | 1 (0.4) | 22.2 | -3,030 | -3,030 | 102 | -14,304 | -8,589 |
+| pull_scratch_fix5m | 284 | -4,000 | 8,536 | -0.5 | 750 | -4,750 | -3,789 | 1 (0.4) | 15.8 | -3,030 | -3,030 | 69 | -14,574 | -13,139 |
+| pull_scratch_fix10m | 284 | -4,520 | 9,201 | -0.5 | 1,150 | -5,670 | -3,814 | 1 (0.4) | 14.1 | -3,030 | -3,030 | 49 | -15,607 | -12,967 |
+| pull_scratch_fix15m | 284 | -3,735 | 8,523 | -0.4 | 885 | -4,620 | -4,639 | 1 (0.4) | 12.7 | -3,030 | -3,030 | 40 | -15,339 | -12,324 |
+| pull_scratch_fix30m | 284 | -1,775 | 7,601 | -0.2 | 1,015 | -2,790 | -4,019 | 1 (0.4) | 10.9 | -3,030 | -3,030 | 22 | -12,136 | -11,971 |
+| pull_uw_p75 | 284 | -5,295 | 8,144 | -0.7 | -970 | -4,325 | -2,624 | 1 (0.4) | 28.9 | -3,030 | -3,030 | 78 | -16,438 | -11,863 |
+| pull_uw_p90 | 284 | -5,775 | 8,803 | -0.7 | -320 | -5,455 | -4,309 | 1 (0.4) | 24.3 | -3,030 | -3,030 | 65 | -17,895 | -12,840 |
+| pull_uw_p95 | 284 | -3,825 | 8,461 | -0.5 | 65 | -3,890 | -3,724 | 1 (0.4) | 23.9 | -3,030 | -3,030 | 64 | -16,020 | -12,915 |
+| pull_uw_fix2m | 284 | -5,005 | 7,156 | -0.7 | -460 | -4,545 | -3,814 | 1 (0.4) | 38.4 | -3,030 | -3,030 | 108 | -15,063 | -10,778 |
+| pull_uw_fix5m | 284 | -4,145 | 8,316 | -0.5 | 520 | -4,665 | -2,809 | 1 (0.4) | 26.4 | -3,030 | -3,030 | 73 | -16,578 | -13,153 |
+| pull_uw_fix10m | 284 | -3,650 | 8,514 | -0.4 | 1,050 | -4,700 | -3,659 | 1 (0.4) | 20.4 | -3,030 | -3,030 | 54 | -16,636 | -13,706 |
+| pull_uw_fix15m | 284 | -3,515 | 8,578 | -0.4 | 775 | -4,290 | -3,979 | 1 (0.4) | 19.0 | -3,030 | -3,030 | 50 | -16,762 | -13,967 |
+| pull_uw_fix30m | 284 | -3,415 | 8,351 | -0.4 | 1,045 | -4,460 | -4,139 | 1 (0.4) | 15.5 | -3,030 | -3,030 | 41 | -17,338 | -14,643 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 284 | -1,670 | 3,196 | -0.5 | 75 | -1,745 | -99 | 147 (51.8) | 51.8 | -520 | -520 |
+| stop5 | 284 | -1,955 | 3,886 | -0.5 | 100 | -2,055 | -159 | 118 (41.5) | 41.9 | -520 | -520 |
+| stop7.5 | 284 | -2,415 | 4,928 | -0.5 | 305 | -2,720 | -184 | 96 (33.8) | 34.2 | -520 | -520 |
+| stop10 | 284 | -3,185 | 5,778 | -0.6 | -200 | -2,985 | -119 | 82 (28.9) | 29.6 | -520 | -520 |
+| stop12.5 | 284 | -3,655 | 6,578 | -0.6 | -545 | -3,110 | -49 | 71 (25.0) | 25.7 | -520 | -600 |
+| stop15 | 284 | -3,915 | 6,658 | -0.6 | -805 | -3,110 | -569 | 63 (22.2) | 23.2 | -520 | -680 |
+| stop20 | 284 | -3,520 | 6,162 | -0.6 | -1,080 | -2,440 | -14 | 47 (16.5) | 19.4 | -520 | -885 |
+| stop30 | 284 | -3,595 | 7,248 | -0.5 | 780 | -4,375 | -509 | 32 (11.3) | 15.1 | -635 | -1,220 |
+| stop45 | 284 | -2,585 | 6,255 | -0.4 | 790 | -3,375 | -299 | 15 (5.3) | 12.7 | -930 | -930 |
+| stop60 | 284 | -1,995 | 7,124 | -0.3 | 185 | -2,180 | 236 | 8 (2.8) | 12.0 | -1,225 | -1,225 |
+| stop90 | 284 | -4,040 | 10,784 | -0.4 | 1,800 | -5,840 | -1,589 | 6 (2.1) | 11.6 | -1,850 | -1,850 |
+| stop120 | 284 | -2,465 | 9,209 | -0.3 | 1,800 | -4,265 | -3,174 | 3 (1.1) | 10.9 | -2,450 | -2,450 |
+| stop150 (bare) | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 284 | -4,405 | 7,596 | -0.6 | -120 | -4,285 | -3,404 | 1 (0.4) | 26.4 | -3,030 | -3,030 |
+| cancel3s X | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| chand4 X | 284 | -2,625 | 7,711 | -0.3 | 1,235 | -3,860 | -3,129 | 1 (0.4) | 14.1 | -3,030 | -3,030 |
+| cool5m X | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| cut15m_75pt X | 284 | 35 | 6,806 | 0.0 | 1,800 | -1,765 | -3,199 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| dcap1 X | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| imb5s_0.4 X | 284 | -2,575 | 8,031 | -0.3 | 1,815 | -4,390 | -3,304 | 1 (0.4) | 13.7 | -3,030 | -3,030 |
+| kmax1 X | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| part5pt X | 284 | 6,970 | 2,835 | 2.5 | 3,990 | 2,980 | -254 | 1 (0.4) | 10.9 | -1,750 | -1,750 |
+| pull_scratch_fix30m X | 284 | -1,775 | 7,601 | -0.2 | 1,015 | -2,790 | -4,019 | 1 (0.4) | 10.9 | -3,030 | -3,030 |
+| recov20pt_b2 X | 284 | -325 | 7,561 | -0.0 | 1,800 | -2,125 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| scr60_b0 X | 284 | -965 | 7,714 | -0.1 | 1,805 | -2,770 | -3,954 | 1 (0.4) | 11.6 | -3,030 | -3,030 |
+| spd25pt_60s X | 284 | -60 | 5,407 | -0.0 | 1,340 | -1,400 | 516 | 0 (0.0) | 13.0 | -1,615 | -2,215 |
+| step_f75_g5pt X | 284 | 1,340 | 5,161 | 0.3 | 1,985 | -645 | -2,229 | 1 (0.4) | 15.5 | -3,030 | -3,030 |
+| struct4pt X | 284 | -8,650 | 11,113 | -0.8 | 510 | -9,160 | -6,314 | 1 (0.4) | 29.9 | -3,030 | -3,030 |
+| stuck30m_best2 X | 284 | -3,095 | 8,219 | -0.4 | 920 | -4,015 | -5,089 | 1 (0.4) | 12.7 | -3,030 | -3,030 |
+| sup0.4_3s X | 284 | -2,390 | 8,529 | -0.3 | 1,770 | -4,160 | -4,289 | 1 (0.4) | 15.5 | -3,030 | -3,030 |
+| swing1pt X | 284 | -4,250 | 7,956 | -0.5 | 160 | -4,410 | -3,824 | 1 (0.4) | 21.8 | -3,030 | -3,030 |
+| tinst25 X | 284 | 145 | 7,436 | 0.0 | 2,055 | -1,910 | -3,484 | 1 (0.4) | 13.0 | -3,030 | -3,030 |
+| trend1 X | 241 | -2,716 | 8,087 | -0.3 | 427 | -3,143 | -4,480 | 1 (0.4) | 11.2 | -3,030 | -3,030 |
+| ts10m X | 284 | -455 | 7,826 | -0.1 | 1,455 | -1,910 | -4,269 | 1 (0.4) | 19.7 | -3,030 | -3,030 |
+| tstep15m_25 X | 284 | -1,730 | 8,331 | -0.2 | 1,830 | -3,560 | -2,539 | 1 (0.4) | 11.3 | -3,030 | -3,030 |
+| vol2 X | 177 | -582 | 6,085 | -0.1 | 2,572 | -3,153 | -5,021 | 1 (0.6) | 11.9 | -3,030 | -3,030 |
+| xs2_uw5 X | 284 | -2,570 | 7,111 | -0.4 | 1,140 | -3,710 | -4,274 | 1 (0.4) | 13.4 | -3,030 | -3,030 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 284 | -7,747 | 9,755 | -0.8 | -15 | -7,732 | -4,594 | 1 (0.4) | 36.3 | -2,212 | -2,212 |
+| relay_L2 | 284 | -6,910 | 8,327 | -0.8 | 75 | -6,985 | -4,377 | 1 (0.4) | 37.3 | -2,212 | -2,212 |
+| relay_L3 | 284 | -6,700 | 8,037 | -0.8 | -155 | -6,545 | -2,059 | 0 (0.0) | 38.7 | -1,025 | -1,070 |
+| relay_T1 | 284 | -4,335 | 7,696 | -0.6 | 285 | -4,620 | -3,224 | 1 (0.4) | 33.5 | -3,030 | -3,030 |
+| relay_T2 | 284 | -5,835 | 7,936 | -0.7 | 85 | -5,920 | -4,004 | 1 (0.4) | 38.4 | -3,030 | -3,030 |
+| relay_LT | 284 | -9,225 | 10,212 | -0.9 | -365 | -8,860 | -3,277 | 1 (0.4) | 48.6 | -2,212 | -2,212 |
+| relay_scr | 284 | -2,510 | 8,864 | -0.3 | 1,410 | -3,920 | -3,954 | 1 (0.4) | 12.0 | -3,030 | -3,030 |
+| relay_spd | 284 | -595 | 5,622 | -0.1 | 960 | -1,555 | -79 | 0 (0.0) | 12.0 | -2,240 | -2,165 |
+| relay_struct | 284 | -9,350 | 11,358 | -0.8 | -15 | -9,335 | -6,184 | 1 (0.4) | 36.3 | -3,030 | -3,030 |
+| relay_part | 284 | 813 | 5,644 | 0.1 | 1,730 | -917 | -2,009 | 1 (0.4) | 10.6 | -2,212 | -2,212 |
+| relay_xs | 284 | -2,450 | 5,807 | -0.4 | 1,825 | -4,275 | -3,429 | 1 (0.4) | 14.8 | -3,030 | -3,030 |
+| relay_ts | 284 | -1,630 | 7,656 | -0.2 | 1,315 | -2,945 | -4,099 | 1 (0.4) | 13.7 | -3,030 | -3,030 |
+| relay_cutat | 284 | 35 | 6,806 | 0.0 | 1,800 | -1,765 | -3,199 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| relay_stuck | 284 | -3,415 | 8,351 | -0.4 | 1,045 | -4,460 | -4,139 | 1 (0.4) | 15.5 | -3,030 | -3,030 |
+| relay_recov | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| relay_tstep | 284 | -2,465 | 9,071 | -0.3 | 1,365 | -3,830 | -3,954 | 1 (0.4) | 14.4 | -3,030 | -3,030 |
+| relay_imb | 284 | -6,335 | 10,065 | -0.6 | 165 | -6,500 | -4,354 | 1 (0.4) | 15.5 | -3,030 | -3,030 |
+| relay_sup2 | 284 | -2,390 | 8,529 | -0.3 | 1,770 | -4,160 | -4,289 | 1 (0.4) | 15.5 | -3,030 | -3,030 |
+| relay_cool | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| relay_kmax | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+| relay_dcap | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 1 (0.4) | 10.6 | -3,030 | -3,030 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 0.4 | -3,030 | -3,030 | 0.33 (-720 / -2,916 / 6,718) |
+| bell | 284 | -345 | 7,994 | -0.0 | 2,260 | -2,605 | -2,474 | 0.7 | -3,030 | -3,030 | 0.29 (-345 / -2,340 / 6,132) |
+| stack_b60: | 284 | -720 | 7,561 | -0.1 | 1,800 | -2,520 | -3,954 | 0.4 | -3,030 | -3,030 | 0.33 (-720 / -2,916 / 6,718) |
+| stack_bell:part5pt+cut15m_75pt+tx90m | 284 | 8,683 | 1,750 | 5.0 | 4,703 | 3,980 | 813 | 0.4 | -1,750 | -1,750 | 0.05 (8,683 / 2,276 / 8,151) |
+| foldApick:part5pt | 284 | 6,970 | 2,835 | 2.5 | 3,990 | 2,980 | -254 | 0.4 | -1,750 | -1,750 | 0.10 (6,970 / 2,148 / 10,143) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 -1000000000.0
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell -1000000000.0 -> part5pt 3.2 -> cut15m_75pt 4.4 -> tx90m 5.0
+
+
+---
+
+## IR_LO07 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 1.8 ($19,317 / DD $10,653) vs bell 2.4 ($20,116 / DD $8,336); best time exit alone by income/DD = tx_none (2.4). Pull rules from the book's own winners' time-to-target: best row pull_scratch_p95 = 2.1 (income $20,031, DD $9,436) does not beat the bare 60-min row (1.8) and the bell row (2.4).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $60,839, DD $2,095, income/DD 29.0, largest loss $-1,545, worst day $-1,350; fold-A-only pick = part5pt (fold B $43,952).
+**Best stack:** part5pt+stop60+imb5s_0.4 -> income $57,287, max DD $1,549, income/DD 37.0, fold A $17,825, fold B $39,462, L6M $14,008, stop-outs 2.4 per 100, largest loss $-692, worst day $-961, date-shift luck p 0.05 (real 57,287 vs shifted median 21,771 / max 32,073).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CHAND, COOL, CUT, DCAP, IMB, KMAX, PULL, RECOV, SCR, SPD, STEP, STRUCT, STUCK, SUP, SWING, TS, TSTEP, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. stop60: STOP: resting stop at 60 pt (was 150)
+3. imb5s_0.4: IMB (relay key imb, L2-only): under water and the 10-level imbalance has been against the trade by >= 0.40 in each of the last 5 seconds -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 1915 | 20,116 | 8,336 | 2.4 | -4,129 | 24,245 | 9,701 | 8 (0.4) | 10.0 | -3,010 | -3,539 |
+| + part5pt | 1915 | 64,534 | 2,913 | 22.2 | 19,941 | 44,592 | 16,231 | 8 (0.4) | 10.2 | -1,577 | -1,787 |
+| + stop60 | 1984 | 62,545 | 1,850 | 33.8 | 21,870 | 40,675 | 14,930 | 60 (3.0) | 11.2 | -692 | -961 |
+| + imb5s_0.4 | 1997 | 57,287 | 1,549 | 37.0 | 17,825 | 39,462 | 14,008 | 47 (2.4) | 13.4 | -692 | -961 |
+
+
+Vector: irm/IRM_vec_IR_LO07_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_LO07 detail tables
+
+## IR_LO07 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 2011 | 19,317 | 10,653 | 1.8 | -5,248 | 24,564 | 9,718 | 1 (0.0) | 13.2 | -3,005 | -2,779 |
+| hold to bell (no time exit) | 1915 | 20,116 | 8,336 | 2.4 | -4,129 | 24,245 | 9,701 | 8 (0.4) | 10.0 | -3,010 | -3,539 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 2171 | -8,568 | 11,376 | -0.8 | -8,095 | -473 | -2,276 | 0 (0.0) | 29.5 | -1,800 | -1,993 |
+| tx10m | 2126 | -5,005 | 13,494 | -0.4 | -7,939 | 2,934 | 1,368 | 0 (0.0) | 22.9 | -1,905 | -1,643 |
+| tx15m | 2096 | -3,335 | 12,898 | -0.3 | -8,337 | 5,003 | 1,078 | 0 (0.0) | 19.8 | -2,430 | -2,355 |
+| tx30m | 2054 | 11,874 | 12,546 | 0.9 | -6,682 | 18,556 | 7,643 | 0 (0.0) | 16.2 | -2,175 | -2,100 |
+| tx45m | 2027 | 12,189 | 12,218 | 1.0 | -6,590 | 18,780 | 8,588 | 1 (0.0) | 14.4 | -3,005 | -2,779 |
+| tx60m (bare) | 2011 | 19,317 | 10,653 | 1.8 | -5,248 | 24,564 | 9,718 | 1 (0.0) | 13.2 | -3,005 | -2,779 |
+| tx90m | 1978 | 15,141 | 14,510 | 1.0 | -10,561 | 25,703 | 9,007 | 3 (0.2) | 12.2 | -3,010 | -3,005 |
+| bell (none) | 1915 | 20,116 | 8,336 | 2.4 | -4,129 | 24,245 | 9,701 | 8 (0.4) | 10.0 | -3,010 | -3,539 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 2159 | -8,145 | 13,023 | -0.6 | -8,087 | -58 | -2,366 | 0 (0.0) | 28.4 | -1,415 | -1,679 | 622 | -112,715 | -78,733 |
+| pull_mkt_p90 | 2095 | -1,760 | 12,284 | -0.1 | -7,873 | 6,113 | 2,288 | 0 (0.0) | 20.6 | -2,435 | -2,360 | 353 | -105,374 | -79,703 |
+| pull_mkt_p95 | 2059 | 10,519 | 11,816 | 0.9 | -7,286 | 17,806 | 8,048 | 0 (0.0) | 16.9 | -2,515 | -2,214 | 250 | -90,430 | -78,747 |
+| pull_mkt_fix2m | 2236 | -13,712 | 15,321 | -0.9 | -7,474 | -6,238 | -3,680 | 0 (0.0) | 38.7 | -1,165 | -1,509 | 1044 | -98,918 | -57,841 |
+| pull_mkt_fix5m | 2171 | -8,428 | 11,281 | -0.7 | -8,080 | -348 | -2,226 | 0 (0.0) | 29.6 | -1,790 | -1,983 | 676 | -113,472 | -78,435 |
+| pull_mkt_fix10m | 2126 | -5,220 | 13,734 | -0.4 | -7,949 | 2,729 | 1,408 | 0 (0.0) | 22.9 | -2,155 | -1,898 | 434 | -112,996 | -83,190 |
+| pull_mkt_fix15m | 2096 | -3,250 | 12,783 | -0.3 | -8,252 | 5,003 | 1,078 | 0 (0.0) | 19.8 | -2,430 | -2,355 | 322 | -108,233 | -80,897 |
+| pull_mkt_fix30m | 2054 | 11,929 | 12,556 | 1.0 | -6,687 | 18,616 | 7,698 | 0 (0.0) | 16.2 | -2,175 | -2,100 | 210 | -89,606 | -79,332 |
+| pull_scratch_p75 | 2144 | -6,452 | 12,623 | -0.5 | -7,833 | 1,381 | 799 | 0 (0.0) | 19.6 | -1,830 | -1,839 | 408 | -106,360 | -78,365 |
+| pull_scratch_p90 | 2075 | 772 | 15,577 | 0.0 | -10,980 | 11,752 | 6,378 | 0 (0.0) | 15.4 | -2,565 | -2,565 | 219 | -92,525 | -71,562 |
+| pull_scratch_p95 | 2037 | 20,031 | 9,436 | 2.1 | -3,239 | 23,270 | 8,598 | 0 (0.0) | 13.6 | -2,565 | -2,565 | 143 | -59,677 | -57,763 |
+| pull_scratch_fix2m | 2228 | -12,624 | 13,923 | -0.9 | -8,529 | -4,094 | -2,465 | 0 (0.0) | 25.7 | -1,230 | -1,794 | 737 | -94,562 | -55,435 |
+| pull_scratch_fix5m | 2153 | -5,661 | 12,771 | -0.4 | -8,276 | 2,616 | 1,003 | 0 (0.0) | 19.7 | -1,825 | -1,905 | 440 | -105,055 | -78,760 |
+| pull_scratch_fix10m | 2108 | -1,163 | 15,375 | -0.1 | -9,832 | 8,669 | 4,513 | 0 (0.0) | 17.0 | -2,215 | -1,915 | 283 | -100,060 | -79,482 |
+| pull_scratch_fix15m | 2074 | 3,212 | 16,266 | 0.2 | -11,215 | 14,427 | 6,268 | 0 (0.0) | 14.4 | -2,565 | -2,565 | 191 | -92,964 | -74,766 |
+| pull_scratch_fix30m | 2032 | 18,420 | 11,316 | 1.6 | -4,925 | 23,345 | 8,913 | 0 (0.0) | 12.8 | -2,835 | -2,609 | 104 | -61,743 | -58,299 |
+| pull_uw_p75 | 2158 | -7,145 | 12,641 | -0.6 | -7,362 | 217 | -1,891 | 0 (0.0) | 28.9 | -1,415 | -1,679 | 567 | -115,494 | -82,286 |
+| pull_uw_p90 | 2095 | -1,315 | 11,944 | -0.1 | -7,408 | 6,093 | 2,288 | 0 (0.0) | 20.9 | -2,435 | -2,360 | 338 | -106,056 | -80,755 |
+| pull_uw_p95 | 2058 | 9,889 | 12,701 | 0.8 | -7,986 | 17,876 | 8,048 | 0 (0.0) | 17.4 | -2,515 | -2,214 | 239 | -91,237 | -78,963 |
+| pull_uw_fix2m | 2233 | -14,533 | 15,769 | -0.9 | -7,739 | -6,794 | -4,490 | 0 (0.0) | 40.8 | -1,165 | -1,509 | 883 | -111,184 | -68,218 |
+| pull_uw_fix5m | 2166 | -8,788 | 11,931 | -0.7 | -8,211 | -578 | -2,206 | 0 (0.0) | 30.2 | -1,790 | -1,983 | 603 | -118,209 | -82,686 |
+| pull_uw_fix10m | 2124 | -4,575 | 13,350 | -0.3 | -7,479 | 2,904 | 1,468 | 0 (0.0) | 22.9 | -2,155 | -1,884 | 398 | -115,066 | -85,686 |
+| pull_uw_fix15m | 2096 | -2,635 | 12,448 | -0.2 | -7,782 | 5,148 | 1,078 | 0 (0.0) | 19.8 | -2,430 | -2,355 | 307 | -108,746 | -81,874 |
+| pull_uw_fix30m | 2054 | 12,234 | 12,381 | 1.0 | -6,517 | 18,751 | 7,698 | 0 (0.0) | 16.1 | -2,175 | -2,100 | 201 | -89,723 | -79,679 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 2246 | -13,021 | 13,181 | -1.0 | -8,108 | -4,912 | -3,360 | 1257 (56.0) | 56.5 | -225 | -599 |
+| stop5 | 2236 | -11,752 | 11,956 | -1.0 | -5,110 | -6,642 | -4,015 | 963 (43.1) | 44.3 | -225 | -764 |
+| stop7.5 | 2216 | -14,300 | 14,835 | -1.0 | -6,467 | -7,833 | -5,855 | 747 (33.7) | 36.0 | -230 | -949 |
+| stop10 | 2203 | -17,233 | 17,705 | -1.0 | -8,959 | -8,274 | -5,385 | 617 (28.0) | 30.7 | -245 | -958 |
+| stop12.5 | 2185 | -15,285 | 16,511 | -0.9 | -8,416 | -6,870 | -4,840 | 508 (23.2) | 26.5 | -315 | -1,149 |
+| stop15 | 2171 | -17,548 | 18,695 | -0.9 | -11,587 | -5,960 | -3,970 | 431 (19.9) | 24.1 | -390 | -1,074 |
+| stop20 | 2137 | -19,538 | 20,608 | -0.9 | -11,780 | -7,758 | -3,931 | 326 (15.3) | 20.7 | -440 | -1,319 |
+| stop30 | 2089 | -13,931 | 18,022 | -0.8 | -12,470 | -1,461 | -4,156 | 189 (9.0) | 16.7 | -645 | -1,639 |
+| stop45 | 2047 | 4,468 | 13,476 | 0.3 | -8,474 | 12,942 | 6,233 | 83 (4.1) | 14.1 | -925 | -1,735 |
+| stop60 | 2028 | 13,304 | 10,308 | 1.3 | -5,591 | 18,896 | 8,108 | 43 (2.1) | 13.4 | -1,210 | -2,034 |
+| stop90 | 2020 | 17,363 | 11,219 | 1.5 | -5,092 | 22,455 | 10,733 | 17 (0.8) | 13.1 | -1,810 | -2,344 |
+| stop120 | 2013 | 16,572 | 11,123 | 1.5 | -5,798 | 22,370 | 10,318 | 6 (0.3) | 13.2 | -2,410 | -2,405 |
+| stop150 (bare) | 2011 | 19,317 | 10,653 | 1.8 | -5,248 | 24,564 | 9,718 | 1 (0.0) | 13.2 | -3,005 | -2,779 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 2192 | -9,719 | 12,433 | -0.8 | -8,848 | -871 | -1,741 | 0 (0.0) | 29.8 | -1,250 | -1,653 |
+| cancel10s X | 1423 | 17,648 | 5,960 | 3.0 | -3,128 | 20,776 | 5,684 | 1 (0.1) | 12.5 | -3,005 | -2,930 |
+| chand4 X | 2105 | 5,292 | 11,681 | 0.5 | -1,061 | 6,353 | 6,403 | 0 (0.0) | 17.1 | -2,355 | -2,794 |
+| cool5m X | 2010 | 19,242 | 10,653 | 1.8 | -5,248 | 24,489 | 9,643 | 1 (0.0) | 13.2 | -3,005 | -2,855 |
+| cut15m_75pt X | 2016 | 20,638 | 10,769 | 1.9 | -5,057 | 25,694 | 10,848 | 0 (0.0) | 13.1 | -2,430 | -2,359 |
+| dcap1 X | 2010 | 19,242 | 10,653 | 1.8 | -5,248 | 24,489 | 9,643 | 1 (0.0) | 13.2 | -3,005 | -2,855 |
+| imb5s_0.4 X | 2021 | 16,088 | 11,313 | 1.4 | -7,696 | 23,785 | 8,553 | 1 (0.0) | 14.7 | -3,005 | -2,779 |
+| kmax2 X | 2009 | 19,426 | 10,653 | 1.8 | -5,248 | 24,674 | 9,718 | 1 (0.0) | 13.1 | -3,005 | -2,779 |
+| part5pt | 2011 | 60,839 | 2,095 | 29.0 | 16,887 | 43,952 | 16,158 | 1 (0.0) | 13.3 | -1,545 | -1,350 |
+| pull_scratch_p95 X | 2037 | 20,031 | 9,436 | 2.1 | -3,239 | 23,270 | 8,598 | 0 (0.0) | 13.6 | -2,565 | -2,565 |
+| recov45pt_b2 X | 2011 | 19,317 | 10,653 | 1.8 | -5,248 | 24,564 | 9,718 | 1 (0.0) | 13.2 | -3,005 | -2,779 |
+| scr60_b15 X | 2014 | 18,622 | 8,967 | 2.1 | -3,977 | 22,599 | 9,363 | 1 (0.0) | 13.5 | -3,005 | -2,779 |
+| spd37.5pt_60s X | 2015 | 16,867 | 10,273 | 1.6 | -4,868 | 21,735 | 7,768 | 0 (0.0) | 13.3 | -2,325 | -2,359 |
+| step_f75_g75pt X | 2012 | 20,232 | 10,000 | 2.0 | -3,993 | 24,224 | 9,378 | 1 (0.0) | 13.2 | -3,005 | -2,779 |
+| struct4pt X | 2169 | 172 | 9,392 | 0.0 | -7,911 | 8,083 | 664 | 0 (0.0) | 25.4 | -1,400 | -1,263 |
+| stuck30m_best2 X | 2037 | 19,091 | 10,963 | 1.7 | -6,824 | 25,915 | 8,978 | 0 (0.0) | 14.4 | -2,565 | -2,565 |
+| sup0.3_3s X | 2015 | 20,037 | 10,737 | 1.9 | -4,827 | 24,865 | 9,718 | 1 (0.0) | 13.5 | -3,005 | -2,779 |
+| swing1pt X | 2141 | -11,162 | 15,717 | -0.7 | -9,968 | -1,195 | -847 | 0 (0.0) | 24.7 | -1,855 | -1,935 |
+| tinst50 X | 1996 | 30,454 | 9,085 | 3.4 | -15 | 30,469 | 11,308 | 1 (0.1) | 13.5 | -3,005 | -2,819 |
+| trend0.25 X | 1505 | 18,546 | 5,755 | 3.2 | -1,697 | 20,243 | 6,249 | 1 (0.1) | 13.3 | -3,005 | -2,779 |
+| ts15m X | 2021 | 20,703 | 8,257 | 2.5 | -2,411 | 23,115 | 8,818 | 1 (0.0) | 16.2 | -3,005 | -2,779 |
+| tstep15m_25 X | 2017 | 13,423 | 13,434 | 1.0 | -8,962 | 22,385 | 9,883 | 0 (0.0) | 13.2 | -2,430 | -2,355 |
+| vol2 X | 1524 | 564 | 12,486 | 0.0 | -8,506 | 9,070 | 4,907 | 0 (0.0) | 15.7 | -2,565 | -2,565 |
+| xs2_uw15 X | 2074 | 9,932 | 9,365 | 1.1 | -5,231 | 15,163 | 3,123 | 0 (0.0) | 15.8 | -1,680 | -2,019 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 2181 | -3,294 | 8,472 | -0.4 | -7,014 | 3,721 | -84 | 0 (0.0) | 30.4 | -1,227 | -1,156 |
+| relay_L2 | 1934 | -2,503 | 6,387 | -0.4 | -5,677 | 3,174 | -1,135 | 0 (0.0) | 30.7 | -1,032 | -790 |
+| relay_L3 | 1931 | -1,974 | 5,916 | -0.3 | -5,033 | 3,059 | -1,100 | 0 (0.0) | 30.9 | -1,032 | -790 |
+| relay_T1 | 2105 | 757 | 10,016 | 0.1 | -4,678 | 5,435 | 1,454 | 0 (0.0) | 34.2 | -1,840 | -1,715 |
+| relay_T2 | 2170 | -8,958 | 13,955 | -0.6 | -6,345 | -2,612 | -1,636 | 0 (0.0) | 38.8 | -1,550 | -1,524 |
+| relay_LT | 1750 | 885 | 6,135 | 0.1 | -4,237 | 5,122 | -2,218 | 0 (0.0) | 43.0 | -1,175 | -1,180 |
+| relay_scr | 2014 | 18,622 | 8,967 | 2.1 | -3,977 | 22,599 | 9,363 | 1 (0.0) | 13.5 | -3,005 | -2,779 |
+| relay_spd | 2015 | 16,867 | 10,273 | 1.6 | -4,868 | 21,735 | 7,768 | 0 (0.0) | 13.3 | -2,325 | -2,359 |
+| relay_struct | 2181 | -3,666 | 8,472 | -0.4 | -7,014 | 3,348 | -456 | 0 (0.0) | 30.4 | -1,425 | -1,354 |
+| relay_part | 2011 | 19,884 | 10,989 | 1.8 | -5,263 | 25,147 | 9,405 | 1 (0.0) | 13.2 | -2,000 | -1,949 |
+| relay_xs | 2091 | 2,700 | 8,723 | 0.3 | -5,410 | 8,109 | 529 | 0 (0.0) | 17.8 | -1,710 | -1,619 |
+| relay_ts | 2015 | 20,932 | 9,292 | 2.3 | -3,012 | 23,944 | 9,643 | 1 (0.0) | 14.6 | -3,005 | -2,779 |
+| relay_cutat | 2016 | 20,638 | 10,769 | 1.9 | -5,057 | 25,694 | 10,848 | 0 (0.0) | 13.1 | -2,430 | -2,359 |
+| relay_stuck | 2054 | 12,234 | 12,381 | 1.0 | -6,517 | 18,751 | 7,698 | 0 (0.0) | 16.1 | -2,175 | -2,100 |
+| relay_recov | 2013 | 18,557 | 11,133 | 1.7 | -5,728 | 24,285 | 9,718 | 1 (0.0) | 13.2 | -3,005 | -2,779 |
+| relay_tstep | 2042 | 10,867 | 13,729 | 0.8 | -8,689 | 19,556 | 8,178 | 0 (0.0) | 15.2 | -2,255 | -2,180 |
+| relay_imb | 2029 | 17,155 | 12,687 | 1.4 | -7,745 | 24,900 | 9,298 | 1 (0.0) | 15.2 | -3,005 | -2,779 |
+| relay_sup2 | 2023 | 16,684 | 12,447 | 1.3 | -7,732 | 24,415 | 8,433 | 1 (0.0) | 14.6 | -3,005 | -2,779 |
+| relay_cool | 2010 | 19,242 | 10,653 | 1.8 | -5,248 | 24,489 | 9,643 | 1 (0.0) | 13.2 | -3,005 | -2,855 |
+| relay_kmax | 2009 | 19,426 | 10,653 | 1.8 | -5,248 | 24,674 | 9,718 | 1 (0.0) | 13.1 | -3,005 | -2,779 |
+| relay_dcap | 2010 | 19,242 | 10,653 | 1.8 | -5,248 | 24,489 | 9,643 | 1 (0.0) | 13.2 | -3,005 | -2,855 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 2011 | 19,317 | 10,653 | 1.8 | -5,248 | 24,564 | 9,718 | 0.0 | -3,005 | -2,779 | 0.05 (19,317 / -7,729 / 4,698) |
+| bell | 1915 | 20,116 | 8,336 | 2.4 | -4,129 | 24,245 | 9,701 | 0.4 | -3,010 | -3,539 | 0.05 (20,116 / -8,146 / 11,969) |
+| best_single:part5pt | 2011 | 60,839 | 2,095 | 29.0 | 16,887 | 43,952 | 16,158 | 0.0 | -1,545 | -1,350 | 0.05 (60,839 / 21,900 / 34,556) |
+| stack_b60:part5pt+pull_scratch_fix30m+tx45m+recov20pt_b2 | 2043 | 55,692 | 1,643 | 33.9 | 15,474 | 40,218 | 15,370 | 0.0 | -1,235 | -1,235 | 0.05 (55,692 / 19,406 / 33,642) |
+| stack_bell:part5pt+stop60+imb5s_0.4 | 1997 | 57,287 | 1,549 | 37.0 | 17,825 | 39,462 | 14,008 | 2.4 | -692 | -961 | 0.05 (57,287 / 21,771 / 32,073) |
+| foldApick:part5pt | 2011 | 60,839 | 2,095 | 29.0 | 16,887 | 43,952 | 16,158 | 0.0 | -1,545 | -1,350 | 0.05 (60,839 / 21,900 / 34,556) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 -1000000000.0 -> part5pt 29.0 -> pull_scratch_fix30m 30.7 -> tx45m 32.6 -> recov20pt_b2 33.9
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell -1000000000.0 -> part5pt 22.2 -> stop60 33.8 -> imb5s_0.4 37.0
+
+
+---
+
+## IR_LO02 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 3.2 ($13,569 / DD $4,177) vs bell 3.7 ($15,223 / DD $4,120); best time exit alone by income/DD = tx_none (3.7). Pull rules from the book's own winners' time-to-target: best row pull_scratch_p95 = 1.2 (income $8,105, DD $6,828) does not beat the bare 60-min row (3.2) and the bell row (3.7).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $28,119, DD $1,755, income/DD 16.0, largest loss $-1,582, worst day $-1,507; fold-A-only pick = part5pt (fold B $18,644).
+**Best stack:** part5pt+stop120+recov30pt_b2 -> income $31,725, max DD $1,385, income/DD 22.9, fold A $13,291, fold B $18,434, L6M $7,622, stop-outs 0.5 per 100, largest loss $-1,282, worst day $-1,255, date-shift luck p 0.05 (real 31,725 vs shifted median 10,702 / max 19,184).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CHAND, COOL, DCAP, IMB, KMAX, PULL, RECOV, SCR, SPD, STRUCT, STUCK, SUP, SWING, TREND, TS, TSTEP, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. stop120: STOP: resting stop at 120 pt (was 150)
+3. recov30pt_b2: RECOV (relay key recov): after an adverse excursion >= 30 pt that recovers to within 2 pt of entry, stop to 1 tick beyond that excursion's extreme
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 766 | 15,223 | 4,120 | 3.7 | 6,116 | 9,106 | 6,127 | 3 (0.4) | 7.2 | -3,015 | -2,940 |
+| + part5pt | 766 | 30,978 | 1,582 | 19.6 | 12,831 | 18,146 | 8,654 | 3 (0.4) | 7.3 | -1,582 | -1,507 |
+| + stop120 | 766 | 30,538 | 1,385 | 22.0 | 12,831 | 17,706 | 7,622 | 4 (0.5) | 7.4 | -1,282 | -1,255 |
+| + recov30pt_b2 | 766 | 31,725 | 1,385 | 22.9 | 13,291 | 18,434 | 7,622 | 4 (0.5) | 7.4 | -1,282 | -1,255 |
+
+
+Vector: irm/IRM_vec_IR_LO02_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_LO02 detail tables
+
+## IR_LO02 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| hold to bell (no time exit) | 766 | 15,223 | 4,120 | 3.7 | 6,116 | 9,106 | 6,127 | 3 (0.4) | 7.2 | -3,015 | -2,940 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 790 | -764 | 4,822 | -0.2 | -671 | -92 | 2,572 | 0 (0.0) | 28.0 | -1,050 | -1,174 |
+| tx10m | 785 | -644 | 7,063 | -0.1 | -1,662 | 1,017 | 2,892 | 0 (0.0) | 21.7 | -1,850 | -1,700 |
+| tx15m | 783 | 4,610 | 5,594 | 0.8 | -1,757 | 6,367 | 6,302 | 0 (0.0) | 18.3 | -1,625 | -1,475 |
+| tx30m | 778 | 3,799 | 6,872 | 0.6 | -1,913 | 5,712 | 6,967 | 0 (0.0) | 14.1 | -2,400 | -2,325 |
+| tx45m | 776 | 9,879 | 5,085 | 1.9 | 767 | 9,112 | 7,477 | 1 (0.1) | 12.0 | -3,005 | -2,930 |
+| tx60m (bare) | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| tx90m | 770 | 13,018 | 3,717 | 3.5 | 3,877 | 9,141 | 4,247 | 2 (0.3) | 8.7 | -3,005 | -2,930 |
+| bell (none) | 766 | 15,223 | 4,120 | 3.7 | 6,116 | 9,106 | 6,127 | 3 (0.4) | 7.2 | -3,015 | -2,940 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 788 | -1,244 | 5,321 | -0.2 | -721 | -522 | 2,102 | 0 (0.0) | 26.8 | -1,315 | -1,390 | 243 | -41,086 | -25,672 |
+| pull_mkt_p90 | 784 | 4,030 | 5,864 | 0.7 | -2,747 | 6,777 | 6,632 | 0 (0.0) | 19.5 | -1,770 | -1,544 | 162 | -39,744 | -29,830 |
+| pull_mkt_p95 | 782 | 5,155 | 5,759 | 0.9 | -707 | 5,862 | 6,482 | 1 (0.1) | 16.1 | -3,005 | -2,930 | 124 | -32,060 | -23,421 |
+| pull_mkt_fix2m | 794 | 202 | 3,563 | 0.1 | 104 | 98 | 2,157 | 0 (0.0) | 33.9 | -980 | -1,745 | 343 | -33,165 | -19,047 |
+| pull_mkt_fix5m | 790 | -809 | 4,837 | -0.2 | -721 | -87 | 2,562 | 0 (0.0) | 28.0 | -1,050 | -1,179 | 245 | -40,671 | -25,466 |
+| pull_mkt_fix10m | 785 | -404 | 6,913 | -0.1 | -1,602 | 1,197 | 2,922 | 0 (0.0) | 21.7 | -1,850 | -1,700 | 178 | -44,247 | -29,672 |
+| pull_mkt_fix15m | 783 | 4,480 | 5,624 | 0.8 | -1,812 | 6,292 | 6,247 | 0 (0.0) | 18.3 | -1,625 | -1,475 | 144 | -40,732 | -31,117 |
+| pull_mkt_fix30m | 778 | 3,669 | 7,002 | 0.5 | -1,933 | 5,602 | 6,967 | 0 (0.0) | 14.1 | -2,440 | -2,365 | 86 | -37,951 | -27,901 |
+| pull_scratch_p75 | 787 | -2,764 | 8,238 | -0.3 | -1,871 | -893 | 2,757 | 0 (0.0) | 17.4 | -1,400 | -1,849 | 166 | -41,953 | -26,234 |
+| pull_scratch_p90 | 783 | 4,755 | 6,638 | 0.7 | -62 | 4,817 | 6,367 | 0 (0.0) | 13.4 | -2,425 | -2,199 | 107 | -35,533 | -27,218 |
+| pull_scratch_p95 | 781 | 8,105 | 6,828 | 1.2 | -187 | 8,292 | 7,332 | 1 (0.1) | 11.5 | -3,005 | -2,930 | 77 | -24,243 | -18,308 |
+| pull_scratch_fix2m | 793 | -4,033 | 6,862 | -0.6 | -911 | -3,122 | 1,547 | 0 (0.0) | 22.8 | -1,325 | -2,055 | 251 | -36,610 | -17,446 |
+| pull_scratch_fix5m | 788 | -794 | 6,701 | -0.1 | 469 | -1,263 | 3,022 | 0 (0.0) | 17.5 | -1,380 | -1,549 | 161 | -39,909 | -24,970 |
+| pull_scratch_fix10m | 784 | -1,915 | 8,806 | -0.2 | -3,267 | 1,352 | 3,687 | 0 (0.0) | 14.0 | -2,085 | -1,935 | 112 | -42,517 | -26,567 |
+| pull_scratch_fix15m | 782 | 2,745 | 7,913 | 0.3 | -1,467 | 4,212 | 6,417 | 0 (0.0) | 12.5 | -1,830 | -1,680 | 93 | -39,185 | -28,995 |
+| pull_scratch_fix30m | 777 | 5,284 | 7,647 | 0.7 | -1,923 | 7,207 | 7,412 | 0 (0.0) | 10.4 | -2,995 | -2,920 | 45 | -31,633 | -22,598 |
+| pull_uw_p75 | 788 | -1,934 | 5,868 | -0.3 | -1,511 | -422 | 2,052 | 0 (0.0) | 28.6 | -1,315 | -1,390 | 220 | -43,410 | -27,306 |
+| pull_uw_p90 | 784 | 4,790 | 5,454 | 0.9 | -2,257 | 7,047 | 6,737 | 0 (0.0) | 19.9 | -1,770 | -1,544 | 145 | -40,262 | -31,107 |
+| pull_uw_p95 | 782 | 5,150 | 5,724 | 0.9 | -712 | 5,862 | 6,482 | 1 (0.1) | 17.4 | -3,005 | -2,930 | 115 | -32,742 | -24,097 |
+| pull_uw_fix2m | 794 | -803 | 4,849 | -0.2 | -156 | -647 | 2,432 | 0 (0.0) | 37.0 | -980 | -1,745 | 295 | -37,718 | -22,369 |
+| pull_uw_fix5m | 790 | -1,434 | 5,527 | -0.3 | -1,111 | -322 | 2,442 | 0 (0.0) | 29.0 | -1,050 | -1,179 | 223 | -42,774 | -26,945 |
+| pull_uw_fix10m | 785 | -999 | 7,793 | -0.1 | -2,347 | 1,347 | 3,022 | 0 (0.0) | 22.0 | -1,850 | -1,700 | 164 | -45,894 | -30,724 |
+| pull_uw_fix15m | 783 | 5,215 | 5,340 | 1.0 | -1,512 | 6,727 | 6,337 | 0 (0.0) | 17.8 | -1,625 | -1,475 | 127 | -41,275 | -32,395 |
+| pull_uw_fix30m | 778 | 3,519 | 7,152 | 0.5 | -2,083 | 5,602 | 6,967 | 0 (0.0) | 14.0 | -2,440 | -2,365 | 83 | -37,947 | -27,747 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 804 | -5,126 | 5,821 | -0.9 | -2,780 | -2,346 | -577 | 455 (56.6) | 56.6 | -220 | -259 |
+| stop5 | 803 | -6,522 | 8,073 | -0.8 | -2,831 | -3,691 | -807 | 362 (45.1) | 45.3 | -220 | -384 |
+| stop7.5 | 798 | -10,362 | 12,985 | -0.8 | -3,471 | -6,891 | -1,438 | 298 (37.3) | 38.0 | -220 | -639 |
+| stop10 | 797 | -10,087 | 13,030 | -0.8 | -3,126 | -6,961 | -843 | 243 (30.5) | 31.4 | -255 | -645 |
+| stop12.5 | 795 | -8,078 | 11,461 | -0.7 | -3,316 | -4,761 | -98 | 199 (25.0) | 26.2 | -290 | -780 |
+| stop15 | 793 | -8,403 | 11,912 | -0.7 | -4,637 | -3,767 | 992 | 172 (21.7) | 23.1 | -345 | -925 |
+| stop20 | 792 | -7,153 | 10,284 | -0.7 | -4,242 | -2,912 | 917 | 130 (16.4) | 18.6 | -430 | -944 |
+| stop30 | 785 | -1,944 | 7,957 | -0.2 | -2,547 | 603 | 2,792 | 71 (9.0) | 14.4 | -615 | -1,210 |
+| stop45 | 781 | 2,300 | 6,839 | 0.3 | -1,343 | 3,643 | 4,902 | 35 (4.5) | 12.0 | -910 | -1,740 |
+| stop60 | 777 | 5,629 | 4,912 | 1.1 | -808 | 6,437 | 5,967 | 19 (2.4) | 10.9 | -1,240 | -2,259 |
+| stop90 | 776 | 11,164 | 3,550 | 3.1 | 2,302 | 8,862 | 4,677 | 5 (0.6) | 10.3 | -1,815 | -1,805 |
+| stop120 | 775 | 13,234 | 3,577 | 3.7 | 2,302 | 10,932 | 6,727 | 2 (0.3) | 10.3 | -2,420 | -2,330 |
+| stop150 (bare) | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar1 X | 803 | -1,802 | 4,608 | -0.4 | -1,816 | 14 | 1,368 | 0 (0.0) | 45.6 | -760 | -1,170 |
+| cancel3s | 408 | 12,965 | 2,649 | 4.9 | 5,001 | 7,964 | 5,023 | 0 (0.0) | 7.4 | -1,655 | -1,655 |
+| chand2 X | 794 | 172 | 3,922 | 0.0 | -1,631 | 1,803 | 2,017 | 0 (0.0) | 26.2 | -1,485 | -1,259 |
+| cool5m | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| cut15m_75pt | 776 | 15,024 | 3,550 | 4.2 | 2,302 | 12,722 | 6,727 | 0 (0.0) | 10.3 | -1,655 | -1,505 |
+| dcap1 | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| imb5s_0.4 | 781 | 10,485 | 5,494 | 1.9 | 87 | 10,398 | 7,107 | 0 (0.0) | 13.8 | -2,470 | -2,395 |
+| kmax1 | 753 | 14,160 | 4,328 | 3.3 | 3,420 | 10,741 | 6,652 | 1 (0.1) | 9.7 | -3,005 | -2,930 |
+| part5pt | 775 | 28,119 | 1,755 | 16.0 | 9,475 | 18,644 | 8,789 | 1 (0.1) | 10.5 | -1,582 | -1,507 |
+| pull_scratch_p95 X | 781 | 8,105 | 6,828 | 1.2 | -187 | 8,292 | 7,332 | 1 (0.1) | 11.5 | -3,005 | -2,930 |
+| recov45pt_b2 | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| scr60_b0 | 775 | 13,944 | 4,177 | 3.3 | 2,132 | 11,812 | 7,467 | 1 (0.1) | 10.6 | -3,005 | -2,930 |
+| spd37.5pt_30s | 777 | 14,294 | 3,550 | 4.0 | 2,302 | 11,992 | 5,877 | 0 (0.0) | 10.3 | -2,385 | -2,159 |
+| step_f25_g75pt | 776 | 15,314 | 3,550 | 4.3 | 2,302 | 13,012 | 6,727 | 0 (0.0) | 10.3 | -1,520 | -1,505 |
+| struct2pt X | 803 | -5,772 | 7,789 | -0.7 | -2,195 | -3,576 | 217 | 0 (0.0) | 47.8 | -875 | -875 |
+| stuck30m_best2 | 776 | 8,544 | 4,847 | 1.8 | 1,012 | 7,532 | 6,412 | 1 (0.1) | 11.6 | -3,005 | -2,930 |
+| sup0.3_3s X | 777 | 6,794 | 5,947 | 1.1 | -398 | 7,192 | 4,927 | 1 (0.1) | 18.0 | -3,005 | -2,930 |
+| swing2pt X | 788 | -2,799 | 8,695 | -0.3 | -766 | -2,033 | 2,357 | 0 (0.0) | 21.6 | -1,415 | -1,885 |
+| tinst25 | 774 | 16,644 | 3,887 | 4.3 | 2,497 | 14,147 | 7,957 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| trend0.25 | 337 | 6,854 | 2,454 | 2.8 | 1,845 | 5,009 | 1,857 | 0 (0.0) | 10.4 | -1,580 | -1,580 |
+| ts30m | 776 | 14,219 | 4,177 | 3.4 | 2,077 | 12,142 | 8,147 | 1 (0.1) | 12.1 | -3,005 | -2,930 |
+| tstep15m_25 | 776 | 11,179 | 4,367 | 2.6 | 2,282 | 8,897 | 6,032 | 0 (0.0) | 10.4 | -2,255 | -2,180 |
+| vol2 | 573 | 7,807 | 3,625 | 2.2 | 101 | 7,706 | 3,556 | 0 (0.0) | 12.2 | -1,655 | -1,505 |
+| xs1.5_uw15 X | 786 | 8,131 | 4,901 | 1.7 | -927 | 9,058 | 5,432 | 0 (0.0) | 13.9 | -1,070 | -1,475 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 804 | -6,061 | 7,438 | -0.8 | -2,320 | -3,741 | -287 | 0 (0.0) | 50.0 | -855 | -855 |
+| relay_L2 | 758 | -5,594 | 6,970 | -0.8 | -2,163 | -3,431 | 181 | 0 (0.0) | 49.7 | -800 | -800 |
+| relay_L3 | 758 | -5,594 | 6,970 | -0.8 | -2,163 | -3,431 | 181 | 0 (0.0) | 49.7 | -800 | -800 |
+| relay_T1 | 786 | -5,899 | 13,796 | -0.4 | -5,747 | -152 | 4,782 | 0 (0.0) | 36.4 | -1,505 | -1,505 |
+| relay_T2 | 791 | -5,603 | 10,561 | -0.5 | -2,911 | -2,692 | 2,987 | 0 (0.0) | 40.6 | -1,105 | -1,435 |
+| relay_LT | 749 | -5,410 | 6,039 | -0.9 | -1,829 | -3,581 | 56 | 0 (0.0) | 57.8 | -705 | -705 |
+| relay_scr | 775 | 12,059 | 4,177 | 2.9 | 1,592 | 10,467 | 7,157 | 1 (0.1) | 11.0 | -3,005 | -2,930 |
+| relay_spd | 777 | 11,939 | 4,057 | 2.9 | 1,117 | 10,822 | 5,832 | 0 (0.0) | 10.6 | -2,070 | -1,844 |
+| relay_struct | 804 | -6,061 | 7,438 | -0.8 | -2,320 | -3,741 | -287 | 0 (0.0) | 50.0 | -855 | -855 |
+| relay_part | 775 | 13,909 | 3,556 | 3.9 | 1,970 | 11,939 | 6,644 | 1 (0.1) | 10.3 | -2,015 | -1,940 |
+| relay_xs | 786 | 8,131 | 4,901 | 1.7 | -927 | 9,058 | 5,432 | 0 (0.0) | 13.9 | -1,070 | -1,475 |
+| relay_ts | 776 | 14,219 | 4,177 | 3.4 | 2,077 | 12,142 | 8,147 | 1 (0.1) | 12.1 | -3,005 | -2,930 |
+| relay_cutat | 776 | 15,024 | 3,550 | 4.2 | 2,302 | 12,722 | 6,727 | 0 (0.0) | 10.3 | -1,655 | -1,505 |
+| relay_stuck | 778 | 3,519 | 7,152 | 0.5 | -2,083 | 5,602 | 6,967 | 0 (0.0) | 14.0 | -2,440 | -2,365 |
+| relay_recov | 775 | 11,154 | 4,742 | 2.4 | 2,302 | 8,852 | 6,727 | 1 (0.1) | 10.6 | -3,005 | -2,930 |
+| relay_tstep | 778 | 5,529 | 5,606 | 1.0 | -1,383 | 6,912 | 6,832 | 0 (0.0) | 12.3 | -2,255 | -2,029 |
+| relay_imb | 784 | 9,175 | 5,772 | 1.6 | -147 | 9,323 | 7,147 | 1 (0.1) | 14.7 | -3,005 | -2,930 |
+| relay_sup2 | 778 | 4,799 | 6,032 | 0.8 | -522 | 5,322 | 3,442 | 1 (0.1) | 21.2 | -3,005 | -2,930 |
+| relay_cool | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| relay_kmax | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+| relay_dcap | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 1 (0.1) | 10.3 | -3,005 | -2,930 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 775 | 13,569 | 4,177 | 3.2 | 2,302 | 11,267 | 6,727 | 0.1 | -3,005 | -2,930 | 0.05 (13,569 / -4,157 / 7,937) |
+| bell | 766 | 15,223 | 4,120 | 3.7 | 6,116 | 9,106 | 6,127 | 0.4 | -3,015 | -2,940 | 0.05 (15,223 / -4,456 / 7,277) |
+| best_single:part5pt | 775 | 28,119 | 1,755 | 16.0 | 9,475 | 18,644 | 8,789 | 0.1 | -1,582 | -1,507 | 0.05 (28,119 / 8,889 / 16,317) |
+| stack_b60:part5pt+step_f25_g75pt+kmax1+cut15m_30pt | 753 | 27,410 | 1,162 | 23.6 | 9,382 | 18,028 | 8,822 | 0.0 | -840 | -765 | 0.05 (27,410 / 7,961 / 15,861) |
+| stack_bell:part5pt+stop120+recov30pt_b2 | 766 | 31,725 | 1,385 | 22.9 | 13,291 | 18,434 | 7,622 | 0.5 | -1,282 | -1,255 | 0.05 (31,725 / 10,702 / 19,184) |
+| foldApick:part5pt | 775 | 28,119 | 1,755 | 16.0 | 9,475 | 18,644 | 8,789 | 0.1 | -1,582 | -1,507 | 0.05 (28,119 / 8,889 / 16,317) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 3.2 -> part5pt 16.0 -> step_f25_g75pt 21.0 -> kmax1 22.8 -> cut15m_30pt 23.6
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 3.7 -> part5pt 19.6 -> stop120 22.0 -> recov30pt_b2 22.9
+
+
+---
+
+## IR_LO05 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 2.8 ($13,245 / DD $4,732) vs bell 3.2 ($20,715 / DD $6,388); best time exit alone by income/DD = tx90m (3.8). Pull rules from the book's own winners' time-to-target: best row pull_scratch_p95 = 3.1 (income $12,145, DD $3,887) does not beat the bare 60-min row (2.8) and the bell row (3.2).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $31,978, DD $2,220, income/DD 14.4, largest loss $-967, worst day $-890; fold-A-only pick = part5pt (fold B $18,702).
+**Best stack:** part5pt+recov10pt_b2+tx90m -> income $30,573, max DD $1,430, income/DD 21.4, fold A $13,974, fold B $16,599, L6M $6,391, stop-outs 0.0 per 100, largest loss $-997, worst day $-997, date-shift luck p 0.05 (real 30,573 vs shifted median 10,222 / max 17,881).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CHAND, COOL, CUT, DCAP, IMB, KMAX, PULL, RECOV, SCR, SPD, STEP, STRUCT, STUCK, SUP, SWING, TINST, TREND, TS, TSTEP, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. recov10pt_b2: RECOV (relay key recov): after an adverse excursion >= 10 pt that recovers to within 2 pt of entry, stop to 1 tick beyond that excursion's extreme
+3. tx90m: TIME EXIT 90 min
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 625 | 20,715 | 6,388 | 3.2 | 9,071 | 11,644 | 9,306 | 3 (0.5) | 8.8 | -3,005 | -3,005 |
+| + part5pt | 625 | 39,590 | 3,145 | 12.6 | 19,058 | 20,532 | 10,126 | 3 (0.5) | 9.1 | -1,560 | -1,560 |
+| + recov10pt_b2 | 625 | 34,082 | 1,896 | 18.0 | 16,418 | 17,664 | 6,889 | 1 (0.2) | 14.9 | -1,552 | -1,552 |
+| + tx90m | 628 | 30,573 | 1,430 | 21.4 | 13,974 | 16,599 | 6,391 | 0 (0.0) | 17.0 | -997 | -997 |
+
+
+Vector: irm/IRM_vec_IR_LO05_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_LO05 detail tables
+
+## IR_LO05 (T 6 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| hold to bell (no time exit) | 625 | 20,715 | 6,388 | 3.2 | 9,071 | 11,644 | 9,306 | 3 (0.5) | 8.8 | -3,005 | -3,005 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 628 | -4,345 | 6,783 | -0.6 | -2,464 | -1,881 | -109 | 0 (0.0) | 36.9 | -1,240 | -1,225 |
+| tx10m | 628 | -2,020 | 7,086 | -0.3 | -2,354 | 334 | 2,221 | 0 (0.0) | 29.5 | -1,640 | -1,525 |
+| tx15m | 628 | -2,070 | 8,290 | -0.2 | -929 | -1,141 | 2,836 | 0 (0.0) | 23.7 | -1,780 | -1,665 |
+| tx30m | 628 | 5,355 | 6,209 | 0.9 | 426 | 4,929 | 3,906 | 0 (0.0) | 18.8 | -2,005 | -2,005 |
+| tx45m | 628 | 13,390 | 5,044 | 2.7 | 3,696 | 9,694 | 5,136 | 0 (0.0) | 15.4 | -1,505 | -1,390 |
+| tx60m (bare) | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| tx90m | 628 | 17,665 | 4,618 | 3.8 | 6,976 | 10,689 | 8,471 | 0 (0.0) | 11.6 | -2,245 | -2,130 |
+| bell (none) | 625 | 20,715 | 6,388 | 3.2 | 9,071 | 11,644 | 9,306 | 3 (0.5) | 8.8 | -3,005 | -3,005 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 628 | -835 | 6,852 | -0.1 | -1,569 | 734 | 2,421 | 0 (0.0) | 27.7 | -1,505 | -1,390 | 202 | -48,963 | -34,883 |
+| pull_mkt_p90 | 628 | 3,265 | 6,979 | 0.5 | -119 | 3,384 | 4,856 | 0 (0.0) | 21.5 | -1,555 | -1,555 | 150 | -47,806 | -37,826 |
+| pull_mkt_p95 | 628 | 6,775 | 5,474 | 1.2 | 1,356 | 5,419 | 3,346 | 0 (0.0) | 19.7 | -1,960 | -1,960 | 136 | -45,583 | -39,113 |
+| pull_mkt_fix2m | 628 | -8,970 | 10,459 | -0.9 | -2,449 | -6,521 | -1,239 | 0 (0.0) | 43.6 | -915 | -1,130 | 402 | -34,936 | -12,721 |
+| pull_mkt_fix5m | 628 | -4,455 | 6,913 | -0.6 | -2,469 | -1,986 | -84 | 0 (0.0) | 36.9 | -1,285 | -1,230 | 285 | -43,324 | -25,624 |
+| pull_mkt_fix10m | 628 | -2,045 | 7,111 | -0.3 | -2,389 | 344 | 2,226 | 0 (0.0) | 29.5 | -1,645 | -1,530 | 223 | -47,754 | -32,464 |
+| pull_mkt_fix15m | 628 | -2,100 | 8,335 | -0.3 | -914 | -1,186 | 2,861 | 0 (0.0) | 23.7 | -1,780 | -1,665 | 182 | -52,531 | -37,186 |
+| pull_mkt_fix30m | 628 | 5,335 | 6,219 | 0.9 | 361 | 4,974 | 3,906 | 0 (0.0) | 18.8 | -2,005 | -2,005 | 118 | -49,421 | -41,511 |
+| pull_scratch_p75 | 628 | 715 | 7,252 | 0.1 | -309 | 1,024 | 2,831 | 0 (0.0) | 17.5 | -1,655 | -1,545 | 133 | -44,579 | -32,609 |
+| pull_scratch_p90 | 628 | 4,460 | 7,281 | 0.6 | -1,109 | 5,569 | 3,841 | 0 (0.0) | 15.6 | -1,655 | -1,620 | 98 | -41,324 | -33,339 |
+| pull_scratch_p95 | 628 | 12,145 | 3,887 | 3.1 | 3,351 | 8,794 | 5,156 | 0 (0.0) | 15.1 | -1,720 | -1,665 | 78 | -26,783 | -25,698 |
+| pull_scratch_fix2m | 628 | -1,795 | 4,294 | -0.4 | 221 | -2,016 | 1,251 | 0 (0.0) | 25.5 | -1,150 | -1,155 | 285 | -27,194 | -15,854 |
+| pull_scratch_fix5m | 628 | -2,535 | 6,307 | -0.4 | -2,489 | -46 | 1,471 | 0 (0.0) | 23.6 | -1,440 | -1,440 | 199 | -40,353 | -27,838 |
+| pull_scratch_fix10m | 628 | 4,045 | 6,626 | 0.6 | -339 | 4,384 | 3,171 | 0 (0.0) | 16.4 | -1,570 | -1,545 | 138 | -39,733 | -34,488 |
+| pull_scratch_fix15m | 628 | 1,535 | 7,155 | 0.2 | -129 | 1,664 | 3,656 | 0 (0.0) | 15.3 | -1,655 | -1,560 | 123 | -44,255 | -31,300 |
+| pull_scratch_fix30m | 628 | 5,450 | 6,884 | 0.8 | 1,311 | 4,139 | 2,911 | 0 (0.0) | 13.1 | -2,140 | -2,140 | 60 | -40,100 | -34,155 |
+| pull_uw_p75 | 628 | -1,035 | 6,955 | -0.1 | -1,504 | 469 | 2,421 | 0 (0.0) | 30.3 | -1,505 | -1,390 | 189 | -50,660 | -36,380 |
+| pull_uw_p90 | 628 | 2,450 | 6,824 | 0.4 | -239 | 2,689 | 4,856 | 0 (0.0) | 23.6 | -1,555 | -1,555 | 143 | -49,427 | -38,632 |
+| pull_uw_p95 | 628 | 6,470 | 5,549 | 1.2 | 1,031 | 5,439 | 3,346 | 0 (0.0) | 21.8 | -1,960 | -1,960 | 128 | -46,245 | -39,470 |
+| pull_uw_fix2m | 628 | -8,785 | 10,239 | -0.9 | -3,484 | -5,301 | -1,159 | 0 (0.0) | 51.1 | -915 | -1,130 | 324 | -43,583 | -21,553 |
+| pull_uw_fix5m | 628 | -4,685 | 7,689 | -0.6 | -2,764 | -1,921 | -84 | 0 (0.0) | 38.9 | -1,285 | -1,230 | 244 | -48,276 | -30,346 |
+| pull_uw_fix10m | 628 | -1,590 | 6,911 | -0.2 | -1,889 | 299 | 2,246 | 0 (0.0) | 30.6 | -1,645 | -1,530 | 190 | -51,100 | -36,265 |
+| pull_uw_fix15m | 628 | -1,755 | 8,120 | -0.2 | -294 | -1,461 | 2,556 | 0 (0.0) | 24.8 | -1,780 | -1,665 | 154 | -55,410 | -40,410 |
+| pull_uw_fix30m | 628 | 5,470 | 6,169 | 0.9 | 496 | 4,974 | 3,906 | 0 (0.0) | 18.9 | -2,005 | -2,005 | 112 | -49,687 | -41,912 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 628 | -7,220 | 7,523 | -1.0 | -2,534 | -4,686 | -1,659 | 434 (69.1) | 69.1 | -115 | -210 |
+| stop5 | 628 | -8,340 | 8,947 | -0.9 | -4,094 | -4,246 | -1,974 | 362 (57.6) | 57.6 | -155 | -315 |
+| stop7.5 | 628 | -10,020 | 12,400 | -0.8 | -4,124 | -5,896 | -1,134 | 301 (47.9) | 48.1 | -220 | -340 |
+| stop10 | 628 | -8,390 | 11,990 | -0.7 | -3,974 | -4,416 | -1,554 | 248 (39.5) | 40.0 | -270 | -420 |
+| stop12.5 | 628 | -9,460 | 13,230 | -0.7 | -3,004 | -6,456 | -1,779 | 217 (34.6) | 35.2 | -285 | -540 |
+| stop15 | 628 | -9,195 | 13,575 | -0.7 | -2,644 | -6,551 | -1,854 | 189 (30.1) | 31.1 | -350 | -655 |
+| stop20 | 628 | -12,195 | 16,170 | -0.8 | -2,704 | -9,491 | -1,389 | 155 (24.7) | 26.6 | -425 | -815 |
+| stop30 | 628 | -5,510 | 11,748 | -0.5 | -1,109 | -4,401 | 1,216 | 93 (14.8) | 19.7 | -630 | -1,255 |
+| stop45 | 628 | -3,170 | 9,870 | -0.3 | -369 | -2,801 | 2,506 | 53 (8.4) | 16.6 | -925 | -1,815 |
+| stop60 | 628 | 2,050 | 7,171 | 0.3 | -379 | 2,429 | 4,376 | 29 (4.6) | 14.6 | -1,225 | -1,325 |
+| stop90 | 628 | 7,425 | 5,889 | 1.3 | 1,836 | 5,589 | 3,911 | 8 (1.3) | 14.0 | -1,815 | -1,805 |
+| stop120 | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| stop150 (bare) | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar2 X | 628 | -4,205 | 6,445 | -0.7 | -1,504 | -2,701 | 1,536 | 0 (0.0) | 44.7 | -985 | -955 |
+| cancel5s | 346 | 12,595 | 3,204 | 3.9 | 1,834 | 10,762 | 5,202 | 0 (0.0) | 10.4 | -1,665 | -1,665 |
+| chand4 X | 628 | -3,145 | 9,381 | -0.3 | 921 | -4,066 | 2,081 | 0 (0.0) | 22.8 | -1,475 | -1,905 |
+| cool5m | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| cut15m_75pt | 628 | 12,730 | 4,732 | 2.7 | 3,151 | 9,579 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| dcap1 | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| imb10s_0.3 | 628 | 13,560 | 4,473 | 3.0 | 4,761 | 8,799 | 5,711 | 0 (0.0) | 18.0 | -1,845 | -1,730 |
+| kmax2 | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| part5pt | 628 | 31,978 | 2,220 | 14.4 | 13,276 | 18,702 | 7,769 | 0 (0.0) | 14.5 | -967 | -890 |
+| pull_scratch_p95 | 628 | 12,145 | 3,887 | 3.1 | 3,351 | 8,794 | 5,156 | 0 (0.0) | 15.1 | -1,720 | -1,665 |
+| recov45pt_b2 | 628 | 11,910 | 5,598 | 2.1 | 1,816 | 10,094 | 5,526 | 0 (0.0) | 14.0 | -1,845 | -1,730 |
+| scr60_b0 | 628 | 12,745 | 4,732 | 2.7 | 3,026 | 9,719 | 5,406 | 0 (0.0) | 14.2 | -1,845 | -1,730 |
+| spd37.5pt_30s | 628 | 8,645 | 4,732 | 1.8 | 3,151 | 5,494 | 4,636 | 0 (0.0) | 14.5 | -1,845 | -1,910 |
+| step_f75_g75pt | 628 | 13,055 | 4,732 | 2.8 | 3,311 | 9,744 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| struct4pt X | 628 | -8,935 | 10,390 | -0.9 | -4,844 | -4,091 | -754 | 0 (0.0) | 54.1 | -490 | -575 |
+| stuck30m_best2 | 628 | 8,800 | 5,294 | 1.7 | 3,116 | 5,684 | 4,996 | 0 (0.0) | 15.8 | -2,005 | -2,005 |
+| sup0.3_3s | 628 | 14,275 | 4,732 | 3.0 | 3,296 | 10,979 | 5,526 | 0 (0.0) | 15.6 | -1,845 | -1,730 |
+| swing2pt X | 628 | 290 | 6,141 | 0.0 | -1,264 | 1,554 | 2,401 | 0 (0.0) | 30.3 | -1,475 | -1,475 |
+| tinst25 | 628 | 14,950 | 4,707 | 3.2 | 4,096 | 10,854 | 5,791 | 0 (0.0) | 14.0 | -1,845 | -1,760 |
+| trend0.25 | 274 | 6,484 | 2,529 | 2.6 | 1,292 | 5,191 | 4,117 | 0 (0.0) | 15.0 | -1,375 | -1,375 |
+| ts30m | 628 | 12,915 | 4,043 | 3.2 | 3,861 | 9,054 | 5,441 | 0 (0.0) | 16.6 | -1,845 | -1,730 |
+| tstep15m_25 | 628 | 11,340 | 4,504 | 2.5 | 3,646 | 7,694 | 4,056 | 0 (0.0) | 13.9 | -2,005 | -2,005 |
+| vol2 X | 477 | 4,886 | 7,486 | 0.7 | -140 | 5,026 | 4,329 | 0 (0.0) | 16.4 | -1,665 | -1,665 |
+| xs2_uw15 X | 628 | -715 | 7,601 | -0.1 | 3,191 | -3,906 | -204 | 0 (0.0) | 18.8 | -1,845 | -1,760 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 628 | -6,635 | 7,062 | -0.9 | -3,734 | -2,901 | -914 | 0 (0.0) | 61.1 | -405 | -475 |
+| relay_L2 | 623 | -6,165 | 6,592 | -0.9 | -3,544 | -2,621 | -699 | 0 (0.0) | 61.2 | -405 | -400 |
+| relay_L3 | 623 | -6,290 | 6,717 | -0.9 | -3,544 | -2,746 | -699 | 0 (0.0) | 61.3 | -405 | -400 |
+| relay_T1 | 628 | -3,825 | 10,825 | -0.4 | -2,484 | -1,341 | 3,276 | 0 (0.0) | 35.5 | -1,550 | -1,555 |
+| relay_T2 | 628 | -5,080 | 8,924 | -0.6 | -2,474 | -2,606 | 461 | 0 (0.0) | 43.5 | -1,455 | -1,455 |
+| relay_LT | 623 | -7,590 | 8,002 | -0.9 | -3,319 | -4,271 | -954 | 0 (0.0) | 66.1 | -405 | -400 |
+| relay_scr | 628 | 12,560 | 4,732 | 2.7 | 2,876 | 9,684 | 5,326 | 0 (0.0) | 14.6 | -1,845 | -1,730 |
+| relay_spd | 628 | 5,795 | 6,693 | 0.9 | 721 | 5,074 | 4,811 | 0 (0.0) | 14.8 | -1,845 | -2,165 |
+| relay_struct | 628 | -6,635 | 7,062 | -0.9 | -3,734 | -2,901 | -914 | 0 (0.0) | 61.1 | -405 | -475 |
+| relay_part | 628 | 11,875 | 4,906 | 2.4 | 2,579 | 9,297 | 5,904 | 0 (0.0) | 13.9 | -1,415 | -1,377 |
+| relay_xs | 628 | -1,910 | 8,057 | -0.2 | 2,576 | -4,486 | -279 | 0 (0.0) | 21.2 | -1,845 | -1,730 |
+| relay_ts | 628 | 12,915 | 4,043 | 3.2 | 3,861 | 9,054 | 5,441 | 0 (0.0) | 16.6 | -1,845 | -1,730 |
+| relay_cutat | 628 | 12,730 | 4,732 | 2.7 | 3,151 | 9,579 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| relay_stuck | 628 | 5,470 | 6,169 | 0.9 | 496 | 4,974 | 3,906 | 0 (0.0) | 18.9 | -2,005 | -2,005 |
+| relay_recov | 628 | 11,910 | 5,598 | 2.1 | 1,816 | 10,094 | 5,526 | 0 (0.0) | 14.0 | -1,845 | -1,730 |
+| relay_tstep | 628 | 7,300 | 6,394 | 1.1 | 2,136 | 5,164 | 4,021 | 0 (0.0) | 17.2 | -1,550 | -1,505 |
+| relay_imb | 628 | 13,560 | 4,473 | 3.0 | 4,761 | 8,799 | 5,711 | 0 (0.0) | 18.0 | -1,845 | -1,730 |
+| relay_sup2 | 628 | 13,210 | 4,732 | 2.8 | 4,161 | 9,049 | 4,711 | 0 (0.0) | 18.2 | -1,845 | -1,730 |
+| relay_cool | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| relay_kmax | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+| relay_dcap | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0 (0.0) | 13.9 | -1,845 | -1,730 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 628 | 13,245 | 4,732 | 2.8 | 3,151 | 10,094 | 5,526 | 0.0 | -1,845 | -1,730 | 0.05 (13,245 / -3,542 / 9,731) |
+| bell | 625 | 20,715 | 6,388 | 3.2 | 9,071 | 11,644 | 9,306 | 0.5 | -3,005 | -3,005 | 0.05 (20,715 / -3,324 / 11,358) |
+| best_single:part5pt | 628 | 31,978 | 2,220 | 14.4 | 13,276 | 18,702 | 7,769 | 0.0 | -967 | -890 | 0.05 (31,978 / 10,421 / 24,938) |
+| stack_b60:part5pt+tx45m | 628 | 30,465 | 1,852 | 16.4 | 12,781 | 17,684 | 7,574 | 0.0 | -857 | -742 | 0.05 (30,465 / 8,994 / 20,506) |
+| stack_bell:part5pt+recov10pt_b2+tx90m | 628 | 30,573 | 1,430 | 21.4 | 13,974 | 16,599 | 6,391 | 0.0 | -997 | -997 | 0.05 (30,573 / 10,222 / 17,881) |
+| foldApick:part5pt | 628 | 31,978 | 2,220 | 14.4 | 13,276 | 18,702 | 7,769 | 0.0 | -967 | -890 | 0.05 (31,978 / 10,421 / 24,938) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 2.8 -> part5pt 14.4 -> tx45m 16.4
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 3.2 -> part5pt 12.6 -> recov10pt_b2 18.0 -> tx90m 21.4
+
+
+---
+
+## IR_LO08 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 1.3 ($9,233 / DD $6,941) vs bell 1.9 ($13,697 / DD $7,250); best time exit alone by income/DD = tx_none (1.9). Pull rules from the book's own winners' time-to-target: best row pull_scratch_fix30m = 1.3 (income $8,413, DD $6,729) does not beat the bare 60-min row (1.3) and the bell row (1.9).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $29,915, DD $2,852, income/DD 10.5, largest loss $-1,582, worst day $-1,432; fold-A-only pick = part5pt (fold B $16,126).
+**Best stack:** part5pt+xs2_uw5+stop120 -> income $29,740, max DD $1,518, income/DD 19.6, fold A $14,249, fold B $15,491, L6M $5,302, stop-outs 0.2 per 100, largest loss $-1,282, worst day $-1,207, date-shift luck p 0.05 (real 29,740 vs shifted median 10,317 / max 17,853).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CANCEL, CHAND, COOL, CUT, DCAP, IMB, KMAX, PULL, RECOV, SCR, STEP, STRUCT, STUCK, SUP, SWING, TINST, TREND, TS, TSTEP, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. xs2_uw5: XS (relay key xs): open <= -5 pt and >= 2 of ES/RTY/YM each moved >= 2 sigma against since entry -> market exit
+3. stop120: STOP: resting stop at 120 pt (was 150)
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 888 | 13,697 | 7,250 | 1.9 | 5,618 | 8,079 | 7,667 | 5 (0.6) | 6.3 | -3,030 | -3,015 |
+| + part5pt | 888 | 34,942 | 2,852 | 12.3 | 16,276 | 18,666 | 8,757 | 5 (0.6) | 6.4 | -1,600 | -1,600 |
+| + xs2_uw5 | 892 | 29,368 | 1,579 | 18.6 | 13,876 | 15,491 | 5,302 | 1 (0.1) | 11.3 | -1,560 | -1,485 |
+| + stop120 | 892 | 29,740 | 1,518 | 19.6 | 14,249 | 15,491 | 5,302 | 2 (0.2) | 11.3 | -1,282 | -1,207 |
+
+
+Vector: irm/IRM_vec_IR_LO08_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_LO08 detail tables
+
+## IR_LO08 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+| hold to bell (no time exit) | 888 | 13,697 | 7,250 | 1.9 | 5,618 | 8,079 | 7,667 | 5 (0.6) | 6.3 | -3,030 | -3,015 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 892 | -2,932 | 6,492 | -0.5 | -1,456 | -1,476 | 1,282 | 1 (0.1) | 29.0 | -3,030 | -2,880 |
+| tx10m | 892 | 2,703 | 7,109 | 0.4 | -1,451 | 4,154 | 3,172 | 1 (0.1) | 22.3 | -3,030 | -2,880 |
+| tx15m | 892 | 98 | 7,358 | 0.0 | -931 | 1,029 | 2,797 | 1 (0.1) | 18.7 | -3,030 | -2,880 |
+| tx30m | 892 | 7,553 | 6,269 | 1.2 | 3,889 | 3,664 | 3,632 | 1 (0.1) | 12.7 | -3,030 | -2,880 |
+| tx45m | 892 | 6,863 | 6,461 | 1.1 | 5,209 | 1,654 | 2,562 | 2 (0.2) | 11.0 | -3,030 | -2,880 |
+| tx60m (bare) | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+| tx90m | 891 | 10,803 | 6,831 | 1.6 | 3,429 | 7,374 | 4,017 | 2 (0.2) | 8.2 | -3,030 | -2,880 |
+| bell (none) | 888 | 13,697 | 7,250 | 1.9 | 5,618 | 8,079 | 7,667 | 5 (0.6) | 6.3 | -3,030 | -3,015 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 892 | -3,407 | 8,451 | -0.4 | -3,796 | 389 | 1,207 | 1 (0.1) | 26.1 | -3,030 | -2,880 | 252 | -46,820 | -34,180 |
+| pull_mkt_p90 | 892 | 2,678 | 6,490 | 0.4 | -376 | 3,054 | 4,262 | 1 (0.1) | 17.8 | -3,030 | -2,880 | 163 | -44,674 | -38,119 |
+| pull_mkt_p95 | 892 | 4,193 | 6,870 | 0.6 | 1,399 | 2,794 | 3,592 | 2 (0.2) | 14.9 | -3,030 | -2,880 | 126 | -42,720 | -37,680 |
+| pull_mkt_fix2m | 892 | -7,717 | 8,892 | -0.9 | -3,226 | -4,491 | -478 | 1 (0.1) | 38.8 | -3,030 | -2,880 | 431 | -38,836 | -21,886 |
+| pull_mkt_fix5m | 892 | -2,992 | 6,537 | -0.5 | -1,466 | -1,526 | 1,277 | 1 (0.1) | 29.1 | -3,030 | -2,880 | 295 | -43,688 | -31,463 |
+| pull_mkt_fix10m | 892 | 2,573 | 7,159 | 0.4 | -1,496 | 4,069 | 3,082 | 1 (0.1) | 22.3 | -3,030 | -2,880 | 210 | -43,371 | -36,711 |
+| pull_mkt_fix15m | 892 | 83 | 7,363 | 0.0 | -936 | 1,019 | 2,772 | 1 (0.1) | 18.7 | -3,030 | -2,880 | 168 | -48,093 | -38,943 |
+| pull_mkt_fix30m | 892 | 7,488 | 6,304 | 1.2 | 3,864 | 3,624 | 3,632 | 1 (0.1) | 12.7 | -3,030 | -2,880 | 102 | -43,924 | -42,179 |
+| pull_scratch_p75 | 892 | -312 | 6,315 | -0.0 | -2,101 | 1,789 | 1,782 | 1 (0.1) | 16.3 | -3,030 | -2,880 | 162 | -42,194 | -33,114 |
+| pull_scratch_p90 | 892 | 6,818 | 6,453 | 1.1 | 2,669 | 4,149 | 4,537 | 1 (0.1) | 11.5 | -3,030 | -2,880 | 99 | -35,534 | -34,564 |
+| pull_scratch_p95 | 892 | 6,153 | 6,769 | 0.9 | 3,224 | 2,929 | 2,247 | 2 (0.2) | 11.1 | -3,030 | -2,880 | 78 | -33,863 | -31,428 |
+| pull_scratch_fix2m | 892 | -6,632 | 9,087 | -0.7 | -3,631 | -3,001 | 1,372 | 1 (0.1) | 24.8 | -3,030 | -2,880 | 305 | -37,141 | -24,331 |
+| pull_scratch_fix5m | 892 | -1,277 | 6,088 | -0.2 | -1,171 | -106 | 1,337 | 1 (0.1) | 18.3 | -3,030 | -2,880 | 197 | -41,228 | -30,233 |
+| pull_scratch_fix10m | 892 | 4,113 | 6,273 | 0.7 | -471 | 4,584 | 3,947 | 1 (0.1) | 13.2 | -3,030 | -2,880 | 127 | -40,255 | -37,165 |
+| pull_scratch_fix15m | 892 | 5,028 | 6,098 | 0.8 | 1,949 | 3,079 | 4,667 | 1 (0.1) | 10.7 | -3,030 | -2,880 | 91 | -39,795 | -37,485 |
+| pull_scratch_fix30m | 892 | 8,413 | 6,729 | 1.3 | 5,539 | 2,874 | 2,232 | 1 (0.1) | 9.0 | -3,030 | -2,880 | 58 | -37,181 | -36,371 |
+| pull_uw_p75 | 892 | -2,847 | 8,280 | -0.3 | -3,566 | 719 | 1,207 | 1 (0.1) | 26.8 | -3,030 | -2,880 | 231 | -47,838 | -35,758 |
+| pull_uw_p90 | 892 | 2,993 | 6,155 | 0.5 | -276 | 3,269 | 4,262 | 1 (0.1) | 18.4 | -3,030 | -2,880 | 150 | -45,336 | -39,096 |
+| pull_uw_p95 | 892 | 4,283 | 6,870 | 0.6 | 1,489 | 2,794 | 3,592 | 2 (0.2) | 15.5 | -3,030 | -2,880 | 122 | -42,930 | -37,980 |
+| pull_uw_fix2m | 892 | -8,032 | 9,332 | -0.9 | -3,271 | -4,761 | -333 | 1 (0.1) | 41.5 | -3,030 | -2,880 | 365 | -43,907 | -26,642 |
+| pull_uw_fix5m | 892 | -3,182 | 6,622 | -0.5 | -1,176 | -2,006 | 1,472 | 1 (0.1) | 29.6 | -3,030 | -2,880 | 256 | -46,809 | -34,394 |
+| pull_uw_fix10m | 892 | 1,903 | 7,534 | 0.3 | -2,036 | 3,939 | 3,082 | 1 (0.1) | 22.8 | -3,030 | -2,880 | 192 | -45,394 | -38,064 |
+| pull_uw_fix15m | 892 | -32 | 7,054 | -0.0 | -1,091 | 1,059 | 2,772 | 1 (0.1) | 18.8 | -3,030 | -2,880 | 155 | -49,115 | -39,850 |
+| pull_uw_fix30m | 892 | 7,623 | 6,304 | 1.2 | 3,904 | 3,719 | 3,727 | 1 (0.1) | 12.7 | -3,030 | -2,880 | 93 | -44,050 | -42,440 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 892 | -7,887 | 8,224 | -1.0 | -4,786 | -3,101 | -1,458 | 523 (58.6) | 58.9 | -105 | -264 |
+| stop5 | 892 | -6,307 | 7,318 | -0.9 | -3,841 | -2,466 | -238 | 401 (45.0) | 45.3 | -175 | -390 |
+| stop7.5 | 892 | -6,562 | 7,813 | -0.8 | -4,611 | -1,951 | -1,198 | 315 (35.3) | 35.9 | -190 | -465 |
+| stop10 | 892 | -7,247 | 8,849 | -0.8 | -3,036 | -4,211 | -1,963 | 261 (29.3) | 29.9 | -240 | -615 |
+| stop12.5 | 892 | -7,087 | 8,852 | -0.8 | -2,411 | -4,676 | -1,468 | 220 (24.7) | 25.6 | -295 | -520 |
+| stop15 | 892 | -6,822 | 8,652 | -0.8 | -2,791 | -4,031 | -1,798 | 188 (21.1) | 22.4 | -330 | -634 |
+| stop20 | 892 | -2,217 | 5,280 | -0.4 | -1,461 | -756 | -1,513 | 136 (15.2) | 17.3 | -420 | -819 |
+| stop30 | 892 | 1,473 | 5,509 | 0.3 | 1,729 | -256 | -408 | 82 (9.2) | 13.1 | -630 | -1,229 |
+| stop45 | 892 | 1,653 | 6,462 | 0.3 | 1,804 | -151 | 1,387 | 48 (5.4) | 11.0 | -925 | -1,824 |
+| stop60 | 892 | 3,168 | 5,849 | 0.5 | 3,894 | -726 | 1,937 | 27 (3.0) | 10.2 | -1,240 | -1,574 |
+| stop90 | 892 | 10,383 | 4,061 | 2.6 | 4,174 | 6,209 | 1,937 | 6 (0.7) | 9.5 | -1,825 | -1,825 |
+| stop120 | 892 | 10,313 | 5,861 | 1.8 | 3,564 | 6,749 | 3,717 | 3 (0.3) | 9.5 | -2,415 | -2,340 |
+| stop150 (bare) | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 892 | -6,847 | 10,132 | -0.7 | -4,431 | -2,416 | 1,007 | 1 (0.1) | 30.7 | -3,030 | -2,880 |
+| cancel30s | 793 | 8,002 | 7,241 | 1.1 | 5,181 | 2,821 | 2,740 | 2 (0.3) | 9.3 | -3,030 | -2,880 |
+| chand4 X | 892 | 78 | 7,583 | 0.0 | -146 | 224 | 387 | 1 (0.1) | 15.2 | -3,030 | -2,880 |
+| cool5m | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+| cut15m_75pt | 892 | 10,613 | 5,561 | 1.9 | 3,709 | 6,904 | 3,717 | 1 (0.1) | 9.5 | -3,030 | -2,880 |
+| dcap1 | 890 | 9,082 | 7,091 | 1.3 | 3,709 | 5,373 | 3,717 | 2 (0.2) | 9.6 | -3,030 | -3,030 |
+| imb5s_0.4 | 892 | 9,498 | 5,996 | 1.6 | 3,559 | 5,939 | 4,342 | 1 (0.1) | 12.4 | -3,030 | -2,880 |
+| kmax2 | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+| part5pt | 892 | 29,915 | 2,852 | 10.5 | 13,789 | 16,126 | 6,412 | 2 (0.2) | 9.8 | -1,582 | -1,432 |
+| pull_scratch_fix30m | 892 | 8,413 | 6,729 | 1.3 | 5,539 | 2,874 | 2,232 | 1 (0.1) | 9.0 | -3,030 | -2,880 |
+| recov45pt_b2 | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+| scr60_b0 | 892 | 8,848 | 7,006 | 1.3 | 3,709 | 5,139 | 3,602 | 2 (0.2) | 9.8 | -3,030 | -2,880 |
+| spd37.5pt_30s | 892 | 12,148 | 3,246 | 3.7 | 3,709 | 8,439 | 2,897 | 0 (0.0) | 9.8 | -2,270 | -2,195 |
+| step_f50_g75pt | 892 | 9,548 | 5,456 | 1.8 | 2,789 | 6,759 | 3,362 | 1 (0.1) | 9.5 | -3,030 | -2,880 |
+| struct4pt X | 892 | -6,902 | 8,688 | -0.8 | -6,526 | -376 | -473 | 0 (0.0) | 42.5 | -630 | -555 |
+| stuck30m_best37.5 | 892 | 7,623 | 6,304 | 1.2 | 3,904 | 3,719 | 3,727 | 1 (0.1) | 12.7 | -3,030 | -2,880 |
+| sup0.5_5s | 892 | 10,028 | 6,905 | 1.5 | 3,309 | 6,719 | 4,882 | 2 (0.2) | 12.8 | -3,030 | -2,880 |
+| swing2pt X | 892 | -612 | 6,793 | -0.1 | -601 | -11 | 2,707 | 1 (0.1) | 21.7 | -3,030 | -2,880 |
+| tinst25 | 892 | 12,963 | 6,779 | 1.9 | 4,579 | 8,384 | 4,262 | 2 (0.2) | 9.8 | -3,030 | -2,895 |
+| trend0.5 | 751 | 7,620 | 5,212 | 1.5 | 578 | 7,042 | 3,284 | 1 (0.1) | 10.1 | -3,030 | -2,955 |
+| ts30m | 892 | 9,083 | 7,006 | 1.3 | 4,239 | 4,844 | 3,622 | 2 (0.2) | 12.3 | -3,030 | -2,880 |
+| tstep10m_25 | 892 | 8,863 | 4,740 | 1.9 | 4,049 | 4,814 | 3,607 | 1 (0.1) | 11.4 | -3,030 | -2,880 |
+| vol2 | 682 | 9,434 | 3,123 | 3.0 | 3,826 | 5,609 | 2,351 | 0 (0.0) | 11.0 | -1,855 | -1,855 |
+| xs2_uw5 | 892 | 5,113 | 3,381 | 1.5 | 2,494 | 2,619 | 307 | 0 (0.0) | 13.6 | -2,270 | -2,195 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 892 | -9,092 | 9,945 | -0.9 | -7,726 | -1,366 | -1,013 | 0 (0.0) | 52.6 | -460 | -435 |
+| relay_L2 | 870 | -8,596 | 10,148 | -0.8 | -7,573 | -1,023 | -263 | 0 (0.0) | 52.6 | -430 | -435 |
+| relay_L3 | 870 | -8,461 | 10,013 | -0.8 | -7,438 | -1,023 | -263 | 0 (0.0) | 52.6 | -430 | -435 |
+| relay_T1 | 892 | -117 | 6,638 | -0.0 | 1,129 | -1,246 | 807 | 1 (0.1) | 32.8 | -3,030 | -2,880 |
+| relay_T2 | 892 | -4,822 | 8,250 | -0.6 | -1,291 | -3,531 | 332 | 1 (0.1) | 39.9 | -3,030 | -2,880 |
+| relay_LT | 866 | -8,911 | 9,972 | -0.9 | -7,524 | -1,388 | -718 | 0 (0.0) | 59.6 | -460 | -475 |
+| relay_scr | 892 | 9,023 | 7,571 | 1.2 | 3,709 | 5,314 | 4,247 | 2 (0.2) | 10.2 | -3,030 | -2,880 |
+| relay_spd | 892 | 8,343 | 3,246 | 2.6 | 3,709 | 4,634 | 3,152 | 0 (0.0) | 10.2 | -2,270 | -2,195 |
+| relay_struct | 892 | -9,092 | 9,945 | -0.9 | -7,726 | -1,366 | -1,013 | 0 (0.0) | 52.6 | -460 | -435 |
+| relay_part | 892 | 10,775 | 4,418 | 2.4 | 3,646 | 7,129 | 3,667 | 2 (0.2) | 9.5 | -2,032 | -1,882 |
+| relay_xs | 892 | 1,848 | 4,224 | 0.4 | 2,449 | -601 | -1,088 | 0 (0.0) | 14.2 | -1,660 | -1,585 |
+| relay_ts | 892 | 9,083 | 7,006 | 1.3 | 4,239 | 4,844 | 3,622 | 2 (0.2) | 12.3 | -3,030 | -2,880 |
+| relay_cutat | 892 | 10,613 | 5,561 | 1.9 | 3,709 | 6,904 | 3,717 | 1 (0.1) | 9.5 | -3,030 | -2,880 |
+| relay_stuck | 892 | 7,623 | 6,304 | 1.2 | 3,904 | 3,719 | 3,727 | 1 (0.1) | 12.7 | -3,030 | -2,880 |
+| relay_recov | 892 | 8,218 | 6,941 | 1.2 | 3,709 | 4,509 | 2,702 | 2 (0.2) | 9.6 | -3,030 | -2,880 |
+| relay_tstep | 892 | 8,863 | 4,740 | 1.9 | 4,049 | 4,814 | 3,607 | 1 (0.1) | 11.4 | -3,030 | -2,880 |
+| relay_imb | 892 | 8,673 | 6,386 | 1.4 | 2,679 | 5,994 | 3,867 | 2 (0.2) | 12.6 | -3,030 | -2,880 |
+| relay_sup2 | 892 | 7,438 | 6,941 | 1.1 | 1,689 | 5,749 | 3,527 | 2 (0.2) | 12.4 | -3,030 | -2,880 |
+| relay_cool | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+| relay_kmax | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 2 (0.2) | 9.5 | -3,030 | -2,880 |
+| relay_dcap | 890 | 9,082 | 7,091 | 1.3 | 3,709 | 5,373 | 3,717 | 2 (0.2) | 9.6 | -3,030 | -3,030 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 892 | 9,233 | 6,941 | 1.3 | 3,709 | 5,524 | 3,717 | 0.2 | -3,030 | -2,880 | 0.05 (9,233 / -5,502 / 4,136) |
+| bell | 888 | 13,697 | 7,250 | 1.9 | 5,618 | 8,079 | 7,667 | 0.6 | -3,030 | -3,015 | 0.05 (13,697 / -3,560 / 5,740) |
+| best_single:part5pt | 892 | 29,915 | 2,852 | 10.5 | 13,789 | 16,126 | 6,412 | 0.2 | -1,582 | -1,432 | 0.05 (29,915 / 9,385 / 20,989) |
+| stack_b60:part5pt+xs2_uw15 | 892 | 25,243 | 1,354 | 18.6 | 11,434 | 13,809 | 4,272 | 0.0 | -1,210 | -1,135 | 0.05 (25,243 / 7,991 / 19,427) |
+| stack_bell:part5pt+xs2_uw5+stop120 | 892 | 29,740 | 1,518 | 19.6 | 14,249 | 15,491 | 5,302 | 0.2 | -1,282 | -1,207 | 0.05 (29,740 / 10,317 / 17,853) |
+| foldApick:part5pt | 892 | 29,915 | 2,852 | 10.5 | 13,789 | 16,126 | 6,412 | 0.2 | -1,582 | -1,432 | 0.05 (29,915 / 9,385 / 20,989) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 1.3 -> part5pt 10.5 -> xs2_uw15 18.6
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 1.9 -> part5pt 12.3 -> xs2_uw5 18.6 -> stop120 19.6
+
+
+---
+
+## IR_LO04 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 1.0 ($5,997 / DD $5,809) vs bell 2.1 ($13,007 / DD $6,187); best time exit alone by income/DD = tx_none (2.1). Pull rules from the book's own winners' time-to-target: best row pull_mkt_fix10m = 1.0 (income $4,638, DD $4,518) does not beat the bare 60-min row (1.0) and the bell row (2.1).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $16,462, DD $2,163, income/DD 7.6, largest loss $-1,572, worst day $-1,497; fold-A-only pick = part5pt (fold B $10,068).
+**Best stack:** part5pt+recov30pt_b7.5+sup0.3_3s -> income $23,777, max DD $1,271, income/DD 18.7, fold A $8,951, fold B $14,826, L6M $7,741, stop-outs 0.0 per 100, largest loss $-1,205, worst day $-1,205, date-shift luck p 0.05 (real 23,777 vs shifted median 6,042 / max 11,923).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CANCEL, COOL, CUT, DCAP, IMB, KMAX, PULL, SPD, STEP, STRUCT, STUCK, SWING, TINST, TREND, TS, TSTEP, VOL.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. recov30pt_b7.5: RECOV (relay key recov): after an adverse excursion >= 30 pt that recovers to within 7.5 pt of entry, stop to 1 tick beyond that excursion's extreme
+3. sup0.3_3s: SUP (relay key sup2, L2-only): under water and the resting size at the first 3 own-side levels (bs3 / as3 of the per-second L2 feed) has stayed below 30% of its mean over the 3 s before the fill (entry value >= 6) for 3 consecutive seconds -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 449 | 13,007 | 6,187 | 2.1 | 4,336 | 8,671 | 7,741 | 1 (0.2) | 3.8 | -3,010 | -2,935 |
+| + part5pt | 449 | 21,659 | 2,495 | 8.7 | 8,576 | 13,083 | 7,741 | 1 (0.2) | 3.8 | -1,572 | -1,497 |
+| + recov30pt_b7.5 | 451 | 23,165 | 1,280 | 18.1 | 8,576 | 14,589 | 7,741 | 0 (0.0) | 3.8 | -1,280 | -1,280 |
+| + sup0.3_3s | 453 | 23,777 | 1,271 | 18.7 | 8,951 | 14,826 | 7,741 | 0 (0.0) | 3.8 | -1,205 | -1,205 |
+
+
+Vector: irm/IRM_vec_IR_LO04_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_LO04 detail tables
+
+## IR_LO04 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| hold to bell (no time exit) | 449 | 13,007 | 6,187 | 2.1 | 4,336 | 8,671 | 7,741 | 1 (0.2) | 3.8 | -3,010 | -2,935 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 456 | 3,688 | 4,153 | 0.9 | 1,057 | 2,631 | 3,336 | 0 (0.0) | 23.7 | -2,740 | -2,665 |
+| tx10m | 455 | 4,688 | 4,518 | 1.0 | 1,107 | 3,581 | 3,226 | 0 (0.0) | 18.5 | -2,365 | -2,290 |
+| tx15m | 454 | 3,633 | 5,324 | 0.7 | -74 | 3,706 | 3,256 | 1 (0.2) | 15.4 | -3,010 | -2,935 |
+| tx30m | 454 | 1,803 | 8,118 | 0.2 | -154 | 1,956 | 3,201 | 1 (0.2) | 11.7 | -3,010 | -2,935 |
+| tx45m | 453 | 5,502 | 6,753 | 0.8 | 3,046 | 2,456 | 3,751 | 1 (0.2) | 9.3 | -3,010 | -2,935 |
+| tx60m (bare) | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| tx90m | 451 | 9,067 | 6,833 | 1.3 | 2,076 | 6,991 | 6,151 | 1 (0.2) | 6.0 | -3,010 | -2,935 |
+| bell (none) | 449 | 13,007 | 6,187 | 2.1 | 4,336 | 8,671 | 7,741 | 1 (0.2) | 3.8 | -3,010 | -2,935 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 456 | 2,418 | 3,563 | 0.7 | -223 | 2,641 | 2,941 | 0 (0.0) | 24.6 | -2,235 | -2,160 | 139 | -21,408 | -17,603 |
+| pull_mkt_p90 | 454 | 1,168 | 6,843 | 0.2 | -1,174 | 2,341 | 2,966 | 1 (0.2) | 17.6 | -3,010 | -2,935 | 87 | -22,071 | -17,091 |
+| pull_mkt_p95 | 454 | 1,003 | 8,413 | 0.1 | -569 | 1,571 | 3,486 | 1 (0.2) | 14.8 | -3,010 | -2,935 | 73 | -23,288 | -18,143 |
+| pull_mkt_fix2m | 458 | 1,883 | 3,759 | 0.5 | 1,537 | 346 | 1,746 | 0 (0.0) | 31.7 | -2,145 | -1,995 | 197 | -17,733 | -13,319 |
+| pull_mkt_fix5m | 456 | 3,588 | 4,268 | 0.8 | 1,097 | 2,491 | 3,331 | 0 (0.0) | 23.7 | -2,825 | -2,750 | 128 | -21,065 | -18,430 |
+| pull_mkt_fix10m | 455 | 4,638 | 4,518 | 1.0 | 1,057 | 3,581 | 3,226 | 0 (0.0) | 18.5 | -2,365 | -2,290 | 94 | -22,495 | -20,910 |
+| pull_mkt_fix15m | 454 | 3,663 | 5,299 | 0.7 | -69 | 3,731 | 3,256 | 1 (0.2) | 15.4 | -3,010 | -2,935 | 73 | -21,253 | -18,768 |
+| pull_mkt_fix30m | 454 | 1,823 | 8,123 | 0.2 | -149 | 1,971 | 3,191 | 1 (0.2) | 11.7 | -3,010 | -2,935 | 53 | -23,972 | -19,647 |
+| pull_scratch_p75 | 456 | -367 | 5,728 | -0.1 | -1,393 | 1,026 | 2,576 | 0 (0.0) | 17.1 | -2,975 | -2,900 | 103 | -24,019 | -17,819 |
+| pull_scratch_p90 | 454 | 3,743 | 6,293 | 0.6 | 61 | 3,681 | 3,661 | 1 (0.2) | 12.1 | -3,010 | -2,935 | 54 | -13,096 | -11,711 |
+| pull_scratch_p95 | 454 | 2,223 | 7,219 | 0.3 | 531 | 1,691 | 2,891 | 1 (0.2) | 11.2 | -3,010 | -2,935 | 46 | -13,193 | -9,983 |
+| pull_scratch_fix2m | 458 | 3,273 | 4,314 | 0.8 | 1,792 | 1,481 | 3,086 | 0 (0.0) | 18.6 | -2,170 | -2,020 | 135 | -16,043 | -14,223 |
+| pull_scratch_fix5m | 456 | 3,638 | 4,871 | 0.7 | 2,367 | 1,271 | 2,606 | 0 (0.0) | 14.5 | -2,895 | -2,820 | 86 | -20,811 | -19,181 |
+| pull_scratch_fix10m | 455 | 2,938 | 5,433 | 0.5 | 282 | 2,656 | 2,906 | 0 (0.0) | 11.9 | -2,975 | -2,900 | 61 | -23,560 | -19,605 |
+| pull_scratch_fix15m | 454 | 4,923 | 5,968 | 0.8 | 156 | 4,766 | 3,721 | 1 (0.2) | 10.4 | -3,010 | -2,935 | 44 | -15,628 | -13,298 |
+| pull_scratch_fix30m | 454 | 2,128 | 8,378 | 0.3 | 1,391 | 736 | 3,011 | 1 (0.2) | 7.9 | -3,010 | -2,935 | 27 | -16,456 | -12,806 |
+| pull_uw_p75 | 456 | 2,288 | 3,568 | 0.6 | -463 | 2,751 | 2,981 | 0 (0.0) | 27.4 | -2,235 | -2,160 | 127 | -22,440 | -18,505 |
+| pull_uw_p90 | 454 | 1,018 | 6,993 | 0.1 | -1,324 | 2,341 | 2,966 | 1 (0.2) | 19.2 | -3,010 | -2,935 | 85 | -22,371 | -17,241 |
+| pull_uw_p95 | 454 | 793 | 8,413 | 0.1 | -779 | 1,571 | 3,486 | 1 (0.2) | 16.3 | -3,010 | -2,935 | 72 | -23,573 | -18,218 |
+| pull_uw_fix2m | 458 | 1,923 | 3,749 | 0.5 | 1,192 | 731 | 2,036 | 0 (0.0) | 34.7 | -2,145 | -1,995 | 162 | -20,324 | -15,949 |
+| pull_uw_fix5m | 456 | 3,413 | 4,378 | 0.8 | 937 | 2,476 | 3,331 | 0 (0.0) | 25.2 | -2,825 | -2,750 | 115 | -22,217 | -19,407 |
+| pull_uw_fix10m | 455 | 4,278 | 4,463 | 1.0 | 577 | 3,701 | 3,236 | 0 (0.0) | 19.1 | -2,365 | -2,290 | 88 | -23,306 | -21,361 |
+| pull_uw_fix15m | 454 | 3,558 | 5,639 | 0.6 | 166 | 3,391 | 3,256 | 1 (0.2) | 15.2 | -3,010 | -2,935 | 68 | -21,734 | -19,144 |
+| pull_uw_fix30m | 454 | 1,973 | 8,123 | 0.2 | 1 | 1,971 | 3,191 | 1 (0.2) | 11.7 | -3,010 | -2,935 | 50 | -24,047 | -19,872 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 458 | -182 | 1,290 | -0.1 | 172 | -354 | -359 | 242 (52.8) | 52.8 | -130 | -225 |
+| stop5 | 458 | 1,858 | 1,274 | 1.5 | 1,902 | -44 | 606 | 179 (39.1) | 39.1 | -130 | -325 |
+| stop7.5 | 458 | 1,738 | 1,466 | 1.2 | 1,332 | 406 | 766 | 141 (30.8) | 30.8 | -180 | -505 |
+| stop10 | 458 | 2,528 | 1,596 | 1.6 | 1,122 | 1,406 | 386 | 113 (24.7) | 24.7 | -225 | -410 |
+| stop12.5 | 458 | 868 | 2,161 | 0.4 | -313 | 1,181 | 436 | 101 (22.1) | 22.1 | -275 | -515 |
+| stop15 | 458 | 48 | 2,835 | 0.0 | -728 | 776 | 491 | 90 (19.7) | 19.7 | -330 | -610 |
+| stop20 | 458 | -97 | 3,928 | -0.0 | 592 | -689 | 516 | 69 (15.1) | 15.9 | -420 | -820 |
+| stop30 | 458 | 2,373 | 6,196 | 0.4 | -1,243 | 3,616 | 2,286 | 40 (8.7) | 11.4 | -615 | -1,210 |
+| stop45 | 455 | 3,673 | 4,934 | 0.7 | 177 | 3,496 | 1,846 | 20 (4.4) | 9.5 | -915 | -1,810 |
+| stop60 | 455 | 5,723 | 4,436 | 1.3 | 2,272 | 3,451 | 2,621 | 13 (2.9) | 8.1 | -1,210 | -1,205 |
+| stop90 | 453 | 7,937 | 4,394 | 1.8 | 2,276 | 5,661 | 4,701 | 5 (1.1) | 7.5 | -1,815 | -1,810 |
+| stop120 | 453 | 5,587 | 6,219 | 0.9 | 1,621 | 3,966 | 4,226 | 3 (0.7) | 7.5 | -2,430 | -2,410 |
+| stop150 (bare) | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 | 458 | 3,288 | 4,367 | 0.8 | 1,477 | 1,811 | 3,696 | 0 (0.0) | 24.9 | -2,385 | -2,235 |
+| cancel3s | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| chand3 | 457 | 5,813 | 2,243 | 2.6 | 772 | 5,041 | 2,886 | 0 (0.0) | 17.3 | -1,135 | -985 |
+| cool5m | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| cut5m_20pt | 453 | 7,882 | 5,771 | 1.4 | 2,912 | 4,971 | 5,421 | 0 (0.0) | 8.4 | -2,825 | -2,750 |
+| dcap1 | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| imb10s_0.2 | 455 | 5,833 | 6,398 | 0.9 | 2,002 | 3,831 | 4,741 | 1 (0.2) | 16.3 | -3,010 | -2,935 |
+| kmax2 | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| part5pt | 452 | 16,462 | 2,163 | 7.6 | 6,394 | 10,068 | 5,761 | 1 (0.2) | 7.7 | -1,572 | -1,497 |
+| pull_mkt_fix10m | 455 | 4,638 | 4,518 | 1.0 | 1,057 | 3,581 | 3,226 | 0 (0.0) | 18.5 | -2,365 | -2,290 |
+| recov30pt_b7.5 | 453 | 8,342 | 3,464 | 2.4 | 1,771 | 6,571 | 4,226 | 0 (0.0) | 7.5 | -2,280 | -2,260 |
+| scr20_b0 | 455 | 8,288 | 3,222 | 2.6 | 776 | 7,511 | 3,411 | 0 (0.0) | 11.4 | -2,280 | -2,260 |
+| spd37.5pt_30s | 453 | 7,282 | 3,629 | 2.0 | 1,641 | 5,641 | 3,331 | 0 (0.0) | 7.7 | -2,390 | -2,390 |
+| step_f25_g75pt | 453 | 7,932 | 4,229 | 1.9 | 2,126 | 5,806 | 4,226 | 0 (0.0) | 7.5 | -2,280 | -2,260 |
+| struct4pt | 458 | 2,758 | 1,883 | 1.5 | 342 | 2,416 | 2,046 | 0 (0.0) | 34.7 | -435 | -425 |
+| stuck15m_best2 | 454 | 7,253 | 4,663 | 1.6 | 906 | 6,346 | 4,906 | 1 (0.2) | 10.8 | -3,010 | -2,935 |
+| sup0.5_5s | 454 | 11,868 | 5,116 | 2.3 | 4,451 | 7,416 | 6,011 | 1 (0.2) | 8.8 | -3,010 | -2,935 |
+| swing2pt | 457 | 2,958 | 5,043 | 0.6 | 277 | 2,681 | 3,421 | 0 (0.0) | 18.2 | -2,430 | -2,280 |
+| tinst50 | 452 | 9,542 | 5,011 | 1.9 | 4,576 | 4,966 | 4,041 | 1 (0.2) | 7.7 | -3,010 | -2,945 |
+| trend0.5 | 295 | 3,887 | 2,363 | 1.6 | 1,589 | 2,298 | 1,671 | 0 (0.0) | 9.5 | -2,280 | -2,205 |
+| ts10m | 454 | 6,818 | 5,084 | 1.3 | 1,316 | 5,501 | 3,596 | 1 (0.2) | 13.2 | -3,010 | -2,935 |
+| tstep5m_50 | 455 | 3,848 | 4,903 | 0.8 | 667 | 3,181 | 3,156 | 0 (0.0) | 19.8 | -2,825 | -2,750 |
+| vol2 X | 346 | 1,115 | 4,827 | 0.2 | -559 | 1,674 | 1,446 | 0 (0.0) | 9.5 | -2,280 | -2,260 |
+| xs2_uw5 | 455 | 9,188 | 2,779 | 3.3 | 2,742 | 6,446 | 4,671 | 0 (0.0) | 12.5 | -1,075 | -1,075 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 458 | 933 | 1,218 | 0.8 | 737 | 196 | -179 | 0 (0.0) | 43.0 | -430 | -430 |
+| relay_L2 | 453 | 1,027 | 1,293 | 0.8 | 782 | 246 | -254 | 0 (0.0) | 42.8 | -430 | -430 |
+| relay_L3 | 453 | 285 | 1,293 | 0.2 | 114 | 171 | -254 | 0 (0.0) | 43.3 | -512 | -512 |
+| relay_T1 | 455 | 613 | 6,912 | 0.1 | 456 | 156 | 1,421 | 0 (0.0) | 35.2 | -2,255 | -2,255 |
+| relay_T2 | 457 | 1,803 | 3,999 | 0.5 | 227 | 1,576 | 1,976 | 0 (0.0) | 39.4 | -1,125 | -1,125 |
+| relay_LT | 452 | -483 | 1,733 | -0.3 | 532 | -1,014 | -884 | 0 (0.0) | 52.0 | -430 | -430 |
+| relay_scr | 452 | 4,977 | 5,809 | 0.9 | 1,411 | 3,566 | 3,566 | 1 (0.2) | 8.2 | -3,010 | -2,935 |
+| relay_spd | 453 | 6,787 | 4,124 | 1.6 | 1,146 | 5,641 | 3,331 | 0 (0.0) | 7.9 | -2,280 | -2,205 |
+| relay_struct | 458 | 933 | 1,218 | 0.8 | 737 | 196 | -179 | 0 (0.0) | 43.0 | -430 | -430 |
+| relay_part | 452 | 8,520 | 4,461 | 1.9 | 2,749 | 5,771 | 4,871 | 1 (0.2) | 7.5 | -2,057 | -1,982 |
+| relay_xs | 456 | 5,683 | 3,321 | 1.7 | 1,477 | 4,206 | 2,881 | 0 (0.0) | 13.8 | -1,075 | -1,075 |
+| relay_ts | 452 | 5,102 | 5,864 | 0.9 | 1,141 | 3,961 | 4,081 | 1 (0.2) | 11.1 | -3,010 | -2,935 |
+| relay_cutat | 452 | 5,972 | 5,834 | 1.0 | 1,746 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| relay_stuck | 454 | 1,973 | 8,123 | 0.2 | 1 | 1,971 | 3,191 | 1 (0.2) | 11.7 | -3,010 | -2,935 |
+| relay_recov | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| relay_tstep | 454 | 4,363 | 6,313 | 0.7 | 971 | 3,391 | 3,816 | 0 (0.0) | 9.9 | -2,365 | -2,290 |
+| relay_imb | 452 | 4,817 | 6,164 | 0.8 | 1,341 | 3,476 | 4,711 | 1 (0.2) | 9.5 | -3,010 | -2,935 |
+| relay_sup2 | 454 | 9,718 | 5,578 | 1.7 | 3,396 | 6,321 | 5,296 | 1 (0.2) | 8.4 | -3,010 | -2,935 |
+| relay_cool | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| relay_kmax | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+| relay_dcap | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 1 (0.2) | 7.5 | -3,010 | -2,935 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 452 | 5,997 | 5,809 | 1.0 | 1,771 | 4,226 | 4,226 | 0.2 | -3,010 | -2,935 | 0.05 (5,997 / -3,313 / 1,891) |
+| bell | 449 | 13,007 | 6,187 | 2.1 | 4,336 | 8,671 | 7,741 | 0.2 | -3,010 | -2,935 | 0.05 (13,007 / -3,561 / 2,408) |
+| best_single:part5pt | 452 | 16,462 | 2,163 | 7.6 | 6,394 | 10,068 | 5,761 | 0.2 | -1,572 | -1,497 | 0.05 (16,462 / 5,062 / 8,359) |
+| stack_b60:part5pt+recov30pt_b2+tx_none | 450 | 22,869 | 1,284 | 17.8 | 8,576 | 14,293 | 7,741 | 0.0 | -1,280 | -1,280 | 0.05 (22,869 / 6,311 / 11,303) |
+| stack_bell:part5pt+recov30pt_b7.5+sup0.3_3s | 453 | 23,777 | 1,271 | 18.7 | 8,951 | 14,826 | 7,741 | 0.0 | -1,205 | -1,205 | 0.05 (23,777 / 6,042 / 11,923) |
+| foldApick:part5pt | 452 | 16,462 | 2,163 | 7.6 | 6,394 | 10,068 | 5,761 | 0.2 | -1,572 | -1,497 | 0.05 (16,462 / 5,062 / 8,359) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 1.0 -> part5pt 7.6 -> recov30pt_b2 12.4 -> tx_none 17.8
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 2.1 -> part5pt 8.7 -> recov30pt_b7.5 18.1 -> sup0.3_3s 18.7
+
+
+---
+
+## IR_NY08 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 1.5 ($22,055 / DD $15,033) vs bell 1.8 ($24,985 / DD $14,235); best time exit alone by income/DD = tx15m (2.1). Pull rules from the book's own winners' time-to-target: best row pull_scratch_fix15m = 2.3 (income $25,866, DD $11,013) beats the bare 60-min row (1.5) and the bell row (1.8).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $43,505, DD $4,247, income/DD 10.2, largest loss $-1,572, worst day $-1,572; fold-A-only pick = part5pt (fold B $23,417).
+**Best stack:** part5pt+chand4+trend0.5+step_f75_g75pt+cut30m_30pt -> income $43,495, max DD $1,570, income/DD 27.7, fold A $20,750, fold B $22,745, L6M $8,493, stop-outs 0.0 per 100, largest loss $-1,080, worst day $-1,007, date-shift luck p 0.05 (real 43,495 vs shifted median 10,549 / max 20,822).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CANCEL, COOL, DCAP, IMB, KMAX, RECOV, SPD, STEP, SUP, SWING, TINST, TS, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. chand4: CHAND (relay key chand on 1-minute clock bars; event books have no own bars): once the best open profit > 0 the resting stop trails to best price - 4 x ATR, ATR = mean 1-minute high-low range of the 30 minutes ending 2 s before the signal (fixed per trade); tightens only; if price is already beyond it leave at market
+3. trend0.5: TREND (entry side): no entry when the signed move since the session open, in the trade direction, is <= -0.5 x F (F = median high-low range of the previous 20 sessions of the same session code, >= 5 needed): no trade against a day that already moved the other way
+4. step_f75_g75pt: STEP (relay key step): best open profit >= 75% of the target -> resting stop to entry - 75 pt
+5. cut30m_30pt: CUTAT (relay key cutat): one check at the first second after 30 min in the trade: open P&L <= -30 pt -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 967 | 24,985 | 14,235 | 1.8 | 7,625 | 17,359 | 8,719 | 6 (0.6) | 3.8 | -3,010 | -3,005 |
+| + part5pt | 967 | 45,060 | 4,449 | 10.1 | 21,180 | 23,879 | 8,719 | 6 (0.6) | 4.0 | -1,572 | -1,572 |
+| + chand4 | 973 | 42,546 | 2,302 | 18.5 | 19,611 | 22,935 | 8,719 | 1 (0.1) | 5.0 | -1,570 | -1,495 |
+| + trend0.5 | 921 | 41,785 | 1,853 | 22.6 | 20,253 | 21,532 | 8,493 | 1 (0.1) | 4.9 | -1,570 | -1,495 |
+| + step_f75_g75pt | 921 | 42,067 | 1,752 | 24.0 | 20,535 | 21,532 | 8,493 | 1 (0.1) | 4.9 | -1,570 | -1,495 |
+| + cut30m_30pt | 921 | 43,495 | 1,570 | 27.7 | 20,750 | 22,745 | 8,493 | 0 (0.0) | 5.0 | -1,080 | -1,007 |
+
+
+Vector: irm/IRM_vec_IR_NY08_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_NY08 detail tables
+
+## IR_NY08 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 967 | 22,055 | 15,033 | 1.5 | 5,620 | 16,434 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| hold to bell (no time exit) | 967 | 24,985 | 14,235 | 1.8 | 7,625 | 17,359 | 8,719 | 6 (0.6) | 3.8 | -3,010 | -3,005 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 974 | 6,156 | 8,101 | 0.8 | 3,086 | 3,070 | -316 | 0 (0.0) | 12.1 | -2,315 | -2,315 |
+| tx10m | 973 | 12,861 | 8,502 | 1.5 | 6,071 | 6,790 | 4,519 | 1 (0.1) | 8.3 | -3,005 | -2,855 |
+| tx15m | 973 | 21,906 | 10,192 | 2.1 | 7,991 | 13,915 | 7,209 | 2 (0.2) | 6.8 | -3,005 | -2,855 |
+| tx30m | 970 | 19,970 | 11,838 | 1.7 | 3,731 | 16,239 | 8,454 | 2 (0.2) | 5.5 | -3,005 | -2,855 |
+| tx45m | 969 | 22,035 | 15,548 | 1.4 | 3,661 | 18,374 | 8,719 | 3 (0.3) | 4.3 | -3,010 | -2,855 |
+| tx60m (bare) | 967 | 22,055 | 15,033 | 1.5 | 5,620 | 16,434 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| tx90m | 967 | 22,105 | 14,695 | 1.5 | 6,330 | 15,774 | 8,719 | 6 (0.6) | 3.9 | -3,010 | -3,005 |
+| bell (none) | 967 | 24,985 | 14,235 | 1.8 | 7,625 | 17,359 | 8,719 | 6 (0.6) | 3.8 | -3,010 | -3,005 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 974 | 4,311 | 3,229 | 1.3 | 3,061 | 1,250 | -911 | 0 (0.0) | 22.6 | -1,225 | -1,360 | 244 | -50,496 | -32,301 |
+| pull_mkt_p90 | 974 | 6,766 | 7,461 | 0.9 | 4,846 | 1,920 | -906 | 0 (0.0) | 12.9 | -2,480 | -2,480 | 137 | -55,938 | -40,198 |
+| pull_mkt_p95 | 973 | 9,721 | 9,737 | 1.0 | 3,401 | 6,320 | 3,999 | 1 (0.1) | 10.4 | -3,005 | -2,855 | 107 | -51,498 | -38,713 |
+| pull_mkt_fix2m | 974 | 6,476 | 4,818 | 1.3 | 3,361 | 3,115 | 1,034 | 0 (0.0) | 18.6 | -1,475 | -1,475 | 188 | -52,540 | -36,510 |
+| pull_mkt_fix5m | 974 | 5,561 | 8,226 | 0.7 | 2,871 | 2,690 | -466 | 0 (0.0) | 12.2 | -2,335 | -2,335 | 121 | -58,406 | -41,461 |
+| pull_mkt_fix10m | 973 | 12,766 | 8,457 | 1.5 | 6,036 | 6,730 | 4,539 | 1 (0.1) | 8.3 | -3,005 | -2,855 | 77 | -50,708 | -40,968 |
+| pull_mkt_fix15m | 973 | 21,756 | 10,187 | 2.1 | 7,911 | 13,845 | 7,229 | 2 (0.2) | 6.8 | -3,005 | -2,855 | 60 | -39,635 | -38,885 |
+| pull_mkt_fix30m | 970 | 20,035 | 11,873 | 1.7 | 3,761 | 16,274 | 8,454 | 2 (0.2) | 5.5 | -3,005 | -2,855 | 44 | -39,883 | -37,638 |
+| pull_scratch_p75 | 974 | 3,191 | 4,523 | 0.7 | 2,226 | 965 | -1,106 | 0 (0.0) | 15.1 | -1,550 | -1,410 | 168 | -51,248 | -34,918 |
+| pull_scratch_p90 | 974 | 6,541 | 8,192 | 0.8 | 6,311 | 230 | -2,066 | 0 (0.0) | 8.8 | -2,615 | -2,615 | 94 | -55,530 | -41,400 |
+| pull_scratch_p95 | 973 | 17,991 | 12,837 | 1.4 | 3,401 | 14,590 | 8,159 | 1 (0.1) | 6.4 | -3,005 | -2,855 | 66 | -42,649 | -40,424 |
+| pull_scratch_fix2m | 974 | 7,806 | 5,455 | 1.4 | 4,101 | 3,705 | -546 | 0 (0.0) | 11.3 | -1,575 | -1,575 | 117 | -50,866 | -39,431 |
+| pull_scratch_fix5m | 974 | 9,761 | 7,687 | 1.3 | 6,046 | 3,715 | 1,874 | 0 (0.0) | 7.8 | -2,115 | -1,889 | 77 | -53,848 | -42,223 |
+| pull_scratch_fix10m | 973 | 21,516 | 11,817 | 1.8 | 6,816 | 14,700 | 8,239 | 1 (0.1) | 5.0 | -3,005 | -2,855 | 44 | -41,598 | -41,888 |
+| pull_scratch_fix15m | 973 | 25,866 | 11,013 | 2.3 | 8,156 | 17,710 | 8,559 | 2 (0.2) | 4.3 | -3,005 | -2,855 | 32 | -33,540 | -37,680 |
+| pull_scratch_fix30m | 969 | 21,980 | 14,833 | 1.5 | 5,326 | 16,654 | 8,639 | 2 (0.2) | 4.0 | -3,005 | -2,855 | 20 | -29,062 | -29,722 |
+| pull_uw_p75 | 974 | 4,991 | 3,273 | 1.5 | 3,536 | 1,455 | -741 | 0 (0.0) | 22.8 | -1,225 | -1,360 | 225 | -51,244 | -33,729 |
+| pull_uw_p90 | 974 | 6,766 | 7,696 | 0.9 | 4,846 | 1,920 | -906 | 0 (0.0) | 13.2 | -2,480 | -2,480 | 129 | -56,539 | -40,800 |
+| pull_uw_p95 | 973 | 9,921 | 9,737 | 1.0 | 3,601 | 6,320 | 3,999 | 1 (0.1) | 10.6 | -3,005 | -2,855 | 100 | -51,824 | -39,239 |
+| pull_uw_fix2m | 974 | 5,986 | 4,868 | 1.2 | 2,876 | 3,110 | 1,079 | 0 (0.0) | 18.7 | -1,475 | -1,475 | 181 | -53,471 | -36,951 |
+| pull_uw_fix5m | 974 | 5,456 | 8,366 | 0.7 | 2,766 | 2,690 | -466 | 0 (0.0) | 12.2 | -2,335 | -2,335 | 118 | -58,676 | -41,626 |
+| pull_uw_fix10m | 973 | 12,766 | 8,457 | 1.5 | 6,036 | 6,730 | 4,539 | 1 (0.1) | 8.3 | -3,005 | -2,855 | 77 | -50,708 | -40,968 |
+| pull_uw_fix15m | 972 | 20,836 | 11,107 | 1.9 | 6,991 | 13,845 | 7,229 | 2 (0.2) | 6.8 | -3,005 | -2,855 | 60 | -40,480 | -38,885 |
+| pull_uw_fix30m | 970 | 20,035 | 11,873 | 1.7 | 3,761 | 16,274 | 8,454 | 2 (0.2) | 5.5 | -3,005 | -2,855 | 44 | -39,883 | -37,638 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 976 | -8,269 | 8,627 | -1.0 | -3,173 | -5,095 | -601 | 571 (58.5) | 58.5 | -240 | -380 |
+| stop5 | 975 | -9,719 | 11,111 | -0.9 | -2,494 | -7,225 | -951 | 455 (46.7) | 46.7 | -240 | -459 |
+| stop7.5 | 975 | -9,034 | 10,684 | -0.8 | -1,679 | -7,355 | -1,701 | 355 (36.4) | 36.4 | -240 | -629 |
+| stop10 | 975 | -4,784 | 7,685 | -0.6 | -224 | -4,560 | -1,976 | 277 (28.4) | 28.5 | -250 | -669 |
+| stop12.5 | 975 | 41 | 3,918 | 0.0 | 1,116 | -1,075 | -886 | 220 (22.6) | 22.8 | -285 | -770 |
+| stop15 | 974 | 496 | 5,245 | 0.1 | 911 | -415 | -466 | 189 (19.4) | 19.7 | -360 | -915 |
+| stop20 | 974 | 5,281 | 4,256 | 1.2 | 7,121 | -1,840 | 49 | 139 (14.3) | 14.7 | -470 | -1,215 |
+| stop30 | 974 | 3,071 | 6,451 | 0.5 | 6,771 | -3,700 | -1,521 | 101 (10.4) | 10.9 | -655 | -1,215 |
+| stop45 | 973 | 1,636 | 10,023 | 0.2 | 96 | 1,540 | 2,819 | 69 (7.1) | 8.1 | -915 | -1,735 |
+| stop60 | 973 | 4,636 | 13,573 | 0.3 | 1,731 | 2,905 | 3,564 | 47 (4.8) | 6.5 | -1,225 | -2,335 |
+| stop90 | 972 | 18,831 | 11,228 | 1.7 | 9,096 | 9,735 | 3,059 | 21 (2.2) | 4.4 | -1,815 | -1,815 |
+| stop120 | 970 | 16,340 | 14,013 | 1.2 | 4,511 | 11,829 | 3,754 | 14 (1.4) | 4.1 | -2,410 | -2,405 |
+| stop150 (bare) | 967 | 22,055 | 15,033 | 1.5 | 5,620 | 16,434 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 974 | 6,771 | 6,199 | 1.1 | 4,151 | 2,620 | -651 | 0 (0.0) | 11.8 | -1,720 | -1,720 |
+| cancel10s | 866 | 23,094 | 14,526 | 1.6 | 5,458 | 17,635 | 8,192 | 3 (0.3) | 3.5 | -3,010 | -3,005 |
+| chand4 | 973 | 21,541 | 10,380 | 2.1 | 5,526 | 16,015 | 8,719 | 0 (0.0) | 4.8 | -2,770 | -2,695 |
+| cool5m | 965 | 21,904 | 15,109 | 1.4 | 5,545 | 16,359 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| cut30m_30pt | 969 | 22,820 | 11,433 | 2.0 | 5,456 | 17,364 | 8,719 | 2 (0.2) | 4.2 | -3,005 | -2,855 |
+| dcap1 | 965 | 21,904 | 15,109 | 1.4 | 5,545 | 16,359 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| imb10s_0.3 | 969 | 21,615 | 15,638 | 1.4 | 5,276 | 16,339 | 8,719 | 4 (0.4) | 4.5 | -3,010 | -3,005 |
+| kmax2 | 967 | 22,055 | 15,033 | 1.5 | 5,620 | 16,434 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| part5pt | 967 | 43,505 | 4,247 | 10.2 | 20,088 | 23,417 | 8,719 | 4 (0.4) | 4.1 | -1,572 | -1,572 |
+| pull_scratch_fix15m | 973 | 25,866 | 11,013 | 2.3 | 8,156 | 17,710 | 8,559 | 2 (0.2) | 4.3 | -3,005 | -2,855 |
+| recov10pt_b7.5 | 974 | 10,911 | 7,770 | 1.4 | 176 | 10,735 | 4,039 | 2 (0.2) | 14.5 | -3,010 | -3,005 |
+| scr20_b15 | 972 | 13,486 | 6,509 | 2.1 | 8,876 | 4,609 | 2,414 | 1 (0.1) | 14.6 | -3,005 | -3,005 |
+| spd15pt_60s X | 973 | 2,851 | 5,547 | 0.5 | 5,171 | -2,320 | -56 | 0 (0.0) | 16.3 | -990 | -1,455 |
+| step_f75_g75pt | 968 | 24,780 | 13,458 | 1.8 | 7,196 | 17,584 | 8,719 | 3 (0.3) | 3.9 | -3,010 | -3,005 |
+| struct1pt | 973 | 18,991 | 8,000 | 2.4 | 7,451 | 11,540 | 7,994 | 0 (0.0) | 5.4 | -2,170 | -2,405 |
+| stuck15m_best2 | 969 | 28,190 | 9,588 | 2.9 | 14,176 | 14,014 | 7,459 | 2 (0.2) | 4.9 | -3,005 | -2,855 |
+| sup0.3_3s | 969 | 20,690 | 16,093 | 1.3 | 4,536 | 16,154 | 8,589 | 4 (0.4) | 4.6 | -3,010 | -3,005 |
+| swing1pt | 974 | 9,551 | 7,016 | 1.4 | 6,821 | 2,730 | 1,274 | 0 (0.0) | 9.7 | -2,130 | -1,904 |
+| tinst50 | 958 | 23,313 | 14,758 | 1.6 | 6,309 | 17,004 | 9,144 | 4 (0.4) | 4.5 | -3,010 | -3,005 |
+| trend0.5 | 916 | 27,967 | 10,172 | 2.7 | 10,707 | 17,259 | 8,493 | 3 (0.3) | 3.7 | -3,010 | -3,005 |
+| ts15m | 969 | 22,535 | 14,653 | 1.5 | 5,781 | 16,754 | 8,689 | 4 (0.4) | 4.6 | -3,010 | -3,005 |
+| tstep15m_50 | 972 | 22,456 | 10,253 | 2.2 | 6,956 | 15,500 | 8,454 | 2 (0.2) | 5.6 | -3,005 | -2,855 |
+| vol2 | 783 | 11,305 | 12,329 | 0.9 | 4,567 | 6,739 | 5,111 | 3 (0.4) | 4.7 | -3,010 | -3,005 |
+| xs1_uw15 | 973 | 8,406 | 6,947 | 1.2 | 3,351 | 5,055 | 1,969 | 0 (0.0) | 10.9 | -1,910 | -2,020 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 973 | 23,753 | 6,532 | 3.6 | 9,949 | 13,805 | 7,994 | 0 (0.0) | 5.4 | -1,600 | -1,930 |
+| relay_L2 | 972 | 9,831 | 7,970 | 1.2 | 2,783 | 7,047 | 3,159 | 0 (0.0) | 9.2 | -1,600 | -1,360 |
+| relay_L3 | 972 | 3,393 | 9,330 | 0.4 | 1,681 | 1,712 | 1,609 | 0 (0.0) | 10.1 | -1,435 | -1,722 |
+| relay_T1 | 974 | 6,481 | 7,888 | 0.8 | -1,489 | 7,970 | 2,499 | 0 (0.0) | 28.4 | -1,755 | -1,755 |
+| relay_T2 | 975 | -434 | 7,501 | -0.1 | -234 | -200 | 79 | 0 (0.0) | 30.8 | -1,600 | -1,600 |
+| relay_LT | 942 | 2,718 | 6,782 | 0.4 | 478 | 2,240 | 1,541 | 0 (0.0) | 29.0 | -1,450 | -1,550 |
+| relay_scr | 968 | 16,115 | 17,178 | 0.9 | 1,741 | 14,374 | 7,269 | 4 (0.4) | 6.5 | -3,010 | -3,005 |
+| relay_spd | 969 | 7,430 | 16,253 | 0.5 | 1,636 | 5,794 | 4,169 | 1 (0.1) | 6.1 | -3,005 | -3,005 |
+| relay_struct | 973 | 18,991 | 8,000 | 2.4 | 7,451 | 11,540 | 7,994 | 0 (0.0) | 5.4 | -2,170 | -2,405 |
+| relay_part | 967 | 31,117 | 9,696 | 3.2 | 11,805 | 19,312 | 8,719 | 4 (0.4) | 3.9 | -2,025 | -1,997 |
+| relay_xs | 971 | 7,695 | 12,493 | 0.6 | -954 | 8,650 | 3,819 | 2 (0.2) | 8.4 | -3,010 | -2,855 |
+| relay_ts | 968 | 21,510 | 15,158 | 1.4 | 5,336 | 16,174 | 8,684 | 4 (0.4) | 4.0 | -3,010 | -3,005 |
+| relay_cutat | 967 | 22,205 | 14,883 | 1.5 | 5,770 | 16,434 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| relay_stuck | 970 | 20,035 | 11,873 | 1.7 | 3,761 | 16,274 | 8,454 | 2 (0.2) | 5.5 | -3,005 | -2,855 |
+| relay_recov | 968 | 21,070 | 16,478 | 1.3 | 4,176 | 16,894 | 8,719 | 4 (0.4) | 4.1 | -3,010 | -3,005 |
+| relay_tstep | 972 | 21,751 | 11,418 | 1.9 | 5,131 | 16,620 | 8,719 | 1 (0.1) | 4.9 | -3,005 | -2,855 |
+| relay_imb | 969 | 21,615 | 15,638 | 1.4 | 5,276 | 16,339 | 8,719 | 4 (0.4) | 4.5 | -3,010 | -3,005 |
+| relay_sup2 | 969 | 19,545 | 17,268 | 1.1 | 3,296 | 16,249 | 8,589 | 4 (0.4) | 4.7 | -3,010 | -3,005 |
+| relay_cool | 965 | 21,904 | 15,109 | 1.4 | 5,545 | 16,359 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| relay_kmax | 967 | 22,055 | 15,033 | 1.5 | 5,620 | 16,434 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+| relay_dcap | 965 | 21,904 | 15,109 | 1.4 | 5,545 | 16,359 | 8,719 | 4 (0.4) | 3.9 | -3,010 | -3,005 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 967 | 22,055 | 15,033 | 1.5 | 5,620 | 16,434 | 8,719 | 0.4 | -3,010 | -3,005 | 0.05 (22,055 / -8,329 / 8,463) |
+| bell | 967 | 24,985 | 14,235 | 1.8 | 7,625 | 17,359 | 8,719 | 0.6 | -3,010 | -3,005 | 0.05 (24,985 / -7,735 / 7,906) |
+| best_single:part5pt | 967 | 43,505 | 4,247 | 10.2 | 20,088 | 23,417 | 8,719 | 0.4 | -1,572 | -1,572 | 0.05 (43,505 / 11,872 / 27,203) |
+| stack_b60:part5pt+chand4+trend0.5+step_f75_g75pt+cut30m_30pt | 921 | 43,495 | 1,570 | 27.7 | 20,750 | 22,745 | 8,493 | 0.0 | -1,080 | -1,007 | 0.05 (43,495 / 10,409 / 20,757) |
+| stack_bell:part5pt+chand4+trend0.5+step_f75_g75pt+cut30m_30pt | 921 | 43,495 | 1,570 | 27.7 | 20,750 | 22,745 | 8,493 | 0.0 | -1,080 | -1,007 | 0.05 (43,495 / 10,549 / 20,822) |
+| foldApick:part5pt | 967 | 43,505 | 4,247 | 10.2 | 20,088 | 23,417 | 8,719 | 0.4 | -1,572 | -1,572 | 0.05 (43,505 / 11,872 / 27,203) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 1.5 -> part5pt 10.2 -> chand4 18.5 -> trend0.5 22.6 -> step_f75_g75pt 24.1 -> cut30m_30pt 27.7
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 1.8 -> part5pt 10.1 -> chand4 18.5 -> trend0.5 22.6 -> step_f75_g75pt 24.0 -> cut30m_30pt 27.7
+
+
+---
+
+## IR_NP01 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 2.2 ($17,692 / DD $8,018) vs bell 2.7 ($21,627 / DD $8,139); best time exit alone by income/DD = tx_none (2.7). Pull rules from the book's own winners' time-to-target: best row pull_scratch_fix15m = 2.5 (income $15,918, DD $6,298) does not beat the bare 60-min row (2.2) and the bell row (2.7).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $27,507, DD $2,679, income/DD 10.3, largest loss $-1,030, worst day $-1,022; fold-A-only pick = part5pt (fold B $17,716).
+**Best stack:** cancel5s+part5pt+stuck30m_best2 -> income $24,917, max DD $667, income/DD 37.3, fold A $12,143, fold B $12,774, L6M $5,413, stop-outs 0.0 per 100, largest loss $-667, worst day $-595, date-shift luck p 0.05 (real 24,917 vs shifted median 5,110 / max 13,557).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CHAND, COOL, DCAP, IMB, KMAX, PULL, RECOV, SCR, SPD, STEP, STRUCT, SUP, SWING, TINST, TREND, TS, TSTEP, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. cancel5s: CANCEL: an unfilled entry order is cancelled after 5 s (base 60 s)
+2. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+3. stuck30m_best2: STUCK: after 30 min, best open profit < 2 pt and open < 0 -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 389 | 21,627 | 8,139 | 2.7 | 3,703 | 17,924 | 6,910 | 1 (0.3) | 5.4 | -3,005 | -3,005 |
+| + cancel5s | 280 | 24,595 | 1,955 | 12.6 | 11,513 | 13,082 | 5,413 | 0 (0.0) | 3.9 | -1,955 | -1,840 |
+| + part5pt | 280 | 27,200 | 1,030 | 26.4 | 13,476 | 13,724 | 5,413 | 0 (0.0) | 3.9 | -1,030 | -915 |
+| + stuck30m_best2 | 280 | 24,917 | 667 | 37.3 | 12,143 | 12,774 | 5,413 | 0 (0.0) | 5.7 | -667 | -595 |
+
+
+Vector: irm/IRM_vec_IR_NP01_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_NP01 detail tables
+
+## IR_NP01 (T 6 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| hold to bell (no time exit) | 389 | 21,627 | 8,139 | 2.7 | 3,703 | 17,924 | 6,910 | 1 (0.3) | 5.4 | -3,005 | -3,005 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 403 | 3,434 | 4,233 | 0.8 | 150 | 3,285 | 2,300 | 0 (0.0) | 26.3 | -1,695 | -1,580 |
+| tx10m | 399 | 10,824 | 5,253 | 2.1 | 1,584 | 9,240 | 4,945 | 0 (0.0) | 18.5 | -1,460 | -1,460 |
+| tx15m | 398 | 10,124 | 6,683 | 1.5 | 14 | 10,110 | 5,150 | 0 (0.0) | 16.1 | -1,560 | -1,694 |
+| tx30m | 392 | 14,593 | 5,914 | 2.5 | 1,404 | 13,189 | 6,175 | 0 (0.0) | 11.2 | -1,630 | -1,630 |
+| tx45m | 390 | 16,692 | 6,579 | 2.5 | 1,008 | 15,684 | 6,470 | 0 (0.0) | 9.7 | -2,245 | -2,245 |
+| tx60m (bare) | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| tx90m | 389 | 18,057 | 10,144 | 1.8 | 1,628 | 16,429 | 6,910 | 0 (0.0) | 6.7 | -2,495 | -2,495 |
+| bell (none) | 389 | 21,627 | 8,139 | 2.7 | 3,703 | 17,924 | 6,910 | 1 (0.3) | 5.4 | -3,005 | -3,005 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 413 | 1,541 | 3,828 | 0.4 | -1,394 | 2,935 | 1,630 | 0 (0.0) | 34.1 | -1,650 | -1,535 | 155 | -26,865 | -10,023 |
+| pull_mkt_p90 | 408 | 7,160 | 6,588 | 1.1 | -1,794 | 8,955 | 4,785 | 0 (0.0) | 23.5 | -2,030 | -2,030 | 96 | -25,340 | -14,232 |
+| pull_mkt_p95 | 403 | 11,889 | 6,038 | 2.0 | 505 | 11,384 | 5,490 | 0 (0.0) | 20.3 | -2,060 | -2,060 | 81 | -21,762 | -15,844 |
+| pull_mkt_fix2m | 411 | 516 | 4,429 | 0.1 | -1,305 | 1,821 | 550 | 0 (0.0) | 36.5 | -1,105 | -1,010 | 176 | -25,242 | -7,144 |
+| pull_mkt_fix5m | 403 | 3,464 | 4,248 | 0.8 | 160 | 3,305 | 2,385 | 0 (0.0) | 26.3 | -1,690 | -1,575 | 112 | -28,742 | -13,823 |
+| pull_mkt_fix10m | 399 | 10,764 | 5,188 | 2.1 | 1,614 | 9,150 | 4,925 | 0 (0.0) | 18.5 | -1,450 | -1,450 | 73 | -23,733 | -16,229 |
+| pull_mkt_fix15m | 398 | 10,179 | 6,713 | 1.5 | 14 | 10,165 | 5,175 | 0 (0.0) | 16.1 | -1,585 | -1,654 | 60 | -25,315 | -17,226 |
+| pull_mkt_fix30m | 392 | 14,538 | 5,939 | 2.4 | 1,359 | 13,179 | 6,175 | 0 (0.0) | 11.2 | -1,630 | -1,630 | 37 | -22,914 | -19,644 |
+| pull_scratch_p75 | 412 | 3,516 | 4,362 | 0.8 | -1,104 | 4,620 | 2,450 | 0 (0.0) | 22.6 | -1,840 | -1,725 | 105 | -24,653 | -14,095 |
+| pull_scratch_p90 | 406 | 11,795 | 6,938 | 1.7 | -984 | 12,779 | 5,765 | 0 (0.0) | 14.5 | -2,055 | -2,055 | 58 | -20,411 | -15,677 |
+| pull_scratch_p95 | 402 | 11,919 | 8,288 | 1.4 | -2,255 | 14,174 | 5,735 | 0 (0.0) | 13.7 | -2,110 | -2,110 | 52 | -20,662 | -16,923 |
+| pull_scratch_fix2m | 409 | 935 | 4,647 | 0.2 | -665 | 1,600 | 950 | 0 (0.0) | 23.2 | -1,150 | -1,064 | 121 | -24,446 | -10,392 |
+| pull_scratch_fix5m | 401 | 3,649 | 6,307 | 0.6 | -616 | 4,265 | 2,725 | 0 (0.0) | 16.7 | -1,840 | -1,725 | 73 | -28,378 | -16,684 |
+| pull_scratch_fix10m | 399 | 12,099 | 6,583 | 1.8 | 869 | 11,230 | 6,545 | 0 (0.0) | 12.0 | -1,890 | -1,775 | 47 | -22,272 | -16,853 |
+| pull_scratch_fix15m | 396 | 15,918 | 6,298 | 2.5 | 3,304 | 12,614 | 5,725 | 0 (0.0) | 8.8 | -1,890 | -1,775 | 31 | -19,325 | -18,030 |
+| pull_scratch_fix30m | 392 | 14,768 | 7,219 | 2.0 | -196 | 14,964 | 6,790 | 0 (0.0) | 7.9 | -2,110 | -2,110 | 23 | -21,801 | -19,406 |
+| pull_uw_p75 | 410 | 2,571 | 3,143 | 0.8 | -224 | 2,795 | 1,540 | 0 (0.0) | 33.9 | -1,650 | -1,535 | 137 | -27,563 | -11,750 |
+| pull_uw_p90 | 407 | 7,560 | 6,553 | 1.2 | -1,395 | 8,955 | 4,785 | 0 (0.0) | 23.8 | -2,030 | -2,030 | 90 | -25,516 | -14,808 |
+| pull_uw_p95 | 403 | 12,249 | 6,038 | 2.0 | 865 | 11,384 | 5,490 | 0 (0.0) | 20.8 | -2,060 | -2,060 | 77 | -21,863 | -16,189 |
+| pull_uw_fix2m | 411 | 1,146 | 4,219 | 0.3 | -1,035 | 2,181 | 620 | 0 (0.0) | 37.7 | -1,105 | -1,010 | 152 | -27,376 | -9,908 |
+| pull_uw_fix5m | 403 | 3,819 | 4,373 | 0.9 | 250 | 3,570 | 2,480 | 0 (0.0) | 26.8 | -1,690 | -1,575 | 104 | -29,308 | -14,744 |
+| pull_uw_fix10m | 398 | 10,709 | 4,988 | 2.1 | 1,559 | 9,150 | 4,925 | 0 (0.0) | 18.8 | -1,450 | -1,450 | 68 | -24,249 | -16,690 |
+| pull_uw_fix15m | 397 | 10,029 | 6,713 | 1.5 | -216 | 10,245 | 5,185 | 0 (0.0) | 16.1 | -1,585 | -1,654 | 56 | -25,811 | -17,687 |
+| pull_uw_fix30m | 392 | 14,613 | 5,864 | 2.5 | 1,434 | 13,179 | 6,175 | 0 (0.0) | 11.2 | -1,630 | -1,630 | 36 | -22,954 | -19,759 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 430 | -6,856 | 7,189 | -1.0 | -2,398 | -4,458 | -939 | 307 (71.4) | 71.9 | -150 | -524 |
+| stop5 | 424 | -6,087 | 7,187 | -0.8 | -1,964 | -4,123 | -1,449 | 246 (58.0) | 58.5 | -150 | -734 |
+| stop7.5 | 416 | -3,473 | 5,264 | -0.7 | -1,939 | -1,534 | -334 | 188 (45.2) | 45.7 | -185 | -929 |
+| stop10 | 411 | -3,424 | 5,217 | -0.7 | -1,820 | -1,604 | 60 | 157 (38.2) | 38.7 | -270 | -1,229 |
+| stop12.5 | 407 | -2,475 | 4,168 | -0.6 | -2,210 | -265 | -250 | 132 (32.4) | 32.9 | -300 | -1,274 |
+| stop15 | 404 | -1,300 | 3,007 | -0.4 | -716 | -585 | 55 | 112 (27.7) | 28.5 | -325 | -809 |
+| stop20 | 400 | 559 | 3,563 | 0.2 | 979 | -420 | -730 | 86 (21.5) | 22.2 | -425 | -1,109 |
+| stop30 | 397 | 3,064 | 6,868 | 0.4 | -1,436 | 4,500 | 2,705 | 55 (13.9) | 15.9 | -615 | -1,709 |
+| stop45 | 391 | 5,233 | 7,053 | 0.7 | -1,937 | 7,169 | 2,820 | 34 (8.7) | 11.8 | -915 | -1,700 |
+| stop60 | 390 | 4,932 | 11,263 | 0.4 | -5,857 | 10,789 | 5,590 | 22 (5.6) | 10.3 | -1,210 | -2,295 |
+| stop90 | 390 | 15,282 | 8,508 | 1.8 | 513 | 14,769 | 4,990 | 5 (1.3) | 8.2 | -1,805 | -1,805 |
+| stop120 | 390 | 16,717 | 8,993 | 1.9 | 28 | 16,689 | 6,910 | 1 (0.3) | 7.9 | -2,405 | -2,405 |
+| stop150 (bare) | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 | 401 | 2,484 | 4,213 | 0.6 | 249 | 2,235 | 1,585 | 0 (0.0) | 26.4 | -1,505 | -1,390 |
+| cancel3s | 249 | 17,050 | 2,001 | 8.5 | 5,825 | 11,225 | 5,067 | 0 (0.0) | 5.6 | -1,955 | -1,840 |
+| chand4 X | 391 | 8,493 | 8,328 | 1.0 | -3,191 | 11,684 | 5,135 | 0 (0.0) | 11.5 | -1,955 | -1,840 |
+| cool5m | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| cut5m_10pt | 397 | 9,249 | 2,983 | 3.1 | 3,884 | 5,365 | 3,055 | 0 (0.0) | 16.1 | -1,690 | -1,575 |
+| dcap1 | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| imb10s_0.3 | 390 | 17,567 | 8,174 | 2.1 | 548 | 17,019 | 6,910 | 0 (0.0) | 8.7 | -1,955 | -1,935 |
+| kmax1 | 386 | 18,407 | 7,073 | 2.6 | 1,833 | 16,574 | 6,910 | 0 (0.0) | 7.8 | -1,955 | -1,935 |
+| part5pt | 390 | 27,507 | 2,679 | 10.3 | 9,791 | 17,716 | 6,910 | 0 (0.0) | 8.5 | -1,030 | -1,022 |
+| pull_scratch_fix15m | 396 | 15,918 | 6,298 | 2.5 | 3,304 | 12,614 | 5,725 | 0 (0.0) | 8.8 | -1,890 | -1,775 |
+| recov45pt_b2 X | 390 | 16,622 | 8,448 | 2.0 | -67 | 16,689 | 6,910 | 0 (0.0) | 8.2 | -1,955 | -1,935 |
+| scr60_b15 | 390 | 16,592 | 6,368 | 2.6 | 1,513 | 15,079 | 6,475 | 0 (0.0) | 10.3 | -1,935 | -1,935 |
+| spd37.5pt_30s | 390 | 16,812 | 8,018 | 2.1 | 1,003 | 15,809 | 6,030 | 0 (0.0) | 8.2 | -1,955 | -1,935 |
+| step_f75_g75pt | 390 | 17,267 | 8,264 | 2.1 | 578 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| struct4pt | 401 | 4,559 | 2,188 | 2.1 | 1,469 | 3,090 | 1,165 | 0 (0.0) | 24.7 | -1,660 | -1,545 |
+| stuck30m_best2 | 391 | 19,303 | 5,728 | 3.4 | 3,954 | 15,349 | 6,910 | 0 (0.0) | 8.4 | -1,935 | -1,935 |
+| sup0.5_5s | 391 | 17,923 | 7,788 | 2.3 | 1,234 | 16,689 | 6,910 | 0 (0.0) | 8.2 | -1,955 | -1,935 |
+| swing1pt X | 400 | 4,559 | 4,678 | 1.0 | -551 | 5,110 | 2,435 | 0 (0.0) | 22.2 | -1,855 | -1,740 |
+| runner25 | 385 | 17,724 | 8,170 | 2.2 | 1,006 | 16,718 | 6,587 | 0 (0.0) | 7.8 | -1,955 | -1,935 |
+| trend1 X | 369 | 15,274 | 8,300 | 1.8 | -263 | 15,537 | 6,449 | 0 (0.0) | 8.4 | -1,955 | -1,935 |
+| ts10m | 397 | 17,934 | 6,908 | 2.6 | 2,224 | 15,709 | 6,620 | 0 (0.0) | 11.8 | -1,955 | -1,935 |
+| tstep15m_25 | 390 | 17,707 | 7,189 | 2.5 | 1,473 | 16,234 | 6,910 | 0 (0.0) | 8.2 | -1,630 | -1,630 |
+| vol2 X | 302 | 10,113 | 6,575 | 1.5 | -151 | 10,264 | 4,722 | 0 (0.0) | 9.6 | -1,935 | -1,935 |
+| xs1_uw5 | 401 | 5,939 | 3,013 | 2.0 | 2,674 | 3,265 | 2,830 | 0 (0.0) | 23.7 | -1,415 | -1,300 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 404 | 2,480 | 2,501 | 1.0 | 1,079 | 1,400 | 350 | 0 (0.0) | 29.5 | -1,255 | -1,159 |
+| relay_L2 | 392 | 1,098 | 3,317 | 0.3 | -387 | 1,485 | 930 | 0 (0.0) | 30.9 | -770 | -1,159 |
+| relay_L3 | 392 | 1,538 | 2,877 | 0.5 | 53 | 1,485 | 930 | 0 (0.0) | 30.6 | -770 | -1,159 |
+| relay_T1 | 402 | 5,889 | 8,187 | 0.7 | -876 | 6,765 | 3,710 | 0 (0.0) | 33.3 | -1,755 | -1,755 |
+| relay_T2 | 408 | 620 | 5,725 | 0.1 | -2,155 | 2,775 | 3,070 | 0 (0.0) | 38.5 | -1,505 | -1,395 |
+| relay_LT | 388 | 2,982 | 1,951 | 1.5 | 2,733 | 249 | -100 | 0 (0.0) | 44.8 | -770 | -770 |
+| relay_scr | 390 | 16,592 | 6,368 | 2.6 | 1,513 | 15,079 | 6,475 | 0 (0.0) | 10.3 | -1,935 | -1,935 |
+| relay_spd | 390 | 15,632 | 7,458 | 2.1 | 1,563 | 14,069 | 5,255 | 0 (0.0) | 8.7 | -1,935 | -1,935 |
+| relay_struct | 404 | 2,185 | 2,586 | 0.8 | 994 | 1,190 | 140 | 0 (0.0) | 29.5 | -1,465 | -1,350 |
+| relay_part | 390 | 17,772 | 7,775 | 2.3 | 1,398 | 16,374 | 6,910 | 0 (0.0) | 8.2 | -1,555 | -1,695 |
+| relay_xs | 395 | 9,743 | 5,369 | 1.8 | -126 | 9,869 | 4,355 | 0 (0.0) | 14.2 | -1,415 | -1,394 |
+| relay_ts | 392 | 17,728 | 7,243 | 2.4 | 1,269 | 16,459 | 6,815 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| relay_cutat | 390 | 17,537 | 8,173 | 2.1 | 848 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| relay_stuck | 392 | 14,613 | 5,864 | 2.5 | 1,434 | 13,179 | 6,175 | 0 (0.0) | 11.2 | -1,630 | -1,630 |
+| relay_recov | 390 | 15,652 | 9,418 | 1.7 | -1,037 | 16,689 | 6,910 | 0 (0.0) | 8.5 | -1,935 | -1,935 |
+| relay_tstep | 392 | 14,948 | 7,243 | 2.1 | 629 | 14,319 | 6,330 | 0 (0.0) | 10.2 | -1,755 | -1,755 |
+| relay_imb | 390 | 17,567 | 8,174 | 2.1 | 548 | 17,019 | 6,910 | 0 (0.0) | 8.7 | -1,955 | -1,935 |
+| relay_sup2 | 391 | 17,383 | 7,773 | 2.2 | 1,249 | 16,134 | 6,570 | 0 (0.0) | 8.4 | -1,955 | -1,935 |
+| relay_cool | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| relay_kmax | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+| relay_dcap | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0 (0.0) | 7.9 | -1,955 | -1,935 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 390 | 17,692 | 8,018 | 2.2 | 1,003 | 16,689 | 6,910 | 0.0 | -1,955 | -1,935 | 0.05 (17,692 / -2,462 / 8,963) |
+| bell | 389 | 21,627 | 8,139 | 2.7 | 3,703 | 17,924 | 6,910 | 0.3 | -3,005 | -3,005 | 0.05 (21,627 / -2,362 / 12,743) |
+| best_single:part5pt | 390 | 27,507 | 2,679 | 10.3 | 9,791 | 17,716 | 6,910 | 0.0 | -1,030 | -1,022 | 0.05 (27,507 / 8,660 / 16,643) |
+| stack_b60:part5pt+cancel10s+stuck30m_best2 | 333 | 26,486 | 667 | 39.7 | 12,276 | 14,210 | 5,236 | 0.0 | -667 | -617 | 0.05 (26,486 / 5,667 / 13,803) |
+| stack_bell:cancel5s+part5pt+stuck30m_best2 | 280 | 24,917 | 667 | 37.3 | 12,143 | 12,774 | 5,413 | 0.0 | -667 | -595 | 0.05 (24,917 / 5,110 / 13,557) |
+| foldApick:part5pt | 390 | 27,507 | 2,679 | 10.3 | 9,791 | 17,716 | 6,910 | 0.0 | -1,030 | -1,022 | 0.05 (27,507 / 8,660 / 16,643) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 2.2 -> part5pt 10.3 -> cancel10s 24.8 -> stuck30m_best2 39.7
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 2.7 -> cancel5s 12.6 -> part5pt 26.4 -> stuck30m_best2 37.3
+
+
+---
+
+## IR_NP02 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 3.5 ($15,932 / DD $4,545) vs bell 4.0 ($20,127 / DD $5,015); best time exit alone by income/DD = tx_none (4.0). Pull rules from the book's own winners' time-to-target: best row pull_scratch_p95 = 3.2 (income $12,158, DD $3,844) does not beat the bare 60-min row (3.5) and the bell row (4.0).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $27,112, DD $1,590, income/DD 17.1, largest loss $-1,590, worst day $-1,515; fold-A-only pick = part5pt (fold B $12,262).
+**Best stack:** part5pt+stuck15m_best2 -> income $26,715, max DD $1,344, income/DD 19.9, fold A $15,205, fold B $11,510, L6M $3,947, stop-outs 0.0 per 100, largest loss $-1,232, worst day $-1,232, date-shift luck p 0.05 (real 26,715 vs shifted median 8,539 / max 21,437).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CANCEL, CHAND, COOL, CUT, DCAP, IMB, KMAX, PULL, RECOV, SCR, SPD, STEP, STRUCT, SUP, SWING, TINST, TREND, TS, TSTEP, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. stuck15m_best2: STUCK: after 15 min, best open profit < 2 pt and open < 0 -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 605 | 20,127 | 5,015 | 4.0 | 12,760 | 7,367 | 4,352 | 1 (0.2) | 4.5 | -3,005 | -2,930 |
+| + part5pt | 605 | 29,964 | 1,791 | 16.7 | 17,285 | 12,680 | 4,897 | 1 (0.2) | 4.6 | -1,590 | -1,515 |
+| + stuck15m_best2 | 610 | 26,715 | 1,344 | 19.9 | 15,205 | 11,510 | 3,947 | 0 (0.0) | 7.2 | -1,232 | -1,232 |
+
+
+Vector: irm/IRM_vec_IR_NP02_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_NP02 detail tables
+
+## IR_NP02 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| hold to bell (no time exit) | 605 | 20,127 | 5,015 | 4.0 | 12,760 | 7,367 | 4,352 | 1 (0.2) | 4.5 | -3,005 | -2,930 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 628 | -955 | 5,860 | -0.2 | -1,683 | 728 | 627 | 0 (0.0) | 19.4 | -1,390 | -2,379 |
+| tx10m | 627 | 4,605 | 4,369 | 1.1 | 517 | 4,088 | 1,212 | 0 (0.0) | 13.7 | -1,850 | -1,624 |
+| tx15m | 624 | 6,020 | 4,141 | 1.5 | 2,177 | 3,843 | 1,687 | 0 (0.0) | 11.4 | -1,730 | -1,504 |
+| tx30m | 612 | 10,998 | 4,258 | 2.6 | 4,781 | 6,217 | 3,642 | 1 (0.2) | 8.2 | -3,005 | -2,930 |
+| tx45m | 609 | 14,202 | 4,385 | 3.2 | 7,195 | 7,007 | 4,352 | 1 (0.2) | 6.2 | -3,005 | -2,930 |
+| tx60m (bare) | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| tx90m | 605 | 16,042 | 4,390 | 3.7 | 8,395 | 7,647 | 4,352 | 1 (0.2) | 5.1 | -3,005 | -2,930 |
+| bell (none) | 605 | 20,127 | 5,015 | 4.0 | 12,760 | 7,367 | 4,352 | 1 (0.2) | 4.5 | -3,005 | -2,930 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 630 | 421 | 3,956 | 0.1 | 403 | 18 | 1,147 | 0 (0.0) | 25.4 | -1,470 | -2,289 | 178 | -31,632 | -14,992 |
+| pull_mkt_p90 | 626 | 2,120 | 5,311 | 0.4 | -648 | 2,768 | 1,007 | 0 (0.0) | 17.3 | -1,985 | -1,759 | 112 | -33,657 | -18,943 |
+| pull_mkt_p95 | 618 | 4,179 | 4,963 | 0.8 | -704 | 4,883 | 1,152 | 0 (0.0) | 12.8 | -2,250 | -2,175 | 79 | -29,982 | -17,778 |
+| pull_mkt_fix2m | 630 | -2,309 | 5,184 | -0.4 | -197 | -2,112 | 252 | 0 (0.0) | 27.5 | -1,190 | -2,114 | 195 | -33,309 | -14,090 |
+| pull_mkt_fix5m | 628 | -1,060 | 5,880 | -0.2 | -1,643 | 583 | 512 | 0 (0.0) | 19.4 | -1,380 | -2,459 | 120 | -36,416 | -18,221 |
+| pull_mkt_fix10m | 627 | 4,570 | 4,434 | 1.0 | 482 | 4,088 | 1,257 | 0 (0.0) | 13.7 | -1,845 | -1,619 | 78 | -31,338 | -18,773 |
+| pull_mkt_fix15m | 624 | 5,995 | 4,142 | 1.4 | 2,152 | 3,843 | 1,712 | 0 (0.0) | 11.4 | -1,705 | -1,479 | 59 | -31,116 | -20,201 |
+| pull_mkt_fix30m | 612 | 10,948 | 4,283 | 2.6 | 4,746 | 6,202 | 3,697 | 1 (0.2) | 8.2 | -3,005 | -2,930 | 34 | -21,615 | -16,405 |
+| pull_scratch_p75 | 628 | -1,705 | 6,278 | -0.3 | -568 | -1,137 | 932 | 0 (0.0) | 17.2 | -1,655 | -2,504 | 122 | -32,640 | -16,196 |
+| pull_scratch_p90 | 623 | 5,495 | 4,491 | 1.2 | 1,542 | 3,953 | 1,852 | 0 (0.0) | 10.9 | -1,875 | -1,649 | 69 | -29,084 | -18,384 |
+| pull_scratch_p95 | 614 | 12,158 | 3,844 | 3.2 | 5,661 | 6,497 | 4,112 | 0 (0.0) | 8.6 | -2,575 | -2,500 | 47 | -18,827 | -16,993 |
+| pull_scratch_fix2m | 630 | -394 | 4,128 | -0.1 | -497 | 103 | 1,667 | 0 (0.0) | 17.6 | -1,285 | -2,024 | 131 | -30,339 | -14,015 |
+| pull_scratch_fix5m | 627 | -1,700 | 6,735 | -0.3 | -1,668 | -32 | 47 | 0 (0.0) | 12.6 | -1,690 | -3,924 | 76 | -36,593 | -19,708 |
+| pull_scratch_fix10m | 623 | 7,660 | 3,544 | 2.2 | 3,577 | 4,083 | 1,717 | 0 (0.0) | 8.2 | -1,655 | -1,514 | 42 | -27,008 | -16,353 |
+| pull_scratch_fix15m | 619 | 7,839 | 4,411 | 1.8 | 3,316 | 4,523 | 1,922 | 0 (0.0) | 7.6 | -1,975 | -1,749 | 33 | -27,625 | -19,615 |
+| pull_scratch_fix30m | 609 | 13,247 | 4,529 | 2.9 | 7,375 | 5,872 | 4,192 | 1 (0.2) | 5.9 | -3,005 | -2,930 | 15 | -16,153 | -14,008 |
+| pull_uw_p75 | 630 | 366 | 4,085 | 0.1 | 158 | 208 | 1,147 | 0 (0.0) | 25.9 | -1,470 | -2,289 | 158 | -33,190 | -16,421 |
+| pull_uw_p90 | 626 | 2,480 | 5,311 | 0.5 | -288 | 2,768 | 1,007 | 0 (0.0) | 17.4 | -1,985 | -1,759 | 102 | -34,049 | -19,619 |
+| pull_uw_p95 | 618 | 4,614 | 4,963 | 0.9 | -269 | 4,883 | 1,152 | 0 (0.0) | 13.1 | -2,250 | -2,175 | 70 | -30,224 | -18,379 |
+| pull_uw_fix2m | 630 | -2,204 | 5,259 | -0.4 | -82 | -2,122 | 317 | 0 (0.0) | 28.1 | -1,190 | -2,114 | 172 | -34,867 | -15,679 |
+| pull_uw_fix5m | 628 | -820 | 5,785 | -0.1 | -1,448 | 628 | 512 | 0 (0.0) | 19.4 | -1,380 | -2,459 | 113 | -36,702 | -18,747 |
+| pull_uw_fix10m | 627 | 4,560 | 4,434 | 1.0 | 427 | 4,133 | 1,302 | 0 (0.0) | 13.9 | -1,845 | -1,619 | 75 | -31,573 | -18,998 |
+| pull_uw_fix15m | 624 | 5,995 | 4,142 | 1.4 | 2,152 | 3,843 | 1,712 | 0 (0.0) | 11.4 | -1,705 | -1,479 | 59 | -31,116 | -20,201 |
+| pull_uw_fix30m | 612 | 10,948 | 4,283 | 2.6 | 4,746 | 6,202 | 3,697 | 1 (0.2) | 8.2 | -3,005 | -2,930 | 34 | -21,615 | -16,405 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 632 | -3,694 | 4,111 | -0.9 | -2,112 | -1,582 | -872 | 360 (57.0) | 57.0 | -175 | -284 |
+| stop5 | 632 | -4,254 | 4,600 | -0.9 | -2,552 | -1,702 | -977 | 285 (45.1) | 45.1 | -175 | -369 |
+| stop7.5 | 632 | -4,019 | 4,604 | -0.9 | -3,232 | -787 | -862 | 222 (35.1) | 35.1 | -200 | -549 |
+| stop10 | 632 | -1,004 | 3,337 | -0.3 | -1,167 | 163 | 18 | 170 (26.9) | 27.4 | -225 | -764 |
+| stop12.5 | 632 | 1,046 | 3,295 | 0.3 | -902 | 1,948 | 1,283 | 137 (21.7) | 22.5 | -270 | -954 |
+| stop15 | 631 | 61 | 3,557 | 0.0 | -1,387 | 1,448 | 1,333 | 120 (19.0) | 20.1 | -325 | -1,159 |
+| stop20 | 628 | 1,160 | 4,472 | 0.3 | -653 | 1,813 | 163 | 92 (14.6) | 15.9 | -415 | -1,159 |
+| stop30 | 622 | 2,825 | 4,422 | 0.6 | 1,026 | 1,798 | 583 | 61 (9.8) | 11.3 | -620 | -1,669 |
+| stop45 | 616 | -616 | 6,297 | -0.1 | -339 | -277 | 2,337 | 43 (7.0) | 9.1 | -935 | -2,569 |
+| stop60 | 614 | 2,418 | 5,941 | 0.4 | 2,246 | 173 | 2,702 | 25 (4.1) | 7.8 | -1,220 | -3,489 |
+| stop90 | 610 | 9,343 | 3,764 | 2.5 | 4,500 | 4,842 | 1,517 | 11 (1.8) | 6.2 | -1,805 | -1,805 |
+| stop120 | 609 | 13,167 | 3,995 | 3.3 | 6,750 | 6,417 | 4,352 | 4 (0.7) | 5.9 | -2,410 | -2,405 |
+| stop150 (bare) | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 629 | 466 | 4,275 | 0.1 | -97 | 563 | 1,122 | 0 (0.0) | 18.9 | -1,065 | -2,664 |
+| cancel3s | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| chand4 | 617 | 6,679 | 4,451 | 1.5 | 586 | 6,093 | 1,997 | 1 (0.2) | 8.4 | -3,005 | -2,930 |
+| cool5m | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| cut30m_30pt | 609 | 14,922 | 3,470 | 4.3 | 7,300 | 7,622 | 4,562 | 1 (0.2) | 6.1 | -3,005 | -2,930 |
+| dcap1 | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| imb10s_0.3 | 610 | 14,873 | 3,935 | 3.8 | 7,565 | 7,307 | 4,352 | 1 (0.2) | 6.6 | -3,005 | -2,930 |
+| kmax2 | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| part5pt | 609 | 27,112 | 1,590 | 17.1 | 14,850 | 12,262 | 4,897 | 1 (0.2) | 6.1 | -1,590 | -1,515 |
+| pull_scratch_p95 | 614 | 12,158 | 3,844 | 3.2 | 5,661 | 6,497 | 4,112 | 0 (0.0) | 8.6 | -2,575 | -2,500 |
+| recov45pt_b2 | 609 | 14,817 | 4,545 | 3.3 | 9,235 | 5,582 | 4,352 | 1 (0.2) | 5.9 | -3,005 | -2,930 |
+| scr60_b0 | 609 | 15,412 | 4,545 | 3.4 | 9,045 | 6,367 | 4,352 | 1 (0.2) | 6.2 | -3,005 | -2,930 |
+| spd37.5pt_30s | 609 | 14,192 | 3,470 | 4.1 | 7,370 | 6,822 | 3,537 | 0 (0.0) | 6.1 | -2,355 | -2,355 |
+| step_f75_g10pt | 619 | 13,474 | 3,114 | 4.3 | 5,851 | 7,623 | 3,787 | 1 (0.2) | 10.8 | -3,005 | -2,930 |
+| struct0pt X | 626 | 1,905 | 6,355 | 0.3 | -1,193 | 3,098 | 2,912 | 0 (0.0) | 12.6 | -1,595 | -3,704 |
+| stuck15m_best2 | 612 | 12,778 | 2,752 | 4.6 | 7,931 | 4,847 | 2,642 | 0 (0.0) | 7.8 | -2,355 | -2,355 |
+| sup0.4_3s | 609 | 14,937 | 4,794 | 3.1 | 9,005 | 5,932 | 4,272 | 1 (0.2) | 6.4 | -3,005 | -2,930 |
+| swing2pt X | 628 | 2,250 | 4,075 | 0.6 | -1,073 | 3,323 | 652 | 0 (0.0) | 14.0 | -1,805 | -1,710 |
+| tinst25 | 609 | 16,582 | 4,225 | 3.9 | 9,470 | 7,112 | 4,597 | 1 (0.2) | 6.1 | -3,005 | -2,950 |
+| trend1 | 604 | 15,747 | 4,620 | 3.4 | 9,010 | 6,737 | 4,352 | 1 (0.2) | 5.6 | -3,005 | -2,930 |
+| ts10m | 615 | 17,198 | 4,640 | 3.7 | 10,301 | 6,897 | 4,242 | 1 (0.2) | 8.1 | -3,005 | -2,930 |
+| tstep15m_25 | 609 | 12,102 | 3,914 | 3.1 | 5,665 | 6,437 | 2,772 | 0 (0.0) | 6.1 | -2,260 | -2,185 |
+| vol1.5 | 403 | 11,144 | 3,494 | 3.2 | 6,123 | 5,022 | 3,157 | 0 (0.0) | 6.2 | -2,355 | -2,355 |
+| xs1.5_uw5 | 621 | 3,299 | 5,462 | 0.6 | 2,331 | 968 | 1,652 | 0 (0.0) | 11.8 | -2,295 | -2,220 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 626 | 2,623 | 5,648 | 0.5 | -568 | 3,191 | 2,697 | 0 (0.0) | 11.8 | -1,330 | -3,327 |
+| relay_L2 | 619 | 2,954 | 3,801 | 0.8 | -23 | 2,977 | 2,222 | 0 (0.0) | 13.9 | -1,140 | -1,550 |
+| relay_L3 | 619 | 2,854 | 3,811 | 0.7 | -118 | 2,972 | 2,222 | 0 (0.0) | 14.1 | -1,140 | -1,560 |
+| relay_T1 | 622 | 6,385 | 2,609 | 2.4 | 1,597 | 4,788 | 42 | 0 (0.0) | 29.1 | -1,555 | -1,505 |
+| relay_T2 | 630 | 3,371 | 2,435 | 1.4 | 1,168 | 2,203 | -98 | 0 (0.0) | 32.7 | -1,670 | -2,279 |
+| relay_LT | 609 | 4,592 | 3,055 | 1.5 | 1,581 | 3,011 | 1,502 | 0 (0.0) | 31.5 | -1,235 | -2,245 |
+| relay_scr | 611 | 13,463 | 4,564 | 2.9 | 7,435 | 6,028 | 4,592 | 1 (0.2) | 7.9 | -3,005 | -2,930 |
+| relay_spd | 610 | 11,363 | 4,897 | 2.3 | 5,980 | 5,382 | 2,957 | 0 (0.0) | 6.7 | -2,355 | -2,355 |
+| relay_struct | 626 | 1,530 | 6,665 | 0.2 | -1,153 | 2,683 | 2,697 | 0 (0.0) | 11.8 | -1,595 | -3,759 |
+| relay_part | 609 | 16,280 | 2,662 | 6.1 | 7,225 | 9,055 | 4,242 | 1 (0.2) | 5.9 | -2,007 | -1,932 |
+| relay_xs | 621 | 3,089 | 5,587 | 0.6 | 2,586 | 503 | 1,982 | 0 (0.0) | 11.1 | -2,295 | -2,220 |
+| relay_ts | 609 | 15,627 | 4,545 | 3.4 | 9,105 | 6,522 | 4,352 | 1 (0.2) | 6.7 | -3,005 | -2,930 |
+| relay_cutat | 610 | 15,878 | 4,545 | 3.5 | 9,235 | 6,642 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| relay_stuck | 612 | 10,948 | 4,283 | 2.6 | 4,746 | 6,202 | 3,697 | 1 (0.2) | 8.2 | -3,005 | -2,930 |
+| relay_recov | 609 | 14,817 | 4,545 | 3.3 | 9,235 | 5,582 | 4,352 | 1 (0.2) | 5.9 | -3,005 | -2,930 |
+| relay_tstep | 612 | 7,653 | 6,448 | 1.2 | 916 | 6,737 | 2,122 | 0 (0.0) | 7.2 | -2,255 | -2,105 |
+| relay_imb | 610 | 14,873 | 3,935 | 3.8 | 7,565 | 7,307 | 4,352 | 1 (0.2) | 6.6 | -3,005 | -2,930 |
+| relay_sup2 | 609 | 14,937 | 4,794 | 3.1 | 9,005 | 5,932 | 4,272 | 1 (0.2) | 6.4 | -3,005 | -2,930 |
+| relay_cool | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| relay_kmax | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+| relay_dcap | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 1 (0.2) | 5.7 | -3,005 | -2,930 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 609 | 15,932 | 4,545 | 3.5 | 9,235 | 6,697 | 4,352 | 0.2 | -3,005 | -2,930 | 0.05 (15,932 / -6,533 / 14,617) |
+| bell | 605 | 20,127 | 5,015 | 4.0 | 12,760 | 7,367 | 4,352 | 0.2 | -3,005 | -2,930 | 0.05 (20,127 / -7,327 / 11,216) |
+| best_single:part5pt | 609 | 27,112 | 1,590 | 17.1 | 14,850 | 12,262 | 4,897 | 0.2 | -1,590 | -1,515 | 0.05 (27,112 / 8,337 / 22,217) |
+| stack_b60:part5pt+stuck15m_best2+tx_none | 610 | 26,715 | 1,344 | 19.9 | 15,205 | 11,510 | 3,947 | 0.0 | -1,232 | -1,232 | 0.05 (26,715 / 8,539 / 21,437) |
+| stack_bell:part5pt+stuck15m_best2 | 610 | 26,715 | 1,344 | 19.9 | 15,205 | 11,510 | 3,947 | 0.0 | -1,232 | -1,232 | 0.05 (26,715 / 8,539 / 21,437) |
+| foldApick:part5pt | 609 | 27,112 | 1,590 | 17.1 | 14,850 | 12,262 | 4,897 | 0.2 | -1,590 | -1,515 | 0.05 (27,112 / 8,337 / 22,217) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 3.5 -> part5pt 17.1 -> stuck15m_best2 18.6 -> tx_none 19.9
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 4.0 -> part5pt 16.7 -> stuck15m_best2 19.9
+
+
+---
+
+## IR_NP05 DELIVERY (winner by the rule: hold-to-bell base, greedy stack; in-sample pick, see READ FIRST)
+
+**Hold time answer:** 60 min exit income/DD 0.7 ($5,415 / DD $8,128) vs bell 0.6 ($5,578 / DD $9,466); best time exit alone by income/DD = tx60m (0.7). Pull rules from the book's own winners' time-to-target: best row pull_scratch_fix30m = 1.3 (income $8,610, DD $6,420) beats the bare 60-min row (0.7) and the bell row (0.6).
+**Best single key (all three of fold A, fold B, L6M positive):** part5pt: income $25,790, DD $2,155, income/DD 12.0, largest loss $-1,565, worst day $-1,565; fold-A-only pick = part5pt (fold B $11,276).
+**Best stack:** part5pt+pull_scratch_fix30m+imb10s_0.2+trend0.25+cut30m_30pt -> income $10,740, max DD $764, income/DD 14.1, fold A $6,503, fold B $4,237, L6M $1,525, stop-outs 0.0 per 100, largest loss $-602, worst day $-667, date-shift luck p 0.19 (real 10,740 vs shifted median 8,012 / max 13,779).
+**Key families that do NOT lift income/DD by 10 percent over the bare bell row on this book:** BARN, CHAND, DCAP, SCR, SPD, STEP, STRUCT, STUCK, SWING, TREND, TSTEP, VOL, XS.
+
+**Management stack (exact, order of evaluation inside the second as IR_MANAGEMENT_KEYS; stop 150 pt and the target stay unless a key says otherwise; entry order as scored):**
+0. HOLD TIME: hold to the session bell, no 60-minute exit
+1. part5pt: PART (relay key part, value -5 pt = -0.033 R at the 150 pt stop): when open P&L <= -5 pt (20 ticks) sell 50% of the lots at market (needs >= 2 lots; the live books run 2 -> sell 1); the rest keeps stop and target
+2. pull_scratch_fix30m: PULL (time-to-target, fixed 30 min of the book's past winners, expanding window, no look-ahead): if the target has not filled by then: target to entry and stop to the worst excursion + 1 tick
+3. imb10s_0.2: IMB (relay key imb, L2-only): under water and the 10-level imbalance has been against the trade by >= 0.20 in each of the last 10 seconds -> market exit
+4. trend0.25: TREND (entry side): no entry when the signed move since the session open, in the trade direction, is <= -0.25 x F (F = median high-low range of the previous 20 sessions of the same session code, >= 5 needed): no trade against a day that already moved the other way
+5. cut30m_30pt: CUTAT (relay key cutat): one check at the first second after 30 min in the trade: open P&L <= -30 pt -> market exit
+
+**What each step adds (exact cumulative re-run):**
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 800 | 5,578 | 9,466 | 0.6 | 6,793 | -1,215 | 1,746 | 4 (0.5) | 7.6 | -3,010 | -3,010 |
+| + part5pt | 800 | 26,998 | 3,752 | 7.2 | 17,578 | 9,420 | 4,214 | 4 (0.5) | 7.6 | -1,622 | -1,622 |
+| + pull_scratch_fix30m | 812 | 27,352 | 2,320 | 11.8 | 15,689 | 11,663 | 4,356 | 1 (0.1) | 8.3 | -1,585 | -1,510 |
+| + imb10s_0.2 | 812 | 26,762 | 2,084 | 12.8 | 15,522 | 11,241 | 3,411 | 1 (0.1) | 11.8 | -1,585 | -1,510 |
+| + trend0.25 | 313 | 10,858 | 797 | 13.6 | 6,611 | 4,247 | 1,525 | 0 (0.0) | 14.1 | -602 | -602 |
+| + cut30m_30pt | 313 | 10,740 | 764 | 14.1 | 6,503 | 4,237 | 1,525 | 0 (0.0) | 14.1 | -602 | -667 |
+
+
+Vector: irm/IRM_vec_IR_NP05_ex.csv (every trade of the delivered stack: entry/exit ns timestamps, net ticks and $, exit type ty 1 target / 2 stop / 3 time / 4 bell / 6 tightened stop / 7 managed, reason code, side, MAE, MFE).
+
+### IR_NP05 detail tables
+
+## IR_NP05 (T 4 / S 150 pt; entry order as scored; 150 ms; 1 lot; 2023-04..2026-10; fee $4.84 RT, slippage in every fill)
+
+### 1. Bare rows: 60-minute exit (as ranked) vs hold to the session bell
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| 60 min exit (bare) | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| hold to bell (no time exit) | 800 | 5,578 | 9,466 | 0.6 | 6,793 | -1,215 | 1,746 | 4 (0.5) | 7.6 | -3,010 | -3,010 |
+
+### 2. Hold time (time exit alone; every other key off)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| tx5m | 812 | -9,700 | 13,380 | -0.7 | -2,701 | -6,999 | -2,289 | 0 (0.0) | 22.5 | -2,315 | -2,240 |
+| tx10m | 812 | -3,520 | 9,540 | -0.4 | 974 | -4,494 | -899 | 1 (0.1) | 16.1 | -3,005 | -2,930 |
+| tx15m | 812 | -1,050 | 7,457 | -0.1 | 919 | -1,969 | 86 | 1 (0.1) | 13.8 | -3,005 | -2,930 |
+| tx30m | 812 | 2,615 | 7,895 | 0.3 | 1,809 | 806 | 316 | 1 (0.1) | 11.2 | -3,005 | -2,930 |
+| tx45m | 812 | 3,035 | 7,886 | 0.4 | 1,994 | 1,041 | 511 | 3 (0.4) | 10.1 | -3,010 | -3,010 |
+| tx60m (bare) | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| tx90m | 807 | 3,559 | 9,929 | 0.4 | 1,784 | 1,776 | 1,611 | 4 (0.5) | 8.4 | -3,010 | -3,010 |
+| bell (none) | 800 | 5,578 | 9,466 | 0.6 | 6,793 | -1,215 | 1,746 | 4 (0.5) | 7.6 | -3,010 | -3,010 |
+
+**Pull rule from the book's own winners' time-to-target (expanding window, only winners already closed, >= 30 winners; no look-ahead).** Event books have no own bar type: the "in bars" form is not defined for them (bar-book survivors are a later pass); fixed-minute references shown. Gave-up = what the pulled trades would have made left alone (bare row, same entries).
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ | pulled n | managed $ of pulled | left alone $ of pulled |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| pull_mkt_p75 | 812 | -5,945 | 11,431 | -0.5 | -3,016 | -2,929 | 171 | 0 (0.0) | 27.5 | -1,060 | -950 | 225 | -45,064 | -33,704 |
+| pull_mkt_p90 | 812 | -5,615 | 10,302 | -0.5 | -451 | -5,164 | -1,349 | 1 (0.1) | 19.3 | -3,005 | -2,930 | 141 | -45,052 | -34,022 |
+| pull_mkt_p95 | 812 | -1,390 | 6,648 | -0.2 | 1,694 | -3,084 | -189 | 1 (0.1) | 15.8 | -3,005 | -2,930 | 107 | -39,993 | -33,188 |
+| pull_mkt_fix2m | 812 | -6,815 | 11,959 | -0.6 | -4,401 | -2,414 | 1,011 | 0 (0.0) | 31.4 | -1,085 | -1,125 | 256 | -44,389 | -32,159 |
+| pull_mkt_fix5m | 812 | -9,660 | 13,335 | -0.7 | -2,666 | -6,994 | -2,354 | 0 (0.0) | 22.7 | -2,320 | -2,245 | 167 | -50,688 | -35,613 |
+| pull_mkt_fix10m | 812 | -3,300 | 9,330 | -0.4 | 1,094 | -4,394 | -874 | 1 (0.1) | 16.0 | -3,005 | -2,930 | 103 | -43,679 | -34,964 |
+| pull_mkt_fix15m | 812 | -970 | 7,397 | -0.1 | 894 | -1,864 | 121 | 1 (0.1) | 13.8 | -3,005 | -2,930 | 79 | -41,692 | -35,307 |
+| pull_mkt_fix30m | 812 | 2,755 | 7,720 | 0.4 | 1,979 | 776 | 321 | 1 (0.1) | 11.2 | -3,005 | -2,930 | 53 | -37,572 | -34,912 |
+| pull_scratch_p75 | 812 | -8,700 | 13,246 | -0.7 | -5,041 | -3,659 | -389 | 0 (0.0) | 19.2 | -1,520 | -1,445 | 156 | -46,860 | -34,415 |
+| pull_scratch_p90 | 812 | -670 | 7,055 | -0.1 | 2,774 | -3,444 | -1,159 | 1 (0.1) | 13.2 | -3,005 | -2,930 | 86 | -37,566 | -33,791 |
+| pull_scratch_p95 | 812 | 1,580 | 6,706 | 0.2 | 2,579 | -999 | 1,566 | 1 (0.1) | 11.7 | -3,005 | -2,930 | 67 | -33,434 | -29,594 |
+| pull_scratch_fix2m | 812 | -11,415 | 15,859 | -0.7 | -6,186 | -5,229 | -714 | 0 (0.0) | 21.7 | -1,520 | -1,525 | 176 | -47,977 | -33,212 |
+| pull_scratch_fix5m | 812 | -10,720 | 13,644 | -0.8 | -4,551 | -6,169 | -3,039 | 0 (0.0) | 15.6 | -2,360 | -2,285 | 107 | -50,193 | -33,838 |
+| pull_scratch_fix10m | 812 | 1,500 | 6,092 | 0.2 | 3,314 | -1,814 | 281 | 1 (0.1) | 11.3 | -3,005 | -2,930 | 61 | -36,380 | -34,710 |
+| pull_scratch_fix15m | 812 | 1,695 | 7,756 | 0.2 | 2,224 | -529 | 1,646 | 1 (0.1) | 10.5 | -3,005 | -2,930 | 44 | -34,883 | -32,578 |
+| pull_scratch_fix30m | 812 | 8,610 | 6,420 | 1.3 | 3,724 | 4,886 | 2,091 | 1 (0.1) | 9.2 | -3,005 | -2,930 | 19 | -21,652 | -23,752 |
+| pull_uw_p75 | 812 | -6,555 | 11,541 | -0.6 | -2,986 | -3,569 | 206 | 0 (0.0) | 28.2 | -1,060 | -950 | 210 | -46,801 | -34,831 |
+| pull_uw_p90 | 812 | -5,330 | 10,192 | -0.5 | -346 | -4,984 | -1,349 | 1 (0.1) | 19.6 | -3,005 | -2,930 | 133 | -45,369 | -34,624 |
+| pull_uw_p95 | 812 | -1,355 | 6,633 | -0.2 | 1,714 | -3,069 | -189 | 1 (0.1) | 16.1 | -3,005 | -2,930 | 101 | -40,409 | -33,639 |
+| pull_uw_fix2m | 812 | -6,770 | 11,994 | -0.6 | -4,211 | -2,559 | 1,141 | 0 (0.0) | 31.9 | -1,085 | -1,125 | 238 | -45,697 | -33,512 |
+| pull_uw_fix5m | 812 | -10,280 | 13,772 | -0.7 | -3,331 | -6,949 | -2,354 | 0 (0.0) | 22.9 | -2,320 | -2,245 | 158 | -51,985 | -36,290 |
+| pull_uw_fix10m | 812 | -3,080 | 9,165 | -0.3 | 1,169 | -4,249 | -874 | 1 (0.1) | 16.0 | -3,005 | -2,930 | 97 | -43,909 | -35,414 |
+| pull_uw_fix15m | 812 | -925 | 7,352 | -0.1 | 894 | -1,819 | 121 | 1 (0.1) | 13.8 | -3,005 | -2,930 | 78 | -41,723 | -35,383 |
+| pull_uw_fix30m | 812 | 2,755 | 7,720 | 0.4 | 1,979 | 776 | 321 | 1 (0.1) | 11.2 | -3,005 | -2,930 | 53 | -37,572 | -34,912 |
+
+### 3. Stop size (stop alone; tight stops shown for completeness, the winners need room)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| stop3 | 812 | -5,780 | 5,959 | -1.0 | -2,436 | -3,344 | -984 | 469 (57.8) | 58.0 | -160 | -225 |
+| stop5 | 812 | -4,575 | 4,647 | -1.0 | -1,821 | -2,754 | -654 | 358 (44.1) | 44.8 | -160 | -235 |
+| stop7.5 | 812 | -6,240 | 7,019 | -0.9 | -1,336 | -4,904 | -1,289 | 285 (35.1) | 36.3 | -180 | -335 |
+| stop10 | 812 | -7,375 | 8,709 | -0.8 | -1,956 | -5,419 | -1,489 | 236 (29.1) | 30.8 | -225 | -425 |
+| stop12.5 | 812 | -9,235 | 10,409 | -0.9 | -2,981 | -6,254 | -1,394 | 205 (25.2) | 27.2 | -280 | -530 |
+| stop15 | 812 | -6,995 | 8,709 | -0.8 | -2,226 | -4,769 | -829 | 169 (20.8) | 23.3 | -315 | -615 |
+| stop20 | 812 | -10,450 | 13,205 | -0.8 | -3,271 | -7,179 | -1,584 | 141 (17.4) | 19.8 | -430 | -835 |
+| stop30 | 812 | -9,650 | 15,639 | -0.6 | -3,186 | -6,464 | -1,384 | 93 (11.5) | 15.1 | -630 | -1,225 |
+| stop45 | 812 | 230 | 8,203 | 0.0 | -106 | 336 | 896 | 49 (6.0) | 11.1 | -920 | -1,825 |
+| stop60 | 812 | -4,395 | 12,544 | -0.4 | -2,301 | -2,094 | 1,326 | 37 (4.6) | 10.6 | -1,210 | -2,415 |
+| stop90 | 812 | 2,170 | 8,760 | 0.2 | 2,209 | -39 | 3,041 | 12 (1.5) | 9.6 | -1,815 | -1,885 |
+| stop120 | 812 | 5,110 | 7,693 | 0.7 | 2,744 | 2,366 | 2,451 | 5 (0.6) | 9.2 | -2,410 | -2,485 |
+| stop150 (bare) | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+
+### 4. Every other key alone: best variant per family by income/DD (rows with a negative fold A, fold B or L6M are marked X and cannot be picked)
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bar3 X | 812 | -9,440 | 14,105 | -0.7 | -5,056 | -4,384 | -719 | 0 (0.0) | 22.9 | -1,310 | -1,295 |
+| cancel3s | 463 | 8,514 | 3,180 | 2.7 | 5,311 | 3,203 | 1,231 | 1 (0.2) | 8.2 | -3,005 | -2,930 |
+| chand4 X | 812 | -525 | 10,218 | -0.1 | 1,849 | -2,374 | 1,031 | 2 (0.2) | 11.5 | -3,005 | -2,930 |
+| cool5m | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| cut15m_30pt | 812 | 5,735 | 5,998 | 1.0 | 4,359 | 1,376 | 1,561 | 1 (0.1) | 10.1 | -3,005 | -2,930 |
+| dcap1 | 810 | 5,265 | 8,128 | 0.6 | 2,309 | 2,955 | 1,776 | 3 (0.4) | 9.3 | -3,010 | -3,010 |
+| imb10s_0.2 | 812 | 9,560 | 5,398 | 1.8 | 7,839 | 1,721 | 361 | 2 (0.2) | 12.7 | -3,005 | -2,930 |
+| kmax2 | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| part5pt | 812 | 25,790 | 2,155 | 12.0 | 14,514 | 11,276 | 4,169 | 3 (0.4) | 9.4 | -1,565 | -1,565 |
+| pull_scratch_fix30m | 812 | 8,610 | 6,420 | 1.3 | 3,724 | 4,886 | 2,091 | 1 (0.1) | 9.2 | -3,005 | -2,930 |
+| recov45pt_b2 | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| scr60_b15 | 812 | 4,855 | 7,883 | 0.6 | 1,829 | 3,026 | 1,116 | 3 (0.4) | 10.6 | -3,010 | -3,300 |
+| spd37.5pt_60s | 812 | 3,520 | 8,536 | 0.4 | 1,709 | 1,811 | 3,176 | 1 (0.1) | 9.9 | -3,010 | -3,010 |
+| step_f75_g75pt X | 812 | 2,260 | 7,973 | 0.3 | 2,464 | -204 | 1,711 | 1 (0.1) | 9.6 | -3,005 | -2,930 |
+| struct4pt X | 812 | -5,735 | 7,586 | -0.8 | 1,084 | -6,819 | -3,234 | 0 (0.0) | 30.7 | -2,590 | -2,570 |
+| stuck30m_best37.5 | 812 | 2,755 | 7,720 | 0.4 | 1,979 | 776 | 321 | 1 (0.1) | 11.2 | -3,005 | -2,930 |
+| sup0.3_3s | 812 | 5,315 | 8,128 | 0.7 | 2,309 | 3,006 | 1,851 | 3 (0.4) | 9.4 | -3,010 | -3,010 |
+| swing2pt X | 812 | -8,535 | 13,187 | -0.6 | -2,756 | -5,779 | -1,629 | 0 (0.0) | 17.1 | -2,930 | -2,855 |
+| tinst25 | 812 | 6,545 | 7,808 | 0.8 | 3,504 | 3,041 | 1,836 | 3 (0.4) | 9.9 | -3,010 | -3,010 |
+| trend0.5 | 506 | 3,681 | 6,245 | 0.6 | 233 | 3,447 | 1,699 | 1 (0.2) | 9.7 | -3,010 | -3,010 |
+| ts30m | 812 | 6,470 | 6,938 | 0.9 | 3,484 | 2,986 | 1,621 | 3 (0.4) | 10.1 | -3,010 | -3,010 |
+| tstep15m_25 | 812 | 4,450 | 7,987 | 0.6 | 2,829 | 1,621 | 1,646 | 1 (0.1) | 9.4 | -3,005 | -2,930 |
+| vol2 X | 674 | 1,408 | 9,342 | 0.2 | -820 | 2,228 | 3,462 | 2 (0.3) | 10.2 | -3,010 | -3,010 |
+| xs2_uw15 X | 812 | 150 | 7,236 | 0.0 | 1,479 | -1,329 | -1,344 | 0 (0.0) | 12.1 | -2,815 | -2,740 |
+
+Relay keys at the relay's exact values (R = 150 pt):
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| relay_L1 | 812 | -7,340 | 7,829 | -0.9 | -641 | -6,699 | -2,299 | 0 (0.0) | 35.7 | -1,715 | -1,695 |
+| relay_L2 | 811 | -6,013 | 7,381 | -0.8 | -1,211 | -4,802 | -816 | 0 (0.0) | 36.1 | -1,565 | -1,415 |
+| relay_L3 | 811 | -5,125 | 6,686 | -0.8 | -1,211 | -3,915 | -624 | 0 (0.0) | 36.1 | -1,100 | -1,025 |
+| relay_T1 | 812 | -9,525 | 16,563 | -0.6 | -6,186 | -3,339 | 2,161 | 0 (0.0) | 36.8 | -2,260 | -2,340 |
+| relay_T2 | 812 | -10,970 | 15,793 | -0.7 | -6,691 | -4,279 | 1,471 | 0 (0.0) | 40.5 | -2,260 | -2,340 |
+| relay_LT | 807 | -4,596 | 5,214 | -0.9 | -1,411 | -3,185 | -949 | 0 (0.0) | 49.3 | -1,100 | -1,025 |
+| relay_scr | 812 | 4,855 | 7,883 | 0.6 | 1,829 | 3,026 | 1,116 | 3 (0.4) | 10.6 | -3,010 | -3,300 |
+| relay_spd | 812 | 3,520 | 8,536 | 0.4 | 1,709 | 1,811 | 3,176 | 1 (0.1) | 9.9 | -3,010 | -3,010 |
+| relay_struct | 812 | -8,690 | 9,179 | -0.9 | -641 | -8,049 | -2,989 | 0 (0.0) | 35.7 | -2,405 | -2,385 |
+| relay_part | 812 | 9,337 | 5,887 | 1.6 | 4,284 | 5,053 | 3,044 | 3 (0.4) | 9.2 | -2,035 | -2,005 |
+| relay_xs | 812 | -1,950 | 7,216 | -0.3 | -926 | -1,024 | -244 | 0 (0.0) | 14.7 | -2,135 | -2,150 |
+| relay_ts | 812 | 6,470 | 6,938 | 0.9 | 3,484 | 2,986 | 1,621 | 3 (0.4) | 10.1 | -3,010 | -3,010 |
+| relay_cutat | 812 | 4,360 | 8,128 | 0.5 | 2,309 | 2,051 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| relay_stuck | 812 | 2,755 | 7,720 | 0.4 | 1,979 | 776 | 321 | 1 (0.1) | 11.2 | -3,005 | -2,930 |
+| relay_recov | 812 | 4,325 | 8,128 | 0.5 | 2,309 | 2,016 | 1,851 | 3 (0.4) | 9.4 | -3,010 | -3,010 |
+| relay_tstep | 812 | 980 | 7,834 | 0.1 | 3,069 | -2,089 | 141 | 1 (0.1) | 10.2 | -3,005 | -2,930 |
+| relay_imb | 812 | 6,695 | 6,305 | 1.1 | 4,404 | 2,291 | 1,161 | 3 (0.4) | 9.6 | -3,010 | -3,010 |
+| relay_sup2 | 812 | 4,305 | 8,213 | 0.5 | 1,299 | 3,006 | 1,851 | 3 (0.4) | 9.7 | -3,010 | -3,010 |
+| relay_cool | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| relay_kmax | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 3 (0.4) | 9.2 | -3,010 | -3,010 |
+| relay_dcap | 810 | 5,265 | 8,128 | 0.6 | 2,309 | 2,955 | 1,776 | 3 (0.4) | 9.3 | -3,010 | -3,010 |
+
+### 5. Finalists (exact re-run), date-shift luck test (20 shifts +-1..10 days, same management) and the fold-A-only pick
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs per 100 | largest loss $ | worst day $ | luck p (real / shifted median / max $) |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bare60 | 812 | 5,415 | 8,128 | 0.7 | 2,309 | 3,106 | 1,851 | 0.4 | -3,010 | -3,010 | 0.05 (5,415 / -4,332 / 4,317) |
+| bell | 800 | 5,578 | 9,466 | 0.6 | 6,793 | -1,215 | 1,746 | 0.5 | -3,010 | -3,010 | 0.10 (5,578 / -4,277 / 6,772) |
+| best_single:part5pt | 812 | 25,790 | 2,155 | 12.0 | 14,514 | 11,276 | 4,169 | 0.4 | -1,565 | -1,565 | 0.05 (25,790 / 12,362 / 19,692) |
+| stack_b60:part5pt+pull_scratch_fix30m+imb10s_0.2 | 812 | 25,775 | 1,796 | 14.3 | 14,759 | 11,016 | 3,224 | 0.1 | -1,585 | -1,510 | 0.05 (25,775 / 9,769 / 17,969) |
+| stack_bell:part5pt+pull_scratch_fix30m+imb10s_0.2+trend0.25+cut30m_30pt | 313 | 10,740 | 764 | 14.1 | 6,503 | 4,237 | 1,525 | 0.0 | -602 | -667 | 0.19 (10,740 / 8,012 / 13,779) |
+| foldApick:part5pt | 812 | 25,790 | 2,155 | 12.0 | 14,514 | 11,276 | 4,169 | 0.4 | -1,565 | -1,565 | 0.05 (25,790 / 12,362 / 19,692) |
+
+Greedy stack from b60, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): b60 0.7 -> part5pt 12.0 -> pull_scratch_fix30m 13.5 -> imb10s_0.2 14.3
+
+Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell -1000000000.0 -> part5pt 7.2 -> pull_scratch_fix30m 11.8 -> imb10s_0.2 12.8 -> trend0.25 13.6 -> cut30m_30pt 14.1
+
