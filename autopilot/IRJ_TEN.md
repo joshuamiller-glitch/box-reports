@@ -1,41 +1,45 @@
 # IRJ_TEN (W-IRJ, order 1708Z): ten inverted-R books, targets 10-25 pt, chosen on the JOINT sleeve
 
-**Label: EXACT ENGINE** (engine trades p484 = gross - $4.84 x lots, 2 lots, trading date ET+7h, 42 months, Nov 2025 absent from the engine and excluded from week / month counts). EARLIER = 2023-04..2025-09, LATER = 2025-10..2026-10 (forward). Weekly = Monday-based. Selection = IN SAMPLE on all months (the SELECTION CHECK below picks on EARLIER only and reads LATER). Pool: 132 completed exact sets with manifest target 10-25 pt; 112 pass the gates (>= 100 trades, positive EARLIER and LATER at 2 lots alone). "run-merged confirmed" = an IRX_ / IRC_ set (IRX built it on run-merged prints); the other sets (IRN_ sized variants of the IR2 manifest, IR_ / IRR_ books) are NOT confirmed buildable on a trades-with-side feed and are marked. The clean pick at 2025-06 / 2025-09 is NOT applied here (it exists for the IRX Asia / NY PM books only); full stops are reported, not a gate.
+**Label: EXACT ENGINE** (engine trades p484 = gross - $4.84 x lots, 2 lots, trading date ET+7h, 42 months, Nov 2025 absent from the engine and excluded from week / month counts). EARLIER = 2023-04..2025-09, LATER = 2025-10..2026-10 (forward). Weekly = Monday-based. Selection = IN SAMPLE on all months (the SELECTION CHECK below picks on EARLIER only and reads LATER). Pool: 142 completed exact sets with manifest target 10-25 pt; 118 pass the gates (>= 100 trades, positive EARLIER and LATER at 2 lots alone). "run-merged confirmed" = an IRX_ / IRC_ set (IRX built it on run-merged prints); the other sets (IRN_ sized variants of the IR2 manifest, IR_ / IRR_ books) are NOT confirmed buildable on a trades-with-side feed and are marked. The clean pick at 2025-06 / 2025-09 is NOT applied here (it exists for the IRX Asia / NY PM books only); full stops are reported, not a gate.
 
-**ANSWER FIRST (exact engine, 2 lots per book; EARLIER 2023-04..2025-09, LATER 2025-10..2026-10; auto-generated each run).** (1) CONFIRMED pool (IRX / IRC / ladder IRL sets, run-merged): 8 books selected: IRL_N9_15_120, IRL_A2_10_150, IRX_AS07, IRL_N6_20_150, IRL_NP_10_200, IRX_NP02, IRX_LO02, IRL_A6_12_120. Together net $495,821 (EARLIER $315,884, LATER $179,937), weekly max DD -$17,642, worst week -$12,983; sessions Asia 3, London 1, NY AM 2, NY PM 2. (2) WHOLE pool (adds IRN_ sets whose run-merged buildability is NOT confirmed): 10 books: IRN_AS008, IRL_N9_15_120, IRL_NP_10_200, IRN_AS040, IRN_NP016, IRL_A6_15_100, IRN_NY009, IRN_AS031, IRN_NP003, IRX_NP02. Together net $738,113 (EARLIER $410,012, LATER $328,101), weekly max DD -$10,929, worst week -$8,284; sessions Asia 4, London 0, NY AM 2, NY PM 4. NY AM sets scored at T 10-25 in the pool: 43. (3) Selection check: the whole-pool pick made on EARLIER only reads LATER $303,121 with weekly DD -$31,109; the all-months pick reads LATER $328,101 with DD -$10,929 (section 3). (4) 4-pt comparison, section 1 and 2 tables (only cells with a 4-pt exact twin): see the last columns; sums are printed under each table. A step marked NO in the greedy log did not satisfy "weekly max DD and worst week not worse" and used best income / DD. Re-run: python3 code/irj/IRJ_ten.py (new exact sets: manifest rows in /mnt/l2/l2vast/_dynexit/IR_manifest_*.tsv, or ladder names TL3_DX_<NY|AS|NP>_IRL_<code>_<T>_<S>_A and the catalog).
+**ANSWER FIRST (exact engine, 2 lots per book; EARLIER 2023-04..2025-09, LATER 2025-10..2026-10; auto-generated each run).** (1) CONFIRMED pool (IRX / IRC / ladder IRL sets, run-merged): 10 books selected: IRX_F019, IRX_F001, IRL_N9_20_100, IRX_NP02, IRL_A2_10_150, IRL_NP_20_150, IRX_LO02, IRL_N6_25_200, IRX_F030, IRX_F028. Together net $1,592,482 (EARLIER $1,187,347, LATER $405,135), weekly max DD -$21,944, worst week -$21,470; sessions Asia 2, London 1, NY AM 5, NY PM 2. (2) WHOLE pool (adds IRN_ sets whose run-merged buildability is NOT confirmed): 10 books: IRN_AS008, IRL_N9_15_120, IRL_NP_10_200, IRN_AS040, IRN_NP016, IRX_F001, IRX_AS07, IRL_A6_15_200, IRN_NY009, IRN_AS028. Together net $938,276 (EARLIER $638,210, LATER $300,066), weekly max DD -$15,974, worst week -$12,935; sessions Asia 5, London 0, NY AM 3, NY PM 2. NY AM sets scored at T 10-25 in the pool: 48. (3) Selection check: the whole-pool pick made on EARLIER only reads LATER $303,121 with weekly DD -$31,109; the all-months pick reads LATER $300,066 with DD -$12,819 (section 3). (4) 4-pt comparison, section 1 and 2 tables (only cells with a 4-pt exact twin): see the last columns; sums are printed under each table. A step marked NO in the greedy log did not satisfy "weekly max DD and worst week not worse" and used best income / DD. Re-run: python3 code/irj/IRJ_ten.py (new exact sets: manifest rows in /mnt/l2/l2vast/_dynexit/IR_manifest_*.tsv, or ladder names TL3_DX_<NY|AS|NP>_IRL_<code>_<T>_<S>_A and the catalog).
 
-## 1. The ten, run-merged-CONFIRMED pool only (IRX / IRC sets): 79 books available
+## 1. The ten, run-merged-CONFIRMED pool only (IRX / IRC sets): 85 books available
 
 ### Greedy on the joint sleeve (confirmed pool)
 
 | book | trades | net | per month (41 months with data) | weekly max DD | worst week | worst day | full stops | bell-exit losses | largest loss | positive weeks / months (all) | positive weeks EARLIER/LATER | EARLIER net | LATER net | weekly DD EARLIER | weekly DD LATER |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| 1. IRL_N9_15_120 [NY AM med_dltor 15/120 bands_keltner] | 576 | $121,769 | $2,970 | -$7,765 | -$5,354 | -$4,815 | 21 | 56 | -$4,815 | 70% / 74% | 70%/72% | $93,732 | $28,037 | -$7,013 | -$7,349 |
-| 2. IRL_A2_10_150 [Asia IRX_AS02 T10 S 10/150 ?] | 419 | $28,909 | $705 | -$12,263 | -$7,029 | -$5,965 | 4 | 71 | -$5,965 | 66% / 67% | 62%/74% | $17,851 | $11,058 | -$12,263 | -$10,605 |
-| 3. IRX_AS07 [Asia dib 15/150 levels_fib60] | 440 | $70,606 | $1,722 | -$9,431 | -$6,025 | -$6,025 | 8 | 69 | -$6,025 | 63% / 74% | 62%/66% | $36,422 | $34,184 | -$7,760 | -$9,120 |
-| 4. IRL_N6_20_150 [NY AM dol 20/150 bands_atrchan] | 309 | $51,319 | $1,252 | -$11,457 | -$8,179 | -$6,000 | 8 | 50 | -$6,000 | 62% / 57% | 63%/58% | $42,064 | $9,255 | -$10,367 | -$11,457 |
-| 5. IRL_NP_10_200 [NY PM dol 10/200 structure_on_reject] | 165 | $16,243 | $396 | -$5,891 | -$5,635 | -$5,635 | 0 | 19 | -$5,635 | 49% / 71% | 50%/43% | $7,213 | $9,030 | -$5,891 | -$2,894 |
-| 6. IRX_NP02 [NY PM tik 25/150 bands_keltner] | 190 | $49,576 | $1,209 | -$8,908 | -$6,010 | -$6,045 | 4 | 42 | -$6,045 | 43% / 62% | 41%/45% | $31,697 | $17,879 | -$8,908 | -$5,958 |
+| 1. IRX_F019 [NY AM dlt 20/60 dlt_70] | 8679 | $534,867 | $13,046 | -$33,749 | -$20,753 | -$14,008 | 1769 | 421 | -$2,480 | 66% / 71% | 68%/60% | $424,838 | $110,030 | -$29,327 | -$33,749 |
+| 2. IRX_F001 [NY AM vsess 25/90 vsess_30] | 2353 | $294,643 | $7,186 | -$26,971 | -$14,271 | -$13,293 | 327 | 235 | -$3,685 | 62% / 76% | 64%/57% | $263,178 | $31,465 | -$21,107 | -$26,971 |
+| 3. IRL_N9_20_100 [NY AM med_dltor 20/100 bands_keltner] | 562 | $145,060 | $3,538 | -$10,401 | -$7,189 | -$4,015 | 39 | 59 | -$4,020 | 64% / 79% | 65%/62% | $112,405 | $32,655 | -$9,467 | -$10,401 |
+| 4. IRX_NP02 [NY PM tik 25/150 bands_keltner] | 190 | $49,576 | $1,209 | -$8,908 | -$6,010 | -$6,045 | 4 | 42 | -$6,045 | 43% / 62% | 41%/45% | $31,697 | $17,879 | -$8,908 | -$5,958 |
+| 5. IRL_A2_10_150 [Asia IRX_AS02 T10 S 10/150 ?] | 419 | $28,909 | $705 | -$12,263 | -$7,029 | -$5,965 | 4 | 71 | -$5,965 | 66% / 67% | 62%/74% | $17,851 | $11,058 | -$12,263 | -$10,605 |
+| 6. IRL_NP_20_150 [NY PM dol 20/150 structure_on_reject] | 158 | $26,146 | $638 | -$12,852 | -$6,000 | -$6,000 | 6 | 25 | -$6,010 | 44% / 60% | 44%/43% | $2,436 | $23,710 | -$12,852 | -$2,494 |
 | 7. IRX_LO02 [London vol 15/150 barnative_profile] | 693 | $87,342 | $2,130 | -$12,423 | -$5,169 | -$6,015 | 9 | 136 | -$6,015 | 63% / 64% | 61%/66% | $52,823 | $34,519 | -$7,845 | -$12,423 |
-| 8. IRL_A6_12_120 [Asia IRX_AS11 T12 S 12/120 ?] | 789 | $70,057 | $1,709 | -$12,502 | -$6,074 | -$5,794 | 24 | 107 | -$4,815 | 63% / 69% | 64%/62% | $34,082 | $35,976 | -$12,502 | -$12,113 |
-| **THE 8 SELECTED (sum, 2 lots each)** | 3581 | $495,821 | $12,093 | -$17,642 | -$12,983 | -$9,369 | 78 | 550 | -$6,045 | 75% / 86% | 74%/75% | $315,884 | $179,937 | -$17,007 | -$17,642 |
+| 8. IRL_N6_25_200 [NY AM dol 25/200 bands_atrchan] | 307 | $80,903 | $1,973 | -$13,278 | -$7,979 | -$7,980 | 3 | 62 | -$7,980 | 61% / 69% | 61%/60% | $42,139 | $38,765 | -$13,278 | -$5,054 |
+| 9. IRX_F030 [Asia vsess 12/60 vsess_30] | 2517 | $112,020 | $2,732 | -$20,503 | -$10,733 | -$7,262 | 253 | 299 | -$2,450 | 64% / 67% | 65%/60% | $87,333 | $24,688 | -$18,571 | -$19,700 |
+| 10. IRX_F028 [NY AM dib 25/90 dib_70000] | 1612 | $233,016 | $5,683 | -$17,175 | -$16,845 | -$10,242 | 211 | 164 | -$3,650 | 63% / 67% | 65%/58% | $152,647 | $80,368 | -$17,175 | -$16,845 |
+| **THE 10 SELECTED (sum, 2 lots each)** | 17490 | $1,592,482 | $38,841 | -$21,944 | -$21,470 | -$22,966 | 2625 | 1514 | -$7,980 | 74% / 93% | 79%/60% | $1,187,347 | $405,135 | -$21,790 | -$21,944 |
 
-Greedy log (book, joint income, joint weekly max DD, joint worst week, met the "no worse DD / worst week" rule): IRL_N9_15_120 $121,769 / -$7,765 / -$5,354 / yes; IRL_A2_10_150 $150,678 / -$7,198 / -$7,198 / NO; IRX_AS07 $221,284 / -$10,803 / -$8,171 / NO; IRL_N6_20_150 $272,603 / -$10,006 / -$10,006 / NO; IRL_NP_10_200 $288,846 / -$9,616 / -$9,616 / yes; IRX_NP02 $338,422 / -$12,029 / -$9,195 / NO; IRX_LO02 $425,763 / -$13,155 / -$10,545 / NO; IRL_A6_12_120 $495,821 / -$17,642 / -$12,983 / NO
+Greedy log (book, joint income, joint weekly max DD, joint worst week, met the "no worse DD / worst week" rule): IRX_F019 $534,867 / -$33,749 / -$20,753 / yes; IRX_F001 $829,510 / -$29,286 / -$20,016 / yes; IRL_N9_20_100 $974,570 / -$26,933 / -$18,730 / yes; IRX_NP02 $1,024,146 / -$26,933 / -$18,730 / yes; IRL_A2_10_150 $1,053,055 / -$25,689 / -$18,604 / yes; IRL_NP_20_150 $1,079,201 / -$24,871 / -$18,003 / yes; IRX_LO02 $1,166,542 / -$22,493 / -$22,372 / NO; IRL_N6_25_200 $1,247,446 / -$23,502 / -$22,372 / NO; IRX_F030 $1,359,466 / -$24,300 / -$21,775 / NO; IRX_F028 $1,592,482 / -$21,944 / -$21,470 / yes
 
-Pairwise daily-P&L correlation among the ten: mean -0.009, max 0.096, min -0.063. Same-day full stops: 71 days with >=1 stop, 6 days with 2+ books stopped, max 3 at once. **Worst-case simultaneous opens: 3 of the ten books (6 lots) at the same time.** Correlation of the ten with the build: 0.035. Per session: Asia 3, London 1, NY AM 2, NY PM 2.
+Pairwise daily-P&L correlation among the ten: mean 0.011, max 0.147, min -0.094. Same-day full stops: 762 days with >=1 stop, 433 days with 2+ books stopped, max 5 at once. **Worst-case simultaneous opens: 5 of the ten books (10 lots) at the same time.** Correlation of the ten with the build: 0.136. Per session: Asia 2, London 1, NY AM 5, NY PM 2.
 
 | book (target T) vs same cell at 4 pt | net at T | weekly DD at T | net / DD at T | net at 4 pt | weekly DD at 4 pt | net / DD at 4 pt |
 |---|---|---|---|---|---|---|
-| IRL_N9_15_120 15/120 -> TL3_DX_NY_IRX_P200_4_120_A | $121,769 | -$7,765 | 15.7 | $41,572 | -$6,819 | 6.1 |
-| IRL_A2_10_150 10/150 -> TL3_DX_AS_IRL_A2_4_150_A | $28,909 | -$12,263 | 2.4 | $18,036 | -$5,348 | 3.4 |
-| IRX_AS07 15/150 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
-| IRL_N6_20_150 20/150 -> TL3_DX_NY_IRX_N6G2_A | $51,319 | -$11,457 | 4.5 | $41,356 | -$3,802 | 10.9 |
-| IRL_NP_10_200 10/200 -> TL3_DX_NP_IRL_NP_4_200_A | $16,243 | -$5,891 | 2.8 | $14,246 | -$4,374 | 3.3 |
+| IRX_F019 20/60 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
+| IRX_F001 25/90 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
+| IRL_N9_20_100 20/100 -> TL3_DX_NY_IRL_N9_4_100_A | $145,060 | -$10,401 | 13.9 | $36,307 | -$6,311 | 5.8 |
 | IRX_NP02 25/150 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
+| IRL_A2_10_150 10/150 -> TL3_DX_AS_IRL_A2_4_150_A | $28,909 | -$12,263 | 2.4 | $18,036 | -$5,348 | 3.4 |
+| IRL_NP_20_150 20/150 -> TL3_DX_NP_IRX_NP01_A | $26,146 | -$12,852 | 2.0 | $14,246 | -$4,374 | 3.3 |
 | IRX_LO02 15/150 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
-| IRL_A6_12_120 12/120 -> TL3_DX_AS_IRL_A6_4_120_A | $70,057 | -$12,502 | 5.6 | $37,481 | -$7,890 | 4.8 |
+| IRL_N6_25_200 25/200 -> TL3_DX_NY_IRL_N6_4_200_A | $80,903 | -$13,278 | 6.1 | $41,356 | -$3,802 | 10.9 |
+| IRX_F030 12/60 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
+| IRX_F028 25/90 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
 
-Pairs with a 4-pt twin: 5. Net at T / net at 4 pt: median 1.6x. Dollar weekly DD at T larger than at 4 pt in 5 of 5 (median 1.6x); net / DD better at T in 2 of 5. (Exact engine, 2 lots, all 42 months.)
+Pairs with a 4-pt twin: 4. Net at T / net at 4 pt: median 1.9x. Dollar weekly DD at T larger than at 4 pt in 4 of 4 (median 2.6x); net / DD better at T in 1 of 4. (Exact engine, 2 lots, all 42 months.)
 
 ## 2. The ten, whole pool (adds IRN_ / IR_ sets whose run-merged buildability is not confirmed)
 
@@ -48,16 +52,16 @@ Pairs with a 4-pt twin: 5. Net at T / net at 4 pt: median 1.6x. Dollar weekly DD
 | 3. IRL_NP_10_200 [NY PM dol 10/200 structure_on_reject] | 165 | $16,243 | $396 | -$5,891 | -$5,635 | -$5,635 | 0 | 19 | -$5,635 | 49% / 71% | 50%/43% | $7,213 | $9,030 | -$5,891 | -$2,894 |
 | 4. IRN_AS040 [Asia tsf 20/150 bands_atrchan, run-merged NOT confirmed] | 309 | $77,679 | $1,895 | -$9,873 | -$5,399 | -$5,995 | 3 | 78 | -$5,995 | 59% / 69% | 53%/72% | $35,572 | $42,107 | -$8,115 | -$9,873 |
 | 5. IRN_NP016 [NY PM nbtop_NYPM 10/150 drb_2000, run-merged NOT confirmed] | 544 | $43,219 | $1,054 | -$19,679 | -$5,619 | -$6,005 | 11 | 54 | -$6,015 | 70% / 64% | 73%/64% | $27,645 | $15,574 | -$16,784 | -$11,140 |
-| 6. IRL_A6_15_100 [Asia IRX_AS11 T15 S 15/100 ?] | 786 | $78,397 | $1,912 | -$16,686 | -$8,542 | -$7,474 | 38 | 122 | -$4,050 | 58% / 60% | 56%/62% | $41,406 | $36,990 | -$11,476 | -$16,686 |
-| 7. IRN_NY009 [NY AM t3_bmsgq 10/150 structure_libpattern, run-merged NOT confirmed] | 735 | $74,190 | $1,810 | -$19,814 | -$5,689 | -$6,010 | 13 | 62 | -$6,015 | 75% / 74% | 73%/79% | $50,959 | $23,232 | -$19,814 | -$9,507 |
-| 8. IRN_AS031 [Asia cusum 15/120 levels_opens, run-merged NOT confirmed] | 723 | $105,916 | $2,583 | -$24,189 | -$7,014 | -$8,489 | 21 | 118 | -$4,850 | 61% / 76% | 60%/64% | $37,600 | $68,316 | -$12,739 | -$24,189 |
-| 9. IRN_NP003 [NY PM pnf 12/150 levels_vwap, run-merged NOT confirmed] | 657 | $95,900 | $2,339 | -$14,034 | -$6,714 | -$7,091 | 13 | 68 | -$6,125 | 64% / 79% | 63%/68% | $50,610 | $45,291 | -$14,034 | -$6,376 |
-| 10. IRX_NP02 [NY PM tik 25/150 bands_keltner] | 190 | $49,576 | $1,209 | -$8,908 | -$6,010 | -$6,045 | 4 | 42 | -$6,045 | 43% / 62% | 41%/45% | $31,697 | $17,879 | -$8,908 | -$5,958 |
-| **THE 10 SELECTED (sum, 2 lots each)** | 5088 | $738,113 | $18,003 | -$10,929 | -$8,284 | -$14,226 | 126 | 670 | -$6,125 | 74% / 95% | 72%/79% | $410,012 | $328,101 | -$10,015 | -$10,929 |
+| 6. IRX_F001 [NY AM vsess 25/90 vsess_30] | 2353 | $294,643 | $7,186 | -$26,971 | -$14,271 | -$13,293 | 327 | 235 | -$3,685 | 62% / 76% | 64%/57% | $263,178 | $31,465 | -$21,107 | -$26,971 |
+| 7. IRX_AS07 [Asia dib 15/150 levels_fib60] | 440 | $70,606 | $1,722 | -$9,431 | -$6,025 | -$6,025 | 8 | 69 | -$6,025 | 63% / 74% | 62%/66% | $36,422 | $34,184 | -$7,760 | -$9,120 |
+| 8. IRL_A6_15_200 [Asia IRX_AS11 T15 S 15/200 ?] | 768 | $92,566 | $2,258 | -$17,243 | -$11,584 | -$8,015 | 9 | 138 | -$8,015 | 63% / 67% | 61%/68% | $60,090 | $32,476 | -$14,182 | -$17,243 |
+| 9. IRN_NY009 [NY AM t3_bmsgq 10/150 structure_libpattern, run-merged NOT confirmed] | 735 | $74,190 | $1,810 | -$19,814 | -$5,689 | -$6,010 | 13 | 62 | -$6,015 | 75% / 74% | 73%/79% | $50,959 | $23,232 | -$19,814 | -$9,507 |
+| 10. IRN_AS028 [Asia cusum 10/150 levels_opens, run-merged NOT confirmed] | 789 | $72,137 | $1,759 | -$17,052 | -$6,854 | -$6,040 | 9 | 104 | -$6,040 | 64% / 60% | 64%/66% | $29,821 | $42,316 | -$11,993 | -$17,052 |
+| **THE 10 SELECTED (sum, 2 lots each)** | 7082 | $938,276 | $22,885 | -$15,974 | -$12,935 | -$13,428 | 403 | 866 | -$8,015 | 73% / 90% | 74%/70% | $638,210 | $300,066 | -$15,974 | -$12,819 |
 
-Greedy log (book, joint income, joint weekly max DD, joint worst week, met the "no worse DD / worst week" rule): IRN_AS008 $75,224 / -$4,162 / -$3,663 / yes; IRL_N9_15_120 $196,993 / -$6,930 / -$4,653 / NO; IRL_NP_10_200 $213,236 / -$7,586 / -$6,933 / NO; IRN_AS040 $290,915 / -$10,413 / -$7,427 / NO; IRN_NP016 $334,134 / -$10,486 / -$7,476 / NO; IRL_A6_15_100 $412,531 / -$11,391 / -$11,391 / NO; IRN_NY009 $486,721 / -$10,444 / -$10,049 / yes; IRN_AS031 $592,637 / -$9,730 / -$9,695 / yes; IRN_NP003 $688,537 / -$11,924 / -$8,284 / NO; IRX_NP02 $738,113 / -$10,929 / -$8,284 / yes
+Greedy log (book, joint income, joint weekly max DD, joint worst week, met the "no worse DD / worst week" rule): IRN_AS008 $75,224 / -$4,162 / -$3,663 / yes; IRL_N9_15_120 $196,993 / -$6,930 / -$4,653 / NO; IRL_NP_10_200 $213,236 / -$7,586 / -$6,933 / NO; IRN_AS040 $290,915 / -$10,413 / -$7,427 / NO; IRN_NP016 $334,134 / -$10,486 / -$7,476 / NO; IRX_F001 $628,777 / -$16,841 / -$13,501 / NO; IRX_AS07 $699,383 / -$16,320 / -$12,906 / yes; IRL_A6_15_200 $791,949 / -$15,956 / -$14,116 / NO; IRN_NY009 $866,139 / -$16,016 / -$13,331 / NO; IRN_AS028 $938,276 / -$15,974 / -$12,935 / yes
 
-Pairwise daily-P&L correlation among the ten: mean 0.007, max 0.119, min -0.070. Same-day full stops: 104 days with >=1 stop, 16 days with 2+ books stopped, max 3 at once. **Worst-case simultaneous opens: 3 of the ten books (6 lots) at the same time.** Correlation of the ten with the build: 0.078. Per session: Asia 4, London 0, NY AM 2, NY PM 4.
+Pairwise daily-P&L correlation among the ten: mean 0.007, max 0.119, min -0.060. Same-day full stops: 304 days with >=1 stop, 35 days with 2+ books stopped, max 3 at once. **Worst-case simultaneous opens: 4 of the ten books (8 lots) at the same time.** Correlation of the ten with the build: 0.110. Per session: Asia 5, London 0, NY AM 3, NY PM 2.
 
 | book (target T) vs same cell at 4 pt | net at T | weekly DD at T | net / DD at T | net at 4 pt | weekly DD at 4 pt | net / DD at 4 pt |
 |---|---|---|---|---|---|---|
@@ -66,34 +70,38 @@ Pairwise daily-P&L correlation among the ten: mean 0.007, max 0.119, min -0.070.
 | IRL_NP_10_200 10/200 -> TL3_DX_NP_IRL_NP_4_200_A | $16,243 | -$5,891 | 2.8 | $14,246 | -$4,374 | 3.3 |
 | IRN_AS040 20/150 -> IR_AS01 4/150 | $77,679 | -$9,873 | 7.9 | $28,850 | -$1,797 | 16.1 |
 | IRN_NP016 10/150 -> IR_NP02 4/150 | $43,219 | -$19,679 | 2.2 | $15,557 | -$16,090 | 1.0 |
-| IRL_A6_15_100 15/100 -> TL3_DX_AS_IRL_A6_4_100_A | $78,397 | -$16,686 | 4.7 | $40,187 | -$8,178 | 4.9 |
+| IRX_F001 25/90 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
+| IRX_AS07 15/150 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
+| IRL_A6_15_200 15/200 -> TL3_DX_AS_IRL_A6_4_200_A | $92,566 | -$17,243 | 5.4 | $42,355 | -$13,584 | 3.1 |
 | IRN_NY009 10/150 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
-| IRN_AS031 15/120 -> IRN_AS021 4/120 | $105,916 | -$24,189 | 4.4 | $43,089 | -$8,748 | 4.9 |
-| IRN_NP003 12/150 -> IR_NP08 4/150 | $95,900 | -$14,034 | 6.8 | $65,543 | -$8,193 | 8.0 |
-| IRX_NP02 25/150 | no 4-pt exact set with the same bar / trigger / stop |  |  |  |  |  |
+| IRN_AS028 10/150 -> IR_AS09 4/150 | $72,137 | -$17,052 | 4.2 | $45,909 | -$6,981 | 6.6 |
 
-Pairs with a 4-pt twin: 8. Net at T / net at 4 pt: median 2.6x. Dollar weekly DD at T larger than at 4 pt in 7 of 8 (median 1.5x); net / DD better at T in 3 of 8. (Exact engine, 2 lots, all 42 months.)
+Pairs with a 4-pt twin: 7. Net at T / net at 4 pt: median 2.7x. Dollar weekly DD at T larger than at 4 pt in 6 of 7 (median 1.3x); net / DD better at T in 4 of 7. (Exact engine, 2 lots, all 42 months.)
 
 ## 3. SELECTION CHECK: greedy on EARLIER months only (to 2025-09), then read LATER
 
-**confirmed pool** (overlap of the two tens: 5 books)
+**confirmed pool** (overlap of the two tens: 3 books)
 
 | pick | books | EARLIER net | EARLIER weekly DD | LATER net | LATER weekly DD | LATER worst week |
 |---|---|---|---|---|---|---|
-| pick on EARLIER only | IRL_N9_12_100, IRL_A2_25_150, IRL_A6_20_100, IRX_NP02, IRL_NP_10_200, IRX_LO02, IRL_N6_20_150, IRX_AS07 | $337,724 | -$14,432 | $189,809 | -$22,643 | -$19,843 |
-| pick on ALL months | IRL_N9_15_120, IRL_A2_10_150, IRX_AS07, IRL_N6_20_150, IRL_NP_10_200, IRX_NP02, IRX_LO02, IRL_A6_12_120 | $315,884 | -$17,007 | $179,937 | -$17,642 | -$12,983 |
+| pick on EARLIER only | IRL_N9_12_100, IRX_F019, IRX_F001, IRL_A6_20_200, IRL_N6_25_150, IRX_AS07, IRL_A2_15_120, IRX_LO02, IRL_NP_25_100, IRX_F031 | $1,027,751 | -$13,827 | $334,331 | -$46,966 | -$28,582 |
+| pick on ALL months | IRX_F019, IRX_F001, IRL_N9_20_100, IRX_NP02, IRL_A2_10_150, IRL_NP_20_150, IRX_LO02, IRL_N6_25_200, IRX_F030, IRX_F028 | $1,187,347 | -$21,790 | $405,135 | -$21,944 | -$20,374 |
 
-**whole pool** (overlap of the two tens: 5 books)
+**whole pool** (overlap of the two tens: 4 books)
 
 | pick | books | EARLIER net | EARLIER weekly DD | LATER net | LATER weekly DD | LATER worst week |
 |---|---|---|---|---|---|---|
 | pick on EARLIER only | IRL_N9_12_100, IRN_AS008, IRL_A2_25_150, IRN_AS040, IRN_NP016, IRX_NP02, IRN_AS031, IRL_N6_10_100, IRN_AS041, IRX_AS07 | $380,076 | -$8,426 | $303,121 | -$31,109 | -$11,834 |
-| pick on ALL months | IRN_AS008, IRL_N9_15_120, IRL_NP_10_200, IRN_AS040, IRN_NP016, IRL_A6_15_100, IRN_NY009, IRN_AS031, IRN_NP003, IRX_NP02 | $410,012 | -$10,015 | $328,101 | -$10,929 | -$8,284 |
+| pick on ALL months | IRN_AS008, IRL_N9_15_120, IRL_NP_10_200, IRN_AS040, IRN_NP016, IRX_F001, IRX_AS07, IRL_A6_15_200, IRN_NY009, IRN_AS028 | $638,210 | -$15,974 | $300,066 | -$12,819 | -$11,557 |
 
-## 4. Candidates (all 112 eligible, EARLIER / LATER net at 2 lots)
+## 4. Candidates (all 118 eligible, EARLIER / LATER net at 2 lots)
 
 | set | session | bar | trigger | T/S | trades | EARLIER | LATER | run-merged confirmed |
 |---|---|---|---|---|---|---|---|---|
+| IRX_F019 | NY AM | dlt | dlt_70 | 20/60 | 8679 | $424,838 | $110,030 | yes |
+| IRX_F001 | NY AM | vsess | vsess_30 | 25/90 | 2353 | $263,178 | $31,465 | yes |
+| IRX_F028 | NY AM | dib | dib_70000 | 25/90 | 1612 | $152,647 | $80,368 | yes |
+| IRX_F024 | NY AM | vsess | vsess_80 | 25/90 | 1368 | $128,071 | $50,152 | yes |
 | IRL_N9_20_100 | NY AM | med_dltor | trig_bands_keltner | 20/100 | 562 | $112,405 | $32,655 | yes |
 | IRL_N9_20_120 | NY AM | med_dltor | trig_bands_keltner | 20/120 | 561 | $110,845 | $30,105 | yes |
 | IRL_N9_20_200 | NY AM | med_dltor | trig_bands_keltner | 20/200 | 558 | $102,005 | $31,169 | yes |
@@ -109,6 +117,7 @@ Pairs with a 4-pt twin: 8. Net at T / net at 4 pt: median 2.6x. Dollar weekly DD
 | IRL_A6_20_200 | Asia | IRX_AS11 T20 S | ? | 20/200 | 757 | $73,502 | $43,915 | yes |
 | IRL_N9_15_150 | NY AM | med_dltor | trig_bands_keltner | 15/150 | 574 | $82,892 | $31,767 | yes |
 | IRL_A6_20_100 | Asia | IRX_AS11 T20 S | ? | 20/100 | 777 | $57,394 | $54,654 | yes |
+| IRX_F030 | Asia | vsess | vsess_30 | 12/60 | 2517 | $87,333 | $24,688 | yes |
 | IRN_AS031 | Asia | cusum | trig_levels_opens | 15/120 | 723 | $37,600 | $68,316 | no |
 | IRL_A6_20_150 | Asia | IRX_AS11 T20 S | ? | 20/150 | 762 | $59,228 | $46,131 | yes |
 | IRN_AS019 | Asia | cusum | trig_levels_opens | 15/120 | 722 | $37,015 | $68,316 | no |
@@ -170,6 +179,7 @@ Pairs with a 4-pt twin: 8. Net at T / net at 4 pt: median 2.6x. Dollar weekly DD
 | IRN_AS036 | Asia | tsf | trig_bands_atrchan | 12/150 | 310 | $13,262 | $31,457 | no |
 | IRL_N6_20_100 | NY AM | dol | trig_bands_atrchan | 20/100 | 312 | $31,510 | $13,070 | yes |
 | IRL_A2_25_150 | Asia | IRX_AS02 T25 S | ? | 25/150 | 389 | $35,585 | $8,465 | yes |
+| IRX_F031 | Asia | vsess | vsess_30 | 25/150 | 389 | $35,585 | $8,465 | yes |
 | IRL_N6_10_150 | NY AM | dol | trig_bands_atrchan | 10/150 | 325 | $25,463 | $18,386 | yes |
 | IRL_N6_12_150 | NY AM | dol | trig_bands_atrchan | 12/150 | 316 | $24,321 | $19,070 | yes |
 | IRN_NP016 | NY PM | nbtop_NYPM | drb_2000 | 10/150 | 544 | $27,645 | $15,574 | no |
