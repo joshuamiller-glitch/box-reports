@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-29 08:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-29 08:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-29 08:00Z | AUTO-FILL step run: dispatcher alive pid 1135654/1135656
+LATEST CORES.md LINE: 2026-11-29 08:15Z | AUTO-FILL step run: dispatcher alive pid 1299355/1299357
 
 ## UTC TIME WRITTEN
-2026-11-29 08:00Z
+2026-11-29 08:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-29 08:00Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 32.4 GB; live reservations 8 (8 GB); workers 25, of which TP-adopted 12 (RSS 17.5 GB) vs others 13 (RSS 15.5 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 67.74, 68.59, 73.31
-  by tag: NYR quota 12 running 12 hungry False RSS 17.5 GB PSS 14.5 GB; REST quota 0 running 13 hungry False RSS 15.5 GB PSS 13.8 GB
+Server 1 (this box): MemAvail 42.5 GB; live reservations 6 (6 GB); workers 22, of which TP-adopted 10 (RSS 15.2 GB) vs others 12 (RSS 13.3 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 75.53, 74.45, 73.42
+  by tag: NYR quota 12 running 10 hungry True RSS 15.2 GB PSS 12.7 GB; REST quota 0 running 12 hungry False RSS 13.3 GB PSS 12.1 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_L8a534910_ALNCT63p (x8);TL3_NYE_L8a534910_ALNCT56p (x8);TL3_NYE_L8a534910_ALNCT49p (x2);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 57.55, 57.35, 57.33|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
+  top running jobs: TL3_NYE_L8a534910_ALNCT105p (x7);TL3_NYE_L8a534910_ALNCT98p (x6);TL3_NYE_L8a534910_ALNCT7m (x6);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 50.67, 54.27, 55.34|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
