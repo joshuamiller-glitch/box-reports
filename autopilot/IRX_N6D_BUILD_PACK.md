@@ -1,4 +1,6 @@
-# IRX_N6D_BUILD_PACK (W-PLAN-AS, LEAD decision 1, 29 Nov 2026; research only). Second run-merged NY AM "with" breakout lead: D8 dollar bars dol_350 + atrchan break_ema_native {clk 5, k 2.0}, 4 / 150, 2 lots
+# IRX_N6D_BUILD_PACK (W-PLAN-AS, LEAD decision 1 + relay 1447Z item 1, 29 Nov 2026; research only). Second run-merged NY AM "with" breakout lead: D8 dollar bars dol_350 + atrchan break_ema_native {clk 5, k 2.0}, 4 / 150, 2 lots
+
+**EXACT SET AND FEE BASIS (confirmed): the exact-engine set of variant D is `TL3_DX_NY_IRX_N6G2_A` (events file `ev/IRX_N6G2.parquet`, 370 events -> 346 trades); IRJ's inference is correct. EVERY dollar figure in this pack is on the ENGINE FEE basis: `net_fee` = gross minus $2.36 per 2-lot trade. The tick tape charges $4.84 per lot = $9.68 per 2-lot trade, which is $7.32 per trade more: the 346-trade net of 43,888 becomes 41,356 on that basis (43,888 - 346 x 7.32); EARLIER 32,722 -> 30,804; FORWARD 11,167 -> 10,552; the DD figures move by the same per-trade amount (a few hundred dollars). All numbers are EXACT-ENGINE, IN-SAMPLE for the search, FORWARD = 2025-10..2026-10.**
 
 **ANSWER FIRST. LABEL: LEAD, EXACT ENGINE ONLY (no tick-tape, no fill-sensitivity check), 12 bar x band variants tried on the full history. The pick check says the variant I reported yesterday (dol_500 clk 10 k 2.0, "C") would NOT have been the pick: using EARLIER months only (2023-04..2025-09), the best income / DD among the 12 variants with >= 100 trades and <= 1 full stop per 100 is dol_350, clk 5, k 2.0 ("D"), and it holds forward. This pack is for D; C is its neighbour (rank 2 on EARLIER, 99 trades, fails the 100-trade floor by one).**
 - Exact engine, alone, 2 lots, run-merged D8 bars, 42 months, hold to the bell, weekly DD: **346 trades, net +43,888, weekly max DD -3,736, 0 full stops, worst trade -2,912 (a bell exit), win 98.0%, 38 of 42 months positive.**
@@ -110,3 +112,53 @@ Exit mix: 339 Target, 7 UWTime (bell losers, -1.3k to -2.9k), 0 Stop. By year: 2
 1. A LEAD, ahead of W4 and C: it passes the earlier-pick / forward-read split with the most trades (346), 0 full stops and the best income / DD of the 12 variants; it is NOT a proven edge (12 variants on one history, exact engine only, 0 observed full stops with an upper bound of 0.9 per 100).
 2. If the relay builds it in shadow: the bar row is the D8 dollar row (all six segments, thresholds from `stats_day`), not the NY09 row, and not the W4 row; it needs the Monday THR and S above, L = 13, and the seed.
 3. The next validation, if wanted: a tick-tape / second-engine score and a fill-sensitivity check on its 346 entries (the one thing that could break it, as it did W4 and NY09's stop count).
+
+## 8. PLATEAU of the neighbours (relay 1447Z): 4 bar sizes x 3 clk x 3 k = 36 cells, EXACT ENGINE, same basis (2 lots, 4 / 150, hold to the bell, engine fee, weekly DD)
+All 36 bars were rebuilt by me on run-merged prints with the same D8 dollar rule and scale (`ir_rm_build_dol.py`); my dol_350 / dol_500 rows agree with the store's `_CANC` bars on 99.6% of bars, and **D on my rebuild (dol_350 clk 5 k 2.0): 346 trades, +43,893, DD -3,736, 0 stops, vs the store version +43,888: a check that the bar edges do not matter at this level**. k = 2.5 is outside the trigger's stored grid; it was run with the same formula. Entry per cell: trades / net $ / weekly max DD $ / full stops.
+| dollar bar (x 300,000 x S) | clk | k | EARLIER | FORWARD | ALL | positive in both windows |
+|---|---|---|---|---|---|---|
+| dol_250 | 5 | 1.5 | 1654 / +74387 / -15725 / 15 | 630 / +58263 / -5104 / 5 | 2284 / +132650 / -15725 / 20 | yes |
+| dol_250 | 5 | 2.0 | 263 / +10169 / -16217 / 2 | 103 / +2582 / -5815 / 1 | 366 / +12751 / -16217 / 3 | yes |
+| dol_250 | 5 | 2.5 | 45 / +2149 / -4802 / 0 | 10 / -704 / -2122 / 0 | 55 / +1445 / -4802 / 0 | NO |
+| dol_250 | 10 | 1.5 | 684 / +54766 / -9855 / 4 | 271 / +25855 / -4809 / 2 | 955 / +80621 / -9855 / 6 | yes |
+| dol_250 | 10 | 2.0 | 63 / +8836 / -742 / 0 | 13 / +2049 / 0 / 0 | 76 / +10886 / -742 / 0 | yes |
+| dol_250 | 10 | 2.5 | 4 / +631 / 0 / 0 | 0 / +0 / 0 / 0 | 4 / +631 / 0 / 0 | NO |
+| dol_250 | 20 | 1.5 | 371 / +26224 / -10304 / 1 | 144 / -2680 / -8834 / 3 | 515 / +23545 / -10304 / 4 | NO |
+| dol_250 | 20 | 2.0 | 16 / +2507 / 0 / 0 | 7 / +1103 / 0 / 0 | 23 / +3611 / 0 / 0 | yes |
+| dol_250 | 20 | 2.5 | 0 / +0 / 0 / 0 | 1 / +163 / 0 / 0 | 1 / +163 / 0 / 0 | NO |
+| dol_350 | 5 | 1.5 | 1406 / +52387 / -22743 / 11 | 560 / +1383 / -29674 / 10 | 1966 / +53770 / -29674 / 21 | yes |
+| dol_350 | 5 | 2.0 | 262 / +32722 / -3736 / 0 | 84 / +11172 / -1862 / 0 | 346 / +43893 / -3736 / 0 | yes |
+| dol_350 | 5 | 2.5 | 47 / +3594 / -2229 / 0 | 14 / +2212 / 0 / 0 | 61 / +5806 / -2229 / 0 | yes |
+| dol_350 | 10 | 1.5 | 679 / +34558 / -21848 / 6 | 223 / +1634 / -11501 / 4 | 902 / +36191 / -21848 / 10 | yes |
+| dol_350 | 10 | 2.0 | 62 / +6614 / -1729 / 0 | 22 / +3468 / 0 / 0 | 84 / +10082 / -1729 / 0 | yes |
+| dol_350 | 10 | 2.5 | 7 / +1103 / 0 / 0 | 1 / +153 / 0 / 0 | 8 / +1256 / 0 / 0 | yes |
+| dol_350 | 20 | 1.5 | 333 / +14334 / -6908 / 3 | 145 / +15843 / -5587 / 1 | 478 / +30177 / -6908 / 4 | yes |
+| dol_350 | 20 | 2.0 | 11 / +1724 / 0 / 0 | 7 / +1108 / 0 / 0 | 18 / +2833 / 0 / 0 | yes |
+| dol_350 | 20 | 2.5 | 0 / +0 / 0 / 0 | 1 / +158 / 0 / 0 | 1 / +158 / 0 / 0 | NO |
+| dol_500 | 5 | 1.5 | 1921 / +94096 / -21843 / 15 | 732 / -348 / -27098 / 12 | 2653 / +93749 / -27098 / 27 | NO |
+| dol_500 | 5 | 2.0 | 485 / +21855 / -12408 / 5 | 184 / -8209 / -10850 / 4 | 669 / +13646 / -12408 / 9 | NO |
+| dol_500 | 5 | 2.5 | 147 / +4908 / -12772 / 2 | 47 / -5641 / -11464 / 2 | 194 / -733 / -12896 / 4 | NO |
+| dol_500 | 10 | 1.5 | 717 / +18163 / -21045 / 9 | 277 / -2989 / -16680 / 5 | 994 / +15174 / -22522 / 14 | NO |
+| dol_500 | 10 | 2.0 | 99 / +13086 / -1822 / 0 | 32 / +5044 / 0 / 0 | 131 / +18131 / -1822 / 0 | yes |
+| dol_500 | 10 | 2.5 | 8 / +1261 / 0 / 0 | 2 / +315 / 0 / 0 | 10 / +1576 / 0 / 0 | yes |
+| dol_500 | 20 | 1.5 | 341 / +10825 / -10659 / 5 | 143 / +5678 / -7281 / 2 | 484 / +16503 / -10659 / 7 | yes |
+| dol_500 | 20 | 2.0 | 19 / -4120 / -5997 / 0 | 8 / +1251 / 0 / 0 | 27 / -2869 / -5997 / 0 | NO |
+| dol_500 | 20 | 2.5 | 1 / +158 / 0 / 0 | 1 / +158 / 0 / 0 | 2 / +315 / 0 / 0 | yes |
+| dol_700 | 5 | 1.5 | 1962 / +84230 / -15269 / 13 | 773 / -7624 / -26488 / 14 | 2735 / +76605 / -26488 / 27 | NO |
+| dol_700 | 5 | 2.0 | 648 / +8831 / -21069 / 6 | 229 / +5330 / -14182 / 3 | 877 / +14160 / -21069 / 9 | yes |
+| dol_700 | 5 | 2.5 | 249 / +4267 / -10832 / 1 | 85 / +4174 / -3842 / 0 | 334 / +8442 / -10832 / 1 | yes |
+| dol_700 | 10 | 1.5 | 717 / +56528 / -12236 / 2 | 293 / +12489 / -16208 / 4 | 1010 / +69016 / -16208 / 6 | yes |
+| dol_700 | 10 | 2.0 | 118 / +3042 / -11079 / 2 | 33 / +2287 / -1704 / 0 | 151 / +5329 / -11079 / 2 | yes |
+| dol_700 | 10 | 2.5 | 24 / +3663 / 0 / 0 | 8 / +306 / -787 / 0 | 32 / +3969 / -787 / 0 | yes |
+| dol_700 | 20 | 1.5 | 320 / +15860 / -7631 / 3 | 127 / +4680 / -6607 / 1 | 447 / +20540 / -7631 / 4 | yes |
+| dol_700 | 20 | 2.0 | 20 / +3143 / 0 / 0 | 13 / +2039 / 0 / 0 | 33 / +5182 / 0 / 0 | yes |
+| dol_700 | 20 | 2.5 | 1 / +158 / 0 / 0 | 1 / +153 / 0 / 0 | 2 / +310 / 0 / 0 | yes |
+
+**Counts:** positive in BOTH windows (net > 0 EARLIER and FORWARD): **25 of 36 cells; 14 of the 20 cells that have at least 100 trades.** The 11 failures: 5 cells with <= 55 trades (dol_250 clk 5 k 2.5, clk 10 k 2.5, clk 20 k 2.5, dol_350 clk 20 k 2.5, dol_500 clk 20 k 2.0 with 27: too few trades to count), and 6 cells with more trades that LOSE FORWARD while winning EARLIER: dol_500 clk 5 (k 1.5 -0.3k, k 2.0 -8.2k, k 2.5 -5.6k), dol_500 clk 10 k 1.5 (-3.0k), dol_250 clk 20 k 1.5 (-2.7k), dol_700 clk 5 k 1.5 (-7.6k): the dollar-bar sizes 500 and 700 at clk 5 and the k 1.5 cells are the weak region.
+**Axis neighbours of D (one step in one direction): dol_250 clk 5 k 2.0 (366 trades, +12.8k, DD -16.2k, 3 stops) positive in both; dol_500 clk 5 k 2.0 (669 trades, +13.6k, FORWARD -8.2k) NOT; clk 10 k 2.0 (84 trades, +10.1k, 0 stops) positive; k 1.5 (1,966 trades, +53.8k but DD -29.7k and 21 stops) positive; k 2.5 (61 trades, +5.8k, 0 stops) positive: 4 of 5 positive in both windows.**
+**Plain reading: an INCOME plateau, not a RISK plateau.** The wide-band breakout family (k 2.0-2.5 on dollar bars with clk 5-10) is positive in both windows in most cells, so the book is not one lucky cell. But D's risk is the best corner: at similar trade counts the neighbours have weekly DD -10.8k to -16.2k and 1-3 full stops (dol_250 clk 5 k 2.0: -16.2k, 3 stops; dol_700 clk 5 k 2.5: 334 trades, -10.8k, 1 stop; dol_700 clk 5 k 2.0: 877 trades, -21.1k, 9 stops) and the other 0-stop cells (dol_500 clk 10 k 2.0, k 2.5 cells) have 10-131 trades. So "0 full stops and -3.7k DD" is a favourable draw inside a family whose typical weekly DD is -10k to -20k: expect the next full stop (-6k at 2 lots) to arrive, and size the book from the family, not from D's DD.
+
+## 9. Same-day stops with NY09 and what the live feed must supply
+- **Same-day stops:** D has no full stops; NY09's 6 stop days (2023-08-04, 2024-07-11, 2024-08-05, 2024-11-21, 2025-10-01, 2026-02-03): D did not trade on 4 of them and traded one winner (+158 and +163) on the other 2 (2024-07-11 on the opposite side, 2024-11-21 on the same side). No same-day stop pair in 42 months; correlation 0.09; both books are active together on 150 of D's 266 trade days.
+- **Does D need anything the live feed does not have?** The trades feed with side (as NY09) is enough: no L2, no quote messages. **The one extra input is the scale S: the dollar bar threshold is 350 x 300,000 x S dollars with S = (median of the previous 20 trading days of daily dollar volume) / 1.69605053025e11, where the daily dollar volume = sum over every print of the Globex trading date (18:00 ET to 18:00 ET) of price in points x $20 x size.** Live it is computed from the same trade prints (running sum per trading day, stored at the day close, median of the last 20 stored values, `1.69605053025e11` is a constant). It needs 20 stored days of history at start: the 20 values for Monday 30 Nov are the store's `stats_day.dol` rows 20261028..20261113 (from the D8 store) and my extract's sums for 20261116..20261127 (4.8312e11, 5.0971e11, 4.9327e11, 5.3584e11, 7.0021e11, 5.6263e11, 4.6546e11, 3.8327e11 (25 Nov, source truncated at 09:40 ET: the true value is higher), 6.375e10 (26 Nov, Thanksgiving), 2.4141e11 (27 Nov, early close)), median 4.5566e11, S = 2.6866. Front outright only is 0.3% below the store (which sums every instrument), a 0.3% threshold difference: it moves a few bar closes, not the logic (my own 0.3% shortfall already gave 99.6% bar agreement on the extract test).
+- Timing: S for a trading date is fixed for all its sessions, including the Sunday-evening Asia session (trading date 20261130).
