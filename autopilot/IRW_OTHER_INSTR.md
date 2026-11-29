@@ -1,7 +1,21 @@
-# IRW_OTHER_INSTR: non-NQ trigger books, finalists re-run exact (IRW_ agent, 29 Nov 06:00Z)
+# IRW_OTHER_INSTR: non-NQ trigger books, finalists re-run exact (IRW_ agent, 29 Nov 06:14Z)
 
 Research only. Source = IR4T trigger run (NQ books' trigger families on each instrument's own bars, 18 months 2025-05..2026-10, 62 trigger sets x 12 bar configs x with/fade x 9 brackets x 3 entry orders, 150 ms delay, trade-through fills, 30-min time exit). Finalists = top 10 qualifiers (net > 0, both halves > 0, last 6 months > 0, >= 55% months positive, >= 100 fills) by income / max DD, duplicates removed. Re-run exactly: max DD is the trade-level equity drawdown (IR4T lists were already exact; the re-run net matches the IR4T net to the cent). **Luck test = date-shift**: the same signals (same direction, bracket, entry order) moved by -10..-1, +1..+10 calendar days inside the same tape month, same session; p = (1 + shifted placements with net >= the unshifted pseudo-placement) / 21 (floor 0.048). **Half-lot cut**: half the position is sold at market (150 ms delay) once price is H ticks against the fill, the other half keeps the bracket; H = 3 / 5 / 8 NQ-point equivalents scaled by the instrument's 5-min range (ticks shown); per-lot fee unchanged. T/S are in ticks of the instrument. Slippage is its own column (entry + exit legs, $).
 
+## ES
+
+| bars | trigger | ver | T/S ticks | entry | fills | full stops /100 | income BEFORE slip $ | slippage $ | fees $ | income AFTER $ | exact max DD $ | after / DD | A $ | B $ | L6M $ | date-shift p | corr daily build | corr daily NQ IR sleeve | P&L on build worst 20 days $ (neg days of 20) | half-cut 3 / 5 / 8: after / DD (cuts of fills at 5) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| rg4 | structure_level/on_reject#2 | with | 11/111 | stplim2 | 141 | 0.71 | 9,212 | 212 | 682 | 8,318 | 1,687 | 4.9 | 3,456 | 4,862 | 4,275 | 0.05 | 0.00 | -0.06 | 208 (2) | 3.5 / 4.1 / 5.0 (101 of 141) |
+| vol382 | structure_level/pd_reject#2 | fade | 11/111 | lim0 | 160 | 0.00 | 8,112 | 300 | 774 | 7,038 | 1,532 | 4.6 | 2,606 | 4,433 | 2,294 | 0.05 | 0.05 | -0.01 | 539 (2) | 1.9 / 2.6 / 2.9 (125 of 160) |
+| cr7 | structure_level/on_reject#1 | with | 11/67 | stplim2 | 186 | 3.76 | 7,538 | 112 | 900 | 6,525 | 1,768 | 3.7 | 2,612 | 3,913 | 1,336 | 0.05 | 0.00 | 0.02 | 1,459 (0) | 2.4 / 2.7 / 1.9 (137 of 186) |
+| cr7 | structure_level/on_reject#1 | with | 11/67 | stpmkt | 187 | 3.74 | 7,812 | 300 | 905 | 6,607 | 1,818 | 3.6 | 2,745 | 3,863 | 1,286 | 0.05 | 0.00 | 0.02 | 1,459 (0) | 2.4 / 2.7 / 2.0 (138 of 187) |
+| dol393540234 | structure_level/pd_reject#2 | fade | 11/111 | stpmkt | 154 | 1.30 | 6,412 | 312 | 745 | 5,355 | 1,517 | 3.5 | 1,842 | 3,513 | 973 | 0.05 | -0.06 | -0.03 | 1,459 (0) | 1.2 / 1.6 / 2.5 (117 of 154) |
+| vol382 | structure_level/pd_reject#2 | fade | 4/111 | stpmkt | 123 | 0.00 | 2,688 | 175 | 595 | 1,917 | 569 | 3.4 | 1,302 | 615 | 517 | 0.05 | 0.06 | 0.12 | 56 (1) | -0.5 / -0.4 / 0.2 (79 of 123) |
+| rg4 | structure_level/on_reject#2 | with | 7/111 | stplim2 | 143 | 0.00 | 5,725 | 225 | 692 | 4,808 | 1,465 | 3.3 | 788 | 4,020 | 2,563 | 0.05 | 0.07 | 0.01 | 296 (1) | 1.7 / 2.0 / 2.9 (89 of 143) |
+| cr7 | structure_level/on_reject#1 | with | 7/67 | stpmkt | 189 | 2.12 | 5,750 | 262 | 915 | 4,573 | 1,446 | 3.2 | 1,377 | 3,195 | 931 | 0.05 | -0.00 | 0.05 | 909 (0) | 1.4 / 1.4 / 1.1 (127 of 189) |
+| cr7 | structure_level/on_reject#1 | with | 7/67 | stplim2 | 188 | 2.13 | 5,525 | 75 | 910 | 4,540 | 1,446 | 3.1 | 1,295 | 3,245 | 981 | 0.05 | -0.00 | 0.06 | 909 (0) | 1.3 / 1.2 / 1.0 (126 of 188) |
+| dol393540234 | structure_level/pd_reject#2 | fade | 11/33 | stplim2 | 154 | 11.04 | 6,325 | 250 | 745 | 5,330 | 1,892 | 2.8 | 1,229 | 4,100 | 1,223 | 0.05 | -0.10 | -0.03 | 909 (1) | 0.9 / 1.3 / 1.7 (117 of 154) |
 ## RTY
 
 | bars | trigger | ver | T/S ticks | entry | fills | full stops /100 | income BEFORE slip $ | slippage $ | fees $ | income AFTER $ | exact max DD $ | after / DD | A $ | B $ | L6M $ | date-shift p | corr daily build | corr daily NQ IR sleeve | P&L on build worst 20 days $ (neg days of 20) | half-cut 3 / 5 / 8: after / DD (cuts of fills at 5) |
