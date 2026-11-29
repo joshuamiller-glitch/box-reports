@@ -86,3 +86,14 @@ Previous line: First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G0
 | TL3_DX_NP_IRX_Y09_A round 3 | REJECTED-CAUSAL: $106,620, weekly DD $42,006; to 2025-06 $112,515, from 2025-07 $-5,895, from 2025-10 $-7,347 |
 | TL3_DX_NY_IRX_Y11_A round 3 | REJECTED-CAUSAL: $45,610, weekly DD $23,319; to 2025-06 $46,562, from 2025-07 $-952, from 2025-10 $-11,667 |
 | TL3_DX_NP_IRX_Y15_A round 3 | REJECTED-CAUSAL: $70,359, weekly DD $26,981; to 2025-06 $62,370, from 2025-07 $7,989, from 2025-10 $-5,130 |
+| TL3_DX_LO_IRX_Y16_A round 3 | REJECTED-CAUSAL: $5,162, weekly DD $19,925; to 2025-06 $20,976, from 2025-07 $-15,815, from 2025-10 $-14,615 |
+| TL3_DX_LO_IRX_Y17_A round 3 | REJECTED-CAUSAL: $7,107, weekly DD $19,061; to 2025-06 $21,401, from 2025-07 $-14,295, from 2025-10 $-13,890 |
+| TL3_DX_NP_IRX_Y18_A round 3 | REJECTED-CAUSAL: $6,498, weekly DD $28,431; to 2025-06 $24,399, from 2025-07 $-17,901, from 2025-10 $-20,260 |
+| TL3_DX_NP_IRX_Y19_A round 3 | REJECTED-CAUSAL: $-6,893, weekly DD $31,116; to 2025-06 $13,928, from 2025-07 $-20,821, from 2025-10 $-22,731 |
+- ACCEPT-CAUSAL TL3_DX_AS_IRX_Y20_A : round 3 ev_21 with 10 pt ATR3 x 4.0 | CAUSAL EXACT 592 trades $29,793, weekly DD $7,220, 92 stops; to 2025-06 $16,374, from 2025-07 $13,419, from 2025-10 $12,704
+- ACCEPT-CAUSAL TL3_DX_AS_IRX_Y21_A : round 3 ev_21 with 10 pt ATR3 x 4.5 | CAUSAL EXACT 592 trades $40,948, weekly DD $7,423, 73 stops; to 2025-06 $23,729, from 2025-07 $17,219, from 2025-10 $15,619
+| TL3_DX_AS_IRX_Y22_A round 3 | REJECTED-CAUSAL: $15,019, weekly DD $19,238; to 2025-06 $-1,496, from 2025-07 $16,516, from 2025-10 $11,475 |
+- ACCEPT-CAUSAL TL3_DX_AS_IRX_Y23_A : round 3 ev_20 with 8 pt ATR3 x 4.5 | CAUSAL EXACT 799 trades $15,209, weekly DD $14,208, 114 stops; to 2025-06 $904, from 2025-07 $14,306, from 2025-10 $10,380
+| TL3_DX_AS_IRX_Y24_A round 3 | REJECTED-CAUSAL: $-16,119, weekly DD $37,009; to 2025-06 $17,573, from 2025-07 $-33,692, from 2025-10 $-33,683 |
+| TL3_DX_AS_IRX_Y25_A round 3 | REJECTED-CAUSAL: $-18,956, weekly DD $39,966; to 2025-06 $18,390, from 2025-07 $-37,347, from 2025-10 $-36,168 |
+| TL3_DX_NY_IRX_Y26_A round 3 | REJECTED-CAUSAL: $-5,248, weekly DD $20,848; to 2025-06 $4,285, from 2025-07 $-9,533, from 2025-10 $-16,533 |
