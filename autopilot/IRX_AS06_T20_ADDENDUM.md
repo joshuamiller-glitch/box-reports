@@ -2,6 +2,8 @@
 
 **Everything about the bar row, the exact ADX recipe, the continuous-vs-monthly rule, entry timing, vectors, warm-up and feed needs is in IRX_AS06_VECTORS.md and IRX_ASIA_WARMUP_RULE.md: only the bracket changes (target 20 pt, stop 120 pt, hold to the 02:00 ET bell).** Set name for IRJ: **TL3_DX_AS_IRL_A6_20_120_A** (the ladder set built from the CONTINUOUS events IRX_AS11; IRJ ladder IRL_A6). Labels: **EXACT-ENGINE** (2 lots, bare alone, 42 months, engine fee $2.36 per 2-lot trade, weekly DD on entry day; Nov 2025 absent). EARLIER = to 2025-09 for the pick-earlier test, LATER = after.
 
+**Row the relay already has:** dlt_200 four-session row YES (IRX_AS06); only the bracket changes.
+
 ## Result (EXACT-ENGINE, 2 lots)
 - 770 trades, net $119,213 ($2,908 per month), weekly max DD $13,508, worst week $10,169, worst day $8,567, **36 full stops (4.68 per 100)**, **137 bell-exit losses (-$155,443)**, largest loss -$4,817, 64% positive weeks. Exit mix: 2 RollFlat +0.2k, 36 Stop -170.4k, 541 Target +431.5k, 191 UWTime -142.1k.
 - To 2025-06: 408 trades $62,772, weekly DD $9,093, 10 stops; from 2025-07: 362 trades $56,441, weekly DD $13,508, 26 stops. To 2025-09: $62,640 (DD $9,461); from 2025-10: $56,572 (DD $13,508).

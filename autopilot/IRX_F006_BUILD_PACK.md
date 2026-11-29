@@ -2,6 +2,8 @@
 
 Set name for IRJ: **TL3_DX_AS_IRX_F006_A**. Labels: **EXACT-ENGINE** = class -3 rows (2 lots, book alone and bare, 42 months 2023-04..2026-10, engine fee $2.36 per 2-lot trade, weekly DD on entry day ET + 7 h; Nov 2025 absent from the engine). **QUICK-SIM** = 1-s path re-score on the continuous run-merged row (TICK-TAPE-class estimate). **EARLIER** = months to 2025-06 (or 2025-09 where stated), **LATER / FORWARD** = after.
 
+**Row the relay already has:** lbrk_3_40 six-segment: YES, the relay already has the row (Stack A L7cc56d99); new: the profile-node lines and the retest trigger.
+
 ## ANSWER FIRST
 - **What it is:** the `lbrk_3_40` three-line-break bars on a volatility-scaled box (six-segment D8 run-merged row, the relay already has this row) with a profile_nodes trigger, WITH the signal, trading only the ASIA (18:00-02:00 ET) session. Market entry at the signal second, fill +1.0 s, target 25 pt, stop 120 pt, hold to the bell.
 - **EXACT-ENGINE, 2 lots, 42 months:** 500 trades, net $127,730 ($3,115 per month over the 41 months with data), weekly max DD $10,437, worst week $10,437, worst day $13,439, **19 full stops (3.8 per 100)**, **103 bell-exit losses (-$121,858)**, largest loss -$4,832, 73% positive weeks. Exit mix: 2 RollFlat -1.6k, 19 Stop -89.6k, 328 Target +327.2k, 151 UWTime -108.3k.
@@ -31,7 +33,7 @@ NO CHANCE CHARGE AVAILABLE: this cell passes the gates at both cuts only on the 
 Prints (price, size, timestamp; no side needed) for the lbrk_3_40 row ALL DAY in all six segments, the daily price-range scale (20 previous dates), AND the RTH volume profile of each of the last 5 RTH days (1-tick histogram of size, 30-minute brackets) to build the 10 profile lines; ET segment clock; no L2, no other instrument.
 
 ## 1. Bar rule
-**lbrk_3_40** = three-line-break bars on a scaled box (code `th_bars/kernels.py k_lbrk`, spec `D8_BAR_DEFS.md` section 3.9, the relay already has this row for Stack A L7cc56d99): box B = max(2, round(40 x s_rng)) ticks with s_rng = (median over the previous 20 trading dates of the day's price range in ticks, values > 0, at least 5 rows) / r0, r0 = 191.5 (median of the first 60 days); fixed per trading date. State per segment (reset at each of the six segment starts): first print sets lc = print, d = 0. Per print (may emit several lines): d = 0: up line [lc, lc+B] if p >= lc+B, down line if p <= lc-B; d = +1: another up line if p >= lc+B; REVERSAL if p < min(lowest low of the last min(count,3) lines, lc) (strict): down line from lc to (that lowest low - 1 tick); d = -1 mirror (reversal if p > highest high of the last 3 lines and lc: up line to that high + 1 tick). After each line lc = its close, d = its direction. Line o = lc before, c = after; h / l = max / min of o and c (and prints of the line). The unfinished state at a segment end is emitted as part = 1. Sizes for the next date after the stored data: s_rng 3.384, **box = 135 ticks = 33.75 pt** (last 25 dates in the table below; Monday 30 Nov must be recomputed from the 16-27 Nov ranges, not on this box). Verification: 76% of the lines have |c - o| equal to the formula box (the rest are reversal lines).
+**lbrk_3_40** = three-line-break bars on a scaled box (code `th_bars/kernels.py k_lbrk`, spec `D8_BAR_DEFS.md` section 3.9, the relay already has this row for Stack A L7cc56d99): box B = max(2, round(40 x s_rng)) ticks with s_rng = (median over the previous 20 trading dates of the day's price range in ticks, values > 0, at least 5 rows) / r0, r0 = 191.5 (median of the first 60 days); fixed per trading date. State per segment (reset at each of the six segment starts): first print sets lc = print, d = 0. Per print (may emit several lines): d = 0: up line [lc, lc+B] if p >= lc+B, down line if p <= lc-B; d = +1: another up line if p >= lc+B; REVERSAL if p < min(lowest low of the last min(count,3) lines, lc) (strict): down line from lc to (that lowest low - 1 tick); d = -1 mirror (reversal if p > highest high of the last 3 lines and lc: up line to that high + 1 tick). After each line lc = its close, d = its direction. Line o = lc before, c = after; h / l = max / min of o and c (and prints of the line). **There are NO part bars on this row:** `k_lbrk` emits nothing for an unfinished line at a segment end (D8_BAR_DEFS section 0: 'the Renko, line-break, swing and P&F kernels emit nothing for an unfinished brick'); `part` is 0 on all 730 lines of 202611 and on every line of every month, and nothing unfinished enters the 3-bar edge memory or the lines. Sizes for the next date after the stored data: s_rng 3.384, **box = 135 ticks = 33.75 pt** (last 25 dates in the table below; Monday 30 Nov must be recomputed from the 16-27 Nov ranges, not on this box). Verification: 76% of the lines have |c - o| equal to the formula box (the rest are reversal lines).
 
 ```
 td,rng,s_rng,box_ticks,box_pts
@@ -90,47 +92,6 @@ trading_date,PRF1_HVN1,PRF1_HVN2,PRF1_LVN1,PRF1_LVN2,PRF1_SPH,PRF1_SPL,PRF5_HVN1
 20261111,27971.0,27952.75,28069.25,28003.0,27688.5,27481.25,27160.75,27167.75,28226.5,29398.75
 20261112,27803.25,27791.0,27625.75,27699.0,28090.0,28017.0,27160.75,27167.75,27480.0,27427.25
 20261113,28526.25,28564.5,28424.5,28413.25,28256.25,28199.0,27160.75,27167.75,27480.0,27427.25
-``` threshold per segment and trading date = max(median of the previous 20 same-segment session volumes / 30, 1) contracts (volume = sum of print sizes in the segment; at least 5 rows else the latest median); a bar closes at the first print at which the bar's cumulative size >= threshold (closing print stays in the bar; close = its price; t_close = its timestamp); cumulative restarts at each segment start; the unfinished segment-end bar is emitted as part = 1 and kept in all indicators; all six segments in one time-ordered series; trading date = ET + 6 h. Thresholds from the stored data (medians of the 20 sessions to 13 Nov; Monday 30 Nov must be recomputed by the build from its own 16-27 Nov volumes, not on this box):
-
-```
-session  n_used  median_prev20_volume  threshold_contracts_per_bar
-   Asia      20                 84698                       2823.3
- London      20                 69706                       2323.6
-    Pre      20                 26313                        877.1
-   NYAM      20                289154                       9638.5
-   NYPM      20                212354                       7078.5
-  Close      20                 22160                        738.7
-```
-Asia session volumes and thresholds, last 25 dates:
-
-```
-td,vol,thr_prev20_over30
-20261006,41519,1671.3
-20261007,41464,1634.5
-20261008,48533,1597.1
-20261009,56511,1619.9
-20261012,61613,1619.9
-20261013,85212,1634.5
-20261014,57292,1677.3
-20261015,111514,1737.6
-20261016,65325,1818.8
-20261019,76729,1876.8
-20261020,77936,1896.7
-20261021,86630,1896.7
-20261022,88843,1950.1
-20261023,88022,2022.1
-20261026,86113,2076.6
-20261027,66450,2076.6
-20261028,54773,2138.5
-20261029,104646,2138.5
-20261030,117552,2196.2
-20261106,131618,2386.3
-20261109,109651,2577.8
-20261110,64484,2719.1
-20261111,75835,2719.1
-20261112,84184,2719.1
-20261113,79803,2823.3
-```
 
 ## 2. Trigger rule
 **`levels_profile_nodes` `retest`, M 3, tol 0.5** (code `th_grid/triggers_d/lv_profile_nodes.py`, `lv_base.py`, `fd_common.level_events`, line construction `fd_profile.py`). PLAIN variant: unit u = 5.0 points (constant), tol x u = 2.5 pt, k = 0. Bars: o/h/l/c in POINTS (ticks / 4) of EVERY line of the row, one continuous series.
@@ -139,7 +100,7 @@ td,vol,thr_prev20_over30
 - Smooth the histogram: Gaussian kernel exp(-0.5 x (j/8)^2), j = -24..24, normalised to sum 1, convolution 'same'. HVN1 / HVN2 = the two highest smoothed LOCAL PEAKS (sm[i] >= sm[i-1] and sm[i] > sm[i+1], 1 <= i <= len-2) that are MORE THAN 8 bins from POC, ranked by smoothed volume. LVN1 / LVN2 = the two lowest smoothed LOCAL TROUGHS (sm[i] <= sm[i-1] and sm[i] < sm[i+1]) with i from max(VAL_index,1) to min(VAH_index, len-2) exclusive of the upper end, ranked by smoothed volume ascending.
 - Single prints: split the RTH day into 30-minute brackets (09:30 = bracket 0 .. 15:30 = bracket 12); a bin is a single print if it traded in exactly ONE bracket and has volume; the longest run of consecutive single-print bins with length >= 4 gives SPL (bottom bin) and SPH (top bin).
 - Composite: PRF5 lines = the same HVN1, HVN2, LVN1, LVN2 computed on the sum of the histograms of the last 5 RTH days (the day and the 4 before; from the 5th day of data). Prices = bin x 0.25. Lines that do not exist on a day (fewer peaks / troughs) are blank and skipped.
-**Event logic per line L (in the order PRF1_HVN1, HVN2, LVN1, LVN2, SPH, SPL, PRF5_HVN1, HVN2, LVN1, LVN2), evaluated at bar j with the line value L known at the DECISION TIME = the closing second of bar j-1** (the minute-grid value at the last minute start <= that second; lines are constant within a label day, so this only matters at the 18:00 roll): up(j) = c(j) > L; dn(j) = c(j) < L; edgeUp(j) = up(j) and not up(j-1) (edgeDn same); ru(j) = edgeUp happened in bars j-3..j-1 (the last M = 3 bars, NOT including j); rd same. LONG(j) = ru and l(j) <= L + 2.5 and c(j) > L and c(j) >= o(j); SHORT(j) = rd and h(j) >= L - 2.5 and c(j) < L and c(j) <= o(j); then take the rising edge of each (LONG(j) and not LONG(j-1)). OR across the 10 lines; a bar with both a long and a short event is dropped; blank lines give no event. Traded WITH (long = BUY). Only Asia bars with part = 0 are traded; part = 1 bars stay in the row.
+**Event logic per line L (in the order PRF1_HVN1, HVN2, LVN1, LVN2, SPH, SPL, PRF5_HVN1, HVN2, LVN1, LVN2), evaluated at bar j with the line value L known at the DECISION TIME = the closing second of bar j-1** (the minute-grid value at the last minute start <= that second; lines are constant within a label day, so this only matters at the 18:00 roll): up(j) = c(j) > L; dn(j) = c(j) < L; edgeUp(j) = up(j) and not up(j-1) (edgeDn same); ru(j) = edgeUp happened in bars j-3..j-1 (the last M = 3 bars, NOT including j); rd same. LONG(j) = ru and l(j) <= L + 2.5 and c(j) > L and c(j) >= o(j); SHORT(j) = rd and h(j) >= L - 2.5 and c(j) < L and c(j) <= o(j); then take the rising edge of each (LONG(j) and not LONG(j-1)). OR across the 10 lines; a bar with both a long and a short event is dropped; blank lines give no event. Traded WITH (long = BUY). Only Asia lines are traded (there are no part lines on this row; the edge memory M = 3 counts lines only).
 
 ## 3. Entry / exit (exact engine)
 Market order at the signal second (whole second of the closing print), filled 1.000 s later by walking the book (1.0 s on all 500 trades); target = fill + 25.00 pt (sell: minus), stop = fill - 120 pt, 2 lots, hold to the 02:00 ET bell (UWTime exit). One position at a time.

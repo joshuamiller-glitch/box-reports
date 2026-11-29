@@ -2,6 +2,8 @@
 
 Set name for IRJ: **TL3_DX_AS_IRX_AS07_A**. Labels: **EXACT-ENGINE** = class -3 rows (2 lots, book alone and bare, 42 months 2023-04..2026-10, engine fee $2.36 per 2-lot trade, weekly DD on entry day ET + 7 h; Nov 2025 absent from the engine). **QUICK-SIM** = 1-s path re-score on the continuous run-merged row (TICK-TAPE-class estimate). **EARLIER** = months to 2025-06 (or 2025-09 where stated), **LATER / FORWARD** = after.
 
+**Row the relay already has:** dib_70000 row: the relay has the dib_6000 code (same kernel k_imb); the T0 constant 70000 x s_n is new; the FIB60 lines are new code.
+
 ## ANSWER FIRST
 - **What it is:** the `dib_70000` dollar-imbalance bars (D8 run-merged six-segment row, as dib_6000 in the relay) with a fib60 trigger, WITH the signal, trading only the ASIA (18:00-02:00 ET) session. Market entry at the signal second, fill +1.0 s, target 15 pt, stop 150 pt, hold to the bell.
 - **EXACT-ENGINE, 2 lots, 42 months:** 440 trades, net $73,827 ($1,801 per month over the 41 months with data), weekly max DD $9,046, worst week $6,017, worst day $6,017, **8 full stops (1.82 per 100)**, **69 bell-exit losses (-$86,298)**, largest loss -$6,017, 76% positive weeks. Exit mix: 8 Stop -47.8k, 340 Target +203.2k, 92 UWTime -81.6k.
@@ -64,47 +66,7 @@ td,merged_prints,s_n,T0_dib_70000
 20261112,479336,1.7017,119120.9
 20261113,548215,1.71,119701.0
 ```
-**This is the most state-dependent bar in the pool (D8_BAR_DEFS): one wrong print shifts every later bar of the segment, so bars must be unit-tested against the vectors below.** threshold per segment and trading date = max(median of the previous 20 same-segment session volumes / 30, 1) contracts (volume = sum of print sizes in the segment; at least 5 rows else the latest median); a bar closes at the first print at which the bar's cumulative size >= threshold (closing print stays in the bar; close = its price; t_close = its timestamp); cumulative restarts at each segment start; the unfinished segment-end bar is emitted as part = 1 and kept in all indicators; all six segments in one time-ordered series; trading date = ET + 6 h. Thresholds from the stored data (medians of the 20 sessions to 13 Nov; Monday 30 Nov must be recomputed by the build from its own 16-27 Nov volumes, not on this box):
-
-```
-session  n_used  median_prev20_volume  threshold_contracts_per_bar
-   Asia      20                 84698                       2823.3
- London      20                 69706                       2323.6
-    Pre      20                 26313                        877.1
-   NYAM      20                289154                       9638.5
-   NYPM      20                212354                       7078.5
-  Close      20                 22160                        738.7
-```
-Asia session volumes and thresholds, last 25 dates:
-
-```
-td,vol,thr_prev20_over30
-20261006,41519,1671.3
-20261007,41464,1634.5
-20261008,48533,1597.1
-20261009,56511,1619.9
-20261012,61613,1619.9
-20261013,85212,1634.5
-20261014,57292,1677.3
-20261015,111514,1737.6
-20261016,65325,1818.8
-20261019,76729,1876.8
-20261020,77936,1896.7
-20261021,86630,1896.7
-20261022,88843,1950.1
-20261023,88022,2022.1
-20261026,86113,2076.6
-20261027,66450,2076.6
-20261028,54773,2138.5
-20261029,104646,2138.5
-20261030,117552,2196.2
-20261106,131618,2386.3
-20261109,109651,2577.8
-20261110,64484,2719.1
-20261111,75835,2719.1
-20261112,84184,2719.1
-20261113,79803,2823.3
-```
+**This is the most state-dependent bar in the pool (D8_BAR_DEFS): one wrong print shifts every later bar of the segment, so bars must be unit-tested against the vectors below.**
 
 ## 2. Trigger rule
 **`levels_fib60` `false_break_native`, M 1, k 0.5** (code `th_grid/triggers_d/lv_fibleg.py`, `lv_base.py`, `fd_common.py`, line construction `fd_levels2.py`; NATIVE variant: unit u = trailing median bar range). Bars: o/h/l/c in POINTS of EVERY bar of the dib_70000 row, one continuous series.

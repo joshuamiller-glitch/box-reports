@@ -2,6 +2,8 @@
 
 Set name for IRJ: **TL3_DX_AS_IRX_F018_A**. Labels: **EXACT-ENGINE** = class -3 rows (2 lots, book alone and bare, 42 months 2023-04..2026-10, engine fee $2.36 per 2-lot trade, weekly DD on entry day ET + 7 h; Nov 2025 absent from the engine). **QUICK-SIM** = 1-s path re-score on the continuous run-merged row (TICK-TAPE-class estimate). **EARLIER** = months to 2025-06 (or 2025-09 where stated), **LATER / FORWARD** = after.
 
+**Row the relay already has:** cdr_160 row: NO (new row; cdr_100 exists for Asia stack Ldcdb0b6e, same kernel, different threshold 160 x s_vol).
+
 ## ANSWER FIRST
 - **What it is:** the `cdr_160` cumulative-delta-range bars (D8 run-merged six-segment row) with a roc trigger, WITH the signal, trading only the ASIA (18:00-02:00 ET) session. Market entry at the signal second, fill +1.0 s, target 25 pt, stop 60 pt, hold to the bell.
 - **EXACT-ENGINE, 2 lots, 42 months:** 457 trades, net $66,521 ($1,622 per month over the 41 months with data), weekly max DD $10,702, worst week $6,690, worst day $3,792, **68 full stops (14.88 per 100)**, **75 bell-exit losses (-$60,692)**, largest loss -$2,472, 61% positive weeks. Exit mix: 68 Stop -160.5k, 277 Target +276.3k, 112 UWTime -49.3k.
@@ -61,47 +63,6 @@ td,vol,thr_vol1100
 20261111,636496,1216.2
 20261112,707730,1216.2
 20261113,803513,1228.8
-``` threshold per segment and trading date = max(median of the previous 20 same-segment session volumes / 30, 1) contracts (volume = sum of print sizes in the segment; at least 5 rows else the latest median); a bar closes at the first print at which the bar's cumulative size >= threshold (closing print stays in the bar; close = its price; t_close = its timestamp); cumulative restarts at each segment start; the unfinished segment-end bar is emitted as part = 1 and kept in all indicators; all six segments in one time-ordered series; trading date = ET + 6 h. Thresholds from the stored data (medians of the 20 sessions to 13 Nov; Monday 30 Nov must be recomputed by the build from its own 16-27 Nov volumes, not on this box):
-
-```
-session  n_used  median_prev20_volume  threshold_contracts_per_bar
-   Asia      20                 84698                       2823.3
- London      20                 69706                       2323.6
-    Pre      20                 26313                        877.1
-   NYAM      20                289154                       9638.5
-   NYPM      20                212354                       7078.5
-  Close      20                 22160                        738.7
-```
-Asia session volumes and thresholds, last 25 dates:
-
-```
-td,vol,thr_prev20_over30
-20261006,41519,1671.3
-20261007,41464,1634.5
-20261008,48533,1597.1
-20261009,56511,1619.9
-20261012,61613,1619.9
-20261013,85212,1634.5
-20261014,57292,1677.3
-20261015,111514,1737.6
-20261016,65325,1818.8
-20261019,76729,1876.8
-20261020,77936,1896.7
-20261021,86630,1896.7
-20261022,88843,1950.1
-20261023,88022,2022.1
-20261026,86113,2076.6
-20261027,66450,2076.6
-20261028,54773,2138.5
-20261029,104646,2138.5
-20261030,117552,2196.2
-20261106,131618,2386.3
-20261109,109651,2577.8
-20261110,64484,2719.1
-20261111,75835,2719.1
-20261112,84184,2719.1
-20261113,79803,2823.3
-```
 
 ## 2. Trigger rule
 **`momentum_roc` `break_native`, len 60, wd 1.5** (code `th_grid/trig_momentum_roc.py`, native variant on an ACTIVITY-family row; constants fixed from the FIRST 2,000 bars of the row, i.e. 2023: they never change).
