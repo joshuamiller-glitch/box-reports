@@ -5667,3 +5667,33 @@ Only ONE rule passes the EARLIER screen: cutat 15 min / -75 pt (EARLIER 25,554 /
 2. **Mildest rule with its cost, tick tape: tstep 15 min / 25% on IRR_NY09**: passes the split, cost -$120 over 42 months (-0.3%) at 1 lot, turns the one tick-tape full stop (-3,005) into -2,255, forward identical to base. It is NOT validated against the exact engine; on the exact engine its effect on the six full stops (-5,957 to -6,012 at 2 lots) is unknown because the exact-engine runaway trades differ.
 3. **trend 0.5 stays an in-sample lead** (it removes the only record-level forward full stop but was not selectable on EARLIER data).
 4. **Exact-engine rows to request from W-PLAN-AS (set TL3_DX_NY_IRR_NY09_A, 2 lots, forward split as in IR_NY09_FORWARD.md; first four are the answer):** (i) tstep [15 min, 25%]; (ii) tstep [10 min, 25%] (the relay value); (iii) cutat [15 min, 0.5 R]; (iv) trend 0.5 entry gate; (v) stop 120 pt; (vi) scr [60 pt, back -15 pt]. Score each on EARLIER and FORWARD months (income, weekly DD, full stops, largest loss); pick on EARLIER, read FORWARD. Until those rows exist the honest line for Josh is: no protection for NY09's full stop is validated; the mildest candidate costs about 0.3% of income on the tick tape.
+
+
+---
+
+# ADDENDUM F (14:50Z Sun 29 Nov): relay order 1447Z item 5 - standing search on the full-stop problem, new families, pick EARLIER / read FORWARD
+
+**Label: TICK TAPE ONLY.** The relay asks for exact-engine pick-earlier / read-later; IRM cannot run the exact engine and the tick tape does not reproduce its full stops (IRR_NY09: 6 exact vs 1 tick tape). What this page is: a pre-screen of new rule families on the tick tape (1 lot, 150 ms, hold to bell; NY06 books on their 60-minute exit), split EARLIER 2023-04..2025-09 / FORWARD 2025-10..2026-10, plus exact definitions so W-PLAN-AS can run the exact rows. Books: IRR_NY09 and IR_NY09 (run-merged and record level), NY06 as IRC_NY06 / IR_NY06 (**the NY06-D events file IRX_N6D is not in the event directory** - the dol_350 books IRC_NY06 / IR_NY06 are the proxy), plus NY05 as a check. Code: code/irm/IRM_fullstop_search.py; data irm/IRM_fullstop_search.csv (20 rules x 6 books). Trade-count check: base rows agree with the IR2 scorer (xcheck2); the new rows are replay only (the scorer has no such keys).
+
+## F1. Families tried (exact definitions)
+- ENTRY, volatility: no entry when the 1-minute-bar ATR of the 30 minutes before the signal exceeds the book's own expanding p90 / p95 of that ATR over its earlier signals (vol_p90 / vol_p95; needs 30 earlier signals).
+- ENTRY, adverse trend: no entry when the trade-direction price move over the last 30 minutes is below -k x ATR x sqrt(30), k = 0.5 / 1.0 / 1.5 (advtrend).
+- ENTRY, stand-down: no entry after one full stop in the same session day (stand_day1) or the same ISO week (stand_week1, week of the ET trading day).
+- STOP side: stop = m x ATR (1-minute ATR of the 30 minutes before the signal), clamped to 60-150 pt, m = 6 / 8 / 10 / 12 (atrstop). Stop moved beyond the adverse-excursion extreme: the recov key (recov10_b2 = 10 pt excursion recovering to within 2 pt, recov30_b7).
+- EXIT side: loss-only pull at the p90 / p95 of the book's winners' time-to-target (exit at market only if under water at that moment, else one more window; loss_only_pull_p90 / p95); time-based stop tightening tstep (15 min, 25%); cutat 15 min / -75 pt; stop 120; trend 0.5 gate.
+- Not available in IRM: "first bar's range" (no own bars on event books; the volatility filter above is the substitute).
+
+## F2. Rules that pass BOTH the EARLIER pick (income >= 97% of base, income/DD not below base, the largest EARLIER loss shortened or fewer full stops) and the FORWARD read (income >= 97% of base, no new full stop, largest loss not deeper) - tick tape
+| book | rule | picked on EARLIER (tick tape) | read on FORWARD (tick tape) |
+|---|---|---|---|
+| IRR_NY09 | tstep15m_25 | EARLIER 21,463 / DD 2,255 / full stops 0 (base 21,583 / 3,005 / 1) | FORWARD 13,980 / DD 0 / full stops 0 (base 13,980 / 0 / 0) |
+| IR_NY09 | atrstop6 | EARLIER 26,244 / DD 1,295 / full stops 2 (base 25,404 / 1,685 / 0) | FORWARD 10,488 / DD 2,215 / full stops 1 (base 9,698 / 3,005 / 1) |
+| IR_NY09 | cut15m_75 | EARLIER 25,554 / DD 1,580 / full stops 0 (base 25,404 / 1,685 / 0) | FORWARD 9,698 / DD 3,005 / full stops 1 (base 9,698 / 3,005 / 1) |
+| IRC_NY05 | cut15m_75 | EARLIER 6,766 / DD 7,023 / full stops 2 (base 5,166 / 7,589 / 3) | FORWARD 13,856 / DD 4,598 / full stops 1 (base 12,511 / 4,598 / 2) |
+| IR_NY05 | cut15m_75 | EARLIER 10,850 / DD 5,269 / full stops 2 (base 10,000 / 5,269 / 3) | FORWARD 15,456 / DD 4,468 / full stops 1 (base 14,061 / 4,468 / 2) |
+
+## F3. Reading
+1. **No new family passes on the main book IRR_NY09 (run-merged NY09).** Volatility filters (p90 / p95) lose 10-30% of income (p95 keeps the earlier full stop, p90 removes it at -18% EARLIER); adverse-trend and stand-down rules do not fire on the stop trade (identical rows); ATR stops collapse the stop into more stopped trades on every book (IRC_NY06 atrstop6: 13 stops EARLIER, income 7,723 -> 1,038; IRC_NY05: 25 stops) and only help IR_NY09 record level (atrstop6: EARLIER +3%, DD -23%, FORWARD +8%, largest loss -3,005 -> -2,215, but 2 earlier stops where base has 0: a lead, fails on every other book); loss-only pulls lose 25-74% of income on IRR_NY09. The only rule passing on IRR_NY09 remains tstep 15 min / 25% (ADDENDUM E).
+2. NY06 (IRC_NY06 / IR_NY06 proxy): nothing passes forward except cutat (IR_NY06 not listed; IRC_NY06 cutat picked EARLIER, fails FORWARD). NY05: cutat passes on both versions.
+3. **None of this is exact-engine evidence.** Mildest rule with cost, unchanged: tstep 15 min / 25% on IRR_NY09 (-$120 over 42 months, tick tape); cutat 15 min / -75 pt is free everywhere it does not hurt but does not touch the NY09 stop trade.
+4. **Exact rows to run (W-PLAN-AS, sets TL3_DX_NY_IRR_NY09_A and the NY06 set; same split, pick on 2023-04..2025-09, read 2025-10..2026-10):** tstep [15 min, 25%]; cutat [15 min, 0.5 R]; stop 120; trend 0.5; atrstop6 (stop = 6 x 1-min ATR(30 min), 60-150 pt) on IR_NY09 / IRR_NY09 only; vol_p90 (entry filter) as the one entry-side row. IRM will read them as soon as they exist and add them to this page.
