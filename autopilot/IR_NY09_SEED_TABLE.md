@@ -137,3 +137,90 @@ Rule: median over the previous 20 NY AM sessions in the table above and before i
 8. **R* / D* used on the run-merged series:** NY AM 25 Nov R* = 142 ticks, D* = 106 contracts; NY AM 27 Nov R* = 142, D* = 106 (section 2: the rule; the other sessions' R* / D* of those days are in the table of section 2). The R* / D* column of the NY AM bars for Monday 30 Nov: **142 / 106** whether the partial 25 Nov is kept or excluded.
 **Reproducibility of this seed:** bars are made with the stored pipeline `th_bars/b2_build` (k_comp, `dltor_B200`, B = 200, bars of all four sessions) on run-merged prints with thresholds from the rule on MERGED counts of the same prints; the state arrays come from `med_dltor_B200` = (high + low) / 2 of the bar, scaled x16. Files: `/mnt/l2/l2vast/_bars_rm_seed/seed_state.json` (all numbers), code `code/th_planas/ir_seed_pipe.py`, `ir_seed_state.py`, `ir_seed_cmp.py`, `ir_seed_page.py`.
 **Source differences, honestly:** for 12-13 Nov the library trades store and the mbp-10 windows give IDENTICAL merged print counts (212,047 / 264,814) and range counts (742 / 931 at R 62) but delta counts differ by 2-5 (206 vs 204 and 235 vs 230 at D 106) because the aggressor-side flags of the two sources differ in a few records; the days 16-27 Nov use the mbp-10 side flags, so their nD counts may differ from a library-style source by about 1-2% (the D* pick is 106 on every day, so no pick changes). The exact rows of IRR_NY09 used the library's own R* / D* table (record-level counts); the rule on merged prints agrees on R* on 100% and D* on 96% of the days Aug-Nov.
+
+## 5. WHY R* = 142 ON 25-30 NOV (answer to the LEAD sanity question; W-PLAN-AS, 29 Nov)
+
+**Short answer: it is the rule working, not a bug, and the picks have been drifting up for two months because NQ activity (prints per NY AM session, run-merged) rose about 4x since mid-September.** The rule chooses the grid value whose 20-session median bar count is closest in log to 200 bars; as sessions get busier, the range needed for 200 bars gets wider: 62 ticks (Sep-mid Oct) -> 77 (21 Oct) -> 94 (11 Nov) -> 116 (20 Nov) -> 142 (25 Nov). My earlier pack ended on 11 Nov (R* 94); the 51-94 range in the pack covers Aug-11 Nov only. The 142s ARE inside the continuous history of picks (same rule, same code: the first 13 seed days 26 Oct-11 Nov match the library history table exactly, R and D, 13 of 13).
+
+- **Window / median that drives it:** the previous 20 NY AM sessions ending 24 Nov (28 Oct .. 24 Nov, `shift(1)`, so 25 Nov itself is not in it). Prints per session in that window: 103k, 204k, 204k, 138k, 145k, 259k, 457k, 237k, 196k, 208k, 160k, 212k, 265k, 250k, 307k, 296k, 300k, 393k, 332k, 290k (median about 243k).
+- **Median bar counts per session at the grid values around the pick (window ending 24 Nov):** R 94 -> 372.5, R 116 -> 245.0, R 142 -> 165.0, R 175 -> 108.5. Distance in log from 200: R 116 = 0.203, R 142 = 0.192. **It is a near-tie between 116 and 142 (the grid is coarse: ~20% steps); 142 wins by 0.011.** So R* flipped from 116 to 142 because the 20-day median bar count at 116 climbed from below to above 200 x e^0.2; the true "ideal" threshold is about 125-130 ticks, between the two grid values. Monday: R 142 gives a median 165 bars/session, the alternative 116 would give 245.
+- **Thin holiday sessions:** they push the median DOWN in count (the partial 25 Nov and the Thanksgiving 26 Nov, 14k prints, have far fewer bars at every R), which at the next day pulls R* to a smaller value, as you expected. In the 20-session window for 26 Nov, 27 Nov and Mon 30 Nov only 1 to 3 of 20 values are holiday-thin, and the median of 20 moves very little: the pick stays 142 (Monday is 142 with or without the partial 25 Nov session; see section 2). The jump 116 -> 142 itself happened on 25 Nov BEFORE any holiday session entered the window (window ends 24 Nov); it comes from the heavy sessions of 16-24 Nov (prints 296k-393k).
+- **Did October picks drift upward?** Yes: 62 (7 Sep-20 Oct, one day 51), 77 (21 Oct-10 Nov), 94 (11-19 Nov), 116 (20-24 Nov), 142 (25 Nov-). D* stayed 106 throughout (D has a flatter grid response; D* = 106 every day since at least mid-August).
+- **Not a bug check:** the pick function is the library `b2_lib.pick` (same one that built the history), the counts are the run-merged counts from the table in section 1 (library-equivalent where both exist, 13/13 days identical picks), and Monday is also 142 if I drop the partial 25 Nov day.
+
+### R* / D* series, last 60 NY AM sessions (bars/session = median bar count at the pick, target about 200)
+| date | R* ticks | D* contracts | median bars at R* | median bars at D* | source |
+|---|---|---|---|---|---|
+| 20260907 | 62 | 106 | 249.5 | 183.5 | library history table |
+| 20260908 | 62 | 106 | 247.0 | 183.5 | library history table |
+| 20260909 | 62 | 106 | 247.0 | 183.5 | library history table |
+| 20260910 | 62 | 106 | 240.0 | 186.0 | library history table |
+| 20260911 | 62 | 106 | 247.0 | 186.0 | library history table |
+| 20260914 | 62 | 106 | 247.0 | 183.5 | library history table |
+| 20260915 | 62 | 106 | 247.0 | 183.5 | library history table |
+| 20260916 | 62 | 106 | 240.0 | 181.0 | library history table |
+| 20260917 | 62 | 106 | 233.5 | 181.0 | library history table |
+| 20260918 | 62 | 106 | 216.0 | 181.0 | library history table |
+| 20260921 | 62 | 106 | 198.0 | 178.5 | library history table |
+| 20260922 | 62 | 106 | 193.0 | 178.5 | library history table |
+| 20260923 | 62 | 106 | 188.0 | 178.5 | library history table |
+| 20260924 | 62 | 106 | 188.0 | 181.0 | library history table |
+| 20260925 | 62 | 106 | 188.0 | 183.5 | library history table |
+| 20260928 | 62 | 106 | 188.0 | 183.5 | library history table |
+| 20260929 | 62 | 106 | 188.0 | 186.0 | library history table |
+| 20260930 | 62 | 106 | 189.5 | 188.0 | library history table |
+| 20261001 | 62 | 106 | 193.5 | 190.5 | library history table |
+| 20261002 | 62 | 106 | 193.5 | 192.0 | library history table |
+| 20261005 | 62 | 106 | 203.5 | 194.5 | library history table |
+| 20261006 | 62 | 106 | 203.5 | 194.5 | library history table |
+| 20261007 | 62 | 106 | 203.5 | 197.0 | library history table |
+| 20261008 | 62 | 106 | 193.5 | 210.0 | library history table |
+| 20261009 | 62 | 106 | 172.0 | 223.0 | library history table |
+| 20261012 | 62 | 106 | 172.0 | 229.0 | library history table |
+| 20261013 | 51 | 106 | 240.0 | 229.0 | library history table |
+| 20261014 | 62 | 106 | 177.0 | 234.5 | library history table |
+| 20261015 | 62 | 106 | 184.0 | 237.0 | library history table |
+| 20261016 | 62 | 106 | 192.5 | 237.0 | library history table |
+| 20261019 | 62 | 106 | 202.5 | 242.0 | library history table |
+| 20261020 | 62 | 106 | 231.0 | 237.0 | library history table |
+| 20261021 | 77 | 106 | 173.0 | 242.0 | library history table |
+| 20261022 | 77 | 106 | 184.0 | 237.0 | library history table |
+| 20261023 | 77 | 106 | 193.0 | 237.0 | library history table |
+| 20261026 | 77 | 106 | 195.5 | 234.5 | library history table |
+| 20261027 | 77 | 106 | 204.5 | 234.0 | library history table |
+| 20261028 | 77 | 106 | 204.5 | 228.5 | library history table |
+| 20261029 | 77 | 106 | 204.5 | 223.0 | library history table |
+| 20261030 | 77 | 106 | 204.5 | 221.0 | library history table |
+| 20261102 | 77 | 106 | 212.5 | 221.0 | library history table |
+| 20261103 | 77 | 106 | 212.5 | 221.0 | library history table |
+| 20261104 | 77 | 106 | 219.5 | 221.0 | library history table |
+| 20261105 | 77 | 106 | 229.5 | 222.0 | library history table |
+| 20261106 | 77 | 106 | 234.5 | 224.0 | library history table |
+| 20261109 | 77 | 106 | 238.5 | 216.5 | library history table |
+| 20261110 | 77 | 106 | 242.0 | 224.0 | library history table |
+| 20261111 | 94 | 106 | 168.0 | 224.0 | library history table |
+| 20261112 | 94 | 106 | 173.0 | 216.5 | seed table |
+| 20261113 | 94 | 106 | 173.0 | 209.0 | seed table |
+| 20261116 | 94 | 106 | 182.0 | 209.0 | seed table |
+| 20261117 | 94 | 106 | 195.0 | 204.5 | seed table |
+| 20261118 | 94 | 106 | 209.0 | 204.5 | seed table |
+| 20261119 | 94 | 106 | 224.0 | 204.5 | seed table |
+| 20261120 | 116 | 106 | 188.5 | 204.5 | seed table |
+| 20261123 | 116 | 106 | 229.5 | 208.5 | seed table |
+| 20261124 | 116 | 106 | 239.0 | 215.5 | seed table |
+| 20261125 | 142 | 106 | 165.0 | 215.5 | seed table |
+| 20261126 | 142 | 106 | 165.0 | 215.5 | seed table |
+| 20261127 | 142 | 106 | 165.0 | 215.5 | seed table |
+| **Mon 20261130** | **142** | **106** | 165.0 | 209.5 | rule on previous 20 |
+
+## 6. BUILD MUST CONSTRUCT THE BAR ROW ALL DAY (statement, not an option)
+The Keltner trigger `break_native {clk 20, k 2.0}` is computed on ONE continuous bar row of `med_dltor_B200` that contains bars of four sessions per trading day, in time order, with no reset at any session change: **London 02:00-08:30 ET, pre-market 08:30-09:30, NY AM 09:30-12:00, NY PM 12:00-16:00** (session ids 1,2,3,4; early close days stop earlier). IR_NY09 only TRADES the NY AM events, but the EMA(20), the rolling std of differences and the edge state at a NY AM bar depend on the previous bars including those of London, pre-market and the previous day. **A feed built from NY AM bars only reproduces only 82% of the real NY AM events (73% since 1 Aug, 67% in November): do not do that.** Each session has its OWN R*, D* (rule above applied to the previous 20 sessions of the SAME session type), the delta/range counts for all four session types are in the seed data for 25 and 27 Nov (section 2) and the table below gives the values the build needs for the bars of Mon 30 Nov (previous 20 sessions of each type, all kept, i.e. the partial 25 Nov included for NY AM):
+
+| session Mon 30 Nov | R* ticks | D* contracts | median bars at R* | median bars at D* |
+|---|---|---|---|---|
+| London 02:00-08:30 ET | 77 | 49 | 217.5 | 221.0 |
+| pre-market 08:30-09:30 | 41 | 30 | 192.5 | 186.5 |
+| NY AM 09:30-12:00 | 142 | 106 | 165.0 | 209.5 |
+| NY PM 12:00-16:00 | 94 | 106 | 175.5 | 169.5 |
+
+Note the London and pre-market rows are computed from the same run-merged prints of the 20 previous London / pre-market sessions in my seed extract (the previous 20 sessions of each type ending 27 Nov). **Caveat:** the London/pre/PM numbers come from my seed extract and the same code; they are not independently verified by a second source. **Seed state needed:** the trigger state after the last bar of Fri 27 Nov (NY PM, 12:29:54 ET close 426196.0, 1,423,558 bars) is in section 4 and L = 20 is fixed.
