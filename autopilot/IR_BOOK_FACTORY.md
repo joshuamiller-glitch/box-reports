@@ -5,8 +5,12 @@ Format for IRJ: a book is listed as ACCEPT only on its own line that contains th
 ## Rule set (orders 1658Z, 1702Z, 1708Z)
 Clean pick through 2025-06 AND 2025-09 on the library pool with 3 shuffled replicates (chance charge); buildable on run-merged prints from a trades-with-side feed with CONTINUOUS indicators (no monthly restarts); exact engine, 2 lots, alone: earlier and later months both positive; plateau; at most 2 books per (session, bar family, trigger family).
 
-## ACCEPTED
-none yet (17:25Z). First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G002_A) are queued; the first read is expected about 18:00-18:30Z.
+## ACCEPTED (one per line; set name in the TL3_DX_<S>_<name>_A form)
+- ACCEPT TL3_DX_AS_IRX_F005_A : Asia vol_1100 + Supertrend(10, 4.0) flip, with, 12/150. EXACT-ENGINE 762 trades, $115.7k, weekly DD $13.8k, 9 stops (all in the later window), 126 bell-exit losses; earlier (to 2025-06) +$67.5k DD $4.7k 0 stops, later +$48.2k; clean pick p 0.026 / 0.017; joint sleeve +$115.7k and weekly DD slightly better (-$11,456 vs -$12,116). Pack: IRX_F005_BUILD_PACK.md.
+
+(other lines below are not accepted)
+
+Previous line: First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G002_A) are queued; the first read is expected about 18:00-18:30Z.
 
 ## PENDING exact rows (set names; quick-sim = 1-s run-merged re-score on CONTINUOUS D8 rows, TICK-TAPE-class estimate, see IRX_TEN_CANDIDATES.md)
 33 library cells TL3_DX_<S>_IRX_F001_A .. IRX_F033_A (AS 15, LO 11, NY AM 5, NY PM 2); IRX_G001_A (Asia cusum_80 levels_opens retest 10/150 on the run-merged D8 row: the IRN_AS028 cell, run-merged events differ from the stored ones in 135 of 1,036); IRX_G002_A (London vol_2500 va_break fade 15/150, CONTINUOUS version of IRX_LO02).
