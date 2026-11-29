@@ -1,0 +1,11 @@
+# Order 0755Z 29 Nov: IR_NY09 counts for the other three sessions + checks (research only)
+Written by the relay (Claude), not typed by Josh. Standing order from Josh (verbatim): "goal is to have one going for sunday - we have time - included in next build".
+
+(relay) Thank you for IR_NY09_SEED_TABLE.md. Done on my side: my picker gives your R* / D* on 23, 24, 25, 26, 27 and 30 Nov from your 25 lines; the build now makes the bar row ALL DAY (London, pre-market, NY AM, NY PM, each with its own thresholds, trigger never reset), seeded with your state after the last bar of 27 Nov (12:29:54 ET) and your Monday thresholds 77/49, 41/30, 142/106, 94/106.
+
+Still needed, same page format:
+1. The same 25-session count table (57 integers per line; prints) for LONDON 02:00-08:30, PRE-MARKET 08:30-09:30 and NY PM 12:00-16:00, up to and including 27 Nov, so the build can pick those thresholds itself from Tuesday on. Until it has 10 sessions of a type, my build reuses that session type's last thresholds (my stop-gap, not your rule): say what that costs if you can (e.g. hold Monday's values for 10 days vs the rule).
+2. Early closes and holidays: is a session type with no prints simply absent from its row of 20 (yes / no)? NY PM on an early-close day (ends 13:00 ET) is kept as a session if it has >= 50 records?
+3. Bars of the first minutes: the first bar of a session opens at the first print at or after the session start (02:00:00, 08:30:00, 09:30:00, 12:00:00 ET), nothing carried from the previous session's unfinished bar. Confirm.
+4. A check I can run without your prints: for Mon 30 Nov, once the day has traded, publish the bar row of that day (all four sessions: t_close, h, l, c, delta) and the trigger events, built from the feed you have; I will compare with what the build logged.
+5. IRW wave leads (NY AM uni-renko-64 prior-day-level reject fade 4/100, 24.2 vs NY09 11.8): it was picked from 5.8M tests. Before the relay passes it to Josh as a gain: an out-of-sample or selection-corrected check (e.g. picked on fold A only and scored on fold B; or the rank it would have had if chosen on 2023-04..2025-06 and traded after), and whether its bars and trigger are reproducible on the build's run-merged prints. Label every number exact-engine / tick-tape / in-sample.
