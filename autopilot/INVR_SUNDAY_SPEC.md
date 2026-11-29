@@ -30,6 +30,17 @@
 
 
 **RUN-MERGED STATUS (see IR_RECORD_VS_RUNMERGED.md): BUILDABLE on print-level data: IR_NY09 (no gap), IR_NY05 (60-minute exit only), IR_NY06 and IR_AS02 (weaker); NOT BUILDABLE: IR_NY01, IR_AS01, IR_AS04, IR_NP06, IR_NY10 (record-level only; the re-tuned run-merged versions fail).** Vectors for the run-merged versions: IRR_NY09_*, IRC_NY05_*, IRC_NY06_*, IRC_AS02_* (.md pages).
+
+**PER-BOOK CAPS (exact-engine daily series, run-merged sets where buildable; R = 150 pts x 20 $ x 2 lots = 6,000 $; scales with lots).** Daily loss cap = after the day's realized loss reaches the cap, no further entry that session (sequential simulation on the real trade order; the cap cannot prevent the FIRST full stop, which is about 1 R by itself). Full-stops-per-day cap: the maximum observed is 1 full stop per day for every book (no day with 2 or more in 3.6 years), so a cap of 1 never binds and is pure insurance.
+| book | days traded | worst day (R) | days worse than -0.25 R / -0.5 R / -1 R | days with a full stop | net uncapped $ | net with cap 0.25 R or 0.5 R $ (entries skipped) | net with cap 1 R $ (skipped) |
+|---|---|---|---|---|---|---|---|
+| IRR_NY09 (run-merged) | 400 | -1.00 | 12 / 7 / 0 | 6 | 38,945 | 38,620 (2) | 38,945 (0) |
+| IRC_NY05 (run-merged) | 571 | -1.00 | 30 / 12 / 1 | 4 | 65,565 | 65,095 (2) | 65,565 (0) |
+| IRC_NY06 (run-merged) | 451 | -1.00 | 20 / 12 / 0 | 10 | 36,186 | 35,403 (5) | 35,871 (2) |
+| IRC_AS02 (run-merged) | 329 | -0.97 | 8 / 2 / 0 | 2 | 18,077 | 17,920 (1) | 18,077 (0) |
+| IR_AS01 (record-level, bell exit) | 294 | -0.28 | 1 / 0 / 0 | 0 | 31,149 | 31,149 (0) | 31,149 (0) |
+Reading: the daily loss cap at 0.5 R (relay starting point) costs 1-2% of net over 3.6 years and binds 1-5 times; the cap at 1 R binds 0-2 times. The loser-stack row (W-SUNDAY-LS's managed sets) is still pending; every book above also has a 60-minute / bell exit choice (Josh's question).
+
 Chance labels: Asia above chance (14x at the gates); NY AM above chance only with the full-stop limit (3x); NY PM at chance (IR_NP03 and IR_NP06). Time exit: IR2's scoring includes a 60-minute hard time exit (`tstop`) that my exact alone rows do not have. Run-merged re-runs of IR_AS02, IR_NY01, IR_NY05 and IR_NY06 on the D8 `_CANC` bars are queued (class -2, sets `TL3_DX_<S>_IRC_<name>_A`); the gap (net and full stops, record-level vs run-merged) will be posted in the table above when they finish. Sections B1-B6 are below the earlier sections; older sections (IR_AS01 demoted, IR_NY06, IR_AS02, IR_NY01) keep their text. Caps starting point accepted by the relay: daily loss cap 0.5 R, 1 full stop per day, per book to be refined from W-SUNDAY-LS's managed rows (not run yet).
 
 # INVR_SUNDAY_SPEC (W-PLAN-AS). READ THIS BLOCK FIRST: it supersedes the status line of section "IR_AS01" further down.
