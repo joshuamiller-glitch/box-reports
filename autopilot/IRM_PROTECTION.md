@@ -4506,3 +4506,181 @@ Compact view (rows: bare / bell / part5pt at +0, +4 (1 pt), +8 (2 pt), +16 (4 pt
 | IR_AS02 (record level) | 333 | 11,408 | 997 | 11.4 | 5,536 | 5,872 | 2,060 | 0 (0.0) | 14.4 | -360 | -565 |
 | IRC_AS02 (run-merged) | 269 | 7,746 | 1,868 | 4.1 | 5,197 | 2,548 | -324 | 0 (0.0) | 11.9 | -1,120 | -1,045 |
 
+
+
+---
+
+# ADDENDUM C (02:35Z-03:20Z Sun 29 Nov): CORRECTED RESULTS AFTER THE RETRACTION, xs / clock-bar verification, bar-book survivors, part sensitivity
+
+## C0. ANSWER FIRST
+1. **The half-lot cut does not help; no protection key or stack is validated out-of-sample on these books except possibly NP06.** With the simulator bug fixed, every half-lot-cut variant (-3 / -4 / -5 / -6 / -8 pt, half or one-third of the lots, 1 s or 5 s clock) is at or below the bare hold-to-bell row on every ranked book and every run-merged book (tables C3): NY09 bell 11.7 -> 9.4-10.0 (half) / 10.7-11.0 (third); NY05 4.0 -> 1.2-2.0 / 2.7-2.9; NY06 3.9 -> 0.8-1.3 / 2.3-2.5. It is not "sharp": the -5 pt choice is not a peak, the whole family is flat-to-negative; one-third lots hurt least because less is cut. The first report's headline, the summary table and every `part` stack are void (RETRACTION at the top of the file).
+2. **Fold-A-only search (candidates, greedy steps, half-year stability check inside 2023-04..2025-03 only) read on fold B / L6M (C4): it fails on 9 of 10 books** (fold B income/DD of the fold-A stack vs the bare bell row: NY09 4.2 vs 5.2, NY01 0.1 vs 2.1, NY06 2.3 vs 2.1, NY10 2.0 vs 1.8, NY05 1.2 vs 2.8, AS04 0.9 vs 1.0, AS02 1.2 vs 15.8, NP03 1.6 vs 5.8, NY07 2.6 vs 5.8). The one exception is IR_NP06: step_f25_g10pt + kmax2 + tinst50 gives fold B 10.1 vs 5.8 and L6M 8.3 vs 6.2 (full period 21,731 / DD 1,453 = 15.0 vs bell 25,382 / 4,998 = 5.1: income -14%, DD -71%, largest loss $715), but it turns the book into a trailing-stop book (1,119 of 1,134 trades leave at a tightened stop, no 4 pt target fills) and IRR_NP06 fails run-merged: LEAD, record-level data only. PART was never chosen on fold A (it lowers income there too), so the with-PART and without-PART searches are identical.
+3. **Across books no single key helps consistently** (C4b): the best key beats the hold-to-bell row on BOTH folds on only 3 of 10 books (tinst25 / tinst50 = trail instead of the fixed target; step_f75_g0pt, pull_scratch_fix30m) and median change in fold-B income/DD is about zero or negative for all of them.
+4. **Walk-forward re-picking (trailing 12 months -> next quarter) is below the bare row on 8 of 10 books** (C4c): do not select keys by trailing results.
+5. **What survives from this whole programme is the first report's hold-time and stop tables, none of which uses the half-lot cut:** hold to the bell beats 60 min on NY09 (11.7 vs 10.9), NY01 (4.7 vs 4.3), NY10 (4.5 vs 4.1), NY05 (4.0 vs 3.8), AS04 (1.7 vs 1.1), AS02 (4.6 vs 4.1), NP06 (5.1 vs 4.8), ties NP03 (4.2), loses on NY06 (3.9 vs 5.0) and NY07 (4.0 vs 5.5); the 150 pt stop stays (stops tighter than 90 pt lose money or lower income/DD, 120 pt ties); pull rules from time-to-target lose income on every book. In-sample single keys that raised income/DD on one book (NY09 trend0.5 17.9, cancel15s 17.7; NY10 xs2_uw5 8.7; NP03 ts5m 8.9; NY07 scr20_b0 7.1) did not hold across folds in the fold-A test; treat as leads only.
+6. **Bar-book survivors (own-bar and IR3-library cells, 21 cells, IR2 gates passed):** part5pt LOWERS income and income/DD on all 21 (C2); nothing reaches a Sunday slot on this work (scored ratios 0.5-5.6, best cdr_120 fade3 15/150 at 5.6; hold to bell is worse than the 30-min cap on 18 of 21).
+7. Nothing in this file is yet a Sunday-spec protection stack. The honest protection statement is: these books win 88-98% of trades at 4-6 pt with the loss tail in the 60-min / bell exits; no tested management rule shrinks that tail without giving up as much income or failing out-of-sample.
+
+## C1. xs, chand, tstep, tx, ts, recov checked against code/th_ls/ir_mgr.py and code/th_dync/algo_xi.py (fixes in autopilot/IRM_KEY_DEFINITIONS.md)
+- xs: sigma now exactly the engine's: population std of P(t) - P(t-60) over t = now-7200 .. now-30 step 30 (240 samples), feed read at lag 1 s, valid > 30 pairs, lazily per epoch 10-minute bucket (cached per trade in IRM, per manager in the engine), gate = open <= -uw and >= 15 s after the last evaluation, move scaled by sqrt(max(elapsed, 60) / 60), >= 2 valid leaders all against. Stale limits: engine ES / RTY 5 s, YM 150 s; IRM used 30 s for all three (small).
+- tstop (= tx), ts, tstep, recov, chand: definitions in the key file corrected. Differences that remain: chand / swing / psar in the engine use the book's own bars and act only when price is beyond entry, every 5 s (IRM: 1-minute clock-bar ATR, best > 0, every second); ts also arms after the break-even tighten; tstep applies the 1-tick minimum; recov once per trade with the decision-second worst price. None of these changes a conclusion (no chand / ts / recov key survives the fold test).
+- imb / sup2: lag-2 reading confirmed from the code comments; sup2 costs income on AS02 under it.
+
+## C2. part5pt fixed on the bar-book survivors (same entries as scored, exits managed; 30-min time cap as scored; the stop is each cell's own 90 / 150 pt; replay reproduces the scored net exactly, max difference 0)
+| bar-book cell (own bars, IR2 gates passed at 150 ms) | trades | scored (30-min cap): income / DD = ratio | hold to bell | part5pt (30-min cap) | part5pt + bell | folds A / B / L6M of the scored row |
+|---|---|---|---|---|---|---|
+| vol_1000 fade3 10/150 stplim0 | 4652 | 42,089 / 25,981 = 1.6 | 1.1 | -9,241 = -0.3 | -0.4 | 16,203 / 25,887 / 17,894 |
+| vol_1000 fade3 10/150 stplim2 | 4718 | 45,165 / 25,558 = 1.8 | 1.4 | -4,103 = -0.1 | -0.2 | 18,159 / 27,005 / 19,478 |
+| vol_1000 fade3 10/150 stplim4 | 4727 | 42,741 / 27,868 = 1.5 | 1.2 | -5,219 = -0.2 | -0.3 | 18,190 / 24,552 / 19,799 |
+| vol_1000 fade3 10/150 stpmkt | 4733 | 43,622 / 27,717 = 1.6 | 1.3 | -4,950 = -0.2 | -0.2 | 18,190 / 25,433 / 20,104 |
+| vol_1000 fade3 15/150 stplim0 | 4362 | 32,733 / 43,175 = 0.8 | 0.3 | -14,487 = -0.5 | -0.7 | 333 / 32,400 / 15,373 |
+| cdr_120 fade3 15/90 stplim2 | 6126 | 86,835 / 34,616 = 2.5 | 2.8 | 11,390 = 0.5 | 0.6 | 11,191 / 75,644 / 44,285 |
+| cdr_120 fade3 15/90 stpmkt | 6153 | 88,309 / 33,155 = 2.7 | 3.0 | 14,104 = 0.6 | 0.7 | 10,811 / 77,498 / 44,412 |
+| cdr_120 fade3 15/150 stplim2 | 5744 | 122,889 / 21,762 = 5.6 | 3.2 | 30,879 = 1.9 | 0.8 | 16,650 / 106,239 / 57,865 |
+| cdr_120 fade3 15/150 stpmkt | 5769 | 124,373 / 23,300 = 5.3 | 3.5 | 33,501 = 1.9 | 1.0 | 16,270 / 108,103 / 59,502 |
+| dlt_120 fade4 10/90 stplim2 | 2477 | 36,511 / 13,428 = 2.7 | 0.6 | 1,844 = 0.1 | -0.4 | 16,879 / 19,633 / 12,366 |
+| dlt_120 fade4 10/90 stpmkt | 2487 | 42,368 / 13,238 = 3.2 | 0.9 | 5,793 = 0.5 | -0.3 | 19,069 / 23,299 / 12,927 |
+| dlt_120 fade4 10/150 stpmkt | 2441 | 53,251 / 15,366 = 3.5 | 1.5 | 11,706 = 1.0 | 0.3 | 18,772 / 34,479 / 23,229 |
+| tik_2560 fade3 10/90 lim05 | 1380 | 16,331 / 30,833 = 0.5 | 0.7 | 2,186 = 0.1 | 0.2 | 9,578 / 6,753 / 12,753 |
+| trb_800 fade3 10/90 stplim2 | 3522 | 54,064 / 38,611 = 1.4 | 1.0 | 17,706 = 0.7 | 0.4 | 17,505 / 36,559 / 32,077 |
+| trb_800 fade3 10/90 stpmkt | 3534 | 58,395 / 36,256 = 1.6 | 1.2 | 20,838 = 0.9 | 0.6 | 17,710 / 40,686 / 33,053 |
+| trb_800 fade3 10/150 stplim2 | 3398 | 70,424 / 38,647 = 1.8 | 0.5 | 27,364 = 1.1 | 0.1 | 34,435 / 35,989 / 40,217 |
+| trb_800 fade3 10/150 stpmkt | 3412 | 73,061 / 34,901 = 2.1 | 0.6 | 29,191 = 1.2 | 0.2 | 34,630 / 38,431 / 40,928 |
+| trb_800 fade3 15/90 stplim2 | 3385 | 58,037 / 33,594 = 1.7 | 1.5 | 17,849 = 0.9 | 0.7 | 11,417 / 46,619 / 33,547 |
+| trb_800 fade3 15/90 stpmkt | 3395 | 60,948 / 33,624 = 1.8 | 1.6 | 20,131 = 1.0 | 0.8 | 11,722 / 49,226 / 37,128 |
+| trb_800 fade3 15/150 stplim2 | 3233 | 70,477 / 36,294 = 1.9 | 0.4 | 24,355 = 1.0 | 0.0 | 29,087 / 41,391 / 44,595 |
+| trb_800 fade3 15/150 stpmkt | 3244 | 67,019 / 36,029 = 1.9 | 0.3 | 22,954 = 0.9 | -0.0 | 29,372 / 37,647 / 49,031 |
+
+Rule for a Sunday slot used here: both folds and L6M positive, income/DD >= 10 after management. No cell qualifies (best managed row 1.9; best scored row 5.6). The bar-book cells are fade-on-bar-run books with 10-15 pt targets and 90-150 pt stops; their scored ratios are 0.5-5.6 against 10.9-11.8 for NY09.
+
+## C3. part sensitivity, fixed in advance (no search): threshold -3 / -4 / -5 / -6 / -8 pt x half vs one-third of the lots x 1 s vs 5 s manager clock; ten ranked books + the four run-merged books; hold to bell. A cell that is at or above the bare bell row would be a candidate; none is, except small differences on NP03 (-6 pt third 4.2 vs bell 4.2) and IRR_NY09 5 s clock (-8 pt 11.5 vs 11.8 = flat).
+
+**half of the lots, 1-second manager clock** (income/DD, hold to bell, 1-lot equivalent; income $ in brackets for -5 pt)
+
+| book | bare 60 min | bare bell | -3 pt | -4 pt | -5 pt | -6 pt | -8 pt |
+|---|---|---|---|---|---|---|---|
+| IR_NY09 | 10.9 | 11.7 (35,102) | 9.4 (15,029) | 10.0 (15,439) | 9.9 (16,254) | 10.0 (16,362) | 9.9 (16,954) |
+| IR_NY01 | 4.3 | 4.7 (19,397) | 3.3 (7,195) | 3.4 (7,390) | 3.3 (7,340) | 3.2 (7,455) | 3.0 (6,972) |
+| IR_NY06 | 5.0 | 3.9 (18,311) | 0.8 (2,889) | 0.8 (2,914) | 1.1 (3,136) | 1.3 (3,664) | 1.0 (3,046) |
+| IR_NY10 | 4.1 | 4.5 (31,608) | 2.7 (10,670) | 2.7 (11,035) | 2.6 (10,738) | 2.2 (9,555) | 1.9 (8,528) |
+| IR_NY05 | 3.8 | 4.0 (24,061) | 2.0 (7,351) | 1.7 (6,638) | 1.7 (6,503) | 1.4 (6,338) | 1.2 (6,011) |
+| IR_AS04 | 1.1 | 1.7 (10,889) | 0.8 (2,859) | 1.1 (3,692) | 1.3 (4,259) | 1.2 (4,034) | 1.1 (3,579) |
+| IR_AS02 | 4.1 | 4.6 (14,388) | 2.5 (4,536) | 2.0 (3,771) | 2.1 (3,958) | 2.3 (4,383) | 2.1 (4,241) |
+| IR_NP03 | 4.2 | 4.2 (15,939) | 3.4 (7,219) | 3.5 (7,942) | 3.8 (8,569) | 4.1 (9,369) | 3.7 (9,439) |
+| IR_NP06 | 4.8 | 5.1 (25,382) | 2.9 (7,894) | 3.3 (9,274) | 4.0 (11,289) | 3.9 (11,667) | 3.9 (12,027) |
+| IR_NY07 | 5.5 | 4.0 (19,979) | 3.0 (7,914) | 2.8 (7,876) | 2.8 (7,831) | 2.6 (7,629) | 2.4 (7,581) |
+| IRR_NY09 | 11.8 | 11.8 (35,563) | 10.2 (15,875) | 10.3 (16,400) | 9.8 (16,250) | 9.6 (16,253) | 9.7 (17,123) |
+| IRC_NY05 | 1.9 | 2.2 (17,676) | 0.4 (3,006) | 0.4 (2,461) | 0.4 (2,356) | 0.4 (2,459) | 0.3 (2,096) |
+| IRC_NY06 | 1.6 | 1.9 (14,021) | 0.0 (181) | -0.1 (-482) | 0.1 (338) | -0.0 (-209) | 0.1 (476) |
+| IRC_AS02 | 0.8 | 3.1 (10,753) | 1.6 (3,425) | 1.6 (3,365) | 1.2 (2,543) | 1.2 (2,665) | 1.5 (3,290) |
+
+**one third of the lots (needs 3 lots), 1 s** (income/DD, hold to bell, 1-lot equivalent; income $ in brackets for -5 pt)
+
+| book | bare 60 min | bare bell | -3 pt | -4 pt | -5 pt | -6 pt | -8 pt |
+|---|---|---|---|---|---|---|---|
+| IR_NY09 | 10.9 | 11.7 (35,102) | 10.7 (21,720) | 11.0 (21,993) | 11.0 (22,537) | 11.0 (22,608) | 11.0 (23,003) |
+| IR_NY01 | 4.3 | 4.7 (19,397) | 4.0 (11,262) | 4.0 (11,392) | 4.0 (11,359) | 3.9 (11,435) | 3.8 (11,114) |
+| IR_NY06 | 5.0 | 3.9 (18,311) | 2.3 (8,029) | 2.3 (8,046) | 2.4 (8,194) | 2.5 (8,546) | 2.3 (8,134) |
+| IR_NY10 | 4.1 | 4.5 (31,608) | 3.6 (17,650) | 3.6 (17,893) | 3.5 (17,695) | 3.3 (16,906) | 3.0 (16,221) |
+| IR_NY05 | 3.8 | 4.0 (24,061) | 2.9 (12,921) | 2.9 (12,446) | 2.8 (12,356) | 2.8 (12,246) | 2.7 (12,028) |
+| IR_AS04 | 1.1 | 1.7 (10,889) | 1.3 (5,536) | 1.4 (6,091) | 1.5 (6,469) | 1.5 (6,319) | 1.4 (6,016) |
+| IR_AS02 | 4.1 | 4.6 (14,388) | 3.4 (7,820) | 3.2 (7,310) | 3.3 (7,435) | 3.4 (7,718) | 3.3 (7,623) |
+| IR_NP03 | 4.2 | 4.2 (15,939) | 3.8 (10,126) | 3.8 (10,608) | 4.0 (11,026) | 4.2 (11,559) | 3.9 (11,606) |
+| IR_NP06 | 4.8 | 5.1 (25,382) | 3.9 (13,723) | 4.2 (14,643) | 4.5 (15,987) | 4.5 (16,238) | 4.5 (16,478) |
+| IR_NY07 | 5.5 | 4.0 (19,979) | 3.5 (11,935) | 3.4 (11,910) | 3.5 (11,880) | 3.4 (11,745) | 3.2 (11,714) |
+| IRR_NY09 | 11.8 | 11.8 (35,563) | 11.1 (22,438) | 11.3 (22,788) | 11.1 (22,688) | 11.0 (22,689) | 11.2 (23,269) |
+| IRC_NY05 | 1.9 | 2.2 (17,676) | 1.2 (7,896) | 1.1 (7,533) | 1.1 (7,463) | 1.1 (7,531) | 1.0 (7,290) |
+| IRC_NY06 | 1.6 | 1.9 (14,021) | 1.0 (4,794) | 0.9 (4,353) | 1.0 (4,899) | 0.9 (4,534) | 1.0 (4,991) |
+| IRC_AS02 | 0.8 | 3.1 (10,753) | 2.3 (5,868) | 2.3 (5,828) | 2.1 (5,280) | 2.1 (5,361) | 2.2 (5,778) |
+
+**half of the lots, 5-second manager clock (decision no more often than every 5 s)** (income/DD, hold to bell, 1-lot equivalent; income $ in brackets for -5 pt)
+
+| book | bare 60 min | bare bell | -3 pt | -4 pt | -5 pt | -6 pt | -8 pt |
+|---|---|---|---|---|---|---|---|
+| IR_NY09 | 10.9 | 11.7 (35,102) | 10.4 (16,637) | 10.5 (16,839) | 10.8 (17,484) | 10.5 (17,639) | 10.1 (17,437) |
+| IR_NY01 | 4.3 | 4.7 (19,397) | 3.4 (7,450) | 3.4 (7,615) | 3.7 (8,400) | 3.4 (7,730) | 3.6 (8,127) |
+| IR_NY06 | 5.0 | 3.9 (18,311) | 1.2 (3,571) | 1.3 (3,889) | 1.2 (3,764) | 1.2 (3,784) | 0.8 (3,021) |
+| IR_NY10 | 4.1 | 4.5 (31,608) | 2.5 (10,715) | 2.3 (9,670) | 2.4 (10,643) | 2.2 (10,008) | 1.8 (8,800) |
+| IR_NY05 | 3.8 | 4.0 (24,061) | 1.5 (5,446) | 1.6 (6,503) | 1.2 (5,566) | 1.1 (5,356) | 1.3 (5,698) |
+| IR_AS04 | 1.1 | 1.7 (10,889) | 0.5 (2,087) | 0.9 (3,304) | 0.9 (3,492) | 0.9 (3,334) | 1.0 (3,594) |
+| IR_AS02 | 4.1 | 4.6 (14,388) | 2.2 (4,286) | 2.2 (3,928) | 1.8 (3,533) | 1.9 (3,688) | 2.0 (4,276) |
+| IR_NP03 | 4.2 | 4.2 (15,939) | 3.7 (7,987) | 4.0 (8,407) | 4.2 (9,029) | 3.8 (8,992) | 3.7 (9,502) |
+| IR_NP06 | 4.8 | 5.1 (25,382) | 3.2 (8,692) | 3.4 (9,462) | 4.0 (11,644) | 3.9 (11,652) | 4.1 (12,812) |
+| IR_NY07 | 5.5 | 4.0 (19,979) | 2.6 (7,264) | 2.2 (6,691) | 2.5 (7,304) | 2.3 (7,266) | 2.5 (8,371) |
+| IRR_NY09 | 11.8 | 11.8 (35,563) | 10.1 (17,013) | 10.0 (16,888) | 10.3 (17,405) | 10.7 (18,083) | 11.5 (18,733) |
+| IRC_NY05 | 1.9 | 2.2 (17,676) | 0.2 (1,529) | 0.4 (2,761) | 0.1 (791) | 0.2 (1,501) | 0.1 (1,046) |
+| IRC_NY06 | 1.6 | 1.9 (14,021) | -0.0 (-62) | 0.1 (533) | 0.1 (386) | 0.2 (976) | 0.2 (923) |
+| IRC_AS02 | 0.8 | 3.1 (10,753) | 1.5 (3,308) | 1.4 (3,080) | 1.2 (2,690) | 1.1 (2,580) | 1.5 (3,483) |
+
+## C4. Corrected out-of-sample (fold-A-only pick read on fold B and L6M; the first-pass "with PART" and "without PART" searches are now identical because PART is never selected)
+**Fold-A-only pick WITH the half-lot cut allowed (2 lots). Search ran on entries 2023-04..2025-03 only (candidates, greedy steps, 3% rule, and the half-year stability check all inside fold A); fold B 2025-04..2026-10 and L6M were never seen. Income $ / max DD $ = ratio, 1 lot equivalent.**
+
+| book | keys picked on fold A only | window | bare 60 min | bare bell | - | fold-A stack |
+|---|---|---|---|---|---|---|
+| IR_NY09 | scr10_b0 | A | 17,325 / 1,884 = 9.2 | 19,575 / 1,685 = 11.6 | - | 18,201 / 1,000 = 18.2 |
+| IR_NY09 |  | B | 15,427 / 3,005 = 5.1 | 15,527 / 3,005 = 5.2 | - | 12,737 / 3,010 = 4.2 |
+| IR_NY09 |  | L6M | 4,735 / 0 = no DD | 4,735 / 0 = no DD | - | 3,895 / 70 = 55.8 |
+| IR_NY01 | cancel5s+tinst50+stuck15m_best2+chand3+tstep5m_25 | A | 9,502 / 3,325 = 2.9 | 10,777 / 2,950 = 3.7 | - | 9,675 / 970 = 10.0 |
+| IR_NY01 |  | B | 8,190 / 4,145 = 2.0 | 8,620 / 4,145 = 2.1 | - | 724 / 5,294 = 0.1 |
+| IR_NY01 |  | L6M | 1,492 / 4,145 = 0.4 | 1,492 / 4,145 = 0.4 | - | 850 / 2,835 = 0.3 |
+| IR_NY06 | tx30m+tinst50 | A | 10,265 / 3,167 = 3.2 | 8,370 / 3,605 = 2.3 | - | 10,603 / 2,531 = 4.2 |
+| IR_NY06 |  | B | 11,427 / 4,307 = 2.7 | 9,942 / 4,712 = 2.1 | - | 9,630 / 4,224 = 2.3 |
+| IR_NY06 |  | L6M | 3,502 / 2,813 = 1.2 | 2,687 / 3,628 = 0.7 | - | 4,031 / 1,487 = 2.7 |
+| IR_NY10 | xs1.5_uw5+step_f75_g75pt+tinst50 | A | 15,923 / 4,592 = 3.5 | 19,018 / 5,273 = 3.6 | - | 16,163 / 1,969 = 8.2 |
+| IR_NY10 |  | B | 12,920 / 7,072 = 1.8 | 12,590 / 7,072 = 1.8 | - | 7,171 / 3,560 = 2.0 |
+| IR_NY10 |  | L6M | 6,308 / 3,005 = 2.1 | 6,308 / 3,005 = 2.1 | - | 6,078 / 3,560 = 1.7 |
+| IR_NY05 | vol2+tinst50+tstep10m_25+stop120+recov30pt_b7.5 | A | 3,914 / 5,939 = 0.7 | 7,154 / 5,269 = 1.4 | - | 14,853 / 3,932 = 3.8 |
+| IR_NY05 |  | B | 18,662 / 5,960 = 3.1 | 16,907 / 5,965 = 2.8 | - | 5,803 / 4,794 = 1.2 |
+| IR_NY05 |  | L6M | 11,230 / 1,295 = 8.7 | 9,520 / 3,005 = 3.2 | - | 2,751 / 1,805 = 1.5 |
+| IR_AS04 | step_f50_g0pt+trend0.5+tinst25 | A | 1,308 / 1,816 = 0.7 | 4,518 / 2,329 = 1.9 | - | 4,867 / 249 = 19.5 |
+| IR_AS04 |  | B | 4,577 / 5,523 = 0.8 | 6,372 / 6,431 = 1.0 | - | 4,754 / 5,415 = 0.9 |
+| IR_AS04 |  | L6M | -524 / 3,417 = -0.2 | 3,045 / 4,325 = 0.7 | - | 615 / 3,034 = 0.2 |
+| IR_AS02 | imb5s_0.4+xs1.5_uw15 | A | 526 / 1,921 = 0.3 | 2,096 / 3,138 = 0.7 | - | 4,251 / 884 = 4.8 |
+| IR_AS02 |  | B | 7,267 / 1,599 = 4.5 | 12,292 / 779 = 15.8 | - | 2,332 / 2,027 = 1.2 |
+| IR_AS02 |  | L6M | 3,313 / 1,599 = 2.1 | 4,843 / 665 = 7.3 | - | 148 / 2,027 = 0.1 |
+| IR_NP03 | chand1+kmax1+tinst25+sup0.5_5s | A | 4,992 / 3,299 = 1.5 | 6,537 / 3,801 = 1.7 | - | 4,921 / 628 = 7.8 |
+| IR_NP03 |  | B | 8,983 / 1,610 = 5.6 | 9,403 / 1,610 = 5.8 | - | 2,910 / 1,794 = 1.6 |
+| IR_NP03 |  | L6M | 4,165 / 570 = 7.3 | 4,165 / 570 = 7.3 | - | 1,970 / 830 = 2.4 |
+| IR_NP06 | step_f25_g10pt+kmax2+tinst50 | A | 5,346 / 4,443 = 1.2 | 6,050 / 4,998 = 1.2 | - | 11,323 / 1,453 = 7.8 |
+| IR_NP06 |  | B | 15,863 / 3,764 = 4.2 | 19,332 / 3,324 = 5.8 | - | 10,409 / 1,026 = 10.1 |
+| IR_NP06 |  | L6M | 5,924 / 1,300 = 4.6 | 6,639 / 1,065 = 6.2 | - | 4,179 / 504 = 8.3 |
+| IR_NY07 | stuck30m_best2+vol1.25+xs2_uw15+tinst50 | A | 2,535 / 3,628 = 0.7 | 2,434 / 4,934 = 0.5 | - | 6,589 / 1,305 = 5.1 |
+| IR_NY07 |  | B | 17,544 / 3,005 = 5.8 | 17,544 / 3,005 = 5.8 | - | 4,596 / 1,773 = 2.6 |
+| IR_NY07 |  | L6M | 8,044 / 3,005 = 2.7 | 8,044 / 3,005 = 2.7 | - | 3,181 / 0 = no DD |
+
+
+
+### C4b. Key consistency across the ten books (each single key vs the hold-to-bell row on the same book; count of books where it has the higher income/DD on fold A AND fold B with both folds positive; median change of income/DD)
+| cfg                 |   books_better_both_folds |   books_better_all_3_and_keeping_80pct_income |   median dRatio A |   median dRatio B |
+|:--------------------|--------------------------:|----------------------------------------------:|------------------:|------------------:|
+| tinst25             |                         3 |                                             3 |             -0.2  |              0.2  |
+| tinst50             |                         3 |                                             2 |             -0.16 |              0.12 |
+| step_f75_g0pt       |                         3 |                                             0 |             -1.02 |             -0.25 |
+| pull_scratch_fix30m |                         3 |                                             2 |             -0.47 |             -0.31 |
+| runner25            |                         2 |                                             2 |             -0.24 |              0.01 |
+| cancel15s           |                         2 |                                             2 |             -0.8  |             -0.03 |
+| sup0.3_3s           |                         2 |                                             2 |             -0.35 |             -0.19 |
+| scr60_b2            |                         2 |                                             2 |             -0.33 |             -0.23 |
+| step_f75_g5pt       |                         2 |                                             0 |             -0.89 |             -0.37 |
+| scr60_b15           |                         2 |                                             2 |             -0.43 |             -0.39 |
+| step_f75_g20pt      |                         2 |                                             0 |             -1.15 |             -0.41 |
+| step_f25_g10pt      |                         2 |                                             0 |             -1.91 |             -0.99 |
+
+### C4c. Walk-forward, trailing 12 months -> next quarter (single keys + bare + bell; the "fixed part5pt" column is the corrected part5pt row)
+
+**Walk-forward, trailing 12 months -> next quarter, singles + bare + bell, with the half-lot cut allowed (2 lots).** Test span 2024-04..2026-10 (11 quarters). Income / max DD (ratio):
+
+| book | walk-forward pick | fixed part5pt | bare 60 min | bare bell | picks by quarter |
+|---|---|---|---|---|---|
+| IR_AS02 | 6,531 / 2,851 = 2.3 | 640 / 1,531 = 0.4 | 6,843 / 1,921 = 3.6 | 12,553 / 3,138 = 4.0 | struct2pt struct2pt cut5m_10pt cut5m_10pt cut5m_10pt tx90m tx90m tx_none tx_none tx_none vol1.25 |
+| IR_AS04 | 2,791 / 4,766 = 0.6 | 1,696 / 2,898 = 0.6 | 5,351 / 5,523 = 1.0 | 8,955 / 6,431 = 1.4 | pull_scratch_fix2m ts5m tx_none ts5m step_f50_g5pt scr10_b2 recov10pt_b2 scr10_b2 cut15m_30pt spd10pt_30s spd10pt_30s |
+| IR_NP03 | 8,357 / 1,562 = 5.4 | 7,203 / 1,604 = 4.5 | 13,588 / 3,005 = 4.5 | 14,203 / 3,005 = 4.7 | xs1_uw5 chand1 step_f50_g0pt step_f50_g0pt step_f50_g0pt step_f50_g0pt bar2 step_f50_g0pt step_f50_g10pt step_f75_g0pt cancel3s |
+| IR_NP06 | 11,889 / 2,298 = 5.2 | 8,565 / 2,594 = 3.3 | 18,075 / 3,764 = 4.8 | 23,798 / 4,968 = 4.8 | xs1.5_uw15 xs1.5_uw15 xs1.5_uw15 step_f25_g10pt step_f25_g10pt step_f25_g10pt step_f25_g10pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f50_g0pt |
+| IR_NY01 | 10,808 / 4,145 = 2.6 | 4,889 / 2,207 = 2.2 | 12,597 / 4,145 = 3.0 | 13,402 / 4,145 = 3.2 | imb10s_0.3 tx90m cancel3s cancel5s cancel5s step_f25_g0pt tx_none tx_none tx_none ts15m step_f75_g0pt |
+| IR_NY05 | 5,452 / 8,233 = 0.7 | 4,528 / 4,564 = 1.0 | 18,688 / 5,960 = 3.1 | 19,048 / 5,965 = 3.2 | ts10m ts5m step_f25_g0pt tstep10m_25 tstep10m_25 tstep10m_25 vol1.5 scr30_b15 step_f50_g0pt step_f50_g0pt tstep15m_50 |
+| IR_NY06 | 8,923 / 5,728 = 1.6 | 5,011 / 2,650 = 1.9 | 18,908 / 4,307 = 4.4 | 15,683 / 4,712 = 3.3 | trend0.25 chand4 chand4 stop90 pull_scratch_fix30m step_f75_g20pt step_f75_g0pt step_f75_g0pt tstep10m_50 pull_mkt_p90 xs1.5_uw15 |
+| IR_NY07 | 8,314 / 3,005 = 2.8 | 7,693 / 1,670 = 4.6 | 17,103 / 3,005 = 5.7 | 17,568 / 3,259 = 5.4 | scr10_b0 scr10_b0 scr20_b0 step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt step_f25_g0pt scr60_b15 scr60_b15 |
+| IR_NY09 | 18,815 / 3,005 = 6.3 | 12,315 / 1,637 = 7.5 | 26,365 / 3,005 = 8.8 | 28,175 / 3,005 = 9.4 | step_f25_g0pt step_f25_g0pt scr10_b0 scr10_b0 tx90m tx90m tx90m tx90m step_f50_g0pt step_f50_g0pt cancel3s |
+| IR_NY10 | 11,787 / 7,072 = 1.7 | 10,188 / 4,169 = 2.4 | 26,250 / 7,072 = 3.7 | 25,790 / 7,072 = 3.6 | xs1.5_uw15 xs1.5_uw15 recov20pt_b2 step_f50_g0pt step_f50_g0pt step_f25_g0pt tinst50 tx45m xs2_uw5 vol1.25 vol1.25 |
+
+
