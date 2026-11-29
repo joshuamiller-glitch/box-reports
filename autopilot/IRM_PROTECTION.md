@@ -1706,3 +1706,174 @@ Greedy stack from b60, step by step (income/DD after each key; a key is added on
 
 Greedy stack from bell, step by step (income/DD after each key; a key is added only if it lifts income/DD by >= 3% with fold A, fold B and L6M all positive): bell 4.0 -> part5pt 15.2 -> cut5m_10pt 19.0 -> recov30pt_b7.5 22.1
 
+
+---
+
+## ADDENDUM A: 1-LOT STACKS (no half-lot cut; for a book run at 1 lot, hold-to-bell base, greedy over every key except PART)
+
+Same method, same tape, same rule (income/DD first, folds A, B, L6M positive); only difference: the partial cut is excluded because it needs >= 2 lots. Stacks below are the best the other keys can do alone.
+
+### IR_NY09 1-lot stack: trend0.5+cut15m_75pt (luck p 0.05, real $36,302 vs shifted median $-1,786 / max $11,584)
+
+1. trend0.5: TREND (entry side): no entry when the signed move since the session open, in the trade direction, is <= -0.5 x F (F = median high-low range of the previous 20 sessions of the same session code, >= 5 needed): no trade against a day that already moved the other way
+2. cut15m_75pt: CUTAT (relay key cutat): one check at the first second after 15 min in the trade: open P&L <= -75 pt -> market exit
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 605 | 35,102 | 3,005 | 11.7 | 19,575 | 15,527 | 4,735 | 1 (0.2) | 2.0 | -3,005 | -2,930 |
+| + trend0.5 | 578 | 36,152 | 1,685 | 21.5 | 18,523 | 17,630 | 4,735 | 0 (0.0) | 1.9 | -1,685 | -1,685 |
+| + cut15m_75pt | 578 | 36,302 | 1,580 | 23.0 | 18,673 | 17,630 | 4,735 | 0 (0.0) | 1.9 | -1,580 | -1,580 |
+
+
+### IR_NY01 1-lot stack: step_f75_g0pt+tinst50+imb10s_0.3 (luck p 0.05, real $19,977 vs shifted median $-1,710 / max $5,836)
+
+1. step_f75_g0pt: STEP (relay key step): best open profit >= 75% of the target -> resting stop to entry - 0 pt
+2. tinst50: TRAIL instead of fixed target: once the target distance is reached trail 50% of the target behind the best
+3. imb10s_0.3: IMB (relay key imb, L2-only): under water and the 10-level imbalance has been against the trade by >= 0.30 in each of the last 10 seconds -> market exit
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 482 | 19,397 | 4,145 | 4.7 | 10,777 | 8,620 | 1,492 | 1 (0.2) | 4.4 | -3,005 | -4,145 |
+| + step_f75_g0pt | 482 | 17,572 | 1,735 | 10.1 | 8,107 | 9,465 | 4,357 | 0 (0.0) | 27.4 | -1,625 | -1,550 |
+| + tinst50 | 482 | 19,042 | 1,685 | 11.3 | 8,927 | 10,115 | 4,632 | 0 (0.0) | 27.4 | -1,625 | -1,525 |
+| + imb10s_0.3 | 482 | 19,977 | 1,685 | 11.9 | 9,862 | 10,115 | 4,632 | 0 (0.0) | 27.4 | -1,625 | -1,525 |
+
+
+### IR_NY06 1-lot stack: struct1pt (luck p 0.05, real $17,993 vs shifted median $-4,439 / max $3,525)
+
+1. struct1pt: STRUCT (relay key struct, buffer 1 pt): price beyond the extreme of the 5 one-minute bars closed >= 2 s before the signal -> market exit
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 882 | 18,311 | 4,712 | 3.9 | 8,370 | 9,942 | 2,687 | 5 (0.6) | 5.2 | -3,005 | -3,005 |
+| + struct1pt | 892 | 17,993 | 3,168 | 5.7 | 6,386 | 11,607 | 4,117 | 0 (0.0) | 6.3 | -2,215 | -2,140 |
+
+
+### IR_NY10 1-lot stack: xs2_uw15+stop120+tinst50+tstep5m_25+stuck15m_best2 (luck p 0.05, real $28,064 vs shifted median $-4,332 / max $14,588)
+
+1. xs2_uw15: XS (relay key xs): open <= -15 pt and >= 2 of ES/RTY/YM each moved >= 2 sigma against since entry -> market exit
+2. stop120: STOP: resting stop at 120 pt (was 150)
+3. tinst50: TRAIL instead of fixed target: once the target distance is reached trail 50% of the target behind the best
+4. tstep5m_25: TSTEP (relay key tstep): every 5 minutes the resting stop moves 25% of its ORIGINAL distance toward entry (to entry once the distance is used up); tightens only
+5. stuck15m_best2: STUCK: after 15 min, best open profit < 2 pt and open < 0 -> market exit
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 706 | 31,608 | 7,072 | 4.5 | 19,018 | 12,590 | 6,308 | 6 (0.8) | 6.2 | -3,020 | -3,005 |
+| + xs2_uw15 | 709 | 30,083 | 3,400 | 8.8 | 16,748 | 13,336 | 6,543 | 1 (0.1) | 9.0 | -3,005 | -2,775 |
+| + stop120 | 709 | 29,548 | 2,805 | 10.5 | 15,618 | 13,931 | 7,138 | 2 (0.3) | 9.0 | -2,410 | -2,405 |
+| + tinst50 | 708 | 32,173 | 2,805 | 11.5 | 17,368 | 14,806 | 7,203 | 2 (0.3) | 9.0 | -2,410 | -2,405 |
+| + tstep5m_25 | 711 | 27,024 | 2,205 | 12.3 | 14,363 | 12,661 | 6,948 | 0 (0.0) | 11.7 | -1,810 | -1,600 |
+| + stuck15m_best2 | 711 | 28,064 | 2,205 | 12.7 | 15,433 | 12,631 | 6,948 | 0 (0.0) | 11.8 | -1,810 | -1,600 |
+
+
+### IR_NY05 1-lot stack: pull_scratch_fix30m+tinst50+cut15m_75pt (luck p 0.05, real $31,822 vs shifted median $-7,356 / max $16,800)
+
+1. pull_scratch_fix30m: PULL (time-to-target, fixed 30 min of the book's past winners, expanding window, no look-ahead): if the target has not filled by then: target to entry and stop to the worst excursion + 1 tick
+2. tinst50: TRAIL instead of fixed target: once the target distance is reached trail 50% of the target behind the best
+3. cut15m_75pt: CUTAT (relay key cutat): one check at the first second after 15 min in the trade: open P&L <= -75 pt -> market exit
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 975 | 24,061 | 5,965 | 4.0 | 7,154 | 16,907 | 9,520 | 5 (0.5) | 10.6 | -3,005 | -3,005 |
+| + pull_scratch_fix30m | 983 | 27,157 | 4,600 | 5.9 | 6,194 | 20,963 | 10,875 | 2 (0.2) | 10.4 | -3,005 | -3,005 |
+| + tinst50 | 980 | 30,102 | 4,570 | 6.6 | 7,899 | 22,203 | 12,005 | 2 (0.2) | 12.2 | -3,005 | -3,005 |
+| + cut15m_75pt | 980 | 31,822 | 4,570 | 7.0 | 8,749 | 23,073 | 12,875 | 1 (0.1) | 12.2 | -3,005 | -2,945 |
+
+
+### IR_AS04 1-lot stack: cut5m_20pt+imb10s_0.3+tinst50+ts5m+trend1 (luck p 0.05, real $14,823 vs shifted median $-3,396 / max $4,595)
+
+1. cut5m_20pt: CUTAT (relay key cutat): one check at the first second after 5 min in the trade: open P&L <= -20 pt -> market exit
+2. imb10s_0.3: IMB (relay key imb, L2-only): under water and the 10-level imbalance has been against the trade by >= 0.30 in each of the last 10 seconds -> market exit
+3. tinst50: TRAIL instead of fixed target: once the target distance is reached trail 50% of the target behind the best
+4. ts5m: TS (relay key ts): at 5 min: in profit/flat -> stop to entry; under water -> leave at market when back at entry
+5. trend1: TREND (entry side): no entry when the signed move since the session open, in the trade direction, is <= -1 x F (F = median high-low range of the previous 20 sessions of the same session code, >= 5 needed): no trade against a day that already moved the other way
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 464 | 10,889 | 6,431 | 1.7 | 4,518 | 6,372 | 3,045 | 3 (0.6) | 5.4 | -3,005 | -4,250 |
+| + cut5m_20pt | 467 | 12,290 | 2,779 | 4.4 | 3,418 | 8,872 | 3,946 | 0 (0.0) | 7.5 | -1,465 | -1,465 |
+| + imb10s_0.3 | 472 | 13,081 | 1,707 | 7.7 | 3,938 | 9,142 | 3,976 | 0 (0.0) | 12.1 | -1,415 | -1,340 |
+| + tinst50 | 472 | 16,066 | 1,747 | 9.2 | 5,348 | 10,717 | 5,046 | 0 (0.0) | 13.8 | -1,415 | -1,380 |
+| + ts5m | 473 | 14,391 | 1,482 | 9.7 | 4,278 | 10,112 | 5,256 | 0 (0.0) | 22.4 | -1,415 | -1,380 |
+| + trend1 | 459 | 14,823 | 1,482 | 10.0 | 4,303 | 10,521 | 5,200 | 0 (0.0) | 22.0 | -1,415 | -1,380 |
+
+
+### IR_AS02 1-lot stack: sup0.4_3s+tinst25 (luck p 0.05, real $16,058 vs shifted median $-3,022 / max $6,496)
+
+1. sup0.4_3s: SUP (relay key sup2, L2-only): under water and the resting size at the first 3 own-side levels (bs3 / as3 of the per-second L2 feed) has stayed below 40% of its mean over the 3 s before the fill (entry value >= 6) for 3 consecutive seconds -> market exit
+2. tinst25: TRAIL instead of fixed target: once the target distance is reached trail 25% of the target behind the best
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 333 | 14,388 | 3,138 | 4.6 | 2,096 | 12,292 | 4,843 | 0 (0.0) | 5.7 | -2,020 | -2,020 |
+| + sup0.4_3s | 333 | 14,598 | 1,109 | 13.2 | 4,131 | 10,467 | 3,733 | 0 (0.0) | 9.6 | -1,050 | -1,050 |
+| + tinst25 | 333 | 16,058 | 1,079 | 14.9 | 4,346 | 11,712 | 4,308 | 0 (0.0) | 10.2 | -1,050 | -1,050 |
+
+
+**NOTE NP03: bar3 (stop behind last 3 one-minute bars) halves DD but costs 26% of income (15,939 -> 11,764); the 2-lot stack with part is better (17,574 / 671).**
+
+### IR_NP03 1-lot stack: bar3+tinst25+ts5m (luck p 0.05, real $13,634 vs shifted median $-1,885 / max $2,755)
+
+1. bar3: BAR trail: stop behind the lowest low (highest high) of the last 3 completed 1-minute bars + 1 pt
+2. tinst25: TRAIL instead of fixed target: once the target distance is reached trail 25% of the target behind the best
+3. ts5m: TS (relay key ts): at 5 min: in profit/flat -> stop to entry; under water -> leave at market when back at entry
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 434 | 15,939 | 3,801 | 4.2 | 6,537 | 9,403 | 4,165 | 1 (0.2) | 3.2 | -3,005 | -2,779 |
+| + bar3 | 434 | 11,764 | 1,395 | 8.4 | 6,427 | 5,338 | 3,185 | 0 (0.0) | 13.8 | -830 | -755 |
+| + tinst25 | 434 | 13,084 | 1,395 | 9.4 | 7,077 | 6,008 | 3,630 | 0 (0.0) | 13.8 | -830 | -745 |
+| + ts5m | 434 | 13,634 | 1,395 | 9.8 | 7,387 | 6,248 | 3,730 | 0 (0.0) | 13.8 | -830 | -745 |
+
+
+**CAUTION NP06: the ratio rises 5.1 -> 35.9 only because the stack throws away 56% of the trades and 70% of the income (25,382 -> 7,707); if income is wanted, take step 1 only (step_f25_g0pt: 13,081 / DD 1,136 = 11.5, 1,319 trades, but 69 losing non-target exits per 100 = many scratch-to-entry trades) or run NP06 at 2 lots with the half-lot cut (main section: 39,726 / 1,460).**
+
+### IR_NP06 1-lot stack: step_f25_g0pt+kmax1+ts10m+runner25 (luck p 0.05, real $7,707 vs shifted median $-1,552 / max $4,677)
+
+1. step_f25_g0pt: STEP (relay key step): best open profit >= 25% of the target -> resting stop to entry - 0 pt
+2. kmax1: KMAX (relay key kmax): no entry after 1 managed losses in the session day
+3. ts10m: TS (relay key ts): at 10 min: in profit/flat -> stop to entry; under water -> leave at market when back at entry
+4. runner25: TRAIL instead of fixed target: once the target distance is reached trail 25% of the target behind the best
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 1104 | 25,382 | 4,998 | 5.1 | 6,050 | 19,332 | 6,639 | 4 (0.4) | 6.2 | -3,005 | -2,930 |
+| + step_f25_g0pt | 1319 | 13,081 | 1,136 | 11.5 | 3,817 | 9,264 | 2,246 | 0 (0.0) | 69.0 | -1,030 | -1,035 |
+| + kmax1 | 479 | 7,062 | 238 | 29.7 | 4,236 | 2,826 | 748 | 0 (0.0) | 67.8 | -215 | -140 |
+| + ts10m | 485 | 7,398 | 215 | 34.4 | 4,522 | 2,876 | 738 | 0 (0.0) | 66.4 | -215 | -140 |
+| + runner25 | 484 | 7,707 | 215 | 35.9 | 4,584 | 3,123 | 835 | 0 (0.0) | 66.3 | -215 | -150 |
+
+
+### IR_NY07 1-lot stack: scr20_b0+tinst50 (luck p 0.05, real $24,049 vs shifted median $-7,070 / max $16,946)
+
+1. scr20_b0: SCRR (relay key scr): once the worst open P&L has been <= -20 pt, leave at market the first second the open P&L is back to >= -0 pt
+2. tinst50: TRAIL instead of fixed target: once the target distance is reached trail 50% of the target behind the best
+
+| setting | trades | income $ | max DD $ | income/DD | fold A $ | fold B $ | L6M $ | stop-outs n (per 100) | losing non-target exits per 100 | largest loss $ | worst day $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| bell | 555 | 19,979 | 4,934 | 4.0 | 2,434 | 17,544 | 8,044 | 3 (0.5) | 4.5 | -3,005 | -3,005 |
+| + scr20_b0 | 558 | 21,514 | 3,005 | 7.2 | 5,770 | 15,744 | 7,124 | 2 (0.4) | 7.7 | -3,005 | -3,005 |
+| + tinst50 | 558 | 24,049 | 3,005 | 8.0 | 6,275 | 17,774 | 8,399 | 2 (0.4) | 8.1 | -3,005 | -3,005 |
+
+
+**General caution for ADDENDUM A:** without the half-lot cut the keys that cut DD do it by exiting many trades near entry (scratch / trail / step-in: 'losing non-target exits per 100' rises from 2-6 to 10-27, each a small loss) and give up income; the 1-lot ratios (6-15) are far below the 2-lot ones (22-46). The cleanest 1-lot gains: NY09 trend gate + cutat (36,302 / 1,580 = 23.0, income kept), AS02 sup2 + trail-instead-of-target (16,058 / 1,079), NY06 struct 1 pt alone (17,993 / 3,168).
+
+---
+
+## TIME-TO-TARGET REFERENCE (measured by W-IR2, ir2/IR2T_section1.md; the survival curves by time and by open P&L for every book are section 2 of that file, same trades)
+
+| book (entry order) | trades | win | full stops per 100 | winners time-to-target p50 / p75 / p90 / p95 (s) | income after slippage and commission $ | slippage $ | speed |
+|---|---|---|---|---|---|---|---|
+| IR_NY07 (stpmkt) | 556 | 95% | 0.18 | 13 / 52 / 194 / 506 | 20,079 | 2,070 | 68% of wins <= 30 s |
+| IR_NY06 (mkt) [LIVE] | 884 | 94% | 0.34 | 13 / 61 / 302 / 738 | 21,691 | 2,570 | 65% of wins <= 30 s |
+| IR_NY09 (stpmkt) | 605 | 98% | 0.17 | 12 / 55 / 236 / 639 | 32,752 | 2,785 | 65% of wins <= 30 s |
+| IR_NY10 (stpmkt) | 707 | 93% | 0.85 | 39 / 172 / 452 / 728 | 28,843 | 2,225 | 44% of wins <= 30 s |
+| IR_NP03 (stpmkt) | 434 | 95% | 0.23 | 28 / 109 / 353 / 926 | 13,974 | 3,085 | 51% of wins <= 30 s |
+| IR_NP06 (stpmkt) | 1,120 | 92% | 0.09 | 32 / 130 / 497 / 882 | 21,209 | 3,780 | 49% of wins <= 30 s |
+| IR_AS02 (lim0) [LIVE] | 333 | 87% | 0.00 | 112 / 396 / 1222 / 1945 | 7,793 | 55 | 28% of wins <= 30 s |
+| IR_NY05 (mkt) | 975 | 88% | 0.41 | 52 / 179 / 617 / 1075 | 22,576 | 2,770 | 37% of wins <= 30 s |
+| IR_NY01 (stpmkt) [LIVE] | 482 | 95% | 0.21 | 20 / 92 / 354 / 682 | 17,692 | 1,560 | 57% of wins <= 30 s |
+
+Missing here: IR_AS04. Reading: the median winner fills in 12-110 s but p90 is 4-20 minutes and p95 10-32 minutes, so a pull at the winners' own p75/p90/p95 cuts winners that were still on their way; this is why every pull row in the book sections lowers income (the rows show what the pulled trades would have made left alone).
+IR_AS04 (not in the IR2T table, computed by IRM from the same 150 ms trades): 469 trades, win 90%, winners time-to-target p50 / p75 / p90 / p95 = 45 / 213 / 824 / 1556 s, 42% of wins <= 30 s.
