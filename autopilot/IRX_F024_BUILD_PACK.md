@@ -1,5 +1,7 @@
 # IRX_F024_BUILD_PACK (IRX_, order 1708Z, 29 Nov 2026; research only): NY AM (09:30-12:00 ET), vsess_80 + momentum_er trend_z, WITH, target 25 / stop 90, 2 lots
 
+**CAUSAL BASIS (IRX, 19:55Z):** Tick-tape re-score on the same events (order at stamped second + 1 s, 1 lot $4.84, x2): $202k at 0 ms and $176k at 150 ms vs engine $188k: no sign of the engine entry-timing inflation on this NY AM book. The causal exact re-run (events + 1 s) is queued as TL3_DX_NY_IRX_Z14_A (class -4); numbers below are ENGINE-basis until it is read. Decay note: 2026 months show -$7.2k (Jan), -$12.5k (Jul); later window weekly DD $21.4k (sleeve DD $11.5k -> $21.8k).
+
 Set name for IRJ: **TL3_DX_NY_IRX_F024_A**. Labels: **EXACT-ENGINE** = class -3 rows (2 lots, book alone and bare, 42 months 2023-04..2026-10, engine fee $2.36 per 2-lot trade, weekly DD on entry day ET + 7 h; Nov 2025 absent from the engine). **QUICK-SIM** = 1-s path re-score on the continuous run-merged row (TICK-TAPE-class estimate). **EARLIER** = months to 2025-06 (or 2025-09 where stated), **LATER / FORWARD** = after.
 
 **Row the relay already has:** vsess six-segment row YES in code (IRX_AS02 uses vsess_30); this book needs vsess_80 = same rule with N = 80 (thresholds in section 1). AUD verdict: STANDS. Note the later-window sleeve effect: joint weekly DD $11.5k -> $21.8k.

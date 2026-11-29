@@ -1,5 +1,7 @@
 # IRX_F001_BUILD_PACK (IRX_, order 1708Z, 29 Nov 2026; research only): NY AM (09:30-12:00 ET), vsess_30 + momentum_mvote v3of5, WITH, target 25 / stop 90, 2 lots
 
+**CAUSAL BASIS (IRX, 19:55Z, supersedes the engine numbers below as the realistic level):** DECAY: per-year engine net $88.7k (2023) / $100.4k (2024) / $92.1k (2025) / $30.7k (2026, 10 months). Tick-tape re-score on the same events (order at stamped second + 1 s, 1 lot $4.84, x2): $298k at 0 ms delay, $311k at 150 ms vs engine $312k: the entry-timing bias of IRX_ENGINE_VS_TAPE.md does NOT show on this NY AM book on the tape. The causal exact re-run (events + 1 s) is queued as TL3_DX_NY_IRX_Z13_A (class -4); numbers below are ENGINE-basis until it is read.
+
 Set name for IRJ: **TL3_DX_NY_IRX_F001_A**. Labels: **EXACT-ENGINE** = class -3 rows (2 lots, book alone and bare, 42 months 2023-04..2026-10, engine fee $2.36 per 2-lot trade, weekly DD on entry day ET + 7 h; Nov 2025 absent from the engine). **QUICK-SIM** = 1-s path re-score on the continuous run-merged row (TICK-TAPE-class estimate). **EARLIER** = months to 2025-06 (or 2025-09 where stated), **LATER / FORWARD** = after.
 
 **DECAY WARNING (AUD, confirmed by IRX monthly table):** per-year net fell from about $90-100k in earlier years to $30.7k in the 10 months of 2026; later window weekly DD $25.6k with 160 stops; F030 is the same bar/trigger cell in Asia. NY AM above about 10 pt is near chance. **Row the relay already has:** vsess_30 six-segment YES (same row as IRX_AS02; only the NY AM session, the trigger and the bracket differ).
