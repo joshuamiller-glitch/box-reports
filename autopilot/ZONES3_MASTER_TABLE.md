@@ -223,3 +223,5 @@ Refreshed 2026-11-29 12:05Z. CSV: autopilot/ZONES3_MASTER_TABLE.csv (1212 rows).
 | V13Y                            | lockoff |     148 |      6 |             4 |                9 |          0 |
 | V13Z (V13Y+nfix)                | lock12  |      33 |      0 |             0 |                0 |          0 |
 | V13Z (V13Y+nfix)                | lockoff |      33 |      3 |             3 |                7 |          0 |
+
+## Exit family (T-EXIT-N, base V13T_LIVE) - see autopilot/DS3_EXIT_N.md (integrator) and the family pages DS3_EXIT_N_LOSS / TIGHTEN_SCALE / TAKE / (E4). Cell-level rows are added here when a family publishes the harness record; as of this refresh no exit rule is reported as passing on basis N (THP_POLICY_D7_N.txt is the empty header).
