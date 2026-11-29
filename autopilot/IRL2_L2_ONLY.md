@@ -1,6 +1,6 @@
 # IRL2_L2_ONLY: which inverted-R books and management keys need order-by-order (L3) and which run on price-level depth (L2) only
 
-Research only. Nothing bought, nothing connected, nothing coded for live. Written 23:30Z 28 Nov 2026 (first table page; results sections fill in as the re-scores finish). Order: autopilot/DIRECTIVE_20261128_2308Z_L2_ONLY_LIVE.md.
+Research only. Nothing bought, nothing connected, nothing coded for live. Written 01:28Z 28 Nov 2026 (first table page; results sections fill in as the re-scores finish). Order: autopilot/DIRECTIVE_20261128_2308Z_L2_ONLY_LIVE.md.
 
 ## ANSWER FIRST
 
@@ -10,7 +10,7 @@ Research only. Nothing bought, nothing connected, nothing coded for live. Writte
 
 **The queue-position (limit order) question is already measured: the L3 replay of limit entries gains $3-5 per fill over the print-tape fill rule, and the L2-only estimate of the queue (displayed size ahead, no knowledge of which orders cancel) is within $0.00 to $0.17 per fill of the L3 queue at every target size (IR2_FASTBARS section "L3 vs WITHOUT"). Market and stop entries have no queue.**
 
-**Numbers for L3 vs L2-only (income, drawdown, gap) are in sections 4 to 6 as they land. Nothing here asks for an L3 feed; the open question is in QUESTIONS_FOR_JOSH.md (what data would have to be live, not historical).**
+**RESULT: the L2-only message clock does NOT keep the edge: IR_LO04 +25,474 $ (L3) vs -23,667 $ (L2), IR_NY07 +46,733 vs +10,196 (fails fold A, L3M, persistence), IR_NY10 +52,340 vs -66,600; L3 adds about $162k net on the three books over 42 months at 2 lots (quick-sim). So these three NEED L3 AS BUILT and the relay must not code them from L2; but an edge that vanishes when the clock counts depth updates instead of order messages is fragile, so no L3 purchase is recommended on their account. Keys sup3 / swp / abs3: L2 feed within $1,400 of the L3 feed and none of them helps either way (section 6). Details in sections 4 to 6. Nothing here asks for an L3 feed; the open question is in QUESTIONS_FOR_JOSH.md (what data would have to be live, not historical).**
 
 ## 1. What the live strategy has and what the research used (coverage)
 
@@ -89,10 +89,53 @@ The five live inverted-R books of the management page (NY-NODE, LO-CRUDE, NP-MAC
 
 ## 3b. How different is the L2 clock from the order-message clock (measured)
 
-Pending (activity counts running: /mnt/l2/l2vast/_irl2/act). Test month 2026-10: level updates + distinct prints are 13% to 90% of the order-message count per session (median ratio 0.25 overall; London about 0.5-0.9, NY sessions 0.13-0.2), so the L2 clock is a genuinely different clock and the books must be re-scored, not assumed.
+| session | L2 clock count / order-message count (bmsg) | level updates / (add+cancel+modify) (bmsgq) |
+|---|---|---|
+| London 02:00-08:30 | 0.81 | 0.80 |
+| pre 08:30-09:30 | 0.40 | 0.37 |
+| NY AM 09:30-12:00 | 0.21 | 0.18 |
+| NY PM 12:00-16:00 | 0.25 | 0.22 |
 
-## (pending: rescore.md)
+Median over 2023-03..2026-10 session-days. The two clocks are different clocks (L2 has 13-60% of the order-message traffic by session); control: my bar builder run on the ORIGINAL counters reproduces the stored bmsg_B030 and bmsgq_B080 bars of 2026-10 bit for bit (3,232 and 8,691 bars, known_ts and close equal 100%). Bar boundaries of the L2 clock vs the L3 clock, session medians of the gap to the nearest L2 boundary: 16 s to 307 s against bar lengths of 63 s to 623 s, i.e. a different bar series, not a jitter.
 
-## (pending: keys.md)
+## 4. RE-SCORE of the three message-clock books: L3 as built vs L2-only clock (W-PLAN-AS quick-sim, same code: th_planas ir2.py + ir3.py, 1-s path, 2 lots, manifest bracket; slippage = entry 1 tick + 0.25 pt on a full stop, own column)
 
-## (pending: tape.md)
+Gates (same as W-PLAN-AS): net > 0, fold A (2023-04..2025-03) > 0, fold B (2025-04..2026-10) > 0, L3M and L6M > 0, walk-forward persistence >= 0.58, through-2-ticks net > 0; date-shift luck test = same events moved +-1..5 days (real must beat all 10). The L3 rows reproduce IR_FIRST_LOOK exactly (LO04 450 trades 25,474; NY07 603 / 46,733; NY10 751 / 52,340).
+
+| book | clock | trades | gross before slippage $ | slippage $ | fees $ | net after slippage $ | thr2 net $ | fold A $ | fold B $ | L3M / L6M $ | WF persistence | max DD $ (weekly) | full stops /100 | date-shift: shifted runs >= real (of 10) | all gates (fixed bracket) | brackets passing all gates (of 96) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| IR_LO04 | L3 as built | 450 | 34340 | 4510 | 4356 | 25474 | 24474 | 9094 | 16380 | 8117 / 15784 | 0.67 | -12261 | 0.22 | 0 | PASS | 5 |
+| IR_NY07 | L3 as built | 603 | 58640 | 6070 | 5837 | 46733 | 45433 | 15539 | 31194 | 15333 / 17886 | 0.82 | -7157 | 0.66 | 0 | PASS | 20 |
+| IR_NY10 | L3 as built | 751 | 67190 | 7580 | 7270 | 52340 | 49510 | 25595 | 26745 | 9815 / 19917 | 0.80 | -13395 | 0.93 | 0 | PASS | 32 |
+| IR_LO04 | L2-only | 416 | -15410 | 4230 | 4027 | -23667 | -29657 | -12201 | -11466 | -5726 / -17772 | 0.00 | -28871 | 1.68 | 9 | FAIL | 0 |
+| IR_NY07 | L2-only | 580 | 21650 | 5840 | 5614 | 10196 | 10106 | -3209 | 13405 | -4260 / 4872 | 0.43 | -17307 | 0.69 | 0 | FAIL | 1 |
+| IR_NY10 | L2-only | 719 | -52240 | 7400 | 6960 | -66600 | -72220 | -9692 | -56908 | 289 / -17517 | 0.50 | -71906 | 2.92 | 10 | FAIL | 0 |
+
+**GAP (L3 minus L2-only), net after slippage and weekly max DD:** IR_LO04 +49141 $ (DD -12261 L3 vs -28871 L2); IR_NY07 +36537 $ (DD -7157 L3 vs -17307 L2); IR_NY10 +118940 $ (DD -13395 L3 vs -71906 L2). Total L3 adds about $204618 net on these three books over 42 months at 2 lots and a much shallower drawdown. With the L2 clock IR_LO04 and IR_NY10 lose money; IR_NY07 keeps +$10k but fails fold A, L3M and persistence (1 of 96 brackets passes).
+
+Density control (the L2 clock makes fewer bars per session at the same B because the L2 count is lighter than the order-message count): IR_LO04 re-run on L2 bars with 2.7x and 6.7x more bars (B080, B200): London net +6,010 $ (fold A -8,169, fold B +14,179) and -63,310 $; no bracket of 96 passes all gates at either density.
+
+**Reading, with the doubt stated:** (1) the L2-only clock does NOT keep the edge of any of the three books: they NEED L3 AS BUILT, and the relay must not code them from L2. (2) The size of the collapse (a fade book from +25k to -24k on a clock that differs only in what it counts) means the L3 result is itself fragile: an edge that disappears when the clock counts depth updates instead of order messages is more likely a property of that clock than of the market. The date-shift test passes for the L3 versions (0 of 10 shifted runs >= real); for L2 it fails or is marginal (LO04 9 of 10, NY10 10 of 10 shifted runs beat real). Recommendation: treat the three as NOT BUILDABLE from L2 and do not buy a live L3 feed on their account unless the L3 clock edge first survives an out-of-sample forward test. (3) The sized variants IRN_* of the same bases inherit the verdict.
+
+## 6. MANAGEMENT KEYS sup3 / swp / abs3 (sup2 shown as reference): L3 feed vs L2-only feed (quick-sim on the 40 manifest books, 1-s path, one value per key, nothing tuned; NOT the exact engine)
+
+L2-only feed (code/th_irl2/IRL2_feed.py, files ir_l2L2_<YYYY-MM>.parquet, all 45 months): bcan / acan = level-size decreases net of aggressor volume per 100 ms snapshot (30% of the C-action total; correlation 0.76 at the second); swpb / swps = prints of one millisecond and side hitting >= 2 prices (1.41x the packet-based sweep volume; correlation 0.93-0.94); refill = touch clear + heal on 100 ms snapshots (33% of the count; correlation 0.46). Variant L2s = same feed, each column times one constant fitted on fold A only (orig/L2: bcan 2.89, acan 2.87, swpb 0.71, swps 0.72, refill 3.23). Each book: own events and bracket, one position at a time, key exit = market at the next second with 0.25 pt slippage; baseline (no key) = sum of the 40 book streams (duplicate books included): net 1,183,759 $, 114 full stops, sum of weekly max DDs -497,890 $, 2 lots.
+
+| key | feed | change in net $ vs no key | books up / down | change fold A / fold B $ | key exits | change in full stops | change in sum of max DD $ |
+|---|---|---|---|---|---|---|---|
+| abs3 | L2 | -690 | 0 / 14 | -690 / +0 | 22 | +0 | -140 |
+| abs3 | L2s | -960 | 0 / 15 | -960 / +0 | 39 | +0 | -170 |
+| abs3 | L3 as built | -940 | 0 / 17 | -940 / +0 | 30 | +0 | -200 |
+| sup2 | L3 as built | -215886 | 2 / 38 | -124100 / -91786 | 1449 | -14 | -2006 |
+| sup3 | L2 | -215367 | 2 / 38 | -117590 / -97777 | 1403 | -13 | -5109 |
+| sup3 | L2s | -216737 | 2 / 38 | -123140 / -93597 | 1439 | -14 | -2003 |
+| sup3 | L3 as built | -216066 | 3 / 37 | -122830 / -93236 | 1441 | -14 | -2156 |
+| swp | L2 | -1324338 | 0 / 40 | -632200 / -692138 | 5823 | -101 | -195760 |
+| swp | L2s | -982676 | 2 / 38 | -447010 / -535666 | 3692 | -93 | -108511 |
+| swp | L3 as built | -1131327 | 1 / 39 | -537220 / -594107 | 4460 | -100 | -130600 |
+
+**Result:** none of the keys helps these books at the stated values with either feed (the books win 85-98% of trades with a 150-point stop; under-water exits cut trades that mostly recover). The L2-only feed is within $1,000 of the L3 feed for abs3 and within $1,400 for sup3 (-215,367 vs -216,066): the L3-versus-L2 gap is nil because the key is worthless either way. swp differs by definition sensitivity (millisecond grouping fires 1.3x as often: -1.32M raw L2, -0.98M scaled, -1.13M L3) and is destructive in all variants. VERDICT: sup3, swp, abs3 are L2-ENOUGH (L3 adds nothing in income or drawdown on these books); a better value would be another page. They are not a reason to buy L3.
+
+## 7. Record-level tape books (reason B)
+
+Not re-scored here: W-PLAN-AS owns the run-merged builders (INVR_SUNDAY_SPEC: NY09, NY10, AS04, NP06 not buildable; re-runs of AS02, NY01, NY05, NY06 queued on the D8 _CANC bars). Measured scale of the difference (merging fills of one aggressor at one price into prints): 1.02-1.03 fills per print, volume in prints of 10+ lots 6% (2026-04-01) and 18% (2024-07-10) higher, so tsf size-filter and trb tick-run bars move. The books on them (AS01, AS04, AS05, AS07, LO02, LO03, LO06, LO09, LO10, NY08, NY09, LO07, NP06) are L2-ENOUGH only after their run-merged bar is rebuilt and the book re-scored; until then NOT BUILDABLE. IR_NY10 carries both reasons and fails on reason A anyway.
