@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-29 05:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-29 06:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-29 05:45Z | AUTO-FILL step run: dispatcher alive pid 560351
+LATEST CORES.md LINE: 2026-11-29 05:55Z | AUTO-FILL step run: dispatcher alive pid 560351
 
 ## UTC TIME WRITTEN
-2026-11-29 05:45Z
+2026-11-29 06:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-29 05:45Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 33.2 GB; live reservations 3 (3 GB); workers 8, of which TP-adopted 8 (RSS 11.4 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 66.69, 67.33, 70.71
-  by tag: NYR quota 12 running 1 hungry True RSS 1.7 GB PSS 1.6 GB; NYE quota 16 running 7 hungry False RSS 9.7 GB PSS 9.1 GB
+Server 1 (this box): MemAvail 11.7 GB; live reservations 7 (7 GB); workers 14, of which TP-adopted 14 (RSS 13.1 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 72.43, 71.64, 70.95
+  by tag: NYE quota 16 running 14 hungry False RSS 13.1 GB PSS 12.7 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_L8fdaa809_ALN (x10);TL3_NYE_Lf5c4ae0d_ALNCT28p (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 57.06, 57.50, 63.76|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
+  top running jobs: TL3_NYE_L128a46c6_ALN (x22);TL3_NYE_Lf5c4ae0d_ALNCT70p (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 56.52, 55.99, 58.98|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
