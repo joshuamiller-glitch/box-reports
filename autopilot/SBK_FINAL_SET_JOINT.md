@@ -1,6 +1,14 @@
-# SBK_FINAL_SET_JOINT: the relay final loser-key set scored jointly per session, milder swaps, and the half-lot cut (agent SBK, orders 0245Z and 0158Z item 3) 29 Nov 05:08Z
+# SBK_FINAL_SET_JOINT: the relay final loser-key set scored jointly per session, milder swaps, and the half-lot cut (agent SBK, orders 0245Z and 0158Z item 3) 29 Nov 05:39Z
+
+WHICH SBK ROWS STAND (bookkeeping check, 29 Nov, after the IRM half-cut bug): on 740 set-months of 20 sets (every SBK row given to Josh: the 4 recommended single-book sets, the joint rows JW80 / J90, the final-set rows, with their bases) the engine trade count in DONE equals the rows of trades.parquet in every month (0 mismatches), every trade gross recomputes exactly from side x (exit - entry) x lots x 20 (largest error 1.1e-10 dollars), no non-finite fees, and none of these sets contains a partial exit (no half-lot cut in any SBK row). The SBK rows STAND. Note for reading them: a loser key also changes WHICH later signals are taken (chain effects: e.g. the NY AM VALUE key leaves 175 build entries untaken and adds 680 new ones over 37 months), so the session income gaps include those trades; London SBK2_FINAL equals the earlier SBK_J90 row exactly (an independent re-run of the same keys). The half-lot cut is NOT used as a base anywhere (order 0310Z); its rows (section D) are ordinary low-priority candidates.
 
 Exact engine. Cell = income / max DD / worst week / full stops per 100 trades (daily-cumulative basis of SUNDAY BUILD KEYS FINAL). BASE = the build with its own keys and NO loser key (NY TL3_DX_NY_V40C_C, Asia TL3_DX_AS_R6_BUILD_ONE with the one re-entry rule, NY PM TL3_DX_NP_V40C_C, London TL3_DX_LO_R6_Cpl60k50_Mtr50_Zg75a50 with CRUDE CU / lock / take, MF2 tr50 + zone, ZB tr50 + NFT). All windows from 2023-09 (Asia 2023-10), because every session carries at least one xs key and the ES / RTY quote feed starts 2023-08; the base is cut to the same months. Gaps = set minus base. Folds A 2023-09..2025-03, B 2025-04..2026-10.
+VERDICT (rule of 0245Z: every book carries a key; a row a little worse is not killed; milder key where the L6M session row is worse):
+- NY AM: FINAL set (FIB TSP=90, VALUE XS=1.5 vote 2 of 3, NODE TSP=90, OFI STK=30/0.25) is better than the base in all months (income +$33.3k, max DD +$8.3k, worst week +$12.6k) and fold B, but L6M is a little worse (max DD -$0.8k, worst week -$1.3k) and fold A worst week -$1.0k. Milder: NY-FIB TSP=120 instead of 90 makes every window pass except fold A worst week (-$0.4k): SHIP NY AM = FIB TSP=120, VALUE XS=1.5 vote 2 of 3, NODE TSP=90, OFI STK=30/0.25 (F2: all months income +$41.2k, DD +$11.0k, worst +$13.2k; L6M +$3.1k / +$2.8k / +$2.3k).
+- Asia: FINAL set all months income -$16.1k, max DD +$0.7k, worst week 0, fold A DD +$10.9k, fold B DD +$0.7k; L6M max DD -$1.2k (worse). Milder: AS-VWAPBRK CUT=15/0.75 instead of 0.5 passes fold B and L6M (L6M DD +$1.2k, worst +$1.3k); SHIP Asia = NR7 XS=2.0, RSI XS=2.0, VWAPBRK CUT=15/0.75 (F2 all-month / fold A rows are completing, see section E; if still pending the FINAL numbers above bound it).
+- NY PM: FINAL set all months income +$30.7k, DD +$4.7k, worst +$1.6k, both folds fine; L6M worst week -$4.5k (worse). Milder: NP-ZN CUT=15/0.75 passes everything: SHIP NY PM = ZN CUT=15/0.75, YM XS=2.0 (F2: income +$17.4k, DD +$4.7k, worst +$1.6k; L6M +$1.9k / 0 / 0).
+- London: FINAL set all months income +$62.8k, max DD +$21.4k, worst week -$1.2k; L6M max DD -$1.8k, fold B DD -$0.9k. None of the milder variants tested clears the L6M row (F2a ZB SCRR=0.5/0.1: L6M DD -$0.8k, worst week -$0.1k, income +$31.4k, all months income +$72.2k / DD +$21.1k; F2b 0.6/0.1: L6M DD -$1.6k; F2c, F2d worse). SHIP London = CRUDE live keys only, MF2 XS=1.5 persist 30 s, ZB SCRR=0.5/0.1 (F2a: the smallest L6M damage, a little worse and not killed). Every London book still carries a key except CRUDE, which has no new key by the order (its live CU / lock / take stay).
+
 
 FINAL SET: NY AM FIB TSP=90, VALUE XS=1.5 vote 2 of 3, NODE TSP=90, OFI STK=30/0.25 | Asia NR7 XS=2.0, RSI XS=2.0, VWAPBRK CUT=15/0.5 | NY PM ZN CUT=15/0.5, YM XS=2.0 | London CRUDE no new key, MF2 XS=1.5 persist 30 s, ZB SCRR=0.4/0.1.
 
@@ -13,8 +21,8 @@ FINAL SET: NY AM FIB TSP=90, VALUE XS=1.5 vote 2 of 3, NODE TSP=90, OFI STK=30/0
 | NY AM | fold B | $1,326,474 / -$120,672 / -$70,496 / 22.2 | $1,394,854 / -$111,223 / -$54,021 / 19.0 | $68,380 / $9,449 / $16,475 | DD and worst week not worse |
 | NY AM | L6M | $840,514 / -$81,522 / -$44,883 / 21.7 | $846,504 / -$82,350 / -$46,171 / 19.3 | $5,990 / -$828 / -$1,288 | worse on max DD and worst week |
 | NY AM | L3M | $232,825 / -$81,522 / -$44,883 / 21.7 | $202,363 / -$82,350 / -$46,171 / 18.9 | -$30,462 / -$828 / -$1,288 | worse on max DD and worst week |
-| Asia | all months | $1,069,786 / -$51,104 / -$36,512 / 27.4 | pending | pending |  |
-| Asia | fold A | $284,132 / -$48,323 / -$30,665 / 23.0 | pending | pending |  |
+| Asia | all months | $1,069,786 / -$51,104 / -$36,512 / 27.4 | $1,053,686 / -$50,374 / -$36,512 / 24.9 | -$16,100 / $730 / $0 | DD and worst week not worse |
+| Asia | fold A | $284,132 / -$48,323 / -$30,665 / 23.0 | $289,825 / -$37,460 / -$30,246 / 20.1 | $5,693 / $10,863 / $419 | DD and worst week not worse |
 | Asia | fold B | $785,654 / -$51,104 / -$36,512 / 29.9 | $763,860 / -$50,374 / -$36,512 / 27.6 | -$21,793 / $730 / $0 | DD and worst week not worse |
 | Asia | L6M | $442,923 / -$31,290 / -$14,177 / 30.6 | $419,626 / -$32,508 / -$12,225 / 28.1 | -$23,297 / -$1,217 / $1,952 | worse on max DD |
 | Asia | L3M | $78,826 / -$31,290 / -$14,177 / 32.1 | $59,569 / -$32,508 / -$12,225 / 29.6 | -$19,256 / -$1,217 / $1,952 | worse on max DD |
@@ -37,9 +45,9 @@ FINAL SET: NY AM FIB TSP=90, VALUE XS=1.5 vote 2 of 3, NODE TSP=90, OFI STK=30/0
 | NY-VALUE | XS=1.5 vote 2 of 3 | 19.2 / 34.3 ; 17.9 / 31.7 ; 20.2 / 36.0 ; 23.1 / 35.6 ; 24.2 / 35.2 | $218,857 / $212,677 ; $104,099 / $128,457 ; $114,758 / $84,220 ; $125,957 / $125,377 ; $18,381 / $52,588 |
 | NY-NODE | TSP=90 | 13.8 / 14.2 ; 12.1 / 12.8 ; 15.0 / 15.2 ; 14.1 / 14.2 ; 11.6 / 11.9 | $591,954 / $572,921 ; $230,713 / $235,900 ; $361,242 / $337,021 ; $352,686 / $350,341 ; $131,619 / $129,815 |
 | NY-OFI | STK=30/0.25 | 29.8 / 32.3 ; 27.7 / 30.7 ; 31.5 / 33.5 ; 31.9 / 33.5 ; 30.6 / 33.8 | $371,636 / $357,982 ; $158,871 / $159,795 ; $212,766 / $198,188 ; $65,300 / $60,838 ; $18,967 / $14,536 |
-| AS-NR7 | XS=2.0 | 35.0 / 35.6 ; 26.5 / 27.5 ; 39.1 / 40.4 ; 40.5 / 41.3 ; 46.0 / 46.0 | $347,407 / $403,205 ; $99,751 / $158,901 ; $247,656 / $244,304 ; $205,985 / $207,254 ; -$10,574 / -$7,415 |
-| AS-RSI | XS=2.0 | 13.9 / 16.1 ; 11.1 / 13.8 ; 15.2 / 17.4 ; 11.7 / 13.4 ; 11.1 / 12.9 | $178,218 / $194,046 ; $31,367 / $40,813 ; $146,851 / $153,233 ; $110,865 / $122,238 ; $44,987 / $56,750 |
-| AS-VWAPBRK | CUT=15/0.5 | 20.9 / 24.6 ; 18.2 / 21.9 ; 22.1 / 26.2 ; 23.1 / 28.1 ; 22.5 / 28.4 | $436,129 / $472,535 ; $66,776 / $84,418 ; $369,353 / $388,117 ; $102,776 / $113,431 ; $25,157 / $29,491 |
+| AS-NR7 | XS=2.0 | 33.8 / 35.6 ; 25.1 / 27.5 ; 39.1 / 40.4 ; 40.5 / 41.3 ; 46.0 / 46.0 | $389,909 / $403,205 ; $142,253 / $158,901 ; $247,656 / $244,304 ; $205,985 / $207,254 ; -$10,574 / -$7,415 |
+| AS-RSI | XS=2.0 | 13.4 / 16.1 ; 10.3 / 13.8 ; 15.2 / 17.4 ; 11.7 / 13.4 ; 11.1 / 12.9 | $191,028 / $194,046 ; $44,176 / $40,813 ; $146,851 / $153,233 ; $110,865 / $122,238 ; $44,987 / $56,750 |
+| AS-VWAPBRK | CUT=15/0.5 | 20.5 / 24.6 ; 17.7 / 21.9 ; 22.1 / 26.2 ; 23.1 / 28.1 ; 22.5 / 28.4 | $472,749 / $472,535 ; $103,396 / $84,418 ; $369,353 / $388,117 ; $102,776 / $113,431 ; $25,157 / $29,491 |
 | NP-ZN | CUT=15/0.5 | 15.0 / 17.1 ; 11.8 / 12.4 ; 17.4 / 20.6 ; 16.9 / 20.9 ; 10.2 / 12.3 | $446,290 / $427,694 ; $231,049 / $232,001 ; $215,241 / $195,693 ; $131,611 / $120,361 ; $119,921 / $113,475 |
 | NP-YM | XS=2.0 | 12.9 / 15.7 ; 12.2 / 15.1 ; 13.8 / 16.4 ; 12.2 / 15.7 ; 6.8 / 13.5 | $413,928 / $401,800 ; $262,333 / $237,156 ; $151,595 / $164,645 ; $72,128 / $75,508 ; $27,369 / $32,339 |
 | LO-CRUDE | none new (live CU / LK / TK) | 8.2 / 8.2 ; 5.8 / 5.8 ; 9.9 / 9.9 ; 10.0 / 10.0 ; 10.1 / 10.1 | $321,797 / $321,797 ; $107,029 / $107,029 ; $214,769 / $214,769 ; $157,804 / $157,804 ; $111,261 / $111,261 |
@@ -58,10 +66,10 @@ Milder = XS 2.0 / 2.5 sigma, TSP=120, CUT=15/0.75, STK=45/0.25, SCRR=0.5/0.1. Ru
 | NY AM | NY-VALUE | {xs: {k: 2.5, need: 2}} | $11,964 / -$4,108 / $12,581 | -$42,472 / -$4,108 / -$1,033 | $54,437 / $9,430 / $14,727 | -$22,245 / -$2,277 / -$2,277 | -$12,406 / -$2,277 / -$2,277 | NO |
 | NY AM | NY-NODE | {tstop: [120]} | $38,453 / $4,034 / $12,330 | -$25,912 / $4,034 / -$1,283 | $64,365 / $15,879 / $16,475 | $6,550 / -$828 / -$1,288 | -$29,057 / -$828 / -$1,288 | NO |
 | NY AM | NY-OFI | {stuck: [45, 0.25]} | $28,214 / $12,597 / $13,950 | -$43,347 / $12,597 / $336 | $71,561 / $10,074 / $16,475 | $5,949 / -$828 / -$1,288 | -$30,519 / -$828 / -$1,288 | NO |
-| Asia | (all final) | FINAL | pending | pending | -$21,793 / $730 / $0 | -$23,297 / -$1,217 / $1,952 | -$19,256 / -$1,217 / $1,952 | NO |
+| Asia | (all final) | FINAL | -$16,100 / $730 / $0 | $5,693 / $10,863 / $419 | -$21,793 / $730 / $0 | -$23,297 / -$1,217 / $1,952 | -$19,256 / -$1,217 / $1,952 | NO |
 | Asia | AS-NR7 | {xs: {k: 2.5}} | pending | pending | -$18,232 / $605 / $0 | -$19,389 / -$1,217 / $1,952 | -$14,078 / -$1,217 / $1,952 | NO |
 | Asia | AS-RSI | {xs: {k: 2.5}} | pending | pending | -$20,180 / $730 / $0 | -$20,418 / -$2,642 / $1,952 | -$15,987 / -$2,642 / $1,952 | NO |
-| Asia | AS-VWAPBRK | {cutat: [15, 0.75]} | pending | pending | pending | -$12,122 / $1,212 / $1,310 | -$11,328 / $1,212 / $1,310 | yes |
+| Asia | AS-VWAPBRK | {cutat: [15, 0.75]} | -$15,554 / $1,854 / $0 | -$10,740 / $4,733 / $419 | -$4,814 / $1,854 / $0 | -$12,122 / $1,212 / $1,310 | -$11,328 / $1,212 / $1,310 | yes |
 | NY PM | (all final) | FINAL | $30,725 / $4,665 / $1,585 | $24,226 / $0 / $1,224 | $6,499 / $4,665 / $1,585 | $7,870 / $1,203 / -$4,498 | $1,476 / $0 / $0 | NO |
 | NY PM | NP-ZN | {cutat: [15, 0.75]} | $17,404 / $4,665 / $1,585 | $25,177 / $0 / $1,224 | -$7,774 / $4,665 / $1,585 | $1,896 / $0 / $0 | $306 / $0 / $0 | yes |
 | NY PM | NP-YM | {xs: {k: 2.5}} | $21,302 / $4,050 / $0 | $18,099 / $0 / $0 | $3,203 / $4,050 / $0 | $7,745 / $1,203 / -$4,498 | $1,351 / $0 / $0 | NO |
@@ -70,63 +78,105 @@ Milder = XS 2.0 / 2.5 sigma, TSP=120, CUT=15/0.75, STK=45/0.25, SCRR=0.5/0.1. Ru
 | London | LO-IMB | {xs: {k: 2.5, persist: 30}} | $53,775 / $13,519 / -$930 | -$19,634 / -$3,084 / -$3,465 | $73,409 / -$420 / -$930 | $45,459 / -$2,742 / -$496 | $21,178 / -$5,685 / -$1,654 | NO |
 | London | LO-ZB | {scr: [0.5, 0.1]} | $72,241 / $21,073 / -$1,189 | $10,232 / $5,606 / -$435 | $62,009 / -$870 / -$1,189 | $31,428 / -$763 / -$127 | $14,136 / -$3,705 / $426 | NO |
 
+## E. FINAL2 = the final set with the milder key on the books that make the L6M row worse (section C), and London variants
+
+NY AM F2: NY-FIB TSP=120 (others final). Asia F2: AS-VWAPBRK CUT=15/0.75. NY PM F2: NP-ZN CUT=15/0.75. London: a = ZB SCRR=0.5/0.1; b = ZB SCRR=0.6/0.1; c = IMB XS=2.0 persist 30 s + ZB 0.5/0.1; d = IMB XS=2.5 persist 30 s + ZB 0.6/0.1 (CRUDE keeps its live keys, nothing added).
+
+| session | set | window | base | set | gap income / max DD / worst week | verdict |
+|---|---|---|---|---|---|---|
+| NY AM | F2 | all months | $2,171,971 / -$124,011 / -$70,496 / 21.2 | $2,213,123 / -$113,020 / -$57,330 / 18.1 | $41,151 / $10,991 / $13,166 | DD and worst week not worse |
+| NY AM | F2 | fold A | $845,497 / -$124,011 / -$56,882 / 19.8 | $837,597 / -$109,382 / -$57,330 / 16.6 | -$7,900 / $14,629 / -$448 | worse on worst week |
+| NY AM | F2 | fold B | $1,326,474 / -$120,672 / -$70,496 / 22.2 | $1,375,526 / -$113,020 / -$53,947 / 19.1 | $49,052 / $7,651 / $16,549 | DD and worst week not worse |
+| NY AM | F2 | L6M | $840,514 / -$81,522 / -$44,883 / 21.7 | $843,582 / -$78,756 / -$42,625 / 19.4 | $3,068 / $2,766 / $2,259 | DD and worst week not worse |
+| NY AM | F2 | L3M | $232,825 / -$81,522 / -$44,883 / 21.7 | $200,536 / -$78,756 / -$42,577 / 19.0 | -$32,289 / $2,766 / $2,306 | DD and worst week not worse |
+| Asia | F2 | all months | $1,069,786 / -$51,104 / -$36,512 / 27.4 | pending | pending |  |
+| Asia | F2 | fold A | $284,132 / -$48,323 / -$30,665 / 23.0 | pending | pending |  |
+| Asia | F2 | fold B | $785,654 / -$51,104 / -$36,512 / 29.9 | $780,840 / -$49,249 / -$36,512 / 28.8 | -$4,814 / $1,854 / $0 | DD and worst week not worse |
+| Asia | F2 | L6M | $442,923 / -$31,290 / -$14,177 / 30.6 | $430,801 / -$30,079 / -$12,867 / 29.6 | -$12,122 / $1,212 / $1,310 | DD and worst week not worse |
+| Asia | F2 | L3M | $78,826 / -$31,290 / -$14,177 / 32.1 | $67,498 / -$30,079 / -$12,867 / 31.0 | -$11,328 / $1,212 / $1,310 | DD and worst week not worse |
+| NY PM | F2 | all months | $829,494 / -$59,225 / -$32,738 / 9.6 | $846,898 / -$54,560 / -$31,153 / 8.1 | $17,404 / $4,665 / $1,585 | DD and worst week not worse |
+| NY PM | F2 | fold A | $469,156 / -$38,450 / -$16,986 / 9.8 | $494,334 / -$38,450 / -$15,763 / 8.1 | $25,177 / $0 / $1,224 | DD and worst week not worse |
+| NY PM | F2 | fold B | $360,338 / -$59,225 / -$32,738 / 9.3 | $352,564 / -$54,560 / -$31,153 / 8.1 | -$7,774 / $4,665 / $1,585 | DD and worst week not worse |
+| NY PM | F2 | L6M | $195,869 / -$51,740 / -$13,717 / 8.9 | $197,765 / -$51,740 / -$13,717 / 7.3 | $1,896 / $0 / $0 | DD and worst week not worse |
+| NY PM | F2 | L3M | $145,814 / -$10,961 / -$3,204 / 7.6 | $146,120 / -$10,961 / -$3,204 / 4.5 | $306 / $0 / $0 | DD and worst week not worse |
+| London | F2a | all months | $476,210 / -$107,869 / -$76,503 / 17.4 | $548,451 / -$86,796 / -$77,693 / 13.5 | $72,241 / $21,073 / -$1,189 | worse on worst week |
+| London | F2a | fold A | $168,463 / -$83,442 / -$30,333 / 15.6 | $178,695 / -$77,835 / -$30,768 / 11.4 | $10,232 / $5,606 / -$435 | worse on worst week |
+| London | F2a | fold B | $307,747 / -$77,254 / -$76,503 / 18.6 | $369,756 / -$78,124 / -$77,693 / 14.8 | $62,009 / -$870 / -$1,189 | worse on max DD and worst week |
+| London | F2a | L6M | $213,853 / -$40,886 / -$20,316 / 18.5 | $245,282 / -$41,648 / -$20,442 / 15.0 | $31,428 / -$763 / -$127 | worse on max DD and worst week |
+| London | F2a | L3M | $149,084 / -$37,943 / -$19,158 / 18.6 | $163,220 / -$41,648 / -$18,732 / 14.8 | $14,136 / -$3,705 / $426 | worse on max DD |
+| London | F2b | all months | $476,210 / -$107,869 / -$76,503 / 17.4 | $499,975 / -$89,592 / -$80,588 / 13.8 | $23,764 / $18,276 / -$4,085 | worse on worst week |
+| London | F2b | fold A | $168,463 / -$83,442 / -$30,333 / 15.6 | $174,155 / -$80,337 / -$30,368 / 11.6 | $5,692 / $3,105 / -$35 | worse on worst week |
+| London | F2b | fold B | $307,747 / -$77,254 / -$76,503 / 18.6 | $325,820 / -$81,019 / -$80,588 / 15.3 | $18,073 / -$3,765 / -$4,085 | worse on max DD and worst week |
+| London | F2b | L6M | $213,853 / -$40,886 / -$20,316 / 18.5 | $225,524 / -$42,442 / -$19,836 / 15.6 | $11,671 / -$1,557 / $480 | worse on max DD |
+| London | F2b | L3M | $149,084 / -$37,943 / -$19,158 / 18.6 | $144,264 / -$42,442 / -$18,462 / 15.5 | -$4,820 / -$4,499 / $696 | worse on max DD |
+| London | F2c | all months | $476,210 / -$107,869 / -$76,503 / 17.4 | $538,555 / -$90,797 / -$77,518 / 15.2 | $62,345 / $17,072 / -$1,015 | worse on worst week |
+| London | F2c | fold A | $168,463 / -$83,442 / -$30,333 / 15.6 | $168,943 / -$79,767 / -$30,343 / 13.3 | $480 / $3,675 / -$10 | worse on worst week |
+| London | F2c | fold B | $307,747 / -$77,254 / -$76,503 / 18.6 | $369,612 / -$77,644 / -$77,518 / 16.4 | $61,865 / -$390 / -$1,015 | worse on max DD and worst week |
+| London | F2c | L6M | $213,853 / -$40,886 / -$20,316 / 18.5 | $245,059 / -$42,638 / -$20,442 / 16.5 | $31,206 / -$1,753 / -$127 | worse on max DD and worst week |
+| London | F2c | L3M | $149,084 / -$37,943 / -$19,158 / 18.6 | $163,469 / -$42,638 / -$19,737 / 16.6 | $14,384 / -$4,695 / -$579 | worse on max DD and worst week |
+| London | F2d | all months | $476,210 / -$107,869 / -$76,503 / 17.4 | $490,967 / -$97,445 / -$80,328 / 16.3 | $14,757 / $10,424 / -$3,825 | worse on worst week |
+| London | F2d | fold A | $168,463 / -$83,442 / -$30,333 / 15.6 | $161,656 / -$85,444 / -$29,943 / 14.5 | -$6,808 / -$2,003 / $390 | worse on max DD |
+| London | F2d | fold B | $307,747 / -$77,254 / -$76,503 / 18.6 | $329,312 / -$80,569 / -$80,328 / 17.5 | $21,565 / -$3,315 / -$3,825 | worse on max DD and worst week |
+| London | F2d | L6M | $213,853 / -$40,886 / -$20,316 / 18.5 | $226,976 / -$43,432 / -$19,467 / 17.5 | $13,123 / -$2,547 / $848 | worse on max DD |
+| London | F2d | L3M | $149,084 / -$37,943 / -$19,158 / 18.6 | $145,443 / -$43,432 / -$19,467 / 17.7 | -$3,641 / -$5,489 / -$309 | worse on max DD and worst week |
+
 ## D. Half-lot cut on the 12 build books (part: sell half of the lots at market once, needs >= 2 lots; a 1-lot trade cannot be halved), on top of the build keys and the final set
 
 Per book: only that book carries the cut, others at the final set; gaps vs the FINAL joint row of the session (the row of section A). Joint: all books of the session carry it. p5 / p10 / p15 = open loss of 5 / 10 / 15 points, r10 / r20 / r33 = 0.1 / 0.2 / 0.33 of the book stop distance. Lots: LO MF2 has 1 lot and LO-ZB 1-2 lots in the build events, so the cut does nothing or little there.
 
 | session | scope | cut | all months gap income / DD / worst | fold A | fold B | L6M | L3M | trades with a cut (full stops per 100 final -> cut) |
 |---|---|---|---|---|---|---|---|---|
-| NY AM | JOINT | p5 | pending | pending | pending | -$536,638 / $2,703 / $3,986 | -$140,481 / $2,703 / $3,986 | pending (low priority, retracted base) |
-| NY AM | NY-FIB | p5 | pending | pending | pending | -$236,454 / $12,876 / $9,099 | -$53,345 / $12,876 / $13,445 | pending (low priority, retracted base) |
-| NY AM | NY-VALUE | p5 | pending | pending | pending | -$78,408 / -$1,646 / -$4,996 | -$13,847 / -$1,646 / $5,123 | pending (low priority, retracted base) |
+| NY AM | JOINT | p5 | -$1,416,061 / $2,391 / $15,670 | -$507,682 / $42,310 / $28,589 | -$908,379 / -$2,143 / $11,836 | -$536,638 / $2,703 / $3,986 | -$140,481 / $2,703 / $3,986 | 17.8 -> 0.0 |
+| NY AM | NY-FIB | p5 | -$645,931 / $11,469 / $6,941 | -$212,321 / $30,860 / $15,088 | -$433,610 / $6,935 / $3,107 | -$236,454 / $12,876 / $9,099 | -$53,345 / $12,876 / $13,445 | 17.8 -> 14.4 |
+| NY AM | NY-VALUE | p5 | -$194,952 / -$8,684 / -$4,915 | -$70,163 / -$8,684 / -$4,915 | -$124,789 / -$1,949 / -$3,540 | -$78,408 / -$1,646 / -$4,996 | -$13,847 / -$1,646 / $5,123 | 17.8 -> 14.1 |
 | NY AM | NY-NODE | p5 | -$432,139 / -$18,069 / $9,290 | -$160,092 / -$18,069 / $9,290 | -$272,047 / $14,820 / $5,760 | -$208,588 / $6,973 / $1,893 | -$72,102 / $6,973 / $2,053 | 17.8 -> 13.6 |
-| NY AM | NY-OFI | p5 | pending | pending | pending | -$47,103 / -$1,795 / -$4,224 | -$12,398 / -$1,795 / -$1,970 | pending (low priority, retracted base) |
-| NY AM | JOINT | p10 | pending | pending | pending | -$478,197 / $18,254 / $11,774 | -$124,311 / $18,254 / $11,957 | pending (low priority, retracted base) |
-| NY AM | NY-FIB | p10 | pending | pending | pending | -$217,247 / $13,416 / $11,169 | -$52,280 / $13,416 / $14,735 | pending (low priority, retracted base) |
-| NY AM | NY-VALUE | p10 | pending | pending | pending | -$36,790 / $4,198 / -$8,281 | -$5,958 / $4,198 / $6,228 | pending (low priority, retracted base) |
+| NY AM | NY-OFI | p5 | -$230,663 / $1,089 / -$735 | -$114,433 / $3,516 / -$735 | -$116,230 / -$3,445 / -$1,486 | -$47,103 / -$1,795 / -$4,224 | -$12,398 / -$1,795 / -$1,970 | 17.8 -> 11.4 |
+| NY AM | JOINT | p10 | -$1,384,116 / -$15,519 / $9,357 | -$546,395 / $4,702 / $23,613 | -$837,721 / -$20,053 / $5,524 | -$478,197 / $18,254 / $11,774 | -$124,311 / $18,254 / $11,957 | 17.8 -> 0.0 |
+| NY AM | NY-FIB | p10 | -$628,115 / $8,014 / $4,566 | -$234,056 / $29,400 / $12,398 | -$394,059 / $3,480 / $732 | -$217,247 / $13,416 / $11,169 | -$52,280 / $13,416 / $14,735 | 17.8 -> 14.4 |
+| NY AM | NY-VALUE | p10 | -$156,298 / -$22,399 / -$3,205 | -$80,193 / -$22,399 / -$3,205 | -$76,104 / -$709 / -$4,270 | -$36,790 / $4,198 / -$8,281 | -$5,958 / $4,198 / $6,228 | 17.8 -> 14.1 |
 | NY AM | NY-NODE | p10 | -$426,403 / -$16,483 / $7,570 | -$163,001 / -$16,483 / $7,570 | -$263,402 / $12,645 / $5,620 | -$207,848 / $2,215 / -$502 | -$67,792 / $8,203 / $2,093 | 17.8 -> 13.6 |
-| NY AM | NY-OFI | p10 | pending | pending | pending | -$43,788 / $780 / -$889 | -$13,678 / $780 / -$60 | pending (low priority, retracted base) |
-| NY AM | JOINT | p15 | pending | pending | pending | -$464,653 / $11,935 / $2,949 | -$144,025 / $11,935 / $8,333 | pending (low priority, retracted base) |
-| NY AM | NY-FIB | p15 | pending | pending | pending | -$199,721 / $8,361 / $8,514 | -$52,555 / $8,361 / $11,145 | pending (low priority, retracted base) |
-| NY AM | NY-VALUE | p15 | pending | pending | pending | -$41,323 / -$5,160 / -$8,531 | -$17,395 / -$5,160 / -$2,145 | pending (low priority, retracted base) |
+| NY AM | NY-OFI | p10 | -$230,188 / $929 / $1,940 | -$104,557 / $2,986 / $1,940 | -$125,632 / -$3,605 / -$1,836 | -$43,788 / $780 / -$889 | -$13,678 / $780 / -$60 | 17.8 -> 11.4 |
+| NY AM | JOINT | p15 | -$1,272,387 / $754 / $12,943 | -$485,569 / $17,045 / $25,319 | -$786,818 / -$3,781 / $9,109 | -$464,653 / $11,935 / $2,949 | -$144,025 / $11,935 / $8,333 | 17.8 -> 0.0 |
+| NY AM | NY-FIB | p15 | -$542,095 / $3,505 / $5,721 | -$214,463 / $28,610 / $11,583 | -$327,633 / -$1,029 / $1,887 | -$199,721 / $8,361 / $8,514 | -$52,555 / $8,361 / $11,145 | 17.8 -> 14.4 |
+| NY AM | NY-VALUE | p15 | -$135,805 / $3,840 / -$460 | -$40,591 / $3,840 / -$460 | -$95,214 / $1,855 / -$1,335 | -$41,323 / -$5,160 / -$8,531 | -$17,395 / -$5,160 / -$2,145 | 17.8 -> 14.1 |
 | NY AM | NY-NODE | p15 | -$420,475 / -$20,234 / $6,260 | -$173,442 / -$20,234 / $6,260 | -$247,033 / $7,780 / $5,280 | -$198,562 / $5,850 / -$467 | -$62,682 / $6,068 / -$467 | 17.8 -> 13.6 |
-| NY AM | NY-OFI | p15 | pending | pending | pending | -$43,278 / -$805 / -$1,310 | -$18,938 / -$805 / -$1,310 | pending (low priority, retracted base) |
-| NY AM | JOINT | r10 | pending | pending | pending | -$511,712 / $8,763 / $9,831 | -$147,565 / $8,763 / $9,831 | pending (low priority, retracted base) |
-| NY AM | NY-FIB | r10 | pending | pending | pending | -$214,043 / $11,851 / $10,439 | -$59,140 / $11,851 / $13,505 | pending (low priority, retracted base) |
-| NY AM | NY-VALUE | r10 | pending | pending | pending | -$81,985 / -$9,538 / -$6,426 | -$29,163 / -$9,538 / -$2,774 | pending (low priority, retracted base) |
-| NY AM | NY-NODE | r10 | pending | pending | pending | -$206,868 / $5,040 / $443 | -$70,587 / $8,618 / $2,298 | pending (low priority, retracted base) |
-| NY AM | NY-OFI | r10 | pending | pending | pending | -$45,648 / -$865 / -$4,434 | -$11,813 / -$865 / -$1,040 | pending (low priority, retracted base) |
-| NY AM | JOINT | r20 | pending | pending | pending | -$413,293 / $5,475 / -$936 | -$141,246 / $5,475 / $2,183 | pending (low priority, retracted base) |
-| NY AM | NY-FIB | r20 | pending | pending | pending | -$133,668 / $13,825 / $3,864 | -$44,351 / $13,825 / $7,050 | pending (low priority, retracted base) |
-| NY AM | NY-VALUE | r20 | pending | pending | pending | -$30,893 / -$2,675 / -$7,616 | -$9,551 / -$2,675 / $280 | pending (low priority, retracted base) |
-| NY AM | NY-NODE | r20 | pending | pending | pending | -$198,927 / -$2,126 / -$3,307 | -$68,466 / -$2,126 / -$3,307 | pending (low priority, retracted base) |
-| NY AM | NY-OFI | r20 | pending | pending | pending | -$47,238 / $55 / -$1,889 | -$17,493 / $55 / -$620 | pending (low priority, retracted base) |
-| NY AM | JOINT | r33 | pending | pending | pending | -$349,965 / $8,687 / -$5,431 | -$116,969 / $8,687 / $5,547 | pending (low priority, retracted base) |
-| NY AM | NY-FIB | r33 | pending | pending | pending | -$102,010 / $17,755 / -$3,436 | -$40,533 / $17,755 / $13,630 | pending (low priority, retracted base) |
-| NY AM | NY-VALUE | r33 | pending | pending | pending | -$43,482 / -$5,290 / -$11,560 | -$15,835 / -$5,290 / -$1,570 | pending (low priority, retracted base) |
-| NY AM | NY-NODE | r33 | pending | pending | pending | -$181,636 / -$4,578 / -$4,973 | -$59,033 / -$4,578 / -$4,973 | pending (low priority, retracted base) |
-| NY AM | NY-OFI | r33 | pending | pending | pending | -$40,990 / -$1,365 / -$3,534 | -$12,993 / -$1,365 / -$2,710 | pending (low priority, retracted base) |
+| NY AM | NY-OFI | p15 | -$233,468 / -$2,041 / $1,740 | -$97,331 / $946 / $1,740 | -$136,137 / -$6,575 / -$1,381 | -$43,278 / -$805 / -$1,310 | -$18,938 / -$805 / -$1,310 | 17.8 -> 11.4 |
+| NY AM | JOINT | r10 | -$1,390,344 / -$2,940 / $17,503 | -$542,858 / $16,262 / $25,084 | -$847,486 / -$7,474 / $13,669 | -$511,712 / $8,763 / $9,831 | -$147,565 / $8,763 / $9,831 | 17.8 -> 0.0 |
+| NY AM | NY-FIB | r10 | -$608,340 / $10,149 / $6,771 | -$239,006 / $28,680 / $11,618 | -$369,333 / $5,615 / $2,937 | -$214,043 / $11,851 / $10,439 | -$59,140 / $11,851 / $13,505 | 17.8 -> 14.4 |
+| NY AM | NY-VALUE | r10 | -$194,846 / -$14,373 / -$5,220 | -$64,998 / -$14,373 / -$5,220 | -$129,848 / -$9,379 / -$3,940 | -$81,985 / -$9,538 / -$6,426 | -$29,163 / -$9,538 / -$2,774 | 17.8 -> 14.1 |
+| NY AM | NY-NODE | r10 | -$440,768 / -$17,088 / $7,790 | -$178,401 / -$17,088 / $7,790 | -$262,367 / $14,020 / $5,700 | -$206,868 / $5,040 / $443 | -$70,587 / $8,618 / $2,298 | 17.8 -> 13.6 |
+| NY AM | NY-OFI | r10 | -$220,738 / $314 / $85 | -$99,988 / $3,471 / $85 | -$120,750 / -$4,220 / -$1,651 | -$45,648 / -$865 / -$4,434 | -$11,813 / -$865 / -$1,040 | 17.8 -> 11.4 |
+| NY AM | JOINT | r20 | -$1,197,191 / -$6,190 / $10,748 | -$474,540 / $847 / $26,540 | -$722,651 / -$10,725 / $6,914 | -$413,293 / $5,475 / -$936 | -$141,246 / $5,475 / $2,183 | 17.8 -> 0.0 |
+| NY AM | NY-FIB | r20 | -$467,655 / -$855 / $9,999 | -$198,441 / $25,295 / $12,149 | -$269,214 / -$5,389 / $6,165 | -$133,668 / $13,825 / $3,864 | -$44,351 / $13,825 / $7,050 | 17.8 -> 14.4 |
+| NY AM | NY-VALUE | r20 | -$136,843 / -$12,813 / -$3,370 | -$53,137 / -$12,813 / -$3,370 | -$83,706 / $1,576 / -$4,885 | -$30,893 / -$2,675 / -$7,616 | -$9,551 / -$2,675 / $280 | 17.8 -> 14.1 |
+| NY AM | NY-NODE | r20 | -$402,278 / -$16,189 / $4,925 | -$155,183 / -$16,189 / $4,925 | -$247,095 / $6,130 / $4,543 | -$198,927 / -$2,126 / -$3,307 | -$68,466 / -$2,126 / -$3,307 | 17.8 -> 13.7 |
+| NY AM | NY-OFI | r20 | -$243,501 / -$716 / $1,673 | -$113,455 / $1,151 / $2,560 | -$130,047 / -$5,250 / -$2,161 | -$47,238 / $55 / -$1,889 | -$17,493 / $55 / -$620 | 17.8 -> 11.4 |
+| NY AM | JOINT | r33 | -$959,523 / -$44,554 / $5,052 | -$312,188 / $23,193 / $21,179 | -$647,335 / -$49,089 / $1,219 | -$349,965 / $8,687 / -$5,431 | -$116,969 / $8,687 / $5,547 | 17.8 -> 0.0 |
+| NY AM | NY-FIB | r33 | -$275,349 / $10,036 / $3,731 | -$124,453 / $17,963 / $10,783 | -$150,896 / $5,502 / -$103 | -$102,010 / $17,755 / -$3,436 | -$40,533 / $17,755 / $13,630 | 17.8 -> 14.4 |
+| NY AM | NY-VALUE | r33 | -$70,657 / $3,345 / -$730 | $21,273 / $3,345 / -$730 | -$91,930 / $190 / -$3,709 | -$43,482 / -$5,290 / -$11,560 | -$15,835 / -$5,290 / -$1,570 | 17.8 -> 14.1 |
+| NY AM | NY-NODE | r33 | -$440,620 / -$7,614 / $6,485 | -$154,824 / -$7,614 / $6,485 | -$285,796 / $1,339 / $2,877 | -$181,636 / -$4,578 / -$4,973 | -$59,033 / -$4,578 / -$4,973 | 17.8 -> 13.7 |
+| NY AM | NY-OFI | r33 | -$220,593 / $564 / $655 | -$90,705 / $1,130 / $655 | -$129,889 / -$3,970 / -$296 | -$40,990 / -$1,365 / -$3,534 | -$12,993 / -$1,365 / -$2,710 | 17.8 -> 11.4 |
 | Asia | JOINT | p5 | pending | pending | -$327,326 / $6,039 / $8,762 | -$166,879 / $14,861 / $2,459 | -$29,952 / $15,538 / $2,459 | pending (low priority, retracted base) |
 | Asia | AS-NR7 | p5 | pending | pending | -$114,911 / $9,584 / $3,383 | -$89,991 / $5,925 / -$1,988 | -$4,167 / $5,925 / -$1,988 | pending (low priority, retracted base) |
 | Asia | AS-RSI | p5 | pending | pending | -$70,596 / -$311 / $768 | -$37,402 / $377 / -$1,397 | -$17,849 / $377 / -$1,397 | pending (low priority, retracted base) |
-| Asia | AS-VWAPBRK | p5 | pending | pending | -$132,566 / $2,901 / $3,138 | -$38,632 / $9,419 / $1,071 | -$9,583 / $9,419 / $1,071 | pending (low priority, retracted base) |
-| Asia | JOINT | p10 | pending | pending | -$256,552 / $8,118 / $5,427 | -$150,635 / $12,694 / $3,024 | -$21,168 / $12,694 / $3,024 | nan -> 0.0 |
+| Asia | AS-VWAPBRK | p5 | -$189,851 / $2,901 / $3,138 | -$57,285 / -$1,301 / $4,171 | -$132,566 / $2,901 / $3,138 | -$38,632 / $9,419 / $1,071 | -$9,583 / $9,419 / $1,071 | 24.9 -> 17.4 |
+| Asia | JOINT | p10 | -$413,047 / -$23,598 / $5,427 | -$156,495 / -$27,757 / $1,207 | -$256,552 / $8,118 / $5,427 | -$150,635 / $12,694 / $3,024 | -$21,168 / $12,694 / $3,024 | 24.9 -> 0.0 |
 | Asia | AS-NR7 | p10 | pending | pending | -$93,169 / $9,995 / $4,356 | -$81,432 / $4,790 / -$508 | -$1,182 / $4,790 / -$508 | pending (low priority, retracted base) |
-| Asia | AS-RSI | p10 | pending | pending | -$58,533 / $84 / $408 | -$32,083 / $687 / -$1,481 | -$13,996 / $687 / -$1,481 | pending (low priority, retracted base) |
-| Asia | AS-VWAPBRK | p10 | pending | pending | -$94,606 / $4,325 / $2,033 | -$38,842 / $6,449 / -$610 | -$10,213 / $6,449 / -$610 | pending (low priority, retracted base) |
+| Asia | AS-RSI | p10 | -$77,403 / $84 / $408 | -$18,870 / -$1,419 / $1,790 | -$58,533 / $84 / $408 | -$32,083 / $687 / -$1,481 | -$13,996 / $687 / -$1,481 | 24.9 -> 23.0 |
+| Asia | AS-VWAPBRK | p10 | -$156,131 / $4,325 / $2,033 | -$61,525 / -$5,876 / $1,325 | -$94,606 / $4,325 / $2,033 | -$38,842 / $6,449 / -$610 | -$10,213 / $6,449 / -$610 | 24.9 -> 17.4 |
 | Asia | JOINT | p15 | pending | pending | -$244,389 / $7,643 / $3,987 | -$154,361 / $6,999 / $734 | -$23,683 / $6,999 / $734 | pending (low priority, retracted base) |
 | Asia | AS-NR7 | p15 | pending | pending | -$101,015 / $6,295 / $2,882 | -$83,312 / $6,170 / $1,180 | -$5,932 / $6,170 / $1,180 | pending (low priority, retracted base) |
 | Asia | AS-RSI | p15 | pending | pending | -$53,048 / -$681 / $53 | -$32,218 / $192 / -$1,851 | -$12,436 / $192 / -$1,851 | pending (low priority, retracted base) |
 | Asia | AS-VWAPBRK | p15 | pending | pending | -$74,356 / $3,775 / $1,053 | -$39,605 / $5,275 / -$1,510 | -$8,435 / $5,275 / -$1,510 | pending (low priority, retracted base) |
-| Asia | JOINT | r10 | pending | pending | -$325,960 / $7,460 / $7,777 | -$169,104 / $13,679 / $3,505 | -$30,787 / $13,679 / $3,505 | pending (low priority, retracted base) |
+| Asia | JOINT | r10 | -$472,380 / $1,792 / $7,777 | -$146,420 / -$4,516 / $6,057 | -$325,960 / $7,460 / $7,777 | -$169,104 / $13,679 / $3,505 | -$30,787 / $13,679 / $3,505 | 24.9 -> 0.0 |
 | Asia | AS-NR7 | r10 | pending | pending | -$105,796 / $12,204 / $6,487 | -$86,506 / $6,406 / -$3,183 | -$2,176 / $6,406 / -$3,183 | pending (low priority, retracted base) |
-| Asia | AS-RSI | r10 | pending | pending | -$70,961 / -$881 / $723 | -$38,207 / $242 / -$1,422 | -$18,789 / $242 / -$1,422 | pending (low priority, retracted base) |
-| Asia | AS-VWAPBRK | r10 | pending | pending | -$135,876 / $2,961 / $3,198 | -$43,537 / $5,554 / -$2,802 | -$11,468 / $5,554 / -$2,802 | pending (low priority, retracted base) |
+| Asia | AS-RSI | r10 | -$89,781 / -$881 / $723 | -$18,820 / -$1,339 / $2,270 | -$70,961 / -$881 / $723 | -$38,207 / $242 / -$1,422 | -$18,789 / $242 / -$1,422 | 24.9 -> 23.0 |
+| Asia | AS-VWAPBRK | r10 | -$197,366 / $2,961 / $3,198 | -$61,490 / -$541 / $1,075 | -$135,876 / $2,961 / $3,198 | -$43,537 / $5,554 / -$2,802 | -$11,468 / $5,554 / -$2,802 | 24.9 -> 17.4 |
 | Asia | JOINT | r20 | pending | pending | -$265,231 / $9,153 / $5,772 | -$138,910 / $15,703 / $3,479 | -$8,497 / $15,703 / $3,479 | pending (low priority, retracted base) |
 | Asia | AS-NR7 | r20 | pending | pending | -$92,600 / $7,489 / $2,223 | -$71,256 / $11,235 / $157 | $10,018 / $11,235 / $157 | pending (low priority, retracted base) |
-| Asia | AS-RSI | r20 | pending | pending | -$55,518 / -$156 / $223 | -$32,383 / $177 / -$1,601 | -$14,376 / $177 / -$1,601 | pending (low priority, retracted base) |
+| Asia | AS-RSI | r20 | -$74,983 / -$156 / $223 | -$19,465 / -$1,554 / $1,500 | -$55,518 / -$156 / $223 | -$32,383 / $177 / -$1,601 | -$14,376 / $177 / -$1,601 | 24.9 -> 23.0 |
 | Asia | AS-VWAPBRK | r20 | pending | pending | -$110,126 / $2,940 / $1,753 | -$37,207 / $6,979 / -$485 | -$8,578 / $6,979 / -$485 | pending (low priority, retracted base) |
-| Asia | JOINT | r33 | pending | pending | -$245,123 / $5,133 / $4,592 | -$157,296 / $7,938 / $929 | -$21,763 / $7,938 / $929 | pending (low priority, retracted base) |
+| Asia | JOINT | r33 | -$348,809 / -$15,882 / $4,592 | -$103,686 / -$17,521 / -$1,163 | -$245,123 / $5,133 / $4,592 | -$157,296 / $7,938 / $929 | -$21,763 / $7,938 / $929 | 24.9 -> 0.0 |
 | Asia | AS-NR7 | r33 | pending | pending | -$102,844 / $7,340 / $3,612 | -$86,387 / $7,040 / $1,475 | -$1,982 / $7,040 / $1,475 | pending (low priority, retracted base) |
 | Asia | AS-RSI | r33 | pending | pending | -$48,965 / -$1,471 / $3,601 | -$32,428 / -$1,198 / -$2,051 | -$14,301 / -$1,198 / -$2,051 | pending (low priority, retracted base) |
 | Asia | AS-VWAPBRK | r33 | pending | pending | -$75,586 / $1,994 / $1,053 | -$39,375 / $5,320 / -$1,495 | -$8,685 / $5,320 / -$1,495 | pending (low priority, retracted base) |
