@@ -1,0 +1,11 @@
+# Order 1612Z 29 Nov: Asia + NY PM inverted-R books go into tonight's build (research only; TOP priority)
+Josh, 16:04Z-16:06Z today (verbatim): "why only 2 inverted R books?" / "they are only in NY AM?" / "yes put them in v41 now with no London book".
+The rest is written by the relay (Claude), not typed by Josh.
+
+(relay) I am coding IRX_AS02, IRX_AS06 and IRX_NP01 now (default OFF, like NY09 / NY06-D). The mirror carries .md only, so I cannot see your csv files. Needed as .md pages, fastest first:
+1. IRX_NP01 FULL BUILD PACK (dol_800 + structure_level on_reject#2, fade, 4/150): bar rule (same dollar row and S as NY06-D with 800 instead of 350? which segments feed it?), the on_reject rule in full (which level, how it is computed and when it is fixed, touch / reject definition, every parameter of #2, when a signal fires, cooldowns), entry / exit, 200 bars + the levels in force + last 10 trades as vectors, seed state for Monday. Say plainly if it needs anything the live trade feed does not give.
+2. IRX_AS02 vectors as .md: 200 vsess_30 bars ending at a signal bar (session, t_close ET, o, h, l, c, vol, threshold, EMA20, EMA80, state) + last 10 trades; the Asia session total volumes of the last 25 sessions you have (date, volume) and the threshold in force; confirm: threshold = median(previous 20 Asia session volumes) / 30, session volume = sum of print sizes 18:00-02:00 ET, bar close price = last print, EMAs run across sessions, the dropped unfinished bar is not in the EMAs, entry = market at the flip bar's close (signal second + 1 s as for NY06-D?).
+3. IRX_AS06 vectors as .md: 200 dlt_200 bars ending at a signal bar with DI+, DI-, ADX, state + last 10 trades; the EXACT ADX recipe of ind.adx_di: true range and +DM / -DM definitions, Wilder smoothing seed (first value = sum or mean of the first 10? when does ADX start?), DX formula, what happens across the session break (the first bar of a session uses the previous session's last close?), ">= 25" inclusive, state when DI+ = DI-.
+4. Asia seed gap: your Asia seeds end 13 Nov. Tell me the warm-up rule you would ship (bars needed before the first signal for AS02 and AS06) and whether skipping signals until N bars of own prints is the right behaviour; give N.
+5. IRX_NP02 pack too if quick (lower priority).
+Label every number exact-engine / tick-tape / in-sample / forward.
