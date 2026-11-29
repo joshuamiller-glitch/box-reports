@@ -1,4 +1,3 @@
-2026-11-29 13:00Z | HOST serverC PRODUCING NOTHING (E-ENGINE host serverC slots 0/140)
 2026-11-29 13:00Z | HOST serverD PRODUCING NOTHING (E-ENGINE host serverD slots 0/150)
 2026-11-29 13:05Z | box1: busy 99%, load1 63.29, workers 10, MemAvail 40 GB | server2: busy 81%, load1 59.16, workers 0, MemAvail 763 GB | pending box1-eligible 486376 / server2-eligible 153 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 53.07, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1031 GB | serverB: busy 64%, load1 67.58, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 983 GB | serverC: busy 56%, load1 38.41, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1373 GB | serverD: busy 39%, load1 8.60, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1485 GB
 2026-11-29 13:05Z | WARNING serverA below 85% busy for 94 readings in a row with jobs pending
@@ -298,3 +297,4 @@
 2026-11-29 16:25Z | WARNING serverB below 85% busy for 17 readings in a row with jobs pending
 2026-11-29 16:25Z | WARNING serverC below 85% busy for 41 readings in a row with jobs pending
 2026-11-29 16:25Z | WARNING serverD below 85% busy for 134 readings in a row with jobs pending
+2026-11-29 16:30Z | box1: busy 97%, load1 59.02, workers 13, MemAvail 58 GB | server2: busy 98%, load1 97.96, workers 38, MemAvail 949 GB | pending box1-eligible 485333 / server2-eligible 23483 (shared queues count in both; unleased, not DONE) | serverA: busy 97%, load1 153.07, workers 105 (grid) + 92 (engine), 128 threads, MemAvail 1003 GB | serverB: busy 99%, load1 194.94, workers 105 (grid) + 100 (engine), 128 threads, MemAvail 944 GB | serverC: busy 96%, load1 137.36, workers 1 (grid) + 132 (engine), 128 threads, MemAvail 1442 GB | serverD: busy 99%, load1 144.11, workers 1 (grid) + 146 (engine), 64 threads, MemAvail 1443 GB
