@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-29 17:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-29 17:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-29 17:00Z | box1: busy 99%, load1 60.60, workers 9, MemAvail 55 GB | server2: busy 100%, load1 102.95, workers 36, MemAvail 730 GB | pending box1-eligible 485466 / server2-eligible 21587 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 158.60, workers 105 (grid) + 97 (engine), 128 threads, MemAvail 1001 GB | serverB: busy 100%, load1 193.09, workers 105 (grid) + 94 (engine), 128 threads, MemAvail 945 GB | serverC: busy 100%, load1 137.02, workers 1 (grid) + 138 (engine), 128 threads, MemAvail 1441 GB | serverD: busy 100%, load1 142.23, workers 1 (grid) + 146 (engine), 64 threads, MemAvail 1445 GB
+LATEST CORES.md LINE: 2026-11-29 17:15Z | box1: busy 100%, load1 82.49, workers 16, MemAvail 51 GB | server2: busy 99%, load1 94.35, workers 40, MemAvail 1040 GB | pending box1-eligible 485549 / server2-eligible 50694 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 177.76, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 1001 GB | serverB: busy 99%, load1 172.61, workers 105 (grid) + 96 (engine), 128 threads, MemAvail 954 GB | serverC: busy 100%, load1 136.09, workers 1 (grid) + 134 (engine), 128 threads, MemAvail 1439 GB | serverD: busy 100%, load1 143.20, workers 1 (grid) + 137 (engine), 64 threads, MemAvail 1448 GB
 
 ## UTC TIME WRITTEN
-2026-11-29 17:00Z
+2026-11-29 17:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-29 17:00Z | box1: busy 99%, load1 60.60, workers 9
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 53.5 GB; live reservations 10 (10 GB); workers 9, of which TP-adopted 9 (RSS 12.1 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 60.60, 65.21, 69.80
-  by tag: NYE quota 16 running 9 hungry False RSS 12.1 GB PSS 11.1 GB
+Server 1 (this box): MemAvail 49.0 GB; live reservations 12 (12 GB); workers 16, of which TP-adopted 16 (RSS 20.7 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 82.49, 86.19, 80.72
+  by tag: ALN quota 10 running 1 hungry True RSS 1.1 GB PSS 1.0 GB; NYE quota 16 running 15 hungry False RSS 19.5 GB PSS 17.8 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_L9366a9a8_ALN (x28);TL3_NYE_L18d17fa3_ALN (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 103.31, 103.00, 98.51|/dev/md2         28T  2.8T   26T  10% /mnt/l2|76|
+  top running jobs: TL3_NYE_L40ce0647_ALN (x32);TL3_ALN_NY_L995c6940_BASE (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 93.11, 94.77, 96.82|/dev/md2         28T  2.8T   26T  10% /mnt/l2|82|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,5 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 103.31, 103.00, 98.51|/dev/
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261129_1628Z_Josh-asia-late-entry.md 20261129_1658Z_Josh-many-more-ir-books.md 20261129_1702Z_Josh-atr-stop-shape.md 20261129_1705Z_Josh-target-ladder-five-books.md 20261129_1708Z_Josh-TEN-ir-books-10-25pt.md
-- lead 17:00Z INBOX 20261129_1708Z_Josh-TEN-ir-books-10-25pt.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+20261129_1705Z_Josh-target-ladder-five-books.md 20261129_1708Z_Josh-TEN-ir-books-10-25pt.md 20261129_1712Z_Josh-variable-stops.md 20261129_1703Z_Josh-L2-structure-stops.md 20261129_1706Z_Josh-PRIORITY-ten-books-by-open.md
