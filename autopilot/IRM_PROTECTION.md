@@ -4711,3 +4711,927 @@ Rule for a Sunday slot used here: both folds and L6M positive, income/DD >= 10 a
 | IR_NY10 | 11,787 / 7,072 = 1.7 | 10,188 / 4,169 = 2.4 | 26,250 / 7,072 = 3.7 | 25,790 / 7,072 = 3.6 | xs1.5_uw15 xs1.5_uw15 recov20pt_b2 step_f50_g0pt step_f50_g0pt step_f25_g0pt tinst50 tx45m xs2_uw5 vol1.25 vol1.25 |
 
 
+
+
+---
+
+# ADDENDUM D (04:50Z-05:40Z Sun 29 Nov): orders 0310Z item 4 and 0324Z (late entries and carry through the bell)
+
+Basis as everywhere: tick tape 2023-04..2026-10, 150 ms, 1 lot, hold to the bell as the baseline (the books were scored with a bell exit in the engine; NY06 / NY07 keep their 60-minute row beside it), income after slippage and commission / max DD, fold A 2023-04..2025-03, fold B 2025-04..2026-10, last six months. Rows with a max DD under $1,000 are ranked on income / $1,000 so that a book with almost no drawdown does not rank at infinity. Code: code/irm/IRM_late_carry.py, IRM_addD.py, IRM_xcheck2.py, IRM_base_singles.py, IRM_task1.py. Data: irm/IRM_late_carry.csv (1,400 rows), irm/IRM_xcheck2.csv.
+
+## D0. ANSWERS FIRST
+**Item 4 (0310Z): what protection helps out of sample beyond the bell exit and the 150 pt stop? Nothing that passes, for any book, except the NP06 trailing-stop lead of ADDENDUM C and, for four books, a few cheap rules that do not hurt.** The mildest loss-side rule that does not hurt is the relay's own key cutat (15 min, 0.5 R = -75 pt: one check, leave at market if still 75 pt under water 15 minutes in). It costs nothing on IR_NY09 (fires on very few trades, +$150), IR_NY10 (fires rarely, -$125), IR_AS02 (never fires), IR_NP03 (+$1,355, largest loss -3,005 -> -2,425), IR_NY01 (-$250, largest loss -3,005 -> -2,100, worst day -4,145 -> -3,240), IR_NY05 (+$2,245) and, on the run-merged files, IRR_NY09 (never fires) and IRC_NY05 (+$2,945): table D6. It HURTS on IR_NY06 (-8%), IR_AS04, IR_NP06 (-12%), IR_NY07 (-34%) and IRC_NY06 / IRC_AS02: for those the loss side stays the 150 pt stop plus the exit rule (no further rule is validated). Fold-A-only picks of other mild rules (table D7) hold on fold B and L6M for 5 of 15 rows (IR_NY09 / IR_NY10 cutat, IR_NY01 tinst50, IR_NY06 stuck30m_best2, IR_AS04 imb10s_0.3) and fail on the other ten. The half-lot cut is an ordinary candidate row with the fixed bookkeeping: its best variant per book lowers income 18-73% and does not pass (D7 notes).
+**Item 0324Z, bell losses: the money lost at the bell is NOT concentrated in the last minutes.** Table D1: for IRR_NY09 the bell exits at a loss are spread over 15-30 min before the bell (4 trades, -$2,509), 45-60 (1, -$805) and 60-90 (3, -$2,395); for IRC_NY05 over every bucket from the last 5 minutes to 90 minutes (the 45-60 minute bucket alone loses $21,662 at the bell); for IRC_NY06 the worst bucket is 30-45 minutes (9 trades, -$9,614). Entries in the last 15 minutes do win about as often as the rest on the NY09 books (82-100%) but are few; on the NY05 / NY06 books the last 10 minutes win only 69-74%.
+**NO LATE ENTRIES (D2): no rule is validated.** Out of 17 variants per book (N = 10 / 15 / 30 / 45 / 60 / 90 min, the book's own winners' expanding p75 / p90 / p95, and half lots instead of no entry) only IRC_NY06 (no entry in the last 60 min: 21,552 / 5,935 = 3.6 vs 1.9; both folds up) and IR_NY06 (no entry in the last 10 min: 4.5 vs 3.9, small) pass the fold rule alone; the NY09 record-level book shows a DD halving (no entry in the last 45 min: 34,601 / 1,729 = 20.0 vs 11.7, fold A -$243, fold B -$258) that does not exist on its run-merged twin (IRR_NY09 8.0-11.7 vs 11.8) and fails the fold rule by a hair: a lead, not a rule. Large N cuts income on every book (no entry in the last 90 min removes 22-33% of NY09 income and 80-86% of NY05 income).
+**CARRY THROUGH THE BELL (D3): yes, it helps, on the NY AM and Asia books.** Trades still open at the bell keep target and stop into the next session (NY AM -> NY PM until 16:00 ET, Asia -> London until 08:30 ET; NY PM never carries; the London -> NY AM carry is not testable on this tape, which drops 08:30-09:30 ET). Unlimited carry (a) lifts IR_NY01 from 19,397 / 4,145 = 4.7 to 31,092 / 3,005 = 10.3 (both folds, L6M $1,492 -> $2,707; 20 trades carried: 18 reached target, 2 were still open at the next bell, none stopped; worst carried trade -$1,185), IRC_NY06 1.9 -> 5.6 (44 carried: 35 target, 2 stopped, 7 at the next bell), IRC_AS02 3.1 -> 4.1 (10 carried: 8 target, 2 at the next bell), IR_NY06 3.9 -> 5.5 (variant c50), IRC_NY05 2.2 -> 4.1 (variant d75: stop tightened to 75 pt at the bell; 99 carried: 73 target, 25 stopped, 1 at the next bell), IR_AS02 4.6 -> 6.2 (30-min carry), IR_NY05 4.0 -> 4.8 (60-min carry with a late rule), IR_AS04 1.7 -> 2.6 (late 60 + 120-min carry). It does NOT clear the bar on IR_NY09 / IRR_NY09 (carry b60 gives IR_NY09 +$1,965 = +5.6%, both folds up, same DD, income/DD 12.3 vs 11.7: consistent but below the +15% bar, a lead), IR_NY10, IR_NY07; NY PM books (NP03, NP06) cannot carry. The price: carried losers become 150 pt stops, so the number of full stops rises (IRC_NY05 d75 carries 25 stopped trades; IR_NY10 carry_a stops 11 of 41; IR_NY07 8 of 22) and income / DD falls on the books where they dominate. Per-book best rules in D4. Carry is a different instrument for exposure: the book is open into the PM session, with the 150 pt stop. Josh's intraday-only rule is respected (nothing past 16:00 ET); it does hold NY AM trades into the NY PM session.
+**BOTH (D4): adding a late-entry rule on top of carry adds little** where a carry rule already passes (income/DD +0-7%: IRC_NY06 5.6 -> 5.8, IRC_AS02 4.1 -> 4.4, IR_AS02 6.2 -> 6.3, IR_NY06 5.5 -> 5.5, IRC_NY05 4.1 -> 3.8); for IR_NY05 (4.0 -> 4.8) and IR_AS04 (1.7 -> 2.6) only the combination passes.
+**Checks (D5):** 279 of the 280 comparable rows (late-entry rules at all N / q, and carry-unlimited with and without late rules, on all 14 books) agree with the IR2 scorer to the cent on trade count, net and max DD. The one exception, IR_AS04 carry-unlimited (464 vs 466 trades, net 8,899 vs 8,015), is by design: the IR2 scorer lets an unfilled entry order live past the bell; the IRM replay cancels it at the bell (an order does not carry). Not checkable against the IR2 scorer (it has no half lots, no carry limit, no under-water test, no stop tightening): the half-lot rows, carry b / c / d rows and the combinations with them: replay only. THE EXACT ENGINE WAS NOT RUN BY IRM: the exact-engine rows machinery is W-PLAN-AS's; the rows to run there, in this order, are IR_NY01 carry_a, IRC_NY06 carry_a, IRC_AS02 carry_a, IRC_NY05 carry_d75, IR_NY06 carry_c50, IR_AS02 carry_b30 (then IR_NY09 late45).
+**Build books (one line, from autopilot/D8_SESSION_END.md and FLATTEN_EXACT.md, not re-derived):** carry-through was NOT positive for any build session in the exact engine: running past the Asia 02:00 / NY AM 12:00 bell to 17:00 ET (SEA1 and variants) was downgraded to BEST-AVAILABLE-NOT-PROVEN after prior years (blocks 36 win / 57 lose Asia, 35 / 58 NY AM: FLATTEN STAYS), London none (plain run: ulcer x1.28), NY PM none (plain run ulcer x1.46); late50 / late75 are halving rules (expanding p50 / p75 of past winners' holds) that won on one NY set (+11%) and are neutral-to-negative elsewhere (FLATTEN_EXACT.md rows). The inverted-R carry finding is therefore specific to these books (their winners need hours, not minutes, and they have a 4-6 pt target).
+
+## D1. Where the bell losses come from (hold to bell; P&L by minutes from the entry fill to the bell)
+
+#### IRR_NY09 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 11 | 81.8% | 2 | -535 | 82 | 386 | -304 | 75 | 0 |
+| 5-10 min | 11 | 90.9% | 1 | -150 | 602 | 226 | 376 | 75 | 0 |
+| 10-15 min | 6 | 100.0% | 0 | 0 | 451 | 150 | 301 | 75 | 0 |
+| 15-30 min | 35 | 88.6% | 4 | -2,509 | -179 | 53 | -233 | 150 | 0 |
+| 30-45 min | 33 | 100.0% | 0 | 0 | 2,480 | 902 | 1,578 | 301 | 0 |
+| 45-60 min | 50 | 98.0% | 1 | -805 | 2,878 | 1,375 | 1,503 | 526 | 0 |
+| 60-90 min | 106 | 97.2% | 3 | -2,395 | 5,347 | 2,190 | 3,157 | 827 | 0 |
+| 90-more min | 359 | 99.7% | 0 | 0 | 23,902 | 11,877 | 12,026 | 2,931 | 1 |
+
+#### IRC_NY05 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 54 | 74.1% | 14 | -2,563 | 1,244 | 990 | 254 | 216 | 0 |
+| 5-10 min | 63 | 71.4% | 18 | -7,667 | -2,720 | 1,170 | -3,890 | -899 | 0 |
+| 10-15 min | 47 | 93.6% | 3 | -1,605 | 3,463 | 1,989 | 1,473 | 91 | 0 |
+| 15-30 min | 175 | 85.7% | 25 | -12,166 | 5,108 | 985 | 4,123 | 1,010 | 0 |
+| 30-45 min | 172 | 95.3% | 7 | -4,459 | 11,418 | 4,930 | 6,488 | 2,845 | 1 |
+| 45-60 min | 197 | 90.9% | 18 | -21,662 | -1,048 | -2,276 | 1,227 | 2,994 | 0 |
+| 60-90 min | 240 | 92.9% | 13 | -16,798 | -3,242 | -7,097 | 3,856 | 1,942 | 4 |
+| 90-more min | 30 | 100.0% | 0 | 0 | 3,455 | 1,727 | 1,727 | 691 | 0 |
+
+#### IRC_NY06 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 29 | 69.0% | 9 | -2,704 | -1,200 | -873 | -328 | 225 | 0 |
+| 5-10 min | 22 | 72.7% | 6 | -3,054 | -1,851 | -1,628 | -224 | 150 | 0 |
+| 10-15 min | 10 | 90.0% | 1 | -70 | 607 | 231 | 376 | 75 | 0 |
+| 15-30 min | 46 | 91.3% | 4 | -2,359 | 797 | 1,203 | -406 | -819 | 0 |
+| 30-45 min | 70 | 87.1% | 9 | -9,614 | -5,029 | -3,480 | -1,549 | -938 | 0 |
+| 45-60 min | 65 | 90.8% | 6 | -5,289 | -855 | -1,429 | 574 | -403 | 0 |
+| 60-90 min | 140 | 97.1% | 4 | -2,339 | 7,882 | 3,824 | 4,059 | 1,503 | 0 |
+| 90-more min | 467 | 97.9% | 5 | -5,654 | 13,670 | 10,009 | 3,661 | 3,457 | 5 |
+
+#### IRC_AS02 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 3 | 66.7% | 1 | -135 | -30 | -135 | 105 | 75 | 0 |
+| 5-10 min | 1 | 100.0% | 0 | 0 | 75 | 0 | 75 | 75 | 0 |
+| 10-15 min | 2 | 50.0% | 1 | -60 | 15 | 0 | 15 | 75 | 0 |
+| 15-30 min | 8 | 87.5% | 1 | -200 | 326 | 26 | 301 | 75 | 0 |
+| 30-45 min | 12 | 83.3% | 2 | -810 | -58 | 301 | -359 | 111 | 0 |
+| 45-60 min | 5 | 100.0% | 0 | 0 | 376 | 301 | 75 | 0 | 0 |
+| 60-90 min | 4 | 75.0% | 0 | 0 | -2,779 | 0 | -2,779 | 75 | 1 |
+| 90-more min | 233 | 97.9% | 4 | -1,294 | 12,827 | 4,483 | 8,345 | 4,144 | 1 |
+
+#### IR_NY09 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 12 | 83.3% | 2 | -55 | 637 | 306 | 331 | 75 | 0 |
+| 5-10 min | 11 | 90.9% | 1 | -150 | 602 | 376 | 225 | 0 | 0 |
+| 10-15 min | 6 | 100.0% | 0 | 0 | 451 | 225 | 225 | 0 | 0 |
+| 15-30 min | 35 | 91.4% | 3 | -3,070 | -664 | -1,717 | 1,052 | 75 | 0 |
+| 30-45 min | 34 | 97.1% | 0 | 0 | -525 | 1,052 | -1,577 | 225 | 1 |
+| 45-60 min | 43 | 100.0% | 0 | 0 | 3,232 | 2,029 | 1,203 | 451 | 0 |
+| 60-90 min | 101 | 95.0% | 5 | -3,129 | 4,086 | 1,895 | 2,192 | 902 | 0 |
+| 90-more min | 363 | 100.0% | 0 | 0 | 27,283 | 15,408 | 11,875 | 3,006 | 0 |
+
+#### IR_NY01 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 8 | 37.5% | 5 | -1,839 | -1,614 | -285 | -1,329 | 0 | 0 |
+| 5-10 min | 11 | 90.9% | 1 | -115 | 637 | 376 | 261 | 225 | 0 |
+| 10-15 min | 5 | 100.0% | 0 | 0 | 376 | 225 | 150 | 75 | 0 |
+| 15-30 min | 29 | 93.1% | 2 | -2,240 | -210 | -1,112 | 902 | 150 | 0 |
+| 30-45 min | 41 | 90.2% | 4 | -2,039 | 742 | 1,023 | -282 | -764 | 0 |
+| 45-60 min | 33 | 93.9% | 2 | -1,540 | 790 | -412 | 1,203 | 451 | 0 |
+| 60-90 min | 89 | 98.9% | 1 | -1,625 | 4,989 | 2,359 | 2,631 | 1,127 | 0 |
+| 90-more min | 266 | 97.7% | 5 | -2,849 | 13,688 | 8,603 | 5,085 | 227 | 1 |
+
+#### IR_NY06 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 22 | 77.3% | 5 | -1,209 | -91 | 241 | -333 | -99 | 0 |
+| 5-10 min | 36 | 75.0% | 9 | -3,659 | -1,629 | -1,292 | -337 | -40 | 0 |
+| 10-15 min | 24 | 87.5% | 3 | -1,000 | 579 | 252 | 326 | -200 | 0 |
+| 15-30 min | 51 | 84.3% | 8 | -5,254 | -2,022 | -1,316 | -706 | 676 | 0 |
+| 30-45 min | 66 | 90.9% | 6 | -4,539 | -29 | -1,029 | 1,000 | 526 | 0 |
+| 45-60 min | 66 | 98.5% | 1 | -1,105 | 3,781 | 1,751 | 2,029 | 451 | 0 |
+| 60-90 min | 136 | 96.3% | 4 | -6,339 | 502 | 2,373 | -1,872 | -1,953 | 1 |
+| 90-more min | 481 | 98.1% | 5 | -6,234 | 17,222 | 7,389 | 9,833 | 3,324 | 4 |
+
+#### IR_NY10 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 8 | 50.0% | 4 | -379 | 81 | -184 | 266 | 0 | 0 |
+| 5-10 min | 14 | 78.6% | 3 | -1,095 | 97 | 41 | 56 | 230 | 0 |
+| 10-15 min | 4 | 50.0% | 2 | -495 | -264 | -75 | -190 | 0 | 0 |
+| 15-30 min | 51 | 88.2% | 5 | -4,044 | -1,927 | -506 | -1,421 | -1,738 | 1 |
+| 30-45 min | 36 | 94.4% | 2 | -870 | 2,991 | 1,844 | 1,147 | 341 | 0 |
+| 45-60 min | 54 | 87.0% | 7 | -5,869 | -456 | -2,951 | 2,494 | 1,152 | 0 |
+| 60-90 min | 120 | 94.2% | 6 | -5,784 | 4,224 | 2,190 | 2,034 | 1,958 | 1 |
+| 90-more min | 419 | 96.9% | 9 | -7,859 | 26,862 | 18,659 | 8,203 | 4,365 | 4 |
+
+#### IR_NY05 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 52 | 63.5% | 19 | -3,237 | -247 | 125 | -371 | -24 | 0 |
+| 5-10 min | 63 | 76.2% | 15 | -6,473 | -1,075 | 1,890 | -2,965 | -144 | 0 |
+| 10-15 min | 48 | 91.7% | 4 | -1,684 | 3,383 | 2,035 | 1,348 | -34 | 0 |
+| 15-30 min | 182 | 86.3% | 25 | -12,131 | 5,949 | 960 | 4,989 | 1,475 | 0 |
+| 30-45 min | 167 | 94.0% | 9 | -6,534 | 8,542 | 3,640 | 4,902 | 2,500 | 1 |
+| 45-60 min | 197 | 92.4% | 15 | -18,188 | 2,772 | -735 | 3,507 | 3,109 | 0 |
+| 60-90 min | 236 | 93.6% | 11 | -12,048 | 1,283 | -2,488 | 3,771 | 1,947 | 4 |
+| 90-more min | 30 | 100.0% | 0 | 0 | 3,455 | 1,727 | 1,727 | 691 | 0 |
+
+#### IR_AS04 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 2 | 50.0% | 1 | -55 | 20 | 0 | 20 | 75 | 0 |
+| 5-10 min | 3 | 66.7% | 1 | -385 | -235 | 0 | -235 | 0 | 0 |
+| 10-15 min | 1 | 100.0% | 0 | 0 | 75 | 0 | 75 | 75 | 0 |
+| 15-30 min | 12 | 91.7% | 1 | -835 | -8 | -534 | 526 | 301 | 0 |
+| 30-45 min | 15 | 93.3% | 1 | -255 | 797 | 121 | 676 | 301 | 0 |
+| 45-60 min | 17 | 64.7% | 6 | -3,699 | -2,872 | 30 | -2,903 | -299 | 0 |
+| 60-90 min | 25 | 96.0% | 1 | -280 | 1,524 | 321 | 1,203 | 676 | 0 |
+| 90-more min | 389 | 96.4% | 11 | -7,583 | 11,587 | 4,579 | 7,008 | 1,917 | 3 |
+
+#### IR_AS02 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 4 | 75.0% | 1 | -90 | 136 | -90 | 225 | 75 | 0 |
+| 10-15 min | 4 | 75.0% | 1 | -40 | 186 | 75 | 110 | 150 | 0 |
+| 15-30 min | 10 | 70.0% | 3 | -1,330 | -803 | 121 | -924 | -590 | 0 |
+| 30-45 min | 10 | 90.0% | 1 | -280 | 397 | 301 | 96 | 21 | 0 |
+| 45-60 min | 4 | 75.0% | 1 | -745 | -519 | 150 | -670 | 75 | 0 |
+| 60-90 min | 9 | 100.0% | 0 | 0 | 676 | 150 | 526 | 150 | 0 |
+| 90-more min | 292 | 95.9% | 12 | -6,728 | 14,317 | 1,389 | 12,928 | 4,961 | 0 |
+
+#### IR_NP03 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| 10-15 min | 35 | 91.4% | 3 | -2,285 | 121 | 728 | -607 | -194 | 0 |
+| 15-30 min | 25 | 92.0% | 2 | -635 | 1,094 | 862 | 232 | 225 | 0 |
+| 30-45 min | 28 | 96.4% | 1 | -1,045 | 984 | 977 | 7 | 376 | 0 |
+| 45-60 min | 22 | 95.5% | 1 | -595 | 984 | 232 | 752 | 301 | 0 |
+| 60-90 min | 57 | 93.0% | 4 | -4,199 | -216 | -1,945 | 1,729 | 827 | 0 |
+| 90-more min | 267 | 98.9% | 2 | -3,865 | 12,973 | 5,682 | 7,291 | 2,631 | 1 |
+
+#### IR_NP06 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 49 | 65.3% | 17 | -3,927 | -1,707 | -1,355 | -352 | -279 | 0 |
+| 5-10 min | 48 | 87.5% | 6 | -1,909 | 1,248 | 15 | 1,233 | 225 | 0 |
+| 10-15 min | 41 | 85.4% | 6 | -2,429 | 202 | 259 | -58 | 150 | 0 |
+| 15-30 min | 65 | 95.4% | 3 | -3,140 | 1,520 | 1,902 | -381 | 225 | 0 |
+| 30-45 min | 63 | 95.2% | 3 | -1,600 | 2,910 | 1,301 | 1,609 | 451 | 0 |
+| 45-60 min | 66 | 97.0% | 2 | -1,895 | 2,916 | 1,726 | 1,190 | -764 | 0 |
+| 60-90 min | 152 | 96.1% | 6 | -4,659 | 6,314 | 3,529 | 2,785 | 1,578 | 0 |
+| 90-more min | 620 | 96.0% | 21 | -20,722 | 11,979 | -1,327 | 13,306 | 5,052 | 4 |
+
+#### IR_NY07 (hold to the bell; minutes from the entry fill to the bell; tick tape, 150 ms, 1 lot)
+
+| minutes to bell at entry | trades | win rate | bell exits at a loss: n | bell exits at a loss: $ | income $ | income fold A $ | fold B $ | L6M $ | full stops n |
+|---|---|---|---|---|---|---|---|---|---|
+| last 5 min | 21 | 52.4% | 10 | -1,588 | -762 | -283 | -478 | 75 | 0 |
+| 5-10 min | 14 | 100.0% | 0 | 0 | 1,052 | 301 | 752 | 225 | 0 |
+| 10-15 min | 6 | 83.3% | 1 | -180 | 196 | 75 | 121 | 75 | 0 |
+| 15-30 min | 35 | 88.6% | 4 | -2,389 | -59 | -372 | 313 | 451 | 0 |
+| 30-45 min | 30 | 96.7% | 1 | -650 | 1,530 | 27 | 1,503 | 376 | 0 |
+| 45-60 min | 36 | 94.4% | 2 | -2,705 | -149 | -1,577 | 1,428 | 676 | 0 |
+| 60-90 min | 74 | 100.0% | 0 | 0 | 5,562 | 2,631 | 2,931 | 1,203 | 0 |
+| 90-more min | 339 | 97.9% | 4 | -3,329 | 12,609 | 1,634 | 10,975 | 4,962 | 3 |
+
+#### Time-to-target of the winners (hold to bell)
+
+| book | trades | win rate | p50 / p75 / p90 / p95 | share of winners |
+|---|---|---|---|---|
+| IRR_NY09 | 611 | 97.9% | 12 / 57 / 252 / 683 s | 91% of winners within 5 min, 96% within 15 min, 98% within 30 min |
+| IRC_NY05 | 978 | 88.0% | 51 / 182 / 639 / 1210 s | 80% of winners within 5 min, 93% within 15 min, 98% within 30 min |
+| IRC_NY06 | 849 | 94.2% | 14 / 63 / 234 / 643 s | 91% of winners within 5 min, 96% within 15 min, 98% within 30 min |
+| IRC_AS02 | 268 | 95.5% | 127 / 525 / 1711 / 4121 s | 67% of winners within 5 min, 82% within 15 min, 91% within 30 min |
+| IR_NY09 | 605 | 97.9% | 13 / 57 / 238 / 687 s | 91% of winners within 5 min, 96% within 15 min, 97% within 30 min |
+| IR_NY01 | 482 | 95.6% | 20 / 95 / 365 / 797 s | 89% of winners within 5 min, 96% within 15 min, 98% within 30 min |
+| IR_NY06 | 882 | 94.4% | 13 / 61 / 304 / 748 s | 90% of winners within 5 min, 96% within 15 min, 98% within 30 min |
+| IR_NY10 | 706 | 93.3% | 40 / 176 / 488 / 791 s | 83% of winners within 5 min, 96% within 15 min, 98% within 30 min |
+| IR_NY05 | 975 | 88.2% | 52 / 181 / 621 / 1141 s | 81% of winners within 5 min, 93% within 15 min, 98% within 30 min |
+| IR_AS04 | 464 | 94.6% | 51 / 340 / 1511 / 3486 s | 74% of winners within 5 min, 86% within 15 min, 91% within 30 min |
+| IR_AS02 | 333 | 94.3% | 144 / 664 / 2506 / 5100 s | 64% of winners within 5 min, 79% within 15 min, 87% within 30 min |
+| IR_NP03 | 434 | 96.8% | 29 / 118 / 441 / 1409 s | 87% of winners within 5 min, 93% within 15 min, 96% within 30 min |
+| IR_NP06 | 1104 | 93.6% | 33 / 139 / 571 / 1317 s | 84% of winners within 5 min, 94% within 15 min, 97% within 30 min |
+| IR_NY07 | 555 | 95.5% | 13 / 53 / 211 / 537 s | 93% of winners within 5 min, 96% within 15 min, 98% within 30 min |
+
+## D2-D4. Rows per book (late-entry rules, carry rules, best four combinations)
+
+### IRR_NY09: bell baseline 35,563 / DD 3,005 (11.8); 60-min exit 35,398 / 3,005 (11.8)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 611 | 35,563 | 3,005 | 11.8 | 17,159 | 18,403 | 4,961 | 11 / -6,393 | YES |
+| late10|nocarry | 589 | 34,879 | 3,005 | 11.6 | 16,547 | 18,332 | 4,810 | 8 / -5,709 | YES |
+| late15|nocarry | 583 | 34,428 | 3,005 | 11.5 | 16,397 | 18,031 | 4,735 | 8 / -5,709 | YES |
+| late30|nocarry | 548 | 34,608 | 3,005 | 11.5 | 16,344 | 18,264 | 4,585 | 4 / -3,199 | YES |
+| late45|nocarry | 515 | 32,127 | 3,005 | 10.7 | 15,442 | 16,686 | 4,284 | 4 / -3,199 | YES |
+| late60|nocarry | 465 | 29,249 | 3,005 | 9.7 | 14,067 | 15,182 | 3,758 | 3 / -2,395 | YES |
+| late90|nocarry | 359 | 23,902 | 3,005 | 8.0 | 11,877 | 12,026 | 2,931 | 0 / 0 | YES |
+| lateqp75|nocarry | 608 | 35,397 | 3,005 | 11.8 | 17,144 | 18,253 | 4,885 | 11 / -6,393 | YES |
+| lateqp90|nocarry | 595 | 35,105 | 3,005 | 11.7 | 16,623 | 18,482 | 4,885 | 9 / -5,859 | YES |
+| lateqp95|nocarry | 571 | 33,901 | 3,005 | 11.3 | 15,870 | 18,031 | 4,810 | 7 / -5,409 | YES |
+| late10_half|nocarry | 611 | 35,221 | 3,005 | 11.7 | 16,853 | 18,368 | 4,885 | 11 / -6,051 | replay only |
+| late15_half|nocarry | 611 | 34,996 | 3,005 | 11.6 | 16,778 | 18,217 | 4,848 | 11 / -6,051 | replay only |
+| late30_half|nocarry | 611 | 35,085 | 3,005 | 11.7 | 16,752 | 18,334 | 4,773 | 11 / -4,796 | replay only |
+| late45_half|nocarry | 611 | 33,845 | 3,005 | 11.3 | 16,301 | 17,544 | 4,622 | 11 / -4,796 | replay only |
+| late60_half|nocarry | 611 | 32,406 | 3,005 | 10.8 | 15,613 | 16,793 | 4,359 | 11 / -4,394 | replay only |
+| late90_half|nocarry | 611 | 29,733 | 3,005 | 9.9 | 14,518 | 15,214 | 3,946 | 11 / -3,197 | replay only |
+| lateqp75_half|nocarry | 611 | 35,480 | 3,005 | 11.8 | 17,152 | 18,328 | 4,923 | 11 / -6,393 | replay only |
+| lateqp90_half|nocarry | 611 | 35,334 | 3,005 | 11.8 | 16,891 | 18,443 | 4,923 | 11 / -6,126 | replay only |
+| lateqp95_half|nocarry | 611 | 34,732 | 3,005 | 11.6 | 16,515 | 18,217 | 4,885 | 11 / -5,901 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 611 | 39,763 | 3,005 | 13.2 | 19,394 | 20,368 | 4,961 | 3 / -2,855 | 12 | 9 | 0 | 0 | 3 | -2,178 | -1,665 | YES |
+| none|carry_b30 | 611 | 38,068 | 3,005 | 12.7 | 18,049 | 20,018 | 4,961 | 0 / 0 | 12 | 6 | 0 | 6 | 0 | -3,873 | -1,260 | replay only |
+| none|carry_b60 | 611 | 37,648 | 3,005 | 12.5 | 17,404 | 20,243 | 4,961 | 0 / 0 | 12 | 6 | 0 | 6 | 0 | -4,293 | -1,550 | replay only |
+| none|carry_b120 | 611 | 36,568 | 3,345 | 10.9 | 16,199 | 20,368 | 4,961 | 0 / 0 | 12 | 8 | 0 | 4 | 0 | -5,373 | -1,950 | replay only |
+| none|carry_c25 | 611 | 35,908 | 3,005 | 11.9 | 17,519 | 18,388 | 4,961 | 8 / -6,334 | 6 | 4 | 0 | 0 | 2 | -889 | -750 | replay only |
+| none|carry_c50 | 611 | 39,848 | 3,005 | 13.3 | 19,479 | 20,368 | 4,961 | 3 / -2,770 | 11 | 9 | 0 | 0 | 2 | -513 | -750 | replay only |
+| none|carry_d75 | 611 | 36,448 | 3,010 | 12.1 | 16,079 | 20,368 | 4,961 | 1 / -1,580 | 11 | 8 | 3 | 0 | 0 | -3,913 | -1,505 | replay only |
+| none|carry_d100 | 611 | 34,523 | 3,935 | 8.8 | 14,154 | 20,368 | 4,961 | 0 / 0 | 12 | 8 | 4 | 0 | 0 | -7,418 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lateqp75|carry_c50 | 608 | 39,622 | 3,005 | 13.2 | 19,404 | 20,218 | 4,885 | 3 / -2,770 | 10 | 8 | 0 | 0 | 2 | -588 | -750 | replay only |
+| lateqp75|carry_a | 608 | 39,537 | 3,005 | 13.2 | 19,319 | 20,218 | 4,885 | 3 / -2,855 | 11 | 8 | 0 | 0 | 3 | -2,253 | -1,665 | YES |
+| lateqp90|carry_c50 | 595 | 38,645 | 3,005 | 12.9 | 18,803 | 19,842 | 4,885 | 3 / -2,770 | 8 | 6 | 0 | 0 | 2 | -739 | -750 | replay only |
+| lateqp90|carry_a | 595 | 38,560 | 3,005 | 12.8 | 18,718 | 19,842 | 4,885 | 3 / -2,855 | 9 | 6 | 0 | 0 | 3 | -2,404 | -1,665 | YES |
+
+
+### IRC_NY05: bell baseline 17,676 / DD 8,010 (2.2); 60-min exit 17,726 / 9,346 (1.9)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 978 | 17,676 | 8,010 | 2.2 | 2,418 | 15,258 | 8,891 | 98 / -66,919 | YES |
+| late10|nocarry | 861 | 19,153 | 8,350 | 2.3 | 258 | 18,895 | 9,573 | 66 / -56,689 | YES |
+| late15|nocarry | 814 | 15,690 | 8,836 | 1.8 | -1,731 | 17,421 | 9,482 | 63 / -55,085 | YES |
+| late30|nocarry | 639 | 10,582 | 9,399 | 1.1 | -2,716 | 13,299 | 8,473 | 38 / -42,919 | YES |
+| late45|nocarry | 467 | -835 | 14,027 | -0.1 | -7,646 | 6,811 | 5,627 | 31 / -38,460 | YES |
+| late60|nocarry | 270 | 213 | 9,102 | 0.0 | -5,370 | 5,583 | 2,633 | 13 / -16,798 | YES |
+| late90|nocarry | 30 | 3,455 | 0 | 3.5 | 1,727 | 1,727 | 691 | 0 / 0 | YES |
+| lateqp75|nocarry | 927 | 15,218 | 8,728 | 1.7 | 822 | 14,396 | 8,545 | 87 / -65,561 | YES |
+| lateqp90|nocarry | 838 | 18,054 | 8,285 | 2.2 | 196 | 17,858 | 9,343 | 64 / -55,370 | YES |
+| lateqp95|nocarry | 730 | 14,797 | 8,425 | 1.8 | -430 | 15,226 | 9,286 | 51 / -47,687 | YES |
+| late10_half|nocarry | 978 | 18,415 | 7,951 | 2.3 | 1,338 | 17,076 | 9,232 | 98 / -61,804 | replay only |
+| late15_half|nocarry | 978 | 16,683 | 7,889 | 2.1 | 344 | 16,340 | 9,186 | 98 / -61,002 | replay only |
+| late30_half|nocarry | 978 | 14,129 | 8,290 | 1.7 | -149 | 14,278 | 8,682 | 98 / -54,919 | replay only |
+| late45_half|nocarry | 978 | 8,421 | 10,142 | 0.8 | -2,614 | 11,034 | 7,259 | 98 / -52,690 | replay only |
+| late60_half|nocarry | 978 | 8,945 | 8,556 | 1.0 | -1,476 | 10,421 | 5,762 | 98 / -41,859 | replay only |
+| late90_half|nocarry | 978 | 10,566 | 3,512 | 3.0 | 2,073 | 8,493 | 4,791 | 98 / -33,460 | replay only |
+| lateqp75_half|nocarry | 978 | 16,447 | 8,357 | 2.0 | 1,620 | 14,827 | 8,718 | 98 / -66,240 | replay only |
+| lateqp90_half|nocarry | 978 | 17,865 | 7,806 | 2.3 | 1,307 | 16,558 | 9,117 | 98 / -61,145 | replay only |
+| lateqp95_half|nocarry | 978 | 16,237 | 8,109 | 2.0 | 994 | 15,242 | 9,088 | 98 / -57,303 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 978 | 31,661 | 13,111 | 2.4 | 20,868 | 10,793 | 6,746 | 10 / -14,273 | 112 | 86 | 16 | 0 | 10 | -52,457 | -3,015 | YES |
+| none|carry_b30 | 978 | 25,261 | 7,214 | 3.5 | 10,543 | 14,718 | 9,311 | 0 / 0 | 112 | 51 | 2 | 59 | 0 | -58,857 | -3,005 | replay only |
+| none|carry_b60 | 978 | 30,586 | 10,255 | 3.0 | 16,713 | 13,873 | 8,816 | 0 / 0 | 112 | 66 | 4 | 42 | 0 | -53,532 | -3,005 | replay only |
+| none|carry_b120 | 978 | 32,006 | 13,181 | 2.4 | 18,848 | 13,158 | 9,181 | 0 / 0 | 112 | 77 | 8 | 27 | 0 | -52,112 | -3,005 | replay only |
+| none|carry_c25 | 978 | 19,446 | 8,106 | 2.4 | 7,768 | 11,678 | 7,421 | 54 / -58,871 | 59 | 54 | 4 | 0 | 1 | -5,931 | -3,005 | replay only |
+| none|carry_c50 | 978 | 22,896 | 13,541 | 1.7 | 17,038 | 5,858 | 5,606 | 26 / -39,916 | 89 | 76 | 10 | 0 | 3 | -24,256 | -3,015 | replay only |
+| none|carry_d75 | 978 | 29,106 | 7,023 | 4.1 | 13,818 | 15,288 | 8,576 | 14 / -25,798 | 99 | 73 | 25 | 0 | 1 | -29,344 | -1,505 | replay only |
+| none|carry_d100 | 978 | 26,056 | 11,106 | 2.3 | 15,553 | 10,503 | 6,571 | 8 / -14,894 | 106 | 78 | 26 | 0 | 2 | -44,263 | -2,010 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late10|carry_b60 | 861 | 29,333 | 5,656 | 5.2 | 12,068 | 17,265 | 8,163 | 0 / 0 | 67 | 29 | 2 | 36 | 0 | -46,494 | -3,005 | replay only |
+| lateqp90|carry_b60 | 838 | 29,529 | 6,001 | 4.9 | 13,301 | 16,228 | 7,933 | 0 / 0 | 65 | 29 | 2 | 34 | 0 | -43,880 | -3,005 | replay only |
+| late15|carry_b60 | 814 | 26,440 | 6,231 | 4.2 | 11,364 | 15,076 | 7,357 | 0 / 0 | 64 | 28 | 2 | 34 | 0 | -44,320 | -3,005 | replay only |
+| late10|carry_d75 | 861 | 27,473 | 7,264 | 3.8 | 8,183 | 19,290 | 8,583 | 13 / -23,793 | 55 | 35 | 19 | 0 | 1 | -24,691 | -1,505 | replay only |
+
+
+### IRC_NY06: bell baseline 14,021 / DD 7,391 (1.9); 60-min exit 11,876 / 7,391 (1.6)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 849 | 14,021 | 7,391 | 1.9 | 7,858 | 6,163 | 3,252 | 44 / -31,083 | YES |
+| late10|nocarry | 798 | 17,073 | 7,006 | 2.4 | 10,358 | 6,715 | 2,876 | 29 / -25,325 | YES |
+| late15|nocarry | 788 | 16,466 | 7,006 | 2.4 | 10,127 | 6,339 | 2,801 | 28 / -25,256 | YES |
+| late30|nocarry | 742 | 15,669 | 5,935 | 2.6 | 8,924 | 6,745 | 3,620 | 24 / -22,896 | YES |
+| late45|nocarry | 672 | 20,698 | 6,037 | 3.4 | 12,404 | 8,294 | 4,558 | 15 / -13,283 | YES |
+| late60|nocarry | 607 | 21,552 | 5,935 | 3.6 | 13,833 | 7,720 | 4,961 | 9 / -7,994 | YES |
+| late90|nocarry | 467 | 13,670 | 5,935 | 2.3 | 10,009 | 3,661 | 3,457 | 5 / -5,654 | YES |
+| lateqp75|nocarry | 841 | 13,885 | 7,391 | 1.9 | 7,712 | 6,173 | 3,177 | 41 / -30,843 | YES |
+| lateqp90|nocarry | 818 | 15,846 | 7,006 | 2.3 | 9,280 | 6,566 | 3,026 | 34 / -27,680 | YES |
+| lateqp95|nocarry | 785 | 16,471 | 7,006 | 2.4 | 9,756 | 6,715 | 2,876 | 28 / -25,026 | YES |
+| late10_half|nocarry | 849 | 15,547 | 7,198 | 2.2 | 9,108 | 6,439 | 3,064 | 44 / -28,204 | replay only |
+| late15_half|nocarry | 849 | 15,243 | 7,198 | 2.1 | 8,992 | 6,251 | 3,026 | 44 / -28,169 | replay only |
+| late30_half|nocarry | 849 | 14,845 | 6,563 | 2.3 | 8,391 | 6,454 | 3,436 | 44 / -26,990 | replay only |
+| late45_half|nocarry | 849 | 17,359 | 6,714 | 2.6 | 10,131 | 7,228 | 3,905 | 44 / -22,183 | replay only |
+| late60_half|nocarry | 849 | 17,786 | 6,099 | 2.9 | 10,845 | 6,941 | 4,106 | 44 / -19,538 | replay only |
+| late90_half|nocarry | 849 | 13,845 | 6,324 | 2.2 | 8,933 | 4,912 | 3,355 | 44 / -18,369 | replay only |
+| lateqp75_half|nocarry | 849 | 13,953 | 7,391 | 1.9 | 7,785 | 6,168 | 3,214 | 44 / -30,963 | replay only |
+| lateqp90_half|nocarry | 849 | 14,933 | 7,198 | 2.1 | 8,569 | 6,365 | 3,139 | 44 / -29,381 | replay only |
+| lateqp95_half|nocarry | 849 | 15,246 | 7,198 | 2.1 | 8,807 | 6,439 | 3,064 | 44 / -28,054 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 849 | 32,986 | 5,935 | 5.6 | 21,168 | 11,818 | 5,327 | 7 / -8,739 | 44 | 35 | 2 | 0 | 7 | -12,118 | -3,005 | YES |
+| none|carry_b30 | 849 | 19,201 | 6,156 | 3.1 | 11,288 | 7,913 | 5,667 | 0 / 0 | 44 | 13 | 1 | 30 | 0 | -25,903 | -3,005 | replay only |
+| none|carry_b60 | 849 | 26,046 | 5,935 | 4.4 | 15,293 | 10,753 | 5,302 | 0 / 0 | 44 | 20 | 1 | 23 | 0 | -19,058 | -3,005 | replay only |
+| none|carry_b120 | 849 | 24,216 | 5,935 | 4.1 | 12,243 | 11,973 | 5,082 | 1 / -505 | 44 | 26 | 2 | 15 | 1 | -20,888 | -3,005 | replay only |
+| none|carry_c25 | 849 | 18,536 | 6,936 | 2.7 | 11,328 | 7,208 | 3,247 | 27 / -27,846 | 17 | 17 | 0 | 0 | 0 | 1,278 | 75 | replay only |
+| none|carry_c50 | 849 | 24,736 | 6,936 | 3.6 | 16,283 | 8,453 | 3,247 | 17 / -22,397 | 30 | 27 | 0 | 0 | 3 | -1,475 | -1,635 | replay only |
+| none|carry_d75 | 849 | 17,341 | 6,291 | 2.8 | 9,573 | 7,768 | 3,892 | 4 / -5,489 | 41 | 24 | 16 | 0 | 1 | -22,778 | -1,505 | replay only |
+| none|carry_d100 | 849 | 23,301 | 6,791 | 3.4 | 14,848 | 8,453 | 3,152 | 4 / -4,009 | 44 | 30 | 10 | 0 | 4 | -21,803 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lateqp90|carry_a | 818 | 34,501 | 5,935 | 5.8 | 22,895 | 11,606 | 5,101 | 6 / -8,049 | 34 | 27 | 1 | 0 | 6 | -9,025 | -3,005 | YES |
+| late10|carry_a | 798 | 32,998 | 5,935 | 5.6 | 22,068 | 10,930 | 4,951 | 6 / -8,049 | 29 | 22 | 1 | 0 | 6 | -9,400 | -3,005 | YES |
+| lateqp75|carry_a | 841 | 32,385 | 5,935 | 5.5 | 20,717 | 11,668 | 5,252 | 7 / -8,739 | 41 | 32 | 2 | 0 | 7 | -12,343 | -3,005 | YES |
+| late15|carry_a | 788 | 32,246 | 5,935 | 5.4 | 21,692 | 10,554 | 4,876 | 6 / -8,049 | 28 | 21 | 1 | 0 | 6 | -9,476 | -3,005 | YES |
+
+
+### IRC_AS02: bell baseline 10,753 / DD 3,464 (3.1); 60-min exit 2,838 / 3,518 (0.8)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 268 | 10,753 | 3,464 | 3.1 | 4,975 | 5,778 | 4,631 | 9 / -2,499 | YES |
+| late10|nocarry | 264 | 10,707 | 3,464 | 3.1 | 5,110 | 5,598 | 4,481 | 8 / -2,364 | YES |
+| late15|nocarry | 262 | 10,692 | 3,464 | 3.1 | 5,110 | 5,582 | 4,405 | 7 / -2,304 | YES |
+| late30|nocarry | 254 | 10,366 | 3,464 | 3.0 | 5,084 | 5,282 | 4,330 | 6 / -2,104 | YES |
+| late45|nocarry | 242 | 10,424 | 3,464 | 3.0 | 4,783 | 5,640 | 4,219 | 4 / -1,294 | YES |
+| late60|nocarry | 237 | 10,048 | 3,464 | 2.9 | 4,483 | 5,565 | 4,219 | 4 / -1,294 | YES |
+| late90|nocarry | 233 | 12,827 | 3,015 | 4.3 | 4,483 | 8,345 | 4,144 | 4 / -1,294 | YES |
+| lateqp75|nocarry | 264 | 10,632 | 3,464 | 3.1 | 4,975 | 5,658 | 4,481 | 8 / -2,439 | YES |
+| lateqp90|nocarry | 260 | 10,607 | 3,464 | 3.1 | 5,024 | 5,582 | 4,405 | 7 / -2,239 | YES |
+| lateqp95|nocarry | 255 | 10,231 | 3,464 | 3.0 | 4,949 | 5,282 | 4,330 | 7 / -2,239 | YES |
+| late10_half|nocarry | 268 | 10,730 | 3,464 | 3.1 | 5,042 | 5,688 | 4,556 | 9 / -2,431 | replay only |
+| late15_half|nocarry | 268 | 10,722 | 3,464 | 3.1 | 5,042 | 5,680 | 4,518 | 9 / -2,401 | replay only |
+| late30_half|nocarry | 268 | 10,559 | 3,464 | 3.0 | 5,029 | 5,530 | 4,481 | 9 / -2,301 | replay only |
+| late45_half|nocarry | 268 | 10,588 | 3,464 | 3.1 | 4,879 | 5,709 | 4,425 | 9 / -1,896 | replay only |
+| late60_half|nocarry | 268 | 10,400 | 3,464 | 3.0 | 4,729 | 5,672 | 4,425 | 9 / -1,896 | replay only |
+| late90_half|nocarry | 268 | 11,790 | 3,015 | 3.9 | 4,729 | 7,061 | 4,387 | 9 / -1,896 | replay only |
+| lateqp75_half|nocarry | 268 | 10,693 | 3,464 | 3.1 | 4,975 | 5,718 | 4,556 | 9 / -2,469 | replay only |
+| lateqp90_half|nocarry | 268 | 10,680 | 3,464 | 3.1 | 4,999 | 5,680 | 4,518 | 9 / -2,369 | replay only |
+| lateqp95_half|nocarry | 268 | 10,492 | 3,464 | 3.0 | 4,962 | 5,530 | 4,481 | 9 / -2,369 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 268 | 12,368 | 3,015 | 4.1 | 5,310 | 7,058 | 5,111 | 2 / -1,455 | 10 | 8 | 0 | 0 | 2 | -853 | -1,405 | YES |
+| none|carry_b30 | 268 | 11,373 | 3,534 | 3.2 | 4,500 | 6,873 | 4,926 | 0 / 0 | 10 | 4 | 0 | 6 | 0 | -1,848 | -830 | replay only |
+| none|carry_b60 | 268 | 10,338 | 3,464 | 3.0 | 4,360 | 5,978 | 4,031 | 0 / 0 | 10 | 4 | 0 | 6 | 0 | -2,883 | -1,005 | replay only |
+| none|carry_b120 | 268 | 9,533 | 4,809 | 2.0 | 2,770 | 6,763 | 4,816 | 0 / 0 | 10 | 5 | 0 | 5 | 0 | -3,688 | -2,105 | replay only |
+| none|carry_c25 | 268 | 10,908 | 3,469 | 3.1 | 4,470 | 6,438 | 5,111 | 4 / -2,764 | 8 | 6 | 0 | 0 | 2 | -1,004 | -1,405 | replay only |
+| none|carry_c50 | 268 | 12,368 | 3,015 | 4.1 | 5,310 | 7,058 | 5,111 | 2 / -1,455 | 10 | 8 | 0 | 0 | 2 | -853 | -1,405 | replay only |
+| none|carry_d75 | 268 | 9,108 | 4,209 | 2.2 | 2,050 | 7,058 | 5,111 | 1 / -50 | 10 | 6 | 3 | 0 | 1 | -4,113 | -1,505 | replay only |
+| none|carry_d100 | 268 | 10,288 | 4,709 | 2.2 | 3,230 | 7,058 | 5,111 | 2 / -1,455 | 10 | 7 | 1 | 0 | 2 | -2,933 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late90|carry_a | 233 | 14,297 | 3,015 | 4.7 | 5,813 | 8,485 | 4,284 | 1 / -50 | 4 | 3 | 0 | 0 | 1 | 176 | -50 | YES |
+| late90|carry_c50 | 233 | 14,297 | 3,015 | 4.7 | 5,813 | 8,485 | 4,284 | 1 / -50 | 4 | 3 | 0 | 0 | 1 | 176 | -50 | replay only |
+| late90|carry_c25 | 233 | 13,457 | 3,015 | 4.5 | 4,973 | 8,485 | 4,284 | 2 / -815 | 3 | 2 | 0 | 0 | 1 | 100 | -50 | replay only |
+| lateqp90|carry_a | 260 | 13,247 | 3,015 | 4.4 | 6,564 | 6,682 | 4,885 | 1 / -50 | 7 | 6 | 0 | 0 | 1 | 401 | -50 | YES |
+
+
+### IR_NY09: bell baseline 35,102 / DD 3,005 (11.7); 60-min exit 32,752 / 3,005 (10.9)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 605 | 35,102 | 3,005 | 11.7 | 19,575 | 15,527 | 4,735 | 11 / -6,403 | YES |
+| late10|nocarry | 582 | 33,863 | 3,005 | 11.3 | 18,893 | 14,970 | 4,660 | 8 / -6,199 | YES |
+| late15|nocarry | 576 | 33,412 | 3,005 | 11.1 | 18,667 | 14,745 | 4,660 | 8 / -6,199 | YES |
+| late30|nocarry | 541 | 34,077 | 3,005 | 11.3 | 20,384 | 13,693 | 4,585 | 5 / -3,129 | YES |
+| late45|nocarry | 507 | 34,601 | 1,729 | 20.0 | 19,332 | 15,269 | 4,359 | 5 / -3,129 | YES |
+| late60|nocarry | 464 | 31,369 | 1,729 | 18.1 | 17,302 | 14,067 | 3,908 | 5 / -3,129 | YES |
+| late90|nocarry | 363 | 27,283 | 0 | 27.3 | 15,408 | 11,875 | 3,006 | 0 / 0 | YES |
+| lateqp75|nocarry | 602 | 34,936 | 3,005 | 11.6 | 19,560 | 15,376 | 4,660 | 11 / -6,403 | YES |
+| lateqp90|nocarry | 589 | 34,389 | 3,005 | 11.4 | 19,193 | 15,196 | 4,660 | 8 / -6,199 | YES |
+| lateqp95|nocarry | 562 | 34,580 | 3,005 | 11.5 | 19,685 | 14,895 | 4,660 | 6 / -4,129 | YES |
+| late10_half|nocarry | 605 | 34,482 | 3,005 | 11.5 | 19,234 | 15,249 | 4,697 | 11 / -6,301 | replay only |
+| late15_half|nocarry | 605 | 34,257 | 3,005 | 11.4 | 19,121 | 15,136 | 4,697 | 11 / -6,301 | replay only |
+| late30_half|nocarry | 605 | 34,589 | 3,005 | 11.5 | 19,980 | 14,610 | 4,660 | 11 / -4,766 | replay only |
+| late45_half|nocarry | 605 | 34,851 | 1,654 | 21.1 | 19,453 | 15,398 | 4,547 | 11 / -4,766 | replay only |
+| late60_half|nocarry | 605 | 33,236 | 1,654 | 20.1 | 18,439 | 14,797 | 4,322 | 11 / -4,766 | replay only |
+| late90_half|nocarry | 605 | 31,192 | 1,502 | 20.8 | 17,491 | 13,701 | 3,871 | 11 / -3,202 | replay only |
+| lateqp75_half|nocarry | 605 | 35,019 | 3,005 | 11.7 | 19,567 | 15,452 | 4,697 | 11 / -6,403 | replay only |
+| lateqp90_half|nocarry | 605 | 34,746 | 3,005 | 11.6 | 19,384 | 15,361 | 4,697 | 11 / -6,301 | replay only |
+| lateqp95_half|nocarry | 605 | 34,841 | 3,005 | 11.6 | 19,630 | 15,211 | 4,697 | 11 / -5,266 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 605 | 33,667 | 5,338 | 6.3 | 17,130 | 16,537 | 4,735 | 2 / -2,410 | 12 | 8 | 2 | 0 | 2 | -7,823 | -3,010 | YES |
+| none|carry_b30 | 605 | 36,992 | 3,005 | 12.3 | 20,680 | 16,312 | 4,735 | 0 / 0 | 12 | 6 | 0 | 6 | 0 | -4,498 | -1,440 | replay only |
+| none|carry_b60 | 605 | 37,067 | 3,005 | 12.3 | 20,530 | 16,537 | 4,735 | 0 / 0 | 12 | 7 | 0 | 5 | 0 | -4,423 | -2,420 | replay only |
+| none|carry_b120 | 605 | 34,202 | 4,053 | 8.4 | 17,665 | 16,537 | 4,735 | 0 / 0 | 12 | 8 | 0 | 4 | 0 | -7,288 | -2,755 | replay only |
+| none|carry_c25 | 605 | 33,992 | 4,018 | 8.5 | 17,455 | 16,537 | 4,735 | 4 / -5,014 | 9 | 7 | 1 | 0 | 1 | -3,229 | -3,010 | replay only |
+| none|carry_c50 | 605 | 35,072 | 4,018 | 8.7 | 18,535 | 16,537 | 4,735 | 3 / -4,010 | 10 | 8 | 1 | 0 | 1 | -3,153 | -3,010 | replay only |
+| none|carry_d75 | 605 | 35,817 | 3,005 | 11.9 | 19,280 | 16,537 | 4,735 | 2 / -3,265 | 10 | 8 | 2 | 0 | 0 | -2,408 | -1,505 | replay only |
+| none|carry_d100 | 605 | 34,072 | 3,333 | 10.2 | 17,535 | 16,537 | 4,735 | 0 / 0 | 12 | 8 | 4 | 0 | 0 | -7,418 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late90|carry_a | 363 | 27,283 | 0 | 27.3 | 15,408 | 11,875 | 3,006 | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | YES |
+| late90|carry_b30 | 363 | 27,283 | 0 | 27.3 | 15,408 | 11,875 | 3,006 | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | replay only |
+| late90|carry_b60 | 363 | 27,283 | 0 | 27.3 | 15,408 | 11,875 | 3,006 | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | replay only |
+| late90|carry_b120 | 363 | 27,283 | 0 | 27.3 | 15,408 | 11,875 | 3,006 | 0 / 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | replay only |
+
+
+### IR_NY01: bell baseline 19,397 / DD 4,145 (4.7); 60-min exit 17,692 / 4,145 (4.3)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 482 | 19,397 | 4,145 | 4.7 | 10,777 | 8,620 | 1,492 | 20 / -12,247 | YES |
+| late10|nocarry | 463 | 20,374 | 4,145 | 4.9 | 10,686 | 9,688 | 1,267 | 14 / -10,293 | YES |
+| late15|nocarry | 458 | 19,998 | 4,145 | 4.8 | 10,460 | 9,538 | 1,192 | 14 / -10,293 | YES |
+| late30|nocarry | 429 | 20,209 | 4,145 | 4.9 | 11,572 | 8,636 | 1,041 | 12 / -8,053 | YES |
+| late45|nocarry | 388 | 19,467 | 3,005 | 6.5 | 10,549 | 8,918 | 1,805 | 8 / -6,014 | YES |
+| late60|nocarry | 355 | 18,677 | 3,005 | 6.2 | 10,962 | 7,715 | 1,354 | 6 / -4,474 | YES |
+| late90|nocarry | 266 | 13,688 | 3,005 | 4.6 | 8,603 | 5,085 | 227 | 5 / -2,849 | YES |
+| lateqp75|nocarry | 481 | 19,482 | 4,145 | 4.7 | 10,862 | 8,620 | 1,492 | 19 / -12,162 | YES |
+| lateqp90|nocarry | 470 | 20,900 | 4,145 | 5.0 | 10,986 | 9,914 | 1,492 | 14 / -10,293 | YES |
+| lateqp95|nocarry | 459 | 20,073 | 4,145 | 4.8 | 10,610 | 9,463 | 1,192 | 14 / -10,293 | YES |
+| late10_half|nocarry | 482 | 19,886 | 4,145 | 4.8 | 10,731 | 9,154 | 1,380 | 20 / -11,270 | replay only |
+| late15_half|nocarry | 482 | 19,698 | 4,145 | 4.8 | 10,619 | 9,079 | 1,342 | 20 / -11,270 | replay only |
+| late30_half|nocarry | 482 | 19,803 | 4,145 | 4.8 | 11,175 | 8,628 | 1,267 | 20 / -10,150 | replay only |
+| late45_half|nocarry | 482 | 19,432 | 3,575 | 5.4 | 10,663 | 8,769 | 1,649 | 20 / -9,130 | replay only |
+| late60_half|nocarry | 482 | 19,037 | 3,575 | 5.3 | 10,869 | 8,168 | 1,423 | 20 / -8,360 | replay only |
+| late90_half|nocarry | 482 | 16,542 | 3,575 | 4.6 | 9,690 | 6,852 | 860 | 20 / -7,548 | replay only |
+| lateqp75_half|nocarry | 482 | 19,440 | 4,145 | 4.7 | 10,819 | 8,620 | 1,492 | 20 / -12,204 | replay only |
+| lateqp90_half|nocarry | 482 | 20,149 | 4,145 | 4.9 | 10,882 | 9,267 | 1,492 | 20 / -11,270 | replay only |
+| lateqp95_half|nocarry | 482 | 19,735 | 4,145 | 4.8 | 10,694 | 9,042 | 1,342 | 20 / -11,270 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 482 | 31,092 | 3,005 | 10.3 | 17,637 | 13,455 | 2,707 | 2 / -1,905 | 20 | 18 | 0 | 0 | 2 | -552 | -1,185 | YES |
+| none|carry_b30 | 482 | 28,827 | 3,005 | 9.6 | 17,022 | 11,805 | 2,707 | 0 / 0 | 20 | 15 | 0 | 5 | 0 | -2,817 | -1,575 | replay only |
+| none|carry_b60 | 482 | 29,822 | 3,005 | 9.9 | 17,637 | 12,185 | 2,707 | 0 / 0 | 20 | 16 | 0 | 4 | 0 | -1,822 | -1,195 | replay only |
+| none|carry_b120 | 482 | 30,167 | 3,005 | 10.0 | 17,257 | 12,910 | 2,707 | 0 / 0 | 20 | 16 | 0 | 4 | 0 | -1,477 | -905 | replay only |
+| none|carry_c25 | 482 | 22,237 | 4,145 | 5.4 | 12,617 | 9,620 | 1,492 | 11 / -10,083 | 9 | 9 | 0 | 0 | 0 | 676 | 75 | replay only |
+| none|carry_c50 | 482 | 25,752 | 4,145 | 6.2 | 13,512 | 12,240 | 1,492 | 6 / -6,944 | 15 | 14 | 0 | 0 | 1 | 332 | -720 | replay only |
+| none|carry_d75 | 482 | 27,492 | 3,005 | 9.1 | 15,617 | 11,875 | 2,707 | 2 / -2,345 | 19 | 16 | 2 | 0 | 1 | -2,527 | -1,505 | replay only |
+| none|carry_d100 | 482 | 31,092 | 3,005 | 10.3 | 17,637 | 13,455 | 2,707 | 2 / -1,905 | 20 | 18 | 0 | 0 | 2 | -552 | -1,185 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| lateqp75|carry_d100 | 481 | 31,017 | 3,005 | 10.3 | 17,562 | 13,455 | 2,707 | 2 / -1,905 | 19 | 17 | 0 | 0 | 2 | -627 | -1,185 | replay only |
+| lateqp75|carry_a | 481 | 31,017 | 3,005 | 10.3 | 17,562 | 13,455 | 2,707 | 2 / -1,905 | 19 | 17 | 0 | 0 | 2 | -627 | -1,185 | YES |
+| lateqp90|carry_b60 | 470 | 30,190 | 3,005 | 10.0 | 17,336 | 12,854 | 2,707 | 0 / 0 | 14 | 11 | 0 | 3 | 0 | -1,003 | -875 | replay only |
+| lateqp90|carry_a | 470 | 30,190 | 3,005 | 10.0 | 17,336 | 12,854 | 2,707 | 2 / -1,905 | 14 | 12 | 0 | 0 | 2 | -1,003 | -1,185 | YES |
+
+
+### IR_NY06: bell baseline 18,311 / DD 4,712 (3.9); 60-min exit 21,691 / 4,307 (5.0)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 882 | 18,311 | 4,712 | 3.9 | 8,370 | 9,942 | 2,687 | 41 / -29,338 | YES |
+| late10|nocarry | 824 | 20,032 | 4,480 | 4.5 | 9,421 | 10,611 | 2,826 | 27 / -24,471 | YES |
+| late15|nocarry | 800 | 19,453 | 4,480 | 4.3 | 9,168 | 10,285 | 3,025 | 24 / -23,471 | YES |
+| late30|nocarry | 749 | 21,475 | 4,555 | 4.7 | 10,484 | 10,990 | 2,349 | 16 / -18,217 | YES |
+| late45|nocarry | 683 | 21,504 | 4,431 | 4.9 | 11,514 | 9,991 | 1,823 | 10 / -13,678 | YES |
+| late60|nocarry | 617 | 17,724 | 4,431 | 4.0 | 9,762 | 7,961 | 1,372 | 9 / -12,574 | YES |
+| late90|nocarry | 481 | 17,222 | 4,506 | 3.8 | 7,389 | 9,833 | 3,324 | 5 / -6,234 | YES |
+| lateqp75|nocarry | 877 | 18,220 | 4,712 | 3.9 | 8,354 | 9,866 | 2,611 | 40 / -29,244 | YES |
+| lateqp90|nocarry | 847 | 18,826 | 4,658 | 4.0 | 8,507 | 10,318 | 2,786 | 34 / -26,880 | YES |
+| lateqp95|nocarry | 810 | 19,190 | 4,480 | 4.3 | 8,379 | 10,811 | 3,100 | 27 / -24,261 | YES |
+| late10_half|nocarry | 882 | 19,171 | 4,480 | 4.3 | 8,895 | 10,276 | 2,756 | 41 / -26,905 | replay only |
+| late15_half|nocarry | 882 | 18,882 | 4,480 | 4.2 | 8,769 | 10,113 | 2,856 | 41 / -26,405 | replay only |
+| late30_half|nocarry | 882 | 19,893 | 4,517 | 4.4 | 9,427 | 10,466 | 2,518 | 41 / -23,778 | replay only |
+| late45_half|nocarry | 882 | 19,908 | 4,153 | 4.8 | 9,942 | 9,966 | 2,255 | 41 / -21,508 | replay only |
+| late60_half|nocarry | 882 | 18,017 | 4,153 | 4.3 | 9,066 | 8,952 | 2,029 | 41 / -20,956 | replay only |
+| late90_half|nocarry | 882 | 17,767 | 4,056 | 4.4 | 7,879 | 9,887 | 3,005 | 41 / -17,786 | replay only |
+| lateqp75_half|nocarry | 882 | 18,266 | 4,712 | 3.9 | 8,362 | 9,904 | 2,649 | 41 / -29,291 | replay only |
+| lateqp90_half|nocarry | 882 | 18,568 | 4,658 | 4.0 | 8,438 | 10,130 | 2,736 | 41 / -28,109 | replay only |
+| lateqp95_half|nocarry | 882 | 18,750 | 4,480 | 4.2 | 8,374 | 10,376 | 2,893 | 41 / -26,800 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 882 | 25,541 | 6,093 | 4.2 | 13,695 | 11,847 | 3,927 | 10 / -12,278 | 44 | 30 | 4 | 0 | 10 | -22,043 | -3,005 | YES |
+| none|carry_b30 | 882 | 24,241 | 5,423 | 4.5 | 12,530 | 11,712 | 3,762 | 0 / 0 | 44 | 19 | 1 | 24 | 0 | -23,343 | -3,005 | replay only |
+| none|carry_b60 | 882 | 26,911 | 6,103 | 4.4 | 15,125 | 11,787 | 3,927 | 1 / -735 | 44 | 24 | 1 | 18 | 1 | -20,673 | -3,005 | replay only |
+| none|carry_b120 | 882 | 22,896 | 6,053 | 3.8 | 11,080 | 11,817 | 3,927 | 3 / -3,845 | 44 | 28 | 2 | 11 | 3 | -24,688 | -3,005 | replay only |
+| none|carry_c25 | 882 | 19,651 | 4,846 | 4.1 | 8,225 | 11,427 | 3,697 | 26 / -29,286 | 20 | 18 | 0 | 0 | 2 | -1,467 | -1,980 | replay only |
+| none|carry_c50 | 882 | 25,391 | 4,633 | 5.5 | 11,805 | 13,587 | 3,927 | 19 / -24,072 | 31 | 25 | 0 | 0 | 6 | -3,545 | -1,980 | replay only |
+| none|carry_d75 | 882 | 26,216 | 5,863 | 4.5 | 14,265 | 11,952 | 3,927 | 7 / -9,924 | 40 | 28 | 9 | 0 | 3 | -13,779 | -1,510 | replay only |
+| none|carry_d100 | 882 | 25,536 | 5,528 | 4.6 | 12,720 | 12,817 | 3,927 | 6 / -6,184 | 43 | 29 | 9 | 0 | 5 | -19,343 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late10|carry_b30 | 824 | 25,772 | 4,650 | 5.5 | 14,116 | 11,656 | 3,236 | 0 / 0 | 27 | 7 | 1 | 19 | 0 | -18,731 | -3,005 | replay only |
+| late45|carry_d75 | 683 | 24,229 | 4,431 | 5.5 | 14,064 | 10,166 | 2,048 | 4 / -6,659 | 7 | 3 | 3 | 0 | 1 | -5,029 | -1,510 | replay only |
+| late30|carry_b30 | 749 | 25,770 | 4,725 | 5.5 | 14,439 | 11,330 | 2,409 | 0 / 0 | 16 | 3 | 1 | 12 | 0 | -13,922 | -3,005 | replay only |
+| late10|carry_d75 | 824 | 26,597 | 4,885 | 5.4 | 15,546 | 11,051 | 3,401 | 7 / -9,924 | 23 | 14 | 6 | 0 | 3 | -10,316 | -1,510 | replay only |
+
+
+### IR_NY10: bell baseline 31,608 / DD 7,072 (4.5); 60-min exit 28,843 / 7,072 (4.1)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 706 | 31,608 | 7,072 | 4.5 | 19,018 | 12,590 | 6,308 | 38 / -26,394 | YES |
+| late10|nocarry | 684 | 31,429 | 7,072 | 4.4 | 19,160 | 12,269 | 6,078 | 31 / -24,920 | YES |
+| late15|nocarry | 680 | 31,694 | 7,072 | 4.5 | 19,235 | 12,459 | 6,078 | 29 / -24,425 | YES |
+| late30|nocarry | 629 | 33,621 | 7,072 | 4.8 | 19,741 | 13,879 | 7,816 | 24 / -20,381 | YES |
+| late45|nocarry | 593 | 30,630 | 7,187 | 4.3 | 17,898 | 12,732 | 7,475 | 22 / -19,511 | YES |
+| late60|nocarry | 539 | 31,086 | 7,417 | 4.2 | 20,848 | 10,238 | 6,323 | 15 / -13,643 | YES |
+| late90|nocarry | 419 | 26,862 | 4,873 | 5.5 | 18,659 | 8,203 | 4,365 | 9 / -7,859 | YES |
+| lateqp75|nocarry | 697 | 31,412 | 7,072 | 4.4 | 19,087 | 12,325 | 6,308 | 34 / -26,015 | YES |
+| lateqp90|nocarry | 685 | 31,545 | 7,072 | 4.5 | 19,160 | 12,384 | 6,078 | 31 / -24,920 | YES |
+| lateqp95|nocarry | 679 | 31,469 | 7,072 | 4.4 | 19,010 | 12,459 | 6,078 | 29 / -24,595 | YES |
+| late10_half|nocarry | 706 | 31,519 | 7,072 | 4.5 | 19,089 | 12,430 | 6,193 | 38 / -25,657 | replay only |
+| late15_half|nocarry | 706 | 31,651 | 7,072 | 4.5 | 19,126 | 12,525 | 6,193 | 38 / -25,410 | replay only |
+| late30_half|nocarry | 706 | 32,614 | 7,072 | 4.6 | 19,379 | 13,235 | 7,062 | 38 / -23,388 | replay only |
+| late45_half|nocarry | 706 | 31,119 | 7,129 | 4.4 | 18,458 | 12,661 | 6,891 | 38 / -22,953 | replay only |
+| late60_half|nocarry | 706 | 31,347 | 7,245 | 4.3 | 19,933 | 11,414 | 6,316 | 38 / -20,018 | replay only |
+| late90_half|nocarry | 706 | 29,235 | 5,800 | 5.0 | 18,838 | 10,397 | 5,337 | 38 / -17,126 | replay only |
+| lateqp75_half|nocarry | 706 | 31,510 | 7,072 | 4.5 | 19,052 | 12,458 | 6,308 | 38 / -26,204 | replay only |
+| lateqp90_half|nocarry | 706 | 31,576 | 7,072 | 4.5 | 19,089 | 12,487 | 6,193 | 38 / -25,657 | replay only |
+| lateqp95_half|nocarry | 706 | 31,538 | 7,072 | 4.5 | 19,014 | 12,525 | 6,193 | 38 / -25,495 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 706 | 11,988 | 12,568 | 1.0 | -192 | 12,180 | 6,773 | 11 / -14,993 | 41 | 19 | 11 | 0 | 11 | -45,858 | -3,005 | YES |
+| none|carry_b30 | 706 | 26,083 | 7,458 | 3.5 | 14,168 | 11,915 | 6,773 | 0 / 0 | 41 | 12 | 1 | 28 | 0 | -31,763 | -3,005 | replay only |
+| none|carry_b60 | 706 | 28,683 | 7,082 | 4.0 | 15,598 | 13,085 | 6,773 | 0 / 0 | 41 | 15 | 1 | 25 | 0 | -29,163 | -3,005 | replay only |
+| none|carry_b120 | 706 | 21,183 | 10,103 | 2.1 | 7,453 | 13,730 | 6,773 | 0 / 0 | 41 | 19 | 3 | 19 | 0 | -36,663 | -3,005 | replay only |
+| none|carry_c25 | 706 | 20,263 | 7,803 | 2.6 | 8,578 | 11,685 | 6,773 | 23 / -27,176 | 21 | 14 | 4 | 0 | 3 | -16,182 | -3,005 | replay only |
+| none|carry_c50 | 706 | 21,918 | 9,938 | 2.2 | 8,223 | 13,695 | 6,773 | 18 / -22,977 | 30 | 18 | 5 | 0 | 7 | -20,500 | -3,005 | replay only |
+| none|carry_d75 | 706 | 25,058 | 7,072 | 3.5 | 10,183 | 14,875 | 6,773 | 3 / -4,765 | 39 | 18 | 20 | 0 | 1 | -28,834 | -1,505 | replay only |
+| none|carry_d100 | 706 | 18,998 | 8,768 | 2.2 | 4,818 | 14,180 | 6,773 | 6 / -6,839 | 40 | 18 | 17 | 0 | 5 | -36,624 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late90|carry_b60 | 419 | 24,322 | 5,466 | 4.4 | 16,964 | 7,358 | 4,365 | 0 / 0 | 9 | 2 | 0 | 7 | 0 | -10,399 | -2,415 | replay only |
+| lateqp90|carry_b60 | 685 | 31,300 | 7,073 | 4.4 | 16,015 | 15,284 | 6,543 | 0 / 0 | 33 | 10 | 0 | 23 | 0 | -25,050 | -2,415 | replay only |
+| late10|carry_b60 | 684 | 31,184 | 7,073 | 4.4 | 16,015 | 15,169 | 6,543 | 0 / 0 | 33 | 10 | 0 | 23 | 0 | -25,050 | -2,415 | replay only |
+| late30|carry_b60 | 629 | 31,091 | 7,073 | 4.4 | 15,451 | 15,639 | 8,281 | 0 / 0 | 25 | 7 | 0 | 18 | 0 | -22,851 | -2,415 | replay only |
+
+
+### IR_NY05: bell baseline 24,061 / DD 5,965 (4.0); 60-min exit 22,576 / 5,960 (3.8)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 975 | 24,061 | 5,965 | 4.0 | 7,154 | 16,907 | 9,520 | 98 / -60,294 | YES |
+| late10|nocarry | 860 | 25,383 | 6,080 | 4.2 | 5,139 | 20,244 | 9,688 | 64 / -50,585 | YES |
+| late15|nocarry | 812 | 22,000 | 6,541 | 3.4 | 3,104 | 18,896 | 9,722 | 60 / -48,900 | YES |
+| late30|nocarry | 630 | 16,051 | 5,651 | 2.8 | 2,144 | 13,907 | 8,247 | 35 / -36,769 | YES |
+| late45|nocarry | 463 | 7,509 | 9,255 | 0.8 | -1,496 | 9,005 | 5,747 | 26 / -30,236 | YES |
+| late60|nocarry | 266 | 4,738 | 4,858 | 1.0 | -761 | 5,498 | 2,638 | 11 / -12,048 | YES |
+| late90|nocarry | 30 | 3,455 | 0 | 3.5 | 1,727 | 1,727 | 691 | 0 / 0 | YES |
+| lateqp75|nocarry | 926 | 22,823 | 5,965 | 3.8 | 6,078 | 16,745 | 9,415 | 82 / -58,517 | YES |
+| lateqp90|nocarry | 828 | 22,937 | 6,310 | 3.6 | 3,615 | 19,323 | 9,573 | 62 / -49,575 | YES |
+| lateqp95|nocarry | 731 | 20,542 | 6,771 | 3.0 | 3,676 | 16,866 | 9,756 | 49 / -42,297 | YES |
+| late10_half|nocarry | 975 | 24,722 | 6,022 | 4.1 | 6,146 | 18,576 | 9,604 | 98 / -55,440 | replay only |
+| late15_half|nocarry | 975 | 23,030 | 6,253 | 3.7 | 5,129 | 17,902 | 9,621 | 98 / -54,597 | replay only |
+| late30_half|nocarry | 975 | 20,056 | 5,808 | 3.5 | 4,649 | 15,407 | 8,884 | 98 / -48,532 | replay only |
+| late45_half|nocarry | 975 | 15,785 | 6,128 | 2.6 | 2,829 | 12,956 | 7,634 | 98 / -45,265 | replay only |
+| late60_half|nocarry | 975 | 14,399 | 4,903 | 2.9 | 3,197 | 11,203 | 6,079 | 98 / -36,171 | replay only |
+| late90_half|nocarry | 975 | 13,758 | 2,867 | 4.8 | 4,441 | 9,317 | 5,106 | 98 / -30,147 | replay only |
+| lateqp75_half|nocarry | 975 | 23,442 | 5,965 | 3.9 | 6,616 | 16,826 | 9,468 | 98 / -59,406 | replay only |
+| lateqp90_half|nocarry | 975 | 23,499 | 6,137 | 3.8 | 5,384 | 18,115 | 9,547 | 98 / -54,935 | replay only |
+| lateqp95_half|nocarry | 975 | 22,301 | 6,368 | 3.5 | 5,415 | 16,887 | 9,638 | 98 / -51,296 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 975 | 34,611 | 9,876 | 3.5 | 21,779 | 12,832 | 6,880 | 11 / -17,118 | 110 | 85 | 14 | 0 | 11 | -49,402 | -3,010 | YES |
+| none|carry_b30 | 975 | 28,836 | 6,250 | 4.6 | 13,454 | 15,382 | 10,225 | 0 / 0 | 110 | 53 | 2 | 55 | 0 | -55,177 | -3,005 | replay only |
+| none|carry_b60 | 975 | 32,506 | 7,550 | 4.3 | 16,924 | 15,582 | 9,645 | 0 / 0 | 110 | 64 | 4 | 42 | 0 | -51,507 | -3,005 | replay only |
+| none|carry_b120 | 975 | 34,786 | 9,856 | 3.5 | 19,754 | 15,032 | 9,925 | 0 / 0 | 110 | 76 | 6 | 28 | 0 | -49,227 | -3,005 | replay only |
+| none|carry_c25 | 975 | 25,771 | 6,885 | 3.7 | 12,154 | 13,617 | 8,290 | 46 / -50,008 | 64 | 59 | 5 | 0 | 0 | -8,235 | -3,010 | replay only |
+| none|carry_c50 | 975 | 28,416 | 12,156 | 2.3 | 21,079 | 7,337 | 5,740 | 22 / -34,526 | 92 | 78 | 10 | 0 | 4 | -26,850 | -3,010 | replay only |
+| none|carry_d75 | 975 | 34,061 | 5,910 | 5.8 | 19,009 | 15,052 | 8,710 | 11 / -20,853 | 99 | 74 | 25 | 0 | 0 | -29,099 | -1,505 | replay only |
+| none|carry_d100 | 975 | 30,971 | 8,816 | 3.5 | 20,754 | 10,217 | 6,705 | 4 / -7,984 | 107 | 79 | 27 | 0 | 1 | -46,023 | -2,020 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late10|carry_b60 | 860 | 31,473 | 5,641 | 5.6 | 12,414 | 19,059 | 8,878 | 0 / 0 | 65 | 27 | 2 | 36 | 0 | -44,480 | -3,005 | replay only |
+| late10|carry_d75 | 860 | 32,613 | 6,025 | 5.4 | 13,489 | 19,124 | 8,603 | 10 / -18,893 | 55 | 36 | 19 | 0 | 0 | -24,446 | -1,505 | replay only |
+| lateqp90|carry_b60 | 828 | 30,632 | 5,986 | 5.1 | 12,495 | 18,138 | 8,763 | 0 / 0 | 63 | 27 | 2 | 34 | 0 | -41,865 | -3,005 | replay only |
+| lateqp75|carry_d75 | 926 | 30,038 | 5,910 | 5.1 | 14,978 | 15,060 | 8,250 | 11 / -20,853 | 74 | 50 | 24 | 0 | 0 | -30,358 | -1,505 | replay only |
+
+
+### IR_AS04: bell baseline 10,889 / DD 6,431 (1.7); 60-min exit 5,885 / 5,523 (1.1)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 464 | 10,889 | 6,431 | 1.7 | 4,518 | 6,372 | 3,045 | 22 / -13,091 | YES |
+| late10|nocarry | 459 | 11,103 | 6,431 | 1.7 | 4,518 | 6,586 | 2,970 | 20 / -12,652 | YES |
+| late15|nocarry | 458 | 11,028 | 6,431 | 1.7 | 4,518 | 6,511 | 2,895 | 20 / -12,652 | YES |
+| late30|nocarry | 446 | 11,036 | 6,431 | 1.7 | 5,052 | 5,985 | 2,595 | 19 / -11,817 | YES |
+| late45|nocarry | 431 | 10,239 | 6,431 | 1.6 | 4,931 | 5,308 | 2,294 | 18 / -11,562 | YES |
+| late60|nocarry | 414 | 13,111 | 5,526 | 2.4 | 4,900 | 8,211 | 2,593 | 12 / -7,863 | YES |
+| late90|nocarry | 389 | 11,587 | 5,526 | 2.1 | 4,579 | 7,008 | 1,917 | 11 / -7,583 | YES |
+| lateqp75|nocarry | 461 | 10,794 | 6,431 | 1.7 | 4,518 | 6,276 | 2,970 | 21 / -13,037 | YES |
+| lateqp90|nocarry | 455 | 11,713 | 6,431 | 1.8 | 5,202 | 6,511 | 2,895 | 19 / -11,817 | YES |
+| lateqp95|nocarry | 446 | 11,036 | 6,431 | 1.7 | 4,977 | 6,060 | 2,670 | 19 / -11,817 | YES |
+| late10_half|nocarry | 464 | 10,996 | 6,431 | 1.7 | 4,518 | 6,479 | 3,008 | 22 / -12,872 | replay only |
+| late15_half|nocarry | 464 | 10,959 | 6,431 | 1.7 | 4,518 | 6,441 | 2,970 | 22 / -12,872 | replay only |
+| late30_half|nocarry | 464 | 10,963 | 6,431 | 1.7 | 4,785 | 6,178 | 2,820 | 22 / -12,454 | replay only |
+| late45_half|nocarry | 464 | 10,564 | 6,431 | 1.6 | 4,724 | 5,840 | 2,670 | 22 / -12,327 | replay only |
+| late60_half|nocarry | 464 | 12,000 | 5,978 | 2.0 | 4,709 | 7,291 | 2,819 | 22 / -10,477 | replay only |
+| late90_half|nocarry | 464 | 11,238 | 5,978 | 1.9 | 4,548 | 6,690 | 2,481 | 22 / -10,337 | replay only |
+| lateqp75_half|nocarry | 464 | 10,841 | 6,431 | 1.7 | 4,518 | 6,324 | 3,008 | 22 / -13,064 | replay only |
+| lateqp90_half|nocarry | 464 | 11,301 | 6,431 | 1.8 | 4,860 | 6,441 | 2,970 | 22 / -12,454 | replay only |
+| lateqp95_half|nocarry | 464 | 10,963 | 6,431 | 1.7 | 4,747 | 6,216 | 2,858 | 22 / -12,454 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 464 | 8,899 | 7,950 | 1.1 | 1,693 | 7,207 | 4,865 | 8 / -9,974 | 22 | 12 | 2 | 0 | 8 | -15,081 | -3,005 | differs by design (see note) |
+| none|carry_b30 | 464 | 12,019 | 5,981 | 2.0 | 3,748 | 8,272 | 4,685 | 0 / 0 | 22 | 4 | 0 | 18 | 0 | -11,961 | -1,380 | replay only |
+| none|carry_b60 | 464 | 10,649 | 7,235 | 1.5 | 3,508 | 7,142 | 4,500 | 0 / 0 | 22 | 5 | 0 | 17 | 0 | -13,331 | -2,285 | replay only |
+| none|carry_b120 | 464 | 12,069 | 6,946 | 1.7 | 3,618 | 8,452 | 4,325 | 0 / 0 | 22 | 8 | 0 | 14 | 0 | -11,911 | -1,640 | replay only |
+| none|carry_c25 | 464 | 10,239 | 7,095 | 1.4 | 4,358 | 5,882 | 3,040 | 13 / -14,418 | 13 | 9 | 0 | 0 | 4 | -3,868 | -1,770 | replay only |
+| none|carry_c50 | 464 | 10,774 | 6,110 | 1.8 | 3,228 | 7,547 | 3,720 | 11 / -14,033 | 17 | 11 | 0 | 0 | 6 | -6,392 | -1,980 | replay only |
+| none|carry_d75 | 464 | 9,664 | 7,680 | 1.3 | 3,768 | 5,897 | 3,370 | 4 / -3,019 | 22 | 10 | 8 | 0 | 4 | -14,316 | -1,515 | replay only |
+| none|carry_d100 | 464 | 8,384 | 9,440 | 0.9 | 2,668 | 5,717 | 4,460 | 6 / -6,394 | 22 | 11 | 5 | 0 | 6 | -15,596 | -2,010 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late60|carry_b30 | 414 | 13,711 | 5,076 | 2.7 | 4,425 | 9,286 | 3,558 | 0 / 0 | 12 | 1 | 0 | 11 | 0 | -7,263 | -1,380 | replay only |
+| late60|carry_c25 | 414 | 14,101 | 5,526 | 2.6 | 5,895 | 8,206 | 2,593 | 7 / -7,249 | 7 | 5 | 0 | 0 | 2 | -794 | -645 | replay only |
+| late60|carry_b120 | 414 | 14,156 | 5,551 | 2.6 | 4,900 | 9,256 | 3,198 | 0 / 0 | 12 | 3 | 0 | 9 | 0 | -6,818 | -1,640 | replay only |
+| late90|carry_b30 | 389 | 12,312 | 5,076 | 2.4 | 4,229 | 8,083 | 2,882 | 0 / 0 | 11 | 1 | 0 | 10 | 0 | -6,858 | -1,380 | replay only |
+
+
+### IR_AS02: bell baseline 14,388 / DD 3,138 (4.6); 60-min exit 7,793 / 1,921 (4.1)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 333 | 14,388 | 3,138 | 4.6 | 2,096 | 12,292 | 4,843 | 19 / -9,212 | YES |
+| late10|nocarry | 329 | 14,253 | 3,138 | 4.5 | 2,186 | 12,066 | 4,767 | 18 / -9,122 | YES |
+| late15|nocarry | 325 | 14,067 | 3,138 | 4.5 | 2,111 | 11,956 | 4,617 | 17 / -9,082 | YES |
+| late30|nocarry | 315 | 14,870 | 3,213 | 4.6 | 1,990 | 12,880 | 5,207 | 14 / -7,753 | YES |
+| late45|nocarry | 305 | 14,474 | 3,213 | 4.5 | 1,690 | 12,784 | 5,186 | 13 / -7,473 | YES |
+| late60|nocarry | 301 | 14,993 | 3,213 | 4.7 | 1,540 | 13,454 | 5,111 | 12 / -6,728 | YES |
+| late90|nocarry | 292 | 14,317 | 3,213 | 4.5 | 1,389 | 12,928 | 4,961 | 12 / -6,728 | YES |
+| lateqp75|nocarry | 328 | 14,127 | 3,138 | 4.5 | 2,021 | 12,106 | 4,767 | 18 / -9,172 | YES |
+| lateqp90|nocarry | 317 | 13,481 | 3,213 | 4.2 | 1,825 | 11,655 | 4,542 | 17 / -9,067 | YES |
+| lateqp95|nocarry | 312 | 14,480 | 3,213 | 4.5 | 1,750 | 12,730 | 5,132 | 15 / -7,843 | YES |
+| late10_half|nocarry | 333 | 14,320 | 3,138 | 4.6 | 2,141 | 12,179 | 4,805 | 19 / -9,167 | replay only |
+| late15_half|nocarry | 333 | 14,228 | 3,138 | 4.5 | 2,104 | 12,124 | 4,730 | 19 / -9,147 | replay only |
+| late30_half|nocarry | 333 | 14,629 | 3,176 | 4.6 | 2,043 | 12,586 | 5,025 | 19 / -8,482 | replay only |
+| late45_half|nocarry | 333 | 14,431 | 3,176 | 4.5 | 1,893 | 12,538 | 5,014 | 19 / -8,342 | replay only |
+| late60_half|nocarry | 333 | 14,691 | 3,176 | 4.6 | 1,818 | 12,873 | 4,977 | 19 / -7,970 | replay only |
+| late90_half|nocarry | 333 | 14,352 | 3,176 | 4.5 | 1,743 | 12,610 | 4,902 | 19 / -7,970 | replay only |
+| lateqp75_half|nocarry | 333 | 14,258 | 3,138 | 4.5 | 2,059 | 12,199 | 4,805 | 19 / -9,192 | replay only |
+| lateqp90_half|nocarry | 333 | 13,934 | 3,176 | 4.4 | 1,961 | 11,974 | 4,692 | 19 / -9,140 | replay only |
+| lateqp95_half|nocarry | 333 | 14,434 | 3,176 | 4.5 | 1,923 | 12,511 | 4,987 | 19 / -8,527 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 333 | 14,053 | 5,183 | 2.7 | 751 | 13,302 | 5,938 | 5 / -4,439 | 19 | 12 | 2 | 0 | 5 | -9,547 | -3,005 | YES |
+| none|carry_b30 | 333 | 17,878 | 2,883 | 6.2 | 3,076 | 14,802 | 5,938 | 0 / 0 | 19 | 6 | 0 | 13 | 0 | -5,722 | -2,245 | replay only |
+| none|carry_b60 | 333 | 16,243 | 3,113 | 5.2 | 2,031 | 14,212 | 5,938 | 0 / 0 | 19 | 8 | 0 | 11 | 0 | -7,357 | -2,220 | replay only |
+| none|carry_b120 | 333 | 14,603 | 2,848 | 5.1 | 1,066 | 13,537 | 5,938 | 0 / 0 | 19 | 10 | 0 | 9 | 0 | -8,997 | -2,045 | replay only |
+| none|carry_c25 | 333 | 16,038 | 2,658 | 6.0 | 3,286 | 12,752 | 5,193 | 10 / -8,238 | 12 | 9 | 0 | 0 | 3 | -408 | -665 | replay only |
+| none|carry_c50 | 333 | 15,448 | 2,658 | 5.8 | 2,146 | 13,302 | 5,938 | 8 / -8,979 | 16 | 11 | 0 | 0 | 5 | -3,612 | -1,775 | replay only |
+| none|carry_d75 | 333 | 15,298 | 2,703 | 5.7 | 1,921 | 13,377 | 5,938 | 4 / -3,109 | 18 | 11 | 4 | 0 | 3 | -6,277 | -1,505 | replay only |
+| none|carry_d100 | 333 | 15,378 | 3,203 | 4.8 | 2,501 | 12,877 | 5,938 | 4 / -3,109 | 18 | 12 | 3 | 0 | 3 | -6,197 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late10|carry_b30 | 329 | 18,098 | 2,883 | 6.3 | 3,521 | 14,576 | 5,862 | 0 / 0 | 18 | 6 | 0 | 12 | 0 | -5,277 | -2,245 | replay only |
+| late15|carry_b30 | 325 | 17,797 | 2,883 | 6.2 | 3,446 | 14,351 | 5,712 | 0 / 0 | 17 | 5 | 0 | 12 | 0 | -5,352 | -2,245 | replay only |
+| late30|carry_d75 | 315 | 17,105 | 2,778 | 6.2 | 3,050 | 14,055 | 5,562 | 4 / -3,109 | 13 | 8 | 2 | 0 | 3 | -3,493 | -1,505 | replay only |
+| late10|carry_d75 | 329 | 16,578 | 2,703 | 6.1 | 3,426 | 13,151 | 5,862 | 4 / -3,109 | 17 | 11 | 3 | 0 | 3 | -4,772 | -1,505 | replay only |
+
+
+### IR_NP03: bell baseline 15,939 / DD 3,801 (4.2); 60-min exit 13,974 / 3,299 (4.2)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 434 | 15,939 | 3,801 | 4.2 | 6,537 | 9,403 | 4,165 | 13 / -12,623 | YES |
+| late10|nocarry | 434 | 15,939 | 3,801 | 4.2 | 6,537 | 9,403 | 4,165 | 13 / -12,623 | YES |
+| late15|nocarry | 399 | 15,819 | 4,177 | 3.8 | 5,809 | 10,010 | 4,359 | 10 / -10,338 | YES |
+| late30|nocarry | 374 | 14,725 | 3,987 | 3.7 | 4,947 | 9,778 | 4,134 | 8 / -9,704 | YES |
+| late45|nocarry | 346 | 13,740 | 4,363 | 3.1 | 3,970 | 9,771 | 3,758 | 7 / -8,659 | YES |
+| late60|nocarry | 324 | 12,757 | 3,994 | 3.2 | 3,738 | 9,019 | 3,457 | 6 / -8,064 | YES |
+| late90|nocarry | 267 | 12,973 | 3,005 | 4.3 | 5,682 | 7,291 | 2,631 | 2 / -3,865 | YES |
+| lateqp75|nocarry | 434 | 15,939 | 3,801 | 4.2 | 6,537 | 9,403 | 4,165 | 13 / -12,623 | YES |
+| lateqp90|nocarry | 430 | 15,639 | 4,102 | 3.8 | 6,236 | 9,403 | 4,165 | 13 / -12,623 | YES |
+| lateqp95|nocarry | 413 | 14,986 | 4,102 | 3.7 | 5,959 | 9,027 | 3,940 | 12 / -12,073 | YES |
+| late10_half|nocarry | 434 | 15,939 | 3,801 | 4.2 | 6,537 | 9,403 | 4,165 | 13 / -12,623 | replay only |
+| late15_half|nocarry | 434 | 15,879 | 3,989 | 4.0 | 6,173 | 9,706 | 4,262 | 13 / -11,481 | replay only |
+| late30_half|nocarry | 434 | 15,332 | 3,894 | 3.9 | 5,742 | 9,590 | 4,150 | 13 / -11,163 | replay only |
+| late45_half|nocarry | 434 | 14,840 | 4,082 | 3.6 | 5,253 | 9,587 | 3,962 | 13 / -10,641 | replay only |
+| late60_half|nocarry | 434 | 14,348 | 3,897 | 3.7 | 5,137 | 9,211 | 3,811 | 13 / -10,343 | replay only |
+| late90_half|nocarry | 434 | 14,456 | 3,005 | 4.8 | 6,110 | 8,347 | 3,398 | 13 / -8,244 | replay only |
+| lateqp75_half|nocarry | 434 | 15,939 | 3,801 | 4.2 | 6,537 | 9,403 | 4,165 | 13 / -12,623 | replay only |
+| lateqp90_half|nocarry | 434 | 15,789 | 3,952 | 4.0 | 6,387 | 9,403 | 4,165 | 13 / -12,623 | replay only |
+| lateqp95_half|nocarry | 434 | 15,463 | 3,952 | 3.9 | 6,248 | 9,215 | 4,052 | 13 / -12,348 | replay only |
+
+NY PM books never carry past 16:00 ET: the carry rows equal the baseline (0 carried trades); not repeated.
+
+
+### IR_NP06: bell baseline 25,382 / DD 4,998 (5.1); 60-min exit 21,209 / 4,443 (4.8)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 1104 | 25,382 | 4,998 | 5.1 | 6,050 | 19,332 | 6,639 | 64 / -40,280 | YES |
+| late10|nocarry | 1007 | 25,841 | 5,118 | 5.0 | 7,390 | 18,451 | 6,693 | 41 / -34,443 | YES |
+| late15|nocarry | 966 | 25,640 | 5,268 | 4.9 | 7,131 | 18,509 | 6,543 | 35 / -32,014 | YES |
+| late30|nocarry | 901 | 24,119 | 5,344 | 4.5 | 5,229 | 18,890 | 6,317 | 32 / -28,875 | YES |
+| late45|nocarry | 838 | 21,209 | 5,419 | 3.9 | 3,928 | 17,281 | 5,866 | 29 / -27,275 | YES |
+| late60|nocarry | 772 | 18,294 | 5,419 | 3.4 | 2,202 | 16,091 | 6,631 | 27 / -25,381 | YES |
+| late90|nocarry | 620 | 11,979 | 5,613 | 2.1 | -1,327 | 13,306 | 5,052 | 21 / -20,722 | YES |
+| lateqp75|nocarry | 1078 | 26,172 | 5,043 | 5.2 | 6,898 | 19,275 | 6,699 | 55 / -38,396 | YES |
+| lateqp90|nocarry | 1019 | 26,743 | 5,043 | 5.3 | 7,691 | 19,052 | 6,768 | 41 / -34,443 | YES |
+| lateqp95|nocarry | 965 | 25,164 | 5,268 | 4.8 | 6,656 | 18,509 | 6,543 | 36 / -32,339 | YES |
+| late10_half|nocarry | 1104 | 25,611 | 5,043 | 5.1 | 6,720 | 18,891 | 6,666 | 64 / -37,362 | replay only |
+| late15_half|nocarry | 1104 | 25,511 | 5,118 | 5.0 | 6,590 | 18,920 | 6,591 | 64 / -36,147 | replay only |
+| late30_half|nocarry | 1104 | 24,750 | 5,156 | 4.8 | 5,639 | 19,111 | 6,478 | 64 / -34,577 | replay only |
+| late45_half|nocarry | 1104 | 23,295 | 5,193 | 4.5 | 4,989 | 18,307 | 6,253 | 64 / -33,778 | replay only |
+| late60_half|nocarry | 1104 | 21,838 | 5,193 | 4.2 | 4,126 | 17,712 | 6,635 | 64 / -32,830 | replay only |
+| late90_half|nocarry | 1104 | 18,680 | 5,193 | 3.6 | 2,361 | 16,319 | 5,846 | 64 / -30,501 | replay only |
+| lateqp75_half|nocarry | 1104 | 25,777 | 5,005 | 5.1 | 6,474 | 19,303 | 6,669 | 64 / -39,338 | replay only |
+| lateqp90_half|nocarry | 1104 | 26,062 | 5,005 | 5.2 | 6,870 | 19,192 | 6,704 | 64 / -37,362 | replay only |
+| lateqp95_half|nocarry | 1104 | 25,273 | 5,118 | 4.9 | 6,353 | 18,920 | 6,591 | 64 / -36,310 | replay only |
+
+NY PM books never carry past 16:00 ET: the carry rows equal the baseline (0 carried trades); not repeated.
+
+
+### IR_NY07: bell baseline 19,979 / DD 4,934 (4.0); 60-min exit 20,079 / 3,628 (5.5)
+
+**No late entries** (hold to bell; "half" = half lots in the late window instead of no entry; q = expanding p75/p90/p95 of the book's own winners' time-to-target)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ |
+|---|---|---|---|---|---|---|---|---|---|
+| none|nocarry | 555 | 19,979 | 4,934 | 4.0 | 2,434 | 17,544 | 8,044 | 22 / -10,841 | YES |
+| late10|nocarry | 520 | 19,688 | 5,039 | 3.9 | 2,417 | 17,271 | 7,743 | 12 / -9,253 | YES |
+| late15|nocarry | 514 | 19,492 | 5,114 | 3.8 | 2,342 | 17,150 | 7,668 | 11 / -9,073 | YES |
+| late30|nocarry | 479 | 19,552 | 5,490 | 3.6 | 2,714 | 16,837 | 7,217 | 7 / -6,684 | YES |
+| late45|nocarry | 449 | 18,022 | 5,640 | 3.2 | 2,688 | 15,334 | 6,841 | 6 / -6,034 | YES |
+| late60|nocarry | 413 | 18,171 | 5,581 | 3.3 | 4,265 | 13,906 | 6,165 | 4 / -3,329 | YES |
+| late90|nocarry | 339 | 12,609 | 6,107 | 2.1 | 1,634 | 10,975 | 4,962 | 4 / -3,329 | YES |
+| lateqp75|nocarry | 551 | 20,063 | 4,964 | 4.0 | 2,419 | 17,644 | 8,044 | 19 / -10,682 | YES |
+| lateqp90|nocarry | 535 | 20,286 | 5,039 | 4.0 | 2,263 | 18,023 | 7,969 | 15 / -9,558 | YES |
+| lateqp95|nocarry | 518 | 19,263 | 5,340 | 3.6 | 1,812 | 17,451 | 7,743 | 14 / -9,378 | YES |
+| late10_half|nocarry | 555 | 19,833 | 4,986 | 4.0 | 2,426 | 17,408 | 7,893 | 22 / -10,047 | replay only |
+| late15_half|nocarry | 555 | 19,736 | 5,024 | 3.9 | 2,388 | 17,347 | 7,856 | 22 / -9,957 | replay only |
+| late30_half|nocarry | 555 | 19,765 | 5,212 | 3.8 | 2,574 | 17,191 | 7,630 | 22 / -8,763 | replay only |
+| late45_half|nocarry | 555 | 19,000 | 5,287 | 3.6 | 2,561 | 16,439 | 7,442 | 22 / -8,438 | replay only |
+| late60_half|nocarry | 555 | 19,075 | 5,257 | 3.6 | 3,350 | 15,725 | 7,104 | 22 / -7,085 | replay only |
+| late90_half|nocarry | 555 | 16,294 | 5,520 | 3.0 | 2,034 | 14,260 | 6,503 | 22 / -7,085 | replay only |
+| lateqp75_half|nocarry | 555 | 20,021 | 4,949 | 4.0 | 2,427 | 17,594 | 8,044 | 22 / -10,762 | replay only |
+| lateqp90_half|nocarry | 555 | 20,132 | 4,986 | 4.0 | 2,349 | 17,784 | 8,006 | 22 / -10,200 | replay only |
+| lateqp95_half|nocarry | 555 | 19,621 | 5,137 | 3.8 | 2,123 | 17,498 | 7,893 | 22 / -10,110 | replay only |
+
+**Carry through the bell** (a unlimited to the next bell; b30/60/120 min past the bell; c25/c50 only when under water by less than 25/50 pt; d75/d100 stop tightened to 75/100 pt at the bell)
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| none|carry_a | 555 | 5,314 | 10,929 | 0.5 | -5,591 | 10,904 | 8,044 | 2 / -2,370 | 22 | 12 | 8 | 0 | 2 | -25,506 | -3,005 | YES |
+| none|carry_b30 | 555 | 9,214 | 11,179 | 0.8 | -5,436 | 14,649 | 8,044 | 0 / 0 | 22 | 8 | 4 | 10 | 0 | -21,606 | -3,005 | replay only |
+| none|carry_b60 | 555 | 10,914 | 9,129 | 1.2 | -2,986 | 13,899 | 8,044 | 0 / 0 | 22 | 8 | 4 | 10 | 0 | -19,906 | -3,005 | replay only |
+| none|carry_b120 | 555 | 6,249 | 10,874 | 0.6 | -4,656 | 10,904 | 8,044 | 0 / 0 | 22 | 10 | 6 | 6 | 0 | -24,571 | -3,005 | replay only |
+| none|carry_c25 | 555 | 6,964 | 10,252 | 0.7 | -5,556 | 12,519 | 8,044 | 8 / -9,509 | 15 | 9 | 5 | 0 | 1 | -15,503 | -3,005 | replay only |
+| none|carry_c50 | 555 | 5,499 | 10,832 | 0.5 | -5,406 | 10,904 | 8,044 | 5 / -8,119 | 19 | 11 | 6 | 0 | 2 | -19,572 | -3,005 | replay only |
+| none|carry_d75 | 555 | 12,329 | 9,914 | 1.2 | -3,076 | 15,404 | 8,044 | 3 / -5,700 | 20 | 10 | 9 | 0 | 1 | -14,007 | -1,505 | replay only |
+| none|carry_d100 | 555 | 7,829 | 12,414 | 0.6 | -6,076 | 13,904 | 8,044 | 3 / -5,700 | 20 | 10 | 9 | 0 | 1 | -18,507 | -2,005 | replay only |
+
+**Both (best four of 72 late x carry combinations by income / max(DD, $1,000))**
+
+| rule | trades | income $ | max DD $ | income / max(DD, $1,000) | fold A $ | fold B $ | L6M $ | bell exits at a loss n / $ | carried | reached target | stopped (stop / tightened stop) | carry-limit exit | at next bell | carried trades net $ | worst carried $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| late10|carry_b60 | 520 | 18,828 | 7,729 | 2.4 | 802 | 18,026 | 7,743 | 0 / 0 | 12 | 3 | 2 | 7 | 0 | -10,113 | -3,005 | replay only |
+| late15|carry_b60 | 514 | 18,992 | 7,804 | 2.4 | 727 | 18,265 | 7,668 | 0 / 0 | 11 | 3 | 2 | 6 | 0 | -9,573 | -3,005 | replay only |
+| late30|carry_b60 | 479 | 19,882 | 8,180 | 2.4 | 3,044 | 16,837 | 7,217 | 0 / 0 | 7 | 1 | 1 | 5 | 0 | -6,354 | -3,005 | replay only |
+| lateqp90|carry_b60 | 535 | 18,121 | 7,729 | 2.3 | -657 | 18,778 | 7,969 | 0 / 0 | 15 | 5 | 2 | 8 | 0 | -11,723 | -3,005 | replay only |
+
+
+## D4 summary. Best rule per book (rule: fold A and fold B income both at or above the bell baseline, L6M >= 95%, income >= baseline, income / max(DD, $1,000) up at least 15%; "none passes" = neither helps)
+| book | bell baseline: income / DD = ratio | best NO-LATE-ENTRY rule | best CARRY rule | best BOTH |
+|---|---|---|---|---|
+| IRR_NY09 | 35,563 / 3,005 = 11.8 | none passes | none passes | none passes |
+| IRC_NY05 | 17,676 / 8,010 = 2.2 | none passes | none|carry_d75: 29,106 / 7,023 = 4.1 (A 13,818, B 15,288, L6M 8,576) | late10|carry_d75: 27,473 / 7,264 = 3.8 (A 8,183, B 19,290, L6M 8,583) |
+| IRC_NY06 | 14,021 / 7,391 = 1.9 | late60|nocarry: 21,552 / 5,935 = 3.6 (A 13,833, B 7,720, L6M 4,961) | none|carry_a: 32,986 / 5,935 = 5.6 (A 21,168, B 11,818, L6M 5,327) | lateqp90|carry_a: 34,501 / 5,935 = 5.8 (A 22,895, B 11,606, L6M 5,101) |
+| IRC_AS02 | 10,753 / 3,464 = 3.1 | none passes | none|carry_a: 12,368 / 3,015 = 4.1 (A 5,310, B 7,058, L6M 5,111) | lateqp90|carry_a: 13,247 / 3,015 = 4.4 (A 6,564, B 6,682, L6M 4,885) |
+| IR_NY09 | 35,102 / 3,005 = 11.7 | none passes | none passes | none passes |
+| IR_NY01 | 19,397 / 4,145 = 4.7 | none passes | none|carry_a: 31,092 / 3,005 = 10.3 (A 17,637, B 13,455, L6M 2,707) | lateqp75|carry_a: 31,017 / 3,005 = 10.3 (A 17,562, B 13,455, L6M 2,707) |
+| IR_NY06 | 18,311 / 4,712 = 3.9 | late10|nocarry: 20,032 / 4,480 = 4.5 (A 9,421, B 10,611, L6M 2,826) | none|carry_c50: 25,391 / 4,633 = 5.5 (A 11,805, B 13,587, L6M 3,927) | late10|carry_b30: 25,772 / 4,650 = 5.5 (A 14,116, B 11,656, L6M 3,236) |
+| IR_NY10 | 31,608 / 7,072 = 4.5 | none passes | none passes | none passes |
+| IR_NY05 | 24,061 / 5,965 = 4.0 | none passes | none passes | lateqp75|carry_b60: 30,728 / 6,387 = 4.8 (A 13,638, B 17,090, L6M 9,185) |
+| IR_AS04 | 10,889 / 6,431 = 1.7 | none passes | none passes | late60|carry_b120: 14,156 / 5,551 = 2.6 (A 4,900, B 9,256, L6M 3,198) |
+| IR_AS02 | 14,388 / 3,138 = 4.6 | none passes | none|carry_b30: 17,878 / 2,883 = 6.2 (A 3,076, B 14,802, L6M 5,938) | late10|carry_b30: 18,098 / 2,883 = 6.3 (A 3,521, B 14,576, L6M 5,862) |
+| IR_NP03 | 15,939 / 3,801 = 4.2 | none passes | n/a (NY PM never carries) | n/a |
+| IR_NP06 | 25,382 / 4,998 = 5.1 | none passes | n/a (NY PM never carries) | n/a |
+| IR_NY07 | 19,979 / 4,934 = 4.0 | none passes | none passes | none passes |
+
+## D5. Cross-check against the IR2 scorer: 280 comparable rows, 279 agree to the cent (irm/IRM_xcheck2.csv); the exception is described in D0.
+
+## D6. The mildest loss-side rule that does not hurt: relay key cutat (15 min, 0.5 R) on top of the final exit row of each book
+| book | final exit row: income / DD = ratio | + cutat 15 min / -75 pt (0.5 R): income / DD = ratio | fold A $ (base -> rule) | fold B $ | L6M $ | largest loss | worst day | verdict |
+|---|---|---|---|---|---|---|---|---|
+| IR_NY09 | 35,102 / 3,005 = 11.7 | 35,252 / 3,005 = 11.7 | 19,575 -> 19,725 | 15,527 -> 15,527 | 4,735 -> 4,735 | -3,005 -> -3,005 | -2,930 -> -2,930 | does not hurt |
+| IR_NY01 | 19,397 / 4,145 = 4.7 | 19,147 / 3,240 = 5.9 | 10,777 -> 10,777 | 8,620 -> 8,370 | 1,492 -> 2,397 | -3,005 -> -2,100 | -4,145 -> -3,240 | does not hurt |
+| IR_NY06 | 21,691 / 4,307 = 5.0 | 19,932 / 4,864 = 4.1 | 10,265 -> 9,450 | 11,427 -> 10,482 | 3,502 -> 1,787 | -3,005 -> -2,735 | -2,930 -> -2,430 | HURTS (a fold or L6M falls > 3% or ratio -2%) |
+| IR_NY10 | 31,608 / 7,072 = 4.5 | 31,483 / 7,072 = 4.5 | 19,018 -> 18,893 | 12,590 -> 12,590 | 6,308 -> 6,308 | -3,020 -> -3,020 | -3,005 -> -3,005 | does not hurt |
+| IR_NY05 | 24,061 / 5,965 = 4.0 | 26,306 / 5,965 = 4.4 | 7,154 -> 8,004 | 16,907 -> 18,302 | 9,520 -> 10,915 | -3,005 -> -3,005 | -3,005 -> -3,005 | does not hurt |
+| IR_AS04 | 10,889 / 6,431 = 1.7 | 10,534 / 6,861 = 1.5 | 4,518 -> 4,518 | 6,372 -> 6,017 | 3,045 -> 2,691 | -3,005 -> -3,005 | -4,250 -> -4,604 | HURTS (a fold or L6M falls > 3% or ratio -2%) |
+| IR_AS02 | 14,388 / 3,138 = 4.6 | 14,388 / 3,138 = 4.6 | 2,096 -> 2,096 | 12,292 -> 12,292 | 4,843 -> 4,843 | -2,020 -> -2,020 | -2,020 -> -2,020 | does not hurt |
+| IR_NP03 | 15,939 / 3,801 = 4.2 | 17,294 / 3,801 = 4.5 | 6,537 -> 7,892 | 9,403 -> 9,403 | 4,165 -> 4,165 | -3,005 -> -2,425 | -2,779 -> -2,425 | does not hurt |
+| IR_NP06 | 25,382 / 4,998 = 5.1 | 22,247 / 5,039 = 4.4 | 6,050 -> 4,630 | 19,332 -> 17,617 | 6,639 -> 6,639 | -3,005 -> -3,005 | -2,930 -> -3,524 | HURTS (a fold or L6M falls > 3% or ratio -2%) |
+| IR_NY07 | 20,079 / 3,628 = 5.5 | 13,334 / 4,815 = 2.8 | 2,535 -> 660 | 17,544 -> 12,674 | 8,044 -> 5,384 | -3,005 -> -2,670 | -3,005 -> -2,670 | HURTS (a fold or L6M falls > 3% or ratio -2%) |
+| IRR_NY09 | 35,563 / 3,005 = 11.8 | 35,563 / 3,005 = 11.8 | 17,159 -> 17,159 | 18,403 -> 18,403 | 4,961 -> 4,961 | -3,005 -> -3,005 | -3,005 -> -3,005 | does not hurt |
+| IRC_NY05 | 17,676 / 8,010 = 2.2 | 20,621 / 7,185 = 2.9 | 2,418 -> 4,018 | 15,258 -> 16,603 | 8,891 -> 10,236 | -3,010 -> -3,010 | -3,010 -> -3,005 | does not hurt |
+| IRC_NY06 | 11,876 / 7,391 = 1.6 | 10,691 / 8,986 = 1.2 | 5,058 -> 6,313 | 6,818 -> 4,378 | 3,252 -> 1,657 | -3,005 -> -3,005 | -3,005 -> -3,005 | HURTS (a fold or L6M falls > 3% or ratio -2%) |
+| IRC_AS02 | 10,753 / 3,464 = 3.1 | 9,183 / 3,908 = 2.3 | 4,975 -> 4,975 | 5,778 -> 4,208 | 4,631 -> 4,631 | -3,015 -> -3,015 | -2,940 -> -2,940 | HURTS (a fold or L6M falls > 3% or ratio -2%) |
+
+## D7. Other mild rules picked on FOLD A ONLY (all single keys incl. the half-lot cut and the fixed pull rules; the pull bug below is fixed) and read on fold B and the last six months
+| book | final exit row (bell or 60 min): income / DD = ratio | mildest loss-side rule picked on FOLD A only (does not lower fold-A income/DD by more than 2%, keeps >= 97% of fold-A income, and shortens the largest loss or the worst day on fold A; highest fold-A ratio) | fold A | fold B | last 6 months | verdict | tail, full period |
+|---|---|---|---|---|---|---|---|
+| IRC_AS02 | 10,753 / 3,464 = 3.1 | ts30m | fold A: 4,910 / 414 vs 4,975 / 760 | fold B: 5,103 / 3,015 = 1.7 vs 5,778 / 3,015 = 1.9 | L6M 4,411 vs 4,631 | FAILS on fold B / L6M | largest loss -3,015 -> -3,015, worst day -2,940 -> -2,940 |
+| IRC_NY05 | 17,676 / 8,010 = 2.2 | tstep10m_25 | fold A: 6,564 / 4,365 vs 2,418 / 7,552 | fold B: 15,449 / 5,383 = 2.9 vs 15,258 / 6,005 = 2.5 | L6M 8,461 vs 8,891 | FAILS on fold B / L6M | largest loss -3,010 -> -2,255, worst day -3,010 -> -2,255 |
+| IRC_NY06 | 11,876 / 7,391 = 1.6 | step_f50_g0pt | fold A: 5,385 / 1,727 vs 5,058 / 4,389 | fold B: 884 / 7,921 = 0.1 vs 6,818 / 7,391 = 0.9 | L6M 992 vs 3,252 | FAILS on fold B / L6M | largest loss -3,005 -> -3,005, worst day -3,005 -> -3,005 |
+| IRR_NY09 | 35,563 / 3,005 = 11.8 | scr60_b15 | fold A: 18,514 / 2,310 vs 17,159 / 3,005 | fold B: 15,503 / 1,145 = 13.5 vs 18,403 / 1,145 = 16.1 | L6M 4,271 vs 4,961 | FAILS on fold B / L6M | largest loss -3,005 -> -1,580, worst day -3,005 -> -1,505 |
+| IR_AS02 | 14,388 / 3,138 = 4.6 | imb5s_0.4 | fold A: 3,976 / 1,065 vs 2,096 / 3,138 | fold B: 7,797 / 1,740 = 4.5 vs 12,292 / 779 = 15.8 | L6M 4,768 vs 4,843 | FAILS on fold B / L6M | largest loss -2,020 -> -1,740, worst day -2,020 -> -1,740 |
+| IR_AS04 | 10,889 / 6,431 = 1.7 | imb10s_0.3 | fold A: 4,473 / 849 vs 4,518 / 2,329 | fold B: 7,387 / 3,596 = 2.1 vs 6,372 / 6,431 = 1.0 | L6M 3,266 vs 3,045 | HOLDS on fold B and L6M | largest loss -3,005 -> -3,005, worst day -4,250 -> -2,930 |
+| IR_NP03 | 15,939 / 3,801 = 4.2 | xs2_uw5 | fold A: 7,727 / 1,589 vs 6,537 / 3,801 | fold B: 3,798 / 2,754 = 1.4 vs 9,403 / 1,610 = 5.8 | L6M 3,165 vs 4,165 | FAILS on fold B / L6M | largest loss -3,005 -> -1,800, worst day -2,779 -> -1,800 |
+| IR_NP06 | 25,382 / 4,998 = 5.1 | step_f25_g10pt | fold A: 7,766 / 2,227 vs 6,050 / 4,998 | fold B: 9,810 / 853 = 11.5 vs 19,332 / 3,324 = 5.8 | L6M 3,655 vs 6,639 | FAILS on fold B / L6M | largest loss -3,005 -> -715, worst day -2,930 -> -1,237 |
+| IR_NY01 | 19,397 / 4,145 = 4.7 | tinst50 | fold A: 12,437 / 2,845 vs 10,777 / 2,950 | fold B: 9,365 / 4,145 = 2.3 vs 8,620 / 4,145 = 2.1 | L6M 1,822 vs 1,492 | HOLDS on fold B and L6M | largest loss -3,005 -> -3,005, worst day -4,145 -> -4,145 |
+| IR_NY05 | 24,061 / 5,965 = 4.0 | tstep10m_25 | fold A: 8,700 / 5,395 vs 7,154 / 5,269 | fold B: 18,043 / 5,368 = 3.4 vs 16,907 / 5,965 = 2.8 | L6M 9,120 vs 9,520 | FAILS on fold B / L6M | largest loss -3,005 -> -2,255, worst day -3,005 -> -2,255 |
+| IR_NY06 | 21,691 / 4,307 = 5.0 | stuck30m_best2 | fold A: 11,605 / 3,005 vs 10,265 / 3,167 | fold B: 11,662 / 4,067 = 2.9 vs 11,427 / 4,307 = 2.7 | L6M 4,237 vs 3,502 | HOLDS on fold B and L6M | largest loss -3,005 -> -3,005, worst day -2,930 -> -2,779 |
+| IR_NY07 | 20,079 / 3,628 = 5.5 | pull_mkt_fix30m | fold A: 4,525 / 2,122 vs 2,535 / 3,628 | fold B: 12,169 / 3,005 = 4.0 vs 17,544 / 3,005 = 5.8 | L6M 6,684 vs 8,044 | FAILS on fold B / L6M | largest loss -3,005 -> -3,005, worst day -3,005 -> -3,005 |
+| IR_NY09 | 35,102 / 3,005 = 11.7 | cut15m_75pt | fold A: 19,725 / 1,580 vs 19,575 / 1,685 | fold B: 15,527 / 3,005 = 5.2 vs 15,527 / 3,005 = 5.2 | L6M 4,735 vs 4,735 | HOLDS on fold B and L6M | largest loss -3,005 -> -3,005, worst day -2,930 -> -2,930 |
+| IR_NY10 | 31,608 / 7,072 = 4.5 | cut15m_75pt | fold A: 18,893 / 3,923 vs 19,018 / 5,273 | fold B: 12,590 / 7,072 = 1.8 vs 12,590 / 7,072 = 1.8 | L6M 6,308 vs 6,308 | HOLDS on fold B and L6M | largest loss -3,020 -> -3,020, worst day -3,005 -> -3,005 |
+
+## D8. CORRECTIONS (found while running this order)
+- A second simulator bug (sentinel for "no pull time yet" was smaller than an epoch time in ns, so the winners'-time-to-target pull rules fired at the first second for the first ~30 winners of each book): fixed 05:02Z. Effect: the p75 / p90 / p95 pull rows of the first report and ADDENDUM C were too low in the first months; the fixed-minute pull rows were not affected. Corrected best pull row per book (income / DD, bell base; table in irm/IRM_base_singles.csv): IR_NY10 4.9 vs 4.5, IR_NY05 5.9 vs 4.0, IR_NP03 5.6 vs 4.2, IR_AS02 5.6 vs 4.6, IR_NY07 5.7 vs 5.5, IR_AS04 2.4 vs 1.7, IRR_NY09 16.7 vs 11.8 (pull_scratch_p95), IRC_NY05 3.6 vs 2.2; worse than baseline on IR_NY09, IR_NY01, IR_NP06. They give up income (IR_AS02 -35%, IR_NP03 -17%, IR_NY07 -15%) except IR_NY05 (+13%), and every fold-A-only pick containing a pull row still failed fold B (table D7: IR_NY07 pull_mkt_fix30m; the out-of-sample greedy and walk-forward re-runs on the fixed code gave the same picks as before). So the statement "pull rules lose on every book" in ADDENDUM C is withdrawn; "no pull rule is validated out of sample" stands.
+- The fold-A-only out-of-sample search and the walk-forward were re-run on the fixed code: unchanged conclusions (9 of 10 books fail fold B; NP06 lead; walk-forward below the bare 60-minute row on 8 of 10).
