@@ -97,3 +97,4 @@ Previous line: First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G0
 | TL3_DX_AS_IRX_Y24_A round 3 | REJECTED-CAUSAL: $-16,119, weekly DD $37,009; to 2025-06 $17,573, from 2025-07 $-33,692, from 2025-10 $-33,683 |
 | TL3_DX_AS_IRX_Y25_A round 3 | REJECTED-CAUSAL: $-18,956, weekly DD $39,966; to 2025-06 $18,390, from 2025-07 $-37,347, from 2025-10 $-36,168 |
 | TL3_DX_NY_IRX_Y26_A round 3 | REJECTED-CAUSAL: $-5,248, weekly DD $20,848; to 2025-06 $4,285, from 2025-07 $-9,533, from 2025-10 $-16,533 |
+| TL3_DX_NY_IRX_Y27_A round 3 | REJECTED-CAUSAL: $-6,820, weekly DD $25,960; to 2025-06 $9,072, from 2025-07 $-15,893, from 2025-10 $-21,983 |
