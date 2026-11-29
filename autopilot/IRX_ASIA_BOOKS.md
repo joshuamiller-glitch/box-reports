@@ -2,6 +2,13 @@
 
 Labels. **EXACT-ENGINE** = class -2 rows on the L2 exact engine, 2 lots, book alone and bare (no TH / zone / stack / BookLock), 42 months 2023-04..2026-10, weekly max DD on entry day (ET + 7 h), engine fee $2.36 per 2-lot trade. **TICK-TAPE** = IRW estimator or IR2 scorer on run-merged prints, 1 lot, $4.84, 150 ms. **1-s quick-sim** = W-PLAN-AS stage-2 path, 2 lots. **IN-SAMPLE** = months used for the pick (through the cut); **FORWARD** = later months. The exact engine was run on all 42 months and read AFTER the picks were fixed by train-only rules (below). The 16 candidates were chosen from the picks lists by me, so the best of them still carries selection: 3 of 16 are LUCK on the exact engine and several more are weak.
 
+
+**CORRECTIONS (29 Nov 16:50Z, order 1612Z work; the vector pages win over this page where they differ):**
+1. AS02: the EMAs run over ALL SIX segments of the D8 vsess_30 row (not Asia only: Asia-only EMAs reproduce 5 of 489 events) and the unfinished segment-end bar is KEPT (part = 1) in the EMAs, never traded. The section "Bar rule" sentence "the last unfinished bar is dropped" below is wrong for AS02. See IRX_AS02_VECTORS.md.
+2. AS06 (and the wave bars AS05, NP01, NP02): the stored events were generated per calendar-month tape (indicators restart each month). AS06 continuous = IRX_AS11 (EXACT-ENGINE 830 trades, $48.4k, weekly DD $9.5k, 4 stops; forward $20.3k). NP01 is identical continuous or monthly (179/179). NP02 is NOT build-ready (see IRX_NP02_BUILD_PACK.md). See IRX_AS06_VECTORS.md, IRX_NP01_BUILD_PACK.md.
+3. NP01: the level is the same trading date's ASIA H/L only, not Asia + London (library label mismatch); the row is the wave's own constant-threshold dollar row, not the NY06-D D8 row.
+4. Bell exits are the loss side of all these books (AS02: 48 bell losses -$46.5k vs 1 stop).
+
 ## ANSWER FIRST (plain words)
 
 | question | answer |
