@@ -492,6 +492,30 @@ Reading: books = the 94 candidate books above (selected because they qualified a
 | ur_8 | 1134 | 18 | 1.6% | 1134 | 0 | 0.0% |
 
 Reading: a placebo rate close to or above the real rate means that config's qualifiers come from the target / stop geometry and the 6-month drift, not from the trigger; a real rate far above the placebo rate (cr_20, ur_30) means the trigger adds something; judge per config. The date-shift luck test and the walk-forward gate on every qualifier follow in the section below when the full-history tape has finished loading.
+## RUN-MERGED (IRC_ / IRR_) BOOKS RE-SCORED ON THE TICK TAPE (request of W-PLAN-AS): winning entry order, survival, income / max DD under both exits
+
+Same gates as the RANKING section (folds A and B, L6M, walk-forward >= 0.58, date-shift luck p <= 0.10 at 150 ms), 1 lot, 2023-04..2026-10, manifest bracket. Survives up to = slowest delay of 0/150/500/1000 ms at which the same entry order still passes folds + walk-forward.
+
+| book | exit | best entry order (150 ms) | trades | income after slippage and commission $ | slippage $ | max DD $ | income / DD | fold A $ | fold B $ | L6M $ | WF hits/picks | full stops per 100 | luck p | survives up to | verdict |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| IRC_AS02 | 60min | lim1pt | 271 | 5,723 | 90 | 2,675 | 2.1 | -550 | 6,273 | 1,457 | 5/8 | 0.0 | 0.05 | fails gates | FAILS |
+| IRC_AS02 | bell | stpmkt | 268 | 10,753 | 1,355 | 3,464 | 3.1 | 4,975 | 5,778 | 4,631 | 9/11 | 0.7 | 0.05 | 1000 ms | PASS |
+| IRC_NY06 | 60min | stpmkt | 849 | 11,876 | 3,120 | 7,391 | 1.6 | 5,058 | 6,818 | 3,252 | 8/11 | 0.5 | 0.05 | 150 ms | PASS |
+| IRC_NY06 | bell | stpmkt | 849 | 14,021 | 3,090 | 7,391 | 1.9 | 7,858 | 6,163 | 3,252 | 8/11 | 0.6 | 0.05 | 150 ms | PASS |
+| IRC_NY01 | 60min | lim0 | 439 | -9,735 | 55 | 13,960 | -0.7 | -2,150 | -7,585 | 3,324 | 1/3 | 1.1 | 0.71 | fails gates | FAILS |
+| IRC_NY01 | bell | lim1pt | 407 | -10,315 | 0 | 14,910 | -0.7 | -6,294 | -4,021 | 3,908 | 1/2 | 1.5 | 0.95 | fails gates | FAILS |
+| IRC_NY05 | 60min | mkt | 978 | 17,726 | 2,975 | 9,346 | 1.9 | 628 | 17,098 | 10,681 | 5/7 | 0.4 | 0.05 | 500 ms | PASS |
+| IRC_NY05 | bell | lim1pt | 872 | 18,085 | 5 | 5,252 | 3.4 | 5,883 | 12,201 | 6,189 | 6/11 | 0.7 | 0.05 | fails gates | FAILS |
+| IRR_NY09 | 60min | stpmkt | 611 | 35,398 | 2,840 | 3,005 | 11.8 | 16,994 | 18,403 | 4,961 | 10/11 | 0.2 | 0.05 | 1000 ms | PASS |
+| IRR_NY09 | bell | stpmkt | 611 | 35,563 | 2,830 | 3,005 | 11.8 | 17,159 | 18,403 | 4,961 | 10/11 | 0.2 | 0.05 | 1000 ms | PASS |
+| IRR_AS04 | 60min | stplim2 | 600 | -1,754 | 5,020 | 7,752 | -0.2 | -3,801 | 2,047 | 633 | 2/5 | 0.3 | 0.33 | fails gates | FAILS |
+| IRR_AS04 | bell | stplim2 | 596 | 3,190 | 4,595 | 8,120 | 0.4 | -657 | 3,847 | 2,512 | 2/6 | 0.5 | 0.19 | fails gates | FAILS |
+| IRR_NY10 | 60min | mkt | 790 | -38,309 | 2,620 | 41,156 | -0.9 | -14,409 | -23,900 | -8,497 | 0/0 | 2.9 | 1.00 | fails gates | FAILS |
+| IRR_NY10 | bell | stpmkt | 728 | -39,814 | 3,125 | 41,276 | -1.0 | -18,065 | -21,749 | -8,864 | 0/0 | 3.6 | 1.00 | fails gates | FAILS |
+| IRR_NP06 | 60min | stplim2 | 1,368 | -311 | 3,045 | 13,005 | -0.0 | -9,090 | 8,779 | 3,372 | 0/5 | 0.5 | 0.14 | fails gates | FAILS |
+| IRR_NP06 | bell | stplim2 | 1,359 | 4,472 | 2,865 | 10,354 | 0.4 | -6,191 | 10,663 | 3,372 | 1/6 | 0.9 | 0.14 | fails gates | FAILS |
+| IRR_AS01 | 60min | lim1pt | 235 | 808 | 30 | 3,456 | 0.2 | 381 | 426 | 933 | 3/7 | 0.0 | 0.19 | fails gates | FAILS |
+| IRR_AS01 | bell | lim1pt | 234 | 3,487 | 5 | 3,429 | 1.0 | 2,086 | 1,401 | 823 | 8/10 | 0.4 | 0.05 | 1000 ms | PASS |
 ## WALK-FORWARD GATE AND DATE-SHIFT LUCK TEST ON THE WAVE-2 (IR3 LIBRARY) QUALIFIERS (71 bar configs with a qualifier of >= 300 trades; entries market / stop-market / pull-back limit / stop-limit 2 ticks; delays 0/150/500/1000 ms; bar geometry fixed to the L6M median bar range) (history 202304 .. 202610, 43 months)
 
 Gate: positive in fold A (2023-04..2025-03) AND fold B (2025-04..2026-10) AND walk-forward persistence >= 0.58 (each quarter from the 5th where the trailing 4 quarters were positive: share of those next quarters that were positive; >= 4 such quarters), after slippage and commission, at the stated delay. Luck test: the same entries (same time of day, same direction, same order type and bracket, 0 ms) placed on dates shifted by -10..-1 and +1..+10 calendar days (same session, price must exist there); p = (1 + shifted placements with income >= real) / 21; SURVIVOR = passes the gate at 0 ms and p <= 0.10. Of 491 qualifier cells (L6M pilot rule): 28 pass the gate at 0 ms, 17 are SURVIVORS (gate + luck).

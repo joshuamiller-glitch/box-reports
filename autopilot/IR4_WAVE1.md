@@ -1,40 +1,40 @@
-# IR4_WAVE1 (W-IR4, inverted-R track on the other instruments, order 2004Z item 2; refreshed 28 Nov 22:52Z)
+# IR4_WAVE1 (W-IR4, inverted-R track on the other instruments, order 2004Z item 2; refreshed 29 Nov 00:19Z)
 Research only. Nothing bought. Own book per instrument: own tick size, tick value, fee (FEES.md standard $4.84 RT, 6E $5.30; others PROXY: flagged), bars and brackets scaled to the instrument. Engine = the IR2 core (code/ir2/IR2_core.py, reused unchanged: bars built from prints, limit = filled only when price TRADES THROUGH by one tick, market fills estimated from the print aggressor side, exit orders delayed, 30-minute time exit as the management layer), extended only to log per-day P&L and full stops (code/ir4/IR4_core.py, IR4_run.py).
 GRIDS: V = volatility-scaled (NQ points -> this instrument by the ratio of mean absolute 5-minute move over 2025-05..2026-10, floor 2 ticks for target and bars, 12 for stop; coarse-tick markets (ZN ZB 6J 6E) get 2,3,4 tick targets); K = fixed ticks (target 4/8/12, stop 48/96/144, bars 4/8/16), run where noted. Bars: uni-renko, classic renko, range, volume at 3 sizes each (12 configs); triggers fade-3, fade-4, continuation-3; targets 3 x stops 3 (stop >= 3 x target); entry orders: market, stop-market, limit at close, limit 0.5 brick pull-back, stop-limit +0/+2/+4 ticks; delays 0 / 150 / 500 ms. = 6,804 cells per instrument per grid (the TRIAL COUNT for the multiple-testing charge; stated before scoring).
 FOLDS: fold A = first half of the months held, fold B = second half (NOT the NQ folds: tbbo instruments hold only 2025-05..2026-11, so A = 2025-05..2026-01, B = 2026-02..2026-11). QUALIFIES = net after slippage and fees > 0, fold A > 0, fold B > 0, last 6 months > 0, >= 55% months positive, >= 100 fills. Slippage is its own column (measured basis = print-aggressor estimator; conservative stress shown as an extra column in the CSV files only).
 LUCK CHARGE: (1) 6,804 cells per instrument and grid; with ~100-600 fills per cell a handful of cells will pass the gate by chance. (2) SAME-DAY NULL: the same bars, same signal times, SIDE RANDOMISED (6 worlds) for the market / limit-0 / stop-limit-0 cells at 150 ms (972 cells per world); the null statistic is the best min(fold A, fold B) net over those cells in each world; p = (1 + worlds with null best >= real best) / 7. With 6 worlds the smallest possible p is 0.14: a p below 0.2 is the best this wave can show, a real test needs more worlds (queued for wave 2).
 
 ## 1. Summary per instrument (one row per grid)
-| instrument grid | window | cells | net>0 | A>0 and B>0 | QUALIFY | null p (same-day random side) | best cell (qualifier by net/maxDD, else least-bad net) |
+| instrument grid | window | cells | net>0 | A>0 and B>0 | QUALIFY | null p (same-day random side; blank = best cell not positive in both folds, test not applicable) | best cell (qualifier by net/maxDD, else least-bad net) |
 |---|---|---|---|---|---|---|---|
 | NQ V | 202605..202610 (6 mo, 6/6 done) | 6804 | 535 | 58 | 48 | 1.00 | vol150 fade4 T60 S360 lim05 150ms |
-| ES V | 202505..202601 (9 mo, 9/18 done) | 6804 | 0 | 0 | 0 | 1.00 | rg7 fade3 T11 S111 stpmkt 150ms (NO qualifier: least-bad) |
+| ES V | 202505..202606 (14 mo, 14/18 done) | 6804 | 0 | 0 | 0 |  | cr7 cont3 T11 S111 stplim0 150ms (NO qualifier: least-bad) |
 | RTY V | 202505..202610 (18 mo, 18/18 done) | 6804 | 358 | 0 | 0 | 0.14 | vol98 cont3 T6 S157 lim05 0ms (NO qualifier: least-bad) |
 | YM V | 202505..202611 (19 mo, 19/19 done) | 6804 | 19 | 12 | 8 | 0.14 | vol25 fade4 T19 S189 stplim2 0ms |
-| CL V | 202302..202504 (27 mo, 27/45 done) | 6804 | 171 | 0 | 0 | 1.00 | cr8 fade4 T8 S115 stplim0 500ms (NO qualifier: least-bad) |
-| CL V_w18 | 202505..202610 (18 mo, 18/18 done) | 6804 | 297 | 0 | 0 | 1.00 | vol103 cont3 T8 S69 lim05 0ms (NO qualifier: least-bad) |
-| GC V | 202302..202601 (36 mo, 36/45 done) | 6804 | 273 | 19 | 0 | 1.00 | vol92 fade4 T34 S336 stpmkt 500ms (NO qualifier: least-bad) |
+| CL V | 202302..202605 (40 mo, 40/45 done) | 6804 | 297 | 0 | 0 |  | vol103 cont3 T8 S69 lim05 0ms (NO qualifier: least-bad) |
+| CL V_w18 | 202505..202610 (18 mo, 18/18 done) | 6804 | 297 | 0 | 0 |  | vol103 cont3 T8 S69 lim05 0ms (NO qualifier: least-bad) |
+| GC V | 202302..202610 (45 mo, 45/45 done) | 6804 | 173 | 2 | 0 | 0.71 | vol92 fade4 T34 S336 stpmkt 500ms (NO qualifier: least-bad) |
 | GC V_w18 | 202505..202610 (18 mo, 18/18 done) | 6804 | 159 | 0 | 0 | 0.14 | vol92 fade4 T34 S336 stpmkt 500ms (NO qualifier: least-bad) |
-| ZN V | 202302..202610 (45 mo, 45/45 done) | 6804 | 0 | 0 | 0 | 1.00 | ur4 fade4 T3 S24 stplim0 150ms (NO qualifier: least-bad) |
-| ZN V_w18 | 202505..202610 (18 mo, 18/18 done) | 6804 | 99 | 0 | 0 | 1.00 | vol435 fade4 T3 S17 lim0 0ms (NO qualifier: least-bad) |
+| ZN V | 202302..202610 (45 mo, 45/45 done) | 6804 | 0 | 0 | 0 |  | ur4 fade4 T3 S24 stplim0 150ms (NO qualifier: least-bad) |
+| ZN V_w18 | 202505..202610 (18 mo, 18/18 done) | 6804 | 99 | 0 | 0 |  | vol435 fade4 T3 S17 lim0 0ms (NO qualifier: least-bad) |
 | ZB K | 202505..202611 (19 mo, 19/19 done) | 5481 | 1176 | 0 | 0 | 0.71 | cr4 fade4 T12 S48 lim0 150ms (NO qualifier: least-bad) |
 | ZB V | 202505..202611 (19 mo, 19/19 done) | 6804 | 252 | 0 | 0 | 1.00 | ur4 fade4 T4 S12 lim0 0ms (NO qualifier: least-bad) |
-| 6E V | 202505..202611 (19 mo, 19/19 done) | 6804 | 120 | 0 | 0 | 1.00 | rg4 fade4 T5 S48 stplim0 500ms (NO qualifier: least-bad) |
+| 6E V | 202505..202611 (19 mo, 19/19 done) | 6804 | 120 | 0 | 0 |  | rg4 fade4 T5 S48 stplim0 500ms (NO qualifier: least-bad) |
 | 6J K | 202505..202611 (19 mo, 19/19 done) | 6804 | 247 | 14 | 4 | 0.86 | cr8 fade4 T12 S48 lim05 0ms |
-| 6J V | 202505..202611 (19 mo, 19/19 done) | 6804 | 59 | 0 | 0 | 1.00 | rg4 fade4 T4 S12 stplim0 500ms (NO qualifier: least-bad) |
-| NKD K | 202505..202611 (19 mo, 19/19 done) | 6804 | 22 | 13 | 4 | 0.29 | cr16 fade4 T12 S144 stplim2 0ms |
-| NKD V | 202505..202611 (19 mo, 19/19 done) | 6804 | 0 | 0 | 0 | 0.71 | rg7 fade4 T10 S30 stplim0 500ms (NO qualifier: least-bad) |
+| 6J V | 202505..202611 (19 mo, 19/19 done) | 6804 | 59 | 0 | 0 |  | rg4 fade4 T4 S12 stplim0 500ms (NO qualifier: least-bad) |
+| NKD K | 202505..202611 (19 mo, 19/19 done) | 6804 | 22 | 13 | 4 |  | cr16 fade4 T12 S144 stplim2 0ms |
+| NKD V | 202505..202611 (19 mo, 19/19 done) | 6804 | 0 | 0 | 0 |  | rg7 fade4 T10 S30 stplim0 500ms (NO qualifier: least-bad) |
 
 ## 2. The best cell per instrument, slippage as its own column (all $, 1 lot of the instrument, whole window)
 | instrument grid | fills | fill rate | win % | full stops / 100 | income BEFORE slippage | slippage $ | slippage % of gross | commissions $ | income AFTER slippage and fees | net at fees x2 | max DD $ | largest loss $ | fold A $ | fold B $ | last 6 mo $ | missed signals | missed value (market at 0 ms) $ |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
 | NQ V | 909 | 3.3% | 84.0 | 9.68 | 31240 | 525 | 2 | 4400 | 26315 | 21916 | 13962 | 1830 | 22366 | 3949 | 26315 | 26402 | 212965 |
-| ES V | 3920 | 25.8% | 79.4 | 2.50 | 19325 | 6175 | 32 | 18973 | -5823 | -24796 | 22524 | 1392 | 1219 | -7041 | -4429 | 11259 | -479462 |
+| ES V | 6112 | 38.6% | 81.1 | 3.08 | 22162 | 5188 | 23 | 29582 | -12607 | -42189 | 29471 | 1392 | -19452 | 6845 | 5501 | 9703 | -724612 |
 | RTY V | 114 | 0.2% | 95.6 | 3.51 | -455 | 15 |  | 552 | -1022 | -1574 | 2330 | 800 | 780 | -1802 | -554 | 62908 | -426865 |
 | YM V | 1479 | 2.3% | 84.4 | 3.31 | 23385 | 5340 | 23 | 7158 | 10887 | 3728 | 4717 | 1010 | 7141 | 3746 | 1045 | 61727 | -646970 |
-| CL V | 1736 | 21.9% | 79.8 | 1.15 | -9620 | 1650 |  | 8402 | -19672 | -28074 | 24009 | 1165 | 400 | -20072 | -9545 | 6189 | -181340 |
+| CL V | 147 | 0.1% | 89.1 | 10.88 | -560 | 150 |  | 711 | -1421 | -2133 | 3716 | 745 | 225 | -1647 | -1797 | 138034 | -1632910 |
 | CL V_w18 | 149 | 0.3% | 88.6 | 11.41 | -1170 | 150 |  | 721 | -2041 | -2762 | 3716 | 745 | 150 | -2191 | -413 | 58994 | -738620 |
-| GC V | 122 | 0.2% | 93.4 | 4.92 | 19840 | 4500 | 23 | 590 | 14750 | 14159 | 4719 | 3455 | 0 | 14750 | 12879 | 66479 | -568410 |
+| GC V | 348 | 0.4% | 88.8 | 7.47 | 16320 | 13630 | 84 | 1684 | 1006 | -679 | 29106 | 3465 | 335 | 671 | -2207 | 80232 | -745870 |
 | GC V_w18 | 344 | 0.9% | 88.7 | 7.56 | 14600 | 13130 | 90 | 1665 | -195 | -1860 | 29106 | 3465 | 13549 | -13744 | -2207 | 36195 | -427970 |
 | ZN V | 197 | 14.0% | 79.2 | 2.54 | 875 | 234 | 27 | 953 | -313 | -1266 | 1814 | 380 | 340 | -652 | -397 | 1213 | -24328 |
 | ZN V_w18 | 101 | 30.1% | 52.5 | 0.99 | -406 | 344 |  | 489 | -1239 | -1728 | 1413 | 270 | -751 | -488 | -240 | 234 | -3594 |
