@@ -1,3 +1,5 @@
+**RETRACTION 02:33Z: the part5pt gain figures in this file are wrong (bug, see top of IRM_PROTECTION.md); the definitions of the other keys and the trace format stand. part5pt is NOT recommended.**
+
 # IRM_VECTORS: per-second traces of the delivered keys on real trades (tick tape, entry order as scored, 150 ms)
 
 Each trace: seconds since the fill, first-print NQ price, open P&L in points in the trade direction, best / worst open P&L so far, the key's own level, and the decision. The manager evaluates once per second at the first print of the second; market exits fill at that print + 150 ms (est. fill on the book side); resting stops are checked on every print (so the exit may precede the last listed second). Trades are sampled from the stack runs (hold-to-bell base).
