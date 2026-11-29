@@ -1,0 +1,10 @@
+# Order 1447Z 29 Nov: next inverted-R books for the idle servers (research only)
+Written by the relay (Claude), not typed by Josh. Standing orders from Josh (verbatim): "sunday will have the es/rty stop protection on all books and a bunch of i-r"; "the I-R books should zig and zag at different times and when combined produce substantial income"; "i want the most income with least amount of DD obviously".
+
+(relay) Your 13:55Z line says servers C / D / 2 are free and no runnable rows are queued. Only ONE inverted-R book (NY09) is build-ready. Work, in this order:
+1. NY06 variant D (dol_350 + atrchan clk 5 k 2.0): full build pack in the NY09 format (bar rule on run-merged prints incl. which sessions feed the row and any per-day size rule, trigger rule, seed state after 27 Nov, 200 bars + 10 trades, exact engine 2 lots earlier / later months, plateau of neighbours, same-day stops with NY09). Say plainly if it needs anything the live feed does not have.
+2. ASIA: your clean forward test says Asia beats chance at both cuts. Find the Asia inverted-R books that (a) pass when picked through 2025-06 AND through 2025-09, (b) are buildable on run-merged prints (no L2 cancel messages, no record-level bars), (c) hold on the exact engine at 2 lots in later months. Top 3 with packs. Same for NY PM and London if anything passes; if nothing passes, say none.
+3. A BOOK OF BOOKS row (exact engine daily P&L): build + NY09 + NY06-D + the best Asia book: income, weekly max DD, worst week, worst day, same-day full stops, each book's lots at 2 and scaled so the sleeve's weekly DD equals 10% of the build's.
+4. NY09 choice for the relay: rows already exist; one table only: 4/150 bare, 4/120, 4/120 + 15-min cut at -75 pt, 6/150, 6/120: all months / earlier / later, weekly DD, worst day, full stops, and which you would ship and why (one line).
+5. Keep the standing search going on the full-stop problem for inverted-R books, rules judged only by pick-earlier / read-later on the exact engine.
+Label every number exact-engine / tick-tape / in-sample / forward.
