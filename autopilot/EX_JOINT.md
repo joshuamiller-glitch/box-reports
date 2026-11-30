@@ -254,3 +254,28 @@ Rows: 146 exact rows (sets TL3_DX_NY_SBK4_K0T, TL3_DX_NY_SBK4_K1T30, TL3_DX_AS_S
 | SBK3_b late OFF (current joint Asia) | $1,073,686 / -$50,104 / -$36,512 / -$47,623 | $402,221 / -$50,104 / -$36,512 / -$47,623 | $671,465 / -$40,812 / -$33,461 / -$33,524 | $443,443 / -$31,290 / -$14,177 / -$28,844 | $82,420 / -$31,290 / -$14,177 / -$28,844 |
 | late50 | $1,000,367 / -$48,935 / -$32,562 / -$43,649 | $372,119 / -$48,935 / -$32,562 / -$43,649 | $628,247 / -$39,397 / -$31,843 / -$33,063 | $402,977 / -$32,521 / -$11,910 / -$26,947 | $84,244 / -$29,393 / -$11,910 / -$26,947 |
 | late75 | $877,131 / -$40,734 / -$29,844 / -$40,734 | $338,510 / -$40,734 / -$29,844 / -$40,734 | $538,622 / -$37,290 / -$28,110 / -$30,040 | $335,265 / -$29,168 / -$9,396 / -$26,253 | $87,476 / -$29,129 / -$9,396 / -$26,253 |
+
+
+## ORDER 0847Z ITEM 5: NY-FIB G=75/30;KT=1;TSP=120 CONFIRMED on the exact joint NY AM set as built (exact engine, in-sample, p484, cells = income / max DD / worst week / weekly DD)
+**KEYS STRING, exactly as typed: `NY-FIB G=75/30;KT=1;TSP=120`** (give-back arm 30% of the old target, stop keeps 75% of the peak = the build's G=75/30 unchanged; KT=1 = bracket target kept, the build removes it; TSP=120 = hard time stop 120 min). Nothing else changes: NY-VALUE, NY-NODE, NY-OFI keep the build keys.
+**VERDICT: CONFIRMED, no drawdown cost in any window.** On the set as built (new set TL3_DX_NY_EXJ_FIBK1T30 = V40C_C with only NY-FIB changed, 42 months): income +$65,186 all months (EARLIER +$27,351, LATER +$37,835, L6M +$20,553, L3M +$7,876); max DD +$567 shallower all months (equal LATER / L6M / L3M); worst week equal all months (-$70,496), EARLIER +$490 shallower, LATER / L6M / L3M equal; weekly DD +$567 shallower all, +$1,394 EARLIER, +$1,185 LATER, equal L6M / L3M. The set does not fix the worst week: the -$70,496 week (19-25 Jan 2026) is untouched by FIB alone; the earlier -$57,330 came from the SBK VALUE / NODE / OFI keys (third row).
+| row | ALL 2023-04..2026-10 | EARLIER 2023-04..2025-09 | LATER 2025-10..2026-10 | L6M 2026-05..10 | L3M 2026-08..10 |
+|---|---|---|---|---|---|
+| build V40C_C (live: FIB G=75/30 KT=0 no TSP) | $2,338,192 / -$124,011 / -$70,496 / -$116,403 | $1,343,471 / -$124,011 / -$56,882 / -$117,231 | $994,721 / -$108,342 / -$70,496 / -$95,080 | $840,514 / -$81,522 / -$44,883 / -$56,314 | $232,825 / -$81,522 / -$44,883 / -$44,883 |
+| ONLY NY-FIB changed: G=75/30;KT=1;TSP=120 (EXJ_FIBK1T30), all other SUNDAY keys as built | $2,403,379 / -$123,444 / -$70,496 / -$115,836 | $1,370,822 / -$123,444 / -$56,392 / -$115,836 | $1,032,557 / -$108,342 / -$70,496 / -$93,895 | $861,067 / -$81,522 / -$44,883 / -$56,314 | $240,702 / -$81,522 / -$44,883 / -$44,883 |
+| SBK final set with FIB G=75/30;KT=1;TSP=120 (K1T30; also VALUE XS=1.5 vote 2, NODE TSP=90, OFI STK=30/0.25) | $2,280,660 / -$113,020 / -$57,330 / -$104,401 | $1,181,134 / -$113,020 / -$57,330 / -$109,080 | $1,099,526 / -$101,819 / -$53,947 / -$76,054 | $865,164 / -$78,756 / -$42,625 / -$46,797 | $209,442 / -$78,756 / -$42,577 / -$42,577 |
+
+| gap vs build | ALL 2023-04..2026-10 | EARLIER 2023-04..2025-09 | LATER 2025-10..2026-10 | L6M 2026-05..10 | L3M 2026-08..10 |
+|---|---|---|---|---|---|
+| ONLY NY-FIB changed: G=75/30;KT=1;TSP=12 | +$65,186 / +$567 / $0 / +$567 | +$27,351 / +$567 / +$490 / +$1,394 | +$37,835 / -$0 / $0 / +$1,185 | +$20,553 / $0 / $0 / $0 | +$7,876 / $0 / $0 / $0 |
+| SBK final set with FIB G=75/30;KT=1;TSP= | -$57,533 / +$10,991 / +$13,166 / +$12,003 | -$162,337 / +$10,991 / -$448 / +$8,151 | +$104,804 / +$6,523 / +$16,549 / +$19,026 | +$24,650 / +$2,766 / +$2,259 / +$9,517 | -$23,383 / +$2,766 / +$2,306 / +$2,306 |
+
+Note: the third row (SBK set) only exists from 2023-09, so its ALL / EARLIER cells are not the same months as the build; use the 2023-09 table above for that comparison (SBK K1T30 vs build from 2023-09: worst week +$13,166, DD +$10,991 shallower, income +$67.5k vs F2).
+
+## ORDER 0847Z ITEM 6: Asia late entry OFF / 50 / 75, current joint Asia set (SBK3_b), four windows, one table
+(the same table as item 7 above; cells income / max DD / worst week / weekly DD; ALL and EARLIER from 2023-10)
+| row | all | EARLIER 2023-10..2025-09 | LATER 2025-10..2026-10 | L6M | L3M |
+|---|---|---|---|---|---|
+| SBK3_b late OFF (current joint Asia) | $1,073,686 / -$50,104 / -$36,512 / -$47,623 | $402,221 / -$50,104 / -$36,512 / -$47,623 | $671,465 / -$40,812 / -$33,461 / -$33,524 | $443,443 / -$31,290 / -$14,177 / -$28,844 | $82,420 / -$31,290 / -$14,177 / -$28,844 |
+| late50 | $1,000,367 / -$48,935 / -$32,562 / -$43,649 | $372,119 / -$48,935 / -$32,562 / -$43,649 | $628,247 / -$39,397 / -$31,843 / -$33,063 | $402,977 / -$32,521 / -$11,910 / -$26,947 | $84,244 / -$29,393 / -$11,910 / -$26,947 |
+| late75 | $877,131 / -$40,734 / -$29,844 / -$40,734 | $338,510 / -$40,734 / -$29,844 / -$40,734 | $538,622 / -$37,290 / -$28,110 / -$30,040 | $335,265 / -$29,168 / -$9,396 / -$26,253 | $87,476 / -$29,129 / -$9,396 / -$26,253 |
