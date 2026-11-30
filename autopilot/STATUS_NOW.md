@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-30 00:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-30 00:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-30 00:00Z | box1: busy 100%, load1 71.42, workers 15, MemAvail 59 GB | server2: busy 100%, load1 103.58, workers 41, MemAvail 689 GB | pending box1-eligible 483560 / server2-eligible 9600 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 177.56, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 994 GB | serverB: busy 100%, load1 189.04, workers 105 (grid) + 87 (engine), 128 threads, MemAvail 915 GB | serverC: busy 100%, load1 137.59, workers 1 (grid) + 136 (engine), 128 threads, MemAvail 1430 GB | serverD: busy 100%, load1 139.30, workers 1 (grid) + 144 (engine), 64 threads, MemAvail 1437 GB
+LATEST CORES.md LINE: 2026-11-30 00:15Z | box1: busy 100%, load1 109.23, workers 10, MemAvail 34 GB | server2: busy 99%, load1 93.58, workers 41, MemAvail 746 GB | pending box1-eligible 483432 / server2-eligible 5531 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 180.08, workers 105 (grid) + 99 (engine), 128 threads, MemAvail 998 GB | serverB: busy 99%, load1 170.68, workers 105 (grid) + 98 (engine), 128 threads, MemAvail 939 GB | serverC: busy 100%, load1 136.58, workers 1 (grid) + 137 (engine), 128 threads, MemAvail 1439 GB | serverD: busy 100%, load1 139.88, workers 1 (grid) + 137 (engine), 64 threads, MemAvail 1446 GB
 
 ## UTC TIME WRITTEN
-2026-11-30 00:00Z
+2026-11-30 00:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-30 00:00Z | box1: busy 100%, load1 71.42, workers 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 58.1 GB; live reservations 2 (2 GB); workers 15, of which TP-adopted 15 (RSS 21.3 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 71.42, 78.29, 78.15
-  by tag: NYR quota 12 running 14 hungry False RSS 19.2 GB PSS 15.7 GB; NYE quota 16 running 1 hungry False RSS 2.1 GB PSS 1.9 GB
+Server 1 (this box): MemAvail 34.2 GB; live reservations 3 (3 GB); workers 10, of which TP-adopted 10 (RSS 15.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 109.23, 93.13, 82.89
+  by tag: NYR quota 12 running 10 hungry True RSS 15.0 GB PSS 12.3 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_L5f066646_ALNCT98p (x12);TL3_NYE_L5f066646_ALNCT105p (x12);TL3_NYE_L5f066646_ALNCT7m (x6);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 104.95, 101.64, 99.31|/dev/md2         28T  2.8T   26T  10% /mnt/l2|84|
+  top running jobs: TL3_NYE_L5f066646_ALNCT105m (x8);TL3_NYE_L5f066646_ALNCT98m (x2);TL3_NYE_L4f8225f1_ALNCT7p (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 93.73, 95.78, 97.95|/dev/md2         28T  2.8T   26T  10% /mnt/l2|72|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 104.95, 101.64, 99.31|/dev/
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261129_1712Z_Josh-variable-stops.md 20261129_1703Z_Josh-L2-structure-stops.md 20261129_1706Z_Josh-PRIORITY-ten-books-by-open.md 20261129_1812Z_Josh-pack-questions.md 20261129_2018Z_Josh-stops-causal-rerun.md
+20261129_1703Z_Josh-L2-structure-stops.md 20261129_1706Z_Josh-PRIORITY-ten-books-by-open.md 20261129_1812Z_Josh-pack-questions.md 20261129_2018Z_Josh-stops-causal-rerun.md 20261130_0007Z_Josh-next-queue.md
