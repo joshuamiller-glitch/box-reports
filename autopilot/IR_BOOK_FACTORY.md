@@ -236,3 +236,36 @@ Previous line: First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G0
 | TL3_DX_AS_IRX_Y557_A round 3 | REJECTED-CAUSAL: $11,868, weekly DD $12,034; to 2025-06 $8,281, from 2025-07 $3,587, from 2025-10 $-1,198 |
 - ACCEPT-CAUSAL TL3_DX_AS_IRX_Y558_A : factory2 ev_fc05_159 fade 4 pt fixed 120 | CAUSAL EXACT 168 trades $4,894, weekly DD $5,107, 3 stops; to 2025-06 $1,836, from 2025-07 $3,058, from 2025-10 $2,154
 | TL3_DX_AS_IRX_Y560_A round 3 | REJECTED-CAUSAL: $19,865, weekly DD $26,552; to 2025-06 $23,547, from 2025-07 $-3,682, from 2025-10 $-4,377 |
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y503_A : factory2 ev_fc05_443 with 25 pt fixed 120 | CAUSAL EXACT 547 trades $116,124, weekly DD $19,490, 39 stops; to 2025-06 $38,776, from 2025-07 $77,348, from 2025-10 $55,395
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y505_A : factory2 ev_fc05_15 with 12 pt fixed 90 | CAUSAL EXACT 1285 trades $121,782, weekly DD $16,797, 88 stops; to 2025-06 $79,973, from 2025-07 $41,809, from 2025-10 $30,452
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y506_A : factory2 ev_fc05_398 with 20 pt fixed 150 | CAUSAL EXACT 982 trades $136,502, weekly DD $31,192, 52 stops; to 2025-06 $89,948, from 2025-07 $46,555, from 2025-10 $30,113
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y510_A : factory2 ev_fc05_223 with 25 pt fixed 120 | CAUSAL EXACT 1233 trades $157,875, weekly DD $25,965, 103 stops; to 2025-06 $108,658, from 2025-07 $49,217, from 2025-10 $36,158
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y512_A : factory2 ev_fc05_526 with 20 pt fixed 150 | CAUSAL EXACT 897 trades $76,843, weekly DD $34,175, 39 stops; to 2025-06 $35,388, from 2025-07 $41,455, from 2025-10 $29,038
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y518_A : factory2 ev_fc05_316 fade 25 pt fixed 120 | CAUSAL EXACT 182 trades $70,530, weekly DD $6,587, 9 stops; to 2025-06 $46,242, from 2025-07 $24,288, from 2025-10 $12,568
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y520_A : factory2 ev_fc05_500 with 15 pt fixed 150 | CAUSAL EXACT 819 trades $94,972, weekly DD $16,349, 27 stops; to 2025-06 $71,223, from 2025-07 $23,749, from 2025-10 $10,732
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y521_A : factory2 ev_fc05_269 with 20 pt fixed 150 | CAUSAL EXACT 921 trades $98,821, weekly DD $26,395, 55 stops; to 2025-06 $70,422, from 2025-07 $28,400, from 2025-10 $27,318
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y522_A : factory2 ev_fc05_271 with 25 pt fixed 150 | CAUSAL EXACT 300 trades $62,307, weekly DD $18,173, 24 stops; to 2025-06 $32,566, from 2025-07 $29,741, from 2025-10 $13,674
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y524_A : factory2 ev_fc05_284 fade 15 pt fixed 90 | CAUSAL EXACT 2716 trades $96,120, weekly DD $24,500, 273 stops; to 2025-06 $57,184, from 2025-07 $38,936, from 2025-10 $21,406
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y525_A : factory2 ev_fc05_408 fade 6 pt fixed 120 | CAUSAL EXACT 1084 trades $48,912, weekly DD $16,401, 18 stops; to 2025-06 $38,990, from 2025-07 $9,921, from 2025-10 $8,300
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y526_A : factory2 ev_fc05_443 fade 15 pt fixed 90 | CAUSAL EXACT 373 trades $64,520, weekly DD $10,412, 26 stops; to 2025-06 $27,076, from 2025-07 $37,444, from 2025-10 $26,556
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y527_A : factory2 ev_fc05_90 with 10 pt fixed 90 | CAUSAL EXACT 515 trades $38,520, weekly DD $14,300, 23 stops; to 2025-06 $24,379, from 2025-07 $14,141, from 2025-10 $16,435
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y528_A : factory2 ev_fc05_272 with 20 pt fixed 120 | CAUSAL EXACT 673 trades $68,757, weekly DD $20,832, 43 stops; to 2025-06 $37,538, from 2025-07 $31,219, from 2025-10 $19,748
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y529_A : factory2 ev_fc05_521 with 8 pt fixed 150 | CAUSAL EXACT 1191 trades $61,774, weekly DD $17,682, 28 stops; to 2025-06 $27,748, from 2025-07 $34,026, from 2025-10 $31,161
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y530_A : factory2 ev_fc05_237 with 25 pt fixed 150 | CAUSAL EXACT 982 trades $81,407, weekly DD $24,902, 70 stops; to 2025-06 $40,947, from 2025-07 $40,460, from 2025-10 $25,344
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y531_A : factory2 ev_fc05_324 with 20 pt fixed 120 | CAUSAL EXACT 1138 trades $75,554, weekly DD $28,348, 54 stops; to 2025-06 $42,659, from 2025-07 $32,896, from 2025-10 $31,683
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y535_A : factory2 ev_fc05_406 fade 10 pt fixed 120 | CAUSAL EXACT 1821 trades $54,997, weekly DD $30,229, 80 stops; to 2025-06 $33,449, from 2025-07 $21,549, from 2025-10 $8,675
+| TL3_DX_NP_IRX_Y540_A round 3 | REJECTED-CAUSAL: $23,103, weekly DD $23,966; to 2025-06 $32,342, from 2025-07 $-9,239, from 2025-10 $-12,084 |
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y541_A : factory2 ev_fc05_94 fade 20 pt fixed 150 | CAUSAL EXACT 437 trades $63,499, weekly DD $24,545, 19 stops; to 2025-06 $40,812, from 2025-07 $22,687, from 2025-10 $15,049
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y543_A : factory2 ev_fc05_260 with 15 pt fixed 120 | CAUSAL EXACT 1035 trades $33,347, weekly DD $29,469, 65 stops; to 2025-06 $5,351, from 2025-07 $27,996, from 2025-10 $21,780
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y544_A : factory2 ev_fc05_23 fade 12 pt fixed 90 | CAUSAL EXACT 220 trades $37,241, weekly DD $7,414, 13 stops; to 2025-06 $23,005, from 2025-07 $14,236, from 2025-10 $10,491
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y545_A : factory2 ev_fc05_458 with 25 pt fixed 90 | CAUSAL EXACT 161 trades $45,405, weekly DD $6,529, 8 stops; to 2025-06 $29,170, from 2025-07 $16,235, from 2025-10 $14,801
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y546_A : factory2 ev_fc05_218 with 12 pt fixed 150 | CAUSAL EXACT 783 trades $41,572, weekly DD $24,048, 17 stops; to 2025-06 $26,258, from 2025-07 $15,315, from 2025-10 $4,211
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y547_A : factory2 ev_fc05_464 fade 8 pt fixed 120 | CAUSAL EXACT 190 trades $25,342, weekly DD $7,793, 5 stops; to 2025-06 $8,895, from 2025-07 $16,447, from 2025-10 $11,995
+| TL3_DX_NY_IRX_Y548_A round 3 | REJECTED-CAUSAL: $34,415, weekly DD $16,799; to 2025-06 $30,498, from 2025-07 $3,917, from 2025-10 $-5,381 |
+| TL3_DX_NP_IRX_Y549_A round 3 | REJECTED-CAUSAL: $16,621, weekly DD $9,727; to 2025-06 $17,499, from 2025-07 $-878, from 2025-10 $-5,874 |
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y550_A : factory2 ev_fc05_320 fade 4 pt fixed 120 | CAUSAL EXACT 839 trades $40,415, weekly DD $12,396, 5 stops; to 2025-06 $22,798, from 2025-07 $17,617, from 2025-10 $11,563
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y551_A : factory2 ev_fc05_128 with 25 pt fixed 150 | CAUSAL EXACT 317 trades $26,872, weekly DD $11,906, 5 stops; to 2025-06 $8,982, from 2025-07 $17,890, from 2025-10 $9,521
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y553_A : factory2 ev_fc05_537 with 8 pt fixed 120 | CAUSAL EXACT 614 trades $39,811, weekly DD $14,668, 14 stops; to 2025-06 $24,276, from 2025-07 $15,535, from 2025-10 $12,050
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y555_A : factory2 ev_fc05_542 with 4 pt fixed 150 | CAUSAL EXACT 537 trades $16,148, weekly DD $8,563, 1 stops; to 2025-06 $10,882, from 2025-07 $5,266, from 2025-10 $5,939
+- ACCEPT-CAUSAL TL3_DX_NY_IRX_Y556_A : factory2 ev_fc05_65 with 12 pt fixed 120 | CAUSAL EXACT 236 trades $20,188, weekly DD $10,817, 12 stops; to 2025-06 $11,082, from 2025-07 $9,106, from 2025-10 $3,512
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y559_A : factory2 ev_fc05_499 fade 6 pt fixed 90 | CAUSAL EXACT 504 trades $19,826, weekly DD $9,540, 15 stops; to 2025-06 $12,897, from 2025-07 $6,929, from 2025-10 $3,865
