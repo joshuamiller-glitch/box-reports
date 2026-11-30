@@ -1,3 +1,5 @@
+> **SUPERSEDED (30 Nov 2026 ~13:30Z) by autopilot/EX_KEYS_R2.md.** This page used the Sunday-final London row, the V40C family bases and the sleeve with Y03 ON; its all-day verdicts (including "nothing outside London moves the worst week") are VOID. Kept for the record.
+
 # EX-KEYS: the London joint key search, same design, on NY AM, NY PM and Asia (order 1022Z item 2)
 
 Written by EX-KEYS (research only; nothing on live). Exact engine, p484 fees, additive daily legs, causal. Verdict basis = ALL-DAY joint: London as built + IR sleeve as coded (Y03 in) + the session under test with the other two sessions as built; NY AM base = `NY-FIB G=75/30;KT=1;TSP=120` (set TL3_DX_NY_EXJ_FIBK1T30) with the other NY AM keys as built. As-built all-day check: $5,117,010 / -$111,345 / -$66,055 / -$89,465 (income / max DD / worst week / weekly DD; same as EX_JOINT).
