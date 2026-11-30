@@ -61,3 +61,6 @@ ANSWER FIRST: the walk-forward stack does NOT survive the exact engine. Selectio
 - Single-cell audit: net per trade decays by entry year (2024 strong, 2025 lower, 2026 about zero/negative). Cells with all four bracket neighbours positive in fold B: rv_40_10 kama p_t8_s30, rv_45_11 psar p, rv_40_13 kama p (tape only).
 - Every pick ends at 4 lots with 40+ concurrent lots; fold-B drawdown far exceeds the fold-A budget. Rolling re-pick is flat to negative. Not HF (<10 trades/session).
 Open: family-aware (IR tight/wide, TS, LT) stack exact re-read; prefix test of picks (hf_prefix.py). All numbers causal, exact where stated, in-sample for fold A.
+
+### Addendum 3 CAVEAT (2026-11-30, from EX-HF message): exact-engine rows INVALID pending rebuild
+EX-HF reports the pool trade lists had wrong side, sig_ns, bar, sess_id columns (entry_ns, exit_ns, gross, lots, session were right). The exact rows TL3_HF_STK<k>_L<1,2,4> were built by hf_engine_events2.py from those files, so the exact-vs-tape table above (ratios <=0.2, fold-B +$48k, c cells -$57k, Asia-row add +$25k) is VOID until rebuilt from /mnt/l2/l2vast/_hf/pool/trades_v2/. The tape-based walk-forward results (entry/exit/gross only) are unaffected. Do not conclude that the family fails the engine. Rebuild and re-read still to do.
