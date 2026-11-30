@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-30 16:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-30 16:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-30 16:30Z | box1: busy 100%, load1 61.01, workers 13, MemAvail 64 GB | server2: busy 99%, load1 102.19, workers 44, MemAvail 803 GB | pending box1-eligible 476987 / server2-eligible 10450 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 204.13, workers 105 (grid) + 107 (engine), 128 threads, MemAvail 924 GB | serverB: busy 99%, load1 193.62, workers 105 (grid) + 98 (engine), 128 threads, MemAvail 876 GB | serverC: busy 100%, load1 210.05, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 989 GB | serverD: busy 100%, load1 202.73, workers 1 (grid) + 149 (engine), 64 threads, MemAvail 1275 GB
+LATEST CORES.md LINE: 2026-11-30 16:45Z | box1: busy 100%, load1 66.64, workers 16, MemAvail 64 GB | server2: busy 100%, load1 102.14, workers 42, MemAvail 622 GB | pending box1-eligible 476886 / server2-eligible 9178 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 164.55, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 931 GB | serverB: busy 100%, load1 194.45, workers 105 (grid) + 97 (engine), 128 threads, MemAvail 869 GB | serverC: busy 100%, load1 190.07, workers 1 (grid) + 139 (engine), 128 threads, MemAvail 998 GB | serverD: busy 100%, load1 211.02, workers 1 (grid) + 149 (engine), 64 threads, MemAvail 1286 GB
 
 ## UTC TIME WRITTEN
-2026-11-30 16:30Z
+2026-11-30 16:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-30 16:30Z | box1: busy 100%, load1 61.01, workers 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 62.9 GB; live reservations 0 (0 GB); workers 13, of which TP-adopted 13 (RSS 18.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 78.22, 67.43, 70.34
-  by tag: NYR quota 12 running 13 hungry False RSS 18.0 GB PSS 15.2 GB
+Server 1 (this box): MemAvail 62.8 GB; live reservations 2 (2 GB); workers 16, of which TP-adopted 16 (RSS 20.7 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 69.23, 69.23, 68.89
+  by tag: NYR quota 12 running 14 hungry False RSS 17.6 GB PSS 15.2 GB; NYE quota 16 running 1 hungry False RSS 2.1 GB PSS 2.0 GB; TOOLS quota 0 running 1 hungry False RSS 1.0 GB PSS 0.8 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_Lfc294710_ALNCT42p (x12);TL3_NYE_Lfc294710_ALNCT35p (x12);TL3_NYE_Lfc294710_ALNCT49p (x3);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 106.90, 89.98, 76.02|/dev/md2         28T  2.8T   26T  10% /mnt/l2|88|
+  top running jobs: TL3_NYE_Lfc294710_ALNCT49m (x12);TL3_NYE_Lfc294710_ALNCT42m (x10);TL3_NYE_Lfc294710_ALNCT56m (x7);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 102.05, 101.08, 91.74|/dev/md2         28T  2.8T   26T  10% /mnt/l2|84|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 106.90, 89.98, 76.02|/dev/m
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261130_1556Z_Josh-negative-R-shape-1to4-1to5.md 20261130_1558Z_Josh-heikin-ashi-trend-and-fade.md 20261130_1622Z_Josh-early-trail-on-choppy-ny-am.md 20261130_1624Z_Josh-heikin-ashi-run-length.md 20261130_1628Z_Josh-ny-am-per-book-table.md
+20261130_1628Z_Josh-ny-am-per-book-table.md 20261130_1635Z_Josh-tight-loss-guard-with-re-entry.md 20261130_1640Z_Josh-loss-side-is-landscape-not-tighter-stop.md 20261130_1643Z_Josh-nr7-help-and-priorities.md 20261130_1645Z_Josh-access-fixed-relaunch-agents.md
