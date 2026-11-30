@@ -1,0 +1,16 @@
+# IRX_DISK_GUARDS (IRX_, 30 Nov 2026 07:4xZ; order 0712Z item 6; nothing deleted, nothing changed by this page)
+
+Box 1 /mnt/l2 free 35 GB (3.5 TB, 100%), root filesystem 15 GB free. Servers C and D: 27-28 TB free (6% / 4% used), so every guard below fires on box 1 only.
+
+| guard (file) | threshold | what it pauses now | what that loses per day (estimate) |
+|---|---|---|---|
+| UW live recorder (th_uw/uw_live.py) | < 50 GB free | **STOPPED** (writes one MORNING line per minute: about 2,670 'STOPPED' lines so far, noise) | the live Unusual Whales gex / flow stream: the aggregated store grew about 1.1 MB per day (tape_agg parquet); raw websocket volume not sized; the data for the stopped days cannot be re-recorded, only re-bought if UW offers history |
+| daily NQ + D8 top-up (th_data/daily_topup.sh -> pull_catchup.py) | free - need < 60 GB reserve | **PAUSED since the 29 Nov 17:30Z run ("DISK: free 39 GB ... STOP")**; NQ mbp-10 raw is current to 27 Nov 17:00Z | about 0.65 GB per day of NQ mbp-10 (91 + 115 + 415 + 34 MB per 4-hour segment on 27 Nov) plus about 0.3 GB of the other D8 symbols; quote $0 for these windows; recoverable by running the catch-up after space is freed (history is pullable, cost $0 in the last quote) but nothing newer than 27 Nov exists for research until then; the research bar rows and daily stats are even older (13 Nov), a rebuild job rather than a disk issue |
+| box-1 side-job guard (th_proof/box1_guard.py) | < 150 GB free | **pauses (SIGSTOP) groups 1-3 writers**: shard / calibration jobs, pass-2 screens and builders, cold copies and pushes; engine, dispatchers and pullers are untouched | research throughput on box 1 only (resumable; nothing lost); the factory now runs on C and D, so the loss is small |
+| feature-store builder (th_grid/triggers_c/loop_c.py, run_features) | p2 builder < 80 GB; features minfree 40 GB | **paused** (35 GB < 40) | the 2M-row feature store (triggers_c, flow features) stops growing; no data lost, build resumes |
+| NQ MBO history purchase (th_confl/buy_nq_mbo_history.py) | floor 150 GB left | **stops before any batch** | the remaining yearly MBO history batches are not bought (no data lost; $ not spent) |
+| exact-engine row hand-out (lead_watchdog/diskguard.py) | < 6 GB pause, > 12 GB resume | not triggered (35 GB) | none now; at 6 GB the engine row hand-out would pause (non-destructive) |
+| th_night guard (alerts only) | < 150 GB on box 1, < 100 GB elsewhere | alert only | none |
+| IRX factory queue (IRX_fac2_queue.sh) and NY AM factory (IRX_nyam.py) | < 25 GB | queueing / collection waits | none now; NY AM tables are written on C and D |
+
+**One paragraph for the hourly line:** the box-1 disk guards currently pause the UW live recorder (STOPPED, about 1 MB per day of aggregated UW data lost for every day it stays off), the daily NQ and D8 top-up (about 1 GB per day of NQ mbp-10 and other symbols not appended since 27 Nov; recoverable at $0 quote once about 60 GB plus the pull size is free), the MBO history purchase and the feature-store builder (no data lost, work deferred), and the box-1 side jobs (SIGSTOP, resumable). Each day the UW recorder stays off is a permanent gap; the top-up gap is recoverable. It needs Josh's decision on freeing space (for example moving cold results to server C/D); this order deletes nothing.
