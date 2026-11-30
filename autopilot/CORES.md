@@ -1,5 +1,3 @@
-2026-11-30 05:50Z | box1: busy 100%, load1 63.62, workers 16, MemAvail 46 GB | server2: busy 78%, load1 56.98, workers 0, MemAvail 628 GB | pending box1-eligible 480679 / server2-eligible 153 (shared queues count in both; unleased, not DONE) | serverA: busy 61%, load1 77.73, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1026 GB | serverB: busy 50%, load1 63.96, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 963 GB | serverC: busy 0%, load1 0.14, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1479 GB | serverD: busy 0%, load1 0.08, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1485 GB
-2026-11-30 05:50Z | WARNING serverA below 85% busy for 13 readings in a row with jobs pending
 2026-11-30 05:50Z | WARNING serverB below 85% busy for 13 readings in a row with jobs pending
 2026-11-30 05:50Z | WARNING serverC below 85% busy for 15 readings in a row with jobs pending
 2026-11-30 05:50Z | WARNING serverD below 85% busy for 13 readings in a row with jobs pending
@@ -299,3 +297,4 @@
 2026-11-30 12:00Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
 2026-11-30 12:00Z | WARNING serverD below 85% busy for 3 readings in a row with jobs pending
 2026-11-30 12:00Z | HOST SLOT_HEAL PRODUCING NOTHING (12:00Z W-GRIDOPS SELF-HEAL: serverB engine slots 0 of 102 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 2368268, supervisor restarts it (once per 30 min per ho)
+2026-11-30 12:05Z | box1: busy 99%, load1 76.30, workers 12, MemAvail 56 GB | server2: busy 99%, load1 100.00, workers 37, MemAvail 745 GB | pending box1-eligible 478481 / server2-eligible 3855 (shared queues count in both; unleased, not DONE) | serverA: busy 95%, load1 161.07, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 946 GB | serverB: busy 100%, load1 198.03, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 889 GB | serverC: busy 97%, load1 135.30, workers 1 (grid) + 139 (engine), 128 threads, MemAvail 1380 GB | serverD: busy 100%, load1 147.21, workers 1 (grid) + 150 (engine), 64 threads, MemAvail 1374 GB
