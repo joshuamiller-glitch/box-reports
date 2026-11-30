@@ -418,3 +418,15 @@ Cell = income / max DD / worst week. State = run of N same-colour HA candles (N 
 Reading: every pick it makes is AGREE (never OPPOSE). Against the 58% gate the strict share (40% / 21% / 31%) fails on all three; counting only the fortnights where it moved off bare, AS-NR7 is 58% (borderline), AS-RSI 40%, AS-PNF 50%. AS-NR7 walk-forward income is +18% over bare ($403k vs $341k): the Heikin AGREE rule on NR7 survives a rolling choice of N, the other two books do not. Same-count random skips for the N = 3 cells are in the first part of this round (agree-matched $750k, oppose-matched $391-474k vs real $1,281k / -$120k).
 
 Pending (running on C and D, appended when done): the `flip_after_run` and `width > 0` Heikin variants (30 sets), single-book exact rows of the two L2 leads (NR7 ES-imbalance + Heikin, PNF spread), and the three unfinished N cells.
+
+
+## ROUND 3 item 3: the two L2 leads on the whole window (exact, single book, Asia total; bare row first)
+| row | L3M | L6M | 2026 | all | EARLY | LATE | trades/session |
+|---|---|---|---|---|---|---|---|
+| BARE | $82,420 / -$31,290 / -$14,177 | $443,443 / -$31,290 / -$14,177 | $596,551 / -$40,812 / -$33,461 | $1,070,253 / -$50,104 / -$36,512 | $398,788 / -$50,104 / -$36,512 | $671,465 / -$40,812 / -$33,461 | 4.58 |
+| NR7: ES-book imbalance agree + Heikin | $102,867 / -$32,564 / -$24,918 | $372,167 / -$32,564 / -$24,918 | $552,169 / -$32,564 / -$24,918 | $965,729 / -$86,051 / -$28,239 | $301,735 / -$86,051 / -$28,239 | $663,995 / -$32,564 / -$24,918 | 3.59 |
+| NR7: ES-book imbalance agree alone | $124,144 / -$45,581 / -$30,142 | $404,984 / -$45,581 / -$30,142 | $528,208 / -$47,819 / -$30,142 | $945,105 / -$74,390 / -$30,142 | $320,083 / -$74,390 / -$29,692 | $625,022 / -$47,819 / -$30,142 | 3.94 |
+| PNF: spread <= 2 ticks | $44,743 / -$26,663 / -$18,899 | $323,845 / -$26,663 / -$18,899 | $331,223 / -$46,800 / -$25,290 | $663,490 / -$55,308 / -$25,290 | $298,826 / -$55,308 / -$18,080 | $364,663 / -$46,800 / -$25,290 | 3.35 |
+| PNF: spread <= trailing median | $84,957 / -$41,819 / -$23,615 | $450,975 / -$41,819 / -$23,615 | $539,081 / -$57,115 / -$31,173 | $1,003,858 / -$57,115 / -$31,173 | $397,658 / -$49,785 / -$26,074 | $606,200 / -$57,115 / -$31,173 | 4.29 |
+| PNF: spread <= median + Heikin | $82,010 / -$34,288 / -$23,615 | $443,129 / -$34,288 / -$23,615 | $530,293 / -$62,710 / -$31,173 | $1,026,766 / -$62,710 / -$31,173 | $424,067 / -$46,398 / -$26,074 | $602,699 / -$62,710 / -$31,173 | 4.23 |
+Result: **neither lead survives the exact engine.** NR7 ES-imbalance + Heikin is better than bare only in L3M income ($102,867 vs $82,420) and is worse in L6M, all months and drawdown (all $965,729 / -$86,051); the surrogate drawdown advantage came from dropping trades without the replacement signals the engine then takes. PNF spread: every variant is flat-to-worse (the median-spread rule: L6M $450,975 vs $443,443 with DD -$41,819 vs -$31,290 bare). The L2 / spread conditions are therefore not a quality filter for these Asia entries at the 1-second quote level.
