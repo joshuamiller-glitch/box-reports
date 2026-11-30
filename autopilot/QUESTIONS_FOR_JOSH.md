@@ -298,3 +298,4 @@ The three Asia books that pass (IRX_AS02, AS06, AS05; see IRX_ASIA_BOOKS.md) nee
 - 2026-11-30 Y301/Y502 shadow week 1: which data feed can the box read (live signal log / refreshed D8 rows + prints / shadow recorder output)? Box data ends: bars 13 Nov, NQ mbp-10 27 Nov. Disk: /mnt/l2 34 GB free pauses UW recorder + daily top-up; freeing space is Josh's decision.
 - 2026-11-30 NY AM selection walk-forward fails (WF_NYAM.md). Continue the 526k-cell quick-sim NY AM factory on C/D or stop? Default: continue as spare capacity.
 - 2026-11-30 F006 live decision-time convention: previous-bar-close line (pack vectors, library) or bar-open line? ~16-26% of events differ; F006 25/150 net $123.9k vs $112.3k. Both positive, 150 beats 120 either way.
+- 2026-11-30 F006 live profile-line roll time: switch at 18:00 ET (research convention, stored 662 events, $123.9k) or recompute at 16:00 ET RTH end (726 events, $112.3k)?
