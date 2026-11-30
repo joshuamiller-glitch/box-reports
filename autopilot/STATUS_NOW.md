@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-30 02:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-30 02:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-30 02:00Z | AUTO-FILL step run: dispatcher alive pid 3524483/3524487
+LATEST CORES.md LINE: 2026-11-30 02:15Z | AUTO-FILL step run: dispatcher alive pid 3772783/3772787
 
 ## UTC TIME WRITTEN
-2026-11-30 02:00Z
+2026-11-30 02:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-30 02:00Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 45.2 GB; live reservations 12 (12 GB); workers 14, of which TP-adopted 14 (RSS 16.2 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 88.82, 98.10, 95.39
-  by tag: NYE quota 16 running 14 hungry False RSS 16.2 GB PSS 14.7 GB
+Server 1 (this box): MemAvail 47.7 GB; live reservations 11 (11 GB); workers 14, of which TP-adopted 14 (RSS 17.9 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 88.02, 92.35, 93.92
+  by tag: NYR quota 12 running 1 hungry True RSS 1.6 GB PSS 1.4 GB; NYE quota 16 running 13 hungry False RSS 16.3 GB PSS 14.8 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_L784d6846_ALN (x28);TL3_NYE_L72f061c5_ALN (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 56.87, 58.16, 60.77|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
+  top running jobs: TL3_NYE_L01ab4df4_ALN (x30);TL3_NYE_Le6cd7ef6_ALNCT63p (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 55.27, 58.78, 59.65|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
