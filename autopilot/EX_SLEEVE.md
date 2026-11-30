@@ -1,3 +1,5 @@
+**ROUND 9 POINTER (EX_SLEEVE_R9.md, base row ids `TL3_DX_LO_EXJ_V47nonft` / `TL3_DX_LO_EXJ_V47`): the v47 sleeve on the true all-day rows: `V47nonft` regular $4,589,502 / -98,342 / -56,445 / -65,438 vs + sleeve $4,888,139 / -96,894 / -57,141 / -57,141; `V47` (NFT) $4,491,600 / -100,713 / -66,999 / -66,999 vs $4,790,236 / -99,266 / -67,695 / -67,695. Bootstrap: sleeve P(week < -$10k in a year) 2-4% (day-level), 12-month P&L p5 +$60k; weekly correlation with the regular +0.01 (diversifies, positive in 3 of the regular's 5 worst weeks). Lots (drawdown first): NY09 6, NY06-D 6, NP01 6, AS02 2, F006 2 = `V47nonft` $5,166,333 / -95,592 / -54,576.**
+
 # FINAL SLEEVE SPEC v47 (round 8, 30 Nov ~17:30Z; supersedes the lists below where they differ; details in EX_SLEEVE_R8.md)
 Sleeve = NY09 6/150 swing300 stop (cap 300), market +1 s; NY06-D 5/150; AS02 6/150; NP01 6/150; F006 25/150 (stored 662-event convention, 18:00 ET roll); Y03, F005, AS06 OFF; 2 lots each, bell exit, day cap $3,000 per book per day (0.5 x 150 x 2 x $20).
 | book | L3M | L6M | 2026 | ALL | E / L |
