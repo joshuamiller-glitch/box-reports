@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-30 14:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-30 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-30 14:45Z | AUTO-FILL step run: dispatcher alive pid 22082/22083
+LATEST CORES.md LINE: 2026-11-30 15:00Z | AUTO-FILL step run: dispatcher alive pid 22082/22083
 
 ## UTC TIME WRITTEN
-2026-11-30 14:45Z
+2026-11-30 15:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-30 14:45Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 49.0 GB; live reservations 9 (9 GB); workers 17, of which TP-adopted 17 (RSS 21.2 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 82.29, 83.74, 79.59
-  by tag: NYR quota 12 running 1 hungry True RSS 1.7 GB PSS 1.5 GB; NYE quota 16 running 11 hungry False RSS 14.5 GB PSS 13.1 GB; TOOLS quota 0 running 5 hungry False RSS 5.0 GB PSS 4.7 GB
+Server 1 (this box): MemAvail 56.9 GB; live reservations 6 (6 GB); workers 12, of which TP-adopted 12 (RSS 16.7 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 55.45, 68.51, 76.69
+  by tag: NYR quota 12 running 12 hungry False RSS 16.7 GB PSS 14.3 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_Lbd7a1bb8_ALN (x26);TL3_DX_AS_XL_H1_heikin (x15);TL3_NYE_L01ab4df4_ALNCT70m (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 56.22, 55.43, 55.79|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
+  top running jobs: TL3_NYE_Lbd7a1bb8_ALNCT56p (x12);TL3_NYE_Lbd7a1bb8_ALNCT49p (x12);TL3_NYE_Lbd7a1bb8_ALNCT42p (x6);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 58.20, 57.74, 56.95|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 56.22, 55.43, 55.79|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261130_1344Z_Josh-stacked-method-scope.md 20261130_1347Z_Josh-stacked-ir-and-larger-targets.md 20261130_1425Z_Josh-asia-results-and-nt8-reconcile.md 20261130_1430Z_Josh-main-asia-books-combined-triggers.md 20261130_1433Z_Josh-no-cap-on-combined-triggers.md
+20261130_1347Z_Josh-stacked-ir-and-larger-targets.md 20261130_1425Z_Josh-asia-results-and-nt8-reconcile.md 20261130_1430Z_Josh-main-asia-books-combined-triggers.md 20261130_1433Z_Josh-no-cap-on-combined-triggers.md 20261130_1452Z_Josh-main-asia-pick-on-recents.md
