@@ -1264,3 +1264,88 @@ Asia alone (LATE_off base, CUT varied; from 2023-09) and the v47 all-day joint (
 | v47 London without NFT | ON | 50 | $590,029 / -$51,587 / -$29,595 / -$29,595 | $1,757,960 / -$51,587 / -$32,639 / -$32,639 | $2,064,807 / -$96,354 / -$57,707 / -$57,707 | $4,858,620 / -$96,354 / -$57,707 / -$57,707 |
 | v47 London without NFT | ON | 75 | $593,261 / -$49,457 / -$27,080 / -$27,080 | $1,690,248 / -$49,457 / -$28,522 / -$28,522 | $1,983,082 / -$96,590 / -$53,974 / -$58,042 | $4,734,077 / -$96,590 / -$53,974 / -$58,042 |
 **ANSWER: Y03 ON is not a v47 key (OFF). With it ON the 2026 / all worst week is $2.2k deeper (-$69.9k vs -$67.7k with NFT; -$59.3k vs -$57.1k without) for +$45k-$46k of all-months income and +$12.6k of 2026 income. Asia late 75 lowers the last-3-month worst week (-$23.8k vs -$26.7k with NFT; -$27.5k vs -$30.3k without) and the 2026 / all worst week (-$62.3k vs -$67.7k with NFT; -$51.8k vs -$57.1k without) but costs $108k-$199k of last-6-month / 2026 / all income; late 50 is in between (-$40k to -$75k of income). NFT: see the row above (it costs the all-months worst week $10.6k and $98k of income).**
+
+
+## ORDER 1240Z (relay semantics: NFT=a/c = ONE check c minutes after the fill, open points on the mid below +a -> market exit; CU=x = market exit at open points <= -(x x book stop); London loss keys all active)
+### 1. THE TRUE v47 ALL-DAY BASE ROW: key list next to the relay's v47 list (order 1212Z) and row ids
+Row ids: NY AM `TL3_DX_NY_SBK4_K1T30` | Asia `TL3_DX_AS_LATE_off` (late 50 / 75 = `_LATE_50` / `_LATE_75`) | NY PM `TL3_DX_NP_SBK2_F2` | London `TL3_DX_LO_EXJ_V47` (= R6_BUILD + ZB SCRR 0.4/0.1 + IMB XS 1.5 XSP 30 + early-cut rules `flat` MF1 d = 90 pt and `nft` MF3 X = 10 pt N = 20 min; without NFT `TL3_DX_LO_EXJ_V47nonft`) | IR sleeve v47 `IRSVIRZN96150_swm5_5_05c300_A` + `EXSNY06D_tgt5_A` + `AS_IRX_Z06_A` + `NP_IRZ_NP_6_150_A` + `AS_EXSF006_stp150_A`, day cap $3,000 per book per day (post-hoc). Everything from 2023-09.
+| relay v47 key | engine key in the row | MATCH |
+|---|---|---|
+| NY-FIB G=75/30;KT=1;TSP=120 | gb [0.3,0.75], target-kept events, ir tstop 120 | MATCH |
+| NY-VA G=67/70;XS=1.5;XSV=2 | gb [0.7,0.67], ir xs {k 1.5, need 2} | MATCH |
+| NY-NODE G=67/70;TSP=90 | gb [0.7,0.67], ir tstop 90 | MATCH |
+| NY-OFI G=75/70;STK=30/0.25 | gb [0.7,0.75], ir stuck [30, 0.25] | MATCH |
+| AS-NR7 LK=0.5/10;ZH=50;TR=100;KT=1 | ev_profit lock [0.5,10], zone MF1 50 Half, tr [0.5,1.0], events with target | MATCH |
+| AS-RSI SCR=45/5;LK=0.8/0;TK=0.95/30;ZH=20;G=67/50;KT=1 | ec scratch d 45 s 5, lock [0.8,0], take [0.95,30], zone MF2 20 Half, gb [0.5,0.67] | MATCH |
+| AS-PNF TR=100;ZS=20;CUT=15/0.75 | tr [0.5,1.0], zone MF3 20 Skip, cutat [15,0.75] | MATCH |
+| LO-CRUDE CU=1.0;LK=0.5/20;TK=0.95/30 | ec flat d 90 pt (= 1.0 x 90-pt stop), lock [0.5,20], take [0.95,30] | MATCH (CU never fires before the resting stop: row identical to TB0) |
+| LO-IMB ZH=50;TR=50;XS=1.5;XSP=30 | zone MF2 50 Half, tr [0.5,0.5], ir xs {k 1.5, persist 30} | MATCH |
+| LO-BOND NFT=10/20;TR=50;SCRR=0.4/0.1 | tr [0.5,0.5], ir scr [0.4,0.1], ec nft X 10 pt N 20 min (single check at row j = N x 60 s, open points < X -> market exit) | MATCH (engine nft = the relay's semantics) |
+| NP-BOND CU=0.8;SHV=4;ZH=10;G=75/50;CUT=15/0.75 | ec flat 96 pt, wnt_hooks shave MF2 4 ticks, zone MF2 10 Half, gb [0.5,0.75], cutat [15,0.75] | MATCH |
+| NP-DOW CU=1.0;ZH=30;G=67/70;XS=2.0 | ec flat 80 pt, zone MF3 30 Half, gb [0.7,0.67], ir xs k 2.0 | MATCH |
+| late entry Asia 0 / London 75 / NY PM 50 | Asia events without late files; London late75 files; NY PM late50 files | MATCH |
+| lots Asia 6 / London 8 (IMB 1, BOND 2) / NY AM 6 (OFI 3) / NY PM 6 | stored lots of the sets (AUD checked) | MATCH as stored (not re-derived) |
+| IR sleeve NY09 6/150 swing300 market, NY06-D 5/150, AS02 6/150, NP01 6/150, F006 25/150, Y03 / F005 / AS06 OFF, day cap 0.5 x panel stop | the five sets above with the replayed day cap | MATCH (F006 set = open-time-event convention, $120.4k vs the stored-event $123.9k) |
+No v47 key is unmodelled in this row. The all-day table of the row is in the section "THE v47 ALL-DAY REGULAR ROW" above (with / without NFT).
+
+### 2. LO-BOND NFT best setting on the true base (London row v47 with the NFT varied; "none" = reference only)
+**London (v47 London row with the BOND NFT a/c varied; a = points, c = minutes), income / max DD / worst week**
+
+| NFT | L3M | L6M | 2026 | all (2023-09..) |
+|---|---|---|---|---|
+| none (reference) | $127,405 / -$45,783 / -$21,964 | $224,822 / -$45,783 / -$21,964 | $290,189 / -$51,348 / -$27,560 | $381,064 / -$123,956 / -$33,503 |
+| 10/20 (v47) | $80,221 / -$33,808 / -$18,323 | $178,307 / -$33,808 / -$18,323 | $225,966 / -$38,596 / -$20,508 | $283,162 / -$119,264 / -$33,456 |
+| 10/30 | $80,103 / -$32,196 / -$17,179 | $155,091 / -$42,313 / -$17,179 | $215,867 / -$44,817 / -$21,621 | $247,850 / -$124,776 / -$35,811 |
+| 10/45 | $75,589 / -$38,672 / -$19,093 | $157,591 / -$44,245 / -$19,093 | $193,610 / -$50,772 / -$25,019 | $248,115 / -$107,120 / -$37,840 |
+| 5/20 | $98,643 / -$34,723 / -$19,238 | $191,335 / -$34,723 / -$19,238 | $240,053 / -$42,575 / -$19,238 | $268,950 / -$132,554 / -$34,995 |
+| 5/30 | $87,625 / -$37,236 / -$21,311 | $165,695 / -$40,548 / -$21,311 | $227,738 / -$43,333 / -$21,621 | $271,924 / -$127,207 / -$35,811 |
+| 15/20 | $72,587 / -$35,351 / -$18,488 | $173,590 / -$35,351 / -$18,488 | $222,667 / -$45,091 / -$19,530 | $211,910 / -$167,296 / -$32,646 |
+| 10/15 | $58,235 / -$38,418 / -$22,248 | $150,546 / -$38,418 / -$22,248 | $213,716 / -$42,939 / -$22,248 | $208,673 / -$153,763 / -$36,412 |
+| 5/45 | $78,660 / -$37,498 / -$22,084 | $154,143 / -$45,955 / -$22,084 | $192,631 / -$51,182 / -$22,084 | $215,336 / -$125,117 / -$42,738 |
+
+**ALL-DAY (base: NY SBK4_K1T30 + Asia LATE_off + NY PM SBK2_F2 + London v47 row with the NFT shown + v47 IR sleeve (Y03 OFF, day cap)), income / max DD / worst week**
+
+| NFT | L3M | L6M | 2026 | all (2023-09..) |
+|---|---|---|---|---|
+| none (reference) | $586,757 / -$52,297 / -$30,305 | $1,784,912 / -$52,297 / -$30,305 | $2,095,267 / -$96,894 / -$57,141 | $4,888,139 / -$96,894 / -$57,141 |
+| 10/20 (v47) | $539,573 / -$51,205 / -$26,664 | $1,738,397 / -$51,205 / -$26,664 | $2,031,044 / -$99,266 / -$67,695 | $4,790,236 / -$99,266 / -$67,695 |
+| 10/30 | $539,455 / -$48,329 / -$24,472 | $1,715,180 / -$48,329 / -$26,873 | $2,020,945 / -$98,078 / -$59,402 | $4,754,924 / -$98,078 / -$59,402 |
+| 10/45 | $534,940 / -$50,860 / -$27,433 | $1,717,680 / -$50,860 / -$27,433 | $1,998,688 / -$95,872 / -$56,452 | $4,755,189 / -$95,872 / -$56,452 |
+| 5/20 | $557,994 / -$49,571 / -$27,579 | $1,751,424 / -$49,571 / -$27,579 | $2,045,131 / -$98,672 / -$65,510 | $4,776,024 / -$98,672 / -$65,510 |
+| 5/30 | $546,977 / -$53,508 / -$29,651 | $1,725,785 / -$53,508 / -$29,651 | $2,032,816 / -$98,078 / -$59,402 | $4,778,998 / -$98,078 / -$59,402 |
+| 15/20 | $531,939 / -$51,369 / -$26,828 | $1,733,679 / -$51,369 / -$26,828 | $2,027,745 / -$89,081 / -$57,510 | $4,718,984 / -$89,081 / -$57,510 |
+| 10/15 | $517,586 / -$54,689 / -$30,589 | $1,710,635 / -$54,689 / -$30,589 | $2,018,794 / -$105,585 / -$66,730 | $4,715,747 / -$105,585 / -$66,730 |
+| 5/45 | $538,012 / -$50,860 / -$27,433 | $1,714,232 / -$50,860 / -$27,433 | $1,997,710 / -$95,872 / -$56,452 | $4,722,410 / -$95,872 / -$61,103 |
+
+**Ranking among the NFT settings (all-day ALL; gate: income >= 95% of "none"): **
+gate-passing: 15/20 (inc $4,718,984, DD -$89,081, ww -$57,510), 10/45 (inc $4,755,189, DD -$95,872, ww -$56,452), 5/45 (inc $4,722,410, DD -$95,872, ww -$61,103), 10/30 (inc $4,754,924, DD -$98,078, ww -$59,402), 5/30 (inc $4,778,998, DD -$98,078, ww -$59,402), 5/20 (inc $4,776,024, DD -$98,672, ww -$65,510), 10/20 (v47) (inc $4,790,236, DD -$99,266, ww -$67,695), 10/15 (inc $4,715,747, DD -$105,585, ww -$66,730)
+failing the gate: 
+**First page that specified NFT for LO-ZB:** I find the NFT rule defined as `kind nft, X pts at N minutes` in EXIT_MGMT_KEYS.md (27 Nov 15:42Z, FR_LOSS7 X = +10 pt, N = 20 min, W-FASTR, scored on the NY-PM / P7 live panel base LPB in the early-cut fork, DS3_EARLY_CUT.md 11-12 Nov); `LO-ZB tr50 (NFT kept, TK dropped)` first appears in DIRECTIVE_1611Z_v40b-keys.md (28 Nov 16:12Z) as a build key, and the Sunday builder (SUNDAY_LOG.md 27 Nov 15:39Z) scored NFT3 settings per book on the V40B-family sets; I found no page that scored NFT=10/20 on LO-ZB on a London base with TR=50 + SCRR before the AUD tape estimate (-$69k), so the 10/20 on LO-BOND is not backed by a London exact row until this one.
+**ANSWER: the best NFT SETTING for LO-BOND on the true row is `NFT=10/45` (open below +10 pt at minute 45): all-day ALL $4,755,189 / -$95,872 / -$56,452 against 10/20 (the v47 string) $4,790,236 / -$99,266 / -$67,695: max DD $3.4k shallower and the all-months / 2026 worst week $11.2k shallower; London alone max DD -$107.1k vs -$119.3k and the shallowest of all settings; income -$35k vs 10/20 and -$133k (-2.7%) vs none; last 3 months the worst week -$27.4k vs -$26.7k (10/20) and -$30.3k (none). 15/20 has the shallowest all-day max DD (-$89.1k) but London alone -$167.3k all months and the all-day worst week equals none: fragile. 10/20 as built is the WORST of the tested settings on the all-day worst week (-$67.7k vs -$56.5k to -$61.1k for the others, none -$57.1k): it costs $97.9k of London income and deepens the worst week by $10.6k. In every window none beats every NFT on income and the NFT is a loss-protection rule the relay keeps live: recommended `NFT=10/45` as the replacement candidate (in-sample, 8 settings, one history; base row id: all-day = NY SBK4_K1T30 + AS LATE_off + NP SBK2_F2 + London V47nft_* + sleeve v47).**
+
+### 3. TRUE-ROW RESTATEMENT in ONE table (every row names its base ids; windows from 2023-09)
+**CRUDE SCRR on the TRUE row (London v47 WITH NFT 10/20), all-day base = v47 regular + v47 sleeve; base row ids NY SBK4_K1T30, AS LATE_off, NP SBK2_F2, LO V47scr*, sleeve v47**
+
+| London CRUDE | L3M | L6M | 2026 | all (2023-09..) | fold A -2025-03 | fold B 2025-04.. |
+|---|---|---|---|---|---|---|
+| none | $539,573 / -$51,205 / -$26,664 / -$26,664 | $1,738,397 / -$51,205 / -$26,664 / -$26,664 | $2,031,044 / -$99,266 / -$67,695 / -$67,695 | $4,790,236 / -$99,266 / -$67,695 / -$67,695 | $1,828,234 / -$84,849 / -$46,774 / -$55,975 | $2,962,002 / -$99,266 / -$67,695 / -$67,695 |
+| SCRR 0.25/0.05 | $550,460 / -$48,835 / -$21,659 / -$21,659 | $1,729,510 / -$48,835 / -$21,659 / -$21,659 | $2,032,488 / -$88,185 / -$58,282 / -$58,282 | $4,720,724 / -$94,189 / -$58,282 / -$58,620 | $1,782,988 / -$94,189 / -$37,617 / -$58,620 | $2,937,735 / -$88,185 / -$58,282 / -$58,282 |
+| SCRR 0.30/0.05 | $572,087 / -$48,835 / -$18,154 / -$18,154 | $1,755,435 / -$48,835 / -$18,154 / -$18,154 | $2,081,059 / -$88,010 / -$58,107 / -$58,107 | $4,826,951 / -$91,344 / -$58,107 / -$58,107 | $1,837,892 / -$91,344 / -$37,617 / -$54,544 | $2,989,059 / -$88,010 / -$58,107 / -$58,107 |
+| SCRR 0.35/0.05 | $565,564 / -$48,835 / -$13,419 / -$13,419 | $1,737,505 / -$48,835 / -$13,419 / -$13,419 | $2,058,422 / -$86,420 / -$58,773 / -$58,773 | $4,820,089 / -$88,670 / -$58,773 / -$58,773 | $1,846,870 / -$88,670 / -$37,617 / -$51,414 | $2,973,220 / -$86,420 / -$58,773 / -$58,773 |
+| SCRR 0.40/0.05 | $538,103 / -$50,685 / -$13,419 / -$13,419 | $1,715,514 / -$50,685 / -$13,419 / -$13,419 | $2,031,843 / -$85,716 / -$58,070 / -$58,070 | $4,805,966 / -$88,670 / -$58,070 / -$58,070 | $1,873,866 / -$88,670 / -$37,617 / -$51,414 | $2,932,100 / -$85,716 / -$58,070 / -$58,070 |
+
+Shifted null (SCRR 0.30/0.05, with NFT): real d DD +$7,922 / d ww +$9,588 / d wdd +$9,588; 104 shifts: d DD mean -$359 max +$13,896 share>=real 0.048; d ww mean -$36 max +$13,973 share>=real 0.096; wdd share>=real 0.029
+
+**ONE TABLE, true row, recents first (income / max DD / worst week / weekly DD); sleeve contribution = C minus B**
+
+| row | L3M | L6M | 2026 | all (2023-09..) |
+|---|---|---|---|---|
+| A. OLD live build as I called it (NY V40C_C, Asia R6_BUILD_ONE, NP V40C_C, London TB0; no sleeve) [NOT v47] | $584,870 / -$45,160 / -$19,306 / -$19,306 | $1,704,128 / -$45,160 / -$29,561 / -$29,561 | $1,945,932 / -$103,238 / -$63,508 / -$63,508 | $4,459,510 / -$103,238 / -$63,508 / -$80,234 |
+| B. v47 regular, no sleeve [base ids: NY SBK4_K1T30, AS LATE_off, NP SBK2_F2, LO V47] | $518,203 / -$52,418 / -$27,877 / -$27,877 | $1,684,679 / -$52,418 / -$28,004 / -$28,004 | $1,914,477 / -$100,713 / -$66,999 / -$66,999 | $4,491,600 / -$100,713 / -$66,999 / -$66,999 |
+| C. B + v47 IR sleeve (Y03 OFF) = THE v47 ROW | $539,573 / -$51,205 / -$26,664 / -$26,664 | $1,738,397 / -$51,205 / -$26,664 / -$26,664 | $2,031,044 / -$99,266 / -$67,695 / -$67,695 | $4,790,236 / -$99,266 / -$67,695 / -$67,695 |
+| D. C with Asia late 50 (LATE_50) | $541,396 / -$50,890 / -$26,349 / -$26,349 | $1,697,931 / -$50,890 / -$32,344 / -$32,344 | $1,987,950 / -$96,542 / -$66,077 / -$66,077 | $4,715,439 / -$96,542 / -$66,077 / -$66,077 |
+| E. C with Asia late 75 (LATE_75) | $544,628 / -$48,761 / -$23,835 / -$23,835 | $1,630,219 / -$48,761 / -$28,226 / -$28,226 | $1,906,225 / -$96,778 / -$62,343 / -$62,343 | $4,590,896 / -$96,778 / -$62,343 / -$62,343 |
+| F. C + CRUDE SCRR 0.30/0.05 (candidate) | $572,087 / -$48,835 / -$18,154 / -$18,154 | $1,755,435 / -$48,835 / -$18,154 / -$18,154 | $2,081,059 / -$88,010 / -$58,107 / -$58,107 | $4,826,951 / -$91,344 / -$58,107 / -$58,107 |
+| G. C with NFT 10/45 instead of 10/20 (London V47nft_10_45; no SCRR) | $534,940 / -$50,860 / -$27,433 / -$27,433 | $1,717,680 / -$50,860 / -$27,433 / -$27,433 | $1,998,688 / -$95,872 / -$56,452 / -$56,452 | $4,755,189 / -$95,872 / -$56,452 / -$56,452 |
+| IR sleeve all-day contribution (C minus B) | +$21,370 / +$1,213 / +$1,213 / +$1,213 | +$53,717 / +$1,213 / +$1,340 / +$1,340 | +$116,567 / +$1,447 / -$696 / -$696 | +$298,636 / +$1,447 / -$696 / -$696 |
+**SCRR 0.30/0.05 on the true row (London WITH NFT 10/20): all-day ALL $4,826,951 / -$91,344 / -$58,107 vs $4,790,236 / -$99,266 / -$67,695 (income +$36.7k, max DD +$7.9k, worst week +$9.6k); last 3 months $572,087 / -$48,835 / -$18,154 vs $539,573 / -$51,205 / -$26,664; fold A DD -$91.3k vs -$84.8k (deeper) and worst week -$37.6k vs -$46.8k; fold B DD -$88.0k vs -$99.3k, worst week -$58.1k vs -$67.7k. SHIFTED NULL (with NFT): worst-week gain +$9,588 vs null max +$13,973 (share >= real 0.096), max DD +$7,922 vs null max +$13,896 (0.048), weekly DD 0.029: weaker than on the no-NFT base (0.000 / 0.019) because NFT already changes the worst week; the family-level split-sample on the no-NFT base (74% / 74%, picks by worst week land in the SCRR family) stands as before. Asia late 0 / 50 / 75 are rows C / D / E (late 75 lowers the worst week to -$62.3k and costs $108k-$199k of income). The IR sleeve adds +$298.6k all-months income for max DD +$1.4k and the worst week $0.7k deeper (-$67.7k vs -$67.0k).** In-sample, one history.
