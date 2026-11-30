@@ -349,3 +349,11 @@ Stored events reproduced 626 of 626 (code/irx/IRX_y03.py: own EMA, own rolling p
 
 | vol_1700 T12 | $-14,138 (382) | $-16,048 (382) | $-20,138 (380) |
 
+
+
+## THRESHOLD FOR 30 NOV / 1 DEC (relay order 0151Z item 2; IRX_, label: formula exact, values from the research store)
+- **Formula (day scale):** thr(date) = 750 x median(V[-20:]) / 610,702, where V[-20:] are the 20 most recent COMPLETE trading-day volumes (td = Globex day 18:00-17:00 ET, front-month NQ all-session contracts) BEFORE the trading date; 610,702 = the fixed reference median volume. The Asia session of trading date D (18:00 ET on the evening before) uses the value computed from days up to D-1. Bar closes when its volume >= thr (then continuous; part = 1 bar kept in indicators, never traded).
+- **What the research store has:** daily volumes only through td 20261113 (store file last written 17 Nov). The 16-27 Nov volumes (10 trading days incl. Thanksgiving 26 Nov and the 27 Nov half day) are NOT available to this box, so **the thresholds for 30 Nov and 1 Dec cannot be stated from here; the live box must compute them from its own loaded history (median of the 20 most recent complete days, then x 750 / 610,702).**
+- **The 20 values behind the last threshold the store can give (the one for td 16 Nov = 855.65):** 14 Oct 731,443; 15 Oct 803,455; 16 Oct 797,048; 19 Oct 618,718; 20 Oct 685,726; 21 Oct 654,002; 22 Oct 822,195; 23 Oct 671,788; 26 Oct 671,473; 27 Oct 580,311; 28 Oct 599,843; 29 Oct 794,025; 30 Oct 1,022,406; 5 Nov 571,100; 6 Nov 848,817; 9 Nov 782,544; 10 Nov 678,657; 11 Nov 636,496; 12 Nov 707,730; 13 Nov 803,513. Median 696,728 -> thr 855.65 contracts.
+- **WARNING (data gap):** the store has NO rows for 2, 3 and 4 Nov (so the 20-day window above reaches back to 14 Oct instead of 19 Oct). A live box with all days would have 2-4 Nov in the window instead of 14-16 Oct; the median would move by a few thousand contracts (about +-3 on the threshold). Rule for the box: use the 20 most recent days it really has.
+- **Sensitivity for planning (not a forecast):** every 10,000 contracts of the 20-day median moves the threshold by 12.3 contracts; if the 16-27 Nov volumes are in the usual 600k-850k range the 30 Nov threshold lies between about 790 and 900; 1 Dec uses the window ending 30 Nov (one day later), so it differs from the 30 Nov value by under 5.
