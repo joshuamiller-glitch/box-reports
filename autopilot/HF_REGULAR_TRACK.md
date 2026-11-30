@@ -30,3 +30,18 @@ Rows with finished EX-CAT states: pnf_7 (26 survivor cells, 52 WITH/INV base fil
 | d equal target = stop | 0.05% (36,979) | 0.06% | 0.06% |
 | c wide IR | 0.13% (59,400) | 0.11% (21,714 / 20.0M) | 0.07% (17,678 / 23.6M) |
 Reading: with the full catalogue as ONE added condition the pass rate is 1.5x the null for the larger-target and wide families and equal to it for target = stop: a small edge over the null, not a separation; every cell has some passing pair (so 'cells with a pass' cannot be used as the statistic). Best pairs (in-sample, one in ~10^8): pnf_7 Bollinger-break long + Elder-ray bear strong (120/60): 126 / 104 trades, net +19.6 E / +17.6 L / +18.5 L6M / +19.3 L3M, win 52.9% vs bare 41.1%, z 2.4; prior-day-level break long + fast-row TRIMA(50) strong (120/120) +18.2 / +13.2 / +21.4 / +19.9, win 60.8% vs 50.5%; ATR-channel break long + fast-row DeMarker REI breakout (120/120) +16.6 / +18.9 / +18.7 / +19.9, z 2.4. Next: greedy depth 3-10 on the best columns, plateau across neighbouring rows, exact engine for finalists, then the rest of the 187 rows as EX-CAT materialises them.
+
+## GREEDY LAYERED PASS (22:3xZ): pnf_7 survivors (26 cells, 52 WITH/INV files) vs shifted-label null
+Procedure per base file: catalogue pair screen -> top 8 distinct catalogue columns by the book score (min of earlier / L6M / L3M net, z > 1.5 vs bare) -> ALL AND subsets of those 8 (depth 2-9 counting the base), k-of-8 agreement (k = 2..7), OR pairs of the top 6; brackets e / d / c; same BOOK rule. The null repeats the WHOLE procedure (pair screen, top-8 selection, greedy) on signal bars shifted by a random offset (same cells), so selection bias is inside the comparison. Books / variants tested:
+| family | depth | real | shifted-label NULL |
+|---|---|---|---|
+| e larger-target | 2 (one column) | 10.2% (1,362 / 13,312) | 4.8% (635 / 13,312) |
+| e | 3 (two columns AND) | 6.5% (3,419 / 52,512) | 3.1% (1,592 / 51,584) |
+| e | 4-5 | 0.12% (56 / 45,824) | 0.12% (31 / 26,336) |
+| e | 8-10 (k-of-8, 5-8 columns AND) | 12.4% (866 / 7,008) | 6.5% (416 / 6,400) |
+| d equal | 2 / 3 / 8-10 | 1.6% / 0.70% / 1.7% | 0.51% / 0.31% / 0.77% |
+| c wide IR | 2 / 3 / 8-10 | 2.9% / 1.55% / 3.1% | 1.25% / 0.90% / 2.9% |
+Reading: after the top-8 selection the real data pass at about 2x the null rate at depth 2-3 and 8-10 for the larger-target and equal brackets (c only at depth 2-3); depth 4-7 is nearly empty for both (few signals survive 4-6 ANDs). A real but modest excess over the null on pnf_7; still in-sample, one row only. NOT yet: more rows (time_m_4 and time_m_10 running), exact engine on the finalists (hf_bulk does not yet write trade lists for the greedy variant names), EX-SLEEVE replacement value, plateau across rows.
+
+## RECONCILIATION with EX-STACK's exact stack (22:2xZ)
+EX-STACK's 14 picks (TL3_HF_V2K0..13_L1, 1 lot) read with my per-trade method: earlier half +8 to +25 pt/trade in all 14; L6M positive in 5, negative in 9 (the two wide-IR cells worst). Same engine, same method: the two pipelines AGREE. The difference is cell SELECTION: EX-STACK picks on fold A and reads fold B (they decay), my 12 cells (pnf_7, time_m_240, vol_2600) were chosen with the later half inside the criterion, so their positive L6M/L3M is in-sample. They need an out-of-sample re-pick before they count; the 2- and 4-lot rows I queued only test sizing.
