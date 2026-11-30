@@ -79,3 +79,36 @@ ANSWER: with correct sides the exact engine now reproduces roughly 0.4x of the t
   - c cells added to the joint: L3M -$47k, ALL -$40k; wDD $65k -> $101k.
 - Reading: a 12-cell larger-target sleeve adds income only through 2023-25; in recents it costs. Not a replacement and not an add at these sizes. The tape random-sleeve null (P null>=pick 0.07 at $20k) overstated it because tape-scaled fold B was +$225k vs exact +$12k.
 Open: 1/2-lot exact reads (queued), the sleeve of Asia finalists from EX-HF's population stacking (repl.py takes any exact daily series and returns the L3M/L6M/2026/foldB/ALL table, alone/add/replace, alone and in the joint), exact random-sleeve null for finalists. p cells still cannot run exact.
+
+## Addendum 5 (2026-11-30 ~21:30Z, status order 2027Z): 1- and 2-lot exact reads, and NR7 width 0.25 replacement value
+(1) Disk: pool_box1/trades_v2_C 129 MB, trades_v2_D 130 MB on box 1; nothing else of mine is large (each exact row dir about 2.4 MB). No large writes.
+
+(2) e stack, 12 cells, exact (rows TL3_HF_V2K<k>_L<1,2,4>, corrected lists, p484), all-cells-same-lots. Income / maxDD / weekly DD:
+| lots each (total) | L3M | L6M | 2026 | fold B | fold A | ALL |
+|---|---|---|---|---|---|---|
+| 1 (12) exact | -$30k / $38k / $30k | -$1k / $49k / $43k | +$58k / $52k / $50k | +$64k / $52k / $50k | +$423k / $19k / $18k | +$487k / $52k / $50k |
+| 2 (24) exact | -$51k / $71k / $51k | +$3k / $99k / $91k | +$110k / $117k / $114k | +$140k / $117k / $114k | +$767k / $20k / $11k | +$907k / $117k / $114k |
+| 4 (48) exact | -$137k / $141k / $137k | -$109k / $275k / $249k | -$58k / $275k / $249k | +$12k / $275k / $249k | +$1.115M / $48k / $28k | +$1.127M / $275k / $249k |
+Tape-scaled fold B: +$56k (1 lot), +$112k (2), +$225k (4). Exact/tape per cell at 1 lot mostly 0.8-1.0 (range 0.27-1.00), at 2 lots 0.5-0.9, at 4 lots 0.1-0.8: size, not the picks, destroys the 4-lot read; income does not scale with lots (fold B +$64k / +$140k / +$12k at 1 / 2 / 4) while weekly DD scales ($50k / $114k / $249k). Recent windows (L3M, L6M) are flat to negative at every size. The c cells are about zero at 1-2 lots (-$8k..+$0.1k). Best exact size reading: 2 lots, fold B +$140k at wDD $114k; that is a ratio of 1.2 and still negative in L3M, so it is not a candidate for the Asia slot.
+
+(3) EX-HF finalists (population stacking): not delivered yet (no finalists file in autopilot as of 21:30Z). repl.py (any exact daily series -> L3M/L6M/2026/foldB/ALL, alone/add/replace, Asia and joint) and the walk-forward machinery (ex_wf.py) are ready; run on arrival.
+
+(4) NR7 (MF1) Heikin AGREE width 0.25, N 3 (set TL3_DX_AS_XL_HV_A_MF1_W25) vs bare (TL3_DX_AS_LATE_off) and the plain N3 state (HN_A_MF1_N3), N4 w0.25 (HW_A_MF1_N4_W25), the 30 Oct stacked pick (M_1026: vr800_1.5+delta+Heikin) and EX-LIVE's same-count random skips. Reproduces EX-LIVE's ASIA bare exactly (diff 0). Income / maxDD / weekly DD / worst week (code/ex_sleeve/nr7_repl.py). Asia row:
+| setting | L3M | L6M | 2026 | fold B | ALL |
+|---|---|---|---|---|---|
+| bare | +$82k / $31k / $29k / $14k | +$443k / $31k / $29k / $14k | +$597k / $41k / $34k / $33k | +$671k / $41k / $34k / $33k | +$1.070M / $51k / $48k / $37k |
+| NR7 H1 N3 w0 | +$88k / $29k / $14k / $13k | +$453k / $40k / $17k / $13k | +$711k / $40k / $28k / $24k | +$788k / $40k / $28k / $24k | +$1.267M / $51k / $47k / $32k |
+| NR7 H1 N3 w0.25 | +$105k / $29k / $16k / $10k | +$438k / $31k / $16k / $10k | +$688k / $31k / $28k / $28k | +$751k / $31k / $28k / $28k | +$1.208M / $52k / $44k / $30k |
+| NR7 H1 N4 w0.25 | +$97k / $29k / $17k / $11k | +$439k / $29k / $17k / $11k | +$679k / $30k / $30k / $30k | +$762k / $30k / $30k / $30k | +$1.194M / $57k / $42k / $38k |
+| NR7 stack M_1026 (pick, in-sample L3M/L6M) | +$116k / $21k / $11k / $11k | +$433k / $28k / $11k / $11k | +$654k / $46k / $29k / $26k | +$712k / $46k / $29k / $26k | +$1.141M / $52k / $36k / $33k |
+| random skip w0.25 #1 / #2 (ALL) | | | | | +$910k / $69k / $66k and +$975k / $56k / $46k |
+All-day joint (v47 NY+NP+LO + IR sleeve + this Asia in the Asia slot):
+| setting | L3M | L6M | 2026 | ALL |
+|---|---|---|---|---|
+| bare | +$565k / $54k / $32k | +$1.731M / $54k / $32k | +$1.979M / $98k / $65k | +$4.579M / $98k / $65k |
+| NR7 N3 w0 | +$571k / $62k / $28k | +$1.741M / $62k / $37k | +$2.093M / $94k / $47k | +$4.776M / $98k / $73k |
+| NR7 N3 w0.25 | +$588k / $63k / $29k | +$1.726M / $63k / $29k | +$2.070M / $95k / $55k | +$4.717M / $96k / $71k |
+| NR7 N4 w0.25 | +$580k / $60k / $29k | +$1.727M / $60k / $29k | +$2.061M / $100k / $53k | +$4.703M / $113k / $82k |
+| NR7 stack M_1026 | +$599k / $57k / $30k | +$1.721M / $57k / $30k | +$2.036M / $109k / $71k | +$4.650M / $109k / $72k |
+| random skip w0.25 #1 / #2 | +$618k / $64k / $42k, +$557k / $60k / $31k | | | +$4.418M / $103k / $76k, +$4.484M / $111k / $87k |
+Reading (replacement value of the stacked NR7 vs bare, exact, recents first): in the Asia row w0.25 N3 is better on drawdown in every recent window (L3M weekly DD $16k vs $29k, L6M maxDD $31k vs $31k, 2026 maxDD $31k vs $41k) and on income in L3M (+$23k), L6M -$6k, 2026 +$91k, ALL +$138k, both halves, and beats the same-count random skip by +$230k to +$300k ALL. In the all-day joint the replacement lifts income (ALL +$138k, 2026 +$91k, L3M +$23k) and lowers the weekly DD in L3M/L6M ($29k vs $32k) but RAISES the joint max DD in L3M/L6M ($63k vs $54k, +$9k): the NR7 Asia days kept stack with NY losing days. The M_1026 pick is the best Asia-row drawdown (L3M $21k, L6M $28k) but is selected on L3M/L6M (in-sample there) and has the worst joint drawdown in 2026 ($109k vs $98k) and ALL ($109k). Verdict: modest, real, size-neutral replacement value on the Asia row; in the all-day joint it trades a lower weekly DD for a higher max DD in recents, so the all-day claim is not drawdown-first clean. Width 0 vs 0.25 is a plateau (EX-LIVE round 4).
