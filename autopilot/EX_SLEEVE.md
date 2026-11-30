@@ -210,3 +210,53 @@ Verdict: still nothing worth adding. The only rule that lowers the worst week (1
 | NP01 | 3 | +47,450 / -4,244 / -4,244 / -4,244 | 15,817 | +34.5k / +12.9k |
 | NP01 | 4 | +63,258 / -5,660 / -5,660 / -5,660 | 15,815 | +46.0k / +17.2k |
 AS02 loses 24% of its per-lot net already at 3 lots (and the LATER half is lower at 3 lots, $13.5k, than at 2, $15.7k); NP01 scales cleanly to 4 (and to 6). **HYPOTHETICAL stop-entry (not the live build; same fill model, 1 pt, 60 s, slip 0.5): AS02 +$0.8k (market $38.7k; 107 of 432 trades never fill) and NP01 +$7.0k (market $31.6k): the stop-entry destroys both, they are mean-reversion-like entries that need the immediate fill; Y03 +$69.2k / DD -9.0k (market $55.0k / -8.1k; seref +$70.1k / -8.0k, 458 trades): a possible gain, not drawdown-better, label HYPOTHETICAL and untested against a live fill.**
+
+---
+# ROUND 3 (30 Nov, ~10:25Z; exact engine, causal, REAL 2-lot rows, in-sample; E = 2023-04..2025-09, L = 2025-10..2026-10; ~900 more rows, all done; scripts code/ex_sleeve/r3joint.py, r3b.py)
+
+## R3-1. F006 ATR as REAL 2-lot rows in the ALL-DAY regular joint, and the reconciliation with EX_JOINT
+Method: EX_JOINT's own basis and code (p484 = gross - $4.84 x lots, ET exit day + 7 h, Mon-Sun weeks, regular set TL3_DX_NY_V40C_C + AS_R6_BUILD_ONE + NP_V40C_C + LO_R6_...: $4,745,617 / max DD -$112,255 / worst week -$72,317 / weekly DD -$94,227), plus the six sleeve legs (NY09 swing300 market, NY06-D, AS02, NP01, Y03 k1.0 as coded; F006 swapped). Cell = income / max DD / worst week / weekly DD, window ALL (E and L worst weeks in brackets).
+| F006 leg (2 lots unless stated) | no cap | with day cap (post-hoc, $2,400 F006 / $3,000 others) |
+|---|---|---|
+| as coded | $5,051,824 / -111,345 / -66,055 / -89,465 (E -66,055 / L -64,478) | $5,053,727 / -111,345 / -66,055 / -89,465 |
+| ATR x4 | $5,038,327 / -116,235 / -67,453 / -94,355 | $5,039,864 / -116,235 / -67,453 / -94,355 |
+| ATR x4.5 | $5,050,013 / -117,110 / -67,763 / -95,230 | $5,052,706 / -117,110 / -67,763 / -95,230 |
+| **ATR x5** | $5,062,374 / -114,430 / -67,998 / -92,550 (L -67,998) | **$5,068,818 / -111,340 / -67,998 / -89,460** |
+| ATR x5 + cut 30 / 50 | $5,062,183 / -113,520 / -67,998 / -91,640 | $5,060,226 / -113,520 / -67,998 / -91,640 |
+| ATR x5, 1-lot run x2 (EX_JOINT's method) | $5,063,094 / -114,450 / -68,003 / -92,575 | $5,069,528 / -111,340 / -68,003 / -89,465 |
+| ATR x5, 1 lot (half size) | $5,015,572 / -113,131 / -68,724 / -92,246 | $5,017,863 / -111,576 / -68,724 / -90,691 |
+| no F006 at all | $4,968,051 / -111,812 / -69,445 / -91,917 | |
+| regular set alone | $4,745,617 / -112,255 / -72,317 / -94,227 | |
+**Which view is right: both measure what they say, and the all-day regular joint is the decision metric.** (i) The x2 scaling of the 1-lot rows is NOT the cause: the real 2-lot x5 row gives -$114,430 max DD against EX_JOINT's -$114,450 (worst week -$67,998 vs -$68,003). (ii) My earlier statement (x5 + cap improves the sleeve joint, worst week -$5.8k vs -$7.6k, DD -$5.8k vs -$9.7k) is a statement about the six-book sleeve ALONE, whose worst week sits in the later half where F006's fixed-120 stops cluster. Inside the all-day regular joint the sleeve's weeks are small against the regular set's own -$72.3k week (19-25 Jan 2026) and the Jun 2023 week; there F006 as coded makes the best worst week (-$66,055) and the ATR variants give back $1.4-2.0k of it and $3-6k of max DD (x4 -$116.2k, x4.5 -$117.1k, x5 -$114.4k vs -$111.3k). (iii) The day cap closes the DD gap for x5 only: x5 + cap max DD -$111,340 (= as coded -$111,345), weekly DD -$89,460 (= -$89,465), income +$15.1k, but worst week stays $1.9k worse (-$67,998). **Conclusion: for the live regular set keep F006 as coded (best worst week, lowest max DD); x5 + cap is a tie on DD at +$15k income and -$1.9k worst week, not an improvement; the sleeve-alone gain of x5 does not carry into the all-day joint.**
+
+## R3-2. F006 ATR plateau (alone, 2 lots; A net / DD / worst week | E net | L net; with the post-hoc day cap in brackets for A) and the all-day joint
+| 3-min ATR k | alone A | alone with cap A | joint ALL (no cap / cap): income, max DD, worst week |
+|---|---|---|---|
+| as coded (fixed 120) | +87,382 / -13,482 / -10,327 \| E 59.3k \| L 28.1k | +91,027 / -14,376 / -8,137 | $5,051.8k / -111.3k / -66.1k (cap $5,053.7k, same) |
+| 3.0 | +78,480 / -12,180 / -7,056 \| 38.9k \| 39.5k | +71,944 / -11,528 / -7,787 | |
+| 4.0 | +74,177 / -15,935 / -9,521 \| 47.7k \| 26.5k | +77,435 / -14,903 / -10,252 | $5,038.3k / -116.2k / -67.5k |
+| 4.5 | +85,783 / -16,218 / -11,196 \| 53.4k \| 32.4k | +90,218 / -16,948 / -11,927 | $5,050.0k / -117.1k / -67.8k |
+| 4.75 | +91,757 / -16,668 / -11,471 \| 53.3k \| 38.4k | +95,556 / -17,398 / -12,202 | $5,056.0k / -117.5k / -67.9k |
+| **5.0** | +98,049 / -10,498 / -9,027 \| 53.7k \| 44.3k | +106,249 / -9,965 / -5,687 | $5,062.4k / -114.4k / -68.0k (cap $5,068.8k / -111.3k / -68.0k) |
+| 5.25 | +96,333 / -10,163 / -9,727 \| 53.5k \| 42.8k | +106,534 / -10,775 / -6,037 | $5,060.7k / -114.6k / -68.2k (cap $5,069.1k / -111.3k / -68.2k) |
+| 5.5 | +95,466 / -10,838 / -10,377 \| 57.6k \| 37.9k | +105,499 / -11,840 / -6,542 | $5,059.8k / -115.0k / -68.2k (cap $5,068.1k / -111.5k / -68.2k) |
+| 6.0 | +97,033 / -13,819 / -11,662 \| 59.7k \| 37.4k | +104,869 / -13,895 / -7,482 | $5,061.4k / -111.8k / -66.1k (cap $5,067.5k / -111.8k / -66.1k) |
+| 7.0 | +132,202 / -10,338 / -10,052 \| 66.8k \| 65.4k | +133,218 / -6,978 / -6,254 | $5,096.6k / -112.3k / -66.1k (cap $5,095.8k) |
+Reading: **x5 is not a lone pick on net (x4.75-x6 all $92-98k, above the $87k base; both halves positive) and x5 / x5.25 / x5.5 form a plateau on alone-DD with the cap (-$10.0k to -$11.8k, worst week -$5.7k to -$6.5k); x4-x4.75 are worse on drawdown (-$15.9k to -$17.4k) and x6 is back to -$13.9k.** In the all-day joint the plateau is worse than as coded on worst week (-$68.0k to -$68.2k) and max DD (-$114.4k to -$115.0k, -$111.3k to -$111.5k with the cap), while x6 and x7 keep the as-coded worst week (-$66,055) and a DD within $0.5-1.0k (x6 -$111.8k, x7 -$112.3k) with +$9.6k / +$44.8k income. x7 (a near-fixed wide ATR stop, only 55 Stop exits, later half +$65.4k) is the one cell that improves income without costing joint drawdown; it is the end of a monotone family (wider = fewer stops), not a plateau peak, and was not in the earlier k-grid (2-5): in-sample, treat as a lead.
+
+## R3-3. NY09 fixed 150: stop-entry vs market under slip, with a hybrid (stop-entry only when the price has moved <= X pt in the signal direction during the last second before the event, else a market order)
+(gap = signal-direction move of the book mid between the event second minus 1 s and the event; engine rows, same fill model as round 2.)
+| rule | slip 0.5 A / E / L, DD | slip 1.0 A, DD | slip 1.5 A, DD |
+|---|---|---|---|
+| market (no stop-entry) | +62,206 / 36.6k / 25.6k, -9,844 | same | same |
+| pure stop-entry | +73,000 / 42.8k / 30.2k, -6,236 | +64,604, -9,193 | +56,284, -9,233 |
+| hybrid X = 0.25 | +58,547 / 27.4k / 31.2k, -9,904 | +56,997, -9,924 | +50,377, -9,944 |
+| hybrid X = 0.50 | +59,657 / 28.5k / 31.2k, -9,949 (worst week -5,725) | +57,849, -9,989 | +51,209, -10,029 |
+| hybrid X = 1.00 | +59,068 / 28.1k / 30.9k, -10,430 | +57,233, -10,470 | +47,888, -10,510 |
+| hybrid X = 2.00 | +63,092 / 32.4k / 30.7k, -11,000 | +61,137, -11,080 | +51,672, -11,160 |
+Swing300 (market $74,467, DD -7,296): pure stop-entry slip 0.5 $77,185 / -8,883, slip 1.0 $69,844 / -8,963; hybrid X 0.5 / 1.0 at slip 0.5 $71,002 / -8,182 and $70,414 / -8,177; at slip 1.0 $69,214 / -8,222 and $68,598 / -8,217 (later half +$33.1k, no stops, but EARLIER $37.9k vs $45.0k).
+**Verdict: the hybrid is worse than both pure arms.** The stop-entry gain comes from the signals where the price has NOT already moved (the bar-close-second moves that fade): the hybrid sends exactly the ones that run (gap > X) to market, keeps the earlier-half loss of the market order (E $27-32k vs $36.6k market, $42.8k pure) and raises the DD to -$9.9k to -$11.2k. The only cell that matches the market net is X = 2 pt at slip 0.5 ($63.1k, DD -$11.0k). No hybrid recommended; the choice stays market vs pure stop-entry by the live fill (round 2 table).
+
+## R3-4. Y03 k1.2 N750 (the build row proposal) vs k1.0 N750 (the sleeve)
+Alone (2 lots, 10 / 120): k1.0 +$54,989 / DD -8,149 / worst week -5,350 (E +42.2k, DD -6.5k; L +12.8k, DD -8.1k, 8 Stop exits) on 585 trades. **k1.2 +$39,789 / DD -11,928 / worst week -6,277 (E +23.5k, DD -3.3k; L +16.3k, DD -11.9k, 2 Stop exits) on 278 trades.** With the day cap: +$53.8k / -8.1k vs +$39.4k / -11.9k. k1.2 N800 +$33.6k / -5.4k / -4.7k (L +13.6k); N850 +$31.8k / -5.7k / -3.2k (L +18.9k, 2 Stops); N700 +$3.1k / -20.5k.
+All-day regular joint (F006 as coded; Y03 swapped; income / max DD / worst week / weekly DD): k1.0 $5,051,824 / -111,345 / -66,055 / -89,465 (L worst week -64,478); **k1.2 N750 $5,038,871 / -111,991 / -66,841 / -97,961 (L worst week -63,199)**; with the cap $5,053,727 vs $5,041,544 (same DD / worst week). So k1.2 costs $13k income and $0.8k of worst week (all months), $8.5k of weekly DD, and only the LATER worst week is better (+$1.3k). **Recommendation: the sleeve row stays k1.0 N750; k1.2 N750 is a thinner (278 trades) later-half-friendlier row, not a better build row. If the live bar size cannot be exactly 750, k1.2 N800 / N850 have the lowest ALONE drawdown (-$5.4k / -$5.7k) and worst week (-$4.7k / -$3.2k) at $32-34k net; not run in the joint here (EX_JOINT: k1.2 N850 joint worst week -$66.8k, weekly DD -$93.3k).**
