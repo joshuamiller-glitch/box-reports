@@ -1349,3 +1349,31 @@ Shifted null (SCRR 0.30/0.05, with NFT): real d DD +$7,922 / d ww +$9,588 / d wd
 | G. C with NFT 10/45 instead of 10/20 (London V47nft_10_45; no SCRR) | $534,940 / -$50,860 / -$27,433 / -$27,433 | $1,717,680 / -$50,860 / -$27,433 / -$27,433 | $1,998,688 / -$95,872 / -$56,452 / -$56,452 | $4,755,189 / -$95,872 / -$56,452 / -$56,452 |
 | IR sleeve all-day contribution (C minus B) | +$21,370 / +$1,213 / +$1,213 / +$1,213 | +$53,717 / +$1,213 / +$1,340 / +$1,340 | +$116,567 / +$1,447 / -$696 / -$696 | +$298,636 / +$1,447 / -$696 / -$696 |
 **SCRR 0.30/0.05 on the true row (London WITH NFT 10/20): all-day ALL $4,826,951 / -$91,344 / -$58,107 vs $4,790,236 / -$99,266 / -$67,695 (income +$36.7k, max DD +$7.9k, worst week +$9.6k); last 3 months $572,087 / -$48,835 / -$18,154 vs $539,573 / -$51,205 / -$26,664; fold A DD -$91.3k vs -$84.8k (deeper) and worst week -$37.6k vs -$46.8k; fold B DD -$88.0k vs -$99.3k, worst week -$58.1k vs -$67.7k. SHIFTED NULL (with NFT): worst-week gain +$9,588 vs null max +$13,973 (share >= real 0.096), max DD +$7,922 vs null max +$13,896 (0.048), weekly DD 0.029: weaker than on the no-NFT base (0.000 / 0.019) because NFT already changes the worst week; the family-level split-sample on the no-NFT base (74% / 74%, picks by worst week land in the SCRR family) stands as before. Asia late 0 / 50 / 75 are rows C / D / E (late 75 lowers the worst week to -$62.3k and costs $108k-$199k of income). The IR sleeve adds +$298.6k all-months income for max DD +$1.4k and the worst week $0.7k deeper (-$67.7k vs -$67.0k).** In-sample, one history.
+
+
+## ORDER 1212Z ITEM 3 (weekly floors re-run IN-ENGINE on the v47 real base; hook code/th_wkfloor/wk_hooks.py; in-engine unless marked; base row ids NY SBK4_K1T30 / Asia LATE_off / NY PM SBK2_F2)
+Status when written: **NY AM complete (16 sets x 37 months), Asia partial (6-7 of 12 sets), NY PM not yet reached by the queue (queue position ~1,100 of 7,100 lines; 845 of 1,688 rows done); London floors were run on TB0 (WFB sets, above) and not re-run on V47 (NFT / CU do not interact with the floor in a way I can test without 20 more sets).** Re-run `exj_t3v.py` + `exj_t3vb.py` when the rest lands (tables regenerate; sets TL3_DX_<S>_EXJ_WFV_*).
+
+#### NY AM (v47 base SBK4_K1T30): base $2,280,660 / -$113,020 / -$57,330 / -$104,401 (from 2023-09)
+
+| setting (N in R) | IN-ENGINE d income % / d max DD / d worst week / d weekly DD | POST-HOC estimate same | LATER d DD / d ww | L6M d DD / d ww | L3M d DD / d ww |
+|---|---|---|---|---|---|
+| MF1_3p0 | 1.2% / $0 / +$3,383 / +$23,608 | -4.5% / $0 / +$3,383 / +$7,228 | $0 / $0 | $0 / $0 | $0 / $0 |
+| MF2_1p5 | 0.5% / -$195 / $0 / $0 | -6.3% / -$33,848 / $0 / -$32,717 | -$11,397 / $0 | +$10,120 / -$3,569 | +$10,120 / +$10,120 |
+| MF1_2p0 | -6.3% / -$707 / +$3,383 / +$25,228 | -7.6% / -$26,779 / +$1,351 / -$13,611 | $0 / $0 | -$3,045 / -$2,997 | -$3,045 / -$3,045 |
+| stk3p0 | -6.7% / -$1,916 / +$11,469 / +$19,414 | -7.3% / -$20,336 / -$6,840 / -$2,275 | +$4,395 / +$8,085 | -$10,362 / -$3,237 | -$10,362 / -$2,017 |
+| stk1p5 | -27.2% / -$4,192 / +$18,949 / -$12,812 | -28.5% / -$14,686 / +$17,915 / +$1,136 | -$12,198 / +$24,489 | +$17,908 / +$17,956 | +$17,908 / +$17,908 |
+| MF2_2p0 | -1.5% / -$7,086 / $0 / -$1,931 | -4.3% / -$34,493 / $0 / -$33,361 | -$16,281 / $0 | +$65 / $0 | +$65 / +$65 |
+| MF2_3p0 | -0.5% / -$9,754 / -$350 / -$3,622 | -0.1% / -$16,028 / $0 / -$2,780 | -$9,242 / -$3,733 | $0 / $0 | $0 / $0 |
+
+#### Asia (v47 base LATE_off): base $1,080,881 / -$50,104 / -$36,512 / -$47,623 (from 2023-09)
+
+| setting (N in R) | IN-ENGINE d income % / d max DD / d worst week / d weekly DD | POST-HOC estimate same | LATER d DD / d ww | L6M d DD / d ww | L3M d DD / d ww |
+|---|---|---|---|---|---|
+| all1p5 | -11.6% / -$436 / +$5,008 / -$592 | -25.6% / -$18,888 / +$18,364 / -$9,975 | +$815 / +$1,957 | -$1,447 / -$3,250 | +$2,685 / -$3,250 |
+| MF1_1p5 | -5.5% / -$554 / -$1,069 / +$5,471 | -10.8% / -$14,956 / +$9,320 / +$1,356 | -$2,545 / -$4,120 | -$5,538 / -$4,150 | -$4,424 / -$4,150 |
+| all1p0 | -16.9% / -$4,251 / +$9,520 / +$1,078 | -33.2% / -$24,689 / +$20,977 / -$22,668 | -$13,542 / +$9,470 | +$2,497 / -$9,230 | +$2,497 / -$9,230 |
+| stk1p0 | -26.0% / -$9,851 / +$10,985 / -$5,063 | -18.8% / -$25,252 / +$21,811 / -$24,230 | -$13,864 / +$16,204 | -$11,521 / +$710 | -$11,521 / +$1,952 |
+| MF1_1p0 | -9.1% / -$19,524 / +$1,652 / -$8,056 | -12.3% / -$11,960 / +$10,894 / -$1,827 | -$4,811 / +$419 | -$14,333 / -$16,374 | -$14,333 / -$16,374 |
+| stk1p5 | -12.4% / -$29,096 / +$6,475 / -$23,457 | -15.3% / -$14,476 / +$22,459 / -$13,454 | +$4,947 / +$15,669 | -$4,575 / -$3,615 | -$4,575 / +$938 |
+**BEST SETTING, NY AM on the v47 base (>= 95% of session income; 'none' only as the reference): `NY-FIB weekly floor 3 R` = income +1.2%, max DD unchanged, worst week +$3.4k (-$53.9k vs -$57.3k), weekly DD +$23.6k; the NY-VA floor 1.5 R is the second (income +0.5%, nothing else); the session stack stop 3 R trades 6.7% of income for +$11.5k of worst week (L3M DD -$10.4k worse). Post-hoc estimates for the same settings were -4.5% income and a worst week +$3.4k (FIB 3 R): direction right, income wrong (the in-engine halt keeps the winners that the post-hoc replay dropped).** Asia / NY PM: not final (above); the partial Asia sets all cost 5-26% of income for at most +$10k of worst week, so no Asia floor passes the 95% gate yet.
