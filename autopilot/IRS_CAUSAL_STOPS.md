@@ -2,7 +2,7 @@
 **Label: CAUSAL (event timestamps +1 s: the Z sets of IR_CAUSAL_RERUN.md / IRX_ENGINE_VS_TAPE.md; my stop-rule sets are built on the same +1 s event files), EXACT ENGINE, 2 lots, each book alone, engine fee, IN-SAMPLE (one 42-month history). EARLIER 2023-04..2025-09 = pick, LATER 2025-10..2026-10 = read. All earlier IRS pages (IRS_STOP_MGMT, IRS_VAR_STOPS, IRS_SHIPPED_VARSTOPS) are pre-fix and superseded by this page.** Fixed base = the causal set of the same bracket: NY09 4/150 IRX_Z10, NY09 6/150 IRZ_N9_6_150, NY06-D 4/150 IRZ_N6_4_150, AS02 6/150 IRX_Z06, NP01 6/150 IRZ_NP_6_150, NP01 4/150 IRX_Z12, F006 25/120 IRX_Z05, F005 12/150 IRX_Z04, AS07 15/150 IRX_Z19, F001 25/90 IRX_Z13, F024 25/90 IRX_Z14, AS06 4/150 IRX_Z11 (screens exit).
 Pass test: LATER net >= 90% of fixed AND (LATER full stops lower OR worst week better OR largest loss smaller); eligible only if it passes the same test on EARLIER; PICK = best EARLIER net / weekly DD. "LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET" is the drawdown-first screen (worst week better than fixed on EARLIER and on LATER, net >= 97% of fixed on both). WW = worst week, DD = weekly max drawdown (Sunday weeks of daily sums), FS = exits at the resting stop at a loss per 100 trades.
 Families: initial stop k x ATR(14) (k 2-5; NQ 1-min, 3-min, 5-min bars, 1-min ATR(60), session-so-far 1-min mean true range; 300-400% = k 3-4; the book's own bar row ATR is NOT available for these sets (no stored row file) and was not tested); structure stops (last confirmed swing N = 3/5/8 on 1-/5-min bars, session / prior-day / Asia / overnight extreme, buffer 0.25/0.5 ATR; volume-profile node NOT built); chandelier k 2-5 / swing / PSAR trail (3-min ATR(14) of the book-independent 3-min bar file, trail only in profit, ratchet, 5 s check on the 1 s clock); time stops (hard exit at 10/20/30/45/60 min; cut at T if down X pt); break-even (stop to entry once up 25/50/75% of the target) and step-down (stop to -0.5 R / -0.25 R / entry at 25/50/75% of the target); tstep (every 5/10/15 min by 10/25/33% of the stop); xs screens exit (ES/RTY/YM 2 of 3 against by 1.5/2.0/2.5 sigma, from 2023-09). Definitions as in IRS_SHIPPED_VARSTOPS.md and IR_MANAGEMENT_KEYS.md.
-## STATUS (00:14Z): ALL families finished on the 12 causal books (k x ATR, structure, cut-at-T, chandelier, hold, tstep, break-even / step-down, xs)
+## STATUS (00:38Z): ALL families finished on the 12 causal books; item 6 (tstep 15 min / 10% and 3-min ATR x 4 / 4.5 / 5) finished on 15 further accepted books (Y03 Y12 Y13 Y20 Y21 Y23 Z02 Z03 Z07 Z08 Z09 Z15 Z19 Z21 Z22)
 ```
 
 ### NY09 4/150 (IRX_Z10) CAUSAL, exact engine, in-sample
@@ -182,6 +182,119 @@ LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: u30x50(cut), sextm
   struct: 40 rules, 26 E-qualified, 15 also LATER-pass; PICK sextm5_025 E +27024 / WW -3345 / DD -5177 / FS 3.4 per100 / maxloss -3502 | L +5294 / WW -5302 / DD -8815 / FS 4.0 per100 / maxloss -5942 -> PASS BEATS(L ratio 0.6 vs 0.2)
   tstep: 9 rules, none passes on EARLIER
   xs: 3 rules, 1 E-qualified, 1 also LATER-pass; PICK xs20v2 E +24119 / WW -1930 / DD -2292 / FS 0.0 per100 / maxloss -2152 | L +4571 / WW -6122 / DD -9932 / FS 0.3 per100 / maxloss -5942 -> PASS BEATS(L ratio 0.5 vs 0.2)
+
+### IRX_Y03 (new accept) (IRX_Y03) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +42193 / WW -4430 / DD -6522 / FS 0.3 per100 / maxloss -4822
+       LATER   +12796 / WW -5350 / DD -8149 / FS 3.3 per100 / maxloss -4827
+       ALL     +54989 / WW -5350 / DD -8149 / FS 1.5 per100 / maxloss -4827
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Y12 (new accept) (IRX_Y12) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +56199 / WW -6539 / DD -6577 / FS 0.0 per100 / maxloss -3182
+       LATER   +9884 / WW -7587 / DD -23815 / FS 5.2 per100 / maxloss -4827
+       ALL     +66082 / WW -7587 / DD -23815 / FS 2.2 per100 / maxloss -4827
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Y13 (new accept) (IRX_Y13) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +33738 / WW -2602 / DD -4826 / FS 0.0 per100 / maxloss -2907
+       LATER   +14874 / WW -4480 / DD -8704 / FS 2.9 per100 / maxloss -4827
+       ALL     +48612 / WW -4480 / DD -8704 / FS 1.2 per100 / maxloss -4827
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Y20 (new accept) (IRX_Y20) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +17089 / WW -3419 / DD -7220 / FS 18.9 per100 / maxloss -3227
+       LATER   +12704 / WW -3057 / DD -6443 / FS 10.7 per100 / maxloss -6507
+       ALL     +29793 / WW -3419 / DD -7220 / FS 15.5 per100 / maxloss -6507
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, 2 E-qualified, 2 also LATER-pass; PICK am3_45 E +25329 / WW -3130 / DD -7423 / FS 14.9 per100 / maxloss -3637 | L +15619 / WW -3709 / DD -7388 / FS 8.7 per100 / maxloss -7277 -> PASS BEATS(L ratio 2.1 vs 2.0)
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Y21 (new accept) (IRX_Y21) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +25329 / WW -3130 / DD -7423 / FS 14.9 per100 / maxloss -3637
+       LATER   +15619 / WW -3709 / DD -7388 / FS 8.7 per100 / maxloss -7277
+       ALL     +40948 / WW -3709 / DD -7423 / FS 12.3 per100 / maxloss -7277
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, 1 E-qualified, 0 also LATER-pass; PICK am3_5 E +24946 / WW -3645 / DD -8558 / FS 13.5 per100 / maxloss -4037 | L +13584 / WW -4554 / DD -9033 / FS 7.4 per100 / maxloss -8122 -> FAIL
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Y23 (new accept) (IRX_Y23) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +4829 / WW -3162 / DD -14208 / FS 18.8 per100 / maxloss -2757
+       LATER   +10380 / WW -6114 / DD -12548 / FS 8.2 per100 / maxloss -4982
+       ALL     +15209 / WW -6114 / DD -14208 / FS 14.3 per100 / maxloss -4982
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, 1 E-qualified, 0 also LATER-pass; PICK am3_5 E +8524 / WW -3557 / DD -15195 / FS 14.9 per100 / maxloss -3062 | L +6665 / WW -6939 / DD -15628 / FS 7.9 per100 / maxloss -5727 -> FAIL
+  tstep: 1 rules, 1 E-qualified, 1 also LATER-pass; PICK p15f10 E +8879 / WW -3692 / DD -10807 / FS 24.7 per100 / maxloss -2472 | L +11025 / WW -8979 / DD -14348 / FS 9.7 per100 / maxloss -3937 -> PASS
+
+### IRX_Z02 (new accept) (IRX_Z02) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +30670 / WW -7997 / DD -13231 / FS 3.1 per100 / maxloss -5997
+       LATER   +13848 / WW -7442 / DD -17642 / FS 5.2 per100 / maxloss -5977
+       ALL     +44518 / WW -7997 / DD -17642 / FS 3.6 per100 / maxloss -5997
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, 1 E-qualified, 1 also LATER-pass; PICK p15f10 E +35160 / WW -7467 / DD -13976 / FS 9.5 per100 / maxloss -5942 | L +16063 / WW -8537 / DD -16137 / FS 10.4 per100 / maxloss -5402 -> PASS BEATS(L ratio 1.0 vs 0.8)
+
+### IRX_Z03 (new accept) (IRX_Z03) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +24350 / WW -6304 / DD -12856 / FS 3.6 per100 / maxloss -4817
+       LATER   +9345 / WW -13216 / DD -40395 / FS 9.4 per100 / maxloss -4832
+       ALL     +33695 / WW -13216 / DD -40395 / FS 6.0 per100 / maxloss -4832
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, 1 E-qualified, 1 also LATER-pass; PICK p15f10 E +22587 / WW -4587 / DD -17679 / FS 18.1 per100 / maxloss -4332 | L +10424 / WW -6634 / DD -26154 / FS 18.9 per100 / maxloss -4637 -> PASS BEATS(L ratio 0.4 vs 0.2)
+
+### IRX_Z07 (new accept) (IRX_Z07) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +131835 / WW -8648 / DD -24239 / FS 7.3 per100 / maxloss -3712
+       LATER   +92780 / WW -13935 / DD -26285 / FS 15.8 per100 / maxloss -3652
+       ALL     +224615 / WW -13935 / DD -26285 / FS 11.4 per100 / maxloss -3712
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Z08 (new accept) (IRX_Z08) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +143368 / WW -11406 / DD -19365 / FS 1.7 per100 / maxloss -6032
+       LATER   +7513 / WW -23360 / DD -44690 / FS 8.8 per100 / maxloss -6047
+       ALL     +150880 / WW -23360 / DD -44690 / FS 4.9 per100 / maxloss -6047
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Z09 (new accept) (IRX_Z09) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +16206 / WW -4802 / DD -10304 / FS 6.2 per100 / maxloss -4802
+       LATER   +16711 / WW -4622 / DD -6887 / FS 4.3 per100 / maxloss -4652
+       ALL     +32917 / WW -4802 / DD -10304 / FS 5.7 per100 / maxloss -4802
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: p15f10(tstep)
+   p15f10: E +18043 / WW -4302 / DD -11103 / FS 11.5 per100 / maxloss -4302 | L +19796 / WW -2722 / DD -4292 / FS 6.5 per100 / maxloss -4312
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, 1 E-qualified, 1 also LATER-pass; PICK p15f10 E +18043 / WW -4302 / DD -11103 / FS 11.5 per100 / maxloss -4302 | L +19796 / WW -2722 / DD -4292 / FS 6.5 per100 / maxloss -4312 -> PASS BEATS(L ratio 4.6 vs 2.4)
+
+### IRX_Z15 (new accept) (IRX_Z15) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +86925 / WW -15371 / DD -17504 / FS 1.9 per100 / maxloss -6007
+       LATER   +43045 / WW -20495 / DD -30056 / FS 7.6 per100 / maxloss -6052
+       ALL     +129970 / WW -20495 / DD -30056 / FS 4.6 per100 / maxloss -6052
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Z21 (new accept) (IRX_Z21) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +35675 / WW -4034 / DD -11357 / FS 0.9 per100 / maxloss -6022
+       LATER   +8107 / WW -11950 / DD -13502 / FS 6.4 per100 / maxloss -6022
+       ALL     +43782 / WW -11950 / DD -13502 / FS 3.1 per100 / maxloss -6022
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
+
+### IRX_Z22 (new accept) (IRX_Z22) CAUSAL, exact engine, in-sample
+FIXED  EARLIER +33228 / WW -5597 / DD -10479 / FS 4.0 per100 / maxloss -4037
+       LATER   +4673 / WW -11749 / DD -36459 / FS 12.4 per100 / maxloss -4037
+       ALL     +37900 / WW -11749 / DD -36459 / FS 7.5 per100 / maxloss -4037
+LOWERS WORST WEEK ON BOTH HALVES AND KEEPS >=97% NET ON BOTH: none
+  atr: 3 rules, none passes on EARLIER
+  tstep: 1 rules, none passes on EARLIER
 ```
 ## L2-structure stops: what stored depth is missing (do NOT buy; sizes are rough)
 - Per-second table tables/NQ/1s (and 100ms): sizes of the 10 best levels each side (bsz1-10 / asz1-10), counts, imbalance, top-of-book prices only; NO price per level; 2023-02..2026-10 (+ Nov ext). So a wall cannot be located in price.

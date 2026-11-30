@@ -98,3 +98,4 @@ Previous line: First exact rows (TL3_DX_<S>_IRX_F001..F033_A, IRX_G001_A, IRX_G0
 | TL3_DX_AS_IRX_Y25_A round 3 | REJECTED-CAUSAL: $-18,956, weekly DD $39,966; to 2025-06 $18,390, from 2025-07 $-37,347, from 2025-10 $-36,168 |
 | TL3_DX_NY_IRX_Y26_A round 3 | REJECTED-CAUSAL: $-5,248, weekly DD $20,848; to 2025-06 $4,285, from 2025-07 $-9,533, from 2025-10 $-16,533 |
 | TL3_DX_NY_IRX_Y27_A round 3 | REJECTED-CAUSAL: $-6,820, weekly DD $25,960; to 2025-06 $9,072, from 2025-07 $-15,893, from 2025-10 $-21,983 |
+- ACCEPT-CAUSAL TL3_DX_NP_IRX_Y101_A : factory2 ev_fc01_3 fade 15 pt fixed 120 | CAUSAL EXACT 431 trades $48,978, weekly DD $22,068, 16 stops; to 2025-06 $42,991, from 2025-07 $5,987, from 2025-10 $4,634
