@@ -1,6 +1,6 @@
-# STALE_RESULTS 2026-11-30T10:44:55Z: 64692 of 400125 done leases (48 h) have inputs newer than their launch / signature changed
-by basis (sig = content hash differs, reliable; mtime = lease without signature, only a file newer than the launch): {'sig': 64692}
-by family: {'DX': 64692}
+# STALE_RESULTS 2026-11-30T11:16:31Z: 64048 of 400788 done leases (48 h) have inputs newer than their launch / signature changed
+by basis (sig = content hash differs, reliable; mtime = lease without signature, only a file newer than the launch): {'sig': 64048}
+by family: {'DX': 64048}
 full list: autopilot/stale_results.csv
-signature-differs by family (parked STK stacks NV1/NV2/AX/AS_/CX/AC excluded; those are "stale, parked" by lead decision 0110Z): {'DX': 64692}
+signature-differs by family (parked STK stacks NV1/NV2/AX/AS_/CX/AC excluded; those are "stale, parked" by lead decision 0110Z): {'DX': 64048}
 mtime-only Asia (~8,700) and NYE (1,530, content test: 1,530 of 1,530 identical) are false positives and excluded from the F alert.
