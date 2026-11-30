@@ -303,4 +303,49 @@ Cold starts (constants L = 15 hard-coded, 50 random starts, 2,500-bar windows): 
 Stored events reproduced 626 of 626 (code/irx/IRX_y03.py: own EMA, own rolling population sd, own run length); entry = signal stamp + 1.000 s on all trades; bar volume / threshold median 1.0012.
 
 ## 8. AUD-style kit
-(kit results: see section 8 when posted)
+**(a) Tick tape (IR2 convention, order at stamped second + 1 s + 150 ms, 1 lot $4.84, shown x2 = 2 lots) on the same Y03 events: 602 trades, net $58,483 vs CAUSAL EXACT engine $54,989.**
+
+**(b) Nulls on the tape (20 date-shifts of the whole event list by +-1..40 days at the same time of day; 20 random-side draws on the same event times), same bracket 10/120, net 2 lots:** real $58,483; date-shift mean $-19,673, sd $20,651, max $17,895, draws >= real: 0 of 20; random-side mean $-30,476, sd $18,368, max $-1,090, draws >= real: 0 of 20.
+
+**(c) Per year (causal exact):** see ANSWER FIRST. **First seconds of the Asia session (signal within 3 s of 18:00:00):** 0 of 585 trades, net $0; within the first 60 s: 3 trades, $-1,692.
+
+**(d) Trigger prefix test:** signals computed on the first 60% of the bars (minus the last hour) vs the full-row signals in the same window: 0 signals of the full run missing from the prefix run (0 = no look-ahead / repaint).
+
+**(e) Plateau, TICK TAPE 1 lot x2 = 2 lots, net $ by volume size x target x stop (same trigger clk 10, k 1.0, N 2; L recomputed per row):**
+
+| row / target | S100 | S120 | S150 |
+
+|---|---|---|---|
+
+| vol_500 T6 | $-5,344 (799) | $-4,775 (796) | $8,893 (792) |
+
+| vol_500 T8 | $10,673 (791) | $9,812 (787) | $20,700 (782) |
+
+| vol_500 T10 | $12,690 (782) | $15,999 (778) | $28,927 (772) |
+
+| vol_500 T12 | $-503 (771) | $625 (765) | $10,753 (758) |
+
+| vol_750 T6 | $30,064 (606) | $33,724 (606) | $34,584 (606) |
+
+| vol_750 T8 | $43,304 (605) | $46,674 (605) | $49,394 (605) |
+
+| vol_750 T10 | $56,693 (602) | $58,483 (602) | $60,063 (602) |
+
+| vol_750 T12 | $76,192 (600) | $78,522 (600) | $80,182 (600) |
+
+| vol_1100 T6 | $-20,235 (485) | $-18,415 (483) | $-26,796 (482) |
+
+| vol_1100 T8 | $-7,795 (484) | $-7,566 (482) | $-18,416 (481) |
+
+| vol_1100 T10 | $-17,375 (483) | $-14,256 (480) | $-21,197 (478) |
+
+| vol_1100 T12 | $-5,206 (481) | $-2,007 (478) | $-9,028 (476) |
+
+| vol_1700 T6 | $-12,827 (384) | $-17,437 (384) | $-20,047 (383) |
+
+| vol_1700 T8 | $-11,168 (382) | $-18,188 (382) | $-24,388 (381) |
+
+| vol_1700 T10 | $-18,718 (382) | $-23,588 (382) | $-25,278 (380) |
+
+| vol_1700 T12 | $-14,138 (382) | $-16,048 (382) | $-20,138 (380) |
+
