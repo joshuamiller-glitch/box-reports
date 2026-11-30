@@ -370,3 +370,138 @@ Cells = income / max DD / worst week / weekly DD.
 | build V40C_C | -$70,496 | $2,176,503 / -$124,011 / -$70,496 / -$116,403 | $1,181,782 / -$124,011 / -$56,882 / -$117,231 | $994,721 / -$108,342 / -$70,496 / -$95,080 | $840,514 / -$81,522 / -$44,883 / -$56,314 | $232,825 / -$81,522 / -$44,883 / -$44,883 |
 
 **ANSWER: NY-VALUE XS=1.5 (vote 2 of ES / RTY / YM) is the key that moves the week: it lifts 16-22 Feb 2026 from -$70,496 to -$44,925 (+$25,571: it cuts the MF2 book from -$39,007 to -$4,733 in that week and MF1 from +$6,901 to -$1,893), takes the worst week to -$56,332 (all months), the max DD from -$123,444 to -$111,082 and the weekly DD to -$105,849. NY-NODE TSP=90 changes nothing in that week (0); NY-OFI STK=30/0.25 adds +$2,130 there (week -$68,366) and the worst week -$2,130 better overall.** Best combination, drawdown first: **FIB + VALUE alone (-$56,332 / DD -$111,082 / weekly DD -$105,849 / income $2,284,533)** has the lowest max DD; FIB + VALUE + NODE has the shallowest worst week (-$56,021, DD -$112,166, weekly DD -$103,909, $2,281,212: $311 better worst week, $1,084 worse DD); FIB + VALUE + OFI has the highest income ($2,290,873, worst week -$57,641, DD -$111,089); all three (SBK set) -$57,330 / -$113,020 / -$104,401 / $2,287,551. NODE and OFI add nothing to drawdown once VALUE is in. **Keys string for the best combination (typed): `NY-FIB G=75/30;KT=1;TSP=120` and `NY-VALUE XS=1.5 vote 2 of ES / RTY / YM`, NY-NODE and NY-OFI keys as in the build (no TSP=90 / STK needed).** LATER and last 6 / 3 months are equal or better than the build in every window for V alone (LATER worst week -$53,947 vs -$70,496; L6M -$42,625 vs -$44,883; L3M -$42,577 vs -$44,883), but L3M income -$21k (V alone $211,535 vs build $232,825) and L6M income +$26k. Caveat: VALUE xs needs the ES / RTY / YM feed (live), from 2023-09.
+
+
+## ROUND 3 (self-ordered): same basis (exact engine, in-sample, p484, additive daily legs; cells = income / max DD / worst week / weekly DD; + = better in "change" cells). Single-key sets = the 231 existing BLD sets (ir_bld.py: one book changed per set on top of the build's own give-back key; xs-type keys exist from 2023-09, Asia xs from 2023-10, earlier months = build). NO new rows were needed; IN-SAMPLE selection among 231 keys: treat the picks as candidates, not confirmed (a selection-bias caveat applies to every table below).
+
+### R3 item 1: anatomy of the five worst all-day weeks (regular set as built)
+| week (Mon-Sun) | all-day | NY AM | Asia | NY PM | London | what it is |
+|---|---|---|---|---|---|---|
+| 19-25 Jan 2026 | -$72,317 | +$4,061 | -$5,375 | +$5,500 | **-$76,503** | **London**: LO-CRUDE (MF1) -$55,970 in 12 trades, LO-ZB (MF3) -$19,866 in 19; 43 Stop exits -$74,765; days -$14,760 / -$42,397 (Tue) / -$20,097 |
+| 12-18 May 2025 | -$70,806 | +$6,817 | -$7,920 | -$21,239 | **-$48,464** | London CRUDE -$50,763 (10 trades, 51 Stops -$43,323); NY PM ZN/YM -$21,239 (3 EarlyCut -$15,674); Asia NR7 -$10,969 |
+| 12-18 Jun 2023 | -$62,588 | **-$45,165** | -$5,513 | -$12,049 | +$140 | NY AM: FIB -$29,575, NODE -$15,364 (33 Stops -$26,604, 8 UWTime -$19,201); NY PM YM -$18,730 |
+| 22-28 Sep 2025 | -$58,550 | **-$39,734** | -$14,447 | +$9,142 | -$13,512 | NY AM VALUE (MF2) -$31,297 (26 Sep -$33,548); Asia NR7 -$6,976, VWAPBRK -$7,907; London CRUDE -$9,937 |
+| 27 Oct-2 Nov 2025 | -$53,193 | -$17,262 | -$12,481 | **-$30,562** | +$7,111 | NY PM ZN -$23,845 (2 EarlyCut, 31 Oct -$28,640); NY AM FIB -$21,227; Asia NR7 -$10,785 |
+Per-day, per-exit-type detail was computed from the exact trade files (code/exj/exj_r3a.py). London CRUDE (MF1) is the worst book in 2 of the 5 weeks (Jan 2026 -$55,970, May 2025 -$50,763) and NY AM VALUE / FIB in 2 more (Jun 2023 FIB, Sep 2025 VALUE). Keys per book: CRUDE gb 0.6/0.5 (live), ZB gb 0.5/0.75 (+ SCRR 0.5/0.1 key), IMB tr 0.5/0.5; no London loser key in the build row.
+**WHICH SINGLE KEY MOVES THE 19-25 JAN 2026 WEEK: only keys on LO-CRUDE (MF1) move it (it is -$55,970 of the -$76,503 London): xs10 +$44,388, xsRTY +$39,998, x2of3 +$38,523, st2 +$38,373 (all need the ES/RTY/YM feed). BUT each of these deepens the ALL-DAY worst week in some other week or costs $200k-$260k of income (xsRTY: all-day worst week -$72,317 -> -$65,258 (+$7,059), max DD -$7,518 deeper, income -$260,748 (-5.7%)). The keys that lower the all-day worst week AND keep income are the CRUDE keys needing no outside feed: `spd` (60, 0.25): worst week -$58,550 (+$13,767), income -$60,832 (-1.3%), but max DD -$3,315 deeper; `stk30` (30, 0.25): -$58,907 (+$13,410), DD +$176, income -$137,490 (-3.0%); `scr2` (0.25 / 0.05): -$59,219 (+$13,098), DD +$3,855 better, income -$124,557 (-2.7%), LATER worst week +$13,146, L6M +$11,155, L3M -$3,669; `tstop45`: -$61,457 (+$10,860), DD +$5,552, income -$163,101 (-3.6%), better worst week in all five windows (max DD EARLIER -$5,198 deeper; worst week EARLIER +$11,068, LATER +$10,860, L6M +$4,441, L3M +$6,602) and needs no feed: the cleanest single key on drawdown-first.** (All numbers ALL from 2023-09; windows in the tables.)
+
+
+#### Week 2026-01-19: best single keys by that week's change (cost = all-day deltas vs regular: income / max DD / worst week, in windows ALL from 2023-09, EARLIER, LATER, L6M, L3M)
+
+| key (book, feed) | change in that week | ALL23-09 | EARLIER | LATER | L6M | L3M |
+|---|---|---|---|---|---|---|
+| LO LO-CRUDE `xs10` (ES/RTY/YM feed) | +$44,388 | -$207,623 / -$1,977 / -$13,567 | -$41,407 / -$7,883 / +$15,377 | -$166,215 / -$1,977 / -$13,567 | -$84,115 / +$8,085 / $0 | -$7,611 / +$8,085 / -$16,014 |
+| LO LO-CRUDE `xsRTY` (ES/RTY/YM feed) | +$39,998 | -$260,748 / -$7,518 / +$7,059 | -$29,361 / -$9,582 / +$11,337 | -$231,386 / -$7,518 / +$7,059 | -$175,330 / -$12,615 / -$4,020 | -$122,322 / -$12,615 / -$13,051 |
+| LO LO-CRUDE `x2of3` (ES/RTY/YM feed) | +$38,523 | -$253,987 / -$7,518 / +$2,624 | -$51,360 / -$5,162 / +$6,568 | -$202,627 / -$7,518 / +$2,624 | -$117,517 / +$7,110 / $0 | -$83,633 / +$7,110 / -$9,254 |
+| LO LO-CRUDE `st2` (ES/RTY/YM feed) | +$38,373 | -$204,271 / +$1,890 / -$9,152 | -$17,854 / -$7,468 / +$1,661 | -$186,417 / +$1,889 / -$9,152 | -$130,965 / -$10,280 / +$3,468 | -$44,402 / -$10,280 / -$3,785 |
+
+#### Week 2025-05-12: best single keys by that week's change (cost = all-day deltas vs regular: income / max DD / worst week, in windows ALL from 2023-09, EARLIER, LATER, L6M, L3M)
+
+| key (book, feed) | change in that week | ALL23-09 | EARLIER | LATER | L6M | L3M |
+|---|---|---|---|---|---|---|
+| LO LO-CRUDE `xsRTY` (ES/RTY/YM feed) | +$29,591 | -$260,748 / -$7,518 / +$7,059 | -$29,361 / -$9,582 / +$11,337 | -$231,386 / -$7,518 / +$7,059 | -$175,330 / -$12,615 / -$4,020 | -$122,322 / -$12,615 / -$13,051 |
+| LO LO-CRUDE `stk30` (none (NQ own data)) | +$20,120 | -$137,490 / +$176 / +$13,410 | -$16,818 / -$3,016 / +$13,487 | -$120,672 / +$176 / +$13,410 | -$102,700 / +$3,912 / +$4,096 | -$75,039 / +$3,912 / -$8,594 |
+| LO LO-CRUDE `xs10` (ES/RTY/YM feed) | +$19,708 | -$207,623 / -$1,977 / -$13,567 | -$41,407 / -$7,883 / +$15,377 | -$166,215 / -$1,977 / -$13,567 | -$84,115 / +$8,085 / $0 | -$7,611 / +$8,085 / -$16,014 |
+| LO LO-CRUDE `tstop45` (none (NQ own data)) | +$18,370 | -$163,101 / +$5,552 / +$10,860 | -$112,974 / -$5,198 / +$11,068 | -$50,127 / +$6,446 / +$10,860 | -$74,605 / +$47 / +$4,441 | -$58,085 / +$47 / +$6,602 |
+
+#### Week 2023-06-12: best single keys by that week's change (cost = all-day deltas vs regular: income / max DD / worst week, in windows ALL from 2023-09, EARLIER, LATER, L6M, L3M)
+
+| key (book, feed) | change in that week | ALL23-09 | EARLIER | LATER | L6M | L3M |
+|---|---|---|---|---|---|---|
+| NY NY-FIB `spd` (none (NQ own data)) | +$22,740 | -$1,003,219 / -$59,927 / -$39,091 | -$363,629 / +$7,563 / -$12,165 | -$639,589 / -$59,927 / -$39,091 | -$417,932 / +$5,716 / +$15,053 | -$68,240 / +$7,696 / +$5,147 |
+| NY NY-FIB `stk30` (none (NQ own data)) | +$21,845 | -$204,290 / -$369 / -$23,110 | -$130,929 / +$245 / -$24,622 | -$73,362 / -$369 / +$9,623 | +$16,540 / -$10,465 / -$11,420 | -$19,602 / -$10,465 / -$10,495 |
+| NY NY-NODE `spd` (none (NQ own data)) | +$20,039 | -$954,731 / -$90,553 / -$11,781 | -$323,997 / -$4,024 / -$1,023 | -$630,734 / -$90,553 / -$11,781 | -$427,866 / -$16,349 / +$7,612 | -$149,226 / -$16,349 / -$13,446 |
+| NY NY-VALUE `spd` (none (NQ own data)) | +$15,522 | -$505,111 / -$22,965 / -$24,748 | -$312,140 / -$3,866 / +$3,313 | -$192,971 / -$22,965 / -$24,748 | -$153,640 / -$26,188 / -$29,325 | -$104,994 / -$26,188 / -$12,035 |
+
+#### Week 2025-09-22: best single keys by that week's change (cost = all-day deltas vs regular: income / max DD / worst week, in windows ALL from 2023-09, EARLIER, LATER, L6M, L3M)
+
+| key (book, feed) | change in that week | ALL23-09 | EARLIER | LATER | L6M | L3M |
+|---|---|---|---|---|---|---|
+| NY NY-FIB `scr2` (none (NQ own data)) | +$48,532 | -$442,802 / -$26,443 / -$11,717 | -$396,834 / -$8,785 / -$2,941 | -$45,968 / -$26,443 / -$11,717 | -$85,081 / +$10,456 / +$3,613 | +$4,302 / +$10,456 / -$2,227 |
+| NY NY-VALUE `xsES` (ES/RTY/YM feed) | +$48,089 | -$172,625 / -$11,738 / -$9,153 | -$172,846 / +$3,950 / +$4,502 | +$221 / -$11,738 / -$9,153 | -$66 / -$6,803 / +$3,556 | -$43,622 / -$6,803 / -$14,964 |
+| NY NY-FIB `xsES` (ES/RTY/YM feed) | +$26,378 | -$900,623 / -$104,558 / -$20,693 | -$428,140 / -$51,760 / -$8,687 | -$472,483 / -$104,558 / -$20,693 | -$207,562 / -$15,983 / -$6,321 | -$29,907 / -$716 / -$27,379 |
+| NY NY-FIB `xsRTY` (ES/RTY/YM feed) | +$25,460 | -$597,512 / -$107,384 / -$28,032 | -$324,600 / -$11,594 / -$1,897 | -$272,912 / -$107,384 / -$28,032 | -$165,038 / +$7,733 / -$8,297 | +$6,578 / +$14,635 / -$16,044 |
+
+#### Week 2025-10-27: best single keys by that week's change (cost = all-day deltas vs regular: income / max DD / worst week, in windows ALL from 2023-09, EARLIER, LATER, L6M, L3M)
+
+| key (book, feed) | change in that week | ALL23-09 | EARLIER | LATER | L6M | L3M |
+|---|---|---|---|---|---|---|
+| NY NY-FIB `xsES` (ES/RTY/YM feed) | +$28,681 | -$900,623 / -$104,558 / -$20,693 | -$428,140 / -$51,760 / -$8,687 | -$472,483 / -$104,558 / -$20,693 | -$207,562 / -$15,983 / -$6,321 | -$29,907 / -$716 / -$27,379 |
+| NY NY-FIB `xs15` (ES/RTY/YM feed) | +$21,407 | -$590,448 / -$31,313 / -$28,244 | -$372,832 / -$41,717 / -$25,821 | -$217,616 / -$31,313 / -$28,244 | -$23,449 / +$9,552 / -$8,865 | +$42,538 / +$23,260 / +$6,060 |
+| NY NY-FIB `xsnq` (none (NQ own data)) | +$21,407 | -$603,450 / -$65,365 / -$28,244 | -$357,769 / -$40,006 / -$24,613 | -$245,681 / -$65,365 / -$28,244 | -$871 / +$9,552 / -$8,865 | +$55,733 / +$23,260 / +$6,060 |
+| NY NY-FIB `xspers` (ES/RTY/YM feed) | +$20,467 | -$173,495 / -$12,646 / -$7,932 | -$19,982 / +$13,696 / -$9,444 | -$153,514 / -$12,646 / -$5 | -$83,249 / +$8,302 / -$10,115 | -$17,415 / +$10,423 / $0 |
+
+#### Single keys that LOWER the all-day worst week (ALL from 2023-09) and keep >= 90% of all-day income, sorted by worst week (shallowest first)
+
+| key | all-day income / max DD / worst week / weekly DD (ALL 2023-09..) | change vs regular | LATER change | L6M change | L3M change |
+|---|---|---|---|---|---|
+| LO LO-CRUDE `spd` (none (NQ own data)) | $4,493,824 / -$115,569 / -$58,550 / -$78,690 | -$60,832 / -$3,315 / +$13,767 | -$40,907 / +$15,536 / +$19,124 | -$70,495 / $0 / +$7,810 | -$42,382 / $0 / +$950 |
+| LO LO-CRUDE `stk30` (none (NQ own data)) | $4,417,166 / -$112,079 / -$58,907 / -$94,051 | -$137,490 / +$176 / +$13,410 | -$120,672 / +$176 / +$13,410 | -$102,700 / +$3,912 / +$4,096 | -$75,039 / +$3,912 / -$8,594 |
+| LO LO-CRUDE `scr2` (none (NQ own data)) | $4,430,098 / -$108,399 / -$59,219 / -$89,086 | -$124,557 / +$3,855 / +$13,098 | -$86,242 / +$5,141 / +$13,146 | -$36,645 / +$6,530 / +$11,155 | -$30,726 / +$6,530 / -$3,669 |
+| LO LO-CRUDE `tstop45` (none (NQ own data)) | $4,391,555 / -$106,702 / -$61,457 / -$87,781 | -$163,101 / +$5,552 / +$10,860 | -$50,127 / +$6,446 / +$10,860 | -$74,605 / +$47 / +$4,441 | -$58,085 / +$47 / +$6,602 |
+| AS AS-NR7 `st2` (ES/RTY/YM feed) | $4,272,943 / -$105,826 / -$63,845 / -$83,600 | -$281,713 / +$6,429 / +$8,472 | -$159,258 / +$11,316 / +$8,472 | -$139,462 / -$12,975 / +$16,301 | -$29,865 / -$12,975 / +$532 |
+| AS AS-NR7 `scr` (none (NQ own data)) | $4,299,878 / -$103,907 / -$64,056 / -$82,890 | -$254,778 / +$8,347 / +$8,261 | -$158,396 / +$12,026 / +$9,812 | -$145,745 / -$13,735 / +$14,071 | -$33,661 / -$13,735 / +$107 |
+| LO LO-CRUDE `xsRTY` (ES/RTY/YM feed) | $4,293,908 / -$119,773 / -$65,258 / -$101,745 | -$260,748 / -$7,518 / +$7,059 | -$231,386 / -$7,518 / +$7,059 | -$175,330 / -$12,615 / -$4,020 | -$122,322 / -$12,615 / -$13,051 |
+| NY NY-NODE `scr` (none (NQ own data)) | $4,436,153 / -$111,968 / -$65,769 / -$97,460 | -$118,503 / +$286 / +$6,547 | -$152,444 / +$286 / +$7,992 | -$111,133 / +$14,003 / +$5,732 | -$18,700 / +$18,619 / -$639 |
+| LO LO-ZB `xsRTY` (ES/RTY/YM feed) | $4,504,785 / -$105,695 / -$66,364 / -$73,222 | -$49,871 / +$6,559 / +$5,953 | +$6,347 / +$12,413 / +$17,721 | -$7,843 / +$7,055 / -$4,243 | +$7,088 / +$7,055 / -$68 |
+| AS AS-NR7 `st3` (ES/RTY/YM feed) | $4,202,680 / -$105,908 / -$67,747 / -$89,069 | -$351,976 / +$6,346 / +$4,570 | -$181,010 / +$6,346 / +$7,588 | -$138,457 / -$11,635 / +$15,456 | -$29,405 / -$11,635 / +$2,584 |
+| LO LO-ZB `x2of3` (ES/RTY/YM feed) | $4,488,039 / -$104,301 / -$68,304 / -$74,202 | -$66,617 / +$7,954 / +$4,012 | +$24,493 / +$10,288 / +$18,531 | -$4,355 / +$2,511 / -$3,503 | +$9,489 / +$2,511 / -$507 |
+| LO LO-CRUDE `scr` (none (NQ own data)) | $4,512,876 / -$109,614 / -$68,311 / -$91,586 | -$41,780 / +$2,641 / +$4,006 | -$39,617 / +$2,641 / +$14,955 | -$40,907 / -$5,370 / +$12,146 | -$14,097 / -$5,370 / +$6,602 |
+
+### R3 item 2: NY AM with VALUE XS=1.5 in (regular with the new NY AM keys, + IR sleeve as coded; from 2023-09; ES / RTY / YM feed needed for VALUE)
+| NY AM keys | sleeve | ALL 2023-09.. | EARLIER | LATER | L6M | L3M |
+|---|---|---|---|---|---|---|
+| NY AM as built | regular alone | $4,554,656 / -$112,255 / -$72,317 / -$94,227 | $2,346,887 / -$101,504 / -$70,806 / -$96,200 | $2,207,769 / -$112,255 / -$72,317 / -$94,227 | $1,693,159 / -$53,696 / -$27,660 / -$27,660 | $606,549 / -$53,696 / -$6,602 / -$6,602 |
+| NY AM as built | + IR sleeve as coded | $4,845,686 / -$111,345 / -$66,055 / -$89,465 | $2,539,604 / -$98,547 / -$66,055 / -$93,320 | $2,306,082 / -$111,345 / -$64,478 / -$89,465 | $1,740,528 / -$53,657 / -$25,311 / -$25,311 | $617,543 / -$53,657 / -$5,114 / -$5,114 |
+| NY AM new: FIB K1T30 only | regular alone | $4,627,513 / -$112,255 / -$72,317 / -$94,227 | $2,381,909 / -$97,350 / -$70,806 / -$87,604 | $2,245,604 / -$112,255 / -$72,317 / -$94,227 | $1,713,712 / -$53,696 / -$27,660 / -$27,660 | $614,426 / -$53,696 / -$6,602 / -$6,602 |
+| NY AM new: FIB K1T30 only | + IR sleeve as coded | $4,918,543 / -$111,345 / -$66,055 / -$89,465 | $2,574,626 / -$95,510 / -$66,055 / -$84,724 | $2,343,917 / -$111,345 / -$64,478 / -$89,465 | $1,761,081 / -$53,657 / -$25,311 / -$25,311 | $625,419 / -$53,657 / -$5,114 / -$5,114 |
+| NY AM new: FIB K1T30 + VALUE XS=1.5 | regular alone | $4,660,326 / -$109,576 / -$75,885 / -$88,484 | $2,351,478 / -$96,240 / -$72,319 / -$72,319 | $2,308,849 / -$109,576 / -$75,885 / -$88,484 | $1,719,333 / -$53,146 / -$27,179 / -$27,179 | $585,259 / -$53,146 / -$22,103 / -$22,103 |
+| NY AM new: FIB K1T30 + VALUE XS=1.5 | + IR sleeve as coded | $4,951,357 / -$105,602 / -$68,046 / -$83,722 | $2,544,194 / -$94,663 / -$67,569 / -$67,569 | $2,407,162 / -$105,602 / -$68,046 / -$83,722 | $1,766,701 / -$53,107 / -$24,831 / -$24,831 | $596,253 / -$53,107 / -$20,615 / -$20,615 |
+| NY AM new: FIB K1T30 + VALUE + NODE + OFI (SBK) | regular alone | $4,663,344 / -$110,377 / -$75,885 / -$88,484 | $2,350,771 / -$96,930 / -$70,954 / -$79,398 | $2,312,573 / -$110,377 / -$75,885 / -$88,484 | $1,717,810 / -$53,146 / -$27,179 / -$27,179 | $583,166 / -$53,146 / -$20,433 / -$20,433 |
+| NY AM new: FIB K1T30 + VALUE + NODE + OFI (SBK) | + IR sleeve as coded | $4,954,374 / -$105,602 / -$68,046 / -$83,722 | $2,543,488 / -$95,353 / -$66,203 / -$74,411 | $2,410,887 / -$105,602 / -$68,046 / -$83,722 | $1,765,178 / -$53,107 / -$24,831 / -$24,831 | $594,159 / -$53,107 / -$18,945 / -$18,945 |
+
+Five worst weeks, all-day regular with NY AM FIB K1T30 + VALUE: 2026-01-19..2026-01-25 -$75,885; 2025-05-12..2025-05-18 -$72,319; 2025-10-27..2025-11-02 -$51,522; 2026-03-16..2026-03-22 -$44,879; 2024-09-16..2024-09-22 -$44,771
+Five worst weeks with the sleeve added: 2026-01-19 -$68,046; 2025-05-12 -$67,569; 2025-10-27 -$48,274; 2024-09-16 -$45,447; 2026-03-16 -$42,851
+**ANSWER: with FIB K1T30 + VALUE the all-day regular is BETTER on max DD (-$109,576 vs -$112,255) and weekly DD (-$88,484 vs -$94,227) and +$105,670 income, but its all-day WORST WEEK is DEEPER, -$75,885 vs -$72,317 (-$3,568): the 19-25 Jan 2026 week loses the NY AM +$4,061 (it becomes +$493) and May 2025 moves to -$72,319 (NY AM -$1.5k deeper); in L3M the all-day worst week goes from -$6,602 to -$22,103 (NY AM worst week there was -$44,883 -> -$42,577 as a book, but the other sessions no longer offset it). With the sleeve as coded the joint improves on every number: $4,951,357 / -$105,602 / -$68,046 / -$83,722 (sleeve with the build NY AM: $4,845,686 / -$111,345 / -$66,055 / -$89,465): max DD +$5.7k and weekly DD +$5.7k better than with the build's NY AM, income +$105.7k, but worst week $2.0k DEEPER (-$68,046 vs -$66,055).** So the VALUE key is a max-DD / income gain and a small worst-week cost at the all-day level; London CRUDE decides the all-day worst week. Adding NODE + OFI (SBK) changes nothing at the all-day worst week (-$75,885) and gives DD -$110,377 (worse than VALUE alone, -$109,576).
+
+### R3 item 3: one-key-at-a-time worst-week test, NY PM and Asia regular books (session worst week is the test; keys must keep >= 90% of the session income)
+
+#### NY PM regular (build) alone, from 2023-09: ALL $829,494 / -$59,225 / -$32,738 / -$46,644 ; EARLIER $550,985 / -$55,175 / -$32,738 / -$39,685 ; LATER $278,509 / -$59,225 / -$30,562 / -$46,644 ; L6M $195,869 / -$51,740 / -$13,717 / -$46,644 ; L3M $145,814 / -$10,961 / -$3,204 / -$3,204
+
+Single keys that LOWER the session worst week (ALL) and keep >= 90% of session income (change vs session regular: income % / income $ / max DD / worst week / weekly DD; then LATER, L6M, L3M worst-week change). Feed = other-market data the key needs live.
+
+| key | feed | ALL: income % / $ / DD / worst week / weekly DD | LATER ww / DD | L6M ww / DD | L3M ww / DD | EARLIER ww / DD |
+|---|---|---|---|---|---|---|
+| NP-YM `xspers` | ES/RTY/YM feed | -2.5% / -$20,959 / +$4,175 / +$2,176 / $0 | $0 / +$4,175 | $0 / -$3,310 | +$1,055 / +$1,055 | +$2,505 / +$3,250 |
+| NP-YM `xs20` | ES/RTY/YM feed | +2.1% / +$17,404 / +$4,665 / +$1,585 / $0 | $0 / +$4,720 | $0 / $0 | $0 / $0 | +$1,585 / +$615 |
+| NP-YM `xsanyfix` | ES/RTY/YM feed | -6.3% / -$52,331 / +$2,355 / +$1,105 / $0 | $0 / +$5,626 | $0 / -$1,859 | +$1,210 / +$1,210 | +$1,105 / -$1,695 |
+| NP-ZN `xsanyfix` | ES/RTY/YM feed | -9.9% / -$82,220 / -$6,171 / +$658 / -$4,240 | +$5,076 / -$6,171 | -$1,758 / +$90 | $0 / $0 | +$658 / +$5,866 |
+| NP-ZN `xsnq` | none (NQ own data) | -9.0% / -$74,313 / -$6,606 / +$613 / -$4,436 | +$5,022 / -$6,606 | -$1,288 / -$1,140 | $0 / $0 | +$613 / +$4,751 |
+| NP-ZN `xspers` | ES/RTY/YM feed | -5.2% / -$43,295 / +$1,549 / +$173 / -$4,354 | $0 / +$1,549 | -$1,052 / -$3,469 | $0 / $0 | +$173 / +$2,292 |
+
+(23 of 38 single keys on NY PM lower the session worst week; 6 of those keep >=90% income as listed.)
+
+#### Asia regular (build) alone, from 2023-10: ALL $1,069,786 / -$51,104 / -$36,512 / -$48,623 ; EARLIER $399,711 / -$51,104 / -$36,512 / -$48,623 ; LATER $670,075 / -$41,332 / -$33,461 / -$33,524 ; L6M $442,923 / -$31,290 / -$14,177 / -$28,844 ; L3M $78,826 / -$31,290 / -$14,177 / -$28,844
+
+Single keys that LOWER the session worst week (ALL) and keep >= 90% of session income (change vs session regular: income % / income $ / max DD / worst week / weekly DD; then LATER, L6M, L3M worst-week change). Feed = other-market data the key needs live.
+
+| key | feed | ALL: income % / $ / DD / worst week / weekly DD | LATER ww / DD | L6M ww / DD | L3M ww / DD | EARLIER ww / DD |
+|---|---|---|---|---|---|---|
+| AS-NR7 `xsES` | ES/RTY/YM feed | -7.8% / -$83,977 / -$21,556 / +$5,767 / -$15,655 | +$7,095 / +$6,160 | +$2,818 / +$3,338 | +$2,818 / +$3,338 | +$5,767 / -$21,556 |
+| AS-VWAPBRK `xsfx` | ES+6J+6E feed | -5.3% / -$56,868 / +$4,980 / +$5,356 / +$11,242 | +$2,305 / -$1,560 | +$768 / +$1,965 | +$768 / +$1,965 | +$7,051 / +$4,980 |
+| AS-NR7 `x2of3` | ES/RTY/YM feed | -6.0% / -$64,385 / -$18,974 / +$3,762 / -$17,691 | +$3,390 / +$3,390 | +$2,680 / +$3,338 | +$2,680 / +$3,338 | +$3,762 / -$18,974 |
+| AS-VWAPBRK `xspers` | ES/RTY/YM feed | -4.0% / -$42,761 / +$610 / +$3,405 / +$2,391 | +$890 / -$8,645 | $0 / $0 | $0 / $0 | +$3,405 / +$610 |
+| AS-NR7 `cut15` | none (NQ own data) | -3.4% / -$36,506 / -$10,461 / +$3,239 / -$7,615 | +$525 / +$3,085 | +$1,070 / +$3,110 | +$1,070 / +$3,110 | +$3,239 / -$10,461 |
+| AS-NR7 `stk30` | none (NQ own data) | -3.7% / -$39,535 / -$8,659 / +$3,051 / -$4,591 | $0 / -$6,903 | -$1,634 / -$14,048 | -$1,634 / -$14,048 | +$3,990 / -$8,659 |
+| AS-RSI `spd` | none (NQ own data) | -7.7% / -$82,903 / -$5,191 / +$2,828 / -$1,290 | +$1,333 / +$1,363 | -$2,789 / -$3,053 | -$2,789 / -$3,053 | +$2,828 / -$5,191 |
+| AS-VWAPBRK `xs20` | ES/RTY/YM feed | -0.9% / -$9,750 / +$1,950 / +$2,195 / +$2,285 | $0 / -$4,800 | $0 / $0 | $0 / $0 | +$2,195 / +$1,950 |
+| AS-RSI `scr` | none (NQ own data) | -5.2% / -$55,601 / -$4,153 / +$2,029 / -$3,240 | -$1,022 / -$967 | -$739 / -$363 | -$739 / -$363 | +$2,370 / -$4,153 |
+| AS-RSI `st2` | ES/RTY/YM feed | -8.3% / -$89,319 / -$3,858 / +$2,029 / -$2,945 | -$1,022 / -$517 | -$3,044 / -$967 | -$3,044 / -$967 | +$2,568 / -$3,858 |
+| AS-VWAPBRK `xs15` | ES/RTY/YM feed | -9.3% / -$99,699 / +$1,031 / +$1,813 / +$890 | +$605 / -$8,740 | +$1,135 / +$1,135 | +$1,135 / +$1,135 | +$1,813 / +$2,548 |
+| AS-VWAPBRK `xsanyfix` | ES/RTY/YM feed | -9.5% / -$101,104 / -$9,044 / +$1,813 / -$5,228 | +$605 / -$18,815 | $0 / $0 | $0 / +$0 | +$1,813 / +$2,508 |
+| AS-VWAPBRK `xsnq` | none (NQ own data) | -9.4% / -$100,414 / +$1,031 / +$1,813 / +$890 | +$605 / -$8,740 | +$1,135 / +$1,135 | +$1,135 / +$1,135 | +$1,813 / +$2,548 |
+| AS-RSI `stk30` | none (NQ own data) | -4.9% / -$52,622 / +$93 / +$930 / +$1,028 | +$2,775 / +$2,515 | $0 / -$1,288 | $0 / -$1,288 | +$930 / +$93 |
+
+(25 of 60 single keys on Asia lower the session worst week; 18 of those keep >=90% income as listed.)
+
+**ANSWER: no single key lowers the NY PM or Asia worst week by more than $5.8k, and none of them touches the all-day worst week (set by London in 2 of the 5 worst weeks and NY AM in 2). NY PM (session worst week -$32,738): best are NP-YM `xs20` (the live XS=2.0 key: +$1,585 worst week, +$4,665 DD, income +2.1%), NP-YM `xspers` (+$2,176 / +$4,175, income -2.5%); NP-ZN needs a feed-free key only at `xsnq` (NQ own data: +$613, DD -$6,606 deeper, income -9.0%): nothing worth a rule. Asia (session worst week -$36,512): AS-NR7 `xsES` +$5,767 worst week but DD -$21,556 deeper and income -7.8%; AS-VWAPBRK `xsfx` (ES + 6J + 6E feed) +$5,356 worst week, DD +$4,980, weekly DD +$11,242, income -5.3% (the best on drawdown); AS-VWAPBRK `xspers` +$3,405 / DD +$610 / income -4.0%; feed-free: AS-NR7 `cut15` +$3,239 worst week, DD -$10,461 deeper, income -3.4%; AS-NR7 `stk30` +$3,051 / -$8,659; AS-RSI `stk30` +$930 / +$93, income -4.9% (the only feed-free Asia key that is not deeper on DD). Feeds: every `xs*` code except `xsnq` needs the live ES / RTY / YM feed (`xsfx`: ES + 6J + 6E); scr, scr2, spd, stk30, tstop*, cut15 use NQ's own data only.**

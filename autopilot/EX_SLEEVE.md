@@ -136,3 +136,77 @@ Reading: **the lever for the joint worst week is F006 (the 3-min ATR stop, x4 / 
 - Stop-entry (b) is a model of the fill, see 1b sensitivity; it has not been checked against a live order. The reference price = the engine's book mid at the event second (tape-based references of the swing distance are on the back-adjusted scale; only distances are used).
 - Slippage per trade in item 2 is measured against the same engine at 2 lots (the engine's own book walk); it does not include queue effects on stops or latency spikes.
 - Not run: item 1 with the 3 variants for AS02 / NP01 / Y03 stop-entry (only NY09 is a stop-entry in the live build); item 5 cuts under the stop-entry; the parked box-1 backlog stays parked. Item 3 (joint with the regular set), 4 (Y03 bar size) and 6-7 are other agents' items.
+
+---
+# ROUND 2 (30 Nov, ~09:40Z; same basis: exact engine, causal, 2 lots, in-sample, E = 2023-04..2025-09, L = 2025-10..2026-10; ~4,900 more exact rows, all done; scripts code/ex_sleeve/round2.py, ex_build*.py)
+Stop-entry = rows (c) = reference-anchored stop + resting stop-entry 1 pt beyond the event-second mid. Fill model: first print through the trigger + slip pt adverse, no latency; "wait" = cancel after N s.
+
+## R1. NY09 stop-entry sensitivity: ALL net (E / L) and weekly DD, wait 60 s unless stated (market-order base for comparison: swing300 $74.5k / DD -7.3k; fixed 150 $62.2k / -9.8k; 4/150 Z10 $35.0k / -9.2k)
+| fill slip (pt) | swing300 | fixed 150 | 4/150 (Z10) | 4/150 + 3-min ATR x4.5 |
+|---|---|---|---|---|
+| 0 | 83,208 (47.6k / 35.6k) DD -8.8k | 78,983 (45.3k / 33.6k) -5.7k | 62,729 (36.1k / 26.6k) -5.8k | 62,839 -4.9k |
+| 0.5 | 77,185 (45.0k / 32.1k) -8.9k | 73,000 (42.8k / 30.2k) -6.2k | 55,276 (28.6k / 26.6k) -6.3k | 55,326 -5.4k |
+| 1.0 | 69,844 (38.3k / 31.5k) -9.0k | 64,604 (35.0k / 29.6k) -9.2k | 49,541 (29.1k / 20.4k) -6.5k | 46,111 -8.4k (L stop) |
+| 1.5 | 62,809 (35.9k / 26.9k) -9.0k | 56,284 (32.7k / 23.6k) -9.2k | 41,838 (21.6k / 20.2k) -7.9k | 34,718 -8.6k |
+| 2.0 | 56,886 (33.8k / 23.1k) -9.2k | 47,991 (30.6k / 17.4k) -9.3k | 31,623 (11.4k / 20.2k) -8.2k | 24,473 -10.3k |
+Wait window (slip 0.5): swing 30 s $77.2k / 60 s $77.2k / 90 s $78.1k; fixed $73.0k / 73.0k / 73.9k; Z10 $53.2k / 55.3k / 55.9k; longer waits add $0.9-2.7k and 90 s lowers the fixed DD to -6.0k. At slip 0 the 30 / 60 / 90 s nets are $83.0k / 83.2k / 84.2k (swing). Trades 575-604: the window changes which signals fill, not much else.
+Break-even against the plain market order (ALL net, wait 60): swing300 about 0.7 pt of slip, fixed 150 about 1.2 pt, 4/150 about 1.9 pt. Worst week barely moves with slip (swing -5.8k to -5.9k, fixed -5.7k to -5.8k); weekly DD for fixed 150 is -5.7k at 0 pt, -6.2k at 0.5, then about -9.2k from 1.0 pt (a later-half stop appears). **Reading for the live fill: if the stop trigger fills within 0.5 pt of the printed trigger price, fixed 150 with the stop-entry is the drawdown-first book ($73.0k, DD -6.2k) and it beats the structure stop; at 1.0 pt both stops give about -9k DD and $65-70k, and the stop-entry stops paying against a plain market order from about 1.2 pt (fixed) / 0.7 pt (swing).** The 4/150 books are less robust (they lose the edge by 1.9 pt) but at 0-0.5 pt they have the lowest worst week (-5.8k, ATR variant -4.5k) and zero DD in the later half.
+
+## R2. Item-5 cuts under the live variant (c) on NY09 swing300 (base (c) $77,185 / DD -8,883 / worst week -5,827 / worst day -6,302; E $45.0k, L $32.1k)
+| rule | A | worst week / worst day | E / L | Stop exits |
+|---|---|---|---|---|
+| cut 15 min / 75 pt | +73,940 / -8,883 | -5,827 / -6,302 | 41.8k / 32.1k | 8 |
+| cut 15 / 100 | identical to base | | | 8 |
+| cut 15 / 50 | +67,597 / -8,193 | -4,309 / -3,982 | 39.7k / 27.9k (L worst week -3,837 vs -2,960) | 6 |
+| cut 10 / 75 | +69,185 / -12,183 | -9,127 / -6,302 | 37.0k / 32.1k | 8 |
+| time-step 15 / 10% | +72,725 / -7,543 | -7,022 / -8,447 | 44.9k / 27.8k | 13 |
+Verdict: still nothing worth adding. The only rule that lowers the worst week (15 / 50: -4.3k vs -5.8k, worst day -4.0k vs -6.3k) costs $9.6k net (-12%), loses $4.2k in the LATER half and makes the later worst week worse; the 10 min cut re-opens a -$9.1k week. (Identity: a 9,999-pt cut reproduces the (c) trades; module code/ex_sleeve/dx_algo_irx.py.)
+
+## R3. F006 later-half stop exits (18 Stop exits in 197 later trades; alone, 2 lots unless stated; A net / DD / worst week / worst day | E net | L net)
+| variant | A | E | L |
+|---|---|---|---|
+| base 25/120 | +87,382 / -13,482 / -10,327 / -13,319 | +59,271 (ww -7.2k) | +28,110 (ww -10.3k, 18 st) |
+| base + day cap | +91,027 / -14,376 / -8,137 / -4,807 | +59,271 | +31,755 (15 st) |
+| base, 1 lot (half size) | +44,168 / -6,741 / -5,188 / -6,685 | +30,036 | +14,133 |
+| base 1 lot + cap | +45,562 / -6,672 / -4,001 / -4,294 | +30,036 | +15,526 |
+| 3-min ATR x4 | +74,177 / -15,935 / -9,521 / -8,252 | +47,715 | +26,463 (47 st) |
+| 3-min ATR x5 | +98,049 / -10,498 / -9,027 / -12,019 | +53,723 (ww -5.7k) | +44,325 (28 st) |
+| ATR x5 + cap | +106,249 / -9,965 / -5,687 / -4,622 | +57,146 (ww -4.9k) | +49,104 (25 st) |
+| ATR x5, 1 lot + cap | +51,696 / -5,219 / -2,834 / -3,689 | +27,119 | +24,576 |
+| ATR x4, 1 lot | +37,506 / -7,928 / -4,746 / -4,121 | +24,160 | +13,346 |
+| ATR x5 + cut 30 min / 50 pt | +97,953 / -9,898 / -7,327 / -10,319 | +41,067 (ww -4.7k) | +56,886 (ww -7.3k, 15 st) |
+| ATR x5 + cut 15/50 | +93,025 / -9,725 / -9,027 | +48,636 | +44,389 |
+| ATR x5 + cut 30/25 | +81,521 / -9,925 / -6,606 / -6,712 | +31,791 | +49,730 |
+| ATR x4.5 + cut 30/50 | +93,102 / -11,628 / -6,606 / -6,352 | +40,010 | +53,092 |
+| ATR x5 / x4 + time-step 15/10 | +63,762 / -13,055 ; +55,266 / -15,404 | | |
+| structure 5-min N5 buf 0.5 | +86,804 / -11,182 / -9,137 / -12,130 | +51,253 | +35,551 (31 st) |
+| structure N8 buf 0.5 | +112,618 / -9,587 / -9,137 / -12,130 | +55,038 | +57,580 |
+| structure N5 + cut 30/50 | +90,657 / -9,137 / -9,137 / -12,130 | +45,808 | +44,849 |
+| cut 30/50 only (fixed stop) | +99,014 / -9,763 / -8,472 / -11,464 | +53,679 | +45,335 |
+| cut 30/25 only | +85,192 / -11,309 / -6,974 / -7,372 | +37,615 | +47,577 (6 st) |
+| time-step 15/10 or 15/25 only | +53,486 / -32,139 ; +26,407 / -33,150 | | |
+**Joint with the item-1 sleeve (F006 swapped; with day cap; A net / DD / worst week / worst day; E ww / L ww):** base +327,450 / -9,666 / -7,581 / -8,529 (-6.2k / -7.6k); base 1 lot +282,439 / -6,745 / -4,530 / -6,123 (-4.5k / -4.3k); ATR x5 +342,672 / -5,838 / -5,811 / -8,344 (-5.8k / -3.7k); ATR x5 1 lot +289,903 / -6,658 / -4,930 / -6,033 (-4.9k / -3.7k); ATR x5 + cut 30/50 +334,161 / -9,013 / -5,811 / -7,874; cut 30/50 only +335,110 / -8,533 / -6,161 / -7,874.
+**Reading:** the later-half stop cluster is a fixed-120 stop problem; the 3-min ATR stop at x5 turns it into 28 stops and +$44k later (alone), the day cap removes the -$13.3k worst day, and together they give the best joint on every drawdown number ($342.7k, DD -5.8k, worst week -5.8k, later worst week -3.7k) at 2 lots, in-sample from a seven-multiplier family (x4 does not do this alone: DD -15.9k). Half size cuts the joint worst week to -4.5k but costs $45k. Structure stops, time-steps and 15 min cuts do not fix it; the 30 min / 50 pt cut adds later net but worsens the earlier half.
+
+## R4. F005 plateau test (bare 12/150, ALL net / DD; E, L): vol_N x Supertrend multiplier (ATR 10)
+| N | x3.0 | x3.5 | x4.0 (F005) | x4.5 | x5.0 |
+|---|---|---|---|---|---|
+| 900 | +23.9k / -45.3k | +26.2k / -44.2k | +16.5k / -48.2k | +36.1k / -31.7k | +13.1k / -20.1k |
+| 1000 | +11.7k / -38.9k | -18.7k / -54.9k | +9.5k / -35.0k | +15.3k / -35.6k | -34.1k / -72.6k |
+| 1050 | +26.4k / -24.6k | +33.7k / -20.8k | +53.1k / -23.4k | +34.9k / -28.0k | +7.6k / -22.2k |
+| 1100 | +91.0k / -14.8k (L +64.9k) | +60.9k / -18.3k | +81.3k / -23.2k (L +24.7k) | -10.4k / -46.2k | +38.0k / -12.3k |
+| 1150 | +51.8k / -22.9k | +34.7k / -24.7k | +7.9k / -49.6k | -3.7k / -40.2k | -3.6k / -17.6k |
+| 1200 | +12.6k / -50.6k | +30.5k / -26.4k | +49.7k / -24.5k | -13.1k / -42.7k | +11.0k / -29.0k |
+| 1300 | +5.1k / -41.8k | +5.9k / -38.1k | +13.5k / -26.6k | +30.0k / -14.9k | +50.5k / -15.1k |
+**No bar-size-robust F005 exists in this grid:** only N = 1100 is positive for 4 of 5 multipliers and only with weekly DD -12k to -23k and a later half that swings from -27k to +65k; every other N has a neighbour with a negative or near-zero net, and the cells with the best DD (1100 x3.0 / x5.0, 900 x5.0) are isolated. Treat F005 as a one-cell result; the cut test is not extended (LEAD: do not build F005 on this evidence).
+
+## R5. AS02 / NP01 lots 2 / 3 / 4 and hypothetical stop-entry (A net / DD / worst week / worst day; E, L)
+| book | lots | A | net per lot | E / L |
+|---|---|---|---|---|
+| AS02 | 2 | +38,745 / -5,542 / -5,254 / -5,730 | 19,372 | +23.0k / +15.7k |
+| AS02 | 3 | +44,143 / -8,374 / -7,884 / -8,607 | 14,714 | +30.7k / +13.5k |
+| AS02 | 4 | +57,590 / -11,200 / -10,519 / -11,474 | 14,398 | +39.9k / +17.6k |
+| NP01 | 2 | +31,576 / -2,827 / -2,827 / -2,827 | 15,788 | +23.0k / +8.6k |
+| NP01 | 3 | +47,450 / -4,244 / -4,244 / -4,244 | 15,817 | +34.5k / +12.9k |
+| NP01 | 4 | +63,258 / -5,660 / -5,660 / -5,660 | 15,815 | +46.0k / +17.2k |
+AS02 loses 24% of its per-lot net already at 3 lots (and the LATER half is lower at 3 lots, $13.5k, than at 2, $15.7k); NP01 scales cleanly to 4 (and to 6). **HYPOTHETICAL stop-entry (not the live build; same fill model, 1 pt, 60 s, slip 0.5): AS02 +$0.8k (market $38.7k; 107 of 432 trades never fill) and NP01 +$7.0k (market $31.6k): the stop-entry destroys both, they are mean-reversion-like entries that need the immediate fill; Y03 +$69.2k / DD -9.0k (market $55.0k / -8.1k; seref +$70.1k / -8.0k, 458 trades): a possible gain, not drawdown-better, label HYPOTHETICAL and untested against a live fill.**
