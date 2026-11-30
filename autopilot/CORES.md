@@ -1,5 +1,3 @@
-2026-11-30 07:55Z | WARNING server2 below 85% busy for 13 readings in a row with jobs pending
-2026-11-30 07:55Z | AUTO-FILL step run: dispatcher alive pid 1549027/1549028
 2026-11-30 08:00Z | box1: busy 100%, load1 73.62, workers 15, MemAvail 50 GB | server2: busy 78%, load1 56.75, workers 0, MemAvail 643 GB | pending box1-eligible 479949 / server2-eligible 153 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 53.75, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1027 GB | serverB: busy 69%, load1 88.36, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 968 GB | serverC: busy 79%, load1 125.12, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1360 GB | serverD: busy 78%, load1 71.33, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1424 GB
 2026-11-30 08:00Z | WARNING serverA below 85% busy for 14 readings in a row with jobs pending
 2026-11-30 08:00Z | WARNING serverB below 85% busy for 14 readings in a row with jobs pending
@@ -299,3 +297,4 @@
 2026-11-30 15:10Z | WARNING server2 below 85% busy for 15 readings in a row with jobs pending
 2026-11-30 15:10Z | AUTO-FILL step run: dispatcher alive pid 150564/150565
 2026-11-30 15:10Z | HOST SLOT_HEAL PRODUCING NOTHING (15:08Z W-GRIDOPS SELF-HEAL: serverD engine slots None of None (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 43901, supervisor restarts it (once per 30 min per )
+2026-11-30 15:15Z | box1: busy 100%, load1 93.06, workers 12, MemAvail 52 GB | server2: busy 100%, load1 100.93, workers 44, MemAvail 844 GB | pending box1-eligible 477424 / server2-eligible 1301 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 164.91, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 888 GB | serverB: busy 100%, load1 179.96, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 844 GB | serverC: busy 100%, load1 201.18, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 1024 GB | serverD: busy 100%, load1 215.43, workers 1 (grid) + 150 (engine), 64 threads, MemAvail 1193 GB
