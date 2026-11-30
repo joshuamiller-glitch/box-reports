@@ -974,3 +974,18 @@
 | model | Bayesian structural / state-space (Kalman) forecasts | hand-written | - | no | walk-forward score as filter / sizer / trigger | 2026-11-30 | RUN-NOW | KALMAN_TREND built |
 | model | Bayesian linear / ridge with posterior | sklearn BayesianRidge | - | no | walk-forward score as filter / sizer / trigger | 2026-11-30 | RUN-NOW |  |
 | model | Symbolic regression / learned rule search (LRS) | hand-written (th LRS) | - | no | walk-forward score as filter / sizer / trigger | 2026-11-30 | RUN-NOW | already run on ZL-1 / instr2 |
+
+## Roles, forms, thresholds
+- Roles per bar row: own; slower companion row 3-5x (time row nearest 4x the row median bar duration); slower 10-20x (nearest 15x); faster (nearest 0.33x, only if the row bar is >= 8 s); ES, RTY, CL, GC, ZN measures computed on that instrument cut on the SAME bar boundaries as the book row (YM not held); cross-instrument pair measures (ratio z, cointegration residual z, lead-lag catch-up, relative strength) vs each of the five.
+- Companion alignment: for each book bar, the last companion bar whose known_ts <= the book bar known_ts (completed bars only).
+- Thresholds: quantile levels (10/90, 20/80, 30/70) of the measure computed from the prior 40,000 bars before each 2,000-bar block (never the block itself); centre = natural centre (0, 50, 0.5) or the prior median.
+- Column pruning at materialisation: drop columns active < 0.05% of bars, constant-true columns and exact duplicates (md5), all recorded in REGISTRY_*.csv with their status; nothing is silently removed.
+
+## Validation
+- Hand computation (cat_validate.py: independent plain-python loops on real RV bars): SMA20, EMA20, RSI14, MACD line+hist, ATR14, Bollinger %B, Stochastic %K, Williams %R, CCI20, MFI14, OBV slope, Heikin-Ashi colour, Supertrend direction: all match (max abs diff <= 1e-9); engulfing toy sequence check passes. ALL_PASS.
+- No look-ahead, per measure on 3 cuts (40/60/80% of 69,163 rv_12_8 bars, June 2026): 245 measures / 12943 item-form columns compared, 0 mismatching (cat_test.py; a measure with any mismatching column is excluded). End-to-end prefix test of the builder (own row + companion + instrument roles): cat_prefix_e2e.py: 1,215 columns, 0 mismatching.
+- Standard-definition caveats: Hilbert-transform functions (HT_*, MAMA), Candlestick patterns, SAREXT/MACDEXT/MACDFIX/MAVP variants are written from the textbook definitions with TA-Lib-style relative thresholds, not bit-identical to the C library; JMA is proprietary (double-EMA stand-in labelled jma_like); pandas-ta DPO uses a centred shift (look-ahead): the causal lagged form is built.
+
+## Files
+- Code: code/hf/cat/ (cat_reg, cat_ind1..4, cat_candles, cat_stat, cat_l2, cat_forms, cat_build, cat_features, cat_names, cat_models, cat_catalogue, cat_validate, cat_test, cat_prefix_e2e). Measure table: code/hf/cat/CAT_MEASURES.csv.
+- States (servers C and D): /mnt/l2/l2vast/_hf/states/<row>/<role>__<family>.npy uint8 [kept bars, columns] (bit0 LONG passes, bit1 SHORT passes), sel_idx.npy (indices into the chronological order of gjob.load_bars(row) of the kept Asia bars), REGISTRY_<role>__<family>.csv (col, name = role|item|param|output|form, status, activation rates). Feature matrix for models: FEATS_<role>.npy / .csv from cat_features.py.
