@@ -105,17 +105,17 @@
 - deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 178 (-$1,570 vs base), recovered by re-entry 19 (-$10,558), lost 175 (-$556,016)
 - re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 135 trades net -$10,360; longest same-side losing run (book, one day): set 3 vs base 2
 
-## IR_xs15 (35 months, matched entries 1724 of 1790 base)
+## IR_xs15 (36 months, matched entries 1753 of 1821 base)
 | window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
 |---|---|---|---|---|---|
 | L3M | -$20,780 / -$49,043 / -$18,571 / -$15,647 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.23 / 42% / -$2,091 vs 3.11 / 49% / -$2,482 | $69,055 / -$27,897 / -$11,497 / -$15,848 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
 | L6M | $191,116 / -$49,043 / -$18,571 / -$15,647 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.66 / 50% / -$2,146 vs 3.56 / 55% / -$2,510 | $427,305 / -$27,897 / -$11,497 / -$15,848 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
 | 2026 | $193,999 / -$49,043 / -$18,571 / -$15,647 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.48 / 50% / -$2,136 vs 3.38 / 53% / -$2,455 | $587,331 / -$37,422 / -$30,071 / -$15,848 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
-| ALL | $334,101 / -$49,043 / -$21,136 / -$15,647 / -$5,009 | $403,155 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.60 / 47% / -$1,738 vs 2.37 / 53% / -$2,157 | $997,681 / -$69,207 / -$31,751 / -$17,201 | $1,065,612 / -$50,104 / -$36,512 / -$17,616 |
-| EARLIER | $122,964 / -$47,405 / -$21,136 / -$8,653 / -$5,009 | $179,954 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.19 / 46% / -$1,509 vs 1.92 / 55% / -$1,945 | $338,279 / -$69,207 / -$31,751 / -$17,201 | $394,147 / -$50,104 / -$36,512 / -$17,616 |
+| ALL | $337,697 / -$49,043 / -$21,136 / -$15,647 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.56 / 47% / -$1,724 vs 2.34 / 53% / -$2,142 | $1,009,300 / -$69,207 / -$31,751 / -$17,201 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $126,560 / -$47,405 / -$21,136 / -$8,653 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.16 / 46% / -$1,492 vs 1.90 / 54% / -$1,924 | $349,899 / -$69,207 / -$31,751 / -$17,201 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
 | LATER | $211,137 / -$49,043 / -$18,571 / -$15,647 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.36 / 48% / -$2,029 vs 3.23 / 52% / -$2,384 | $659,401 / -$37,422 / -$30,071 / -$16,190 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
-- loss-side: exits 307; full stops of base 648, avoided 174 ($190,530); false exits that would have reached breakeven or better 94 (-$230,100), reached the target 12 (-$69,765); net on cut trades -$38,955 total, -$127 per cut trade
-- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 369; kept (never cut) 286 ($0 vs base), recovered by re-entry 8 (-$3,590), lost 75 (-$204,052)
+- loss-side: exits 313; full stops of base 654, avoided 178 ($195,215); false exits that would have reached breakeven or better 95 (-$230,950), reached the target 12 (-$69,765); net on cut trades -$35,270 total, -$113 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 287 ($0 vs base), recovered by re-entry 8 (-$3,590), lost 77 (-$208,272)
 - re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 36 trades net $16,839; longest same-side losing run (book, one day): set 3 vs base 2
 
 ## IR_xs15_g2 (36 months, matched entries 1613 of 1821 base)
@@ -157,6 +157,84 @@
 - deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 335 (-$6,380 vs base), recovered by re-entry 2 (-$2,439), lost 35 (-$97,608)
 - re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 12 trades net $20,662; longest same-side losing run (book, one day): set 3 vs base 2
 
+## L_fr3b5__nx1 (36 months, matched entries 1623 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$41,614 / -$68,030 / -$15,797 / -$12,523 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.92 / 34% / -$1,493 vs 3.11 / 49% / -$2,482 | $49,971 / -$42,161 / -$15,404 / -$17,370 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $81,241 / -$76,676 / -$17,223 / -$18,208 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.26 / 41% / -$1,647 vs 3.56 / 55% / -$2,510 | $320,429 / -$42,161 / -$15,404 / -$17,370 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $58,940 / -$76,676 / -$17,943 / -$18,208 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.07 / 40% / -$1,541 vs 3.38 / 53% / -$2,455 | $458,147 / -$51,227 / -$36,655 / -$17,370 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $138,421 / -$76,676 / -$19,732 / -$18,208 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.19 / 36% / -$1,176 vs 2.34 / 53% / -$2,142 | $812,112 / -$69,977 / -$44,872 / -$17,370 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $54,695 / -$65,452 / -$19,732 / -$8,690 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.79 / 35% / -$973 vs 1.90 / 54% / -$1,924 | $275,485 / -$69,977 / -$44,872 / -$16,717 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $83,726 / -$76,676 / -$17,943 / -$18,208 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.98 / 39% / -$1,476 vs 3.23 / 52% / -$2,384 | $536,627 / -$51,227 / -$36,655 / -$17,370 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 850; full stops of base 654, avoided 476 ($537,823); false exits that would have reached breakeven or better 264 (-$807,783), reached the target 52 (-$347,649); net on cut trades -$257,262 total, -$303 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 143 (-$3,155 vs base), recovered by re-entry 35 (-$56,888), lost 194 (-$579,020)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 101 trades net -$6,649; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_fr3b5__rc30 (36 months, matched entries 1565 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$20,615 / -$59,582 / -$15,189 / -$12,060 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.71 / 32% / -$1,335 vs 3.11 / 49% / -$2,482 | $67,595 / -$43,338 / -$16,795 / -$16,950 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $112,896 / -$62,461 / -$15,378 / -$12,060 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.85 / 39% / -$1,514 vs 3.56 / 55% / -$2,510 | $323,298 / -$43,338 / -$16,795 / -$16,950 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $110,496 / -$62,461 / -$17,085 / -$12,791 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.55 / 39% / -$1,449 vs 3.38 / 53% / -$2,455 | $451,477 / -$58,874 / -$26,147 / -$18,138 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $185,312 / -$80,859 / -$25,152 / -$14,261 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.95 / 36% / -$1,174 vs 2.34 / 53% / -$2,142 | $808,619 / -$58,988 / -$40,127 / -$18,977 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $52,198 / -$80,859 / -$25,152 / -$14,261 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.28 / 35% / -$993 vs 1.90 / 54% / -$1,924 | $289,505 / -$58,988 / -$40,127 / -$18,737 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $133,114 / -$62,461 / -$17,085 / -$12,791 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.26 / 38% / -$1,409 vs 3.23 / 52% / -$2,384 | $519,114 / -$58,874 / -$26,147 / -$18,977 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 810; full stops of base 654, avoided 443 ($511,596); false exits that would have reached breakeven or better 262 (-$793,628), reached the target 51 (-$344,142); net on cut trades -$273,209 total, -$337 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 140 ($4,400 vs base), recovered by re-entry 96 (-$140,040), lost 136 (-$306,122)
+- re-entries: hook 420 trades, net $80,934 (fees $5,653 included), win rate 39%; native next-signal entries within 60 min after a cut, same side: 472 trades net $31,878; longest same-side losing run (book, one day): set 6 vs base 2
+
+## L_ha300n3__nx1 (36 months, matched entries 1630 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$45,116 / -$68,784 / -$21,339 / -$13,968 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.94 / 34% / -$1,528 vs 3.11 / 49% / -$2,482 | $45,534 / -$39,016 / -$14,266 / -$17,588 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $128,071 / -$68,784 / -$21,339 / -$13,968 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.29 / 42% / -$1,616 vs 3.56 / 55% / -$2,510 | $366,324 / -$39,016 / -$14,266 / -$17,588 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $128,081 / -$68,784 / -$21,339 / -$13,968 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.17 / 39% / -$1,450 vs 3.38 / 53% / -$2,455 | $521,537 / -$58,350 / -$34,085 / -$17,588 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $210,853 / -$75,837 / -$21,339 / -$13,968 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.37 / 35% / -$1,059 vs 2.34 / 53% / -$2,142 | $884,167 / -$93,956 / -$36,071 / -$17,588 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $59,126 / -$75,837 / -$13,852 / -$11,067 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.03 / 32% / -$859 vs 1.90 / 54% / -$1,924 | $285,291 / -$93,956 / -$36,071 / -$16,487 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $151,727 / -$68,784 / -$21,339 / -$13,968 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.04 / 38% / -$1,385 vs 3.23 / 52% / -$2,384 | $598,876 / -$58,350 / -$34,085 / -$17,588 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 802; full stops of base 654, avoided 397 ($554,172); false exits that would have reached breakeven or better 284 (-$770,911), reached the target 51 (-$313,398); net on cut trades -$191,445 total, -$239 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 123 (-$8,085 vs base), recovered by re-entry 47 (-$96,475), lost 202 (-$533,753)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 108 trades net $6,770; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_ha300n3__rc30 (36 months, matched entries 1564 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$11,761 / -$57,079 / -$13,563 / -$9,582 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.65 / 34% / -$1,402 vs 3.11 / 49% / -$2,482 | $76,717 / -$31,875 / -$14,228 / -$16,282 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $155,199 / -$57,079 / -$13,563 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.78 / 41% / -$1,549 vs 3.56 / 55% / -$2,510 | $358,219 / -$42,394 / -$14,228 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $172,191 / -$57,079 / -$16,337 / -$11,073 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.61 / 39% / -$1,402 vs 3.38 / 53% / -$2,455 | $508,929 / -$63,250 / -$25,675 / -$18,097 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $244,673 / -$78,051 / -$22,708 / -$14,306 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.20 / 34% / -$1,064 vs 2.34 / 53% / -$2,142 | $856,689 / -$66,223 / -$43,678 / -$18,097 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $46,514 / -$78,051 / -$22,708 / -$14,306 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.63 / 32% / -$872 vs 1.90 / 54% / -$1,924 | $276,773 / -$66,223 / -$43,678 / -$17,742 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $198,159 / -$57,079 / -$19,756 / -$11,073 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.34 / 38% / -$1,346 vs 3.23 / 52% / -$2,384 | $579,916 / -$63,250 / -$27,969 / -$18,097 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 767; full stops of base 654, avoided 381 ($536,665); false exits that would have reached breakeven or better 276 (-$757,538), reached the target 53 (-$324,044); net on cut trades -$198,573 total, -$259 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 122 ($3,235 vs base), recovered by re-entry 112 (-$128,055), lost 138 (-$247,902)
+- re-entries: hook 486 trades, net $37,168 (fees $6,544 included), win rate 34%; native next-signal entries within 60 min after a cut, same side: 490 trades net $47,048; longest same-side losing run (book, one day): set 6 vs base 2
+
+## L_ha60n5__fr30 (36 months, matched entries 1502 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$22,842 / -$80,360 / -$19,297 / -$16,327 / -$4,894 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 7.66 / 28% / -$1,162 vs 3.11 / 49% / -$2,482 | $64,452 / -$43,881 / -$15,221 / -$18,301 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $53,734 / -$89,613 / -$19,297 / -$16,327 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 7.60 / 32% / -$1,262 vs 3.56 / 55% / -$2,510 | $255,442 / -$45,968 / -$23,937 / -$18,301 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | -$16,666 / -$117,877 / -$24,610 / -$16,327 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 7.22 / 30% / -$1,167 vs 3.38 / 53% / -$2,455 | $302,988 / -$88,465 / -$45,147 / -$18,946 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | -$1,172 / -$160,076 / -$24,610 / -$16,327 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 5.15 / 29% / -$944 vs 2.34 / 53% / -$2,142 | $594,279 / -$94,918 / -$45,147 / -$18,946 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $1,203 / -$96,725 / -$17,390 / -$11,888 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 4.29 / 29% / -$798 vs 1.90 / 54% / -$1,924 | $231,980 / -$94,918 / -$39,697 / -$18,632 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | -$2,374 / -$117,877 / -$24,610 / -$16,327 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.84 / 30% / -$1,129 vs 3.23 / 52% / -$2,384 | $362,298 / -$88,465 / -$45,147 / -$18,946 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 926; full stops of base 654, avoided 476 ($710,281); false exits that would have reached breakeven or better 337 (-$1,002,943), reached the target 76 (-$480,836); net on cut trades -$271,352 total, -$293 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 78 (-$14,462 vs base), recovered by re-entry 143 (-$68,146), lost 151 (-$405,676)
+- re-entries: hook 1561 trades, net -$33,684 (fees $22,888 included), win rate 28%; native next-signal entries within 60 min after a cut, same side: 356 trades net $16,996; longest same-side losing run (book, one day): set 9 vs base 2
+
+## L_ha60n5__ha30 (36 months, matched entries 1481 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $11,157 / -$62,580 / -$20,063 / -$11,458 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 7.38 / 30% / -$1,110 vs 3.11 / 49% / -$2,482 | $97,036 / -$35,362 / -$13,797 / -$16,849 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $113,511 / -$75,908 / -$21,035 / -$11,932 / -$5,004 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 7.53 / 33% / -$1,219 vs 3.56 / 55% / -$2,510 | $309,190 / -$50,428 / -$26,887 / -$16,849 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $50,495 / -$104,255 / -$29,995 / -$13,186 / -$5,004 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 7.13 / 32% / -$1,170 vs 3.38 / 53% / -$2,455 | $365,812 / -$82,456 / -$32,787 / -$19,213 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $117,354 / -$120,540 / -$29,995 / -$14,418 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 5.17 / 30% / -$940 vs 2.34 / 53% / -$2,142 | $714,548 / -$83,998 / -$52,162 / -$21,738 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $64,766 / -$87,009 / -$21,713 / -$14,418 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 4.39 / 29% / -$788 vs 1.90 / 54% / -$1,924 | $300,250 / -$83,998 / -$52,162 / -$15,754 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $52,588 / -$104,255 / -$29,995 / -$13,186 / -$5,004 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.72 / 31% / -$1,142 vs 3.23 / 52% / -$2,384 | $414,298 / -$82,456 / -$32,787 / -$21,738 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 914; full stops of base 654, avoided 459 ($687,285); false exits that would have reached breakeven or better 342 (-$1,025,797), reached the target 77 (-$489,090); net on cut trades -$318,168 total, -$348 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 72 ($9,510 vs base), recovered by re-entry 159 (-$71,781), lost 141 (-$363,173)
+- re-entries: hook 1641 trades, net $90,001 (fees $24,089 included), win rate 30%; native next-signal entries within 60 min after a cut, same side: 350 trades net $42,394; longest same-side losing run (book, one day): set 9 vs base 2
+
 ## L_ha60n5__nx1 (36 months, matched entries 1590 of 1821 base)
 | window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
 |---|---|---|---|---|---|
@@ -169,6 +247,32 @@
 - loss-side: exits 975; full stops of base 654, avoided 501 ($740,839); false exits that would have reached breakeven or better 353 (-$1,019,227), reached the target 73 (-$463,267); net on cut trades -$249,844 total, -$256 per cut trade
 - deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 76 (-$12,166 vs base), recovered by re-entry 48 (-$52,565), lost 248 (-$741,164)
 - re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 208 trades net $24,082; longest same-side losing run (book, one day): set 5 vs base 2
+
+## L_ha60n5__nx2 (36 months, matched entries 1574 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,231 / -$56,099 / -$24,744 / -$13,017 / -$4,864 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.35 / 29% / -$1,045 vs 3.11 / 49% / -$2,482 | $85,457 / -$49,039 / -$17,670 / -$16,070 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $70,030 / -$89,077 / -$24,744 / -$13,017 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.48 / 34% / -$1,209 vs 3.56 / 55% / -$2,510 | $274,408 / -$58,866 / -$22,903 / -$16,070 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $54,686 / -$89,077 / -$24,744 / -$13,017 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.38 / 32% / -$1,119 vs 3.38 / 53% / -$2,455 | $408,022 / -$61,394 / -$42,375 / -$21,212 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $11,377 / -$129,710 / -$24,744 / -$13,017 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.17 / 29% / -$900 vs 2.34 / 53% / -$2,142 | $629,037 / -$108,683 / -$42,375 / -$21,212 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | -$49,484 / -$116,036 / -$18,460 / -$10,932 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.68 / 28% / -$767 vs 1.90 / 54% / -$1,924 | $169,822 / -$108,683 / -$40,589 / -$17,107 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $60,861 / -$89,077 / -$24,744 / -$13,017 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.14 / 31% / -$1,098 vs 3.23 / 52% / -$2,384 | $459,215 / -$61,394 / -$42,375 / -$21,212 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 970; full stops of base 654, avoided 489 ($723,624); false exits that would have reached breakeven or better 360 (-$1,049,982), reached the target 78 (-$493,226); net on cut trades -$297,305 total, -$306 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 70 (-$4,621 vs base), recovered by re-entry 88 (-$94,202), lost 214 (-$622,006)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 709 trades net $13,041; longest same-side losing run (book, one day): set 5 vs base 2
+
+## L_ha60n5__nxoff (36 months, matched entries 1575 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$17,024 / -$57,367 / -$23,473 / -$13,017 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 6.68 / 28% / -$1,054 vs 3.11 / 49% / -$2,482 | $75,620 / -$58,105 / -$19,922 / -$15,930 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $83,225 / -$95,296 / -$23,473 / -$13,017 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 6.83 / 33% / -$1,180 vs 3.56 / 55% / -$2,510 | $275,222 / -$83,380 / -$23,659 / -$15,930 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $57,098 / -$95,296 / -$23,473 / -$13,017 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.61 / 31% / -$1,105 vs 3.38 / 53% / -$2,455 | $379,040 / -$83,380 / -$36,247 / -$20,662 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | -$12,837 / -$182,946 / -$23,473 / -$13,017 / -$5,014 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.78 / 29% / -$910 vs 2.34 / 53% / -$2,142 | $580,977 / -$102,122 / -$41,317 / -$20,662 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | -$71,196 / -$143,825 / -$20,346 / -$11,594 / -$5,014 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 4.06 / 27% / -$779 vs 1.90 / 54% / -$1,924 | $162,712 / -$102,122 / -$41,317 / -$17,107 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $58,359 / -$95,296 / -$23,473 / -$13,017 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.21 / 31% / -$1,089 vs 3.23 / 52% / -$2,384 | $418,265 / -$83,380 / -$36,247 / -$20,662 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 965; full stops of base 654, avoided 491 ($726,072); false exits that would have reached breakeven or better 355 (-$1,051,164), reached the target 80 (-$504,759); net on cut trades -$303,398 total, -$314 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 76 (-$6,411 vs base), recovered by re-entry 94 (-$93,971), lost 202 (-$590,868)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 974 trades net -$8,056; longest same-side losing run (book, one day): set 7 vs base 2
 
 ## L_ha60n5__rc30 (36 months, matched entries 1547 of 1821 base)
 | window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
@@ -209,6 +313,201 @@
 - deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 75 (-$3,430 vs base), recovered by re-entry 121 (-$135,254), lost 176 (-$440,782)
 - re-entries: hook 763 trades, net $8,736 (fees $10,803 included), win rate 28%; native next-signal entries within 60 min after a cut, same side: 656 trades net $61,133; longest same-side losing run (book, one day): set 6 vs base 2
 
+## L_ha_vol__ha30 (36 months, matched entries 1538 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$5,415 / -$51,280 / -$19,932 / -$10,172 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.54 / 45% / -$2,192 vs 3.11 / 49% / -$2,482 | $82,794 / -$35,990 / -$16,652 / -$16,282 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $180,322 / -$51,280 / -$19,932 / -$12,407 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.73 / 51% / -$2,271 vs 3.56 / 55% / -$2,510 | $383,073 / -$42,054 / -$16,652 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $213,994 / -$51,280 / -$19,932 / -$12,407 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.43 / 50% / -$2,197 vs 3.38 / 53% / -$2,455 | $546,209 / -$54,703 / -$29,460 / -$21,206 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $347,131 / -$68,721 / -$20,690 / -$16,962 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.19 / 47% / -$1,735 vs 2.34 / 53% / -$2,142 | $965,350 / -$54,703 / -$35,594 / -$21,206 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $127,612 / -$68,721 / -$20,690 / -$16,962 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.64 / 46% / -$1,480 vs 1.90 / 54% / -$1,924 | $367,223 / -$53,667 / -$35,594 / -$15,550 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $219,518 / -$51,280 / -$19,932 / -$12,407 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.26 / 48% / -$2,062 vs 3.23 / 52% / -$2,384 | $598,127 / -$54,703 / -$29,460 / -$21,206 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 362; full stops of base 654, avoided 195 ($170,438); false exits that would have reached breakeven or better 99 (-$273,165), reached the target 15 (-$94,966); net on cut trades -$109,148 total, -$302 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 251 ($2,075 vs base), recovered by re-entry 55 (-$23,739), lost 66 (-$109,624)
+- re-entries: hook 438 trades, net $4,578 (fees $6,665 included), win rate 43%; native next-signal entries within 60 min after a cut, same side: 56 trades net -$19,584; longest same-side losing run (book, one day): set 5 vs base 2
+
+## L_ha_vol__nx1 (36 months, matched entries 1721 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$31,335 / -$57,387 / -$21,136 / -$15,287 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.43 / 43% / -$2,172 vs 3.11 / 49% / -$2,482 | $57,895 / -$41,361 / -$14,063 / -$16,063 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $182,451 / -$57,387 / -$21,136 / -$15,287 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.76 / 51% / -$2,291 vs 3.56 / 55% / -$2,510 | $418,035 / -$41,361 / -$14,063 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $176,613 / -$57,387 / -$21,136 / -$15,287 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.55 / 50% / -$2,231 vs 3.38 / 53% / -$2,455 | $569,340 / -$41,361 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $284,963 / -$81,844 / -$21,136 / -$15,287 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.67 / 46% / -$1,685 vs 2.34 / 53% / -$2,142 | $956,019 / -$53,024 / -$40,278 / -$16,300 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $88,707 / -$81,844 / -$18,007 / -$10,825 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.27 / 44% / -$1,404 vs 1.90 / 54% / -$1,924 | $313,343 / -$53,024 / -$40,278 / -$15,620 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $196,256 / -$57,387 / -$21,136 / -$15,287 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.47 / 48% / -$2,074 vs 3.23 / 52% / -$2,384 | $642,677 / -$41,361 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 407; full stops of base 654, avoided 218 ($189,227); false exits that would have reached breakeven or better 107 (-$293,302), reached the target 15 (-$94,966); net on cut trades -$108,302 total, -$266 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 266 ($7,726 vs base), recovered by re-entry 14 (-$20,700), lost 92 (-$230,838)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 21 trades net -$3,449; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_ha_vol__rc30 (36 months, matched entries 1580 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $7,810 / -$38,823 / -$17,179 / -$10,172 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.48 / 45% / -$2,146 vs 3.11 / 49% / -$2,482 | $96,019 / -$36,510 / -$12,695 / -$16,282 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $209,426 / -$38,823 / -$17,179 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.63 / 52% / -$2,248 vs 3.56 / 55% / -$2,510 | $421,218 / -$36,510 / -$12,695 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $247,468 / -$38,823 / -$20,321 / -$11,073 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.31 / 51% / -$2,171 vs 3.38 / 53% / -$2,455 | $593,685 / -$54,384 / -$29,460 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $356,715 / -$74,839 / -$20,321 / -$12,850 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.06 / 47% / -$1,702 vs 2.34 / 53% / -$2,142 | $986,572 / -$55,521 / -$36,814 / -$17,990 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $103,432 / -$74,839 / -$17,914 / -$12,850 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.48 / 45% / -$1,451 vs 1.90 / 54% / -$1,924 | $342,054 / -$55,521 / -$36,814 / -$15,127 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $253,283 / -$38,823 / -$20,321 / -$11,073 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.19 / 48% / -$2,011 vs 3.23 / 52% / -$2,384 | $644,519 / -$54,384 / -$29,460 / -$17,990 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 373; full stops of base 654, avoided 203 ($175,730); false exits that would have reached breakeven or better 101 (-$280,338), reached the target 15 (-$94,966); net on cut trades -$110,994 total, -$298 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 253 ($4,951 vs base), recovered by re-entry 39 (-$48,065), lost 80 (-$141,629)
+- re-entries: hook 111 trades, net $27,054 (fees $1,423 included), win rate 46%; native next-signal entries within 60 min after a cut, same side: 170 trades net -$15,763; longest same-side losing run (book, one day): set 6 vs base 2
+
+## L_ha_vol__rc30_mp1 (36 months, matched entries 1580 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $4,669 / -$41,963 / -$17,179 / -$10,172 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.46 / 45% / -$2,146 vs 3.11 / 49% / -$2,482 | $92,879 / -$36,510 / -$12,695 / -$16,282 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $206,285 / -$41,963 / -$17,179 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.63 / 51% / -$2,248 vs 3.56 / 55% / -$2,510 | $418,078 / -$36,510 / -$12,695 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $244,327 / -$41,963 / -$20,321 / -$11,073 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.31 / 51% / -$2,171 vs 3.38 / 53% / -$2,455 | $590,545 / -$54,384 / -$29,460 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $355,733 / -$72,912 / -$20,321 / -$12,850 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.05 / 47% / -$1,705 vs 2.34 / 53% / -$2,142 | $985,590 / -$55,521 / -$36,814 / -$17,990 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $105,359 / -$72,912 / -$17,914 / -$12,850 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.48 / 45% / -$1,452 vs 1.90 / 54% / -$1,924 | $343,980 / -$55,521 / -$36,814 / -$15,127 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $250,374 / -$41,963 / -$20,321 / -$11,073 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.18 / 48% / -$2,016 vs 3.23 / 52% / -$2,384 | $641,610 / -$54,384 / -$29,460 / -$17,990 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 373; full stops of base 654, avoided 203 ($175,730); false exits that would have reached breakeven or better 101 (-$280,338), reached the target 15 (-$94,966); net on cut trades -$110,994 total, -$298 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 253 ($4,951 vs base), recovered by re-entry 38 (-$44,935), lost 81 (-$147,885)
+- re-entries: hook 105 trades, net $23,863 (fees $1,346 included), win rate 47%; native next-signal entries within 60 min after a cut, same side: 172 trades net -$15,335; longest same-side losing run (book, one day): set 5 vs base 2
+
+## L_ha_vol__rc30_mp3 (36 months, matched entries 1580 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $7,810 / -$38,823 / -$17,179 / -$10,172 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.48 / 45% / -$2,146 vs 3.11 / 49% / -$2,482 | $96,019 / -$36,510 / -$12,695 / -$16,282 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $209,426 / -$38,823 / -$17,179 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.63 / 52% / -$2,248 vs 3.56 / 55% / -$2,510 | $421,218 / -$36,510 / -$12,695 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $247,468 / -$38,823 / -$20,321 / -$11,073 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.31 / 51% / -$2,171 vs 3.38 / 53% / -$2,455 | $593,685 / -$54,384 / -$29,460 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $356,715 / -$74,839 / -$20,321 / -$12,850 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.06 / 47% / -$1,702 vs 2.34 / 53% / -$2,142 | $986,572 / -$55,521 / -$36,814 / -$17,990 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $103,432 / -$74,839 / -$17,914 / -$12,850 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.48 / 45% / -$1,451 vs 1.90 / 54% / -$1,924 | $342,054 / -$55,521 / -$36,814 / -$15,127 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $253,283 / -$38,823 / -$20,321 / -$11,073 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.19 / 48% / -$2,011 vs 3.23 / 52% / -$2,384 | $644,519 / -$54,384 / -$29,460 / -$17,990 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 373; full stops of base 654, avoided 203 ($175,730); false exits that would have reached breakeven or better 101 (-$280,338), reached the target 15 (-$94,966); net on cut trades -$110,994 total, -$298 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 253 ($4,951 vs base), recovered by re-entry 39 (-$48,065), lost 80 (-$141,629)
+- re-entries: hook 111 trades, net $27,054 (fees $1,423 included), win rate 46%; native next-signal entries within 60 min after a cut, same side: 170 trades net -$15,763; longest same-side losing run (book, one day): set 6 vs base 2
+
+## L_rnd0005__nx1 (36 months, matched entries 1669 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$20,708 / -$49,068 / -$16,877 / -$13,542 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.54 / 40% / -$1,792 vs 3.11 / 49% / -$2,482 | $68,523 / -$27,499 / -$12,310 / -$15,013 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $139,795 / -$49,068 / -$19,771 / -$13,542 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.86 / 47% / -$1,949 vs 3.56 / 55% / -$2,510 | $376,629 / -$27,499 / -$15,263 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $171,616 / -$49,068 / -$19,771 / -$13,542 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.71 / 46% / -$1,810 vs 3.38 / 53% / -$2,455 | $566,459 / -$39,257 / -$25,999 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $298,891 / -$49,068 / -$19,771 / -$13,542 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.84 / 43% / -$1,412 vs 2.34 / 53% / -$2,142 | $976,241 / -$68,380 / -$34,267 / -$16,334 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $110,924 / -$31,905 / -$12,035 / -$8,193 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.44 / 41% / -$1,186 vs 1.90 / 54% / -$1,924 | $339,737 / -$68,380 / -$34,267 / -$16,334 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $187,967 / -$49,068 / -$19,771 / -$13,542 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.61 / 44% / -$1,729 vs 3.23 / 52% / -$2,384 | $636,504 / -$39,257 / -$25,999 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 581; full stops of base 654, avoided 319 ($411,061); false exits that would have reached breakeven or better 160 (-$486,694), reached the target 25 (-$169,573); net on cut trades -$73,056 total, -$126 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 202 (-$4,095 vs base), recovered by re-entry 19 (-$45,752), lost 151 (-$420,294)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 41 trades net -$4,754; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_rnd0005__rc30 (36 months, matched entries 1572 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$16,458 / -$66,011 / -$21,576 / -$13,376 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.89 / 41% / -$1,838 vs 3.11 / 49% / -$2,482 | $71,752 / -$31,579 / -$18,933 / -$17,252 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $154,521 / -$66,011 / -$21,576 / -$13,376 / -$5,054 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.02 / 47% / -$1,967 vs 3.56 / 55% / -$2,510 | $355,447 / -$39,243 / -$20,174 / -$17,252 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $180,579 / -$66,011 / -$21,576 / -$13,376 / -$5,054 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.75 / 45% / -$1,829 vs 3.38 / 53% / -$2,455 | $512,470 / -$55,700 / -$24,082 / -$18,682 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $333,317 / -$66,011 / -$21,576 / -$13,376 / -$5,054 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.38 / 43% / -$1,456 vs 2.34 / 53% / -$2,142 | $953,679 / -$63,064 / -$40,911 / -$18,682 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $142,149 / -$46,897 / -$19,763 / -$12,007 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.79 / 42% / -$1,217 vs 1.90 / 54% / -$1,924 | $380,655 / -$63,064 / -$40,911 / -$14,480 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $191,168 / -$66,011 / -$21,576 / -$13,376 / -$5,054 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.54 / 44% / -$1,756 vs 3.23 / 52% / -$2,384 | $573,024 / -$55,700 / -$24,082 / -$18,682 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 531; full stops of base 654, avoided 293 ($375,482); false exits that would have reached breakeven or better 152 (-$470,064), reached the target 27 (-$178,573); net on cut trades -$90,460 total, -$170 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 195 (-$1,260 vs base), recovered by re-entry 75 (-$84,756), lost 102 (-$208,077)
+- re-entries: hook 212 trades, net -$18,227 (fees $3,020 included), win rate 39%; native next-signal entries within 60 min after a cut, same side: 285 trades net $38,161; longest same-side losing run (book, one day): set 6 vs base 2
+
+## L_rnd002__nx1 (36 months, matched entries 1585 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$23,129 / -$57,813 / -$17,263 / -$12,988 / -$4,894 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.12 / 32% / -$1,306 vs 3.11 / 49% / -$2,482 | $67,061 / -$26,250 / -$10,544 / -$17,295 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $44,257 / -$58,677 / -$23,796 / -$12,988 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.40 / 36% / -$1,410 vs 3.56 / 55% / -$2,510 | $276,826 / -$32,999 / -$19,639 / -$17,295 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $19,732 / -$66,625 / -$23,796 / -$12,988 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.28 / 35% / -$1,298 vs 3.38 / 53% / -$2,455 | $412,320 / -$42,193 / -$32,232 / -$19,813 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $26,613 / -$95,908 / -$23,796 / -$12,988 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.30 / 33% / -$1,056 vs 2.34 / 53% / -$2,142 | $704,663 / -$108,056 / -$34,564 / -$19,813 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | -$5,542 / -$84,996 / -$16,945 / -$10,480 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.87 / 33% / -$918 vs 1.90 / 54% / -$1,924 | $226,228 / -$108,056 / -$34,564 / -$14,756 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $32,155 / -$66,625 / -$23,796 / -$12,988 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.16 / 34% / -$1,249 vs 3.23 / 52% / -$2,384 | $478,436 / -$42,193 / -$32,232 / -$19,813 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 905; full stops of base 654, avoided 484 ($665,351); false exits that would have reached breakeven or better 304 (-$930,111), reached the target 70 (-$444,952); net on cut trades -$251,382 total, -$278 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 78 (-$10,836 vs base), recovered by re-entry 43 (-$65,843), lost 251 (-$781,090)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 130 trades net $5,765; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_rnd002__rc30 (36 months, matched entries 1534 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$24,664 / -$53,290 / -$12,509 / -$14,663 / -$4,944 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 6.11 / 32% / -$1,255 vs 3.11 / 49% / -$2,482 | $59,730 / -$35,063 / -$15,750 / -$17,795 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $87,526 / -$63,170 / -$16,446 / -$14,663 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 6.28 / 36% / -$1,368 vs 3.56 / 55% / -$2,510 | $274,460 / -$43,609 / -$17,894 / -$17,795 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $65,025 / -$63,170 / -$20,006 / -$14,663 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.05 / 35% / -$1,288 vs 3.38 / 53% / -$2,455 | $383,199 / -$70,173 / -$32,324 / -$20,195 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $122,741 / -$78,582 / -$27,431 / -$14,847 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.19 / 34% / -$1,087 vs 2.34 / 53% / -$2,142 | $731,422 / -$78,838 / -$40,282 / -$20,195 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $49,306 / -$75,739 / -$27,431 / -$14,847 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.42 / 34% / -$946 vs 1.90 / 54% / -$1,924 | $291,142 / -$78,838 / -$40,282 / -$16,276 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $73,435 / -$63,170 / -$20,006 / -$14,663 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.71 / 34% / -$1,255 vs 3.23 / 52% / -$2,384 | $440,280 / -$70,173 / -$32,324 / -$20,195 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 877; full stops of base 654, avoided 469 ($644,300); false exits that would have reached breakeven or better 300 (-$919,348), reached the target 70 (-$444,792); net on cut trades -$263,443 total, -$300 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 79 (-$145 vs base), recovered by re-entry 125 (-$135,332), lost 168 (-$381,588)
+- re-entries: hook 563 trades, net $80,778 (fees $8,151 included), win rate 36%; native next-signal entries within 60 min after a cut, same side: 537 trades net $6,982; longest same-side losing run (book, one day): set 7 vs base 2
+
+## L_rnd006__nx1 (36 months, matched entries 1576 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$4,610 / -$36,970 / -$14,398 / -$9,830 / -$4,060 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.69 / 28% / -$972 vs 3.11 / 49% / -$2,482 | $85,581 / -$24,458 / -$10,517 / -$16,776 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $31,228 / -$65,229 / -$21,320 / -$9,830 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.88 / 31% / -$1,080 vs 3.56 / 55% / -$2,510 | $263,797 / -$38,601 / -$17,376 / -$16,776 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | -$23,045 / -$83,960 / -$21,320 / -$11,977 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.80 / 28% / -$1,013 vs 3.38 / 53% / -$2,455 | $365,813 / -$68,440 / -$38,845 / -$19,365 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | -$85,158 / -$180,348 / -$21,320 / -$11,977 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.69 / 28% / -$862 vs 2.34 / 53% / -$2,142 | $590,437 / -$129,788 / -$38,845 / -$19,365 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | -$67,029 / -$129,118 / -$16,756 / -$9,945 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.21 / 28% / -$773 vs 1.90 / 54% / -$1,924 | $166,016 / -$129,788 / -$37,520 / -$13,886 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | -$18,129 / -$83,960 / -$21,320 / -$11,977 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.65 / 28% / -$986 vs 3.23 / 52% / -$2,384 | $424,422 / -$68,440 / -$38,845 / -$19,365 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 1069; full stops of base 654, avoided 553 ($839,235); false exits that would have reached breakeven or better 396 (-$1,192,703), reached the target 95 (-$587,143); net on cut trades -$327,613 total, -$306 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 34 (-$12,936 vs base), recovered by re-entry 47 (-$75,675), lost 291 (-$919,322)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 228 trades net $1,120; longest same-side losing run (book, one day): set 5 vs base 2
+
+## L_rnd006__rc30 (36 months, matched entries 1545 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$46,264 / -$73,906 / -$25,390 / -$12,628 / -$4,924 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 7.35 / 26% / -$951 vs 3.11 / 49% / -$2,482 | $38,275 / -$43,856 / -$18,525 / -$17,276 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $13,044 / -$117,905 / -$29,003 / -$14,836 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 7.60 / 29% / -$1,068 vs 3.56 / 55% / -$2,510 | $198,898 / -$68,357 / -$34,855 / -$17,276 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | -$37,637 / -$117,905 / -$29,003 / -$14,836 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 7.22 / 28% / -$1,022 vs 3.38 / 53% / -$2,455 | $284,083 / -$76,583 / -$36,644 / -$18,566 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $20,042 / -$117,905 / -$29,003 / -$14,836 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.89 / 29% / -$889 vs 2.34 / 53% / -$2,142 | $628,093 / -$81,634 / -$46,634 / -$19,135 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $63,844 / -$48,394 / -$25,664 / -$10,372 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.91 / 30% / -$789 vs 1.90 / 54% / -$1,924 | $301,738 / -$81,634 / -$46,634 / -$19,135 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | -$43,801 / -$117,905 / -$29,003 / -$14,836 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.85 / 28% / -$998 vs 3.23 / 52% / -$2,384 | $326,355 / -$76,583 / -$36,644 / -$18,566 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 1042; full stops of base 654, avoided 540 ($821,185); false exits that would have reached breakeven or better 385 (-$1,181,172), reached the target 95 (-$595,242); net on cut trades -$343,318 total, -$329 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 35 (-$2,356 vs base), recovered by re-entry 141 (-$179,185), lost 196 (-$484,032)
+- re-entries: hook 854 trades, net $101,702 (fees $12,463 included), win rate 30%; native next-signal entries within 60 min after a cut, same side: 690 trades net -$13,337; longest same-side losing run (book, one day): set 7 vs base 2
+
+## L_spd60_20__nx1 (36 months, matched entries 1758 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $8,637 / -$38,795 / -$21,701 / -$15,612 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.45 / 43% / -$1,879 vs 3.11 / 49% / -$2,482 | $96,473 / -$27,516 / -$11,919 / -$17,576 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $105,481 / -$40,473 / -$21,701 / -$15,612 / -$4,929 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.97 / 43% / -$1,753 vs 3.56 / 55% / -$2,510 | $339,671 / -$27,516 / -$11,919 / -$17,576 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $111,371 / -$40,473 / -$21,701 / -$15,612 / -$4,929 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.71 / 44% / -$1,787 vs 3.38 / 53% / -$2,455 | $501,909 / -$51,913 / -$36,977 / -$17,576 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $278,687 / -$60,195 / -$21,701 / -$15,612 / -$4,979 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.48 / 48% / -$1,796 vs 2.34 / 53% / -$2,142 | $945,090 / -$51,913 / -$36,977 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $125,785 / -$60,195 / -$14,293 / -$11,478 / -$4,979 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.96 / 52% / -$1,803 vs 1.90 / 54% / -$1,924 | $346,717 / -$47,994 / -$35,441 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $152,902 / -$40,473 / -$21,701 / -$15,612 / -$4,929 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.51 / 44% / -$1,789 vs 3.23 / 52% / -$2,384 | $598,372 / -$51,913 / -$36,977 / -$17,576 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 315; full stops of base 654, avoided 221 ($247,464); false exits that would have reached breakeven or better 83 (-$349,752), reached the target 30 (-$198,046); net on cut trades -$103,901 total, -$330 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 284 (-$2,915 vs base), recovered by re-entry 4 (-$6,873), lost 84 (-$356,305)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 48 trades net $71,241; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_spd60_20__rc30 (36 months, matched entries 1606 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$2,560 / -$28,470 / -$17,665 / -$11,397 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.83 / 43% / -$1,800 vs 3.11 / 49% / -$2,482 | $85,649 / -$48,179 / -$14,799 / -$15,307 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $126,161 / -$34,934 / -$17,665 / -$13,196 / -$4,929 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.51 / 43% / -$1,696 vs 3.56 / 55% / -$2,510 | $338,461 / -$48,179 / -$14,799 / -$15,714 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $122,936 / -$41,512 / -$18,599 / -$13,196 / -$4,929 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.93 / 43% / -$1,755 vs 3.38 / 53% / -$2,455 | $471,955 / -$67,017 / -$38,472 / -$18,337 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $320,460 / -$53,308 / -$20,337 / -$13,196 / -$4,934 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.97 / 47% / -$1,771 vs 2.34 / 53% / -$2,142 | $943,069 / -$67,017 / -$39,429 / -$18,337 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $163,577 / -$53,308 / -$20,337 / -$9,853 / -$4,934 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.16 / 52% / -$1,760 vs 1.90 / 54% / -$1,924 | $389,248 / -$56,964 / -$39,429 / -$16,167 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $156,883 / -$41,512 / -$18,599 / -$13,196 / -$4,929 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.55 / 44% / -$1,781 vs 3.23 / 52% / -$2,384 | $553,821 / -$67,017 / -$38,472 / -$18,337 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 297; full stops of base 654, avoided 210 ($233,995); false exits that would have reached breakeven or better 79 (-$354,967), reached the target 32 (-$218,031); net on cut trades -$121,933 total, -$411 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 266 ($340 vs base), recovered by re-entry 39 (-$85,841), lost 67 (-$152,291)
+- re-entries: hook 245 trades, net -$3,994 (fees $3,988 included), win rate 39%; native next-signal entries within 60 min after a cut, same side: 116 trades net $8,452; longest same-side losing run (book, one day): set 6 vs base 2
+
+## L_vol4__fr30 (36 months, matched entries 1526 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$28,469 / -$81,145 / -$28,559 / -$10,855 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.97 / 33% / -$1,507 vs 3.11 / 49% / -$2,482 | $58,420 / -$36,072 / -$8,823 / -$17,218 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $92,041 / -$81,145 / -$28,559 / -$11,691 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 6.04 / 39% / -$1,615 vs 3.56 / 55% / -$2,510 | $293,873 / -$36,072 / -$11,673 / -$17,218 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $80,893 / -$81,145 / -$28,559 / -$11,691 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.67 / 38% / -$1,550 vs 3.38 / 53% / -$2,455 | $413,990 / -$64,980 / -$32,196 / -$19,259 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $187,363 / -$81,145 / -$28,559 / -$13,754 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.16 / 36% / -$1,202 vs 2.34 / 53% / -$2,142 | $803,782 / -$64,980 / -$32,423 / -$19,259 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $99,136 / -$66,547 / -$22,732 / -$13,754 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.39 / 37% / -$1,031 vs 1.90 / 54% / -$1,924 | $336,007 / -$59,611 / -$32,423 / -$15,678 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $88,228 / -$81,145 / -$28,559 / -$11,691 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.67 / 36% / -$1,400 vs 3.23 / 52% / -$2,384 | $467,774 / -$64,980 / -$32,196 / -$19,259 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 710; full stops of base 654, avoided 371 ($486,443); false exits that would have reached breakeven or better 236 (-$712,009), reached the target 50 (-$308,574); net on cut trades -$224,480 total, -$316 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 151 (-$1,659 vs base), recovered by re-entry 102 (-$99,834), lost 119 (-$241,412)
+- re-entries: hook 1032 trades, net $39,734 (fees $15,280 included), win rate 34%; native next-signal entries within 60 min after a cut, same side: 156 trades net -$32,310; longest same-side losing run (book, one day): set 6 vs base 2
+
+## L_vol4__ha30 (36 months, matched entries 1522 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$12,149 / -$70,529 / -$24,377 / -$12,611 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.97 / 34% / -$1,487 vs 3.11 / 49% / -$2,482 | $74,741 / -$32,309 / -$17,227 / -$14,562 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $143,080 / -$70,529 / -$24,377 / -$12,611 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.97 / 40% / -$1,594 vs 3.56 / 55% / -$2,510 | $344,799 / -$37,005 / -$20,788 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $137,245 / -$70,529 / -$24,377 / -$12,611 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.65 / 40% / -$1,543 vs 3.38 / 53% / -$2,455 | $465,413 / -$60,193 / -$27,109 / -$20,441 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $197,092 / -$89,146 / -$24,377 / -$12,611 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.20 / 37% / -$1,200 vs 2.34 / 53% / -$2,142 | $806,062 / -$60,193 / -$39,944 / -$20,441 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $48,930 / -$89,146 / -$22,691 / -$12,559 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.50 / 36% / -$1,041 vs 1.90 / 54% / -$1,924 | $287,103 / -$48,218 / -$39,944 / -$17,397 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $148,161 / -$70,529 / -$24,377 / -$12,611 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.58 / 37% / -$1,403 vs 3.23 / 52% / -$2,384 | $518,960 / -$60,193 / -$27,109 / -$20,441 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 712; full stops of base 654, avoided 376 ($498,914); false exits that would have reached breakeven or better 234 (-$682,019), reached the target 47 (-$284,472); net on cut trades -$180,294 total, -$253 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 153 ($2,835 vs base), recovered by re-entry 115 (-$70,622), lost 104 (-$225,213)
+- re-entries: hook 1069 trades, net $44,410 (fees $16,001 included), win rate 35%; native next-signal entries within 60 min after a cut, same side: 190 trades net -$35,295; longest same-side losing run (book, one day): set 5 vs base 2
+
 ## L_vol4__nx1 (36 months, matched entries 1622 of 1821 base)
 | window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
 |---|---|---|---|---|---|
@@ -221,6 +520,32 @@
 - loss-side: exits 759; full stops of base 654, avoided 394 ($509,495); false exits that would have reached breakeven or better 253 (-$732,803), reached the target 50 (-$300,922); net on cut trades -$218,722 total, -$288 per cut trade
 - deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 153 (-$6,010 vs base), recovered by re-entry 29 (-$42,949), lost 190 (-$546,786)
 - re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 101 trades net $20,278; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_vol4__nx2 (36 months, matched entries 1563 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$31,172 / -$75,339 / -$24,962 / -$11,095 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.58 / 34% / -$1,477 vs 3.11 / 49% / -$2,482 | $57,946 / -$68,086 / -$26,327 / -$18,842 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $97,849 / -$75,339 / -$24,962 / -$11,095 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.79 / 41% / -$1,630 vs 3.56 / 55% / -$2,510 | $303,375 / -$68,086 / -$26,327 / -$18,842 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $94,622 / -$75,339 / -$24,962 / -$11,095 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.61 / 40% / -$1,572 vs 3.38 / 53% / -$2,455 | $446,577 / -$68,086 / -$26,327 / -$19,032 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $238,532 / -$75,339 / -$24,962 / -$11,095 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.50 / 37% / -$1,186 vs 2.34 / 53% / -$2,142 | $862,107 / -$68,086 / -$35,206 / -$19,032 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $115,557 / -$51,791 / -$14,508 / -$8,338 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.94 / 37% / -$1,008 vs 1.90 / 54% / -$1,924 | $344,546 / -$63,810 / -$35,206 / -$15,561 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $122,976 / -$75,339 / -$24,962 / -$11,095 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.61 / 38% / -$1,411 vs 3.23 / 52% / -$2,384 | $517,561 / -$68,086 / -$26,327 / -$19,032 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 729; full stops of base 654, avoided 382 ($498,911); false exits that would have reached breakeven or better 241 (-$706,624), reached the target 50 (-$300,922); net on cut trades -$201,820 total, -$277 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 151 (-$335 vs base), recovered by re-entry 59 (-$69,826), lost 162 (-$418,794)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 417 trades net $51,914; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_vol4__nxoff (36 months, matched entries 1533 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$39,634 / -$72,097 / -$24,956 / -$11,095 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.52 / 33% / -$1,500 vs 3.11 / 49% / -$2,482 | $48,939 / -$80,029 / -$30,741 / -$18,842 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $136,929 / -$72,097 / -$24,956 / -$11,315 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.83 / 41% / -$1,598 vs 3.56 / 55% / -$2,510 | $338,453 / -$80,029 / -$30,741 / -$18,842 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $128,588 / -$72,097 / -$24,956 / -$11,315 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.47 / 40% / -$1,570 vs 3.38 / 53% / -$2,455 | $457,527 / -$80,029 / -$30,741 / -$19,032 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $253,972 / -$72,097 / -$24,956 / -$11,315 / -$5,014 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.93 / 38% / -$1,210 vs 2.34 / 53% / -$2,142 | $866,693 / -$80,029 / -$35,120 / -$19,032 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $101,826 / -$67,023 / -$15,143 / -$10,704 / -$5,014 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.19 / 37% / -$1,033 vs 1.90 / 54% / -$1,924 | $342,977 / -$64,749 / -$35,120 / -$14,230 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $152,146 / -$72,097 / -$24,956 / -$11,315 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.37 / 38% / -$1,422 vs 3.23 / 52% / -$2,384 | $523,716 / -$80,029 / -$30,741 / -$19,032 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 709; full stops of base 654, avoided 373 ($486,524); false exits that would have reached breakeven or better 237 (-$704,162), reached the target 51 (-$306,888); net on cut trades -$215,685 total, -$304 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 156 (-$1,815 vs base), recovered by re-entry 59 (-$72,696), lost 157 (-$410,189)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 532 trades net $50,262; longest same-side losing run (book, one day): set 5 vs base 2
 
 ## L_vol4__rc30 (36 months, matched entries 1570 of 1821 base)
 | window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
@@ -261,54 +586,911 @@
 - deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 153 (-$930 vs base), recovered by re-entry 83 (-$118,919), lost 136 (-$278,742)
 - re-entries: hook 477 trades, net -$3,738 (fees $6,563 included), win rate 32%; native next-signal entries within 60 min after a cut, same side: 379 trades net -$25,922; longest same-side losing run (book, one day): set 6 vs base 2
 
+## L_vwap10__nx1 (36 months, matched entries 1581 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $1,392 / -$42,927 / -$14,659 / -$12,442 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.83 / 35% / -$1,399 vs 3.11 / 49% / -$2,482 | $92,976 / -$22,925 / -$11,092 / -$18,438 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $109,774 / -$51,594 / -$14,659 / -$12,442 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.19 / 37% / -$1,395 vs 3.56 / 55% / -$2,510 | $348,963 / -$32,889 / -$13,502 / -$18,438 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $144,339 / -$51,594 / -$14,659 / -$12,442 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.02 / 36% / -$1,318 vs 3.38 / 53% / -$2,455 | $537,188 / -$35,357 / -$24,375 / -$18,438 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $241,256 / -$52,958 / -$14,742 / -$12,442 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.09 / 36% / -$1,107 vs 2.34 / 53% / -$2,142 | $910,295 / -$65,426 / -$36,471 / -$18,438 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $70,648 / -$52,958 / -$14,742 / -$9,257 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.68 / 36% / -$980 vs 1.90 / 54% / -$1,924 | $291,906 / -$65,426 / -$36,471 / -$15,223 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $170,608 / -$51,594 / -$14,659 / -$12,442 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.90 / 36% / -$1,281 vs 3.23 / 52% / -$2,384 | $618,389 / -$35,357 / -$24,375 / -$18,438 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 846; full stops of base 654, avoided 464 ($667,417); false exits that would have reached breakeven or better 290 (-$793,574), reached the target 55 (-$333,186); net on cut trades -$114,083 total, -$135 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 118 (-$14,920 vs base), recovered by re-entry 36 (-$68,103), lost 218 (-$572,287)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 57 trades net -$4,801; longest same-side losing run (book, one day): set 3 vs base 2
+
+## L_vwap10__rc30 (36 months, matched entries 1545 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$3,711 / -$51,727 / -$17,957 / -$13,178 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.95 / 30% / -$1,129 vs 3.11 / 49% / -$2,482 | $85,877 / -$32,071 / -$15,193 / -$19,628 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $70,584 / -$51,727 / -$26,446 / -$13,178 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 6.82 / 31% / -$1,127 vs 3.56 / 55% / -$2,510 | $278,964 / -$38,136 / -$29,818 / -$20,395 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $44,486 / -$77,113 / -$26,446 / -$13,394 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.44 / 30% / -$1,075 vs 3.38 / 53% / -$2,455 | $382,223 / -$91,383 / -$33,199 / -$20,395 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $135,185 / -$78,267 / -$26,446 / -$13,394 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 4.37 / 31% / -$971 vs 2.34 / 53% / -$2,142 | $758,470 / -$91,383 / -$47,194 / -$20,395 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $74,070 / -$78,267 / -$26,046 / -$9,621 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 3.51 / 33% / -$885 vs 1.90 / 54% / -$1,924 | $314,368 / -$65,636 / -$47,194 / -$18,138 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $61,116 / -$77,113 / -$26,446 / -$13,394 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 6.07 / 30% / -$1,065 vs 3.23 / 52% / -$2,384 | $444,101 / -$91,383 / -$33,199 / -$20,395 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 833; full stops of base 654, avoided 452 ($653,262); false exits that would have reached breakeven or better 289 (-$797,781), reached the target 56 (-$340,740); net on cut trades -$134,008 total, -$161 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 115 (-$510 vs base), recovered by re-entry 76 (-$109,390), lost 181 (-$450,006)
+- re-entries: hook 665 trades, net -$65,730 (fees $9,632 included), win rate 25%; native next-signal entries within 60 min after a cut, same side: 520 trades net -$30,589; longest same-side losing run (book, one day): set 9 vs base 2
+
+## T_aggr_d40__nx (36 months, matched entries 1821 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,482 vs 3.11 / 49% / -$2,482 | $82,420 / -$31,290 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,510 vs 3.56 / 55% / -$2,510 | $443,443 / -$31,290 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,455 vs 3.38 / 53% / -$2,455 | $596,551 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 53% / -$2,142 vs 2.34 / 53% / -$2,142 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 54% / -$1,924 vs 1.90 / 54% / -$1,924 | $402,221 / -$50,104 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 52% / -$2,384 vs 3.23 / 52% / -$2,384 | $671,465 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 ($0 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_aggr_d60__nx (36 months, matched entries 1821 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,482 vs 3.11 / 49% / -$2,482 | $82,420 / -$31,290 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,510 vs 3.56 / 55% / -$2,510 | $443,443 / -$31,290 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,455 vs 3.38 / 53% / -$2,455 | $596,551 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 53% / -$2,142 vs 2.34 / 53% / -$2,142 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 54% / -$1,924 vs 1.90 / 54% / -$1,924 | $402,221 / -$50,104 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 52% / -$2,384 vs 3.23 / 52% / -$2,384 | $671,465 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 ($0 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_d40__nx (36 months, matched entries 1648 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$45,454 / -$73,638 / -$22,873 / -$14,388 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.74 / 35% / -$1,701 vs 3.11 / 49% / -$2,482 | $46,130 / -$42,562 / -$15,799 / -$16,575 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $61,099 / -$73,638 / -$25,696 / -$14,388 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.15 / 42% / -$1,783 vs 3.56 / 55% / -$2,510 | $299,037 / -$42,562 / -$20,543 / -$16,575 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $66,692 / -$73,638 / -$25,696 / -$14,388 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.93 / 42% / -$1,714 vs 3.38 / 53% / -$2,455 | $464,449 / -$45,327 / -$33,102 / -$18,136 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $201,172 / -$73,638 / -$25,696 / -$14,388 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.91 / 42% / -$1,422 vs 2.34 / 53% / -$2,142 | $879,193 / -$59,622 / -$33,102 / -$18,136 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $122,085 / -$42,239 / -$15,958 / -$7,780 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.45 / 42% / -$1,245 vs 1.90 / 54% / -$1,924 | $348,656 / -$59,622 / -$32,320 / -$15,946 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $79,087 / -$73,638 / -$25,696 / -$14,388 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.84 / 41% / -$1,641 vs 3.23 / 52% / -$2,384 | $530,537 / -$45,327 / -$33,102 / -$18,136 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 732; full stops of base 654, avoided 462 ($456,179); false exits that would have reached breakeven or better 175 (-$633,298), reached the target 39 (-$287,590); net on cut trades -$195,183 total, -$267 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 175 (-$5,270 vs base), recovered by re-entry 27 (-$51,648), lost 170 (-$577,005)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 75 trades net -$16,271; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_idx_d40_half__nx (36 months, matched entries 1813 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$8,143 / -$38,732 / -$18,698 / -$15,517 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.12 / 46% / -$2,172 vs 3.11 / 49% / -$2,482 | $81,088 / -$29,963 / -$12,313 / -$16,293 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $154,301 / -$38,732 / -$18,698 / -$15,517 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 52% / -$2,204 vs 3.56 / 55% / -$2,510 | $391,136 / -$29,963 / -$12,313 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $148,570 / -$38,732 / -$18,698 / -$15,517 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 50% / -$2,114 vs 3.38 / 53% / -$2,455 | $542,548 / -$43,586 / -$34,951 / -$17,104 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $304,166 / -$52,964 / -$18,698 / -$15,517 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 50% / -$1,785 vs 2.34 / 53% / -$2,142 | $977,712 / -$49,896 / -$37,925 / -$17,104 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $140,025 / -$52,964 / -$15,654 / -$9,912 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.89 / 50% / -$1,555 vs 1.90 / 54% / -$1,924 | $364,661 / -$49,896 / -$37,925 / -$16,465 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $164,141 / -$38,732 / -$18,698 / -$15,517 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 49% / -$2,046 vs 3.23 / 52% / -$2,384 | $613,051 / -$43,586 / -$34,951 / -$17,104 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$297,773 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_d40_tight__nx (36 months, matched entries 1680 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$36,182 / -$63,956 / -$19,089 / -$15,202 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.48 / 38% / -$1,884 vs 3.11 / 49% / -$2,482 | $55,403 / -$41,013 / -$14,180 / -$16,826 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $105,935 / -$63,956 / -$20,736 / -$15,202 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.89 / 45% / -$1,966 vs 3.56 / 55% / -$2,510 | $343,873 / -$41,013 / -$15,583 / -$16,826 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $105,371 / -$63,956 / -$20,736 / -$15,202 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.70 / 45% / -$1,887 vs 3.38 / 53% / -$2,455 | $501,317 / -$41,013 / -$27,901 / -$18,510 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $303,159 / -$63,956 / -$21,111 / -$15,202 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.70 / 45% / -$1,583 vs 2.34 / 53% / -$2,142 | $973,158 / -$50,877 / -$43,382 / -$18,510 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $166,119 / -$57,777 / -$21,111 / -$9,203 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.26 / 45% / -$1,380 vs 1.90 / 54% / -$1,924 | $386,478 / -$50,877 / -$43,382 / -$16,345 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $137,040 / -$63,956 / -$20,736 / -$15,202 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.58 / 45% / -$1,834 vs 3.23 / 52% / -$2,384 | $586,680 / -$41,013 / -$27,901 / -$18,510 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 354 (-$417,468 vs base), recovered by re-entry 0 ($0), lost 18 (-$30,515)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_idx_d60__nx (36 months, matched entries 1697 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$30,530 / -$57,366 / -$21,275 / -$14,913 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.51 / 40% / -$1,966 vs 3.11 / 49% / -$2,482 | $61,054 / -$34,709 / -$14,201 / -$17,738 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $110,987 / -$57,366 / -$24,679 / -$14,913 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.92 / 47% / -$2,076 vs 3.56 / 55% / -$2,510 | $348,925 / -$34,709 / -$19,527 / -$17,738 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $94,783 / -$57,366 / -$24,679 / -$14,913 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.68 / 46% / -$2,030 vs 3.38 / 53% / -$2,455 | $490,730 / -$45,722 / -$33,724 / -$17,738 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $272,263 / -$57,366 / -$24,679 / -$14,913 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.62 / 47% / -$1,764 vs 2.34 / 53% / -$2,142 | $943,973 / -$45,722 / -$33,724 / -$17,738 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $147,391 / -$48,447 / -$13,063 / -$8,599 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.16 / 49% / -$1,589 vs 1.90 / 54% / -$1,924 | $369,461 / -$44,067 / -$32,600 / -$16,329 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $124,872 / -$57,366 / -$24,679 / -$14,913 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.54 / 46% / -$1,963 vs 3.23 / 52% / -$2,384 | $574,512 / -$45,722 / -$33,724 / -$17,738 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 608; full stops of base 654, avoided 442 ($292,250); false exits that would have reached breakeven or better 95 (-$393,949), reached the target 21 (-$168,931); net on cut trades -$149,755 total, -$246 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 259 ($0 vs base), recovered by re-entry 6 (-$9,027), lost 107 (-$387,865)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 40 trades net -$9,266; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_ha_d40_2fam__nx (36 months, matched entries 1684 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$43,600 / -$77,130 / -$21,087 / -$14,405 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.55 / 39% / -$1,934 vs 3.11 / 49% / -$2,482 | $45,365 / -$35,371 / -$14,014 / -$20,352 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $116,497 / -$77,130 / -$23,234 / -$16,738 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.98 / 47% / -$2,040 vs 3.56 / 55% / -$2,510 | $353,066 / -$35,371 / -$18,082 / -$20,352 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $120,148 / -$77,130 / -$23,234 / -$16,738 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.76 / 46% / -$1,972 vs 3.38 / 53% / -$2,455 | $514,725 / -$41,730 / -$27,466 / -$20,352 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $202,246 / -$77,130 / -$23,234 / -$16,738 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.78 / 44% / -$1,588 vs 2.34 / 53% / -$2,142 | $869,396 / -$67,763 / -$42,577 / -$20,352 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $80,552 / -$61,392 / -$20,306 / -$8,821 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.33 / 44% / -$1,363 vs 1.90 / 54% / -$1,924 | $299,431 / -$67,763 / -$42,577 / -$16,356 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $121,694 / -$77,130 / -$23,234 / -$16,738 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.66 / 45% / -$1,876 vs 3.23 / 52% / -$2,384 | $569,965 / -$41,730 / -$27,466 / -$20,352 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 591; full stops of base 654, avoided 363 ($316,231); false exits that would have reached breakeven or better 136 (-$476,930), reached the target 25 (-$194,252); net on cut trades -$181,322 total, -$307 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 218 (-$5,270 vs base), recovered by re-entry 16 (-$31,422), lost 138 (-$454,836)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 40 trades net $1,145; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_ha_d40_2fam__rc30 (36 months, matched entries 1570 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$2,359 / -$46,610 / -$20,037 / -$11,542 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.86 / 41% / -$1,870 vs 3.11 / 49% / -$2,482 | $85,851 / -$40,987 / -$16,445 / -$16,075 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $184,204 / -$46,610 / -$20,037 / -$11,542 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.97 / 48% / -$1,996 vs 3.56 / 55% / -$2,510 | $387,430 / -$40,987 / -$16,445 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $205,260 / -$46,610 / -$20,037 / -$11,542 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.62 / 48% / -$1,942 vs 3.38 / 53% / -$2,455 | $540,087 / -$52,199 / -$22,022 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $290,022 / -$67,927 / -$26,154 / -$13,374 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.21 / 45% / -$1,625 vs 2.34 / 53% / -$2,142 | $904,231 / -$59,390 / -$46,131 / -$19,014 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $85,378 / -$67,927 / -$26,154 / -$13,374 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.61 / 44% / -$1,417 vs 1.90 / 54% / -$1,924 | $319,742 / -$59,390 / -$46,131 / -$15,684 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $204,644 / -$46,610 / -$20,037 / -$11,542 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.41 / 46% / -$1,879 vs 3.23 / 52% / -$2,384 | $584,489 / -$52,199 / -$22,979 / -$19,014 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 547; full stops of base 654, avoided 343 ($303,205); false exits that would have reached breakeven or better 127 (-$463,782), reached the target 25 (-$194,252); net on cut trades -$175,522 total, -$321 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 212 (-$2,770 vs base), recovered by re-entry 54 (-$88,764), lost 106 (-$225,755)
+- re-entries: hook 160 trades, net $16,792 (fees $2,197 included), win rate 48%; native next-signal entries within 60 min after a cut, same side: 293 trades net $11,341; longest same-side losing run (book, one day): set 6 vs base 2
+
+## T_idx_ha_d40_half__nx (36 months, matched entries 1816 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$14,490 / -$45,516 / -$20,245 / -$15,526 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.12 / 46% / -$2,244 vs 3.11 / 49% / -$2,482 | $74,740 / -$31,010 / -$13,171 / -$16,302 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $176,770 / -$45,516 / -$20,245 / -$15,526 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.57 / 53% / -$2,309 vs 3.56 / 55% / -$2,510 | $412,354 / -$31,010 / -$13,171 / -$16,302 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $169,969 / -$45,516 / -$20,245 / -$15,526 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 51% / -$2,234 vs 3.38 / 53% / -$2,455 | $562,696 / -$42,469 / -$33,074 / -$16,302 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $313,672 / -$59,117 / -$20,245 / -$15,526 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 50% / -$1,882 vs 2.34 / 53% / -$2,142 | $983,548 / -$56,132 / -$38,922 / -$16,629 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $127,952 / -$59,117 / -$16,651 / -$10,057 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.89 / 51% / -$1,637 vs 1.90 / 54% / -$1,924 | $350,168 / -$56,132 / -$38,922 / -$16,629 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $185,721 / -$45,516 / -$20,245 / -$15,526 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 50% / -$2,161 vs 3.23 / 52% / -$2,384 | $633,380 / -$42,469 / -$33,074 / -$16,302 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$221,849 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_ha_d40_t30m__nx (36 months, matched entries 1712 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$38,718 / -$73,722 / -$20,271 / -$14,762 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.45 / 41% / -$2,084 vs 3.11 / 49% / -$2,482 | $50,513 / -$31,546 / -$13,198 / -$15,538 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $158,307 / -$73,722 / -$20,271 / -$14,762 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.82 / 50% / -$2,203 vs 3.56 / 55% / -$2,510 | $395,142 / -$31,546 / -$13,198 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $158,172 / -$73,722 / -$20,271 / -$14,762 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.64 / 48% / -$2,099 vs 3.38 / 53% / -$2,455 | $553,015 / -$48,649 / -$33,865 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $299,035 / -$73,722 / -$20,271 / -$14,762 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.68 / 46% / -$1,682 vs 2.34 / 53% / -$2,142 | $969,801 / -$48,649 / -$41,372 / -$16,356 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $121,764 / -$58,165 / -$19,101 / -$11,241 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.24 / 46% / -$1,433 vs 1.90 / 54% / -$1,924 | $343,993 / -$48,385 / -$41,372 / -$16,356 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $177,271 / -$73,722 / -$20,271 / -$14,762 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.56 / 47% / -$1,999 vs 3.23 / 52% / -$2,384 | $625,807 / -$48,649 / -$33,865 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 486; full stops of base 654, avoided 286 ($250,222); false exits that would have reached breakeven or better 111 (-$340,414), reached the target 13 (-$94,074); net on cut trades -$108,919 total, -$224 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 251 (-$1,420 vs base), recovered by re-entry 14 (-$39,741), lost 107 (-$277,940)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 19 trades net -$4,545; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_ha_d40_third__nx (36 months, matched entries 1821 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$8,219 / -$39,568 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,474 vs 3.11 / 49% / -$2,482 | $81,616 / -$31,895 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $200,840 / -$39,568 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,498 vs 3.56 / 55% / -$2,510 | $437,029 / -$31,895 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $195,504 / -$39,696 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,443 vs 3.38 / 53% / -$2,455 | $588,836 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $380,392 / -$61,190 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 53% / -$2,123 vs 2.34 / 53% / -$2,142 | $1,050,872 / -$48,581 / -$35,977 / -$17,255 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $166,026 / -$61,190 / -$13,949 / -$11,432 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 54% / -$1,898 vs 1.90 / 54% / -$1,924 | $388,242 / -$48,581 / -$35,977 / -$17,255 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $214,366 / -$39,696 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 52% / -$2,371 vs 3.23 / 52% / -$2,384 | $662,631 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$35,472 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_ha_d40_tight__nx (36 months, matched entries 1726 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$23,580 / -$55,139 / -$21,945 / -$15,202 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.35 / 43% / -$2,107 vs 3.11 / 49% / -$2,482 | $65,650 / -$40,459 / -$14,871 / -$15,978 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $162,175 / -$55,139 / -$21,945 / -$15,202 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.81 / 50% / -$2,184 vs 3.56 / 55% / -$2,510 | $399,010 / -$40,459 / -$14,871 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $143,025 / -$55,139 / -$21,945 / -$15,202 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.62 / 48% / -$2,109 vs 3.38 / 53% / -$2,455 | $537,003 / -$44,416 / -$31,816 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $307,267 / -$56,701 / -$23,196 / -$15,202 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.59 / 48% / -$1,774 vs 2.34 / 53% / -$2,142 | $979,574 / -$55,319 / -$45,467 / -$16,510 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $154,248 / -$56,701 / -$23,196 / -$10,543 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.13 / 49% / -$1,543 vs 1.90 / 54% / -$1,924 | $378,884 / -$55,319 / -$45,467 / -$16,510 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $153,018 / -$55,139 / -$21,945 / -$15,202 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.48 / 47% / -$2,045 vs 3.23 / 52% / -$2,384 | $600,689 / -$44,416 / -$31,816 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 360 (-$292,773 vs base), recovered by re-entry 0 ($0), lost 12 (-$19,326)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_idx_ha_d60_2fam__nx (36 months, matched entries 1723 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$14,628 / -$48,323 / -$22,542 / -$14,930 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.37 / 44% / -$2,140 vs 3.11 / 49% / -$2,482 | $74,602 / -$32,488 / -$15,468 / -$15,706 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $170,934 / -$48,323 / -$22,542 / -$14,930 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.80 / 51% / -$2,246 vs 3.56 / 55% / -$2,510 | $407,768 / -$32,488 / -$15,468 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $171,763 / -$48,323 / -$22,542 / -$14,930 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.60 / 50% / -$2,178 vs 3.38 / 53% / -$2,455 | $566,606 / -$39,193 / -$27,758 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $321,916 / -$61,082 / -$22,542 / -$14,930 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.53 / 49% / -$1,883 vs 2.34 / 53% / -$2,142 | $989,331 / -$54,601 / -$41,220 / -$16,821 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $122,205 / -$61,082 / -$18,949 / -$9,195 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.08 / 50% / -$1,684 vs 1.90 / 54% / -$1,924 | $341,084 / -$54,601 / -$41,220 / -$16,821 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $199,711 / -$48,323 / -$22,542 / -$14,930 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.43 / 49% / -$2,115 vs 3.23 / 52% / -$2,384 | $648,247 / -$39,193 / -$27,758 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 465; full stops of base 654, avoided 340 ($205,050); false exits that would have reached breakeven or better 63 (-$264,330), reached the target 11 (-$98,451); net on cut trades -$103,540 total, -$223 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 295 ($0 vs base), recovered by re-entry 3 (-$4,934), lost 74 (-$261,525)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 20 trades net $6,957; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_imb_d40__nx (36 months, matched entries 1670 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$32,051 / -$71,530 / -$17,637 / -$15,760 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.55 / 40% / -$1,959 vs 3.11 / 49% / -$2,482 | $60,139 / -$26,858 / -$9,338 / -$16,798 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $114,686 / -$71,530 / -$23,060 / -$15,760 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.98 / 46% / -$1,989 vs 3.56 / 55% / -$2,510 | $353,229 / -$29,374 / -$17,908 / -$16,798 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $101,288 / -$71,530 / -$23,060 / -$15,760 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.77 / 45% / -$1,939 vs 3.38 / 53% / -$2,455 | $498,985 / -$43,299 / -$30,373 / -$18,143 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $149,014 / -$71,530 / -$23,060 / -$15,760 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.76 / 44% / -$1,615 vs 2.34 / 53% / -$2,142 | $827,380 / -$83,480 / -$30,373 / -$18,143 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $36,681 / -$63,187 / -$15,439 / -$10,313 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.30 / 44% / -$1,427 vs 1.90 / 54% / -$1,924 | $263,657 / -$83,480 / -$26,773 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $112,333 / -$71,530 / -$23,060 / -$15,760 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.67 / 44% / -$1,847 vs 3.23 / 52% / -$2,384 | $563,723 / -$43,299 / -$30,373 / -$18,143 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 586; full stops of base 654, avoided 363 ($343,401); false exits that would have reached breakeven or better 141 (-$553,022), reached the target 35 (-$257,424); net on cut trades -$231,016 total, -$394 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 206 (-$2,715 vs base), recovered by re-entry 21 (-$70,461), lost 145 (-$491,321)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 38 trades net $14,528; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_imb_d40_half__nx (36 months, matched entries 1818 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$8,148 / -$42,103 / -$17,799 / -$15,658 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 46% / -$2,218 vs 3.11 / 49% / -$2,482 | $81,687 / -$25,454 / -$11,022 / -$15,840 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $181,196 / -$42,103 / -$17,799 / -$15,658 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 53% / -$2,269 vs 3.56 / 55% / -$2,510 | $418,636 / -$25,454 / -$11,022 / -$15,840 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $176,331 / -$42,103 / -$17,799 / -$15,658 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 51% / -$2,203 vs 3.38 / 53% / -$2,455 | $570,914 / -$42,013 / -$33,104 / -$15,840 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $309,619 / -$67,103 / -$17,799 / -$15,658 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.35 / 50% / -$1,872 vs 2.34 / 53% / -$2,142 | $986,961 / -$52,578 / -$33,104 / -$16,765 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $120,557 / -$67,103 / -$14,130 / -$10,706 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 51% / -$1,640 vs 1.90 / 54% / -$1,924 | $348,384 / -$52,578 / -$32,531 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $189,063 / -$42,103 / -$17,799 / -$15,658 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 50% / -$2,138 vs 3.23 / 52% / -$2,384 | $638,578 / -$42,013 / -$33,104 / -$15,840 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$250,353 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_imb_d40_tight__nx (36 months, matched entries 1727 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$10,421 / -$44,838 / -$18,644 / -$15,327 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.29 / 46% / -$2,197 vs 3.11 / 49% / -$2,482 | $78,809 / -$37,198 / -$13,001 / -$16,103 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $178,708 / -$44,838 / -$18,644 / -$15,327 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.73 / 52% / -$2,267 vs 3.56 / 55% / -$2,510 | $415,542 / -$37,198 / -$13,001 / -$16,103 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $174,011 / -$44,838 / -$18,644 / -$15,327 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.51 / 51% / -$2,215 vs 3.38 / 53% / -$2,455 | $567,988 / -$45,217 / -$31,356 / -$16,103 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $306,651 / -$53,479 / -$18,644 / -$15,327 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.51 / 50% / -$1,896 vs 2.34 / 53% / -$2,142 | $980,197 / -$60,708 / -$34,227 / -$16,765 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $120,642 / -$53,479 / -$13,003 / -$10,857 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.06 / 51% / -$1,698 vs 1.90 / 54% / -$1,924 | $345,278 / -$60,708 / -$34,227 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $186,009 / -$44,838 / -$18,644 / -$15,327 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.41 / 49% / -$2,127 vs 3.23 / 52% / -$2,384 | $634,919 / -$45,217 / -$31,356 / -$16,103 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 359 (-$250,119 vs base), recovered by re-entry 0 ($0), lost 13 (-$12,462)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_imb_d60__nx (36 months, matched entries 1725 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$40,360 / -$70,501 / -$20,430 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.35 / 42% / -$2,230 vs 3.11 / 49% / -$2,482 | $51,829 / -$44,526 / -$17,744 / -$18,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $147,734 / -$70,501 / -$20,430 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.75 / 50% / -$2,272 vs 3.56 / 55% / -$2,510 | $386,277 / -$44,526 / -$17,744 / -$18,263 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $127,777 / -$70,501 / -$20,430 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.55 / 49% / -$2,226 vs 3.38 / 53% / -$2,455 | $523,464 / -$44,526 / -$30,701 / -$18,263 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $258,564 / -$70,501 / -$20,430 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.51 / 49% / -$1,928 vs 2.34 / 53% / -$2,142 | $926,374 / -$79,610 / -$30,701 / -$18,263 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $128,551 / -$45,410 / -$16,507 / -$13,726 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.05 / 50% / -$1,734 vs 1.90 / 54% / -$1,924 | $345,742 / -$79,610 / -$27,344 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $130,013 / -$70,501 / -$20,430 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.43 / 48% / -$2,146 vs 3.23 / 52% / -$2,384 | $580,632 / -$44,526 / -$30,701 / -$18,263 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 402; full stops of base 654, avoided 296 ($182,159); false exits that would have reached breakeven or better 62 (-$268,715), reached the target 10 (-$96,330); net on cut trades -$114,018 total, -$284 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 293 (-$2,960 vs base), recovered by re-entry 4 (-$11,903), lost 75 (-$276,415)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 18 trades net $5,020; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_imb_vol_d40_2fam__nx (36 months, matched entries 1798 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,482 vs 3.11 / 49% / -$2,482 | $82,420 / -$31,290 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,510 vs 3.56 / 55% / -$2,510 | $443,443 / -$31,290 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $194,607 / -$49,060 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,441 vs 3.38 / 53% / -$2,455 | $587,939 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $353,952 / -$58,671 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.38 / 52% / -$2,099 vs 2.34 / 53% / -$2,142 | $1,024,432 / -$54,949 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $136,635 / -$58,671 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.93 / 53% / -$1,896 vs 1.90 / 54% / -$1,924 | $358,852 / -$54,949 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $217,316 / -$49,060 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.26 / 51% / -$2,327 vs 3.23 / 52% / -$2,384 | $665,581 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 70; full stops of base 654, avoided 42 ($32,764); false exits that would have reached breakeven or better 16 (-$53,708), reached the target 2 (-$18,159); net on cut trades -$28,048 total, -$401 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 352 ($3,530 vs base), recovered by re-entry 2 (-$11,486), lost 18 (-$43,023)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_imb_vol_d40_2fam__rc30 (36 months, matched entries 1613 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $21,070 / -$32,718 / -$17,159 / -$10,172 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.05 / 50% / -$2,420 vs 3.11 / 49% / -$2,482 | $109,279 / -$34,383 / -$15,328 / -$16,282 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $223,124 / -$32,718 / -$17,159 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.35 / 54% / -$2,452 vs 3.56 / 55% / -$2,510 | $425,875 / -$40,526 / -$15,328 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $242,095 / -$37,773 / -$19,837 / -$11,073 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.01 / 54% / -$2,439 vs 3.38 / 53% / -$2,455 | $582,680 / -$57,017 / -$29,460 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $426,134 / -$47,988 / -$21,741 / -$11,073 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.66 / 52% / -$2,110 vs 2.34 / 53% / -$2,142 | $1,046,244 / -$58,222 / -$35,333 / -$17,990 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $152,864 / -$47,988 / -$21,741 / -$10,512 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.08 / 53% / -$1,897 vs 1.90 / 54% / -$1,924 | $387,371 / -$58,222 / -$35,333 / -$15,127 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $273,270 / -$37,773 / -$19,837 / -$11,073 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.81 / 52% / -$2,338 vs 3.23 / 52% / -$2,384 | $658,873 / -$57,017 / -$29,460 / -$17,990 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 65; full stops of base 654, avoided 40 ($31,473); false exits that would have reached breakeven or better 16 (-$53,708), reached the target 2 (-$18,159); net on cut trades -$28,282 total, -$435 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 327 (-$2,435 vs base), recovered by re-entry 4 (-$9,588), lost 41 (-$54,953)
+- re-entries: hook 11 trades, net $4,813 (fees $160 included), win rate 55%; native next-signal entries within 60 min after a cut, same side: 29 trades net $29,847; longest same-side losing run (book, one day): set 4 vs base 2
+
+## T_imb_vol_d60_2fam__nx (36 months, matched entries 1806 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,482 vs 3.11 / 49% / -$2,482 | $82,420 / -$31,290 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,510 vs 3.56 / 55% / -$2,510 | $443,443 / -$31,290 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $195,038 / -$48,629 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,440 vs 3.38 / 53% / -$2,455 | $588,370 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $371,987 / -$60,412 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.36 / 53% / -$2,119 vs 2.34 / 53% / -$2,142 | $1,042,467 / -$49,582 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $157,300 / -$60,412 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.91 / 54% / -$1,917 vs 1.90 / 54% / -$1,924 | $379,516 / -$49,582 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $214,687 / -$48,629 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.25 / 51% / -$2,341 vs 3.23 / 52% / -$2,384 | $662,951 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 45; full stops of base 654, avoided 34 ($18,010); false exits that would have reached breakeven or better 8 (-$26,253), reached the target 1 (-$6,318); net on cut trades -$13,010 total, -$289 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 362 ($3,530 vs base), recovered by re-entry 0 ($0), lost 10 (-$27,338)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_pull_d40__nx (36 months, matched entries 1789 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$13,012 / -$44,347 / -$19,984 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.20 / 47% / -$2,429 vs 3.11 / 49% / -$2,482 | $76,823 / -$36,887 / -$12,910 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $191,810 / -$44,347 / -$19,984 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.61 / 53% / -$2,462 vs 3.56 / 55% / -$2,510 | $427,999 / -$36,887 / -$12,910 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $196,945 / -$44,347 / -$19,984 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.40 / 53% / -$2,414 vs 3.38 / 53% / -$2,455 | $590,277 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $395,274 / -$60,500 / -$19,984 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.40 / 52% / -$2,047 vs 2.34 / 53% / -$2,142 | $1,064,445 / -$48,250 / -$33,461 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $170,930 / -$60,500 / -$12,897 / -$11,124 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.98 / 53% / -$1,807 vs 1.90 / 54% / -$1,924 | $391,836 / -$48,250 / -$32,308 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $224,345 / -$44,347 / -$19,984 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.25 / 52% / -$2,330 vs 3.23 / 52% / -$2,384 | $672,609 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 111; full stops of base 654, avoided 75 ($64,853); false exits that would have reached breakeven or better 18 (-$60,960), reached the target 4 (-$27,064); net on cut trades -$1,865 total, -$17 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 349 ($2,640 vs base), recovered by re-entry 0 ($0), lost 23 (-$76,046)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 6 trades net $5,538; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_pull_d60__nx (36 months, matched entries 1806 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$18,694 / -$49,697 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.18 / 47% / -$2,451 vs 3.11 / 49% / -$2,482 | $71,141 / -$38,254 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $197,019 / -$49,697 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.60 / 54% / -$2,490 vs 3.56 / 55% / -$2,510 | $433,208 / -$38,254 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $192,433 / -$49,697 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.40 / 53% / -$2,434 vs 3.38 / 53% / -$2,455 | $585,765 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $377,767 / -$68,131 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.37 / 53% / -$2,112 vs 2.34 / 53% / -$2,142 | $1,045,841 / -$49,396 / -$35,728 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $163,015 / -$68,131 / -$13,457 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.92 / 54% / -$1,894 vs 1.90 / 54% / -$1,924 | $382,825 / -$49,396 / -$35,728 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $214,752 / -$49,697 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.25 / 52% / -$2,357 vs 3.23 / 52% / -$2,384 | $663,016 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 64; full stops of base 654, avoided 48 ($22,922); false exits that would have reached breakeven or better 8 (-$22,889), reached the target 2 (-$10,620); net on cut trades -$4,297 total, -$67 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 363 ($2,640 vs base), recovered by re-entry 0 ($0), lost 9 (-$26,919)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 1 trades net -$1,595; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_d40__nx (36 months, matched entries 1590 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$45,237 / -$89,656 / -$20,200 / -$16,145 / -$4,894 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.34 / 31% / -$1,443 vs 3.11 / 49% / -$2,482 | $47,663 / -$32,408 / -$13,011 / -$17,531 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $74,986 / -$107,864 / -$32,111 / -$16,145 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.51 / 37% / -$1,498 vs 3.56 / 55% / -$2,510 | $310,438 / -$42,892 / -$32,185 / -$17,531 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $71,672 / -$107,864 / -$32,111 / -$16,145 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.27 / 37% / -$1,454 vs 3.38 / 53% / -$2,455 | $466,278 / -$47,544 / -$32,185 / -$17,802 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $128,026 / -$107,864 / -$32,111 / -$16,145 / -$4,964 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.12 / 38% / -$1,262 vs 2.34 / 53% / -$2,142 | $803,732 / -$76,848 / -$32,185 / -$17,802 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $71,667 / -$63,921 / -$18,308 / -$10,710 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.60 / 39% / -$1,136 vs 1.90 / 54% / -$1,924 | $295,065 / -$76,848 / -$31,356 / -$15,149 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $56,360 / -$107,864 / -$32,111 / -$16,145 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.13 / 36% / -$1,410 vs 3.23 / 52% / -$2,384 | $508,667 / -$47,544 / -$32,185 / -$17,802 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 853; full stops of base 654, avoided 518 ($597,104); false exits that would have reached breakeven or better 243 (-$838,094), reached the target 53 (-$360,448); net on cut trades -$247,681 total, -$290 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 94 (-$1,570 vs base), recovered by re-entry 37 (-$84,722), lost 241 (-$783,813)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 113 trades net -$7,951; longest same-side losing run (book, one day): set 4 vs base 2
+
+## T_tape_d40_half__nx (36 months, matched entries 1812 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$15,938 / -$45,063 / -$16,245 / -$15,341 / -$4,894 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.12 / 44% / -$2,010 vs 3.11 / 49% / -$2,482 | $73,292 / -$27,023 / -$10,617 / -$16,117 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $159,137 / -$45,063 / -$16,245 / -$15,341 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 51% / -$2,039 vs 3.56 / 55% / -$2,510 | $394,581 / -$27,023 / -$10,617 / -$16,117 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $146,800 / -$45,063 / -$16,245 / -$15,341 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 50% / -$1,982 vs 3.38 / 53% / -$2,455 | $539,387 / -$42,867 / -$32,684 / -$16,117 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $281,488 / -$59,954 / -$16,245 / -$15,341 / -$4,964 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.35 / 48% / -$1,667 vs 2.34 / 53% / -$2,142 | $955,538 / -$47,773 / -$35,723 / -$16,117 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $125,962 / -$59,954 / -$16,186 / -$9,915 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 48% / -$1,458 vs 1.90 / 54% / -$1,924 | $352,492 / -$47,773 / -$35,723 / -$16,021 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $155,527 / -$45,063 / -$16,245 / -$15,341 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 48% / -$1,911 vs 3.23 / 52% / -$2,384 | $603,046 / -$42,867 / -$32,684 / -$16,117 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$404,891 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_d40_tight__nx (36 months, matched entries 1625 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$52,006 / -$85,266 / -$20,911 / -$14,087 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.86 / 34% / -$1,647 vs 3.11 / 49% / -$2,482 | $38,185 / -$35,053 / -$11,674 / -$17,166 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $68,333 / -$94,903 / -$27,669 / -$14,087 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.18 / 40% / -$1,704 vs 3.56 / 55% / -$2,510 | $301,076 / -$48,027 / -$27,743 / -$17,166 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $62,222 / -$94,903 / -$27,669 / -$14,087 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.94 / 40% / -$1,655 vs 3.38 / 53% / -$2,455 | $454,984 / -$48,027 / -$30,935 / -$17,485 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $260,680 / -$94,903 / -$27,669 / -$14,087 / -$4,964 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.83 / 42% / -$1,435 vs 2.34 / 53% / -$2,142 | $930,212 / -$48,027 / -$30,935 / -$17,485 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $175,172 / -$40,290 / -$10,754 / -$8,728 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.34 / 44% / -$1,285 vs 1.90 / 54% / -$1,924 | $395,630 / -$47,866 / -$26,493 / -$15,865 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $85,508 / -$94,903 / -$27,669 / -$14,087 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.79 / 40% / -$1,606 vs 3.23 / 52% / -$2,384 | $534,582 / -$48,027 / -$30,935 / -$17,485 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 344 (-$556,301 vs base), recovered by re-entry 0 ($0), lost 28 (-$54,545)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_d60__nx (36 months, matched entries 1675 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$25,582 / -$69,827 / -$15,781 / -$15,140 / -$4,894 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.62 / 41% / -$1,904 vs 3.11 / 49% / -$2,482 | $66,002 / -$25,023 / -$10,275 / -$17,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $119,126 / -$69,827 / -$36,199 / -$15,326 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.98 / 47% / -$1,988 vs 3.56 / 55% / -$2,510 | $353,088 / -$46,045 / -$36,272 / -$17,263 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $86,597 / -$69,827 / -$36,199 / -$15,326 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.75 / 45% / -$1,925 vs 3.38 / 53% / -$2,455 | $477,703 / -$46,045 / -$36,272 / -$18,556 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $190,173 / -$70,090 / -$36,199 / -$15,326 / -$4,964 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.70 / 46% / -$1,686 vs 2.34 / 53% / -$2,142 | $861,420 / -$63,091 / -$36,272 / -$18,556 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $70,200 / -$70,090 / -$16,538 / -$8,943 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.23 / 47% / -$1,536 vs 1.90 / 54% / -$1,924 | $295,409 / -$63,091 / -$34,172 / -$15,080 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $119,973 / -$69,827 / -$36,199 / -$15,326 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.61 / 44% / -$1,863 vs 3.23 / 52% / -$2,384 | $566,011 / -$46,045 / -$36,272 / -$18,556 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 698; full stops of base 654, avoided 512 ($373,942); false exits that would have reached breakeven or better 120 (-$489,933), reached the target 26 (-$199,131); net on cut trades -$155,730 total, -$223 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 227 (-$5,590 vs base), recovered by re-entry 11 (-$29,393), lost 134 (-$481,476)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 47 trades net $12,848; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_fr3_d40_2fam__nx (36 months, matched entries 1663 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$53,138 / -$83,890 / -$21,221 / -$14,870 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.69 / 38% / -$1,863 vs 3.11 / 49% / -$2,482 | $38,447 / -$35,936 / -$14,148 / -$16,478 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $108,264 / -$83,890 / -$21,221 / -$14,870 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.04 / 45% / -$1,952 vs 3.56 / 55% / -$2,510 | $346,202 / -$35,936 / -$14,148 / -$16,478 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $79,916 / -$83,890 / -$21,221 / -$14,870 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.82 / 44% / -$1,867 vs 3.38 / 53% / -$2,455 | $477,873 / -$48,095 / -$32,663 / -$18,048 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $235,813 / -$83,890 / -$21,221 / -$14,870 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.83 / 44% / -$1,528 vs 2.34 / 53% / -$2,142 | $909,533 / -$48,095 / -$33,037 / -$18,048 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $133,449 / -$72,282 / -$14,672 / -$9,127 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.38 / 44% / -$1,315 vs 1.90 / 54% / -$1,924 | $355,519 / -$45,135 / -$33,037 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $102,364 / -$83,890 / -$21,221 / -$14,870 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.71 / 43% / -$1,794 vs 3.23 / 52% / -$2,384 | $554,014 / -$48,095 / -$32,663 / -$18,048 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 651; full stops of base 654, avoided 413 ($373,068); false exits that would have reached breakeven or better 154 (-$528,263), reached the target 26 (-$199,267); net on cut trades -$170,755 total, -$262 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 199 (-$1,320 vs base), recovered by re-entry 21 (-$45,854), lost 152 (-$457,598)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 37 trades net $6,576; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_fr3_d40_2fam__rc30 (36 months, matched entries 1559 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$25,550 / -$68,226 / -$19,232 / -$10,393 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.98 / 39% / -$1,812 vs 3.11 / 49% / -$2,482 | $61,729 / -$44,285 / -$20,046 / -$17,520 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $144,013 / -$68,226 / -$19,232 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.10 / 46% / -$1,940 vs 3.56 / 55% / -$2,510 | $354,875 / -$44,285 / -$20,046 / -$17,520 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $122,986 / -$68,226 / -$19,262 / -$12,889 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.83 / 45% / -$1,855 vs 3.38 / 53% / -$2,455 | $464,428 / -$60,238 / -$24,537 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $255,275 / -$79,711 / -$24,388 / -$12,889 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.31 / 44% / -$1,564 vs 2.34 / 53% / -$2,142 | $876,714 / -$60,238 / -$42,166 / -$17,990 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $103,563 / -$79,711 / -$24,388 / -$10,123 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.65 / 44% / -$1,365 vs 1.90 / 54% / -$1,924 | $338,543 / -$57,401 / -$42,166 / -$16,157 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $151,711 / -$68,226 / -$19,262 / -$12,889 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.59 / 44% / -$1,792 vs 3.23 / 52% / -$2,384 | $538,172 / -$60,238 / -$24,537 / -$17,990 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 604; full stops of base 654, avoided 384 ($349,905); false exits that would have reached breakeven or better 146 (-$507,659), reached the target 26 (-$199,267); net on cut trades -$174,637 total, -$289 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 191 (-$1,890 vs base), recovered by re-entry 71 (-$112,192), lost 110 (-$211,137)
+- re-entries: hook 196 trades, net $39,527 (fees $2,652 included), win rate 49%; native next-signal entries within 60 min after a cut, same side: 326 trades net $4,534; longest same-side losing run (book, one day): set 6 vs base 2
+
+## T_tape_fr3_d60_2fam__nx (36 months, matched entries 1710 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$30,006 / -$64,979 / -$21,102 / -$15,140 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.42 / 43% / -$2,090 vs 3.11 / 49% / -$2,482 | $61,578 / -$31,063 / -$14,383 / -$16,478 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $141,750 / -$64,979 / -$21,102 / -$15,140 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.82 / 49% / -$2,167 vs 3.56 / 55% / -$2,510 | $380,938 / -$31,063 / -$14,383 / -$16,478 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $114,759 / -$64,979 / -$21,102 / -$15,140 / -$4,954 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.61 / 48% / -$2,099 vs 3.38 / 53% / -$2,455 | $511,091 / -$43,686 / -$31,653 / -$18,093 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $227,651 / -$79,818 / -$22,347 / -$15,140 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.58 / 48% / -$1,817 vs 2.34 / 53% / -$2,142 | $899,875 / -$54,117 / -$44,618 / -$18,093 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $93,279 / -$79,818 / -$22,347 / -$9,570 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.13 / 49% / -$1,634 vs 1.90 / 54% / -$1,924 | $314,239 / -$54,117 / -$44,618 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $134,372 / -$64,979 / -$21,102 / -$15,140 / -$4,954 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.46 / 47% / -$2,031 vs 3.23 / 52% / -$2,384 | $585,636 / -$43,686 / -$31,653 / -$18,093 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 544; full stops of base 654, avoided 406 ($253,882); false exits that would have reached breakeven or better 84 (-$365,033), reached the target 17 (-$148,970); net on cut trades -$144,914 total, -$266 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 269 (-$5,590 vs base), recovered by re-entry 6 (-$21,537), lost 97 (-$340,741)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 18 trades net $4,181; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_idx_d40_2fam__nx (36 months, matched entries 1687 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$38,247 / -$68,676 / -$22,627 / -$15,673 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.54 / 40% / -$2,005 vs 3.11 / 49% / -$2,482 | $53,792 / -$35,211 / -$15,553 / -$16,515 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $125,311 / -$68,676 / -$22,627 / -$15,673 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.95 / 47% / -$2,047 vs 3.56 / 55% / -$2,510 | $364,955 / -$35,211 / -$15,553 / -$16,515 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $118,719 / -$68,676 / -$22,627 / -$15,673 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.76 / 46% / -$1,955 vs 3.38 / 53% / -$2,455 | $515,506 / -$39,705 / -$27,091 / -$16,515 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $247,011 / -$68,676 / -$22,627 / -$15,673 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.79 / 45% / -$1,590 vs 2.34 / 53% / -$2,142 | $917,851 / -$51,744 / -$44,101 / -$16,765 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $107,151 / -$57,482 / -$21,830 / -$9,727 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.35 / 44% / -$1,376 vs 1.90 / 54% / -$1,924 | $327,510 / -$51,744 / -$44,101 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $139,861 / -$68,676 / -$22,627 / -$15,673 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.67 / 45% / -$1,863 vs 3.23 / 52% / -$2,384 | $590,341 / -$39,705 / -$27,091 / -$16,515 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 579; full stops of base 654, avoided 358 ($317,514); false exits that would have reached breakeven or better 134 (-$448,741), reached the target 21 (-$155,970); net on cut trades -$154,997 total, -$268 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 225 (-$1,420 vs base), recovered by re-entry 22 (-$43,796), lost 125 (-$378,340)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 46 trades net $9,441; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_idx_d40_2fam__rc30 (36 months, matched entries 1576 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,482 / -$54,455 / -$29,630 / -$15,303 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.80 / 41% / -$1,921 vs 3.11 / 49% / -$2,482 | $80,727 / -$50,928 / -$22,556 / -$17,128 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $189,376 / -$54,455 / -$29,630 / -$15,303 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.02 / 47% / -$1,981 vs 3.56 / 55% / -$2,510 | $392,127 / -$50,928 / -$22,556 / -$17,128 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $185,546 / -$54,455 / -$29,630 / -$15,303 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.68 / 47% / -$1,941 vs 3.38 / 53% / -$2,455 | $522,431 / -$54,743 / -$22,556 / -$18,182 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $275,327 / -$76,915 / -$29,630 / -$15,303 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.23 / 45% / -$1,634 vs 2.34 / 53% / -$2,142 | $891,812 / -$54,743 / -$46,737 / -$18,667 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $78,912 / -$76,915 / -$27,540 / -$13,266 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.60 / 44% / -$1,430 vs 1.90 / 54% / -$1,924 | $313,493 / -$54,631 / -$46,737 / -$18,667 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $196,415 / -$54,455 / -$29,630 / -$15,303 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.48 / 45% / -$1,872 vs 3.23 / 52% / -$2,384 | $578,319 / -$54,743 / -$22,556 / -$18,182 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 537; full stops of base 654, avoided 334 ($295,842); false exits that would have reached breakeven or better 127 (-$433,837), reached the target 21 (-$155,970); net on cut trades -$156,449 total, -$291 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 220 (-$895 vs base), recovered by re-entry 53 (-$74,871), lost 99 (-$206,471)
+- re-entries: hook 163 trades, net -$1,156 (fees $2,309 included), win rate 45%; native next-signal entries within 60 min after a cut, same side: 259 trades net $5,327; longest same-side losing run (book, one day): set 5 vs base 2
+
+## T_tape_idx_d40_half__nx (36 months, matched entries 1818 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$12,880 / -$44,030 / -$19,334 / -$15,949 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.12 / 46% / -$2,261 vs 3.11 / 49% / -$2,482 | $76,955 / -$30,437 / -$12,321 / -$16,120 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $179,441 / -$44,030 / -$19,334 / -$15,949 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 53% / -$2,305 vs 3.56 / 55% / -$2,510 | $416,881 / -$30,437 / -$12,321 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $169,400 / -$44,030 / -$19,334 / -$15,949 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 51% / -$2,233 vs 3.38 / 53% / -$2,455 | $563,983 / -$41,752 / -$33,071 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $335,035 / -$58,388 / -$19,334 / -$15,949 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 50% / -$1,881 vs 2.34 / 53% / -$2,142 | $1,006,766 / -$48,375 / -$39,367 / -$16,765 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $143,527 / -$58,388 / -$17,096 / -$10,474 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 50% / -$1,634 vs 1.90 / 54% / -$1,924 | $365,743 / -$48,375 / -$39,367 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $191,508 / -$44,030 / -$19,334 / -$15,949 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 50% / -$2,165 vs 3.23 / 52% / -$2,384 | $641,023 / -$41,752 / -$33,071 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$199,282 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_idx_d40_t30m__nx (36 months, matched entries 1711 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$42,578 / -$72,400 / -$22,578 / -$16,030 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.48 / 42% / -$2,154 vs 3.11 / 49% / -$2,482 | $47,257 / -$37,388 / -$15,505 / -$16,201 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $165,029 / -$72,400 / -$22,578 / -$16,030 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.85 / 50% / -$2,222 vs 3.56 / 55% / -$2,510 | $402,469 / -$37,388 / -$15,505 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $161,783 / -$72,400 / -$22,578 / -$16,030 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.66 / 49% / -$2,115 vs 3.38 / 53% / -$2,455 | $556,366 / -$45,723 / -$33,625 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $286,809 / -$72,400 / -$22,578 / -$16,030 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.69 / 47% / -$1,703 vs 2.34 / 53% / -$2,142 | $955,220 / -$47,182 / -$42,145 / -$16,765 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $112,648 / -$57,975 / -$19,874 / -$11,646 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.26 / 46% / -$1,463 vs 1.90 / 54% / -$1,924 | $332,783 / -$47,182 / -$42,145 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $174,161 / -$72,400 / -$22,578 / -$16,030 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.56 / 47% / -$2,006 vs 3.23 / 52% / -$2,384 | $622,437 / -$45,723 / -$33,625 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 465; full stops of base 654, avoided 280 ($245,568); false exits that would have reached breakeven or better 104 (-$321,791), reached the target 11 (-$79,911); net on cut trades -$97,978 total, -$211 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 258 (-$1,420 vs base), recovered by re-entry 15 (-$38,706), lost 99 (-$260,167)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 20 trades net -$7,244; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_idx_d40_third__nx (36 months, matched entries 1821 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,928 / -$39,213 / -$20,954 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,471 vs 3.11 / 49% / -$2,482 | $81,907 / -$31,678 / -$13,881 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $202,085 / -$39,213 / -$20,954 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,497 vs 3.56 / 55% / -$2,510 | $438,274 / -$31,678 / -$13,881 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $196,429 / -$39,886 / -$20,954 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,443 vs 3.38 / 53% / -$2,455 | $589,761 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $387,777 / -$62,180 / -$20,954 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 53% / -$2,123 vs 2.34 / 53% / -$2,142 | $1,058,257 / -$49,397 / -$36,273 / -$17,227 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $170,976 / -$62,180 / -$14,010 / -$11,599 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 54% / -$1,897 vs 1.90 / 54% / -$1,924 | $393,192 / -$49,397 / -$36,273 / -$17,227 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $216,800 / -$39,886 / -$20,954 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 52% / -$2,373 vs 3.23 / 52% / -$2,384 | $665,065 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$27,942 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_idx_d40_tight__nx (36 months, matched entries 1714 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$17,930 / -$55,820 / -$18,980 / -$15,967 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.34 / 42% / -$2,098 vs 3.11 / 49% / -$2,482 | $74,109 / -$31,479 / -$11,906 / -$17,211 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $148,122 / -$55,820 / -$18,980 / -$15,967 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.74 / 49% / -$2,165 vs 3.56 / 55% / -$2,510 | $379,390 / -$32,360 / -$15,026 / -$17,211 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $134,305 / -$55,820 / -$18,980 / -$15,967 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.58 / 48% / -$2,073 vs 3.38 / 53% / -$2,455 | $522,717 / -$38,481 / -$28,301 / -$17,211 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $311,555 / -$59,285 / -$22,336 / -$15,967 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.60 / 48% / -$1,755 vs 2.34 / 53% / -$2,142 | $975,033 / -$56,119 / -$44,607 / -$17,211 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $156,180 / -$59,285 / -$22,336 / -$9,378 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.16 / 48% / -$1,542 vs 1.90 / 54% / -$1,924 | $376,316 / -$56,119 / -$44,607 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $155,374 / -$55,820 / -$18,980 / -$15,967 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.47 / 47% / -$2,010 vs 3.23 / 52% / -$2,384 | $598,718 / -$38,481 / -$28,301 / -$17,211 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 361 (-$291,932 vs base), recovered by re-entry 0 ($0), lost 11 (-$19,676)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_idx_d60_2fam__nx (36 months, matched entries 1730 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$13,467 / -$48,692 / -$18,607 / -$15,673 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.42 / 44% / -$2,108 vs 3.11 / 49% / -$2,482 | $76,218 / -$30,110 / -$11,533 / -$15,994 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $166,276 / -$48,692 / -$18,890 / -$15,673 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.77 / 51% / -$2,225 vs 3.56 / 55% / -$2,510 | $396,440 / -$32,304 / -$20,863 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $140,127 / -$51,687 / -$18,890 / -$15,673 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.57 / 49% / -$2,180 vs 3.38 / 53% / -$2,455 | $527,435 / -$39,695 / -$28,111 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $331,064 / -$61,627 / -$19,710 / -$15,673 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.54 / 49% / -$1,882 vs 2.34 / 53% / -$2,142 | $996,701 / -$50,870 / -$41,981 / -$16,765 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $165,583 / -$61,627 / -$19,710 / -$9,882 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.08 / 51% / -$1,678 vs 1.90 / 54% / -$1,924 | $390,219 / -$50,870 / -$41,981 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $165,481 / -$51,687 / -$18,890 / -$15,673 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.44 / 48% / -$2,115 vs 3.23 / 52% / -$2,384 | $606,482 / -$39,695 / -$28,111 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 452; full stops of base 654, avoided 330 ($195,689); false exits that would have reached breakeven or better 61 (-$231,874), reached the target 10 (-$81,653); net on cut trades -$79,417 total, -$176 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 299 ($0 vs base), recovered by re-entry 2 (-$9,187), lost 71 (-$228,996)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 21 trades net $5,297; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_imb_d40_2fam__nx (36 months, matched entries 1751 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$12,127 / -$42,901 / -$20,625 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.23 / 46% / -$2,297 vs 3.11 / 49% / -$2,482 | $80,062 / -$30,664 / -$13,551 / -$16,673 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $202,912 / -$42,901 / -$20,625 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.69 / 53% / -$2,359 vs 3.56 / 55% / -$2,510 | $441,455 / -$30,664 / -$13,551 / -$16,673 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $204,744 / -$42,901 / -$21,403 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.51 / 51% / -$2,280 vs 3.38 / 53% / -$2,455 | $600,430 / -$43,364 / -$32,410 / -$16,673 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $398,103 / -$42,901 / -$21,403 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.48 / 51% / -$1,947 vs 2.34 / 53% / -$2,142 | $1,070,938 / -$52,733 / -$33,741 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $190,184 / -$42,752 / -$16,447 / -$11,249 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.02 / 52% / -$1,732 vs 1.90 / 54% / -$1,924 | $412,401 / -$52,733 / -$33,741 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $207,919 / -$42,901 / -$21,403 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 50% / -$2,190 vs 3.23 / 52% / -$2,384 | $658,538 / -$43,364 / -$32,410 / -$16,673 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 252; full stops of base 654, avoided 165 ($128,914); false exits that would have reached breakeven or better 39 (-$111,594), reached the target 3 (-$21,913); net on cut trades -$4,414 total, -$18 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 319 ($0 vs base), recovered by re-entry 3 (-$3,243), lost 50 (-$122,144)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 7 trades net $3,550; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_imb_d40_2fam__rc30 (36 months, matched entries 1590 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $7,837 / -$49,587 / -$14,219 / -$10,633 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.28 / 47% / -$2,257 vs 3.11 / 49% / -$2,482 | $99,031 / -$33,139 / -$14,709 / -$16,438 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $202,498 / -$49,587 / -$14,219 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.56 / 52% / -$2,301 vs 3.56 / 55% / -$2,510 | $408,233 / -$39,695 / -$14,709 / -$16,438 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $214,087 / -$49,587 / -$21,744 / -$11,073 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.24 / 51% / -$2,241 vs 3.38 / 53% / -$2,455 | $556,542 / -$60,386 / -$28,461 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $406,865 / -$49,587 / -$21,744 / -$13,358 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.82 / 51% / -$1,952 vs 2.34 / 53% / -$2,142 | $1,029,624 / -$65,452 / -$39,637 / -$18,404 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $167,477 / -$47,844 / -$20,440 / -$11,431 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.22 / 51% / -$1,741 vs 1.90 / 54% / -$1,924 | $402,764 / -$65,452 / -$39,637 / -$18,404 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $239,388 / -$49,587 / -$21,744 / -$13,358 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.02 / 50% / -$2,179 vs 3.23 / 52% / -$2,384 | $626,861 / -$60,386 / -$28,461 / -$17,990 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 235; full stops of base 654, avoided 155 ($122,295); false exits that would have reached breakeven or better 38 (-$110,036), reached the target 3 (-$21,913); net on cut trades -$8,545 total, -$36 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 306 (-$2,424 vs base), recovered by re-entry 13 (-$12,876), lost 53 (-$80,020)
+- re-entries: hook 39 trades, net $204 (fees $571 included), win rate 49%; native next-signal entries within 60 min after a cut, same side: 119 trades net -$6,507; longest same-side losing run (book, one day): set 4 vs base 2
+
+## T_tape_imb_d60_2fam__nx (36 months, matched entries 1771 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$11,609 / -$43,883 / -$19,762 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.15 / 47% / -$2,416 vs 3.11 / 49% / -$2,482 | $80,580 / -$29,801 / -$12,688 / -$16,673 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $195,321 / -$43,883 / -$19,762 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.62 / 54% / -$2,463 vs 3.56 / 55% / -$2,510 | $433,864 / -$29,801 / -$12,688 / -$16,673 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $186,260 / -$43,883 / -$21,628 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.43 / 52% / -$2,395 vs 3.38 / 53% / -$2,455 | $581,947 / -$40,749 / -$32,350 / -$16,673 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $412,319 / -$50,734 / -$21,628 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.39 / 53% / -$2,078 vs 2.34 / 53% / -$2,142 | $1,085,154 / -$52,921 / -$35,870 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $210,609 / -$50,734 / -$17,556 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.93 / 54% / -$1,869 vs 1.90 / 54% / -$1,924 | $432,825 / -$52,921 / -$35,870 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $201,710 / -$43,883 / -$21,628 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.30 / 51% / -$2,302 vs 3.23 / 52% / -$2,384 | $652,329 / -$40,749 / -$32,350 / -$16,673 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 154; full stops of base 654, avoided 117 ($62,813); false exits that would have reached breakeven or better 15 (-$46,667), reached the target 0 ($0); net on cut trades -$2,965 total, -$19 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 346 ($0 vs base), recovered by re-entry 1 ($118), lost 25 (-$57,855)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 2 trades net $4,846; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_pull_d40_2fam__nx (36 months, matched entries 1803 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,482 vs 3.11 / 49% / -$2,482 | $82,420 / -$31,290 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,510 vs 3.56 / 55% / -$2,510 | $443,443 / -$31,290 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $205,724 / -$39,379 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.37 / 53% / -$2,452 vs 3.38 / 53% / -$2,455 | $599,057 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $418,161 / -$60,492 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.37 / 53% / -$2,093 vs 2.34 / 53% / -$2,142 | $1,088,642 / -$54,567 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $188,895 / -$60,492 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.94 / 54% / -$1,853 vs 1.90 / 54% / -$1,924 | $411,111 / -$54,567 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $229,266 / -$39,379 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.22 / 52% / -$2,367 vs 3.23 / 52% / -$2,384 | $677,531 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 61; full stops of base 654, avoided 41 ($31,033); false exits that would have reached breakeven or better 8 (-$22,957), reached the target 2 (-$15,478); net on cut trades $5,458 total, $89 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 362 (-$890 vs base), recovered by re-entry 0 ($0), lost 10 (-$26,488)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 1 trades net $3,195; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_pull_d40_2fam__rc30 (36 months, matched entries 1614 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | $22,753 / -$32,718 / -$17,159 / -$10,172 / -$4,954 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 4.05 / 50% / -$2,417 vs 3.11 / 49% / -$2,482 | $110,962 / -$32,700 / -$15,328 / -$16,282 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $224,807 / -$32,718 / -$17,159 / -$11,073 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.35 / 54% / -$2,450 vs 3.56 / 55% / -$2,510 | $427,558 / -$40,526 / -$15,328 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $254,534 / -$32,718 / -$17,159 / -$11,073 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.00 / 54% / -$2,435 vs 3.38 / 53% / -$2,455 | $595,119 / -$57,017 / -$29,460 / -$17,990 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $460,872 / -$49,228 / -$18,445 / -$11,073 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.64 / 53% / -$2,116 vs 2.34 / 53% / -$2,142 | $1,080,982 / -$57,017 / -$35,333 / -$17,990 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $178,406 / -$49,228 / -$18,445 / -$10,512 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.08 / 53% / -$1,876 vs 1.90 / 54% / -$1,924 | $412,913 / -$50,684 / -$35,333 / -$15,127 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $282,467 / -$32,718 / -$17,159 / -$11,073 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.76 / 53% / -$2,378 vs 3.23 / 52% / -$2,384 | $668,070 / -$57,017 / -$29,460 / -$17,990 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 56; full stops of base 654, avoided 39 ($30,201); false exits that would have reached breakeven or better 7 (-$21,819), reached the target 2 (-$15,478); net on cut trades $6,811 total, $122 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 336 (-$105 vs base), recovered by re-entry 4 (-$8,881), lost 32 (-$39,692)
+- re-entries: hook 7 trades, net $3,518 (fees $87 included), win rate 57%; native next-signal entries within 60 min after a cut, same side: 13 trades net $2,101; longest same-side losing run (book, one day): set 4 vs base 2
+
+## T_tape_pull_d60_2fam__nx (36 months, matched entries 1814 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,482 vs 3.11 / 49% / -$2,482 | $82,420 / -$31,290 / -$14,177 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,510 vs 3.56 / 55% / -$2,510 | $443,443 / -$31,290 / -$14,177 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $201,777 / -$39,379 / -$21,251 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,449 vs 3.38 / 53% / -$2,455 | $595,110 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $407,505 / -$65,111 / -$21,251 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.36 / 53% / -$2,127 vs 2.34 / 53% / -$2,142 | $1,077,986 / -$49,396 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $186,129 / -$65,111 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.91 / 55% / -$1,907 vs 1.90 / 54% / -$1,924 | $408,345 / -$49,396 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $221,376 / -$39,379 / -$21,251 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 52% / -$2,371 vs 3.23 / 52% / -$2,384 | $669,641 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 34; full stops of base 654, avoided 27 ($10,754); false exits that would have reached breakeven or better 2 (-$6,357), reached the target 1 (-$4,302); net on cut trades $2,923 total, $86 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 370 (-$890 vs base), recovered by re-entry 0 ($0), lost 2 (-$6,357)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_vwap_d40_2fam__nx (36 months, matched entries 1627 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$29,511 / -$65,665 / -$20,165 / -$15,202 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.69 / 39% / -$1,838 vs 3.11 / 49% / -$2,482 | $59,729 / -$22,108 / -$13,446 / -$21,072 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $112,488 / -$65,665 / -$20,165 / -$15,202 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 4.03 / 44% / -$1,877 vs 3.56 / 55% / -$2,510 | $344,106 / -$31,377 / -$13,446 / -$21,072 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $143,114 / -$65,665 / -$20,165 / -$15,202 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.83 / 44% / -$1,802 vs 3.38 / 53% / -$2,455 | $534,751 / -$40,956 / -$30,354 / -$21,072 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $290,652 / -$65,665 / -$20,165 / -$15,202 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.82 / 44% / -$1,506 vs 2.34 / 53% / -$2,142 | $958,444 / -$58,775 / -$32,547 / -$21,072 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $116,857 / -$45,928 / -$14,738 / -$11,004 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.37 / 44% / -$1,318 vs 1.90 / 54% / -$1,924 | $336,700 / -$58,775 / -$32,547 / -$15,463 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $173,796 / -$65,665 / -$20,165 / -$15,202 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.70 / 43% / -$1,742 vs 3.23 / 52% / -$2,384 | $621,744 / -$40,956 / -$30,354 / -$21,072 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 653; full stops of base 654, avoided 419 ($423,122); false exits that would have reached breakeven or better 163 (-$511,156), reached the target 27 (-$175,860); net on cut trades -$98,082 total, -$150 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 178 (-$3,845 vs base), recovered by re-entry 28 (-$51,586), lost 166 (-$461,243)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 37 trades net -$1,167; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_vwap_d40_2fam__rc30 (36 months, matched entries 1554 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$30,399 / -$72,808 / -$25,597 / -$13,995 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 5.31 / 37% / -$1,674 vs 3.11 / 49% / -$2,482 | $56,880 / -$39,121 / -$23,763 / -$18,373 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $143,598 / -$72,808 / -$25,597 / -$13,995 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 5.44 / 43% / -$1,729 vs 3.56 / 55% / -$2,510 | $332,192 / -$39,121 / -$23,763 / -$18,373 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $146,049 / -$72,808 / -$25,597 / -$13,995 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 5.05 / 42% / -$1,675 vs 3.38 / 53% / -$2,455 | $466,022 / -$61,371 / -$30,121 / -$21,005 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $266,633 / -$72,808 / -$25,597 / -$13,995 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 3.43 / 42% / -$1,462 vs 2.34 / 53% / -$2,142 | $858,869 / -$68,908 / -$42,662 / -$21,005 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $101,025 / -$62,714 / -$22,294 / -$13,955 / -$4,964 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.74 / 43% / -$1,309 vs 1.90 / 54% / -$1,924 | $330,940 / -$68,908 / -$42,662 / -$18,404 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $165,607 / -$72,808 / -$25,597 / -$13,995 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 4.80 / 41% / -$1,629 vs 3.23 / 52% / -$2,384 | $527,930 / -$61,371 / -$30,121 / -$21,005 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 629; full stops of base 654, avoided 404 ($416,706); false exits that would have reached breakeven or better 158 (-$494,511), reached the target 25 (-$165,423); net on cut trades -$87,937 total, -$140 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 175 ($4,091 vs base), recovered by re-entry 65 (-$64,660), lost 132 (-$279,451)
+- re-entries: hook 260 trades, net -$18,199 (fees $3,669 included), win rate 42%; native next-signal entries within 60 min after a cut, same side: 335 trades net $5,080; longest same-side losing run (book, one day): set 6 vs base 2
+
+## T_tape_vwap_d40_half__nx (36 months, matched entries 1816 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$11,064 / -$45,396 / -$18,382 / -$15,795 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 45% / -$2,164 vs 3.11 / 49% / -$2,482 | $78,772 / -$26,561 / -$11,309 / -$15,966 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $195,964 / -$45,396 / -$18,382 / -$15,795 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 52% / -$2,204 vs 3.56 / 55% / -$2,510 | $433,403 / -$26,561 / -$11,309 / -$16,161 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $199,811 / -$45,396 / -$18,382 / -$15,795 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 51% / -$2,146 vs 3.38 / 53% / -$2,455 | $594,394 / -$40,185 / -$31,857 / -$16,161 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $360,526 / -$51,774 / -$18,382 / -$15,795 / -$4,979 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 50% / -$1,814 vs 2.34 / 53% / -$2,142 | $1,033,380 / -$48,567 / -$32,956 / -$17,661 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $134,585 / -$51,774 / -$13,168 / -$10,567 / -$4,979 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 50% / -$1,589 vs 1.90 / 54% / -$1,924 | $357,924 / -$48,567 / -$32,956 / -$17,661 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $225,942 / -$45,396 / -$18,382 / -$15,795 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.22 / 49% / -$2,073 vs 3.23 / 52% / -$2,384 | $675,457 / -$40,185 / -$31,857 / -$16,161 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$227,820 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_vwap_d40_t30m__nx (36 months, matched entries 1680 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$31,939 / -$61,357 / -$24,070 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.52 / 40% / -$2,004 vs 3.11 / 49% / -$2,482 | $60,250 / -$33,829 / -$16,996 / -$16,583 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $144,532 / -$61,357 / -$24,070 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.94 / 48% / -$2,120 vs 3.56 / 55% / -$2,510 | $384,325 / -$33,829 / -$16,996 / -$16,583 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $150,861 / -$61,357 / -$24,070 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.72 / 47% / -$2,029 vs 3.38 / 53% / -$2,455 | $549,808 / -$45,656 / -$35,784 / -$18,279 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $347,252 / -$61,357 / -$24,070 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.72 / 46% / -$1,637 vs 2.34 / 53% / -$2,142 | $1,018,847 / -$48,361 / -$37,404 / -$18,279 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $159,621 / -$55,969 / -$15,133 / -$11,004 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.29 / 46% / -$1,385 vs 1.90 / 54% / -$1,924 | $377,336 / -$48,361 / -$37,404 / -$16,765 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $187,631 / -$61,357 / -$24,070 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.57 / 46% / -$1,957 vs 3.23 / 52% / -$2,384 | $641,511 / -$45,656 / -$35,784 / -$18,279 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 495; full stops of base 654, avoided 311 ($294,895); false exits that would have reached breakeven or better 115 (-$316,718), reached the target 12 (-$75,960); net on cut trades -$31,194 total, -$63 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 237 (-$7,650 vs base), recovered by re-entry 18 (-$30,773), lost 117 (-$271,422)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 22 trades net -$7,591; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_vwap_d40_third__nx (36 months, matched entries 1821 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$8,074 / -$40,301 / -$20,593 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.11 / 49% / -$2,461 vs 3.11 / 49% / -$2,482 | $81,761 / -$30,632 / -$13,519 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $205,921 / -$40,301 / -$20,593 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.56 / 55% / -$2,486 vs 3.56 / 55% / -$2,510 | $442,110 / -$30,632 / -$13,519 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $202,851 / -$40,301 / -$20,593 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,432 vs 3.38 / 53% / -$2,455 | $596,183 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $392,310 / -$59,936 / -$20,593 / -$16,092 / -$4,979 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.34 / 53% / -$2,117 vs 2.34 / 53% / -$2,142 | $1,062,790 / -$48,868 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $169,119 / -$59,936 / -$14,241 / -$11,646 / -$4,979 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.90 / 54% / -$1,895 vs 1.90 / 54% / -$1,924 | $391,335 / -$48,868 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $223,191 / -$40,301 / -$20,593 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 52% / -$2,363 vs 3.23 / 52% / -$2,384 | $671,456 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 372 (-$28,302 vs base), recovered by re-entry 0 ($0), lost 0 ($0)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_tape_vwap_d40_tight__nx (36 months, matched entries 1672 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$32,765 / -$66,561 / -$19,746 / -$15,382 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.49 / 41% / -$1,991 vs 3.11 / 49% / -$2,482 | $58,819 / -$25,814 / -$13,027 / -$17,006 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $111,867 / -$66,561 / -$19,746 / -$15,382 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.87 / 46% / -$2,022 vs 3.56 / 55% / -$2,510 | $345,829 / -$40,321 / -$13,419 / -$17,006 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $127,979 / -$66,561 / -$19,746 / -$15,382 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.66 / 46% / -$1,951 vs 3.38 / 53% / -$2,455 | $521,961 / -$40,321 / -$28,616 / -$19,045 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $309,979 / -$66,561 / -$19,746 / -$15,382 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.66 / 46% / -$1,656 vs 2.34 / 53% / -$2,142 | $981,425 / -$48,867 / -$32,014 / -$19,045 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $160,472 / -$43,410 / -$14,522 / -$10,427 / -$4,979 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.22 / 47% / -$1,460 vs 1.90 / 54% / -$1,924 | $381,625 / -$48,867 / -$32,014 / -$16,691 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $149,507 / -$66,561 / -$19,746 / -$15,382 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.52 / 45% / -$1,887 vs 3.23 / 52% / -$2,384 | $599,800 / -$40,321 / -$28,616 / -$19,045 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 0; full stops of base 654, avoided 0 ($0); false exits that would have reached breakeven or better 0 ($0), reached the target 0 ($0); net on cut trades $0 total, $0 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 348 (-$344,387 vs base), recovered by re-entry 0 ($0), lost 24 (-$50,448)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_tape_vwap_d60_2fam__nx (36 months, matched entries 1692 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$23,548 / -$64,585 / -$19,072 / -$15,202 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.54 / 44% / -$2,064 vs 3.11 / 49% / -$2,482 | $68,036 / -$21,351 / -$12,353 / -$17,948 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $129,573 / -$64,585 / -$19,072 / -$15,202 / -$5,034 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.85 / 49% / -$2,177 vs 3.56 / 55% / -$2,510 | $360,820 / -$35,366 / -$19,126 / -$17,948 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $140,934 / -$64,585 / -$19,072 / -$15,202 / -$5,034 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.61 / 48% / -$2,086 vs 3.38 / 53% / -$2,455 | $529,325 / -$36,749 / -$29,247 / -$18,616 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $283,150 / -$64,585 / -$19,072 / -$15,202 / -$5,034 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.59 / 48% / -$1,798 vs 2.34 / 53% / -$2,142 | $952,195 / -$49,735 / -$31,591 / -$18,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $114,088 / -$57,761 / -$15,296 / -$9,636 / -$4,979 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 2.15 / 49% / -$1,609 vs 1.90 / 54% / -$1,924 | $338,432 / -$49,735 / -$31,591 / -$17,514 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $169,062 / -$64,585 / -$19,072 / -$15,202 / -$5,034 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.48 / 47% / -$2,023 vs 3.23 / 52% / -$2,384 | $613,764 / -$36,749 / -$29,247 / -$18,616 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 545; full stops of base 654, avoided 411 ($269,693); false exits that would have reached breakeven or better 87 (-$327,829), reached the target 14 (-$99,492); net on cut trades -$83,763 total, -$154 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 262 (-$3,350 vs base), recovered by re-entry 5 (-$15,735), lost 105 (-$341,149)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 21 trades net $5,414; longest same-side losing run (book, one day): set 3 vs base 2
+
+## T_thin_d40__nx (36 months, matched entries 1801 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$22,014 / -$53,583 / -$20,137 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.18 / 47% / -$2,468 vs 3.11 / 49% / -$2,482 | $67,821 / -$44,840 / -$18,155 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $196,447 / -$53,583 / -$20,137 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.60 / 54% / -$2,486 vs 3.56 / 55% / -$2,510 | $432,636 / -$44,840 / -$18,155 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $196,471 / -$53,583 / -$20,137 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.40 / 53% / -$2,436 vs 3.38 / 53% / -$2,455 | $589,804 / -$44,840 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $406,110 / -$62,087 / -$20,137 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.38 / 53% / -$2,100 vs 2.34 / 53% / -$2,142 | $1,076,590 / -$50,104 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $187,547 / -$62,087 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.93 / 54% / -$1,869 vs 1.90 / 54% / -$1,924 | $409,763 / -$50,104 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $218,563 / -$53,583 / -$20,137 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.26 / 52% / -$2,358 vs 3.23 / 52% / -$2,384 | $666,827 / -$44,840 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 62; full stops of base 654, avoided 41 ($36,699); false exits that would have reached breakeven or better 8 (-$21,460), reached the target 2 (-$9,720); net on cut trades $10,846 total, $175 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 362 ($0 vs base), recovered by re-entry 0 ($0), lost 10 (-$27,015)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
+## T_thin_d60__nx (36 months, matched entries 1808 of 1821 base)
+| window | AS-NR7 alone: income / maxDD / worst week / worst day / largest loss | base same | trades per session / win rate / avg loss (set vs base) | session set: inc / DD / ww / wd | session base |
+|---|---|---|---|---|---|
+| L3M | -$14,789 / -$46,357 / -$20,137 / -$16,092 / -$4,919 | -$7,415 / -$39,379 / -$21,251 / -$16,092 / -$4,919 | 3.12 / 48% / -$2,487 vs 3.11 / 49% / -$2,482 | $75,047 / -$38,664 / -$13,063 / -$16,263 | $82,420 / -$31,290 / -$14,177 / -$16,263 |
+| L6M | $201,477 / -$46,357 / -$20,137 / -$16,092 / -$4,954 | $207,254 / -$39,379 / -$21,251 / -$16,092 / -$4,954 | 3.57 / 54% / -$2,506 vs 3.56 / 55% / -$2,510 | $437,666 / -$38,664 / -$13,063 / -$16,300 | $443,443 / -$31,290 / -$14,177 / -$16,300 |
+| 2026 | $199,455 / -$46,357 / -$20,137 / -$16,092 / -$4,974 | $203,219 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.38 / 53% / -$2,454 vs 3.38 / 53% / -$2,455 | $592,787 / -$40,812 / -$33,461 / -$16,300 | $596,551 / -$40,812 / -$33,461 / -$16,300 |
+| ALL | $412,949 / -$58,165 / -$20,137 / -$16,092 / -$5,009 | $403,205 / -$61,703 / -$21,251 / -$16,092 / -$5,009 | 2.36 / 53% / -$2,130 vs 2.34 / 53% / -$2,142 | $1,083,430 / -$50,104 / -$36,512 / -$17,616 | $1,073,686 / -$50,104 / -$36,512 / -$17,616 |
+| EARLIER | $189,600 / -$58,165 / -$14,241 / -$11,967 / -$5,009 | $180,005 / -$61,703 / -$14,241 / -$11,967 / -$5,009 | 1.91 / 55% / -$1,902 vs 1.90 / 54% / -$1,924 | $411,817 / -$50,104 / -$36,512 / -$17,616 | $402,221 / -$50,104 / -$36,512 / -$17,616 |
+| LATER | $223,349 / -$46,357 / -$20,137 / -$16,092 / -$4,974 | $223,200 / -$40,448 / -$21,251 / -$16,092 / -$4,974 | 3.23 / 52% / -$2,383 vs 3.23 / 52% / -$2,384 | $671,613 / -$40,812 / -$33,461 / -$16,300 | $671,465 / -$40,812 / -$33,461 / -$16,300 |
+- loss-side: exits 38; full stops of base 654, avoided 32 ($20,914); false exits that would have reached breakeven or better 2 (-$4,130), reached the target 0 ($0); net on cut trades $14,066 total, $370 per cut trade
+- deep-underwater-then-won (base winners with adverse excursion >= 16 pts): 372; kept (never cut) 369 ($0 vs base), recovered by re-entry 0 ($0), lost 3 (-$5,271)
+- re-entries: hook 0 trades, net $0 (fees $0 included), win rate 0%; native next-signal entries within 60 min after a cut, same side: 0 trades net $0; longest same-side losing run (book, one day): set 2 vs base 2
+
 ## RANKING (session level, set vs base on the same months; gate = income >= 95% of base in the window; drawdown first)
 | set | months | L3M inc / DD / ww | L6M inc / DD / ww | 2026 inc / DD / ww | ALL inc / DD / ww | both halves DD better? |
 |---|---|---|---|---|---|---|
+| T_tape_vwap_d40_half__nx | 36 | $78,772 / -$26,561 / -$11,309 (base $82,420 / -$31,290) | $433,403 / -$26,561 / -$11,309 (base $443,443 / -$31,290) | $594,394 / -$40,185 / -$31,857 (base $596,551 / -$40,812) | $1,033,380 / -$48,567 / -$32,956 (base $1,073,686 / -$50,104) | yes |
 | IR_xs20 | 36 | $79,732 / -$27,995 / -$14,177 (base $82,420 / -$31,290) | $438,109 / -$27,995 / -$14,177 (base $443,443 / -$31,290) | $592,729 / -$40,092 / -$32,741 (base $596,551 / -$40,812) | $1,045,484 / -$54,754 / -$36,512 (base $1,073,686 / -$50,104) | no |
+| T_tape_imb_d60_2fam__nx | 36 | $80,580 / -$29,801 / -$12,688 (base $82,420 / -$31,290) | $433,864 / -$29,801 / -$12,688 (base $443,443 / -$31,290) | $581,947 / -$40,749 / -$32,350 (base $596,551 / -$40,812) | $1,085,154 / -$52,921 / -$35,870 (base $1,073,686 / -$50,104) | no |
+| T_tape_vwap_d40_third__nx | 36 | $81,761 / -$30,632 / -$13,519 (base $82,420 / -$31,290) | $442,110 / -$30,632 / -$13,519 (base $443,443 / -$31,290) | $596,183 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,062,790 / -$48,868 / -$36,512 (base $1,073,686 / -$50,104) | yes |
+| T_tape_imb_d40_2fam__nx | 36 | $80,062 / -$30,664 / -$13,551 (base $82,420 / -$31,290) | $441,455 / -$30,664 / -$13,551 (base $443,443 / -$31,290) | $600,430 / -$43,364 / -$32,410 (base $596,551 / -$40,812) | $1,070,938 / -$52,733 / -$33,741 (base $1,073,686 / -$50,104) | no |
+| T_aggr_d40__nx | 36 | $82,420 / -$31,290 / -$14,177 (base $82,420 / -$31,290) | $443,443 / -$31,290 / -$14,177 (base $443,443 / -$31,290) | $596,551 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,073,686 / -$50,104 / -$36,512 (base $1,073,686 / -$50,104) | yes |
+| T_aggr_d60__nx | 36 | $82,420 / -$31,290 / -$14,177 (base $82,420 / -$31,290) | $443,443 / -$31,290 / -$14,177 (base $443,443 / -$31,290) | $596,551 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,073,686 / -$50,104 / -$36,512 (base $1,073,686 / -$50,104) | yes |
+| T_imb_vol_d40_2fam__nx | 36 | $82,420 / -$31,290 / -$14,177 (base $82,420 / -$31,290) | $443,443 / -$31,290 / -$14,177 (base $443,443 / -$31,290) | $587,939 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,024,432 / -$54,949 / -$36,512 (base $1,073,686 / -$50,104) | no |
+| T_imb_vol_d60_2fam__nx | 36 | $82,420 / -$31,290 / -$14,177 (base $82,420 / -$31,290) | $443,443 / -$31,290 / -$14,177 (base $443,443 / -$31,290) | $588,370 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,042,467 / -$49,582 / -$36,512 (base $1,073,686 / -$50,104) | yes |
+| T_tape_pull_d40_2fam__nx | 36 | $82,420 / -$31,290 / -$14,177 (base $82,420 / -$31,290) | $443,443 / -$31,290 / -$14,177 (base $443,443 / -$31,290) | $599,057 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,088,642 / -$54,567 / -$36,512 (base $1,073,686 / -$50,104) | no |
+| T_tape_pull_d60_2fam__nx | 36 | $82,420 / -$31,290 / -$14,177 (base $82,420 / -$31,290) | $443,443 / -$31,290 / -$14,177 (base $443,443 / -$31,290) | $595,110 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,077,986 / -$49,396 / -$36,512 (base $1,073,686 / -$50,104) | yes |
+| T_tape_idx_d40_third__nx | 36 | $81,907 / -$31,678 / -$13,881 (base $82,420 / -$31,290) | $438,274 / -$31,678 / -$13,881 (base $443,443 / -$31,290) | $589,761 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,058,257 / -$49,397 / -$36,273 (base $1,073,686 / -$50,104) | yes |
+| T_idx_ha_d40_third__nx | 36 | $81,616 / -$31,895 / -$14,177 (base $82,420 / -$31,290) | $437,029 / -$31,895 / -$14,177 (base $443,443 / -$31,290) | $588,836 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,050,872 / -$48,581 / -$35,977 (base $1,073,686 / -$50,104) | yes |
 | IR_xs15_g2 | 36 | $99,986 / -$26,707 / -$13,444 (base $82,420 / -$31,290) | $428,226 / -$33,135 / -$13,444 (base $443,443 / -$31,290) | $600,141 / -$40,500 / -$31,409 (base $596,551 / -$40,812) | $1,013,376 / -$59,384 / -$34,933 (base $1,073,686 / -$50,104) | no |
 | IR_g2_only | 36 | $118,328 / -$32,995 / -$15,314 (base $82,420 / -$31,290) | $446,057 / -$34,761 / -$15,314 (base $443,443 / -$31,290) | $632,265 / -$39,810 / -$29,460 (base $596,551 / -$40,812) | $1,127,126 / -$46,272 / -$35,333 (base $1,073,686 / -$50,104) | yes |
 | IR_xs15_gOFF | 36 | $107,324 / -$33,073 / -$15,223 (base $82,420 / -$31,290) | $455,249 / -$36,834 / -$15,223 (base $443,443 / -$31,290) | $588,349 / -$49,900 / -$29,375 (base $596,551 / -$40,812) | $1,025,579 / -$68,243 / -$35,393 (base $1,073,686 / -$50,104) | no |
 | IR_goff_only | 36 | $128,105 / -$39,130 / -$15,488 (base $82,420 / -$31,290) | $492,060 / -$39,130 / -$15,488 (base $443,443 / -$31,290) | $628,367 / -$50,503 / -$29,472 (base $596,551 / -$40,812) | $1,101,745 / -$54,876 / -$35,333 (base $1,073,686 / -$50,104) | no |
+| T_imb_vol_d40_2fam__rc30 | 36 | $109,279 / -$34,383 / -$15,328 (base $82,420 / -$31,290) | $425,875 / -$40,526 / -$15,328 (base $443,443 / -$31,290) | $582,680 / -$57,017 / -$29,460 (base $596,551 / -$40,812) | $1,046,244 / -$58,222 / -$35,333 (base $1,073,686 / -$50,104) | no |
+| T_tape_pull_d40_2fam__rc30 | 36 | $110,962 / -$32,700 / -$15,328 (base $82,420 / -$31,290) | $427,558 / -$40,526 / -$15,328 (base $443,443 / -$31,290) | $595,119 / -$57,017 / -$29,460 (base $596,551 / -$40,812) | $1,080,982 / -$57,017 / -$35,333 (base $1,073,686 / -$50,104) | no |
+| T_imb_d40_half__nx (fails gate) | 36 | $81,687 / -$25,454 / -$11,022 (base $82,420 / -$31,290) | $418,636 / -$25,454 / -$11,022 (base $443,443 / -$31,290) | $570,914 / -$42,013 / -$33,104 (base $596,551 / -$40,812) | $986,961 / -$52,578 / -$33,104 (base $1,073,686 / -$50,104) | no |
+| T_tape_d40_half__nx (fails gate) | 36 | $73,292 / -$27,023 / -$10,617 (base $82,420 / -$31,290) | $394,581 / -$27,023 / -$10,617 (base $443,443 / -$31,290) | $539,387 / -$42,867 / -$32,684 (base $596,551 / -$40,812) | $955,538 / -$47,773 / -$35,723 (base $1,073,686 / -$50,104) | no |
 | IR_xs10 (fails gate) | 36 | $73,614 / -$27,482 / -$15,105 (base $82,420 / -$31,290) | $348,182 / -$27,482 / -$17,996 (base $443,443 / -$31,290) | $447,110 / -$76,417 / -$27,120 (base $596,551 / -$40,812) | $790,508 / -$88,031 / -$37,621 (base $1,073,686 / -$50,104) | no |
-| IR_xs15 (fails gate) | 35 | $69,055 / -$27,897 / -$11,497 (base $82,420 / -$31,290) | $427,305 / -$27,897 / -$11,497 (base $443,443 / -$31,290) | $587,331 / -$37,422 / -$30,071 (base $596,551 / -$40,812) | $997,681 / -$69,207 / -$31,751 (base $1,065,612 / -$50,104) | no |
+| L_rnd0005__nx1 (fails gate) | 36 | $68,523 / -$27,499 / -$12,310 (base $82,420 / -$31,290) | $376,629 / -$27,499 / -$15,263 (base $443,443 / -$31,290) | $566,459 / -$39,257 / -$25,999 (base $596,551 / -$40,812) | $976,241 / -$68,380 / -$34,267 (base $1,073,686 / -$50,104) | no |
+| L_spd60_20__nx1 (fails gate) | 36 | $96,473 / -$27,516 / -$11,919 (base $82,420 / -$31,290) | $339,671 / -$27,516 / -$11,919 (base $443,443 / -$31,290) | $501,909 / -$51,913 / -$36,977 (base $596,551 / -$40,812) | $945,090 / -$51,913 / -$36,977 (base $1,073,686 / -$50,104) | no |
+| IR_xs15 (fails gate) | 36 | $69,055 / -$27,897 / -$11,497 (base $82,420 / -$31,290) | $427,305 / -$27,897 / -$11,497 (base $443,443 / -$31,290) | $587,331 / -$37,422 / -$30,071 (base $596,551 / -$40,812) | $1,009,300 / -$69,207 / -$31,751 (base $1,073,686 / -$50,104) | no |
+| T_imb_d40__nx (fails gate) | 36 | $60,139 / -$26,858 / -$9,338 (base $82,420 / -$31,290) | $353,229 / -$29,374 / -$17,908 (base $443,443 / -$31,290) | $498,985 / -$43,299 / -$30,373 (base $596,551 / -$40,812) | $827,380 / -$83,480 / -$30,373 (base $1,073,686 / -$50,104) | no |
+| T_idx_d40_half__nx (fails gate) | 36 | $81,088 / -$29,963 / -$12,313 (base $82,420 / -$31,290) | $391,136 / -$29,963 / -$12,313 (base $443,443 / -$31,290) | $542,548 / -$43,586 / -$34,951 (base $596,551 / -$40,812) | $977,712 / -$49,896 / -$37,925 (base $1,073,686 / -$50,104) | no |
 | IR_scr50_10 (fails gate) | 36 | $41,462 / -$30,151 / -$11,288 (base $82,420 / -$31,290) | $280,157 / -$30,151 / -$15,951 (base $443,443 / -$31,290) | $405,137 / -$36,183 / -$33,337 (base $596,551 / -$40,812) | $810,172 / -$49,553 / -$33,337 (base $1,073,686 / -$50,104) | yes |
+| T_tape_idx_d40_half__nx (fails gate) | 36 | $76,955 / -$30,437 / -$12,321 (base $82,420 / -$31,290) | $416,881 / -$30,437 / -$12,321 (base $443,443 / -$31,290) | $563,983 / -$41,752 / -$33,071 (base $596,551 / -$40,812) | $1,006,766 / -$48,375 / -$39,367 (base $1,073,686 / -$50,104) | no |
+| T_idx_ha_d40_half__nx (fails gate) | 36 | $74,740 / -$31,010 / -$13,171 (base $82,420 / -$31,290) | $412,354 / -$31,010 / -$13,171 (base $443,443 / -$31,290) | $562,696 / -$42,469 / -$33,074 (base $596,551 / -$40,812) | $983,548 / -$56,132 / -$38,922 (base $1,073,686 / -$50,104) | no |
+| T_tape_fr3_d60_2fam__nx (fails gate) | 36 | $61,578 / -$31,063 / -$14,383 (base $82,420 / -$31,290) | $380,938 / -$31,063 / -$14,383 (base $443,443 / -$31,290) | $511,091 / -$43,686 / -$31,653 (base $596,551 / -$40,812) | $899,875 / -$54,117 / -$44,618 (base $1,073,686 / -$50,104) | no |
+| T_tape_vwap_d40_2fam__nx (fails gate) | 36 | $59,729 / -$22,108 / -$13,446 (base $82,420 / -$31,290) | $344,106 / -$31,377 / -$13,446 (base $443,443 / -$31,290) | $534,751 / -$40,956 / -$30,354 (base $596,551 / -$40,812) | $958,444 / -$58,775 / -$32,547 (base $1,073,686 / -$50,104) | no |
+| T_idx_ha_d40_t30m__nx (fails gate) | 36 | $50,513 / -$31,546 / -$13,198 (base $82,420 / -$31,290) | $395,142 / -$31,546 / -$13,198 (base $443,443 / -$31,290) | $553,015 / -$48,649 / -$33,865 (base $596,551 / -$40,812) | $969,801 / -$48,649 / -$41,372 (base $1,073,686 / -$50,104) | no |
+| T_tape_idx_d60_2fam__nx (fails gate) | 36 | $76,218 / -$30,110 / -$11,533 (base $82,420 / -$31,290) | $396,440 / -$32,304 / -$20,863 (base $443,443 / -$31,290) | $527,435 / -$39,695 / -$28,111 (base $596,551 / -$40,812) | $996,701 / -$50,870 / -$41,981 (base $1,073,686 / -$50,104) | no |
+| T_tape_idx_d40_tight__nx (fails gate) | 36 | $74,109 / -$31,479 / -$11,906 (base $82,420 / -$31,290) | $379,390 / -$32,360 / -$15,026 (base $443,443 / -$31,290) | $522,717 / -$38,481 / -$28,301 (base $596,551 / -$40,812) | $975,033 / -$56,119 / -$44,607 (base $1,073,686 / -$50,104) | no |
+| T_idx_ha_d60_2fam__nx (fails gate) | 36 | $74,602 / -$32,488 / -$15,468 (base $82,420 / -$31,290) | $407,768 / -$32,488 / -$15,468 (base $443,443 / -$31,290) | $566,606 / -$39,193 / -$27,758 (base $596,551 / -$40,812) | $989,331 / -$54,601 / -$41,220 (base $1,073,686 / -$50,104) | no |
+| L_vwap10__nx1 (fails gate) | 36 | $92,976 / -$22,925 / -$11,092 (base $82,420 / -$31,290) | $348,963 / -$32,889 / -$13,502 (base $443,443 / -$31,290) | $537,188 / -$35,357 / -$24,375 (base $596,551 / -$40,812) | $910,295 / -$65,426 / -$36,471 (base $1,073,686 / -$50,104) | no |
+| L_rnd002__nx1 (fails gate) | 36 | $67,061 / -$26,250 / -$10,544 (base $82,420 / -$31,290) | $276,826 / -$32,999 / -$19,639 (base $443,443 / -$31,290) | $412,320 / -$42,193 / -$32,232 (base $596,551 / -$40,812) | $704,663 / -$108,056 / -$34,564 (base $1,073,686 / -$50,104) | no |
+| T_tape_vwap_d40_t30m__nx (fails gate) | 36 | $60,250 / -$33,829 / -$16,996 (base $82,420 / -$31,290) | $384,325 / -$33,829 / -$16,996 (base $443,443 / -$31,290) | $549,808 / -$45,656 / -$35,784 (base $596,551 / -$40,812) | $1,018,847 / -$48,361 / -$37,404 (base $1,073,686 / -$50,104) | no |
 | L_ha60n5__nx1 (fails gate) | 36 | $71,485 / -$30,548 / -$13,507 (base $82,420 / -$31,290) | $296,005 / -$33,985 / -$18,430 (base $443,443 / -$31,290) | $409,165 / -$56,096 / -$43,311 (base $596,551 / -$40,812) | $651,457 / -$96,839 / -$43,311 (base $1,073,686 / -$50,104) | no |
+| T_idx_d60__nx (fails gate) | 36 | $61,054 / -$34,709 / -$14,201 (base $82,420 / -$31,290) | $348,925 / -$34,709 / -$19,527 (base $443,443 / -$31,290) | $490,730 / -$45,722 / -$33,724 (base $596,551 / -$40,812) | $943,973 / -$45,722 / -$33,724 (base $1,073,686 / -$50,104) | no |
+| T_tape_idx_d40_2fam__nx (fails gate) | 36 | $53,792 / -$35,211 / -$15,553 (base $82,420 / -$31,290) | $364,955 / -$35,211 / -$15,553 (base $443,443 / -$31,290) | $515,506 / -$39,705 / -$27,091 (base $596,551 / -$40,812) | $917,851 / -$51,744 / -$44,101 (base $1,073,686 / -$50,104) | no |
+| T_tape_vwap_d60_2fam__nx (fails gate) | 36 | $68,036 / -$21,351 / -$12,353 (base $82,420 / -$31,290) | $360,820 / -$35,366 / -$19,126 (base $443,443 / -$31,290) | $529,325 / -$36,749 / -$29,247 (base $596,551 / -$40,812) | $952,195 / -$49,735 / -$31,591 (base $1,073,686 / -$50,104) | yes |
+| T_idx_ha_d40_2fam__nx (fails gate) | 36 | $45,365 / -$35,371 / -$14,014 (base $82,420 / -$31,290) | $353,066 / -$35,371 / -$18,082 (base $443,443 / -$31,290) | $514,725 / -$41,730 / -$27,466 (base $596,551 / -$40,812) | $869,396 / -$67,763 / -$42,577 (base $1,073,686 / -$50,104) | no |
+| T_tape_fr3_d40_2fam__nx (fails gate) | 36 | $38,447 / -$35,936 / -$14,148 (base $82,420 / -$31,290) | $346,202 / -$35,936 / -$14,148 (base $443,443 / -$31,290) | $477,873 / -$48,095 / -$32,663 (base $596,551 / -$40,812) | $909,533 / -$48,095 / -$33,037 (base $1,073,686 / -$50,104) | no |
+| L_vol4__fr30 (fails gate) | 36 | $58,420 / -$36,072 / -$8,823 (base $82,420 / -$31,290) | $293,873 / -$36,072 / -$11,673 (base $443,443 / -$31,290) | $413,990 / -$64,980 / -$32,196 (base $596,551 / -$40,812) | $803,782 / -$64,980 / -$32,423 (base $1,073,686 / -$50,104) | no |
+| L_ha_vol__rc30 (fails gate) | 36 | $96,019 / -$36,510 / -$12,695 (base $82,420 / -$31,290) | $421,218 / -$36,510 / -$12,695 (base $443,443 / -$31,290) | $593,685 / -$54,384 / -$29,460 (base $596,551 / -$40,812) | $986,572 / -$55,521 / -$36,814 (base $1,073,686 / -$50,104) | no |
+| L_ha_vol__rc30_mp1 (fails gate) | 36 | $92,879 / -$36,510 / -$12,695 (base $82,420 / -$31,290) | $418,078 / -$36,510 / -$12,695 (base $443,443 / -$31,290) | $590,545 / -$54,384 / -$29,460 (base $596,551 / -$40,812) | $985,590 / -$55,521 / -$36,814 (base $1,073,686 / -$50,104) | no |
+| L_ha_vol__rc30_mp3 (fails gate) | 36 | $96,019 / -$36,510 / -$12,695 (base $82,420 / -$31,290) | $421,218 / -$36,510 / -$12,695 (base $443,443 / -$31,290) | $593,685 / -$54,384 / -$29,460 (base $596,551 / -$40,812) | $986,572 / -$55,521 / -$36,814 (base $1,073,686 / -$50,104) | no |
+| T_pull_d40__nx (fails gate) | 36 | $76,823 / -$36,887 / -$12,910 (base $82,420 / -$31,290) | $427,999 / -$36,887 / -$12,910 (base $443,443 / -$31,290) | $590,277 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,064,445 / -$48,250 / -$33,461 (base $1,073,686 / -$50,104) | yes |
+| L_vol4__ha30 (fails gate) | 36 | $74,741 / -$32,309 / -$17,227 (base $82,420 / -$31,290) | $344,799 / -$37,005 / -$20,788 (base $443,443 / -$31,290) | $465,413 / -$60,193 / -$27,109 (base $596,551 / -$40,812) | $806,062 / -$60,193 / -$39,944 (base $1,073,686 / -$50,104) | no |
+| T_imb_d40_tight__nx (fails gate) | 36 | $78,809 / -$37,198 / -$13,001 (base $82,420 / -$31,290) | $415,542 / -$37,198 / -$13,001 (base $443,443 / -$31,290) | $567,988 / -$45,217 / -$31,356 (base $596,551 / -$40,812) | $980,197 / -$60,708 / -$34,227 (base $1,073,686 / -$50,104) | no |
 | IR_scr30_10 (fails gate) | 36 | $31,702 / -$37,278 / -$27,503 (base $82,420 / -$31,290) | $243,025 / -$37,278 / -$27,503 (base $443,443 / -$31,290) | $380,524 / -$50,085 / -$42,013 (base $596,551 / -$40,812) | $662,877 / -$94,208 / -$42,013 (base $1,073,686 / -$50,104) | no |
+| T_tape_idx_d40_t30m__nx (fails gate) | 36 | $47,257 / -$37,388 / -$15,505 (base $82,420 / -$31,290) | $402,469 / -$37,388 / -$15,505 (base $443,443 / -$31,290) | $556,366 / -$45,723 / -$33,625 (base $596,551 / -$40,812) | $955,220 / -$47,182 / -$42,145 (base $1,073,686 / -$50,104) | no |
+| L_vwap10__rc30 (fails gate) | 36 | $85,877 / -$32,071 / -$15,193 (base $82,420 / -$31,290) | $278,964 / -$38,136 / -$29,818 (base $443,443 / -$31,290) | $382,223 / -$91,383 / -$33,199 (base $596,551 / -$40,812) | $758,470 / -$91,383 / -$47,194 (base $1,073,686 / -$50,104) | no |
+| T_pull_d60__nx (fails gate) | 36 | $71,141 / -$38,254 / -$14,177 (base $82,420 / -$31,290) | $433,208 / -$38,254 / -$14,177 (base $443,443 / -$31,290) | $585,765 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,045,841 / -$49,396 / -$35,728 (base $1,073,686 / -$50,104) | yes |
+| L_rnd006__nx1 (fails gate) | 36 | $85,581 / -$24,458 / -$10,517 (base $82,420 / -$31,290) | $263,797 / -$38,601 / -$17,376 (base $443,443 / -$31,290) | $365,813 / -$68,440 / -$38,845 (base $596,551 / -$40,812) | $590,437 / -$129,788 / -$38,845 (base $1,073,686 / -$50,104) | no |
+| T_thin_d60__nx (fails gate) | 36 | $75,047 / -$38,664 / -$13,063 (base $82,420 / -$31,290) | $437,666 / -$38,664 / -$13,063 (base $443,443 / -$31,290) | $592,787 / -$40,812 / -$33,461 (base $596,551 / -$40,812) | $1,083,430 / -$50,104 / -$36,512 (base $1,073,686 / -$50,104) | yes |
+| L_ha300n3__nx1 (fails gate) | 36 | $45,534 / -$39,016 / -$14,266 (base $82,420 / -$31,290) | $366,324 / -$39,016 / -$14,266 (base $443,443 / -$31,290) | $521,537 / -$58,350 / -$34,085 (base $596,551 / -$40,812) | $884,167 / -$93,956 / -$36,071 (base $1,073,686 / -$50,104) | no |
+| T_tape_vwap_d40_2fam__rc30 (fails gate) | 36 | $56,880 / -$39,121 / -$23,763 (base $82,420 / -$31,290) | $332,192 / -$39,121 / -$23,763 (base $443,443 / -$31,290) | $466,022 / -$61,371 / -$30,121 (base $596,551 / -$40,812) | $858,869 / -$68,908 / -$42,662 (base $1,073,686 / -$50,104) | no |
+| L_rnd0005__rc30 (fails gate) | 36 | $71,752 / -$31,579 / -$18,933 (base $82,420 / -$31,290) | $355,447 / -$39,243 / -$20,174 (base $443,443 / -$31,290) | $512,470 / -$55,700 / -$24,082 (base $596,551 / -$40,812) | $953,679 / -$63,064 / -$40,911 (base $1,073,686 / -$50,104) | no |
+| T_tape_imb_d40_2fam__rc30 (fails gate) | 36 | $99,031 / -$33,139 / -$14,709 (base $82,420 / -$31,290) | $408,233 / -$39,695 / -$14,709 (base $443,443 / -$31,290) | $556,542 / -$60,386 / -$28,461 (base $596,551 / -$40,812) | $1,029,624 / -$65,452 / -$39,637 (base $1,073,686 / -$50,104) | no |
+| T_tape_vwap_d40_tight__nx (fails gate) | 36 | $58,819 / -$25,814 / -$13,027 (base $82,420 / -$31,290) | $345,829 / -$40,321 / -$13,419 (base $443,443 / -$31,290) | $521,961 / -$40,321 / -$28,616 (base $596,551 / -$40,812) | $981,425 / -$48,867 / -$32,014 (base $1,073,686 / -$50,104) | yes |
+| T_idx_ha_d40_tight__nx (fails gate) | 36 | $65,650 / -$40,459 / -$14,871 (base $82,420 / -$31,290) | $399,010 / -$40,459 / -$14,871 (base $443,443 / -$31,290) | $537,003 / -$44,416 / -$31,816 (base $596,551 / -$40,812) | $979,574 / -$55,319 / -$45,467 (base $1,073,686 / -$50,104) | no |
 | IR_g3_only (fails gate) | 36 | $100,576 / -$37,794 / -$16,914 (base $82,420 / -$31,290) | $410,785 / -$40,526 / -$16,914 (base $443,443 / -$31,290) | $579,095 / -$53,658 / -$29,460 (base $596,551 / -$40,812) | $1,062,543 / -$56,320 / -$35,333 (base $1,073,686 / -$50,104) | no |
+| T_idx_ha_d40_2fam__rc30 (fails gate) | 36 | $85,851 / -$40,987 / -$16,445 (base $82,420 / -$31,290) | $387,430 / -$40,987 / -$16,445 (base $443,443 / -$31,290) | $540,087 / -$52,199 / -$22,022 (base $596,551 / -$40,812) | $904,231 / -$59,390 / -$46,131 (base $1,073,686 / -$50,104) | no |
+| T_idx_d40_tight__nx (fails gate) | 36 | $55,403 / -$41,013 / -$14,180 (base $82,420 / -$31,290) | $343,873 / -$41,013 / -$15,583 (base $443,443 / -$31,290) | $501,317 / -$41,013 / -$27,901 (base $596,551 / -$40,812) | $973,158 / -$50,877 / -$43,382 (base $1,073,686 / -$50,104) | no |
+| L_ha_vol__nx1 (fails gate) | 36 | $57,895 / -$41,361 / -$14,063 (base $82,420 / -$31,290) | $418,035 / -$41,361 / -$14,063 (base $443,443 / -$31,290) | $569,340 / -$41,361 / -$33,461 (base $596,551 / -$40,812) | $956,019 / -$53,024 / -$40,278 (base $1,073,686 / -$50,104) | no |
+| L_ha_vol__ha30 (fails gate) | 36 | $82,794 / -$35,990 / -$16,652 (base $82,420 / -$31,290) | $383,073 / -$42,054 / -$16,652 (base $443,443 / -$31,290) | $546,209 / -$54,703 / -$29,460 (base $596,551 / -$40,812) | $965,350 / -$54,703 / -$35,594 (base $1,073,686 / -$50,104) | no |
+| L_fr3b5__nx1 (fails gate) | 36 | $49,971 / -$42,161 / -$15,404 (base $82,420 / -$31,290) | $320,429 / -$42,161 / -$15,404 (base $443,443 / -$31,290) | $458,147 / -$51,227 / -$36,655 (base $596,551 / -$40,812) | $812,112 / -$69,977 / -$44,872 (base $1,073,686 / -$50,104) | no |
+| L_ha300n3__rc30 (fails gate) | 36 | $76,717 / -$31,875 / -$14,228 (base $82,420 / -$31,290) | $358,219 / -$42,394 / -$14,228 (base $443,443 / -$31,290) | $508,929 / -$63,250 / -$25,675 (base $596,551 / -$40,812) | $856,689 / -$66,223 / -$43,678 (base $1,073,686 / -$50,104) | no |
+| T_idx_d40__nx (fails gate) | 36 | $46,130 / -$42,562 / -$15,799 (base $82,420 / -$31,290) | $299,037 / -$42,562 / -$20,543 (base $443,443 / -$31,290) | $464,449 / -$45,327 / -$33,102 (base $596,551 / -$40,812) | $879,193 / -$59,622 / -$33,102 (base $1,073,686 / -$50,104) | no |
+| T_tape_d40__nx (fails gate) | 36 | $47,663 / -$32,408 / -$13,011 (base $82,420 / -$31,290) | $310,438 / -$42,892 / -$32,185 (base $443,443 / -$31,290) | $466,278 / -$47,544 / -$32,185 (base $596,551 / -$40,812) | $803,732 / -$76,848 / -$32,185 (base $1,073,686 / -$50,104) | no |
+| L_fr3b5__rc30 (fails gate) | 36 | $67,595 / -$43,338 / -$16,795 (base $82,420 / -$31,290) | $323,298 / -$43,338 / -$16,795 (base $443,443 / -$31,290) | $451,477 / -$58,874 / -$26,147 (base $596,551 / -$40,812) | $808,619 / -$58,988 / -$40,127 (base $1,073,686 / -$50,104) | no |
+| L_rnd002__rc30 (fails gate) | 36 | $59,730 / -$35,063 / -$15,750 (base $82,420 / -$31,290) | $274,460 / -$43,609 / -$17,894 (base $443,443 / -$31,290) | $383,199 / -$70,173 / -$32,324 (base $596,551 / -$40,812) | $731,422 / -$78,838 / -$40,282 (base $1,073,686 / -$50,104) | no |
+| T_tape_fr3_d40_2fam__rc30 (fails gate) | 36 | $61,729 / -$44,285 / -$20,046 (base $82,420 / -$31,290) | $354,875 / -$44,285 / -$20,046 (base $443,443 / -$31,290) | $464,428 / -$60,238 / -$24,537 (base $596,551 / -$40,812) | $876,714 / -$60,238 / -$42,166 (base $1,073,686 / -$50,104) | no |
+| T_imb_d60__nx (fails gate) | 36 | $51,829 / -$44,526 / -$17,744 (base $82,420 / -$31,290) | $386,277 / -$44,526 / -$17,744 (base $443,443 / -$31,290) | $523,464 / -$44,526 / -$30,701 (base $596,551 / -$40,812) | $926,374 / -$79,610 / -$30,701 (base $1,073,686 / -$50,104) | no |
+| T_thin_d40__nx (fails gate) | 36 | $67,821 / -$44,840 / -$18,155 (base $82,420 / -$31,290) | $432,636 / -$44,840 / -$18,155 (base $443,443 / -$31,290) | $589,804 / -$44,840 / -$33,461 (base $596,551 / -$40,812) | $1,076,590 / -$50,104 / -$36,512 (base $1,073,686 / -$50,104) | no |
 | IR_spd60_025 (fails gate) | 36 | $44,943 / -$39,776 / -$17,592 (base $82,420 / -$31,290) | $184,723 / -$45,105 / -$17,592 (base $443,443 / -$31,290) | $331,527 / -$47,376 / -$37,114 (base $596,551 / -$40,812) | $654,665 / -$113,620 / -$37,114 (base $1,073,686 / -$50,104) | no |
+| L_ha60n5__fr30 (fails gate) | 36 | $64,452 / -$43,881 / -$15,221 (base $82,420 / -$31,290) | $255,442 / -$45,968 / -$23,937 (base $443,443 / -$31,290) | $302,988 / -$88,465 / -$45,147 (base $596,551 / -$40,812) | $594,279 / -$94,918 / -$45,147 (base $1,073,686 / -$50,104) | no |
+| T_tape_d60__nx (fails gate) | 36 | $66,002 / -$25,023 / -$10,275 (base $82,420 / -$31,290) | $353,088 / -$46,045 / -$36,272 (base $443,443 / -$31,290) | $477,703 / -$46,045 / -$36,272 (base $596,551 / -$40,812) | $861,420 / -$63,091 / -$36,272 (base $1,073,686 / -$50,104) | no |
 | L_vol4__rc30 (fails gate) | 36 | $52,618 / -$46,429 / -$15,914 (base $82,420 / -$31,290) | $325,715 / -$46,429 / -$15,914 (base $443,443 / -$31,290) | $438,714 / -$64,422 / -$31,856 (base $596,551 / -$40,812) | $798,875 / -$64,422 / -$37,347 (base $1,073,686 / -$50,104) | no |
 | L_vol4__rc30_mp3 (fails gate) | 36 | $52,618 / -$46,429 / -$15,914 (base $82,420 / -$31,290) | $325,715 / -$46,429 / -$15,914 (base $443,443 / -$31,290) | $438,714 / -$64,422 / -$31,856 (base $596,551 / -$40,812) | $798,875 / -$64,422 / -$37,347 (base $1,073,686 / -$50,104) | no |
 | L_vol4__nx1 (fails gate) | 36 | $49,598 / -$47,296 / -$24,585 (base $82,420 / -$31,290) | $341,219 / -$47,296 / -$24,585 (base $443,443 / -$31,290) | $468,757 / -$47,296 / -$25,943 (base $596,551 / -$40,812) | $845,110 / -$71,969 / -$36,009 (base $1,073,686 / -$50,104) | no |
 | IR_spd120_035 (fails gate) | 36 | $38,671 / -$29,154 / -$14,277 (base $82,420 / -$31,290) | $156,039 / -$47,884 / -$17,354 (base $443,443 / -$31,290) | $323,071 / -$48,666 / -$38,698 (base $596,551 / -$40,812) | $652,838 / -$95,603 / -$38,698 (base $1,073,686 / -$50,104) | no |
+| T_tape_d40_tight__nx (fails gate) | 36 | $38,185 / -$35,053 / -$11,674 (base $82,420 / -$31,290) | $301,076 / -$48,027 / -$27,743 (base $443,443 / -$31,290) | $454,984 / -$48,027 / -$30,935 (base $596,551 / -$40,812) | $930,212 / -$48,027 / -$30,935 (base $1,073,686 / -$50,104) | no |
+| L_spd60_20__rc30 (fails gate) | 36 | $85,649 / -$48,179 / -$14,799 (base $82,420 / -$31,290) | $338,461 / -$48,179 / -$14,799 (base $443,443 / -$31,290) | $471,955 / -$67,017 / -$38,472 (base $596,551 / -$40,812) | $943,069 / -$67,017 / -$39,429 (base $1,073,686 / -$50,104) | no |
 | L_ha60n5__rc30 (fails gate) | 36 | $76,962 / -$46,454 / -$20,391 (base $82,420 / -$31,290) | $307,297 / -$50,038 / -$20,391 (base $443,443 / -$31,290) | $443,052 / -$69,254 / -$28,830 (base $596,551 / -$40,812) | $707,014 / -$101,742 / -$42,577 (base $1,073,686 / -$50,104) | no |
 | L_ha60n5__rc30_mp3 (fails gate) | 36 | $79,132 / -$44,284 / -$20,391 (base $82,420 / -$31,290) | $309,467 / -$50,038 / -$20,391 (base $443,443 / -$31,290) | $445,222 / -$69,254 / -$28,830 (base $596,551 / -$40,812) | $709,184 / -$101,742 / -$42,577 (base $1,073,686 / -$50,104) | no |
+| L_ha60n5__ha30 (fails gate) | 36 | $97,036 / -$35,362 / -$13,797 (base $82,420 / -$31,290) | $309,190 / -$50,428 / -$26,887 (base $443,443 / -$31,290) | $365,812 / -$82,456 / -$32,787 (base $596,551 / -$40,812) | $714,548 / -$83,998 / -$52,162 (base $1,073,686 / -$50,104) | no |
+| T_tape_idx_d40_2fam__rc30 (fails gate) | 36 | $80,727 / -$50,928 / -$22,556 (base $82,420 / -$31,290) | $392,127 / -$50,928 / -$22,556 (base $443,443 / -$31,290) | $522,431 / -$54,743 / -$22,556 (base $596,551 / -$40,812) | $891,812 / -$54,743 / -$46,737 (base $1,073,686 / -$50,104) | no |
 | L_vol4__rc30_mp1 (fails gate) | 36 | $40,594 / -$52,377 / -$16,174 (base $82,420 / -$31,290) | $315,159 / -$52,377 / -$16,174 (base $443,443 / -$31,290) | $423,886 / -$64,787 / -$31,816 (base $596,551 / -$40,812) | $783,417 / -$64,787 / -$37,347 (base $1,073,686 / -$50,104) | no |
+| L_ha60n5__nx2 (fails gate) | 36 | $85,457 / -$49,039 / -$17,670 (base $82,420 / -$31,290) | $274,408 / -$58,866 / -$22,903 (base $443,443 / -$31,290) | $408,022 / -$61,394 / -$42,375 (base $596,551 / -$40,812) | $629,037 / -$108,683 / -$42,375 (base $1,073,686 / -$50,104) | no |
 | L_ha60n5__rc30_mp1 (fails gate) | 36 | $53,925 / -$50,357 / -$20,093 (base $82,420 / -$31,290) | $270,738 / -$60,098 / -$22,418 (base $443,443 / -$31,290) | $403,921 / -$69,553 / -$28,210 (base $596,551 / -$40,812) | $654,318 / -$89,268 / -$42,577 (base $1,073,686 / -$50,104) | no |
+| L_vol4__nx2 (fails gate) | 36 | $57,946 / -$68,086 / -$26,327 (base $82,420 / -$31,290) | $303,375 / -$68,086 / -$26,327 (base $443,443 / -$31,290) | $446,577 / -$68,086 / -$26,327 (base $596,551 / -$40,812) | $862,107 / -$68,086 / -$35,206 (base $1,073,686 / -$50,104) | no |
+| L_rnd006__rc30 (fails gate) | 36 | $38,275 / -$43,856 / -$18,525 (base $82,420 / -$31,290) | $198,898 / -$68,357 / -$34,855 (base $443,443 / -$31,290) | $284,083 / -$76,583 / -$36,644 (base $596,551 / -$40,812) | $628,093 / -$81,634 / -$46,634 (base $1,073,686 / -$50,104) | no |
+| L_vol4__nxoff (fails gate) | 36 | $48,939 / -$80,029 / -$30,741 (base $82,420 / -$31,290) | $338,453 / -$80,029 / -$30,741 (base $443,443 / -$31,290) | $457,527 / -$80,029 / -$30,741 (base $596,551 / -$40,812) | $866,693 / -$80,029 / -$35,120 (base $1,073,686 / -$50,104) | no |
+| L_ha60n5__nxoff (fails gate) | 36 | $75,620 / -$58,105 / -$19,922 (base $82,420 / -$31,290) | $275,222 / -$83,380 / -$23,659 (base $443,443 / -$31,290) | $379,040 / -$83,380 / -$36,247 (base $596,551 / -$40,812) | $580,977 / -$102,122 / -$41,317 (base $1,073,686 / -$50,104) | no |
 
-## WALK-FORWARD on the choice (prior-years filter: prior income >= 90% of base and prior DD no more than 25% deeper; pick = shallowest trailing-6M DD at >= 95% of base trailing income; refit every 14 days from 2024-04-01; 20 candidate sets with >= 30 months)
-- WF $869,852 / -$61,042 / -$36,512 / -$17,990 vs base $912,562 / -$50,104 / -$36,512 / -$17,616 (income / maxDD / worst week / worst day); WF beats base in 44% of the 2-week periods (gate 58%: FAIL)
-- last picks: 2026-08-17 IR_xs20, 2026-08-31 IR_xs20, 2026-09-14 IR_xs20, 2026-09-28 IR_xs20, 2026-10-12 IR_xs20, 2026-10-26 IR_xs20
+## RANDOM-MANAGEMENT NULL (exit at a random closed second while under water, probability p per second, same re-entry as the paired row; compare cuts, net per cut trade and session numbers with the headline rows above)
+| null set | months | exits | net on cut trades total / per trade | avoided full stops (n, $) | false exits breakeven+ (n, $) | session ALL inc / DD | L6M inc / DD |
+|---|---|---|---|---|---|---|---|
+| L_rnd0005__nx1 | 36 | 581 | -$73,056 / -$126 | 319, $411,061 | 160, -$486,694 | $976,241 / -$68,380 | $376,629 / -$27,499 |
+| L_rnd0005__rc30 | 36 | 531 | -$90,460 / -$170 | 293, $375,482 | 152, -$470,064 | $953,679 / -$63,064 | $355,447 / -$39,243 |
+| L_rnd002__nx1 | 36 | 905 | -$251,382 / -$278 | 484, $665,351 | 304, -$930,111 | $704,663 / -$108,056 | $276,826 / -$32,999 |
+| L_rnd002__rc30 | 36 | 877 | -$263,443 / -$300 | 469, $644,300 | 300, -$919,348 | $731,422 / -$78,838 | $274,460 / -$43,609 |
+| L_rnd006__nx1 | 36 | 1069 | -$327,613 / -$306 | 553, $839,235 | 396, -$1,192,703 | $590,437 / -$129,788 | $263,797 / -$38,601 |
+| L_rnd006__rc30 | 36 | 1042 | -$343,318 / -$329 | 540, $821,185 | 385, -$1,181,172 | $628,093 / -$81,634 | $198,898 / -$68,357 |
+Read: a landscape row is only evidence if its net per cut trade and its session income / DD beat the null row with a similar exit count.
+
+## WALK-FORWARD on the choice (prior-years filter: prior income >= 90% of base and prior DD no more than 25% deeper; pick = shallowest trailing-6M DD at >= 95% of base trailing income; refit every 14 days from 2024-04-01; 98 candidate sets with >= 30 months)
+- WF $831,223 / -$50,328 / -$43,382 / -$17,990 vs base $920,636 / -$50,104 / -$36,512 / -$17,616 (income / maxDD / worst week / worst day); WF beats base in 41% of the 2-week periods (gate 58%: FAIL)
+- last picks: 2026-08-17 IR_xs20, 2026-08-31 IR_xs20, 2026-09-14 IR_xs20, 2026-09-28 T_tape_vwap_d40_half__nx, 2026-10-12 T_tape_vwap_d40_half__nx, 2026-10-26 T_tape_vwap_d40_half__nx
 
 ## ALL-DAY JOINT on the true v47 rows (NY AM TL3_DX_NY_SBK4_K1T30 + Asia TL3_DX_AS_LATE_off + NY PM TL3_DX_NP_SBK2_F2 + London TL3_DX_LO_EXJ_V47 + v47 IR sleeve (Y03 off, day cap); the AS leg replaced by the set shown; sets with ALL months finished; income / maxDD / worst week / worst day)
 | leg | L3M | L6M | 2026 | ALL |
 |---|---|---|---|---|
 | BASE TL3_DX_AS_LATE_off | $539,573 / -$51,205 / -$26,664 / -$34,087 | $1,738,397 / -$51,205 / -$26,664 / -$34,087 | $2,031,044 / -$99,266 / -$67,695 / -$55,054 | $4,790,456 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_vwap_d40_half__nx | $535,924 / -$50,562 / -$25,709 / -$33,763 | $1,728,357 / -$50,562 / -$25,709 / -$33,763 | $2,028,887 / -$98,802 / -$66,090 / -$54,615 | $4,753,584 / -$98,802 / -$66,090 / -$54,615 |
 | TL3_DX_AS_EXG_NR7_IR_xs20 | $536,884 / -$49,830 / -$25,289 / -$34,087 | $1,733,063 / -$49,830 / -$25,289 / -$34,087 | $2,027,222 / -$99,266 / -$66,975 / -$55,054 | $4,765,688 / -$99,266 / -$66,975 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_imb_d60_2fam__nx | $537,732 / -$53,825 / -$26,664 / -$40,612 | $1,728,818 / -$53,825 / -$26,664 / -$40,612 | $2,016,440 / -$98,261 / -$66,583 / -$55,054 | $4,805,357 / -$98,261 / -$66,583 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_vwap_d40_third__nx | $538,914 / -$51,205 / -$26,664 / -$34,087 | $1,737,063 / -$51,205 / -$26,664 / -$34,087 | $2,030,676 / -$99,266 / -$67,695 / -$55,054 | $4,782,994 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_imb_d40_2fam__nx | $537,215 / -$51,216 / -$26,664 / -$40,612 | $1,736,408 / -$51,216 / -$26,664 / -$40,612 | $2,034,923 / -$98,322 / -$66,643 / -$54,176 | $4,791,141 / -$98,322 / -$66,643 / -$54,176 |
+| TL3_DX_AS_EXG_NR7_T_aggr_d40__nx | $539,573 / -$51,205 / -$26,664 / -$34,087 | $1,738,397 / -$51,205 / -$26,664 / -$34,087 | $2,031,044 / -$99,266 / -$67,695 / -$55,054 | $4,793,889 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_aggr_d60__nx | $539,573 / -$51,205 / -$26,664 / -$34,087 | $1,738,397 / -$51,205 / -$26,664 / -$34,087 | $2,031,044 / -$99,266 / -$67,695 / -$55,054 | $4,793,889 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_imb_vol_d40_2fam__nx | $539,573 / -$51,205 / -$26,664 / -$34,087 | $1,738,397 / -$51,205 / -$26,664 / -$34,087 | $2,022,432 / -$99,266 / -$67,695 / -$55,054 | $4,744,636 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_imb_vol_d60_2fam__nx | $539,573 / -$51,205 / -$26,664 / -$34,087 | $1,738,397 / -$51,205 / -$26,664 / -$34,087 | $2,022,863 / -$99,266 / -$67,695 / -$55,054 | $4,762,671 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_pull_d40_2fam__nx | $539,573 / -$51,205 / -$26,664 / -$34,087 | $1,738,397 / -$51,205 / -$26,664 / -$34,087 | $2,033,549 / -$99,266 / -$67,695 / -$55,054 | $4,808,845 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_pull_d60_2fam__nx | $539,573 / -$51,205 / -$26,664 / -$34,087 | $1,738,397 / -$51,205 / -$26,664 / -$34,087 | $2,029,603 / -$99,266 / -$67,695 / -$55,054 | $4,798,189 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_idx_d40_third__nx | $539,060 / -$51,205 / -$26,664 / -$34,087 | $1,733,227 / -$51,205 / -$26,664 / -$34,087 | $2,024,254 / -$99,266 / -$67,695 / -$55,054 | $4,778,461 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_idx_ha_d40_third__nx | $538,769 / -$51,205 / -$26,664 / -$34,087 | $1,731,983 / -$51,205 / -$26,664 / -$34,087 | $2,023,329 / -$99,266 / -$67,695 / -$55,054 | $4,771,076 / -$99,266 / -$67,695 / -$55,054 |
 | TL3_DX_AS_EXG_NR7_IR_xs15_g2 | $557,138 / -$55,173 / -$27,883 / -$34,796 | $1,723,180 / -$55,173 / -$35,561 / -$42,200 | $2,034,634 / -$96,865 / -$65,642 / -$55,054 | $4,733,579 / -$96,865 / -$65,642 / -$55,054 |
 | TL3_DX_AS_EXG_NR7_IR_g2_only | $575,481 / -$57,043 / -$29,753 / -$36,466 | $1,741,010 / -$57,043 / -$37,186 / -$40,796 | $2,066,758 / -$94,195 / -$63,693 / -$55,054 | $4,847,330 / -$94,195 / -$63,693 / -$55,054 |
 | TL3_DX_AS_EXG_NR7_IR_xs15_gOFF | $564,476 / -$60,821 / -$29,662 / -$34,796 | $1,750,203 / -$60,821 / -$34,550 / -$42,200 | $2,022,842 / -$95,846 / -$63,608 / -$51,694 | $4,745,783 / -$95,846 / -$63,608 / -$51,694 |
 | TL3_DX_AS_EXG_NR7_IR_goff_only | $585,258 / -$62,801 / -$29,927 / -$36,466 | $1,787,014 / -$62,801 / -$36,175 / -$40,796 | $2,062,860 / -$95,223 / -$63,706 / -$51,694 | $4,821,948 / -$95,223 / -$63,706 / -$51,694 |
+| TL3_DX_AS_EXG_NR7_T_imb_vol_d40_2fam__rc30 | $566,431 / -$58,267 / -$29,767 / -$36,466 | $1,720,828 / -$58,267 / -$36,175 / -$40,796 | $2,017,173 / -$94,195 / -$63,693 / -$55,054 | $4,766,448 / -$94,195 / -$63,693 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_pull_d40_2fam__rc30 | $568,114 / -$58,267 / -$29,767 / -$36,466 | $1,722,511 / -$58,267 / -$36,175 / -$40,796 | $2,029,612 / -$94,195 / -$63,693 / -$55,054 | $4,801,185 / -$94,195 / -$63,693 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_imb_d40_half__nx | $538,840 / -$50,388 / -$25,462 / -$35,725 | $1,713,589 / -$50,388 / -$25,462 / -$35,725 | $2,005,407 / -$99,142 / -$67,337 / -$54,615 | $4,707,165 / -$99,142 / -$67,337 / -$54,615 |
+| TL3_DX_AS_EXG_NR7_T_tape_d40_half__nx | $530,445 / -$49,910 / -$25,056 / -$35,224 | $1,689,535 / -$49,910 / -$25,056 / -$35,224 | $1,973,880 / -$98,725 / -$66,917 / -$54,615 | $4,675,741 / -$98,725 / -$66,917 / -$54,615 |
 | TL3_DX_AS_EXG_NR7_IR_xs10 | $530,767 / -$49,079 / -$24,538 / -$34,087 | $1,643,136 / -$49,079 / -$24,538 / -$34,087 | $1,881,603 / -$100,428 / -$61,353 / -$53,949 | $4,510,711 / -$100,428 / -$61,353 / -$53,949 |
+| TL3_DX_AS_EXG_NR7_L_rnd0005__nx1 | $525,675 / -$58,803 / -$26,749 / -$39,317 | $1,671,583 / -$58,803 / -$31,702 / -$39,317 | $2,000,952 / -$96,777 / -$60,233 / -$53,911 | $4,696,445 / -$96,777 / -$60,233 / -$53,911 |
+| TL3_DX_AS_EXG_NR7_L_spd60_20__nx1 | $553,625 / -$59,616 / -$26,358 / -$33,439 | $1,634,625 / -$59,616 / -$26,358 / -$33,439 | $1,936,402 / -$98,410 / -$71,210 / -$55,054 | $4,665,293 / -$98,410 / -$71,210 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_IR_xs15 | $526,207 / -$49,335 / -$24,794 / -$34,087 | $1,722,258 / -$49,335 / -$24,794 / -$34,087 | $2,021,824 / -$96,596 / -$64,305 / -$55,054 | $4,729,504 / -$96,596 / -$64,305 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_imb_d40__nx | $517,291 / -$60,858 / -$23,777 / -$40,612 | $1,648,182 / -$60,858 / -$23,885 / -$40,612 | $1,933,478 / -$96,870 / -$64,607 / -$54,176 | $4,547,583 / -$110,819 / -$64,607 / -$54,176 |
+| TL3_DX_AS_EXG_NR7_T_idx_d40_half__nx | $538,240 / -$51,294 / -$26,753 / -$35,221 | $1,686,089 / -$51,294 / -$26,753 / -$35,221 | $1,977,041 / -$98,813 / -$69,184 / -$54,658 | $4,697,915 / -$98,813 / -$69,184 / -$54,658 |
 | TL3_DX_AS_EXG_NR7_IR_scr50_10 | $498,614 / -$61,787 / -$25,727 / -$39,182 | $1,575,110 / -$61,787 / -$25,727 / -$39,182 | $1,839,630 / -$99,457 / -$67,570 / -$55,054 | $4,530,375 / -$102,331 / -$67,570 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_idx_d40_half__nx | $534,107 / -$51,301 / -$26,760 / -$35,344 | $1,711,834 / -$51,301 / -$26,760 / -$35,344 | $1,998,476 / -$98,952 / -$67,305 / -$54,615 | $4,726,969 / -$98,952 / -$67,305 / -$54,615 |
+| TL3_DX_AS_EXG_NR7_T_idx_ha_d40_half__nx | $531,892 / -$51,361 / -$26,820 / -$35,620 | $1,707,308 / -$51,361 / -$26,820 / -$35,620 | $1,997,189 / -$98,934 / -$67,307 / -$54,658 | $4,703,751 / -$98,934 / -$67,307 / -$54,658 |
+| TL3_DX_AS_EXG_NR7_T_tape_fr3_d60_2fam__nx | $518,731 / -$51,226 / -$26,658 / -$38,462 | $1,675,892 / -$51,226 / -$32,753 / -$38,462 | $1,945,584 / -$98,434 / -$65,887 / -$54,581 | $4,620,078 / -$98,434 / -$65,887 / -$54,581 |
+| TL3_DX_AS_EXG_NR7_T_tape_vwap_d40_2fam__nx | $516,882 / -$55,786 / -$24,824 / -$33,439 | $1,639,059 / -$55,786 / -$32,015 / -$33,439 | $1,969,244 / -$99,547 / -$64,587 / -$54,176 | $4,678,647 / -$99,547 / -$64,587 / -$54,176 |
+| TL3_DX_AS_EXG_NR7_T_idx_ha_d40_t30m__nx | $507,665 / -$61,856 / -$25,536 / -$39,404 | $1,690,095 / -$61,856 / -$25,536 / -$39,404 | $1,987,508 / -$98,276 / -$68,098 / -$54,436 | $4,690,004 / -$98,276 / -$68,098 / -$54,436 |
+| TL3_DX_AS_EXG_NR7_T_tape_idx_d60_2fam__nx | $533,370 / -$50,761 / -$25,901 / -$39,481 | $1,691,394 / -$50,761 / -$25,901 / -$39,481 | $1,961,928 / -$98,966 / -$62,344 / -$54,581 | $4,716,904 / -$98,966 / -$62,344 / -$54,581 |
+| TL3_DX_AS_EXG_NR7_T_tape_idx_d40_tight__nx | $531,262 / -$51,660 / -$25,459 / -$39,602 | $1,674,343 / -$51,660 / -$25,459 / -$39,602 | $1,957,210 / -$99,016 / -$62,535 / -$54,394 | $4,695,237 / -$99,016 / -$62,535 / -$54,394 |
+| TL3_DX_AS_EXG_NR7_T_idx_ha_d60_2fam__nx | $531,755 / -$53,257 / -$25,479 / -$40,044 | $1,702,722 / -$53,257 / -$25,479 / -$40,044 | $2,001,099 / -$98,351 / -$61,992 / -$54,481 | $4,709,535 / -$98,351 / -$61,992 / -$54,481 |
+| TL3_DX_AS_EXG_NR7_L_vwap10__nx1 | $550,129 / -$51,404 / -$25,532 / -$32,944 | $1,643,916 / -$51,404 / -$32,386 / -$32,944 | $1,971,680 / -$98,124 / -$58,608 / -$53,886 | $4,630,498 / -$98,124 / -$58,608 / -$53,886 |
+| TL3_DX_AS_EXG_NR7_L_rnd002__nx1 | $524,213 / -$58,940 / -$24,599 / -$41,825 | $1,571,779 / -$58,940 / -$26,021 / -$41,825 | $1,846,813 / -$98,802 / -$66,465 / -$53,911 | $4,424,867 / -$98,802 / -$66,465 / -$53,911 |
+| TL3_DX_AS_EXG_NR7_T_tape_vwap_d40_t30m__nx | $517,403 / -$55,471 / -$25,893 / -$33,439 | $1,679,279 / -$55,471 / -$35,517 / -$33,439 | $1,984,301 / -$102,745 / -$70,017 / -$54,126 | $4,739,050 / -$102,745 / -$70,017 / -$54,126 |
 | TL3_DX_AS_EXG_NR7_L_ha60n5__nx1 | $528,637 / -$60,163 / -$27,947 / -$39,920 | $1,590,958 / -$60,163 / -$32,517 / -$39,920 | $1,843,658 / -$101,659 / -$77,545 / -$53,936 | $4,371,661 / -$105,048 / -$77,545 / -$53,936 |
+| TL3_DX_AS_EXG_NR7_T_idx_d60__nx | $518,207 / -$50,390 / -$25,849 / -$39,481 | $1,643,878 / -$50,390 / -$25,849 / -$39,481 | $1,925,223 / -$97,917 / -$67,958 / -$54,506 | $4,664,177 / -$97,917 / -$67,958 / -$54,506 |
+| TL3_DX_AS_EXG_NR7_T_tape_idx_d40_2fam__nx | $510,944 / -$62,482 / -$25,279 / -$39,189 | $1,659,908 / -$62,482 / -$25,279 / -$39,189 | $1,949,998 / -$98,329 / -$61,324 / -$54,176 | $4,638,054 / -$98,329 / -$61,324 / -$54,176 |
+| TL3_DX_AS_EXG_NR7_T_tape_vwap_d60_2fam__nx | $525,189 / -$55,351 / -$24,772 / -$33,584 | $1,655,773 / -$55,351 / -$33,220 / -$33,584 | $1,963,818 / -$96,800 / -$63,480 / -$54,581 | $4,672,399 / -$96,800 / -$63,480 / -$54,581 |
+| TL3_DX_AS_EXG_NR7_T_idx_ha_d40_2fam__nx | $502,517 / -$62,522 / -$24,631 / -$39,404 | $1,648,020 / -$62,522 / -$24,631 / -$39,404 | $1,949,218 / -$98,276 / -$61,699 / -$54,261 | $4,589,600 / -$98,276 / -$61,699 / -$54,261 |
+| TL3_DX_AS_EXG_NR7_T_tape_fr3_d40_2fam__nx | $495,599 / -$60,834 / -$26,399 / -$39,352 | $1,641,155 / -$60,834 / -$34,433 / -$39,352 | $1,912,366 / -$102,028 / -$66,896 / -$54,201 | $4,629,737 / -$102,028 / -$66,896 / -$54,201 |
+| TL3_DX_AS_EXG_NR7_L_vol4__fr30 | $515,573 / -$55,580 / -$22,942 / -$37,849 | $1,588,827 / -$55,580 / -$23,732 / -$42,383 | $1,848,483 / -$96,184 / -$66,429 / -$54,861 | $4,523,985 / -$96,184 / -$66,429 / -$54,861 |
+| TL3_DX_AS_EXG_NR7_L_ha_vol__rc30 | $553,171 / -$58,267 / -$27,134 / -$39,596 | $1,716,172 / -$58,267 / -$27,134 / -$39,596 | $2,028,178 / -$94,195 / -$63,693 / -$55,054 | $4,706,776 / -$94,195 / -$63,693 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_L_ha_vol__rc30_mp1 | $550,031 / -$60,814 / -$27,134 / -$42,737 | $1,713,031 / -$60,814 / -$27,134 / -$42,737 | $2,025,038 / -$94,195 / -$63,693 / -$55,054 | $4,705,793 / -$94,195 / -$63,693 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_L_ha_vol__rc30_mp3 | $553,171 / -$58,267 / -$27,134 / -$39,596 | $1,716,172 / -$58,267 / -$27,134 / -$39,596 | $2,028,178 / -$94,195 / -$63,693 / -$55,054 | $4,706,776 / -$94,195 / -$63,693 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_pull_d40__nx | $533,975 / -$51,592 / -$27,051 / -$34,087 | $1,722,953 / -$51,592 / -$27,051 / -$34,087 | $2,024,770 / -$99,266 / -$67,695 / -$55,054 | $4,784,648 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_L_vol4__ha30 | $531,893 / -$56,595 / -$31,666 / -$41,799 | $1,639,752 / -$56,595 / -$45,926 / -$42,383 | $1,899,906 / -$96,404 / -$61,342 / -$54,716 | $4,526,266 / -$96,404 / -$61,342 / -$54,716 |
+| TL3_DX_AS_EXG_NR7_T_imb_d40_tight__nx | $535,962 / -$52,010 / -$25,669 / -$40,797 | $1,710,496 / -$52,010 / -$27,860 / -$40,797 | $2,002,481 / -$97,756 / -$65,590 / -$54,409 | $4,700,400 / -$101,308 / -$65,590 / -$54,409 |
 | TL3_DX_AS_EXG_NR7_IR_scr30_10 | $488,854 / -$61,035 / -$34,744 / -$38,370 | $1,537,978 / -$61,035 / -$34,744 / -$38,370 | $1,815,017 / -$100,946 / -$76,246 / -$55,054 | $4,383,080 / -$113,869 / -$76,246 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_tape_idx_d40_t30m__nx | $504,410 / -$60,704 / -$26,566 / -$39,189 | $1,697,422 / -$60,704 / -$26,566 / -$39,189 | $1,990,859 / -$98,329 / -$67,858 / -$54,361 | $4,675,424 / -$98,329 / -$67,858 / -$54,361 |
+| TL3_DX_AS_EXG_NR7_L_vwap10__rc30 | $543,029 / -$59,869 / -$25,957 / -$34,316 | $1,573,917 / -$59,869 / -$29,208 / -$34,316 | $1,816,716 / -$103,414 / -$67,433 / -$53,886 | $4,478,673 / -$103,414 / -$67,433 / -$53,886 |
+| TL3_DX_AS_EXG_NR7_T_pull_d60__nx | $528,294 / -$51,692 / -$27,151 / -$34,087 | $1,728,162 / -$51,692 / -$27,151 / -$34,087 | $2,020,258 / -$99,266 / -$67,695 / -$55,054 | $4,766,045 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_L_rnd006__nx1 | $542,733 / -$58,458 / -$24,956 / -$40,700 | $1,558,750 / -$58,458 / -$24,956 / -$40,700 | $1,800,306 / -$99,831 / -$73,078 / -$53,941 | $4,310,640 / -$109,224 / -$73,078 / -$53,941 |
+| TL3_DX_AS_EXG_NR7_T_thin_d60__nx | $532,199 / -$51,205 / -$26,664 / -$34,087 | $1,732,620 / -$51,205 / -$26,664 / -$34,087 | $2,027,280 / -$99,266 / -$67,695 / -$55,054 | $4,803,633 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_L_ha300n3__nx1 | $502,686 / -$57,742 / -$27,018 / -$42,193 | $1,661,277 / -$57,742 / -$27,018 / -$42,193 | $1,956,030 / -$102,458 / -$68,319 / -$53,941 | $4,604,371 / -$102,458 / -$68,319 / -$53,941 |
+| TL3_DX_AS_EXG_NR7_T_tape_vwap_d40_2fam__rc30 | $514,033 / -$62,264 / -$33,139 / -$34,494 | $1,627,146 / -$62,264 / -$41,684 / -$41,773 | $1,900,515 / -$102,100 / -$64,355 / -$54,176 | $4,579,072 / -$102,100 / -$64,355 / -$54,176 |
+| TL3_DX_AS_EXG_NR7_L_rnd0005__rc30 | $528,904 / -$58,762 / -$33,372 / -$37,446 | $1,650,401 / -$58,762 / -$35,193 / -$40,796 | $1,946,963 / -$93,843 / -$58,315 / -$53,911 | $4,673,882 / -$93,843 / -$58,315 / -$53,911 |
+| TL3_DX_AS_EXG_NR7_T_tape_imb_d40_2fam__rc30 | $556,183 / -$58,470 / -$29,148 / -$43,022 | $1,703,187 / -$58,470 / -$29,611 / -$43,022 | $1,991,035 / -$97,960 / -$62,694 / -$54,176 | $4,749,828 / -$97,960 / -$62,694 / -$54,176 |
+| TL3_DX_AS_EXG_NR7_T_tape_vwap_d40_tight__nx | $515,972 / -$55,203 / -$25,359 / -$33,547 | $1,640,783 / -$55,203 / -$32,701 / -$33,547 | $1,956,454 / -$97,116 / -$62,849 / -$54,394 | $4,701,628 / -$97,116 / -$62,849 / -$54,394 |
+| TL3_DX_AS_EXG_NR7_T_idx_ha_d40_tight__nx | $522,803 / -$52,015 / -$25,779 / -$39,502 | $1,693,963 / -$52,015 / -$25,779 / -$39,502 | $1,971,496 / -$99,016 / -$66,050 / -$54,284 | $4,699,777 / -$99,016 / -$66,050 / -$54,284 |
 | TL3_DX_AS_EXG_NR7_IR_g3_only | $557,729 / -$60,208 / -$31,353 / -$36,466 | $1,705,739 / -$60,208 / -$36,175 / -$40,796 | $2,013,588 / -$94,195 / -$63,693 / -$55,054 | $4,782,746 / -$94,195 / -$63,693 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_idx_ha_d40_2fam__rc30 | $543,003 / -$58,765 / -$30,884 / -$37,836 | $1,682,384 / -$58,765 / -$31,990 / -$42,362 | $1,974,580 / -$92,996 / -$56,255 / -$54,261 | $4,624,434 / -$92,996 / -$56,255 / -$54,261 |
+| TL3_DX_AS_EXG_NR7_T_idx_d40_tight__nx | $512,555 / -$52,400 / -$27,859 / -$38,842 | $1,638,826 / -$52,400 / -$27,859 / -$38,842 | $1,935,810 / -$98,846 / -$62,135 / -$54,284 | $4,693,362 / -$98,846 / -$62,135 / -$54,284 |
+| TL3_DX_AS_EXG_NR7_L_ha_vol__nx1 | $515,048 / -$63,103 / -$27,746 / -$39,797 | $1,712,989 / -$63,103 / -$27,746 / -$39,797 | $2,003,833 / -$99,266 / -$67,695 / -$55,054 | $4,676,223 / -$99,266 / -$67,695 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_L_ha_vol__ha30 | $539,946 / -$59,827 / -$31,091 / -$42,752 | $1,678,027 / -$59,827 / -$38,018 / -$42,752 | $1,980,702 / -$94,195 / -$63,693 / -$55,054 | $4,685,554 / -$94,195 / -$63,693 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_L_fr3b5__nx1 | $507,123 / -$59,137 / -$27,668 / -$38,314 | $1,615,383 / -$59,137 / -$39,127 / -$38,314 | $1,892,640 / -$101,371 / -$70,888 / -$54,241 | $4,532,315 / -$101,371 / -$70,888 / -$54,241 |
+| TL3_DX_AS_EXG_NR7_L_ha300n3__rc30 | $533,869 / -$62,873 / -$28,667 / -$47,780 | $1,653,173 / -$62,873 / -$37,631 / -$47,780 | $1,943,422 / -$95,546 / -$59,909 / -$53,941 | $4,576,892 / -$95,546 / -$59,909 / -$53,941 |
+| TL3_DX_AS_EXG_NR7_T_idx_d40__nx | $503,283 / -$59,805 / -$27,463 / -$38,606 | $1,593,990 / -$59,805 / -$27,463 / -$38,606 | $1,898,942 / -$97,917 / -$67,335 / -$54,261 | $4,599,396 / -$97,917 / -$67,335 / -$54,261 |
+| TL3_DX_AS_EXG_NR7_T_tape_d40__nx | $504,815 / -$65,087 / -$27,264 / -$40,530 | $1,605,392 / -$65,087 / -$27,264 / -$40,530 | $1,900,771 / -$99,269 / -$66,210 / -$54,176 | $4,523,936 / -$99,269 / -$66,210 / -$54,176 |
+| TL3_DX_AS_EXG_NR7_L_fr3b5__rc30 | $524,747 / -$59,314 / -$31,234 / -$43,080 | $1,618,251 / -$59,314 / -$31,234 / -$43,080 | $1,885,970 / -$101,653 / -$60,381 / -$54,241 | $4,528,822 / -$101,653 / -$60,381 / -$54,241 |
+| TL3_DX_AS_EXG_NR7_L_rnd002__rc30 | $516,882 / -$60,489 / -$30,189 / -$47,639 | $1,569,413 / -$60,489 / -$39,546 / -$47,639 | $1,817,692 / -$102,338 / -$66,557 / -$53,911 | $4,451,625 / -$102,338 / -$66,557 / -$53,911 |
+| TL3_DX_AS_EXG_NR7_T_tape_fr3_d40_2fam__rc30 | $518,882 / -$60,223 / -$34,485 / -$41,849 | $1,649,828 / -$60,223 / -$34,485 / -$41,849 | $1,898,921 / -$96,986 / -$58,770 / -$54,201 | $4,596,918 / -$96,986 / -$58,770 / -$54,201 |
+| TL3_DX_AS_EXG_NR7_T_imb_d60__nx | $508,982 / -$51,996 / -$26,467 / -$40,612 | $1,681,231 / -$51,996 / -$26,467 / -$40,612 | $1,957,957 / -$97,197 / -$64,934 / -$55,054 | $4,646,577 / -$122,631 / -$64,934 / -$55,054 |
+| TL3_DX_AS_EXG_NR7_T_thin_d40__nx | $524,974 / -$51,205 / -$26,664 / -$34,087 | $1,727,589 / -$51,205 / -$26,664 / -$34,087 | $2,024,297 / -$99,266 / -$67,695 / -$55,054 | $4,796,794 / -$99,266 / -$67,695 / -$55,054 |
 | TL3_DX_AS_EXG_NR7_IR_spd60_025 | $502,095 / -$54,752 / -$29,285 / -$40,149 | $1,479,677 / -$54,752 / -$29,285 / -$40,149 | $1,766,020 / -$104,011 / -$71,347 / -$57,513 | $4,374,868 / -$113,265 / -$71,347 / -$57,513 |
+| TL3_DX_AS_EXG_NR7_L_ha60n5__fr30 | $521,604 / -$58,268 / -$27,109 / -$41,277 | $1,550,396 / -$58,268 / -$49,074 / -$41,310 | $1,737,481 / -$97,495 / -$79,381 / -$55,028 | $4,314,482 / -$97,495 / -$79,381 / -$55,028 |
+| TL3_DX_AS_EXG_NR7_T_tape_d60__nx | $523,155 / -$59,023 / -$24,714 / -$39,474 | $1,648,042 / -$59,023 / -$24,714 / -$39,474 | $1,912,196 / -$96,800 / -$67,465 / -$54,581 | $4,581,623 / -$96,800 / -$67,465 / -$54,581 |
 | TL3_DX_AS_EXG_NR7_L_vol4__rc30 | $509,771 / -$66,689 / -$26,649 / -$41,688 | $1,620,669 / -$66,689 / -$26,649 / -$41,688 | $1,873,207 / -$95,119 / -$66,090 / -$54,291 | $4,519,079 / -$95,119 / -$66,090 / -$54,291 |
 | TL3_DX_AS_EXG_NR7_L_vol4__rc30_mp3 | $509,771 / -$66,689 / -$26,649 / -$41,688 | $1,620,669 / -$66,689 / -$26,649 / -$41,688 | $1,873,207 / -$95,119 / -$66,090 / -$54,291 | $4,519,079 / -$95,119 / -$66,090 / -$54,291 |
 | TL3_DX_AS_EXG_NR7_L_vol4__nx1 | $506,751 / -$55,917 / -$23,381 / -$38,919 | $1,636,173 / -$55,917 / -$28,718 / -$38,919 | $1,903,250 / -$97,022 / -$60,177 / -$54,291 | $4,565,314 / -$109,682 / -$60,177 / -$54,291 |
 | TL3_DX_AS_EXG_NR7_IR_spd120_035 | $495,823 / -$56,399 / -$24,717 / -$39,375 | $1,450,993 / -$56,399 / -$24,717 / -$39,375 | $1,757,564 / -$100,286 / -$72,932 / -$57,488 | $4,373,042 / -$103,350 / -$72,932 / -$57,488 |
+| TL3_DX_AS_EXG_NR7_T_tape_d40_tight__nx | $495,337 / -$66,426 / -$26,114 / -$41,846 | $1,596,030 / -$66,426 / -$26,114 / -$41,846 | $1,889,477 / -$96,691 / -$65,168 / -$54,394 | $4,650,415 / -$96,691 / -$65,168 / -$54,394 |
+| TL3_DX_AS_EXG_NR7_L_spd60_20__rc30 | $542,802 / -$56,924 / -$29,238 / -$35,818 | $1,633,415 / -$56,924 / -$29,238 / -$35,818 | $1,906,448 / -$100,356 / -$72,706 / -$55,054 | $4,663,272 / -$100,356 / -$72,706 / -$55,054 |
 | TL3_DX_AS_EXG_NR7_L_ha60n5__rc30 | $534,115 / -$60,727 / -$28,552 / -$47,117 | $1,602,251 / -$60,727 / -$38,382 / -$47,117 | $1,877,545 / -$97,655 / -$63,064 / -$53,936 | $4,427,217 / -$99,889 / -$63,064 / -$53,936 |
 | TL3_DX_AS_EXG_NR7_L_ha60n5__rc30_mp3 | $536,285 / -$60,727 / -$28,552 / -$47,117 | $1,604,421 / -$60,727 / -$38,382 / -$47,117 | $1,879,715 / -$97,655 / -$63,064 / -$53,936 | $4,429,387 / -$99,889 / -$63,064 / -$53,936 |
+| TL3_DX_AS_EXG_NR7_L_ha60n5__ha30 | $554,188 / -$53,962 / -$28,236 / -$37,981 | $1,604,144 / -$68,160 / -$52,024 / -$41,460 | $1,800,305 / -$97,834 / -$67,021 / -$55,068 | $4,434,751 / -$100,422 / -$67,021 / -$55,068 |
+| TL3_DX_AS_EXG_NR7_T_tape_idx_d40_2fam__rc30 | $537,880 / -$62,878 / -$29,962 / -$43,244 | $1,687,080 / -$62,878 / -$29,962 / -$43,244 | $1,956,924 / -$93,258 / -$56,622 / -$54,176 | $4,612,015 / -$93,258 / -$56,622 / -$54,176 |
 | TL3_DX_AS_EXG_NR7_L_vol4__rc30_mp1 | $497,746 / -$65,774 / -$28,337 / -$41,688 | $1,610,112 / -$65,774 / -$28,337 / -$41,688 | $1,858,379 / -$95,119 / -$66,050 / -$54,291 | $4,503,620 / -$95,119 / -$66,050 / -$54,291 |
+| TL3_DX_AS_EXG_NR7_L_ha60n5__nx2 | $542,610 / -$58,061 / -$31,215 / -$39,961 | $1,569,361 / -$59,385 / -$48,040 / -$41,895 | $1,842,515 / -$100,389 / -$76,609 / -$53,936 | $4,349,240 / -$104,169 / -$76,609 / -$53,936 |
 | TL3_DX_AS_EXG_NR7_L_ha60n5__rc30_mp1 | $511,077 / -$71,572 / -$30,296 / -$48,484 | $1,565,691 / -$71,572 / -$47,556 / -$48,484 | $1,838,414 / -$97,785 / -$62,444 / -$53,936 | $4,374,522 / -$106,113 / -$62,444 / -$53,936 |
+| TL3_DX_AS_EXG_NR7_L_vol4__nx2 | $515,099 / -$59,578 / -$28,979 / -$41,404 | $1,598,329 / -$59,578 / -$36,250 / -$42,368 | $1,881,070 / -$95,119 / -$59,343 / -$54,291 | $4,582,310 / -$95,119 / -$59,343 / -$54,291 |
+| TL3_DX_AS_EXG_NR7_L_rnd006__rc30 | $495,427 / -$63,320 / -$29,202 / -$47,167 | $1,493,851 / -$70,215 / -$59,993 / -$47,167 | $1,718,576 / -$101,694 / -$70,877 / -$53,941 | $4,348,296 / -$101,694 / -$70,877 / -$53,941 |
+| TL3_DX_AS_EXG_NR7_L_vol4__nxoff | $506,092 / -$60,658 / -$30,808 / -$41,404 | $1,633,406 / -$60,658 / -$35,239 / -$42,368 | $1,892,020 / -$96,147 / -$59,355 / -$55,721 | $4,586,896 / -$96,147 / -$59,355 / -$55,721 |
+| TL3_DX_AS_EXG_NR7_L_ha60n5__nxoff | $532,773 / -$61,876 / -$34,362 / -$42,126 | $1,570,176 / -$61,876 / -$47,496 / -$42,126 | $1,813,533 / -$95,276 / -$70,481 / -$55,469 | $4,301,180 / -$105,651 / -$70,481 / -$55,469 |
