@@ -1108,3 +1108,42 @@ Settings run in-engine (new exact rows, 2,848): per-book floor N = 1 / 1.5 / 2 /
 | + in-engine best settings (NY FIB floor 3 R, Asia stack 2 R, NY PM stack 2 R, London CRUDE floor 3 R) | $4,403,571 / -$100,794 / -$61,483 / -$74,388 | $2,278,388 / -$90,321 / -$50,923 / -$71,027 | $1,680,702 / -$45,160 / -$29,561 / -$29,561 | $553,232 / -$45,160 / -$19,306 / -$19,306 |
 | same with London stack stop 2 R instead (income -11% in London) | $4,364,750 / -$100,794 / -$61,483 / -$64,546 | $2,235,541 / -$90,321 / -$50,923 / -$64,546 | $1,630,632 / -$45,160 / -$29,561 / -$29,561 | $504,708 / -$45,160 / -$19,306 / -$19,306 |
 So the in-engine floors do what the post-hoc estimate said only in direction: small gains (all-day ALL income +$1.1k, max DD +$2.4k, worst week +$2.0k; LATER max DD +$12.9k and worst week +$12.6k but LATER income -$51.8k), none of them is large; the live build's missing weekly floor in NY AM and Asia is worth about $8k of drawdown each at the cost of nothing (NY AM) or 3% of Asia income.
+
+
+## THE v47 ALL-DAY REGULAR ROW (shared base; order of 12:3xZ; exact engine, in-sample, p484, additive legs; cell = income / max DD / worst week / weekly DD; all windows from 2023-09 because the NY VALUE and London IMB xs keys need the ES / RTY / YM feed)
+**ROW IDS (use exactly these):** NY AM = `TL3_DX_NY_SBK4_K1T30` | Asia = `TL3_DX_AS_LATE_off` (late 0; late 50 / 75 = `TL3_DX_AS_LATE_50` / `_75`) | NY PM = `TL3_DX_NP_SBK2_F2` | London = `TL3_DX_LO_EXJ_V47` (with NFT) and `TL3_DX_LO_EXJ_V47nonft` (without NFT) | IR sleeve v47 = `TL3_DX_NY_IRSVIRZN96150_swm5_5_05c300_A` (NY09 6/150 swing300, market +1 s) + `TL3_DX_NY_EXSNY06D_tgt5_A` (NY06-D 5/150) + `TL3_DX_AS_IRX_Z06_A` (AS02 6/150) + `TL3_DX_NP_IRZ_NP_6_150_A` (NP01 6/150) + `TL3_DX_AS_EXSF006_stp150_A` (F006 25/150, my set is the open-time-event convention: $120.4k p484 vs EX_SLEEVE_R7's stored-event $123.9k) with the day cap -$3,000 per book per trading day replayed post-hoc (closed P&L, later entries dropped; sleeve $309,484 capped vs $302,232 uncapped), 2 lots, Y03 / F005 / AS06 OFF. Loader: code/exj/exj_v47.py (`regular()`, `sleeve()`).
+**KEY BY KEY (v47 string -> modelled?):**
+| book | v47 keys | status in the row |
+|---|---|---|
+| NY-FIB | G=75/30;KT=1;TSP=120 | MODELLED (gb 0.3/0.75, target-kept events, tstop 120) |
+| NY-VA | G=67/70;XS=1.5;XSV=2 | MODELLED (gb 0.7/0.67, xs k 1.5, need 2 of ES / RTY / YM) |
+| NY-NODE | G=67/70;TSP=90 | MODELLED |
+| NY-OFI | G=75/70;STK=30/0.25 | MODELLED |
+| AS-NR7 | LK=0.5/10;ZH=50;TR=100;KT=1 | MODELLED |
+| AS-RSI | SCR=45/5;LK=0.8/0;TK=0.95/30;ZH=20;G=67/50;KT=1 | MODELLED (SCR 45/5 = early-cut hook `scratch` d 45 pt s 5 pt) |
+| AS-PNF | TR=100;ZS=20;CUT=15/0.75 | MODELLED |
+| LO-CRUDE | CU=1.0;LK=0.5/20;TK=0.95/30 | LK, TK, KT MODELLED; CU=1.0 modelled as early-cut `flat` d = 90 pt (the stop): the row is bit-identical to TB0 (CU never fires before the resting stop: no effect) |
+| LO-IMB | ZH=50;TR=50;XS=1.5;XSP=30 | MODELLED |
+| LO-BOND | NFT=10/20;TR=50;SCRR=0.4/0.1 | TR, SCRR MODELLED; NFT=10/20 modelled as early-cut `nft` X = 10 pt, N = 20 min (exit at 20 minutes after the fill if open P&L < +10 pt): SEMANTICS TO CONFIRM by the relay |
+| NP-BOND | CU=0.8;SHV=4;ZH=10;G=75/50;CUT=15/0.75 | MODELLED (CU as `flat` 96 pt, SHV as `shave` 4 ticks on MF2 via wnt_hooks, CUT) |
+| NP-DOW | CU=1.0;ZH=30;G=67/70;XS=2.0 | MODELLED (CU `flat` 80 pt) |
+| late entry | Asia 0 / London 75 / NY PM 50 | MODELLED (event files: Asia none, London late75, NY PM late50) |
+| one re-entry Asia | ON | MODELLED (in the Asia set) |
+| lots | Asia 6 / London 8 (IMB 1, BOND 2) / NY AM 6 (OFI 3) / NY PM 6 | as in the stored sets (AUD checked); not re-derived by me |
+| IR sleeve | as above | NY06-D 5/150 = EXSNY06D tgt5 set; F006 25/150 convention differs by 3% (above) |
+| row | last 3 months (2026-08..10) | last 6 months (2026-05..10) | 2026 (Jan-Oct) | all (2023-09..2026-10) |
+|---|---|---|---|---|
+| v47 regular + v47 IR sleeve, WITH NFT=10/20 (London V47) | $539,573 / -$51,205 / -$26,664 / -$26,664 | $1,738,397 / -$51,205 / -$26,664 / -$26,664 | $2,031,044 / -$99,266 / -$67,695 / -$67,695 | $4,790,236 / -$99,266 / -$67,695 / -$67,695 |
+| v47 regular + v47 IR sleeve, WITHOUT NFT (London V47nonft) | $586,757 / -$52,297 / -$30,305 / -$30,305 | $1,784,912 / -$52,297 / -$30,305 / -$30,305 | $2,095,267 / -$96,894 / -$57,141 / -$57,141 | $4,888,139 / -$96,894 / -$57,141 / -$57,141 |
+| v47 regular only, with NFT | $518,203 / -$52,418 / -$27,877 / -$27,877 | $1,684,679 / -$52,418 / -$28,004 / -$28,004 | $1,914,477 / -$100,713 / -$66,999 / -$66,999 | $4,491,600 / -$100,713 / -$66,999 / -$66,999 |
+| v47 regular only, without NFT | $565,387 / -$53,509 / -$31,517 / -$31,517 | $1,731,194 / -$53,509 / -$31,517 / -$31,517 | $1,978,700 / -$98,342 / -$56,445 / -$65,438 | $4,589,502 / -$98,342 / -$56,445 / -$65,438 |
+| (reference) London TB0 (no CU, no NFT) + sleeve | $586,757 / -$52,297 / -$30,305 / -$30,305 | $1,784,912 / -$52,297 / -$30,305 / -$30,305 | $2,095,267 / -$96,894 / -$57,141 / -$57,141 | $4,888,139 / -$96,894 / -$57,141 / -$57,141 |
+
+| London alone (from 2023-09) | last 3 months (2026-08..10) | last 6 months (2026-05..10) | 2026 (Jan-Oct) | all (2023-09..2026-10) |
+|---|---|---|---|---|
+| V47 (CU=1.0 flat + NFT=10/20) | $80,221 / -$33,808 / -$18,323 / -$18,323 | $178,307 / -$33,808 / -$18,323 / -$27,997 | $225,966 / -$38,596 / -$20,508 / -$27,997 | $283,162 / -$119,264 / -$33,456 / -$107,502 |
+| V47nonft (CU only) | $127,405 / -$45,783 / -$21,964 / -$22,882 | $224,822 / -$45,783 / -$21,964 / -$28,213 | $290,189 / -$51,348 / -$27,560 / -$38,950 | $381,064 / -$123,956 / -$33,503 / -$114,301 |
+| TB0 | $127,405 / -$45,783 / -$21,964 / -$22,882 | $224,822 / -$45,783 / -$21,964 / -$28,213 | $290,189 / -$51,348 / -$27,560 / -$38,950 | $381,064 / -$123,956 / -$33,503 / -$114,301 |
+
+NFT effect on London alone (V47 minus V47nonft): last 3 months -$47,184 / last 6 months -$46,515 / 2026 -$64,222 / all -$97,902; CU effect (V47nonft minus TB0): $0 / $0 / $0 / $0
+**Read: NFT=10/20 on LO-BOND costs $97.9k of London income all months ($47.2k in the last 3 months, $64.2k in 2026), improves London max DD (-$119.3k vs -$124.0k) but makes the all-day worst week DEEPER (-$67.7k with NFT vs -$57.1k without, 2026 and all), and all-day income $4,790,236 vs $4,888,139 with the sleeve. CU=1.0 changes nothing (identical to TB0 to the dollar). The relay should confirm that NFT=10/20 means "10 pt at 20 minutes" before shipping it.**
