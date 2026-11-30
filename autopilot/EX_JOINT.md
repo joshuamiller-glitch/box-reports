@@ -613,3 +613,236 @@ Entry times are ET. MAE / MFE = worst / best price vs entry in points (8 lots, 9
 ### R4 item 4: FINAL RECOMMENDED ALL-DAY KEY SET (drawdown first, in-sample; all keys use NQ's own data except where marked)
 Typed as the build keys are typed (LO-CRUDE row added; NY AM FIB string only per the relay's choice, no VALUE because it deepens the all-day worst week): `NY-FIB G=75/30;KT=1;TSP=120` | `LO-CRUDE SPD=60/0.25;STK=30/0.25` (keep the live gb 0.6/0.5) | `LO-ZB SCRR=0.4/0.1` | all other SUNDAY keys unchanged | IR sleeve as coded (NY09 6/150 swing cap 300, NY06-D 4/150, AS02 6/150, NP01 6/150, F006 25/120, Y03 10/120 k1.0 N750), 2 lots.
 All-day window table (income / max DD / worst week / weekly DD): the J_spdstk_zb row of the table in item 1 (ALL $5,117,283 / -$97,234 / -$56,603 / -$74,829; EARLIER $2,768,541 / -$97,234 / -$56,603 / -$92,394; LATER $2,348,742 / -$86,322 / -$54,172 / -$63,541; L6M $1,730,052 / -$44,901 / -$21,200 / -$21,200; L3M $591,187 / -$44,901 / -$11,806 / -$11,806) against the same without the London keys (ALL $5,117,010 / -$111,345 / -$66,055 / -$89,465; EARLIER $2,773,093 / -$95,510 / -$66,055 / -$84,724; LATER $2,343,917 / -$111,345 / -$64,478 / -$89,465; L6M $1,761,081 / -$53,657 / -$25,311 / -$25,311; L3M $625,419 / -$53,657 / -$5,114 / -$5,114). Costs: EARLIER max DD -$1.7k and weekly DD -$7.7k deeper, L3M worst week -$6.7k deeper and income -$34k. Needs no outside feed. Not yet confirmed out of sample.
+
+
+## ORDER 0932Z (items 1, 2, 7). Exact engine, in-sample, p484, additive legs. NEW EXACT ROWS this order: 16 London tstop x stk30 x scr2 sets (+ J_ copies with ZB scr), 966 rows; 8 NY AM joint sets (FIB K1T30 + NQ-only keys on VALUE / NODE / FIB), 336 rows; all done. WEEKLY FLOOR / FULL-STOP-RUN / SESSION STACK STOP are POST-HOC REPLAYS on the exact trade files (code/exj/exj_ph.py), like the day cap: closed P&L only, halted entries DROPPED and NOT replaced (no re-entry chain, no intraday exit of an open position at the floor); R = lots x median stop pts of the book x $20 (LO-CRUDE 90 pt, 8 lots = $14,400; LO-ZB 120 pt; NY / NP 120 pt). There is NO in-engine weekly-floor hook for the build sets (dx_algo): only the mf_multi hook (`BookLock` weekly floor R, th_combo/mf_multi.py) has one, so a floor result here is a post-hoc ESTIMATE and the in-engine value could differ (an in-engine floor also exits the open position at the floor); an in-engine hook for dx_algo would have to be written. "LO-BOND" = LO-ZB (MF3, the bond book of London; there is no other bond book in London). The "2 in a row" rule: the engine has `reentry.risk_seat` (two managed exits at a loss in a row -> stand down to the session end) in dx_algo, but the London build set carries NO reentry key; I tested the closer full-stop form post-hoc: K = 2 consecutive Stop exits at a loss in the same book and trading day -> halt to the day end.
+
+### O1 item 1(a): exact keys string for LO-CRUDE tstop45 and its windows
+**Keys string as the build would take it: `LO-CRUDE TSP=45`** (hard time stop: 45 minutes after the fill still open -> leave at market, winners too; the live give-back key gb 0.6/0.5 stays; nothing else changes; same grammar as `NY-FIB ... TSP=120`).
+#### London session alone (joint London set), 4 windows + ALL: income / max DD / worst week / weekly DD
+
+| row | ALL | EARLIER | LATER | L6M | L3M |
+|---|---|---|---|---|---|
+| as built | $486,600 / -$107,869 / -$76,503 / -$102,000 | $222,136 / -$107,869 / -$48,464 / -$102,000 | $264,464 / -$77,254 / -$76,503 / -$76,503 | $213,853 / -$40,886 / -$20,316 / -$20,316 | $149,084 / -$37,943 / -$19,158 / -$19,158 |
+| LO-CRUDE tstop45 | $304,647 / -$144,617 / -$44,296 / -$138,946 | $90,310 / -$144,617 / -$42,668 / -$138,946 | $214,337 / -$64,320 / -$44,296 / -$44,296 | $139,249 / -$64,320 / -$40,778 / -$40,778 | $90,999 / -$40,778 / -$40,778 / -$40,778 |
+| LO-CRUDE tstop30 | $307,956 / -$110,725 / -$45,942 / -$103,719 | $172,535 / -$110,725 / -$45,942 / -$103,719 | $135,421 / -$65,728 / -$43,480 / -$59,716 | $84,396 / -$65,728 / -$43,063 / -$59,716 | $42,641 / -$65,728 / -$43,063 / -$59,716 |
+| LO-CRUDE stk30 | $362,050 / -$122,476 / -$43,730 / -$115,471 | $218,258 / -$122,476 / -$30,217 / -$115,471 | $143,791 / -$64,128 / -$43,730 / -$58,116 | $111,154 / -$64,128 / -$41,463 / -$58,116 | $74,045 / -$64,128 / -$41,463 / -$58,116 |
+| LO-CRUDE spd + stk30 + ZB scr (best exact row) | $486,873 / -$83,263 / -$35,363 / -$78,844 | $217,584 / -$83,263 / -$35,363 / -$78,844 | $269,289 / -$46,159 / -$21,975 / -$39,975 | $182,825 / -$46,159 / -$18,793 / -$26,949 | $114,853 / -$35,936 / -$18,793 / -$26,949 |
+All-day (regular + sleeve as coded + NY AM FIB string only), five windows: the CRUDE tstop45 row of the R4 item 1 table above: ALL $4,935,058 / -$104,900 / -$62,118 / -$92,027; EARLIER $2,641,267 / -$100,059 / -$62,118 / -$92,093; LATER $2,293,791 / -$104,900 / -$58,488 / -$83,019; L6M $1,686,476 / -$51,227 / -$20,870 / -$20,870; L3M $567,334 / -$51,227 / $0 / $0 (as built: $5,117,010 / -$111,345 / -$66,055 / -$89,465; ... L3M $625,419 / -$53,657 / -$5,114). **Read: tstop45 alone cuts the London worst week (-$76,503 -> -$44,296) but deepens the London max DD (-$107,869 -> -$144,617, EARLIER -$144,617): it exits winners at 45 min as well; it is NOT the right key, the stuck / speed keys are.**
+
+### O1 item 1(b): London joint search (45 London rows x full-stop-run {off, 2} x CRUDE weekly floor {off, 1.0, 1.5, 2.0 R} x ZB weekly floor {off, 1.0, 1.5, 2.0 R} = 1,440 cells; all-day = regular + sleeve as coded + NY AM FIB string only; gate: all-day income >= 95% of the as-built London all-day $5,117,010)
+**ANSWER (drawdown first, EXACT rows without any post-hoc rule beat every post-hoc cell on worst week and weekly DD):**
+- best exact row = `LO-CRUDE SPD=60/0.25;STK=30/0.25` + `LO-ZB SCRR=0.4/0.1` (J_spdstk_zb): all-day ALL $5,117,283 / -$97,234 / -$56,603 / -$74,829 (vs as built -$111,345 / -$66,055 / -$89,465 at $5,117,010: max DD +$14.1k, worst week +$9.5k, weekly DD +$14.6k, income equal). Second: CRUDE stuck 30/0.25 + ZB scr (J_stk_zb): $5,058,761 / -$94,703 / -$56,603 / -$74,829 (income -1.1%, DD +$16.6k, worst week +$9.5k).
+- tstop 30 / 45 / 60 / 90 x stk30 x scr2 (exact): tstop30 (with or without stk30, since stuck-30 = tstop-30 for a trade still open) all-day ALL worst week -$58,082, DD -$94,703 with ZB scr (J_t30: $5,004,667 / -$94,703 / -$58,082 / -$81,079); tstop 60 and 90 give back the gain (worst week -$68,044 / -$71,504 without ZB scr). Adding scr2 to tstop30 costs income and does not move the worst week. No tstop row beats J_spdstk_zb on any of income, worst week, weekly DD.
+- full-stop-run rule K=2 (post-hoc): no effect on max DD / worst week on any row (e.g. J_spdstk_zb +K2: -$97,525 / -$56,603, income -$20.7k with 924 trades dropped). Per-book weekly floor on LO-CRUDE (1.0 / 1.5 / 2.0 R): no gain on top of the key rows (2.0 R on J_spdstk_zb: 18 trades dropped, income -$11.1k, DD / worst week unchanged); -1.0 R halts a book after ONE full stop (a full stop is -1 R) and drops 140-180 trades. Floor on LO-ZB (1.0 / 1.5 R): the only floor that helps drawdown: tstop30 + ZB floor 1.5 R: $4,956,108 / -$90,815 / -$58,082 / -$81,425 (income 96.9% of as built, DD +$20.5k, worst week +$8.0k, 536 trades dropped, POST-HOC estimate); J_t30 + ZB floor 1.0 R: $4,976,476 / -$90,964 / -$58,082 / -$81,079. These beat the exact J_spdstk_zb on max DD by $6.4k but are $1.5k worse on worst week and $6.6k worse on weekly DD, cost $140-160k of income and rest on a post-hoc floor.
+- Recommendation: the exact row `LO-CRUDE SPD=60/0.25;STK=30/0.25` + `LO-ZB SCRR=0.4/0.1` (no weekly floor needed; ZB floor 1.5 R is the only candidate add-on, to be confirmed by an in-engine hook). 
+Trade by trade, London MF1 and MF3 (exit / $; built vs tstop45 vs best row = CRUDE spd + stk30 + ZB scr): the CRUDE week totals are 19-25 Jan 2026 -$55,970 / -$23,763 / -$1,022 and 12-18 May 2025 -$50,763 / -$32,393 / -$22,548 (ZB -$19,866 / -$19,866 / -$20,286 and -$195 / -$195 / -$35).
+
+##### 19-25 Jan 2026: London MF1 (CRUDE) and MF3 (ZB) trades, built vs tstop45 vs best row (CRUDE spd + stk30 + ZB scr); exit / $
+
+| book | entry ET | side | lots | built | tstop45 | best row |
+|---|---|---|---|---|---|---|
+| MF1 | Mon 19 03:28 | long | 8 | Stop $1,576 | Stop $1,576 | Stop $1,576 |
+| MF1 | Mon 19 04:11 | long | 8 | Stop -$14,474 | tstop -$11,369 | speed -$3,644 |
+| MF1 | Mon 19 05:15 | short | 8 | Stop $2,041 | Stop $2,041 | Stop $2,041 |
+| MF1 | Tue 20 02:17 | long | 8 | Stop $1,716 | Stop $1,716 | Stop $1,716 |
+| MF1 | Tue 20 03:27 | long | 8 | Stop -$14,434 | tstop -$6,794 | speed -$1,394 |
+| MF1 | Tue 20 04:03 | short | 8 | no trade | no trade | Stop $2,051 |
+| MF1 | Tue 20 04:26 | short | 8 | Stop $3,211 | Stop $3,211 | Stop $3,211 |
+| MF1 | Tue 20 05:04 | short | 8 | Stop -$14,189 | Stop -$14,189 | speed -$3,279 |
+| MF1 | Tue 20 05:35 | short | 8 | Stop -$14,479 | tstop -$939 | stuck -$4,914 |
+| MF1 | Tue 20 07:08 | short | 4 | no trade | tstop -$4,349 | stuck -$1,234 |
+| MF1 | Wed 21 03:56 | long | 8 | Stop -$13,859 | tstop -$3,284 | stuck -$2,614 |
+| MF1 | Wed 21 06:03 | short | 8 | no trade | Stop $1,696 | stuck -$1,459 |
+| MF1 | Thu 22 06:26 | long | 8 | Stop $3,941 | Stop $3,941 | Stop $3,941 |
+| MF1 | Thu 22 07:58 | long | 4 | UWTime $436 | UWTime $436 | UWTime $436 |
+| MF1 | Fri 23 03:33 | short | 8 | Stop $2,541 | Stop $2,541 | Stop $2,541 |
+| MF3 | Mon 19 02:03 | long | 2 | Stop -$4,800 | Stop -$4,800 | scratch -$490 |
+| MF3 | Mon 19 03:02 | long | 2 | no trade | no trade | Stop $880 |
+| MF3 | Mon 19 04:00 | long | 1 | no trade | no trade | Stop -$2,295 |
+| MF3 | Mon 19 05:01 | long | 1 | Stop $475 | Stop $475 | Stop $475 |
+| MF3 | Mon 19 06:21 | long | 1 | Stop $680 | Stop $680 | Stop $680 |
+| MF3 | Mon 19 08:06 | short | 1 | Stop $680 | Stop $680 | Stop $680 |
+| MF3 | Mon 19 08:24 | short | 1 | UWTime -$10 | UWTime -$10 | UWTime -$10 |
+| MF3 | Tue 20 02:07 | long | 2 | Stop -$4,670 | Stop -$4,670 | Stop -$4,670 |
+| MF3 | Tue 20 03:45 | long | 1 | Stop $675 | Stop $675 | scratch -$235 |
+| MF3 | Tue 20 05:31 | short | 1 | no trade | no trade | UWTime -$1,290 |
+| MF3 | Tue 20 07:19 | long | 1 | Stop $830 | Stop $830 | no trade |
+| MF3 | Tue 20 08:01 | short | 1 | Stop $490 | Stop $490 | no trade |
+| MF3 | Tue 20 08:16 | short | 1 | UWTime -$205 | UWTime -$205 | no trade |
+| MF3 | Wed 21 02:10 | long | 2 | Stop -$4,660 | Stop -$4,660 | Stop -$4,660 |
+| MF3 | Wed 21 06:55 | short | 1 | Stop $500 | Stop $500 | Stop $500 |
+| MF3 | Wed 21 07:02 | short | 1 | UWTime -$530 | UWTime -$530 | UWTime -$530 |
+| MF3 | Thu 22 02:32 | long | 2 | Stop $1,105 | Stop $1,105 | Stop $1,105 |
+| MF3 | Thu 22 02:58 | short | 2 | Stop -$4,755 | Stop -$4,755 | Stop -$4,755 |
+| MF3 | Thu 22 03:57 | short | 1 | UWTime -$475 | UWTime -$475 | UWTime -$475 |
+| MF3 | Fri 23 02:45 | long | 2 | Stop -$4,830 | Stop -$4,830 | Stop -$4,830 |
+| MF3 | Fri 23 04:42 | long | 1 | Stop $765 | Stop $765 | Stop $765 |
+| MF3 | Fri 23 06:09 | long | 1 | UWTime -$1,135 | UWTime -$1,135 | UWTime -$1,135 |
+| TOTAL | | | | {'MF1': '-$55,970', 'MF3': '-$19,866'} | {'MF1': '-$23,763', 'MF3': '-$19,866'} | {'MF1': '-$1,022', 'MF3': '-$20,286'} |
+
+##### 12-18 May 2025: London MF1 (CRUDE) and MF3 (ZB) trades, built vs tstop45 vs best row (CRUDE spd + stk30 + ZB scr); exit / $
+
+| book | entry ET | side | lots | built | tstop45 | best row |
+|---|---|---|---|---|---|---|
+| MF1 | Mon 12 03:01 | short | 8 | Stop -$12,269 | Stop -$12,269 | speed -$4,174 |
+| MF1 | Mon 12 03:24 | long | 8 | Stop $1,416 | Stop $1,416 | Stop $1,416 |
+| MF1 | Mon 12 04:22 | long | 8 | Stop $1,531 | Stop $1,531 | Stop $1,531 |
+| MF1 | Mon 12 04:45 | short | 8 | Stop -$14,429 | tstop -$6,929 | stuck -$5,694 |
+| MF1 | Mon 12 06:59 | short | 4 | Stop $1,626 | Stop $1,626 | Stop $1,626 |
+| MF1 | Tue 13 04:48 | short | 8 | Stop -$14,544 | tstop -$3,714 | stuck -$1,584 |
+| MF1 | Thu 15 03:10 | long | 8 | Stop -$13,924 | tstop -$9,469 | stuck -$5,759 |
+| MF1 | Thu 15 04:40 | long | 8 | Stop $2,446 | tstop -$894 | stuck -$4,889 |
+| MF1 | Thu 15 06:11 | short | 8 | UWTime -$6,369 | tstop -$2,574 | stuck -$2,994 |
+| MF1 | Fri 16 04:15 | long | 8 | UWTime $3,751 | tstop -$1,119 | stuck -$2,029 |
+| MF3 | Mon 12 02:18 | long | 2 | Stop $980 | Stop $980 | Stop $980 |
+| MF3 | Mon 12 02:47 | short | 2 | Stop -$4,160 | Stop -$4,160 | Stop -$4,160 |
+| MF3 | Mon 12 03:02 | short | 1 | Stop $535 | Stop $535 | Stop $535 |
+| MF3 | Mon 12 03:06 | long | 1 | Stop $425 | Stop $425 | Stop $425 |
+| MF3 | Mon 12 03:10 | long | 1 | Stop $570 | Stop $570 | Stop $570 |
+| MF3 | Mon 12 03:25 | short | 1 | Stop $475 | Stop $475 | Stop $475 |
+| MF3 | Mon 12 03:37 | short | 1 | Stop $495 | Stop $495 | Stop $495 |
+| MF3 | Mon 12 03:47 | short | 1 | Stop $490 | Stop $490 | Stop $490 |
+| MF3 | Mon 12 04:00 | short | 1 | Stop -$2,405 | Stop -$2,405 | Stop -$2,405 |
+| MF3 | Mon 12 06:32 | long | 1 | Stop $505 | Stop $505 | Stop $505 |
+| MF3 | Mon 12 06:35 | short | 1 | Stop $650 | Stop $650 | Stop $650 |
+| MF3 | Mon 12 06:49 | short | 1 | Stop $665 | Stop $665 | scratch -$240 |
+| MF3 | Mon 12 07:25 | short | 1 | no trade | no trade | Stop $495 |
+| MF3 | Mon 12 07:58 | short | 1 | UWTime -$1,100 | UWTime -$1,100 | UWTime -$1,100 |
+| MF3 | Tue 13 03:07 | short | 1 | Stop -$2,300 | Stop -$2,300 | Stop -$2,300 |
+| MF3 | Tue 13 08:28 | short | 1 | UWTime -$585 | UWTime -$585 | UWTime -$585 |
+| MF3 | Wed 14 02:28 | short | 2 | Stop $1,145 | Stop $1,145 | Stop $1,145 |
+| MF3 | Wed 14 03:37 | short | 1 | Stop $575 | Stop $575 | Stop $575 |
+| MF3 | Wed 14 04:15 | short | 1 | Stop $520 | Stop $520 | Stop $520 |
+| MF3 | Wed 14 05:25 | long | 1 | Stop $1,425 | Stop $1,425 | Stop $1,425 |
+| MF3 | Wed 14 07:45 | short | 1 | UWTime -$100 | UWTime -$100 | UWTime -$100 |
+| MF3 | Thu 15 03:03 | short | 1 | Stop $720 | Stop $720 | Stop $720 |
+| MF3 | Thu 15 03:23 | short | 1 | Stop $485 | Stop $485 | Stop $485 |
+| MF3 | Thu 15 03:53 | long | 1 | UWTime -$630 | UWTime -$630 | scratch -$260 |
+| MF3 | Thu 15 07:05 | short | 1 | no trade | no trade | UWTime $200 |
+| MF3 | Fri 16 02:15 | long | 2 | Stop $1,470 | Stop $1,470 | Stop $1,470 |
+| MF3 | Fri 16 04:00 | short | 1 | UWTime -$1,050 | UWTime -$1,050 | UWTime -$1,050 |
+| TOTAL | | | | {'MF1': '-$50,763', 'MF3': '-$195'} | {'MF1': '-$32,393', 'MF3': '-$195'} | {'MF1': '-$22,548', 'MF3': '-$35'} |
+
+### O2 weekly protection, all sessions (post-hoc replay; per-book floor N = 1.0 / 1.5 / 2.0 / 3.0 R, per-session weekly stack stop N x the session's largest book R; "d" cells = change vs the session as built, + = better; rows keeping >= 95% of session income only; the full list of 80 settings is in /dev/shm/exj_n2.pkl (code exj_n2.py))
+
+#### NY AM session as built: $2,338,192 / -$124,011 / -$70,496 / -$116,403
+
+| setting (post-hoc) | dropped trades | session ALL: d income (% of session) / d max DD / d worst week / d weekly DD | all-day ALL (with sleeve as coded): income / max DD / worst week / weekly DD | LATER d ww / d DD | L6M d ww / d DD | L3M d ww / d DD |
+|---|---|---|---|---|---|---|
+| NY-FIB N=3 R | 337 | -$78,801 (-3.4%) / +$3,339 / -$1,699 / -$2,773 | $4,973,023 / -$111,345 / -$66,055 / -$89,465 | $0 / +$157 | +$768 / +$8,183 | +$8,554 / +$8,183 |
+| NY-NODE N=1.5 R | 887 | +$4,113 (0.2%) / +$3,327 / +$16,175 / -$4,281 | $5,055,937 / -$122,365 / -$70,040 / -$100,485 | +$23,989 / +$26,820 | $0 / -$0 | $0 / $0 |
+| NY-NODE N=3 R | 332 | -$62,217 (-2.7%) / +$2,974 / +$15,718 / -$4,478 | $4,989,607 / -$117,198 / -$66,738 / -$95,318 | +$15,718 / +$24,966 | $0 / -$0 | $0 / $0 |
+| NY-NODE N=2 R | 629 | -$14,157 (-0.6%) / +$2,974 / +$16,175 / -$54 | $5,037,667 / -$120,804 / -$73,404 / -$98,923 | +$20,527 / +$19,740 | $0 / $0 | $0 / $0 |
+| NY-OFI N=3 R | 362 | -$30,577 (-1.3%) / -$2,187 / -$3,788 / -$2,187 | $5,021,246 / -$112,692 / -$72,924 / -$90,601 | -$3,788 / -$3,788 | $0 / +$3,028 | $0 / +$3,028 |
+| NY-OFI N=2 R | 604 | -$56,804 (-2.4%) / -$7,064 / -$2,059 / +$173 | $4,995,020 / -$105,108 / -$73,565 / -$88,916 | -$2,059 / -$2,059 | $0 / +$3,028 | $0 / +$3,028 |
+| NY-VALUE N=2 R | 511 | +$17,176 (0.7%) / -$15,383 / +$11,638 / -$15,383 | $5,069,000 / -$118,045 / -$79,399 / -$90,170 | +$23,227 / -$3,627 | $0 / -$0 | $0 / $0 |
+| NY-VALUE N=3 R | 331 | -$14,490 (-0.6%) / -$15,383 / +$11,638 / -$15,383 | $5,037,334 / -$118,045 / -$79,399 / -$91,320 | +$18,345 / -$10,574 | $0 / $0 | $0 / $0 |
+| NY-VALUE N=1 R | 864 | -$107,566 (-4.6%) / -$28,137 / +$13,614 / -$35,744 | $4,944,258 / -$130,974 / -$102,041 / -$111,152 | +$23,227 / -$22,021 | $0 / $0 | $0 / $0 |
+| NY-VALUE N=1.5 R | 678 | -$73,948 (-3.2%) / -$29,441 / +$11,638 / -$37,048 | $4,977,875 / -$130,974 / -$102,041 / -$111,152 | +$23,227 / -$20,378 | $0 / -$0 | $0 / $0 |
+
+#### Asia session as built: $1,066,353 / -$51,104 / -$36,512 / -$48,623
+
+| setting (post-hoc) | dropped trades | session ALL: d income (% of session) / d max DD / d worst week / d weekly DD | all-day ALL (with sleeve as coded): income / max DD / worst week / weekly DD | LATER d ww / d DD | L6M d ww / d DD | L3M d ww / d DD |
+|---|---|---|---|---|---|---|
+| AS-RSI N=1 R | 55 | -$8,834 (-0.8%) / +$668 / $0 / +$668 | $5,042,990 / -$111,345 / -$66,055 / -$89,465 | $0 / +$1,575 | $0 / -$4,712 | $0 / -$4,712 |
+| AS-RSI N=1.5 R | 17 | +$8,215 (0.8%) / $0 / $0 / $0 | $5,060,038 / -$111,345 / -$66,055 / -$89,465 | $0 / +$1,575 | $0 / -$3,411 | $0 / -$3,411 |
+| AS-RSI N=2 R | 13 | +$12,281 (1.2%) / $0 / $0 / $0 | $5,064,105 / -$111,345 / -$66,055 / -$89,465 | $0 / +$1,575 | $0 / -$3,411 | $0 / -$3,411 |
+| AS-RSI N=3 R | 4 | -$3,254 (-0.3%) / $0 / $0 / $0 | $5,048,569 / -$111,345 / -$66,055 / -$89,465 | $0 / -$1,270 | $0 / -$2,476 | $0 / -$2,476 |
+| session stack stop N=3 R | 101 | -$20,292 (-1.9%) / -$4,977 / +$10,663 / +$2,543 | $5,031,532 / -$111,345 / -$66,055 / -$89,465 | +$9,448 / -$14,748 | -$9,836 / -$24,790 | $0 / $0 |
+| AS-NR7 N=3 R | 260 | -$24,757 (-2.3%) / -$7,708 / +$7,710 / +$6,575 | $5,027,067 / -$111,345 / -$65,707 / -$89,465 | +$7,541 / +$4,152 | +$1,952 / +$4,982 | +$1,952 / +$11,621 |
+
+#### NY PM session as built: $854,472 / -$59,225 / -$32,738 / -$46,644
+
+| setting (post-hoc) | dropped trades | session ALL: d income (% of session) / d max DD / d worst week / d weekly DD | all-day ALL (with sleeve as coded): income / max DD / worst week / weekly DD | LATER d ww / d DD | L6M d ww / d DD | L3M d ww / d DD |
+|---|---|---|---|---|---|---|
+| session stack stop N=1.5 R | 4 | -$1,447 (-0.2%) / $0 / +$2,176 / $0 | $5,050,377 / -$111,345 / -$66,055 / -$89,465 | $0 / +$0 | $0 / $0 | $0 / $0 |
+| session stack stop N=2 R | 0 | $0 (0.0%) / $0 / $0 / $0 | $5,051,824 / -$111,345 / -$66,055 / -$89,465 | $0 / $0 | $0 / $0 | $0 / $0 |
+| every book of the session N=3 R | 16 | +$11,562 (1.4%) / $0 / $0 / +$1,119 | $5,063,385 / -$111,345 / -$66,055 / -$89,465 | $0 / $0 | $0 / +$1,119 | $0 / $0 |
+| NP-ZN N=3 R | 6 | -$38 (-0.0%) / $0 / $0 / -$38 | $5,051,786 / -$111,345 / -$66,055 / -$89,465 | $0 / $0 | $0 / -$38 | $0 / $0 |
+| NP-YM N=3 R | 10 | +$11,600 (1.4%) / $0 / $0 / +$1,157 | $5,063,423 / -$111,345 / -$66,055 / -$89,465 | $0 / $0 | $0 / +$1,157 | $0 / $0 |
+| session stack stop N=3 R | 0 | $0 (0.0%) / $0 / $0 / $0 | $5,051,824 / -$111,345 / -$66,055 / -$89,465 | $0 / $0 | $0 / $0 | $0 / $0 |
+| NP-ZN N=2 R | 45 | -$35,409 (-4.1%) / -$402 / +$2,015 / -$8,098 | $5,016,415 / -$111,345 / -$66,055 / -$89,465 | $0 / -$402 | $0 / +$9,159 | $0 / $0 |
+| NP-YM N=2 R | 84 | -$37,263 (-4.4%) / -$1,280 / $0 / +$1,157 | $5,014,561 / -$111,345 / -$66,055 / -$89,465 | $0 / -$1,280 | $0 / +$1,157 | $0 / $0 |
+| session stack stop N=1 R | 76 | -$39,475 (-4.6%) / -$7,380 / +$12,500 / -$14,864 | $5,012,348 / -$111,345 / -$70,068 / -$89,465 | +$11,990 / -$7,380 | -$3,631 / -$14,864 | $0 / $0 |
+
+#### London session as built: $486,600 / -$107,869 / -$76,503 / -$102,000
+
+| setting (post-hoc) | dropped trades | session ALL: d income (% of session) / d max DD / d worst week / d weekly DD | all-day ALL (with sleeve as coded): income / max DD / worst week / weekly DD | LATER d ww / d DD | L6M d ww / d DD | L3M d ww / d DD |
+|---|---|---|---|---|---|---|
+| LO-IMB N=3 R | 703 | -$24,017 (-4.9%) / +$5,686 / -$2,512 / +$9,533 | $5,027,806 / -$120,694 / -$66,990 / -$93,391 | -$2,512 / -$1,761 | $0 / -$1,375 | $0 / $0 |
+| every book of the session N=3 R | 896 | +$10,897 (2.2%) / +$4,302 / +$14,282 / +$8,149 | $5,062,720 / -$107,182 / -$65,707 / -$78,506 | +$14,282 / +$15,033 | -$5,207 / -$0 | -$6,365 / -$1,641 |
+| LO-ZB N=3 R | 170 | +$18,553 (3.8%) / +$2,202 / +$9,853 / +$2,202 | $5,070,377 / -$103,800 / -$66,055 / -$78,506 | +$9,853 / +$530 | $0 / $0 | $0 / -$1,641 |
+| session stack stop N=3 R | 37 | +$31,985 (6.6%) / $0 / +$27,314 / $0 | $5,083,809 / -$111,345 / -$66,780 / -$89,465 | +$32,710 / +$33,461 | $0 / $0 | $0 / $0 |
+| LO-CRUDE N=3 R | 23 | +$16,361 (3.4%) / -$2,471 / +$6,941 / -$2,471 | $5,068,185 / -$111,345 / -$65,707 / -$89,465 | +$6,941 / +$7,691 | -$5,207 / $0 | -$6,365 / $0 |
+| LO-ZB N=2 R | 408 | +$11,338 (2.3%) / -$3,293 / +$12,897 / -$3,293 | $5,063,161 / -$101,328 / -$66,055 / -$78,506 | +$12,897 / +$3,574 | -$178 / -$34 | -$1,336 / -$2,977 |
+| LO-CRUDE N=2 R | 73 | -$11,454 (-2.4%) / -$3,457 / +$21,419 / -$3,457 | $5,040,369 / -$111,345 / -$65,707 / -$89,465 | +$21,419 / +$22,170 | -$5,207 / -$2,480 | -$6,365 / -$5,423 |
+| session stack stop N=1.5 R | 452 | +$53,605 (11.0%) / -$7,436 / +$43,414 / -$3,675 | $5,105,428 / -$111,345 / -$65,707 / -$89,465 | +$44,582 / +$34,372 | -$3,092 / -$1,277 | -$4,250 / -$4,219 |
+| LO-ZB N=1 R | 648 | +$31,096 (6.4%) / -$7,527 / +$15,541 / -$3,680 | $5,082,920 / -$101,328 / -$68,504 / -$78,506 | +$15,541 / +$6,218 | $0 / $0 | -$149 / -$726 |
+| LO-ZB N=1.5 R | 536 | +$17,742 (3.6%) / -$9,036 / +$15,541 / -$5,189 | $5,069,565 / -$101,328 / -$70,032 / -$78,506 | +$15,541 / +$6,218 | $0 / $0 | -$149 / -$1,790 |
+| session stack stop N=2 R | 199 | +$27,804 (5.7%) / -$17,704 / +$36,715 / -$13,856 | $5,079,627 / -$111,345 / -$65,707 / -$89,465 | +$36,715 / +$34,183 | $0 / $0 | $0 / $0 |
+
+#### Best setting per session and effect on the five worst weeks (never "off": the best-of-the-grid is named even where it is weak)
+all-day regular + sleeve as coded, no weekly protection: ALL $5,051,824 / -$111,345 / -$66,055 / -$89,465 ; EARLIER $2,745,741 / -$98,547 / -$66,055 / -$93,320 ; LATER $2,306,082 / -$111,345 / -$64,478 / -$89,465 ; L6M $1,740,528 / -$53,657 / -$25,311 / -$25,311 ; L3M $617,543 / -$53,657 / -$5,114 / -$5,114
+
+| session | best setting (drawdown first: shallowest SESSION max DD, then worst week, session income >= 95%, all-day worst week not deeper) | session d income / d max DD / d worst week / d weekly DD (ALL) | all-day d income / d max DD / d worst week / d weekly DD (ALL) | EARLIER all-day d DD / d ww | LATER | L6M | L3M |
+|---|---|---|---|---|---|---|---|
+| NY | book MF1 N=3 R | -$78,801 / +$3,339 / -$1,699 / -$2,773 | -$78,801 / $0 / $0 / $0 | $0 / $0 | $0 / +$2,506 | $0 / $0 | $0 / $0 |
+| AS | book MF2 N=1 R | -$8,834 / +$668 / $0 / +$668 | -$8,834 / $0 / $0 / $0 | $0 / $0 | $0 / $0 | $0 / $0 | $0 / -$1,300 |
+| NP | session stack stop N=1.5 R | -$1,447 / $0 / +$2,176 / $0 | -$1,447 / $0 / $0 / $0 | $0 / $0 | $0 / $0 | $0 / $0 | $0 / -$0 |
+| LO | every book of the session N=3 R | +$10,897 / +$4,302 / +$14,282 / +$8,149 | +$10,897 / +$4,163 / +$349 / +$10,959 | -$290 / +$349 | +$4,163 / +$14,282 | $0 / $0 | $0 / $0 |
+
+All four picks together (all-day + sleeve): ALL $4,973,638 / -$107,314 / -$61,972 / -$80,998 ; EARLIER $2,754,080 / -$98,837 / -$61,436 / -$93,610 ; LATER $2,219,558 / -$107,314 / -$61,972 / -$78,247 ; L6M $1,679,881 / -$53,657 / -$25,311 / -$25,311 ; L3M $599,308 / -$53,657 / -$6,414 / -$6,414
+
+Five worst all-day weeks of the regular set (before -> after the four picks; with the sleeve as coded):
+
+| week | all-day regular | + sleeve | + sleeve + the four picks |
+|---|---|---|---|
+| 2026-01-19..2026-01-25 | -$72,317 | -$64,478 | -$46,308 |
+| 2025-05-12..2025-05-18 | -$70,806 | -$66,055 | -$37,417 |
+| 2023-06-12..2023-06-18 | -$62,588 | -$65,707 | -$61,436 |
+| 2025-09-22..2025-09-28 | -$58,550 | -$56,062 | -$56,353 |
+| 2025-10-27..2025-11-02 | -$53,193 | -$49,944 | -$61,972 |
+**ANSWER: weekly floors are a weak lever. NY AM: the best is `NY-FIB weekly floor 3 R` (session max DD +$3.3k, income -3.4%, all-day unchanged); the VALUE floors deepen the session DD by $15k-$29k (they drop winners that repaid the week). Asia: the best on DD is `AS-RSI floor 1 R` (+$668, nothing); NR7 3 R and the session stack stop 3 R lift the session worst week (+$7.7k / +$10.7k) at the price of a deeper max DD (-$7.7k / -$5.0k), so they are NOT drawdown-first. NY PM: nothing (stack stop 1.5 R: worst week +$2.2k, income -0.2%). London is the one session where it works: every-book floor 3 R (post-hoc): income +$10.9k, DD +$4.3k, worst week +$14.3k, all-day DD +$4.2k; session stack stop 1.5 R: London worst week +$43.4k, income +$53.6k (11%) but max DD -$7.4k deeper; LO-ZB floor 1.0 / 2.0 / 3.0 R: all-day DD -$101.3k / -$101.3k / -$103.8k vs -$111.3k (+$7.5-10k) at income +2% to +6%. The four picks together change the five worst weeks: 19-25 Jan 2026 -$64,478 -> -$46,308, 12-18 May 2025 -$66,055 -> -$37,417 (both London), 12-18 Jun 2023 -$65,707 -> -$61,436, 22-28 Sep 2025 -$56,062 -> -$56,353 (flat), 27 Oct-2 Nov 2025 -$49,944 -> -$61,972 (DEEPER: the NY-FIB floor / Asia stack drop the recovery days); all-day ALL $4,973,638 / -$107,314 / -$61,972 / -$80,998 vs $5,051,824 / -$111,345 / -$66,055 / -$89,465 (income -$78k, entirely the NY-FIB floor). The London floor is the useful one and the London key rows of item 1 do the same job in the exact engine. Live Asia / NY AM BookLock weekly R = 0: the best settings above are the replacement candidates; none is worth more than $5-10k of drawdown.**
+
+### O7 NY AM NQ-only single keys on VALUE / NODE / FIB, weeks 16-22 Feb 2026 and 12-18 Jun 2023 (from the existing 42-month BLD sets, FIB base = the build's FIB, G=75/30 KT=0; NQ-only codes scr, scr2, spd, stk30, tstop45 / 90, cut15)
+NY AM single NQ-only keys (BLD sets; xs excluded). Columns: change in the NY AM P&L of 16-22 Feb 2026 and 12-18 Jun 2023; all-day (regular, no sleeve) change in income / max DD / worst week / weekly DD (ALL months; + = better); with the sleeve as coded: change in max DD / worst week.
+
+| book key | Feb-26 week | Jun-23 week | all-day d income / d DD / d worst week / d weekly DD | with sleeve: d DD / d worst week | NY session d worst week |
+|---|---|---|---|---|---|
+| NY-FIB `scr` | +$35,776 | -$149 | -$193,903 / -$6,648 / -$7,255 / -$10,242 | +$1,171 / -$8,158 | +$9,952 |
+| NY-NODE `scr2` | +$33,749 | +$1,315 | -$248,484 / -$4,943 / -$9,317 / -$5,917 | -$1,868 / -$7,740 | +$19,106 |
+| NY-VALUE `scr2` | +$23,544 | +$4,483 | -$141,923 / -$12,926 / -$19,261 / -$15,885 | -$12,475 / -$17,684 | +$1,072 |
+| NY-NODE `spd` | +$1,592 | +$20,039 | -$947,191 / -$90,553 / -$11,781 / -$58,722 | -$74,664 / -$10,204 | -$577 |
+| NY-FIB `scr2` | +$19,812 | +$231 | -$501,107 / -$26,443 / -$11,717 / -$26,841 | -$23,986 / -$13,254 | +$1,609 |
+| NY-VALUE `stk30` | +$13,110 | $0 | -$62,022 / -$266 / $0 / $0 | $0 / +$349 | +$13,110 |
+| NY-FIB `tstop90` | $0 | +$9,516 | +$21,229 / +$89 / +$1,511 / +$6,105 | +$6,105 / $0 | $0 |
+| NY-FIB `spd` | -$13,872 | +$22,740 | -$1,110,509 / -$59,927 / -$39,091 / -$62,441 | -$41,315 / -$37,514 | -$13,872 |
+| NY-VALUE `spd` | -$6,739 | +$15,522 | -$536,513 / -$22,965 / -$24,748 / -$3,553 | -$14,726 / -$23,171 | -$6,739 |
+| NY-FIB `tstop45` | -$3,774 | +$11,913 | -$330,297 / -$8,749 / -$3,147 / -$4,458 | -$7,404 / -$3,892 | -$3,774 |
+| NY-NODE `scr` | +$3,011 | +$4,790 | -$107,072 / +$286 / +$6,547 / -$3,233 | +$286 / +$2,166 | +$3,011 |
+| NY-NODE `cut15` | -$3,934 | +$10,936 | -$162,258 / -$13,937 / -$14,711 / -$13,921 | -$7,056 / -$13,134 | -$3,934 |
+| NY-VALUE `tstop90` | +$1,165 | +$4,705 | -$14,254 / -$1,335 / -$1,469 / $0 | $0 / $0 | +$1,165 |
+| NY-VALUE `scr` | +$5,400 | -$429 | -$40,139 / -$3,013 / -$16,604 / -$88 | -$3,723 / -$15,027 | +$5,400 |
+| NY-VALUE `tstop45` | -$1,045 | +$4,121 | -$67,052 / -$9,833 / -$7,218 / $0 | -$2,952 / -$5,641 | -$1,045 |
+| NY-NODE `tstop90` | $0 | +$580 | -$11,300 / -$1,147 / $0 / $0 | $0 / -$421 | $0 |
+| NY-VALUE `cut15` | +$125 | $0 | -$50,095 / $0 / -$2,545 / $0 | $0 / -$967 | +$125 |
+| NY-FIB `stk30` | -$23,229 | +$21,845 | -$176,824 / -$369 / -$23,110 / -$1,548 | -$369 / -$24,622 | -$23,229 |
+| NY-NODE `tstop45` | -$8,394 | +$2,680 | -$173,194 / -$8,971 / -$5,085 / -$7,099 | -$5,587 / -$8,859 | -$8,394 |
+| NY-NODE `stk30` | -$12,012 | +$4,555 | -$45,775 / +$748 / $0 / -$5,259 | +$4,131 / +$777 | -$12,012 |
+| NY-FIB `cut15` | -$15,760 | +$5,550 | -$230,322 / -$46,534 / -$9,384 / -$41,154 | -$40,139 / -$13,344 | -$15,760 |
+
+Joint rows (exact; base = confirmed `NY-FIB G=75/30;KT=1;TSP=120`; keys: scr = scratch [0.4 R adverse, back to -0.1 R], stk30 = stuck [30 min, 0.25 R], FIB tstop90 = TSP=90 instead of 120):
+| NY AM row | NY AM P&L 16-22 Feb 2026 / 12-18 Jun 2023 | NY AM ALL: income / max DD / worst week / weekly DD | all-day + sleeve ALL: income / max DD / worst week / weekly DD | all-day +sleeve LATER | L6M | L3M | EARLIER |
+|---|---|---|---|---|---|---|---|
+| build NY AM (as built) | -$70,496 / -$45,165 | $2,338,192 / -$124,011 / -$70,496 / -$116,403 | $5,051,824 / -$111,345 / -$66,055 / -$89,465 | $2,306,082 / -$111,345 / -$64,478 / -$89,465 | $1,740,528 / -$53,657 / -$25,311 / -$25,311 | $617,543 / -$53,657 / -$5,114 / -$5,114 | $2,745,741 / -$98,547 / -$66,055 / -$93,320 |
+| FIB K1T30 only (confirmed) | -$70,496 / -$42,744 | $2,403,379 / -$123,444 / -$70,496 / -$115,836 | $5,117,010 / -$111,345 / -$66,055 / -$89,465 | $2,343,917 / -$111,345 / -$64,478 / -$89,465 | $1,761,081 / -$53,657 / -$25,311 / -$25,311 | $625,419 / -$53,657 / -$5,114 / -$5,114 | $2,773,093 / -$95,510 / -$66,055 / -$84,724 |
+| FIB K1T30 FIB tstop90 + NODE scr | -$64,085 / -$30,859 | $2,328,883 / -$132,352 / -$64,085 / -$116,570 | $5,042,515 / -$104,954 / -$66,189 / -$86,593 | $2,232,772 / -$104,954 / -$66,189 / -$86,593 | $1,652,869 / -$41,434 / -$19,580 / -$19,580 | $608,546 / -$35,505 / -$5,753 / -$5,753 | $2,809,743 / -$95,986 / -$61,019 / -$74,581 |
+| FIB K1T30 + VALUE stk30 | -$57,386 / -$42,744 | $2,341,357 / -$134,598 / -$57,386 / -$134,598 | $5,054,989 / -$111,345 / -$64,478 / -$89,465 | $2,371,647 / -$111,345 / -$64,478 / -$89,465 | $1,768,931 / -$53,657 / -$25,311 / -$25,311 | $632,565 / -$53,657 / -$5,114 / -$5,114 | $2,683,342 / -$95,510 / -$63,286 / -$84,754 |
+| FIB K1T30 + NODE scr | -$67,485 / -$37,954 | $2,300,051 / -$123,058 / -$67,485 / -$112,556 | $5,013,683 / -$111,059 / -$63,889 / -$92,698 | $2,191,473 / -$111,059 / -$63,889 / -$92,698 | $1,649,947 / -$41,434 / -$19,580 / -$19,580 | $606,719 / -$35,505 / -$5,753 / -$5,753 | $2,822,210 / -$90,987 / -$61,019 / -$78,816 |
+| FIB K1T30 + NODE stk30 | -$82,508 / -$38,189 | $2,363,389 / -$127,795 / -$82,508 / -$106,842 | $5,077,021 / -$103,862 / -$64,478 / -$94,724 | $2,245,788 / -$103,862 / -$64,478 / -$94,724 | $1,703,473 / -$52,050 / -$20,921 / -$20,921 | $596,529 / -$52,050 / -$16,068 / -$16,068 | $2,831,233 / -$102,578 / -$60,578 / -$88,719 |
+| FIB K1T30 + VALUE stk30 + NODE scr | -$54,375 / -$37,954 | $2,238,060 / -$141,096 / -$59,709 / -$141,096 | $4,951,691 / -$111,059 / -$63,889 / -$92,698 | $2,219,203 / -$111,059 / -$63,889 / -$92,698 | $1,657,798 / -$41,434 / -$19,580 / -$19,580 | $613,865 / -$35,505 / -$5,753 / -$5,753 | $2,732,489 / -$90,987 / -$58,496 / -$78,816 |
+| FIB K1T30 + VALUE stk30 + NODE stk30 | -$69,399 / -$38,189 | $2,301,398 / -$125,845 / -$69,399 / -$102,040 | $5,015,029 / -$103,862 / -$64,478 / -$94,724 | $2,273,517 / -$103,862 / -$64,478 / -$94,724 | $1,711,323 / -$52,050 / -$20,921 / -$20,921 | $603,674 / -$52,050 / -$16,068 / -$16,068 | $2,741,512 / -$102,578 / -$58,731 / -$88,247 |
+| FIB K1T30 FIB tstop90 instead of 120 | -$70,496 / -$35,649 | $2,424,958 / -$130,053 / -$70,496 / -$119,850 | $5,138,590 / -$105,240 / -$66,055 / -$83,360 | $2,381,816 / -$105,240 / -$61,698 / -$83,360 | $1,764,002 / -$57,251 / -$25,311 / -$25,311 | $627,246 / -$57,251 / -$5,114 / -$5,114 | $2,756,773 / -$100,510 / -$66,055 / -$80,489 |
+| FIB K1T30 FIB tstop90 + VALUE stk30 + NODE scr | -$50,975 / -$30,859 | $2,266,892 / -$146,238 / -$60,234 / -$146,238 | $4,980,523 / -$104,954 / -$66,189 / -$86,593 | $2,260,501 / -$104,954 / -$66,189 / -$86,593 | $1,660,720 / -$41,434 / -$19,580 / -$19,580 | $615,692 / -$35,505 / -$5,753 / -$5,753 | $2,720,022 / -$95,986 / -$58,166 / -$74,581 |
+**ANSWER: no NQ-only key repairs both weeks without a price. Best drawdown-first row that does NOT deepen the all-day worst week (-$66,055 with the sleeve): (1) `NY-FIB G=75/30;KT=1;TSP=90` (the confirmed string with TSP 90 instead of 120): all-day + sleeve ALL $5,138,590 / -$105,240 / -$66,055 / -$83,360 (vs the confirmed row $5,117,010 / -$111,345 / -$66,055 / -$89,465: income +$21.6k, max DD +$6.1k, worst week unchanged, weekly DD +$6.1k; 12-18 Jun 2023 NY AM +$7.1k, 16-22 Feb 2026 unchanged -$70,496; LATER worst week -$61,698 vs -$64,478; but L6M max DD -$57,251 vs -$53,657 and NY AM alone max DD -$130,053 vs -$123,444 deeper); (2) `NY-NODE SCRR=0.4/0.1` (scr) on top of the confirmed FIB string: all-day ALL $5,013,683 / -$111,059 / -$63,889 / -$92,698 (worst week +$2.2k, max DD +$0.3k, income -$103k (-2.0%), Feb-26 NY AM week +$3.0k, Jun-23 +$4.8k, L6M max DD -$41,434 vs -$53,657 (+$12.2k), L3M -$35,505 vs -$53,657 (+$18.2k), L6M worst week -$19,580 vs -$25,311; weekly DD $3.2k worse ALL). Keys that repair the Feb week (VALUE stk30 +$13.1k, NODE scr2 +$33.7k, FIB scr +$35.8k) either deepen the all-day worst week (scr2, scr on FIB: -$7.7k / -$8.2k) or leave NY AM max DD $11k deeper (VALUE stk30 joint: NY AM DD -$134.6k). Both wanted weeks are NOT fixed by any NQ-only single key the way VALUE XS=1.5 fixes the Feb week (+$25.6k, needs the ES / RTY / YM feed). In-sample, one history.**
