@@ -6,6 +6,13 @@ Set name for IRJ: **TL3_DX_NY_IRX_F024_A**. Labels: **EXACT-ENGINE** = class -3 
 
 **Row the relay already has:** vsess six-segment row YES in code (IRX_AS02 uses vsess_30); this book needs vsess_80 = same rule with N = 80 (thresholds in section 1). AUD verdict: STANDS. Note the later-window sleeve effect: joint weekly DD $11.5k -> $21.8k.
 
+## CAUSAL EXACT (IRX_, 30 Nov 00:3xZ; events stamped +1 s; supersedes every ENGINE-basis number below as the level to expect)
+- **Set TL3_DX_NY_IRX_Z14_A, EXACT-ENGINE, 2 lots, causal, 42 months:** 1369 trades, net $181,329, weekly DD $25,102, worst week $11,009, worst day $10,507, 180 stops (13.15 per 100), 149 bell-exit losses ($175,292).
+- **EARLIER (to 2025-06):** 831 trades $90,744, weekly DD $25,102, 100 stops. **LATER (from 2025-07):** 538 trades $90,585, weekly DD $19,881, 80 stops, worst week $8,778. **From 2025-10:** $55,410.
+- **Per year (causal exact):** 2023 $25,395 (265 trades, 30 stops), 2024 $34,781 (362 trades, 42 stops), 2025 $63,875 (394 trades, 53 stops), 2026 $57,279 (348 trades, 55 stops).
+- **Joint with the causal base sleeve (NY09 4/150 + AS02 + AS11 + NP01):** income $126,398 -> $307,727, weekly DD $18,351 -> $29,625, worst week $13,758 -> $20,364, positive weeks 79% -> 66%.
+- **Positive in earlier AND later AND from 2025-10:** YES. **VERDICT: NOT BUILD-READY AS A SIZED BOOK: causal exact is positive in both halves, but weekly DD $25,102 and 180 stops (13%) make it a momentum-style high-stop book; build only as a shadow/bench line until Josh decides on stop-heavy books.**
+
 ## ANSWER FIRST
 - **What it is:** the `vsess_80` volume-clock bars (the SAME six-segment row as IRX_AS02, which the relay already codes: bar = volume threshold max(median of the previous 20 same-segment session volumes / 80, 1), unfinished segment bar kept as part = 1) with a er trigger, WITH the signal, trading only the NY AM (09:30-12:00 ET) session. Market entry at the signal second, fill +1.0 s, target 25 pt, stop 90 pt, hold to the bell.
 - **EXACT-ENGINE, 2 lots, 42 months:** 1368 trades, net $188,237 ($4,591 per month over the 41 months with data), weekly max DD $24,245, worst week $11,114, worst day $10,592, **180 full stops (13.16 per 100)**, **146 bell-exit losses (-$168,805)**, largest loss -$3,647, 63% positive weeks. Exit mix: 180 Stop -636.5k, 976 Target +973.6k, 212 UWTime -148.9k.

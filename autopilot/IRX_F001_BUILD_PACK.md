@@ -6,6 +6,13 @@ Set name for IRJ: **TL3_DX_NY_IRX_F001_A**. Labels: **EXACT-ENGINE** = class -3 
 
 **DECAY WARNING (AUD, confirmed by IRX monthly table):** per-year net fell from about $90-100k in earlier years to $30.7k in the 10 months of 2026; later window weekly DD $25.6k with 160 stops; F030 is the same bar/trigger cell in Asia. NY AM above about 10 pt is near chance. **Row the relay already has:** vsess_30 six-segment YES (same row as IRX_AS02; only the NY AM session, the trigger and the bracket differ).
 
+## CAUSAL EXACT (IRX_, 30 Nov 00:3xZ; events stamped +1 s; supersedes every ENGINE-basis number below as the level to expect)
+- **Set TL3_DX_NY_IRX_Z13_A, EXACT-ENGINE, 2 lots, causal, 42 months:** 2356 trades, net $323,195, weekly DD $23,232, worst week $13,966, worst day $8,657, 325 stops (13.79 per 100), 234 bell-exit losses ($258,397).
+- **EARLIER (to 2025-06):** 1380 trades $244,138, weekly DD $18,826, 168 stops. **LATER (from 2025-07):** 976 trades $79,057, weekly DD $23,232, 157 stops, worst week $13,966. **From 2025-10:** $48,489.
+- **Per year (causal exact):** 2023 $88,363 (397 trades, 42 stops), 2024 $97,658 (596 trades, 71 stops), 2025 $92,465 (663 trades, 92 stops), 2026 $44,708 (700 trades, 120 stops).
+- **Joint with the causal base sleeve (NY09 4/150 + AS02 + AS11 + NP01):** income $126,398 -> $449,593, weekly DD $18,351 -> $27,363, worst week $13,758 -> $19,010, positive weeks 79% -> 67%.
+- **Positive in earlier AND later AND from 2025-10:** YES. **VERDICT: NOT BUILD-READY: causal exact $23,232 weekly DD, 325 stops, and the 2026 decay; the joint sleeve DD rises. Keep as shadow.**
+
 ## ANSWER FIRST
 - **What it is:** the `vsess_30` volume-clock bars (the SAME six-segment row as IRX_AS02, which the relay already codes: bar = volume threshold max(median of the previous 20 same-segment session volumes / 30, 1), unfinished segment bar kept as part = 1) with a mvote trigger, WITH the signal, trading only the NY AM (09:30-12:00 ET) session. Market entry at the signal second, fill +1.0 s, target 25 pt, stop 90 pt, hold to the bell.
 - **EXACT-ENGINE, 2 lots, 42 months:** 2353 trades, net $311,867 ($7,607 per month over the 41 months with data), weekly max DD $25,624, worst week $14,191, worst day $13,257, **327 full stops (13.9 per 100)**, **235 bell-exit losses (-$258,555)**, largest loss -$3,677, 62% positive weeks. Exit mix: 327 Stop -1156.4k, 1707 Target +1702.7k, 319 UWTime -234.4k.

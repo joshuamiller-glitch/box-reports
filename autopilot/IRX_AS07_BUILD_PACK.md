@@ -4,6 +4,13 @@ Set name for IRJ: **TL3_DX_AS_IRX_AS07_A**. Labels: **EXACT-ENGINE** = class -3 
 
 **Row the relay already has:** dib_70000 row: the relay has the dib_6000 code (same kernel k_imb); the T0 constant 70000 x s_n is new; the FIB60 lines are new code.
 
+## CAUSAL EXACT (IRX_, 30 Nov 00:3xZ; events stamped +1 s; supersedes every ENGINE-basis number below as the level to expect)
+- **Set TL3_DX_AS_IRX_Z19_A, EXACT-ENGINE, 2 lots, causal, 42 months:** 438 trades, net $50,826, weekly DD $9,256, worst week $6,467, worst day $6,007, 8 stops (1.83 per 100), 78 bell-exit losses ($103,729).
+- **EARLIER (to 2025-06):** 178 trades $24,105, weekly DD $7,299, 1 stops. **LATER (from 2025-07):** 260 trades $26,721, weekly DD $9,256, 7 stops, worst week $6,007. **From 2025-10:** $31,107.
+- **Per year (causal exact):** 2023 $1,295 (38 trades, 0 stops), 2024 $6,697 (86 trades, 0 stops), 2025 $12,378 (111 trades, 3 stops), 2026 $30,456 (203 trades, 5 stops).
+- **Joint with the causal base sleeve (NY09 4/150 + AS02 + AS11 + NP01):** income $126,398 -> $177,225, weekly DD $18,351 -> $21,262, worst week $13,758 -> $12,585, positive weeks 79% -> 76%.
+- **Positive in earlier AND later AND from 2025-10:** YES. **VERDICT: BUILD-READY AS A BORDERLINE BOOK: causal exact positive in both halves with the lowest DD of the three (stops 8); vectors are in this pack. Not chance-distinguished at the library gate (borderline), so size small.**
+
 ## ANSWER FIRST
 - **What it is:** the `dib_70000` dollar-imbalance bars (D8 run-merged six-segment row, as dib_6000 in the relay) with a fib60 trigger, WITH the signal, trading only the ASIA (18:00-02:00 ET) session. Market entry at the signal second, fill +1.0 s, target 15 pt, stop 150 pt, hold to the bell.
 - **EXACT-ENGINE, 2 lots, 42 months:** 440 trades, net $73,827 ($1,801 per month over the 41 months with data), weekly max DD $9,046, worst week $6,017, worst day $6,017, **8 full stops (1.82 per 100)**, **69 bell-exit losses (-$86,298)**, largest loss -$6,017, 76% positive weeks. Exit mix: 8 Stop -47.8k, 340 Target +203.2k, 92 UWTime -81.6k.
