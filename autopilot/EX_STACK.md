@@ -64,3 +64,18 @@ Open: family-aware (IR tight/wide, TS, LT) stack exact re-read; prefix test of p
 
 ### Addendum 3 CAVEAT (2026-11-30, from EX-HF message): exact-engine rows INVALID pending rebuild
 EX-HF reports the pool trade lists had wrong side, sig_ns, bar, sess_id columns (entry_ns, exit_ns, gross, lots, session were right). The exact rows TL3_HF_STK<k>_L<1,2,4> were built by hf_engine_events2.py from those files, so the exact-vs-tape table above (ratios <=0.2, fold-B +$48k, c cells -$57k, Asia-row add +$25k) is VOID until rebuilt from /mnt/l2/l2vast/_hf/pool/trades_v2/. The tape-based walk-forward results (entry/exit/gross only) are unaffected. Do not conclude that the family fails the engine. Rebuild and re-read still to do.
+
+## Addendum 4 (2026-11-30 ~19:30Z, order 1810Z items 3-4): larger-target exact rows REBUILT from corrected lists (trades_v2)
+Supersedes the Addendum 3 exact table (void: pool side/sig_ns bug; side matched the true side 46-58% = random, except cell 2 by luck). Tape lists were verified identical in entry_ns/gross for all 14 picks. Rows TL3_HF_V2K<k>_L<L>, 42 months 2023-04..2026-10, p484 fees, exact engine, 4-lot read done (1- and 2-lot rows still in the c00 queue). Picks are the unchanged tape walk-forward picks (pick fold A at +0.5 stress, $20k weekly-DD budget, 12 e cells t120/s120 + 2 c cells t12/s150). Code: code/ex_sleeve/v2_exact.py, repl.py.
+
+ANSWER: with correct sides the exact engine now reproduces roughly 0.4x of the tape in fold A and almost nothing in fold B. The larger-target e stack does NOT earn in recents, and it is worse than the live Asia row as a replacement and as an add.
+- 12 e cells x 4 lots (48 lots), exact: fold A (2023-04..2025-09) +$1.115M (tape +$2.668M), maxDD $48k; fold B +$12k (tape +$225k), maxDD $275k, wDD $249k, worst week -$88k, +weeks 49%; 2026 -$58k; L6M -$109k; L3M -$137k. ALL +$1.127M, maxDD $275k.
+- Per-cell exact/tape at 4 lots: 0.78 (rv1m_50_10), 0.76 (gren_10_20), 0.65 (rv_20_5), 0.50, 0.42, 0.39, 0.31, 0.27, 0.25, 0.12, 0.10, and -0.35 (rv_12_14). c cells (rv_45_9, rv_45_7): exact -$17k / -$21k vs tape +$27k / +$35k.
+- Replacement value (exact, v47 rows from EX_JOINT; Asia `TL3_DX_AS_LATE_off`, joint = NY+AS+NP+LO nonft): 
+  - Asia alone: live row L3M +$82k, wDD $29k; e sleeve L3M -$137k, wDD $137k.
+  - Joint L3M: live +$565k, wDD $32k; +e sleeve +$428k, wDD $83k; replace Asia with e sleeve +$346k, wDD $85k.
+  - Joint L6M: live +$1.73M / wDD $32k; +e +$1.62M / $83k; replace +$1.18M / $85k.
+  - Joint ALL: live +$4.58M / wDD $65k; +e +$5.71M / $98k (income comes from fold A only); replace +$4.64M / $105k.
+  - c cells added to the joint: L3M -$47k, ALL -$40k; wDD $65k -> $101k.
+- Reading: a 12-cell larger-target sleeve adds income only through 2023-25; in recents it costs. Not a replacement and not an add at these sizes. The tape random-sleeve null (P null>=pick 0.07 at $20k) overstated it because tape-scaled fold B was +$225k vs exact +$12k.
+Open: 1/2-lot exact reads (queued), the sleeve of Asia finalists from EX-HF's population stacking (repl.py takes any exact daily series and returns the L3M/L6M/2026/foldB/ALL table, alone/add/replace, alone and in the joint), exact random-sleeve null for finalists. p cells still cannot run exact.
