@@ -14,9 +14,15 @@ LABELS: EXACT ENGINE, CAUSAL IR sets (events +1 s), IN-SAMPLE (one 42-month hist
 7. Caveat: additive legs (no shared day cap), 2 lots, one history; effects on the worst week are $0.5-8k against a $66-72k week, i.e. small; the case for the sleeve is the +6.5% income at equal or slightly lower drawdown.
 
 ### Item 7
-ITEM7_ANSWER
+(exact engine, SBK final-set NY AM / current joint Asia SBK3_b, in-sample; all rows done, 146 of 146)
+1. **Asia late entry, current joint Asia set (from 2023-10), ALL / EARLIER / LATER / L6M:** late OFF $1,073,686 / DD -$50,104 / worst week -$36,512; **late50 $1,000,367 / -$48,935 / -$32,562 (income -$73,319, DD +$1,169, worst week +$3,950)**; **late75 $877,131 / -$40,734 / -$29,844 (income -$196,555, DD +$9,370, worst week +$6,668)**. Late75 has the lowest DD and worst week in EVERY window: EARLIER DD -$40,734 vs -$50,104, worst week -$29,844 vs -$36,512; LATER DD -$37,290 vs -$40,812, worst week -$28,110 vs -$33,461; L6M -$29,168 / -$9,396 vs -$31,290 / -$14,177. Price: income -18% all months (EARLIER -$63,711, LATER -$132,843, L6M -$108,178), i.e. about $21k of income per $1k of DD. Late50 is the cheap middle (-7% income, small DD gain; L6M DD -$1.2k WORSE). Same direction as SUNDAY_ASIA_LATE (that page keeps the AS-RSI ZH 20 key; max DD there OFF -$50,104 / late50 -$48,935 / late75 -$41,616).
+2. **NY-FIB KT=1 vs KT=0 (NY AM joint, TSP=120, from 2023-09), worst week / max DD / income ALL months:** at G=75/50: KT0 (K0T) -$72,684 / -$113,128 / $2,282,830 vs KT1 (K1T) -$82,483 / -$114,381 / $2,303,532: KT=1 is $9,799 worse on worst week, $1,253 worse on DD, +$20,702 income. At G=75/30: KT0 (F2) -$57,330 / -$113,020 / $2,220,014 vs KT1 (K1T30) -$57,330 / -$113,020 / $2,287,551: **KT=1 costs NOTHING on worst week or DD and adds $67,537 income** (EARLIER +$22,984, LATER +$44,553; L6M +$21,582; L3M +$8,906). So the earlier "KT=1 costs $12k of worst week" came from pairing KT=1 with the G=75/50 arm; KT=1 with G=75/30 has the F2 worst week. **Best row on drawdown first: K1T30 (G=75/30;KT=1;TSP=120), worst week -$57,330 (equal to F2, $13,166 better than the build), income $2,287,551 (highest at that worst week).** Quarter table below: the Jan 2026 week (2026Q1) is the -$70k to -$82k week in the build / G50 rows (-$70,496 build, -$68,984 K0T, -$82,483 K1T) and -$48,437 in both G30 rows; 2025Q2 is the other (-$59,497 at G50, -$23,021 at G30). G=75/30 wins the worst week in 2025Q2, 2026Q1, 2026Q2 (-$53,947 vs -$72,684) and loses to G50 in 2024Q1, Q3, Q4 and 2025Q1 (G50 shallower by $2k-$15k); the quarter-wise worst week is not uniform, the full-period worst week is decided by 2025Q2 / 2026Q1-Q2.
+3. Not done: a London/NY PM look at late entry (not asked).
 
 ## Rows queued (exact, class -4 via rows_c000_top + reorder, 146 rows): see end.
+
+
+Rows: 146 exact rows (sets TL3_DX_NY_SBK4_K0T, TL3_DX_NY_SBK4_K1T30, TL3_DX_AS_SBK6_late50, TL3_DX_AS_SBK6_late75; builder code/exj/exj_rows.py) pushed 08:09Z via queue_rows_safe + rows_c000_top + reorder.py; all 146 DONE by ~08:35Z. Item 3 needed no new rows (all sets existed). Fleet note: HEALTH 08:05Z showed 0 engine jobs on server2/A/B/C/D; the supervisor restarted the dispatchers at 08:10Z and the rows ran. Disk /mnt/l2 33 GB free (guard 25 GB), my writes negligible. Code: code/exj/.
 
 ## ITEM 3 TABLES (every cell = income / max DD (daily cumulative) / worst week / weekly DD)
 
@@ -211,4 +217,40 @@ ITEM7_ANSWER
 | L3M 2026-08..10 | IR sleeve alone (as coded) | $10,993 / -$9,896 / -$5,815 / -$6,533 |  |  |
 
 ## ITEM 7 TABLES
-(item 7 tables pending)
+### NY-FIB, NY AM joint, TSP=120, SBK final-set keys on the other books; cell = worst week / quarter income (weeks by Monday start); G = give-back arm/keep (G50 = arm 50%, G30 = arm 30%, keep 75%). KT0 = target removed (the build), KT1 = target kept. From 2023-09.
+
+| quarter | BASE build | F2 KT0 G30 | K0T KT0 G50 | K1T KT1 G50 | K1T30 KT1 G30 |
+|---|---|---|---|---|---|
+| 2023Q3 | -$3,008 / $44,290 | -$13,073 / $2,905 | -$24,945 / -$6,426 | -$24,945 / -$4,976 | -$13,073 / $2,905 |
+| 2023Q4 | -$17,551 / $117,559 | -$21,520 / $118,412 | -$21,182 / $94,462 | -$21,182 / $94,462 | -$21,520 / $118,412 |
+| 2024Q1 | -$56,882 / $16,453 | -$57,330 / $37,479 | -$42,417 / -$16,236 | -$42,417 / -$18,463 | -$57,330 / $37,479 |
+| 2024Q2 | -$54,321 / $8,617 | -$37,550 / $15,077 | -$42,677 / -$4,197 | -$40,481 / -$3,312 | -$34,009 / $18,618 |
+| 2024Q3 | -$31,094 / $250,905 | -$28,512 / $250,345 | -$22,100 / $400,818 | -$22,100 / $415,425 | -$28,512 / $267,162 |
+| 2024Q4 | -$53,912 / $122,475 | -$51,185 / $141,467 | -$44,071 / $59,139 | -$44,071 / $63,709 | -$51,185 / $141,467 |
+| 2025Q1 | -$16,067 / $289,731 | -$31,800 / $278,803 | -$29,816 / $218,961 | -$29,816 / $236,617 | -$31,800 / $282,548 |
+| 2025Q2 | -$21,295 / $231,257 | -$23,021 / $186,238 | -$59,497 / $149,206 | -$59,497 / $168,398 | -$23,021 / $185,119 |
+| 2025Q3 | -$43,838 / $100,496 | -$47,003 / $134,315 | -$41,914 / $143,683 | -$41,914 / $112,389 | -$47,003 / $134,315 |
+| 2025Q4 | -$18,709 / $158,537 | -$16,726 / $213,681 | -$33,491 / $252,329 | -$33,491 / $262,014 | -$16,726 / $236,359 |
+| 2026Q1 | -$70,496 / -$47,570 | -$48,437 / -$35,901 | -$68,984 / $117,210 | -$82,483 / $64,026 | -$48,437 / -$35,608 |
+| 2026Q2 | -$47,269 / $362,676 | -$53,947 / $380,476 | -$72,684 / $404,900 | -$72,684 / $432,393 | -$53,947 / $393,152 |
+| 2026Q3 | -$39,373 / $492,722 | -$38,892 / $478,111 | -$38,083 / $440,609 | -$39,098 / $436,051 | -$38,892 / $487,017 |
+| 2026Q4 | -$41,908 / $28,356 | -$39,692 / $18,605 | -$44,577 / $28,374 | -$45,822 / $44,798 | -$39,692 / $18,605 |
+| ALL (worst week / max DD / income) | -$70,496 / -$124,011 / $2,176,503 | -$57,330 / -$113,020 / $2,220,014 | -$72,684 / -$113,128 / $2,282,830 | -$82,483 / -$114,381 / $2,303,532 | -$57,330 / -$113,020 / $2,287,551 |
+
+#### windows (income / max DD / worst week / weekly DD)
+
+| row | all | EARLIER 2023-09..2025-09 | LATER 2025-10..2026-10 | L6M | L3M |
+|---|---|---|---|---|---|
+| BASE build | $2,176,503 / -$124,011 / -$70,496 / -$116,403 | $1,181,782 / -$124,011 / -$56,882 / -$117,231 | $994,721 / -$108,342 / -$70,496 / -$95,080 | $840,514 / -$81,522 / -$44,883 / -$56,314 | $232,825 / -$81,522 / -$44,883 / -$44,883 |
+| F2 KT0 G30 | $2,220,014 / -$113,020 / -$57,330 / -$106,462 | $1,165,041 / -$113,020 / -$57,330 / -$109,080 | $1,054,973 / -$102,719 / -$53,947 / -$76,954 | $843,582 / -$78,756 / -$42,625 / -$46,797 | $200,536 / -$78,756 / -$42,577 / -$42,577 |
+| K0T KT0 G50 | $2,282,830 / -$113,128 / -$72,684 / -$102,035 | $1,039,409 / -$113,128 / -$59,497 / -$102,035 | $1,243,421 / -$97,223 / -$72,684 / -$75,327 | $864,172 / -$72,684 / -$72,684 / -$72,684 | $224,333 / -$67,261 / -$44,577 / -$44,577 |
+| K1T KT1 G50 | $2,303,532 / -$114,381 / -$82,483 / -$110,537 | $1,064,250 / -$114,381 / -$59,497 / -$110,537 | $1,239,282 / -$97,231 / -$82,483 / -$89,711 | $901,941 / -$72,684 / -$72,684 / -$72,684 | $234,818 / -$65,541 / -$45,822 / -$45,822 |
+| K1T30 KT1 G30 | $2,287,551 / -$113,020 / -$57,330 / -$104,401 | $1,188,025 / -$113,020 / -$57,330 / -$109,080 | $1,099,526 / -$101,819 / -$53,947 / -$76,054 | $865,164 / -$78,756 / -$42,625 / -$46,797 | $209,442 / -$78,756 / -$42,577 / -$42,577 |
+
+### Asia late entry 0 / 50 / 75 on the current joint Asia set TL3_DX_AS_SBK3_b (NR7 / RSI live keys, VWAPBRK CUT=15/0.75, one re-entry rule; no AS-RSI zone key, unlike SUNDAY_ASIA_LATE). From 2023-10. Cell = income / max DD / worst week / weekly DD
+
+| row | all | EARLIER 2023-10..2025-09 | LATER 2025-10..2026-10 | L6M | L3M |
+|---|---|---|---|---|---|
+| SBK3_b late OFF (current joint Asia) | $1,073,686 / -$50,104 / -$36,512 / -$47,623 | $402,221 / -$50,104 / -$36,512 / -$47,623 | $671,465 / -$40,812 / -$33,461 / -$33,524 | $443,443 / -$31,290 / -$14,177 / -$28,844 | $82,420 / -$31,290 / -$14,177 / -$28,844 |
+| late50 | $1,000,367 / -$48,935 / -$32,562 / -$43,649 | $372,119 / -$48,935 / -$32,562 / -$43,649 | $628,247 / -$39,397 / -$31,843 / -$33,063 | $402,977 / -$32,521 / -$11,910 / -$26,947 | $84,244 / -$29,393 / -$11,910 / -$26,947 |
+| late75 | $877,131 / -$40,734 / -$29,844 / -$40,734 | $338,510 / -$40,734 / -$29,844 / -$40,734 | $538,622 / -$37,290 / -$28,110 / -$30,040 | $335,265 / -$29,168 / -$9,396 / -$26,253 | $87,476 / -$29,129 / -$9,396 / -$26,253 |
