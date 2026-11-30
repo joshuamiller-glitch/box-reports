@@ -1,4 +1,3 @@
-2026-11-30 14:00Z | HOST server2 PRODUCING NOTHING (E-ENGINE host server2 slots 0/44)
 2026-11-30 14:00Z | HOST serverA PRODUCING NOTHING (E-ENGINE host serverA slots 2/102)
 2026-11-30 14:00Z | HOST serverB PRODUCING NOTHING (E-ENGINE host serverB slots 0/102)
 2026-11-30 14:00Z | HOST serverC PRODUCING NOTHING (E-ENGINE host serverC slots 0/140)
@@ -298,3 +297,4 @@
 2026-11-30 23:45Z | WARNING serverD below 85% busy for 3 readings in a row with jobs pending
 2026-11-30 23:45Z | WARNING server2 below 85% busy for 3 readings in a row with jobs pending
 2026-11-30 23:45Z | AUTO-FILL step run: dispatcher alive pid 3113425/3113430
+2026-11-30 23:50Z | box1: busy 99%, load1 56.76, workers 18, MemAvail 61 GB | server2: busy 97%, load1 102.54, workers 46, MemAvail 736 GB | pending box1-eligible 474490 / server2-eligible 949 (shared queues count in both; unleased, not DONE) | serverA: busy 91%, load1 208.11, workers 105 (grid) + 132 (engine), 128 threads, MemAvail 864 GB | serverB: busy 95%, load1 179.60, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 847 GB | serverC: busy 99%, load1 552.88, workers 1 (grid) + 187 (engine), 128 threads, MemAvail 1158 GB | serverD: busy 98%, load1 310.04, workers 1 (grid) + 150 (engine), 64 threads, MemAvail 1242 GB
