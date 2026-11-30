@@ -1,0 +1,35 @@
+# AUD_MENU_MODELS: the stack menu as it stands, and whether learned models were ever used as entry triggers or conditions (agent AUD, 30 Nov 2026 ~18:45Z)
+
+Order: DIRECTIVE_20261130_1825Z.md item 1. Records and code only; nothing run.
+
+## (a) The stack menu today (code/hf/hf_stack.py, HF_FAMILY.md, EX_LIVE_ASIA.md)
+
+An entry = base trigger AND a required mask over one 32-bit word per bar, plus trade control.
+- **13 filter / state bits:** bit 0 session-VWAP side; bits 1-3 EMA 100 / 200 / 500 side; bits 4-5 lookback break (20 / 100 bars); bits 6-11 volatility regime = ATR14 / slow ATR <= x for six pairs (100, 1.2) (100, 1.5) (800, 1.0) (800, 1.3) (800, 1.5) (1000, 1.3); bit 12 bar delta agrees.
+- **8 second-trigger "agree" bits** (bits 13-20): supertrend, MACD, EMA20, PSAR, ADX/DI, Heikin-Ashi, HMA turn, KAMA.
+- **Base triggers:** the registry modules (146 modules, 6,586 settings; the stack takes each module's agree state; the relay counts 21 as having a real state function, the rest carry the side of the last signal for 20 bars - I count 27 trigger files that define a `state_fn`, so the 21 should be re-checked) and the L2 states (hf_stack names imb5, micmid, ofi5, bigd, swpd as per-bar states plus base triggers l2_imb5, l2_swp, l2_bigd, l2_ofi; the relay's "9" is not re-derived here).
+- **Trade control:** cooldown 0 / 5 / 10 bars, cap 11 per session instance; brackets a (tight 2-8 x 8-30), p (half at target), b (BE / time), c (inverted-R wide), d (target = stop 6-25), e (large targets), n; about 700 bar rows; 3.68 billion stacked cells counted (HF_FAMILY.md).
+- **Not computable:** spread <= 1 tick (no per-bar quote in the stored rows).
+- **NOT in the menu (confirmed by searching hf_stack.py / hf_core.py):** any zone or veto state (no overbought / oversold or stretch zones for CCI / RSI / stochastic / Williams %R, no "do not fade a trend" or "do not chase an extreme" condition: every bit is an "agree" state); multi-timeframe states (every bit is on the row's own bars); session levels, profile lines and the zone layer as entry conditions (they exist in the T-CONFLUENCE library, not in this menu); any model score.
+
+## (b) Learned models as an entry trigger or entry condition
+
+LightGBM and other learned models HAVE been used on this box, mostly as exit / sizing predictors; as an entry trigger or condition only in the cases below. None showed an edge above the null; none is a Oxford-Man style network (DeepLOB, momentum networks, TSMOM, changepoint nets): torch / jax / tensorflow are not installed, and the THPC3 plan lists a GRU "not run if no torch" and online learners plus CUSUM / BOCPD changepoint as an EXIT layer (DECISIONS.md 29 Oct, autopilot DS3_THP*), not as a trigger.
+
+| page | what was predicted / how used at entry | windows | result |
+|---|---|---|---|
+| DS3_ALPHA.md (T-ALPHA, code th_alpha) | one combined NQ forecast (ridge + LightGBM 150 trees + MLP, mean of the three) of the 5 / 15 / 30 / 60 / 120-minute vol-scaled return on a 5-minute grid, 90 price / intermarket / clock inputs + about 400 library / L2 / L3 inputs; used as a sizing multiplier, half-size against re-entries, target multiplier and as its OWN BOOK on D7 | walk-forward, refit every 14 days, 3-year train, test 2023-10..2026-10; D7 exact L6M | IC +0.0103 at 5 min (t +4.6) and +0.0083 at 15 min (t +2.5), carried by price / intermarket reversal in the Asia hours; nonsense-input pipeline -0.0001 / -0.0018; 30-120 min not distinguishable from nonsense; the 400 library inputs add nothing; every D7 use within the spread of shuffled-forecast placebos (sd about $55-75k per 6 months): nothing recommended |
+| DS3_ALPHA_BREADTH.md | same forecast idea across 28 futures markets | first pass | ridge stand-in only; costs bind: only NQ (about 60 min) and GC / SI / HO at 120 min clear 2x round-trip cost at IC 0.02: no PASS |
+| DS3_FIND.md LRS (learned-rule search, ZL-1, also instr2) | learned rules (3 learners, symbolic expressions <= 9 nodes) on 60-minute forward return, thresholds, brackets, sessions, entries on the signal | purged walk-forward 24 months, OOS from 2023-04, L6M / HOLD, 200 hash worlds | YM: best of 648 candidates joint z 2.75 vs family-null median 2.46 / 95th 3.17 (p_family 0.224); none clears; other instruments in the same page |
+| DS3_WORKS_Q.md (W-Q ranker, th_works_q) | LightGBM 12-leaf monotone ranker on 22 causal entry-time columns: will this P7 trade end at Target; skip bottom decile / quintile | purged expanding walk-forward from 2024-04, 20-shuffle family null | out-of-fold AUC 0.534-0.538 (6-leaf tree 0.509); skip bottom decile +$739 / week L6M vs null 95th +$732 (HOLD +$197 vs +$648, PRE +$431 vs +$444): at the null edge, no lead |
+| DS3_UW_WIDE.md (th_uw/uw_learn.py, entry use) | depth-2 regression tree on all UW features predicting trade P&L, skip entries in the training bottom 15% | bi-weekly walk-forward, trailing 52 weeks | OOS $/week of skipping negative in every set (e.g. JN05W2 ALL -$12,067 vs placebo mean -$12,623): no information |
+| DS3_CHOP_FORECAST.md (T-CHOP) | forecast of a chop day / session as an entry stand-down | walk-forward | precision lift only 1.0-1.2 over a 33% base rate; flagged sessions stay net positive: not ready |
+| th_sz_ijk/fam_j_tree.py; th_zn/zn_book_tree.py; screens scr_G.py (LightGBM "does acting beat the live rule") | sizing multiplier / skip-half-full from zone features / screen features | purged monthly or bi-weekly walk-forward with shuffled-label nulls | sizing and action layers on existing trades; no result I could find above the null (pages DS3_SIZER*, DS3_ZONES*, DS3_SCREENS): treat as NO until re-read |
+
+Exit-side uses (not triggers): DYNEXIT_X10_X11.md (frozen GBM / ridge learned exits, 8 of 408 rows at chance level), th_dynml / loop C trees, th_exh_g (LightGBM loss-rule tree), th_exh tree_pjkl (profit-side tree), th_rexit c3 (ridge + LightGBM exit score), nz2 learned exit: all no candidate.
+
+**Verdict (b): PARTLY.** Models were used as a forecast-as-own-book (T-ALPHA, the only real trigger use), a rule search (LRS) and as entry filters / rankers (W-Q, UW tree, CHOP): none above the placebo or family null. Never tried: a learned model on the FAST tight-bracket registry triggers or inside the HF stack; any deep sequence model (DeepLOB, momentum network, TSMOM, changepoint) as a trigger; gradient boosting on the stack word bits themselves.
+
+## (c) What can be trained now
+
+box 1 (the research venv, <home>/... same one the fleet uses): lightgbm 4.7.0, xgboost 3.4.1, scikit-learn 1.9.0, catboost 1.2.10, numba 0.67, scipy 1.18; **torch, jax, tensorflow, statsmodels NOT installed**; no GPU found (no nvidia-smi); 32 threads. Servers C / D / A / B: `code/th_s3/bootstrap.sh` rsyncs this same .venv to each, so the same libraries are expected; I did not log into them to confirm and no GPU is recorded for any of them in CORES.md (the fleet is CPU-only by its thread counts). Gradient-boosted trees, ridge, MLP (sklearn) and CatBoost train today; DeepLOB-style CNN-LSTM, momentum networks and any GPU work need torch plus a GPU box, neither is available.
