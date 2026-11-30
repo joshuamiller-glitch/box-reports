@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-11-30 16:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-11-30 16:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-11-30 16:00Z | box1: busy 100%, load1 82.95, workers 11, MemAvail 57 GB | server2: busy 100%, load1 101.17, workers 43, MemAvail 605 GB | pending box1-eligible 477136 / server2-eligible 543 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 195.12, workers 105 (grid) + 149 (engine), 128 threads, MemAvail 944 GB | serverB: busy 99%, load1 193.17, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 896 GB | serverC: busy 100%, load1 243.30, workers 1 (grid) + 181 (engine), 128 threads, MemAvail 1048 GB | serverD: busy 100%, load1 219.13, workers 1 (grid) + 116 (engine), 64 threads, MemAvail 1253 GB
+LATEST CORES.md LINE: 2026-11-30 16:15Z | AUTO-FILL step run: dispatcher alive pid 394628/394631
 
 ## UTC TIME WRITTEN
-2026-11-30 16:00Z
+2026-11-30 16:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-11-30 16:00Z | box1: busy 100%, load1 82.95, workers 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 55.7 GB; live reservations 10 (10 GB); workers 11, of which TP-adopted 11 (RSS 16.1 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 82.95, 74.96, 67.59
-  by tag: NYR quota 12 running 2 hungry True RSS 3.5 GB PSS 2.9 GB; NYE quota 16 running 9 hungry False RSS 12.5 GB PSS 11.0 GB
+Server 1 (this box): MemAvail 59.1 GB; live reservations 5 (5 GB); workers 11, of which TP-adopted 11 (RSS 13.7 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 73.69, 79.55, 76.84
+  by tag: NYE quota 16 running 11 hungry False RSS 13.7 GB PSS 12.4 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_Lc13e925f_ALN (x31);TL3_NYE_L0263f373_ALN (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 102.00, 95.35, 83.73|/dev/md2         28T  2.8T   26T  10% /mnt/l2|80|
+  top running jobs: TL3_NYE_L95275ca0_ALN (x32);TL3_NYE_L0263f373_ALNCT7p (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 54.53, 59.43, 69.32|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
