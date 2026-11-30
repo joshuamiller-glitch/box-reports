@@ -171,3 +171,110 @@ Box 1: 8 exact slots (first batch, J_full90 / H1 / fit sets). Server C (67.213.1
 - Larger-target brackets for new Asia books (1430Z item 2) is EX-HF's stage; not done here.
 - Pairs of H1 with the vol-regime on NR7 (pair table: Heikin + vr100_1.5 = 0.93 both-halves share on NR7) not yet run exact.
 Files: code/exlive/*.py (feat, bare, core, s1-s14, evgen, mk*, rep, ev2), sets TL3_DX_AS_XL_* in exact/sets, runs in exact/runs_rf, surrogate pickles /mnt/l2/l2vast/_exlive/.
+
+
+# ROUND 2 (orders 1430Z follow-up, coordinator message 15:30Z): full registry states, k-of-n / OR of different triggers, H1 combinations, clean pick, walk-forward by depth
+Labels as above (exact engine, true v47 Asia row, p484, 42 months). New condition space per book: 13 word bits (VWAP side, EMA 100 / 200 / 500, lookback 20 / 100, vol regime x6 collapsed to 5, delta) + the AGREE state of **every registry trigger module** (146 modules; state_fn where the module has one (21), otherwise the side of its last signal carried 20 bars, zero after) taken at the signal bar of the live row (time_m_4, vol_2600, pnf_7), deduplicated to 153 / 146 / 153 distinct conditions; 62,000-72,000 stacks per book (all 152 singles, ALL 11,000 pairs, sampled 3-8 deep, 2-of-3 and 3-of-5 of different triggers, ORs of two stacks), trade-level surrogate screen then exact engine for the picks.
+
+## Item 5 - stack depth table and walk-forward by fortnight, depth by depth (no depth passes the 58% gate)
+| book | depth | cells scored | keep share | share beating bare in BOTH halves (DD and net/trade) | also beating same-count random skip (z>1.64 both halves) | walk-forward share of 2-week periods better than bare (gate 58%) | better than random skip | periods with no eligible pick | WF worst week vs bare |
+|---|---|---|---|---|---|---|---|---|---|
+| AS-NR7 | 1 | 152 | 0.48 | 0.42 | 0.138 | 0.42 | 0.53 | 0.00 | -$23,414 vs -$21,251 |
+| AS-NR7 | 2 | 11109 | 0.25 | 0.48 | 0.057 | 0.42 | 0.52 | 0.00 | -$12,858 vs -$21,251 |
+| AS-NR7 | 3 | 13173 | 0.14 | 0.50 | 0.036 | 0.46 | 0.54 | 0.00 | -$17,587 vs -$21,251 |
+| AS-NR7 | 4 | 11472 | 0.08 | 0.48 | 0.032 | 0.13 | 0.50 | 0.67 | -$21,251 vs -$21,251 |
+| AS-NR7 | 5+ | 8386 | 0.05 | 0.46 | 0.031 | 0.00 | 0.57 | 1.00 | -$21,251 vs -$21,251 |
+| AS-NR7 | 2of3/3of5 | 11964 | 0.47 | 0.53 | 0.110 | 0.42 | 0.50 | 0.00 | -$15,424 vs -$21,251 |
+| AS-NR7 | OR | 7870 | 0.48 | 0.48 | 0.090 | 0.37 | 0.51 | 0.00 | -$17,375 vs -$21,251 |
+| AS-NR7 | all pools | 72042 | | | | 0.43 | 0.51 | 0.00 | -$12,858 vs -$21,251 |
+| AS-RSI | 1 | 141 | 0.57 | 0.23 | 0.000 | 0.33 | 0.49 | 0.03 | -$12,877 vs -$12,202 |
+| AS-RSI | 2 | 9396 | 0.33 | 0.26 | 0.001 | 0.33 | 0.49 | 0.06 | -$8,983 vs -$12,202 |
+| AS-RSI | 3 | 11189 | 0.21 | 0.26 | 0.001 | 0.42 | 0.52 | 0.01 | -$9,317 vs -$12,202 |
+| AS-RSI | 4 | 7018 | 0.15 | 0.27 | 0.002 | 0.28 | 0.59 | 0.40 | -$10,673 vs -$12,202 |
+| AS-RSI | 5+ | 2773 | 0.13 | 0.26 | 0.003 | 0.06 | 0.53 | 0.82 | -$12,202 vs -$12,202 |
+| AS-RSI | 2of3/3of5 | 11933 | 0.59 | 0.21 | 0.001 | 0.33 | 0.51 | 0.03 | -$8,983 vs -$12,202 |
+| AS-RSI | OR | 7772 | 0.56 | 0.23 | 0.001 | 0.36 | 0.53 | 0.01 | -$8,548 vs -$12,202 |
+| AS-RSI | all pools | 62093 | | | | 0.42 | 0.51 | 0.01 | -$7,074 vs -$12,202 |
+| AS-PNF | 1 | 150 | 0.53 | 0.17 | 0.007 | 0.48 | 0.55 | 0.00 | -$19,328 vs -$20,728 |
+| AS-PNF | 2 | 10490 | 0.30 | 0.27 | 0.018 | 0.39 | 0.48 | 0.00 | -$11,936 vs -$20,728 |
+| AS-PNF | 3 | 12289 | 0.18 | 0.32 | 0.016 | 0.39 | 0.48 | 0.00 | -$16,371 vs -$20,728 |
+| AS-PNF | 4 | 10978 | 0.11 | 0.33 | 0.014 | 0.34 | 0.47 | 0.13 | -$12,763 vs -$20,728 |
+| AS-PNF | 5+ | 8060 | 0.07 | 0.34 | 0.015 | 0.25 | 0.50 | 0.42 | -$19,063 vs -$20,728 |
+| AS-PNF | 2of3/3of5 | 11960 | 0.54 | 0.19 | 0.019 | 0.49 | 0.53 | 0.00 | -$13,764 vs -$20,728 |
+| AS-PNF | OR | 7832 | 0.53 | 0.20 | 0.013 | 0.40 | 0.49 | 0.00 | -$14,526 vs -$20,728 |
+| AS-PNF | all pools | 69936 | | | | 0.40 | 0.46 | 0.00 | -$13,078 vs -$20,728 |
+
+Reading: **no depth, on no book, passes 58% of 2-week periods better than bare**; best single cells are AS-PNF k-of-n 49% and AS-NR7 depth 3 46%. At depth 5+ and depth 4 on NR7 the method mostly finds no eligible pick (95% recent income + prior-year filter) and sits in bare (67% / 100%). The share beating the same-count random skip is 47-59% everywhere (chance). Worst week is shallower than bare for most pools (e.g. AS-NR7 depth 2: -$12.9k vs -$21.3k) but that comes with 30-50% less income.
+
+## Item 4 - CLEAN pick (rule fixed before reading): fit on 2023-04..2025-09 only, read on 2025-10..2026-10
+Rule: per depth 1 / 2 / 3 / 4, eligible = EARLY income >= 90% of bare, >= 40 trades, net per trade z > 1 vs bare; pick = shallowest EARLY max drawdown; no look at LATE. Exact, joint across the three books:
+| row | L3M | L6M | 2026 | all | EARLY | LATE | trades (per session) | pos days / weeks |
+|---|---|---|---|---|---|---|---|---|
+| CLEAN pick depth 1 (fit 2023-04..2025-09 only, read 2025-10..2026-10) | $103,896 / -$18,738 / -$11,518 / -$11,518 | $300,062 / -$19,463 / -$11,518 / -$11,518 | $316,428 / -$63,025 / -$24,548 / -$60,857 | $684,371 / -$63,025 / -$43,141 / -$60,857 | $317,003 / -$48,499 / -$43,141 / -$43,141 | $367,368 / -$63,025 / -$24,548 / -$60,857 | 2775 (3.06) | 0.51 / 0.58 |
+| CLEAN pick depth 2 | $25,241 / -$19,239 / -$11,915 / -$18,505 | $51,624 / -$19,239 / -$13,225 / -$18,505 | $41,159 / -$67,277 / -$23,019 / -$60,082 | $424,190 / -$67,277 / -$23,019 / -$60,082 | $334,045 / -$33,209 / -$15,345 / -$30,492 | $90,145 / -$67,277 / -$23,019 / -$60,082 | 1884 (2.11) | 0.51 / 0.54 |
+| CLEAN pick depth 3 | -$16,369 / -$27,317 / -$17,845 / -$17,845 | $45,718 / -$27,317 / -$17,845 / -$23,491 | $46,345 / -$68,504 / -$21,505 / -$53,656 | $506,043 / -$68,504 / -$21,505 / -$53,656 | $433,962 / -$19,487 / -$9,926 / -$18,985 | $72,081 / -$68,504 / -$21,505 / -$53,656 | 1549 (1.86) | 0.52 / 0.58 |
+| CLEAN pick depth 4 | $31,707 / -$21,436 / -$7,730 / -$8,932 | $67,176 / -$38,336 / -$10,236 / -$33,465 | $127,661 / -$38,336 / -$10,236 / -$33,465 | $522,387 / -$38,336 / -$12,536 / -$33,465 | $364,167 / -$29,845 / -$12,536 / -$25,889 | $158,221 / -$38,336 / -$10,236 / -$33,465 | 1388 (1.71) | 0.52 / 0.59 |
+
+Result: **all four clean picks FAIL the read period**: LATE income $367k / $90k / $72k / $158k against bare $671k, and LATE max DD -$63k / -$67k / -$69k / -$38k against bare -$41k (depth 4 is the only one with a slightly shallower LATE DD, -$38.3k vs -$40.8k, at 76% less income). Heikin-Ashi agree would NOT have been the clean pick (the single-condition EARLY fit picks book micro-structure / cross-market states on each book). **So H1 is a post-hoc finding; it was selected after the tables and is not validated by a clean pick.** What survives of it is the exact all-month and both-halves result in the main table, not a forward-valid rule.
+
+## Item 3 - H1 (Heikin-Ashi agree) combined with other filters (exact, Asia alone)
+| row | L3M | L6M | 2026 | all | EARLY | LATE | trades (per session) | pos days / weeks |
+|---|---|---|---|---|---|---|---|---|
+| H1 + vol regime 800 <= 1.5 on all 3 books | $58,776 / -$23,771 / -$6,083 / -$6,203 | $390,223 / -$38,724 / -$9,831 / -$17,634 | $655,740 / -$38,724 / -$13,021 / -$17,634 | $1,168,535 / -$47,146 / -$29,398 / -$38,543 | $476,772 / -$45,500 / -$29,398 / -$38,543 | $691,763 / -$38,724 / -$13,395 / -$17,634 | 3572 (3.94) | 0.53 / 0.61 |
+| H1 + delta confirmation on all 3 books | $46,006 / -$28,022 / -$10,455 / -$12,760 | $310,608 / -$45,886 / -$20,236 / -$28,808 | $495,209 / -$45,886 / -$20,236 / -$28,808 | $1,143,166 / -$45,886 / -$32,294 / -$37,584 | $590,377 / -$42,017 / -$32,294 / -$37,584 | $552,789 / -$45,886 / -$20,236 / -$28,808 | 3195 (3.52) | 0.53 / 0.62 |
+| H1 pairs: NR7 Heikin+vr800_1.5, RSI Heikin, PNF Heikin+EMA100 | $59,263 / -$27,853 / -$10,317 / -$11,832 | $408,904 / -$27,853 / -$11,113 / -$11,832 | $670,317 / -$35,482 / -$14,521 / -$14,521 | $1,191,859 / -$47,571 / -$28,380 / -$38,232 | $455,196 / -$47,571 / -$28,380 / -$38,232 | $736,663 / -$35,482 / -$14,521 / -$14,771 | 3417 (3.77) | 0.53 / 0.61 |
+(baseline for comparison, from the first page: H1 alone all $1,281,082 / -$45,500 / -$29,473, L6M $420,209 / -$36,110 / -$7,803; bare L6M $443,443 / -$31,290 / -$14,177, all $1,070,253 / -$50,104 / -$36,512.)
+Pair screen on the bare books' trades (surrogate; H1 + each other condition, eligible = income >= 90% of bare in L6M, EARLY and LATE): AS-NR7 eligible partners are the vol regime (800 <= 1.5: all DD -$21.5k vs H1 alone -$24.7k), SMA / T3 trend agree, delta; EMA100, lookbacks and VWAP side are not eligible. AS-PNF: EMA100, KAMA agree, FVG agree eligible; VWAP side improves DD but fails the L6M income rule. AS-RSI: no pair eligible (lookbacks and vol regimes cut income by > 10%).
+Reading: H1P (H1 + vol regime on NR7, H1 on RSI, H1 + EMA100 on PNF) is the best exact row of the Heikin family: **L6M $408,904 / -$27,853 / -$11,113 vs bare $443,443 / -$31,290 / -$14,177 (income -8%, DD -11%, worst week -22%); 2026 $670,317 / -$35,482 / -$14,521 vs $596,551 / -$40,812 / -$33,461; EARLY $455,196 vs $398,788; LATE $736,663 vs $671,465; all $1,191,859 / -$47,571 / -$28,380 vs $1,070,253 / -$50,104 / -$36,512**; L3M is $59,263 vs $82,420 (income -28%) with DD -$27,853 vs -$31,290. H1V and H1D are worse than H1 alone in recents (H1D L6M $310,608). Selected after seeing the tables: HOLD as a lead, not a pick.
+
+## Item 1 - full-registry second triggers, L2 states, spread
+- **Full registry agree states: done** (146 modules, above). The best single other-trigger states per book from the clean (EARLY-only) fit are cross-market / book / pivot states (`xmarket_fast`, `book_micro`, `levels_piv_cama`) and none holds in LATE (item 4); no registry trigger beats Heikin in the all-history exact result.
+- **L2 states and spread: surrogate only, and only to 2026-02-05.** The L2 feature store (l2f_at.features_at) refuses months after 2026-02, so the four L2 conditions (book imbalance 5 levels agrees, imbalance 10 levels agrees, ES book imbalance agrees, thin 8-tick depth ahead) and a spread condition (spread_t <= 3 as stored, the unit is not literal NQ ticks; a literal <= 1 tick cannot be built from the stored quote) are computed for the 2,747 trades before 2026-02-06 and **do not cover L6M or L3M**; no exact run was made on them (a partly covered entry rule is not a test). Surrogate on that window (income / max DD of the kept trades; net per trade early / Oct 2025-Jan 2026):
+```
+rows with L2: 2747 of 4157 trades (signals before 2026-02-06); coverage excludes L6M/L3M
+== MF1 bare: n 1325 income 202131 maxDD -61702 net/trade EARLY 157 LATE(Oct25-Jan26) 126
+  imb5>0                         n  579 income    64952 maxDD  -78157 net/trade E   217 L  -514
+  imb5>0 + Heikin                n  352 income    78149 maxDD  -25993 net/trade E   290 L  -128
+  imb10>0                        n  553 income    96770 maxDD  -31012 net/trade E   211 L   -47
+  imb10>0 + Heikin               n  317 income   103232 maxDD  -20566 net/trade E   289 L   520
+  ES imb5>0                      n  493 income   148662 maxDD  -37851 net/trade E   266 L   497
+  ES imb5>0 + Heikin             n  272 income   139834 maxDD  -28871 net/trade E   379 L  1130
+  thin ahead (rel_ahead8<1)      n  692 income   137508 maxDD  -23988 net/trade E   213 L   120
+  thin ahead (rel_ahead8<1) + Heikin n  396 income   150326 maxDD  -25049 net/trade E   332 L   601
+  spread_t<=3                    n  764 income    67724 maxDD  -51442 net/trade E   119 L  -131
+  spread_t<=3 + Heikin           n  443 income    82376 maxDD  -31059 net/trade E   210 L    45
+== MF2 bare: n 402 income 76125 maxDD -39476 net/trade EARLY 184 LATE(Oct25-Jan26) 229
+  imb5>0                         n  196 income    26897 maxDD  -24616 net/trade E   110 L   326
+  imb5>0 + Heikin                n  139 income    24630 maxDD  -17977 net/trade E   175 L   190
+  imb10>0                        n  192 income   -10219 maxDD  -49192 net/trade E   -63 L     6
+  imb10>0 + Heikin               n  138 income    -8052 maxDD  -31201 net/trade E   -29 L  -220
+  ES imb5>0                      n  169 income    10238 maxDD  -38117 net/trade E    38 L   277
+  ES imb5>0 + Heikin             n  120 income    13807 maxDD  -24065 net/trade E   114 L   129
+  thin ahead (rel_ahead8<1)      n  228 income    15016 maxDD  -41741 net/trade E    18 L   421
+  thin ahead (rel_ahead8<1) + Heikin n  166 income    13111 maxDD  -29947 net/trade E    75 L   107
+  spread_t<=3                    n  261 income    46434 maxDD  -29762 net/trade E   155 L   430
+  spread_t<=3 + Heikin           n  189 income    42990 maxDD  -21908 net/trade E   245 L    28
+== MF3 bare: n 1020 income 260750 maxDD -43792 net/trade EARLY 176 LATE(Oct25-Jan26) 754
+  imb5>0                         n  593 income   277451 maxDD  -34301 net/trade E   366 L  1066
+  imb5>0 + Heikin                n  543 income   295248 maxDD  -36648 net/trade E   435 L  1195
+  imb10>0                        n  660 income   208926 maxDD  -41701 net/trade E   281 L   527
+  imb10>0 + Heikin               n  598 income   234109 maxDD  -42549 net/trade E   356 L   602
+  ES imb5>0                      n  635 income   150216 maxDD  -46421 net/trade E   176 L   583
+  ES imb5>0 + Heikin             n  577 income   149165 maxDD  -42854 net/trade E   193 L   650
+  thin ahead (rel_ahead8<1)      n  694 income   117108 maxDD  -76398 net/trade E   131 L   412
+  thin ahead (rel_ahead8<1) + Heikin n  622 income   130729 maxDD  -74983 net/trade E   174 L   437
+  spread_t<=3                    n  560 income   207717 maxDD  -29741 net/trade E   277 L  1180
+  spread_t<=3 + Heikin           n  511 income   229586 maxDD  -25363 net/trade E   372 L  1131
+```
+Reading: on AS-NR7 every L2 state adds net per trade and ES-book imbalance agree + Heikin keeps 272 of 1,325 trades with net per trade $379 vs $157 bare and max DD -$28.9k vs -$61.7k; imb10 agree + Heikin $103k income at -$20.6k DD. On AS-PNF only the spread condition lowers the drawdown (-$29.7k vs -$43.8k) with net per trade up. On AS-RSI the 5-level imbalance and spread conditions are the only positive-net ones and both lose income. These are leads on 2023-04..2026-01 only; they need L2 for 2026-02..10 (not in the feed) to be judged on recents.
+
+## Item 2 - k-of-n and OR of DIFFERENT base triggers
+Depth-table rows "2of3/3of5" and "OR" above are k-of-n over registry trigger states (2 of 3, 3 of 5) and ORs of two stacks. Exact, method pick as of 30 Oct from the k-of-n pool (KN) and from all stacks (M2):
+| row | L3M | L6M | 2026 | all | EARLY | LATE | trades (per session) | pos days / weeks |
+|---|---|---|---|---|---|---|---|---|
+| k-of-n of DIFFERENT base-trigger states, method pick as of 30 Oct: MF1: 3 of ['ema500', 'S:levels_profile_va', 'S:levels_stack', 'S:tape_block', 'S:tape_speed']; MF2: 2 of ['S:book_ice', 'S:tape_delta', 'S:tape_vpin']; MF3: 3 of ['lb100', 'S:levels_sdx30', 'S:levels_swcluster', 'S:tape_stoprun', 'S:trend_ma_sma'] | $141,554 / -$13,739 / -$5,149 / -$6,331 | $388,807 / -$13,739 / -$5,149 / -$6,331 | $472,202 / -$43,788 / -$25,140 / -$29,052 | $897,607 / -$50,473 / -$29,315 / -$41,249 | $361,487 / -$50,473 / -$29,315 / -$41,249 | $536,120 / -$43,788 / -$25,140 / -$29,052 | 2518 (2.78) | 0.53 / 0.62 |
+| method pick as of 30 Oct from ALL 150k extended stacks: MF1: 3 of ['ema500', 'S:levels_profile_va', 'S:levels_stack', 'S:tape_block', 'S:tape_speed']; MF2: 2 of ['S:book_ice', 'S:tape_delta', 'S:tape_vpin']; MF3: [ & ' & S & : & l & e & v & e & l & s & _ & s & d & x & 6 & 0 & ' & , &   & ' & S & : & l & e & v & e & l & s & _ & s & w & c & l & u & s & t & e & r & ' & ] | $131,092 / -$11,276 / -$9,846 / -$9,846 | $341,018 / -$16,005 / -$10,336 / -$10,336 | $433,641 / -$38,276 / -$14,563 / -$22,040 | $869,046 / -$38,276 / -$19,341 / -$34,480 | $376,078 / -$35,336 / -$19,341 / -$34,480 | $492,968 / -$38,276 / -$14,563 / -$22,040 | 2354 (2.61) | 0.53 / 0.58 |
+Reading: KN is the strongest recents row of the whole study (L3M $141,554 / -$13,739 / -$5,149 vs $82,420 / -$31,290 / -$14,177; L6M $388,807 / -$13,739 / -$5,149 vs $443,443 / -$31,290 / -$14,177: income -12%, DD -56%, worst week -64%) and it is selected on exactly those windows, so those are in-sample by construction; on prior history it is flat to worse: all $897,607 / -$50,473 / -$29,315 vs $1,070,253 / -$50,104 / -$36,512, EARLY $361,487 vs $398,788, LATE $536,120 vs $671,465, 2026 $472,202 / -$43,788 / -$25,140 vs $596,551 / -$40,812 / -$33,461. By the walk-forward gate the k-of-n pool has 49% (PNF), 42% (NR7), 33% (RSI) of periods better than bare: not validated. The trade count is 2.78 per session traded vs 4.58.
+
+## Item 6 and capacity
+Larger-target new Asia books on combined entries stay with EX-HF (message sent, no duplication; my per-bar state arrays for all 146 registry modules on the three live rows are at /mnt/l2/l2vast/_exlive/states_<row>_<part>.npz). Round 2 ran 378 exact set-months on C and D (50 slots each, 15 min; both machines at load 200 from other work) plus the surrogates on box 1.
