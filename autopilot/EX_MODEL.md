@@ -100,3 +100,72 @@ Family-level null for the finalist family (all-feature 28-day model, the three t
 (full 288-value vectors in FWD_sizer_vectors.json; scores reproduce with `lightgbm.Booster(model_file=FWD_sizer_model.txt).predict(vector)`.)
 ### Exact-engine check (item 1): status
 Queued 23:40Z, see MORNING; results table follows below when the 340 set-months land.
+
+### EXACT ENGINE RESULT (item 1; landed 23:30Z): TL3_DX_AS_LATE_off keys, only the event lots column changed, 33 months 2024-01..2026-10 (Nov 2025 absent), p484 net = gross - 4.84 x lots, day = ET exit + 7 h, weeks Mon-Sun, windows E 2024-01..2025-09, L 2025-10..2026-10, IN-SAMPLE for the model design (walk-forward scores, but the tier schemes were chosen after looking at the trade-level surrogate)
+Identity: BARE (LATE_off) reproduces EX-LIVE: 2026 $596,551, L6M $443,443, L3M $82,420, DD L3M -$31,290. Sets: SZ_T1 = lots x 0 / 1 / 1.5 (mean multiplier 0.64), SZ_T2 = x 0.5 / 1 / 2 (0.91), SZ_T3 = x 0.5 / 1 (0.79); FL4 / FL5 = flat 4 / 5 lots of 6 (0.67 / 0.83 same exposure as T1 / T3); RN_* = the same tier counts shuffled at random inside each 28-day block (two draws for T1, T2, one for T3).
+INCOME (USD):
+| set | E | L | L6M | L3M | 2026 | ALL |
+|---|---|---|---|---|---|---|
+| BARE | 351314 | 671465 | 443443 | 82420 | 596551 | 1022779 |
+| FL4 | 244850 | 430932 | 292046 | 52751 | 374248 | 675782 |
+| FL5 | 338877 | 636062 | 428471 | 85028 | 574905 | 974939 |
+| SZ_T1 | 332378 | 632952 | 455952 | 109511 | 533337 | 965329 |
+| SZ_T2 | 399642 | 775961 | 545068 | 124137 | 670581 | 1175603 |
+| SZ_T3 | 341156 | 609758 | 417591 | 78699 | 539020 | 950913 |
+| RN_T1a | 180976 | 591321 | 367174 | 70544 | 532600 | 772298 |
+| RN_T1b | 305002 | 549972 | 463047 | 168146 | 496510 | 854974 |
+| RN_T2a | 299729 | 605961 | 443283 | 59946 | 542212 | 905690 |
+| RN_T2b | 305646 | 656383 | 553411 | 121375 | 638162 | 962029 |
+| RN_T3a | 257711 | 585573 | 394100 | 75817 | 517648 | 843284 |
+
+MAX DD (daily cumulative, USD):
+| set | E | L | L6M | L3M | 2026 | ALL |
+|---|---|---|---|---|---|---|
+| BARE | -50104 | -40812 | -31290 | -31290 | -40812 | -50104 |
+| FL4 | -33488 | -30057 | -19340 | -19340 | -30057 | -33488 |
+| FL5 | -44466 | -40854 | -27132 | -27132 | -40854 | -44466 |
+| SZ_T1 | -62675 | -67137 | -37926 | -37926 | -67137 | -67137 |
+| SZ_T2 | -64716 | -53833 | -53833 | -53833 | -53833 | -64716 |
+| SZ_T3 | -43188 | -38512 | -30214 | -30214 | -38512 | -43188 |
+| RN_T1a | -123134 | -59905 | -59905 | -59905 | -59905 | -123134 |
+| RN_T1b | -58984 | -80317 | -39770 | -21426 | -80317 | -80317 |
+| RN_T2a | -73055 | -59724 | -58477 | -58477 | -59724 | -73055 |
+| RN_T2b | -59740 | -49871 | -49871 | -33522 | -49871 | -59740 |
+| RN_T3a | -58542 | -40781 | -27566 | -27566 | -40781 | -58542 |
+
+WORST WEEK (USD):
+| set | E | L | L6M | L3M | 2026 | ALL |
+|---|---|---|---|---|---|---|
+| BARE | -36512 | -33461 | -14177 | -14177 | -33461 | -36512 |
+| FL4 | -21323 | -25008 | -6164 | -6164 | -25008 | -25008 |
+| FL5 | -30231 | -34072 | -12720 | -12720 | -34072 | -34072 |
+| SZ_T1 | -45319 | -31490 | -24259 | -24259 | -31490 | -45319 |
+| SZ_T2 | -34779 | -34860 | -21042 | -21042 | -34860 | -34860 |
+| SZ_T3 | -28138 | -30272 | -15770 | -15770 | -30272 | -30272 |
+| RN_T1a | -30083 | -28472 | -28472 | -28472 | -28472 | -30083 |
+| RN_T1b | -36032 | -24278 | -15934 | -15934 | -19221 | -36032 |
+| RN_T2a | -29281 | -28688 | -28688 | -28688 | -28688 | -29281 |
+| RN_T2b | -36406 | -30423 | -12626 | -10261 | -30423 | -36406 |
+| RN_T3a | -27893 | -28855 | -14929 | -14929 | -28855 | -28855 |
+
+NET PER LOT (USD per lot traded):
+| set | E | L | L6M | L3M | 2026 | ALL |
+|---|---|---|---|---|---|---|
+| BARE | 55.1 | 111.1 | 129.2 | 54.3 | 113.0 | 82.4 |
+| FL4 | 59.1 | 107.6 | 128.7 | 52.3 | 106.9 | 82.9 |
+| FL5 | 56.3 | 110.7 | 131.3 | 58.8 | 114.5 | 82.9 |
+| SZ_T1 | 61.7 | 116.8 | 145.0 | 79.9 | 113.5 | 89.3 |
+| SZ_T2 | 64.8 | 124.5 | 153.2 | 81.7 | 124.3 | 94.8 |
+| SZ_T3 | 62.9 | 114.2 | 138.1 | 59.7 | 116.0 | 88.4 |
+| RN_T1a | 33.7 | 109.4 | 116.0 | 52.1 | 112.2 | 71.7 |
+| RN_T1b | 58.0 | 99.8 | 143.2 | 116.7 | 102.9 | 79.4 |
+| RN_T2a | 51.8 | 102.5 | 125.8 | 40.3 | 104.5 | 77.4 |
+| RN_T2b | 52.5 | 109.4 | 155.1 | 78.5 | 120.7 | 81.4 |
+| RN_T3a | 49.2 | 112.7 | 131.5 | 58.3 | 114.3 | 80.8 |
+
+Reading (exact engine, size-dependent fills in): 
+1. **Income per lot is confirmed, drawdown is NOT.** SZ_T2 (0.5/1/2): income ALL $1,175,603 vs bare $1,022,779 (+15%), E +14%, L +16%, L6M +23%, L3M +51%, 2026 +12%; per lot $94.8 vs $82.4; vs its random-tier controls (RN_T2a $905,690 / RN_T2b $962,029) +30% / +22%, and vs flat 5 lots (same-ish exposure) $974,939 +21%. But max DD ALL -$64,716 vs bare -$50,104 (29% WORSE), L6M -$53,833 vs -$31,290 (72% worse), worst week L6M -$21,042 vs -$14,177 (48% worse). Income / max DD: bare 20.4, SZ_T2 18.2, FL5 21.9 (ALL); L6M bare 14.2, SZ_T2 10.1.
+2. SZ_T1 (0/1/1.5, exposure 0.64): income -6% vs bare with 36% fewer lots, 43% above flat 4 ($676k) and above both random draws ($772k, $855k): the per-lot edge is real; but DD -$67,137 (34% worse than bare and 2x flat 4's -$33,488): the skipped tier-0 events were not the drawdown events, and the 1.5x tier-2 trades land in the drawdown weeks. Income / DD 14.4 vs bare 20.4 and FL4 20.2: FAILS drawdown-first.
+3. SZ_T3 (0.5/1, 0.79): income $950,913 vs FL5 $974,939 (no gain over flat at the same exposure); DD -$43,188 vs FL5 -$44,466 (same); income/DD 22.0 vs 21.9: no value.
+4. The trade-level surrogate (+17 to +26 USD per lot, share of blocks 69-72%) over-states: in the engine the per-lot lift is about +12.4 (T2: 94.8 vs 82.4) and +7 (T1: 89.3 vs 82.4), and the sized books do not improve the drawdown; random tier shuffles reach $0.77M to $0.96M, i.e. the position-level noise of re-sizing a three-layer book is about +-$100k income and +-$25k DD (so most of the T2 income gain over bare, +$153k, is inside two random draws' spread, RN_T2b $962k).
+Verdict per the drawdown-first rule: **NOT delivered as a pick; the sizer is a per-lot income lead only (E and L both better than bare and than flat, random-tier controls below), with worse drawdown and worst week in every sized set but SZ_T3.** Forward register (paper) stays as drafted; no NT8 spec.
