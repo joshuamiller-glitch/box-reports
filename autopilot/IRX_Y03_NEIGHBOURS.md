@@ -51,3 +51,25 @@ Reading: **NY PM WITH is the interesting one**: vol_750, vol_1700 and vol_2600 a
 IRX_Y7001-7008 Asia (vol_750 k0.85 T12; vol_750 k1.2 T10 and T12; vol_500 k0.85 T12; vol_500 k1.2 T12; vol_1100 k0.7 T10; vol_1100 k1.4 T12; vol_500 k1.0 T10), IRX_Y7009-7013 NY PM (vol_750 T10 S120, T10 S90, T12 S120; vol_2600 T12 S120; vol_1700 T10 S120), IRX_Y7014-7015 NY AM (vol_1100 T6 S90 / S120). Reads: IRX_FACTORY2_RESULTS.md (earlier / later / from 2025-10, weekly DD, stops, joint with the causal sleeve).
 
 Vectors for a build are those of IRX_Y03_BUILD_PACK.md (same trigger, same warm-up rule; only the row's volume factor N, the width k, the session code and the bracket change).
+
+## 4. CAUSAL EXACT reads of the queued neighbours (IRX_, 2 lots, events +1 s, 42 months; weekly DD and net in $; "ok" = positive to 2025-06, from 2025-07 and from 2025-10)
+
+| set | cell | trades | net | weekly DD | stops | to 2025-06 | from 2025-07 | from 2025-10 | ok | joint DD with causal sleeve |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Y7010 | NY PM vol_750 10/90 | 2429 | $126,578 | $49,151 | 131 | $63,173 | $63,405 | $59,830 | YES | $42,317 |
+| Y7009 | NY PM vol_750 10/120 | 2383 | $116,191 | $45,098 | 84 | $62,546 | $53,645 | $57,251 | YES | $41,732 |
+| Y7011 | NY PM vol_2600 12/120 | 1588 | $93,037 | $21,329 | 59 | $67,258 | $25,779 | $23,510 | YES | $32,063 |
+| Y7013 | NY PM vol_750 12/120 | 2284 | $87,485 | $59,153 | 101 | $44,359 | $43,126 | $42,450 | YES | $54,041 |
+| Y7012 | NY PM vol_1700 10/120 | 1805 | $59,785 | $22,406 | 66 | $50,388 | $9,397 | $-6,999 | no | $28,347 |
+| Y7014 | NY AM vol_1100 6/90 | 2618 | $59,502 | $31,567 | 113 | $15,267 | $44,235 | $32,910 | YES | $22,738 |
+| Y7003 | vol_750 k1.2 T12 | 277 | $49,801 | $11,048 | 3 | $24,230 | $25,571 | $24,074 | YES | $17,390 |
+| Y7001 | vol_750 k0.85 T12 | 1025 | $45,396 | $25,648 | 33 | $11,680 | $33,716 | $38,465 | YES | $19,145 |
+| Y7015 | NY AM vol_1100 6/120 | 2576 | $42,141 | $31,658 | 66 | $16,587 | $25,554 | $15,605 | YES | $27,726 |
+| Y7002 | vol_750 k1.2 T10 | 278 | $39,789 | $11,928 | 3 | $22,795 | $16,994 | $16,297 | YES | $17,550 |
+| Y7004 | vol_500 k0.85 T12 | 1278 | $34,759 | $33,270 | 51 | $14,760 | $19,999 | $15,399 | YES | $31,825 |
+| Y7005 | vol_500 k1.2 T12 | 331 | $32,294 | $10,031 | 10 | $12,174 | $20,120 | $17,878 | YES | $18,763 |
+| Y7006 | vol_1100 k0.7 T10 | 1254 | $18,976 | $43,518 | 37 | $39,599 | $-20,624 | $-852 | no | $25,372 |
+| Y7007 | vol_1100 k1.4 T12 | 124 | $13,667 | $10,994 | 5 | $12,009 | $1,658 | $8,660 | YES | $17,878 |
+| Y7008 | vol_500 k1.0 T10 | 766 | $-22,203 | $31,939 | 28 | $2,531 | $-24,734 | $-24,769 | no | $24,112 |
+
+Reading: Asia neighbours of Y03 stay positive in the earlier AND later halves on 6 of 8 cells (vol_1100 k0.7 T10 and vol_500 k1.0 T10 fail), but only vol_750 k1.2 (Y7002/Y7003, about 278 trades, DD $12k) matches Y03 on drawdown; the wider-k and vol_500 cells trade 1,000-1,450 times with DD $19k-$33k. So the Y03 ridge is real on the exact engine but the low-DD, low-stop profile is specific to vol_750 at k 1.0-1.2. NY PM and NY AM neighbours are the high-frequency, DD $21k-$59k class (see IRX_NP_NEIGHBOUR_KIT.md). N 600 and N 900 rows still do not exist in bars_c (the row builder is a relay job).
