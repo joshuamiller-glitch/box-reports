@@ -1,10 +1,3 @@
-2026-11-29 15:15Z | AUTO-FILL step run: dispatcher alive pid 3202898
-2026-11-29 15:20Z | box1: busy 98%, load1 57.00, workers 14, MemAvail 58 GB | server2: busy 69%, load1 47.05, workers 0, MemAvail 1119 GB | pending box1-eligible 485598 / server2-eligible 159 (shared queues count in both; unleased, not DONE) | serverA: busy 61%, load1 77.70, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1027 GB | serverB: busy 49%, load1 60.39, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 985 GB | serverC: busy 0%, load1 0.26, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1480 GB | serverD: busy 0%, load1 0.01, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1486 GB
-2026-11-29 15:20Z | WARNING serverB below 85% busy for 4 readings in a row with jobs pending
-2026-11-29 15:20Z | WARNING serverC below 85% busy for 28 readings in a row with jobs pending
-2026-11-29 15:20Z | WARNING serverD below 85% busy for 121 readings in a row with jobs pending
-2026-11-29 15:20Z | WARNING server2 below 85% busy for 3 readings in a row with jobs pending
-2026-11-29 15:20Z | AUTO-FILL step run: dispatcher alive pid 3202898
 2026-11-29 15:20Z | HOST server2 PRODUCING NOTHING (E-ENGINE host server2 slots 0/44)
 2026-11-29 15:20Z | HOST serverB PRODUCING NOTHING (E-ENGINE host serverB slots 0/102)
 2026-11-29 15:20Z | HOST serverC PRODUCING NOTHING (E-ENGINE host serverC slots 0/140)
@@ -298,3 +291,10 @@
 2026-11-30 01:40Z | HOST SLOT_HEAL PRODUCING NOTHING (01:36Z W-GRIDOPS SELF-HEAL: serverD engine slots None of None (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3440788, supervisor restarts it (once per 30 min pe)
 2026-11-30 01:45Z | box1: busy 99%, load1 101.36, workers 15, MemAvail 52 GB | server2: busy 100%, load1 93.02, workers 12, MemAvail 684 GB | pending box1-eligible 482026 / server2-eligible 159 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 169.04, workers 105 (grid) + 67 (engine), 128 threads, MemAvail 1004 GB | serverB: busy 95%, load1 157.09, workers 105 (grid) + 43 (engine), 128 threads, MemAvail 955 GB | serverC: busy 89%, load1 118.11, workers 1 (grid) + 67 (engine), 128 threads, MemAvail 1459 GB | serverD: busy 88%, load1 99.03, workers 1 (grid) + 18 (engine), 64 threads, MemAvail 1479 GB
 2026-11-30 01:50Z | box1: busy 100%, load1 97.54, workers 13, MemAvail 44 GB | server2: busy 78%, load1 58.62, workers 2, MemAvail 624 GB | pending box1-eligible 482004 / server2-eligible 153 (shared queues count in both; unleased, not DONE) | serverA: busy 66%, load1 79.59, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1028 GB | serverB: busy 51%, load1 63.38, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 972 GB | serverC: busy 2%, load1 1.05, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1480 GB | serverD: busy 1%, load1 0.78, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1485 GB
+2026-11-30 01:55Z | box1: busy 100%, load1 98.03, workers 13, MemAvail 40 GB | server2: busy 78%, load1 57.32, workers 0, MemAvail 650 GB | pending box1-eligible 481986 / server2-eligible 153 (shared queues count in both; unleased, not DONE) | serverA: busy 72%, load1 93.77, workers 105 (grid) + 25 (engine), 128 threads, MemAvail 1005 GB | serverB: busy 58%, load1 86.21, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 959 GB | serverC: busy 14%, load1 63.63, workers 1 (grid) + 125 (engine), 128 threads, MemAvail 1362 GB | serverD: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1485 GB
+2026-11-30 01:55Z | WARNING serverA below 85% busy for 2 readings in a row with jobs pending
+2026-11-30 01:55Z | WARNING serverB below 85% busy for 2 readings in a row with jobs pending
+2026-11-30 01:55Z | WARNING serverC below 85% busy for 2 readings in a row with jobs pending
+2026-11-30 01:55Z | WARNING serverD below 85% busy for 2 readings in a row with jobs pending
+2026-11-30 01:55Z | WARNING server2 below 85% busy for 2 readings in a row with jobs pending
+2026-11-30 01:55Z | AUTO-FILL step run: dispatcher alive pid 3524483/3524487
