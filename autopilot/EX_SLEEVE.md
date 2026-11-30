@@ -1,3 +1,15 @@
+# FINAL SLEEVE SPEC v47 (round 8, 30 Nov ~17:30Z; supersedes the lists below where they differ; details in EX_SLEEVE_R8.md)
+Sleeve = NY09 6/150 swing300 stop (cap 300), market +1 s; NY06-D 5/150; AS02 6/150; NP01 6/150; F006 25/150 (stored 662-event convention, 18:00 ET roll); Y03, F005, AS06 OFF; 2 lots each, bell exit, day cap $3,000 per book per day (0.5 x 150 x 2 x $20).
+| book | L3M | L6M | 2026 | ALL | E / L |
+|---|---|---|---|---|---|
+| NY09 6/150 swing300 | +7.8k / -0.8k / -0.8k | +14.6k / -0.8k / -0.8k | +31.5k / -0.8k / -0.8k | +73.8k / -7.5k / -4.3k | 45.2k / 28.5k |
+| NY06-D 5/150 | +4.3k / 0 / 0 | +8.4k / 0 / 0 | +10.0k / -2.0k / -2.0k | +48.7k / -3.9k / -3.3k | 35.3k / 13.3k |
+| AS02 6/150 | +0.7k / -5.3k / -5.3k | +3.9k / -5.3k / -5.3k | +12.1k / -5.3k / -5.3k | +38.7k / -5.5k / -5.3k | 23.0k / 15.7k |
+| NP01 6/150 | +3.1k / 0 / 0 | +5.5k / 0 / 0 | +6.2k / -1.9k / -1.9k | +31.6k / -2.8k / -2.8k | 23.0k / 8.6k |
+| F006 25/150 | +6.6k / -10.8k / -4.9k | +23.7k / -10.8k / -4.9k | +60.8k / -10.8k / -4.9k | +131.8k / -10.8k / -7.2k | 64.3k / 67.5k |
+| **sleeve joint (engine-fee basis)** | +24.4k / -6.1k / -5.9k | +69.5k / -6.1k / -5.9k | +133.7k / -6.4k / -5.9k | **+378.4k / -6.6k / -5.9k** | |
+**v47 real base (EX_JOINT round 6; p484; from 2023-09), regular alone vs + sleeve (income / max DD / worst week / weekly DD):** ALL 4,589,502 / -98,342 / -56,445 / -65,438 vs **4,888,139 / -96,894 / -57,141 / -57,141**; EARLIER 2,182,116 / -83,821 / -54,934 vs 2,351,861 / -83,414 / -56,413; LATER 2,407,386 / -98,342 / -56,445 vs 2,536,278 / -96,894 / -57,141; L6M 1,731,194 / -53,509 / -31,517 vs 1,784,912 / -52,297 / -30,305; L3M 565,387 / -53,509 / -31,517 vs 586,757 / -52,297 / -30,305. Sleeve alone on that base ALL +298,636 / -11,123 / -6,786 / -9,026. **The sleeve adds +6.5% income, $1.4k of max DD and $8.3k of weekly DD; the ALL-months worst week is $0.7k deeper (the sleeve adds a small loss in the regular set's own worst week); L6M / L3M worst week is $1.2k shallower.** NY09 on plain market: swing300 6/150 is the default (worst single trade -$5,857; 7/150 slightly better but not adopted; the watched stop-entry and its tail rules: see R8 sections 2).
+
 # EX_SLEEVE (agent EX-SLEEVE, 30 Nov 2026; research only): FINAL SLEEVE SPEC at the top, then rounds 1-6
 
 **AUDIT NOTE (AUD_, 30 Nov): this page was rebuilt (retyped) in round 5; every headline table was re-scored from the exact trade files and agrees (see AUD_EX_SLEEVE.md). Two cells were corrected (F006 L and NY09 E / L in the spec table); the pre-edit copy is EX_SLEEVE.md.bak. Round clock labels (~14:00Z etc.) are the agent's own and run ahead of the file times.**
