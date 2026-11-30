@@ -1,15 +1,15 @@
-# DELIVERABLES_STATUS (W-DL, 2026-11-30 12:55Z)
+# DELIVERABLES_STATUS (W-DL, 2026-11-30 13:25Z)
 owner | table | rows | labels | age | ETA
-W-S3 | 1 | 14 | {'BEST-AVAILABLE-NOT-PROVEN': 14} | 2 min | owner has not stated an ETA
-W-MD | 1 | 31 | {'WEAK-BUT-POSITIVE': 13, 'BEST-AVAILABLE-NOT-PROVEN': 18} | 2 min | owner has not stated an ETA
-W-MB | 2 | 7 | {'BEST-AVAILABLE-NOT-PROVEN': 2} | 18322 min | owner has not stated an ETA
-W-MF | 2 | 16 | {'BEST-AVAILABLE-NOT-PROVEN': 13, 'WEAK-BUT-POSITIVE': 3} | 27 min | owner has not stated an ETA
-W-MA | 3 | 20 | {'BEST-AVAILABLE-NOT-PROVEN': 20} | 20 min | owner has not stated an ETA
-W-MC | 4 | 2 | {'BEST-AVAILABLE-NOT-PROVEN': 1} | 18458 min | owner has not stated an ETA
-W-ME | 4 | 3 | {'WEAK-BUT-POSITIVE': 1, 'BEST-AVAILABLE-NOT-PROVEN': 2} | 3 min | owner has not stated an ETA
-W-DD | 4 | 2 | {'WEAK-BUT-POSITIVE': 2} | 23 min | owner has not stated an ETA
-W-SWA | 5 | 9 | {'BEST-AVAILABLE-NOT-PROVEN': 9} | 30 min | owner has not stated an ETA
-W-SWB | 5 | 7 | {'BEST-AVAILABLE-NOT-PROVEN': 7} | 16964 min | owner has not stated an ETA
+W-S3 | 1 | 14 | {'BEST-AVAILABLE-NOT-PROVEN': 14} | 1 min | owner has not stated an ETA
+W-MD | 1 | 31 | {'WEAK-BUT-POSITIVE': 13, 'BEST-AVAILABLE-NOT-PROVEN': 18} | 32 min | owner has not stated an ETA
+W-MB | 2 | 7 | {'BEST-AVAILABLE-NOT-PROVEN': 2} | 18352 min | owner has not stated an ETA
+W-MF | 2 | 16 | {'BEST-AVAILABLE-NOT-PROVEN': 13, 'WEAK-BUT-POSITIVE': 3} | 26 min | owner has not stated an ETA
+W-MA | 3 | 20 | {'BEST-AVAILABLE-NOT-PROVEN': 20} | 19 min | owner has not stated an ETA
+W-MC | 4 | 2 | {'BEST-AVAILABLE-NOT-PROVEN': 1} | 18488 min | owner has not stated an ETA
+W-ME | 4 | 3 | {'WEAK-BUT-POSITIVE': 1, 'BEST-AVAILABLE-NOT-PROVEN': 2} | 2 min | owner has not stated an ETA
+W-DD | 4 | 2 | {'WEAK-BUT-POSITIVE': 2} | 22 min | owner has not stated an ETA
+W-SWA | 5 | 9 | {'BEST-AVAILABLE-NOT-PROVEN': 9} | 23 min | owner has not stated an ETA
+W-SWB | 5 | 7 | {'BEST-AVAILABLE-NOT-PROVEN': 7} | 16994 min | owner has not stated an ETA
 W-BAR | 5 | 0 | - | no file | owner has not stated an ETA
-W-S1R | 6 | 42 | {'WEAK-BUT-POSITIVE': 28, 'BEST-AVAILABLE-NOT-PROVEN': 7, 'LEAD': 7} | 18178 min | owner has not stated an ETA
-W-DL bootstrap | 2,3,4 | 13 | {'CONFIRMED': 1, 'WEAK-BUT-POSITIVE': 4, 'BEST-AVAILABLE-NOT-PROVEN': 8} | rebuilt 2026-11-30 12:55Z | loop every 30 min
+W-S1R | 6 | 42 | {'WEAK-BUT-POSITIVE': 28, 'BEST-AVAILABLE-NOT-PROVEN': 7, 'LEAD': 7} | 18208 min | owner has not stated an ETA
+W-DL bootstrap | 2,3,4 | 13 | {'CONFIRMED': 1, 'WEAK-BUT-POSITIVE': 4, 'BEST-AVAILABLE-NOT-PROVEN': 8} | rebuilt 2026-11-30 13:25Z | loop every 30 min
