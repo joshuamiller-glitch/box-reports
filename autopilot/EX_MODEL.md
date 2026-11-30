@@ -49,3 +49,24 @@ Rule rows (threshold from the training fold, 2025-04..2026-11 test): TSMOM sign 
 
 ## 5. What is NOT done (plain)
 Other base cells (lbk_3_4 trend-INV, rv_5_12 ADX, EX-HF survivors, NY AM / London / NY PM); LightGBM standalone; sizer on the HF cell with a longer history; pooling across cells; EX-CAT feature merge; deterministic scoring spec (nothing passes, so none is written; the model is 150 trees x 288 features, refit every 14 days: would need a NT8 C# port of lightgbm text model, feasible if a row passes).
+
+## ADDENDUM 22:50Z (coordinator order: items 1-4) - live Asia sizer stress, EX-CAT merge
+Same walk-forward, 3-tier / 2-tier lots from training-fold OOF quantiles (q33 / q80); uplift = equal-exposure per-lot net vs bare, USD; control = score shuffle inside block (200 draws) and shifted-label null (30 draws, whole pipeline). 20 model x tier variants tried (multiplicity NOT corrected below).
+| model | blocks | tiers | ALL / L6M / LATE / EARLY | share of blocks better (control mean) | p uplift (shuffle) |
+|---|---|---|---|---|---|
+| all features (288) | 14 d | 0.5/1/2 | +17.1 / +27.8 / +22.6 / +9.8 | 53% (49%) | 0.015 |
+| all | 14 d | 0.5/1 (2-tier) | +5.2 / +11.3 / +7.7 / +1.9 | 60% (51%), p 0.07 | 0.17 |
+| all | 14 d | 0/1/1.5 | +20.3 / +36.6 / +27.7 / +10.1 | 54% | 0.06 |
+| all | 28 d | 0.5/1/2 | +18.4 / +32.4 / +22.3 / +12.2 | 58% | 0.02 |
+| all | 28 d | 0.5/1 | +7.9 / +10.8 / +7.6 / +7.2 | 72% (50%) | 0.045 |
+| all | 28 d | 0/1/1.5 | +25.8 / +38.8 / +27.2 / +21.1 | 69% (50%) | 0.005 |
+| (a) per-book models | 14 d | all tiers | +4.7..+18.3 | 44-53% | 0.11-0.27: WORSE, fails |
+| (b) top-15 features, monotone constraints (selection inside fold) | 14 d | 0.5/1/2 | +12.0 / +27.6 / +16.5 / +4.4 | 56% | 0.045 |
+| (b) same | 28 d | 0.5/1/2 | +20.2 / +29.2 / +18.3 / +19.3 | 67% (49%) | 0.005 |
+| (b) same | 28 d | 0/1/1.5 | +24.0 / +34.7 / +16.7 / +28.0 | 61% | 0.04 |
+| EX-CAT-extended (+1,548 columns: 774 raw + 774 side-signed, rows time_m_4 / vol_2600 / pnf_7) all features | 14 d | 0.5/1/2 | +13.0 / +33.9 / +15.3 / +8.7 | 58% (49%), p 0.07 | 0.11 (not better than without) |
+| EX-CAT-extended | 28 d | 0/1/1.5 | +12.4 / +29.7 / +6.0 / +16.5 | 64% | 0.195 |
+Shifted-label null (30 draws), all-features 28-day model: 0/1/1.5 real +25.8 vs null mean -0.5 +- 11.0, p(ALL) 0.000, p(share 69%) 0.033, p(LATE) 0.033, p(EARLY) 0.067; 2-tier 0.5/1 real +7.9, p(ALL) 0.033, p(share 72%) 0.000; 0.5/1/2 real +18.4, p(ALL) 0.000, p(share 58%) 0.133.
+Answers: (a) per-book sizers: no (worse, 44-53%). (b) monotone top-15: not better at 14 d; at 28 d comparable to the all-feature model (67% / 61%), not better. (c) 2-tier 0.5/1 vs 3-tier: 2-tier has the highest block share (72% at 28 d) but one-third of the dollars (+7.9 vs +25.8; it only cuts exposure to 0.82x); 3-tier 0/1/1.5 gives the most per lot. (d) 28-day blocks: YES, this is what lifts the share of blocks better from 53-54% to 69-72% (14 d fails the 58% gate, 28 d clears it with random-score control mean 50% and shifted-label p 0.03). EX-CAT's matrices (775 own-row oscillator / stretch columns incl. side-signed copies) do NOT improve the sizer (more noise: ALL +12..+13, p 0.11-0.2).
+Status: LEAD (upgraded from LEAD ONLY): 28-day-refit sizer on AS-NR7 / AS-RSI / AS-PNF clears the 58% gate and the shifted-label null on the live-book trade file, positive in both halves (EARLY +21, LATE +27 per lot at 0/1/1.5), but (1) the 28-day choice was made after the 14-day version failed (selection among 20 variants and two block lengths, not corrected: expect shrinkage), (2) AS-RSI (MF2) was negative in L6M and EARLY at 14 d, (3) pooled AUC 0.526 and flat importances (no plain rule; a deterministic NT8 spec would be a LightGBM text model of 150 trees refit every 28 days: not written until the lead survives a forward / holdout check), (4) trade file ends before Aug 2026 (L3M not testable), (5) not tested in the exact engine with real layer interaction (trade-level surrogate: dropped trades, lots scaled in place, linear in lots; the engine lot-size calibration says x4-lots runs are NOT linear). Recommended next: exact-engine run of the 0/1/1.5 and 0.5/1/2 lot tables from the frozen training-fold scores, and forward register from 1 Dec.
+Item 3 (LightGBM standalone, 4 threads, nice 19, regression on next-10-bar move + classifier on the 8/40 outcome, top 0.5-10% by score, shifted-label null 5 draws): launched; the box (load 70-110) starves niced jobs, no row finished yet; log /mnt/l2/l2vast/_model/out/runS_lgbm2.log, results in S_lgbm.json when done. Item 4 (other HF survivor cells, NY AM / London / NY PM): not started, waits for the catalogue rows; the pipeline (em_buildB-style signal builder + em_runB + em_sizer2) takes a row name and a signal generator.
