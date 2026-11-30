@@ -85,3 +85,20 @@ R0 picks book the high-frequency small-target cells (about 1,100 trades a fortni
 
 ## Files
 code/wfnyam/wf_gen.py (all-cell weekly nets, output /mnt/l2/wf_nyam/w*.npz, about 1 GB), wf_an2.py (rules R0-R4), wf_expo.py / ex_run.py (exposure); autopilot/WF_NYAM_table2.csv (all 180 rows); first partial table autopilot/WF_NYAM_table.csv (R0 only, 935 cells, superseded).
+
+---
+# ADDENDUM (order 0847Z item 4): rotation test on the SMALL hand-built pool, and how to run the gate again
+
+## Answer first
+**Rotation does not help. Holding the whole pool beats every top-K rotation on net and on worst week, and the drawdown is no better except for small, low-income R1 rows.** In-sample / causal labels apply: the pool is itself 26 books chosen because they were positive in both halves (survivors), so every row is flattering; the comparison between rules is still fair because all rules share it.
+- Pool = 26 exact causal weekly series (events +1 s, 2 lots, runs_rf sets): all ACCEPT-CAUSAL books of IR_BOOK_FACTORY rounds 1-3 (Z01-Z24 and Y01-Y25 as listed, 23 sets) + NY09 6/150 (IRZ_N9_6_150), NY06-D 4/150 (IRZ_N6_4_150), NP01 6/150 (IRZ_NP_6_150); the core six (NY09 6/150, NY06-D 4/150, AS02 6/150 = Z06, NP01 6/150, F006 25/120 = Z05, Y03 10/120) are inside it. Weeks 2023-04 to 2026-10-11 (185 weeks). Not included: factory2 Y7xxx / Y2xx rows (not rounds 1-3).
+- Hold all 26: net $1.70M to $1.78M, worst week -$37.1k, weekly DD -$40.4k to -$40.6k (the core six alone: $295k-$315k, worst -$14.7k DD -$14.7k). Windows used 13 / 26 weeks, 85 / 79 fortnights, K 3, 5, 8.
+- Best rotation by drawdown: R1 (share of positive fortnights), 6 months, K 3: net $125k, worst week -$6.7k, DD -$15.4k, but beats random K in only 32% of fortnights (random K median net $188k, DD -$29k) and earns 7% of the hold-all net. K 5: $285k, DD -$19.0k; K 8: $444k, DD -$22.4k, worst -$18.3k. All below hold-all net by 3-14x for a DD cut of about half; per dollar of DD (net/DD) hold-all is 44, R1 K 8 is 20, the core six 20, R0 K 8 15.
+- Beats random K of the pool in >=58% of fortnights: R0 6 m K 3 (65%) and K 5 (63%) only; R1 never (32-46%); R2 3 months K 3 reaches 77% in the last 6 months only (13 fortnights). Earlier / later split (2025-07 cut): R1 and R2 beat random in 27-52% of LATER fortnights, R0 36-48%. No rule is stable.
+- Last 6 months (13 fortnights): R2 3 m K 3 +$55.6k, worst -$5.8k, DD -$13.0k vs hold-all +$155k DD -$37.9k vs core +$69k DD -$8.1k. Thin sample, K 3 only; not repeated at 6 m (+$4k).
+- Verdict: do not rotate. Keep the pool books held; drawdown reduction is cheaper through sizing / the existing cut rules than through ranking. Full rows (ALL / EARLIER / LATER / L6M): autopilot/WF_NYAM_pool_rotation.csv.
+
+## How to run the standing gate (audit kit + walk-forward harness)
+1. Weekly nets for a candidate pool: exact causal sets under /mnt/l2/l2vast/_th_sz/ijk/exact/runs_rf/<set>/*/trades.parquet; `code/wfnyam/pool_rot.py` loads them with IRX_hlib.load into a weekly (W-SUN) table (edit the set-name list, output pool_weekly.csv). Rotation test: `code/wfnyam/pool_rot2.py` (rules R0 net, R1 share of positive fortnights, R2 net/worst week; fixed fortnight refits, windows 13 / 26 weeks, eligibility 5 / 8 active weeks, K 3/5/8, 200 random-K draws, hold-all and core columns, ALL / EARLIER / LATER / L6M). Pass criteria: beats random K in >=58% of fortnights AND worst week and weekly DD better than hold-all or the core, in both halves.
+2. For a whole new registry (cells with event files): `code/wfnyam/wf_gen.py WORKER NWORKERS` makes per-cell weekly nets with the exact 1-s race (same semantics as ir2/IRX_s3, checked identical), then `code/wfnyam/wf_an2.py NY|AS|NP` runs R0-R4 with random controls; results in /mnt/l2/wf_nyam (about 1 GB; do not rerun below 25 GB free). Exposure: `wf_expo.py` / `ex_run.py`.
+3. Audit kit (IRX_): event reproduction, prefix invariance, tape re-score, matched null, independent re-implementation (IRX_indep.py, IRX_null.py, AUD_TOP10.md, IRX_TOP10_INDEP.md). A book enters a pack only after the rotation / walk-forward gate above AND the audit kit AND a forward register.
