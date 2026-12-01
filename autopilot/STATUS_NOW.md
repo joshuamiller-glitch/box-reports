@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 10:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 10:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
 LATEST CORES.md LINE: 2026-12-01 07:55Z | AUTO-FILL step run: dispatcher alive pid 1464271/1464272
 
 ## UTC TIME WRITTEN
-2026-12-01 10:00Z
+2026-12-01 10:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,11 +22,11 @@ LATEST CORES.md LINE: 2026-12-01 07:55Z | AUTO-FILL step run: dispatcher alive p
 
 ## EACH SERVER
 Server 1 (this box): 
-  caps:  | load1/5/15: 0.02, 0.32, 0.55
+  caps:  | load1/5/15: 0.04, 0.78, 1.25
   by tag: 
   cell-months finished last hour (DONE markers): 0
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 53.89, 53.79, 52.51|/dev/md2         28T  2.8T   26T  10% /mnt/l2|2|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 52.18, 53.35, 53.41|/dev/md2         28T  2.8T   26T  11% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
