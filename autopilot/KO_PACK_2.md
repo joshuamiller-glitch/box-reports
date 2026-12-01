@@ -559,3 +559,5 @@ bar | ts ET | side | close | vwap | sd | up | lo | cnt | PASS
 1156116 | 2026-11-12 21:52:58 | -1 | 28468.00 | 28524.67 | 38.254 | 28562.93 | 28486.42 | 79 | 0
 1156120 | 2026-11-12 22:10:35 | -1 | 28461.00 | 28522.87 | 38.327 | 28561.20 | 28484.54 | 83 | 0
 ```
+
+## EX-PACKS ADDENDUM 2 (03:58Z 2026-12-01): print-count questions are answered in autopilot/KO_SCALE_AND_PRINT_COUNT.md section C (T records vs run-merged vs same-timestamp merge, NT8 window calibration, tick_300 rebuilt on each convention)
