@@ -285,3 +285,66 @@ Best weights (MX43 / RDO6 / MX02 / MX16): 24 lots 3/3/10/8 (DD 141.9k, ww -115.1
 
 Reading: (a) ER sizer on the mix: SZW2 (ER < 0.30, lots x 0.5): DD -38%, worst week -47%, worst day -42% for -22% income and L6M DD 82.3k vs 111.9k (L6M net -24%); SZW3 (ER < 0.40, the live Asia value) DD -43%, worst week -48%, income -29%; SZW4 (< 0.30 x 0.75) DD -13% for -7% income; SZW1 (< 0.20 x 0.5) -16% DD for -13% income. The sizer is the strongest single DD cut, at a price over the 20% income rule except SZW1 / SZW4. (b) Day-loss stops: per-book DLA 1.5 R: worst day -50%, worst week -23%, DD -19%, income only -3% (best cost for the cut) but L6M DD worse (135.6k vs 111.9k) = a history cut, not a recent one; whole-stack STK 6 R ($43.2k): free (income -0%), DD -13%, worst week -17%, worst day -29%; STK 1.5 R: worst week -44%, worst day -63%, DD -22% for -17% income. DLB (per lot dollars) and CG 1-3 are weaker; SC (StackCut) does not help (DD +2..3%, income -5..-8%). (c) Not yet screened here: zones, book lock, CAP, no-trade set, DLC, one-re-entry (35 sets, 1.2k rows, queued class -3 / -5), then the joint.
 Provisional BUILD KEYS (first answer, to be replaced by the joint): SZW2 [ER(20,5m) < 0.30 -> x0.5 half-up min 1] weak-pass on cost, STK 6R (whole-stack day loss stop -6.0 R) free, DLA 1.5R per book (-1.5R) cheap cut. In the live key language: SZW=2  STK=-6.0R  DLA=-1.5R.
+
+## 11c. Session-layer SCREEN on the four-book keyed mix (24 lots, exact, 42m, in-sample; each row = ONE layer added to the keyed mix; cuts vs the keyed mix; units scale with lots: R, per-lot). Not screened: late-entry (no late-event files exist for the four new books; would need event variants), day profit cap = CAP (+R levels 1/5/7 shown), no-trade set = NTS.
+
+| setting | ALL net | max DD | worst week | worst day | L6M net / DD | income cost | worst-week cut | worst-day cut | DD cut |
+|---|---|---|---|---|---|---|---|---|---|
+| none (KEYS24 reference) | +2394k | 182.1k | -134.8k | -77.2k | +623k / 111.9k | | | | |
+| DLA.2 | +2313k | 147.1k | -104.4k | -38.6k | +539k / 135.6k | -3% | 23% | 50% | 19% |
+| DLA.3 | +2330k | 153.6k | -113.7k | -43.4k | +547k / 131.9k | -3% | 16% | 44% | 16% |
+| DLA.4 | +2302k | 171.2k | -121.7k | -49.8k | +549k / 132.4k | -4% | 10% | 36% | 6% |
+| DLA.5 | +2359k | 166.1k | -113.8k | -54.1k | +613k / 120.0k | -1% | 16% | 30% | 9% |
+| DLA.6 | +2404k | 166.0k | -118.6k | -61.0k | +627k / 116.7k | 0% | 12% | 21% | 9% |
+| DLB.3 | +1818k | 157.7k | -106.5k | -29.9k | +297k / 157.7k | -24% | 21% | 61% | 13% |
+| DLB.5 | +2240k | 167.7k | -103.0k | -41.6k | +493k / 161.5k | -6% | 24% | 46% | 8% |
+| DLB.7 | +2396k | 165.4k | -118.1k | -64.1k | +623k / 111.9k | 0% | 12% | 17% | 9% |
+| DLB.14 | +2347k | 172.5k | -125.1k | -67.5k | +605k / 121.0k | -2% | 7% | 12% | 5% |
+| STK.1 | +1998k | 141.8k | -76.1k | -28.4k | +431k / 114.7k | -17% | 44% | 63% | 22% |
+| STK.2 | +2037k | 170.9k | -89.4k | -31.6k | +358k / 157.1k | -15% | 34% | 59% | 6% |
+| STK.4 | +2087k | 186.2k | -114.4k | -37.3k | +420k / 186.2k | -13% | 15% | 52% | -2% |
+| STK.5 | +2274k | 168.8k | -99.5k | -41.1k | +517k / 168.8k | -5% | 26% | 47% | 7% |
+| STK.6 | +2392k | 159.2k | -111.9k | -55.0k | +609k / 134.1k | -0% | 17% | 29% | 13% |
+| CG.1 | +2222k | 162.2k | -109.1k | -51.7k | +529k / 139.4k | -7% | 19% | 33% | 11% |
+| CG.2 | +2342k | 176.2k | -130.5k | -69.8k | +596k / 112.1k | -2% | 3% | 10% | 3% |
+| CG.3 | +2399k | 182.1k | -134.8k | -77.2k | +636k / 104.5k | 0% | 0% | 0% | 0% |
+| SC.1 | +2266k | 185.0k | -126.2k | -74.2k | +605k / 120.9k | -5% | 6% | 4% | -2% |
+| SC.2 | +2198k | 188.3k | -122.0k | -72.5k | +593k / 123.9k | -8% | 9% | 6% | -3% |
+| SC.3 | +2070k | 189.7k | -123.8k | -69.4k | +610k / 141.5k | -14% | 8% | 10% | -4% |
+| SZW.1 | +2090k | 153.2k | -102.5k | -55.5k | +470k / 96.5k | -13% | 24% | 28% | 16% |
+| SZW.2 | +1863k | 113.7k | -70.9k | -44.5k | +472k / 82.3k | -22% | 47% | 42% | 38% |
+| SZW.3 | +1696k | 104.4k | -70.4k | -44.5k | +420k / 72.7k | -29% | 48% | 42% | 43% |
+| SZW.4 | +2218k | 158.2k | -114.0k | -65.8k | +582k / 103.9k | -7% | 15% | 15% | 13% |
+| NTS.1 | +2215k | 152.1k | -108.4k | -77.2k | +556k / 106.9k | -7% | 20% | 0% | 16% |
+| NTS.2 | +2394k | 182.1k | -134.8k | -77.2k | +623k / 111.9k | 0% | 0% | 0% | 0% |
+| BL.1 | +2054k | 164.7k | -114.1k | -71.6k | +569k / 92.1k | -14% | 15% | 7% | 10% |
+| BL.3 | +2347k | 168.8k | -121.4k | -73.9k | +632k / 96.9k | -2% | 10% | 4% | 7% |
+| BL.5 | +2360k | 182.1k | -134.8k | -77.2k | +657k / 97.2k | -1% | 0% | 0% | 0% |
+| BL.9 | +2407k | 182.1k | -134.8k | -77.2k | +644k / 111.9k | 1% | 0% | 0% | 0% |
+| CAP.1 | +2403k | 172.6k | -125.2k | -67.6k | +623k / 111.9k | 0% | 7% | 12% | 5% |
+| CAP.5 | +2390k | 164.3k | -116.9k | -53.3k | +604k / 110.9k | -0% | 13% | 31% | 10% |
+| CAP.7 | +2403k | 172.6k | -125.2k | -67.6k | +623k / 111.9k | 0% | 7% | 12% | 5% |
+| DLC.2 | +2439k | 164.8k | -114.0k | -53.4k | +660k / 114.7k | 2% | 15% | 31% | 10% |
+| DLC.4 | +2385k | 172.6k | -125.2k | -67.6k | +602k / 119.6k | -0% | 7% | 12% | 5% |
+| DLC.6 | +2414k | 189.6k | -137.7k | -70.0k | +668k / 109.9k | 1% | -2% | 9% | -4% |
+| DLA.1 | +1875k | 160.1k | -96.1k | -30.2k | +321k / 160.1k | -22% | 29% | 61% | 12% |
+| DLB.1 | +1229k | 129.6k | -65.9k | -17.5k | +276k / 121.0k | -49% | 51% | 77% | 29% |
+| DLB.2 | +1700k | 173.1k | -88.2k | -23.7k | +327k / 173.1k | -29% | 35% | 69% | 5% |
+| ZONE.MF1.2 | +2329k | 167.1k | -123.3k | -77.2k | +570k / 116.1k | -3% | 8% | 0% | 8% |
+| ZONE.MF1.5 | +2257k | 152.2k | -112.1k | -77.2k | +523k / 117.8k | -6% | 17% | 0% | 16% |
+| ZONE.MF1.7 | +2370k | 172.7k | -129.0k | -77.2k | +599k / 112.5k | -1% | 4% | 0% | 5% |
+| ZONE.MF2.2 | +2348k | 164.7k | -116.9k | -73.6k | +613k / 104.2k | -2% | 13% | 5% | 10% |
+| ZONE.MF2.5 | +2279k | 161.8k | -113.2k | -70.0k | +625k / 104.1k | -5% | 16% | 9% | 11% |
+| ZONE.MF2.7 | +2351k | 168.0k | -120.7k | -77.2k | +609k / 111.4k | -2% | 10% | 0% | 8% |
+| ZONE.MF3.2 | +2300k | 178.6k | -131.3k | -77.2k | +615k / 106.4k | -4% | 3% | 0% | 2% |
+| ZONE.MF3.5 | +2181k | 175.1k | -127.8k | -77.2k | +593k / 101.2k | -9% | 5% | 0% | 4% |
+| ZONE.MF3.7 | +2335k | 178.6k | -131.3k | -77.2k | +616k / 105.2k | -2% | 3% | 0% | 2% |
+| ZONE.MF4.2 | +2287k | 178.1k | -131.8k | -77.2k | +584k / 112.1k | -4% | 2% | 0% | 2% |
+| ZONE.MF4.5 | +2195k | 174.2k | -128.9k | -77.2k | +561k / 118.9k | -8% | 4% | 0% | 4% |
+| ZONE.MF4.7 | +2340k | 179.1k | -131.8k | -77.2k | +602k / 113.6k | -2% | 2% | 0% | 2% |
+| RE0.MF1.0 | +2505k | 193.1k | -140.2k | -77.2k | +685k / 119.4k | 5% | -4% | 0% | -6% |
+| RE0.MF2.0 | +2531k | 188.7k | -133.1k | -77.2k | +618k / 109.3k | 6% | 1% | 0% | -4% |
+| RE0.MF3.0 | +2430k | 184.1k | -136.8k | -79.2k | +669k / 105.5k | 2% | -1% | -3% | -1% |
+| RE0.MF4.0 | +2462k | 172.2k | -122.4k | -70.4k | +617k / 126.6k | 3% | 9% | 9% | 5% |
+
+Free (income within 3%) and cutting DD: DLC2 (halt a book after 2 consecutive full-stop losses): +2% income, DD -10%, worst week -15%, worst day -31%; CAP5 (day profit cap +5R): 0% income, DD -10%, worst week -13%, worst day -31%; BL3 (BookLock arm 1.5R?, give-back table value 3): -2% income, DD -7%, L6M DD 96.9k (-13%); STK6 (whole-stack -6R): 0% income, DD -13%; DLA 1.5R per book: -3% income, DD -19%, worst day -50% (but L6M DD 135.6k, worse). Costly: ER sizer SZW2 -22% income for DD -38% / worst week -47%; DLB1 -49%; STK 1.5R -17%; DLA1 -22%. Zones per book: small and mostly negative (income -1 to -9%, DD -2% to -17%; ZONE MF1 5: DD -16% for -6%). One-re-entry OFF (RE0): income +2 to +6% but DD +1..+6% worse except MF4 (DD -5%, ww -9%, L6M DD 126.6k worse): the re-entry stays ON. NTS1 (no-trade-set halving 0.5): -7% income, DD -16%, ww -20%. These are single-layer rows; the joint, weights, bracket re-fit and causal walk-forward follow (stages 1-4).
