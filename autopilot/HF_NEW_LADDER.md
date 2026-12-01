@@ -1,271 +1,272 @@
 # HF_NEW_LADDER - the catalogue TRIGGER forms as base cells (depth 1), WITH and INVERSE, regular brackets (EX-LADDER)
 
-Written by EX-LADDER (order Josh 22:24Z, directive autopilot/DIRECTIVE_20261130_2228Z.md). Research only. Refreshed 00:46Z 01 Dec (auto-refresh every 30 min while EX-CAT keeps landing rows; tables below are regenerated into autopilot/HF_NEW_LADDER_TABLES.txt). Every number is TAPE estimator (measured fills, fee 0.242 pt/trade, 1 lot, trade-for-trade the hf_core walks) and IN-SAMPLE unless it says ENGINE; exact-engine runs for 16 finalists are queued (section 6).
+Written by EX-LADDER (order Josh 22:24Z, directive autopilot/DIRECTIVE_20261130_2228Z.md). Research only. Refreshed 01:18Z 01 Dec (auto-refresh every 30 min while EX-CAT keeps landing rows; tables below are regenerated into autopilot/HF_NEW_LADDER_TABLES.txt). Every number is TAPE estimator (measured fills, fee 0.242 pt/trade, 1 lot, trade-for-trade the hf_core walks) and IN-SAMPLE unless it says ENGINE; exact-engine runs for 16 finalists are queued (section 6).
 
 ## ANSWER FIRST
 1. Yes, the catalogue triggers are now tested as BASE cells (one bar row + one trigger, no filter), not as a second layer: every kept EX-CAT column of trigger form (cross, turn, divergence, trig, rise/fall, breakout brk_q10/20/30, re-entry rev_q10/20/30 = rising edge of the state bit; zone forms req_q / strong_q / hi_q / lo_q = zone ENTRY and zone EXIT events; own row, slower rows slow1/slow2, faster row, other instruments ES/RTY/CL/GC/ZN, registry-module events), bit0 LONG / bit1 SHORT, WITH and INVERSE, each x 72 regular brackets (e larger-target 20-120 x 15-120 with/without 60-min time exit = 32, d equal target = stop 6-25 + time exits = 24, c wide 4-12 x 40-150 = 16), same tape estimator, fee and gate as hf_regtrack's depth-1 'bare' rule (n >= 100 in the earlier half and in the later half, net > 0 after fees in E, L, L6M, L3M), same shifted-label null (signal positions moved by a random offset, same count and sides), run on the SAME columns beside every real run.
-2. COUNT TRIED (00:46Z 01 Dec): see the table; multiplicity is real: Asia alone is 1,209,956 base cells x 72 brackets = 87,116,832 cell-brackets on 24 of 187 ladder rows. Coverage is limited by EX-CAT (states exist for 24 Asia rows, 3 London, 4 NY AM, 2 NY PM rows only: the live books' rows and the rows of the first survivors); every further row/role file EX-CAT lands is picked up by a relaunch loop.
-3. PASS SHARE REAL vs NULL at depth 1 (cell x bracket): Asia 2.98% vs 1.91% (1.56x), London 2.06% vs 2.13%, NY AM 2.98% vs 2.80%, NY PM 4.39% vs 4.13%. The original ladder's 11.2% vs 4.2% is NOT comparable as a number: those cells were selected on the real data (4,341 survivors out of 2.67M Asia cells = 0.16%), whereas this is the UNSELECTED catalogue population. Read: as a population the catalogue triggers show a small real excess over the null in Asia only (about 1.5x), and none in London / NY AM / NY PM; most raw 'survivors' are what the null also produces (positive-in-four-windows for long-hold larger-target cells is largely structural drift).
-4. BEST-OF-MANY: no single cell separates from the null's best-of-N (Asia best real score 18.65 pt/trade vs null best 18.27); the usable excess sits in a band: Asia strict + all four later buckets positive + score >= 2.5 pt/trade: see section C of the tables (real vs null-expected count, estimated FDR). Estimated FDR in that band is about 40% (so ~60% of those cells are above the null expectation), NOT 10%: they are LEADS to be confirmed in the layered search and the engine, not survivors in the sense of the 4,341. Unique trade series after removing twin columns (req_q = strong_q INV, same events): Asia 33,489, NY PM 11 (est FDR 0.13 at score >= 8.5 on 45 cells: 21 unique series, all on time_m_30 / anch_PDN_B25, with the Jan-Apr 2026 bucket mostly negative), NY AM 0, London 0 (none: real count below null).
-5. FAMILIES: Asia excess over the null by catalogue family (section D2): momentum, overlap, trend, ehlers, volume, statistic, price lead; registry_module (the old 146-module registry's events) adds almost nothing (+51 cells): the survivors the old registry did not have come from the indicator-library families (momentum / overlap / ehlers / statistic / tsfresh / l2flow / x-instrument), as zone-entry/exit and re-entry/breakout-quantile forms rather than plain crosses.
+2. COUNT TRIED (01:18Z 01 Dec): see the table; multiplicity is real: Asia alone is 1,432,012 base cells x 72 brackets = 103,104,864 cell-brackets on 25 of 187 ladder rows. Coverage is limited by EX-CAT (states exist for 25 Asia rows, 3 London, 4 NY AM, 2 NY PM rows only: the live books' rows and the rows of the first survivors); every further row/role file EX-CAT lands is picked up by a relaunch loop.
+3. PASS SHARE REAL vs NULL at depth 1 (cell x bracket): Asia 2.91% vs 1.87% (1.55x), London 2.07% vs 2.13%, NY AM 2.88% vs 2.71%, NY PM 4.40% vs 4.14%. The original ladder's 11.2% vs 4.2% is NOT comparable as a number: those cells were selected on the real data (4,341 survivors out of 2.67M Asia cells = 0.16%), whereas this is the UNSELECTED catalogue population. Read: as a population the catalogue triggers show a small real excess over the null in Asia only (about 1.5x), and none in London / NY AM / NY PM; most raw 'survivors' are what the null also produces (positive-in-four-windows for long-hold larger-target cells is largely structural drift).
+4. BEST-OF-MANY: no single cell separates from the null's best-of-N (Asia best real score 18.65 pt/trade vs null best 18.27); the usable excess sits in a band: Asia strict + all four later buckets positive + score >= 2.5 pt/trade: see section C of the tables (real vs null-expected count, estimated FDR). Estimated FDR in that band is about 40% (so ~60% of those cells are above the null expectation), NOT 10%: they are LEADS to be confirmed in the layered search and the engine, not survivors in the sense of the 4,341. Unique trade series after removing twin columns (req_q = strong_q INV, same events): Asia 38,328, NY PM 11 (est FDR 0.13 at score >= 8.5 on 45 cells: 21 unique series, all on time_m_30 / anch_PDN_B25, with the Jan-Apr 2026 bucket mostly negative), NY AM 0, London 0 (none: real count below null).
+5. FAMILIES: Asia excess over the null by catalogue family (section D2): momentum, overlap, trend, ehlers, volume, statistic, price lead; registry_module (the old 146-module registry's events) adds almost nothing (+50 cells): the survivors the old registry did not have come from the indicator-library families (momentum / overlap / ehlers / statistic / tsfresh / l2flow / x-instrument), as zone-entry/exit and re-entry/breakout-quantile forms rather than plain crosses.
 
 ## 1. Table per session (tape, in-sample)
 | session | rows with states | base cells tried (WITH + INV) | cell-brackets tried | pass share REAL | pass share NULL | ratio | base cells with >= 1 passing bracket (real) | same, null (scaled) | unique series above the FDR threshold |
 |---|---|---|---|---|---|---|---|---|---|
-| Asia | 24 of 187 (12.8%) | 1,209,956 | 87,116,832 | 2.98% | 1.91% | 1.56x | 459,163 | 406,447 | 33,489 |
-| London | 3 of 472 (0.6%) | 194,062 | 13,972,464 | 2.06% | 2.13% | 0.97x | 69,616 | 70,729 | 0 |
-| NY AM | 4 of 480 (0.8%) | 306,366 | 22,058,352 | 2.98% | 2.80% | 1.06x | 114,417 | 110,889 | 0 |
-| NY PM | 2 of 480 (0.4%) | 226,702 | 16,322,544 | 4.39% | 4.13% | 1.06x | 71,950 | 73,948 | 11 |
+| Asia | 25 of 187 (13.4%) | 1,432,012 | 103,104,864 | 2.91% | 1.87% | 1.55x | 539,556 | 481,491 | 38,328 |
+| London | 3 of 472 (0.6%) | 233,574 | 16,817,328 | 2.07% | 2.13% | 0.97x | 83,399 | 85,110 | 0 |
+| NY AM | 4 of 480 (0.8%) | 338,938 | 24,403,536 | 2.88% | 2.71% | 1.07x | 125,821 | 121,981 | 0 |
+| NY PM | 2 of 480 (0.4%) | 236,684 | 17,041,248 | 4.40% | 4.14% | 1.06x | 75,977 | 77,899 | 11 |
 
 ## 1b. Pass share real / null BY TRIGGER FORM (cell x bracket, ordered by Asia ratio; groups with enough cells only)
 | group | Asia real / null (ratio) | NY AM real / null (ratio) | NY PM real / null (ratio) | London real / null (ratio) |
 |---|---|---|---|---|
-| div ev | 6.54% / 1.66% (3.94x) | 3.58% / 2.84% (1.26x) | 3.01% / 5.28% (0.57x) | 1.34% / 1.85% (0.73x) |
-| req_q ent | 3.42% / 1.79% (1.92x) | 2.86% / 2.71% (1.06x) | 7.13% / 4.91% (1.45x) | 1.83% / 1.95% (0.94x) |
-| strong_q ent | 3.41% / 1.79% (1.91x) | 2.86% / 2.75% (1.04x) | 7.12% / 4.92% (1.45x) | 1.82% / 1.96% (0.93x) |
-| brk_q ev | 3.30% / 1.95% (1.69x) | 3.25% / 2.89% (1.12x) | 4.04% / 3.67% (1.10x) | 1.92% / 2.16% (0.89x) |
-| strong_q exi | 2.65% / 1.83% (1.44x) | 2.94% / 2.74% (1.07x) | 3.02% / 4.31% (0.70x) | 2.02% / 2.01% (1.01x) |
-| req_q exi | 2.64% / 1.87% (1.42x) | 2.94% / 2.73% (1.08x) | 3.01% / 4.19% (0.72x) | 2.03% / 2.05% (0.99x) |
-| cross ev | 2.37% / 1.78% (1.33x) | 2.84% / 2.83% (1.01x) | 3.60% / 3.35% (1.07x) | 2.01% / 2.00% (1.00x) |
-| rev_q ev | 2.58% / 1.98% (1.31x) | 2.76% / 2.86% (0.96x) | 3.64% / 4.00% (0.91x) | 2.26% / 2.15% (1.05x) |
-| trig ev | 2.54% / 2.07% (1.22x) | - | - | - |
-| hi_q ent | 3.21% / 2.79% (1.15x) | 3.90% / 3.81% (1.02x) | 3.15% / 2.77% (1.14x) | 3.14% / 3.01% (1.04x) |
-| lo_q ent | 2.82% / 2.59% (1.09x) | 3.43% / 3.13% (1.09x) | 1.98% / 2.02% (0.98x) | 3.11% / 3.36% (0.93x) |
-| turn ev | 1.25% / 1.18% (1.06x) | 1.75% / 1.82% (0.96x) | 3.73% / 4.09% (0.91x) | 1.26% / 1.33% (0.95x) |
-| rise ev | 1.73% / 1.86% (0.93x) | 2.71% / 2.77% (0.98x) | 3.10% / 3.97% (0.78x) | 2.03% / 2.17% (0.93x) |
-| lo_q exi | 2.28% / 2.46% (0.92x) | 3.48% / 2.79% (1.25x) | 1.25% / 1.36% (0.92x) | 2.83% / 3.00% (0.94x) |
-| fall ev | 1.61% / 1.80% (0.89x) | 3.17% / 2.92% (1.08x) | 3.60% / 4.08% (0.88x) | 1.99% / 2.09% (0.95x) |
-| hi_q exi | 2.15% / 2.57% (0.84x) | 3.42% / 3.26% (1.05x) | 1.50% / 1.62% (0.93x) | 3.26% / 2.87% (1.13x) |
+| div ev | 6.26% / 1.62% (3.87x) | 3.31% / 2.70% (1.23x) | 3.11% / 5.28% (0.59x) | 1.30% / 1.83% (0.71x) |
+| req_q ent | 3.35% / 1.74% (1.92x) | 2.78% / 2.62% (1.06x) | 7.01% / 4.88% (1.43x) | 1.86% / 1.97% (0.95x) |
+| strong_q ent | 3.33% / 1.74% (1.91x) | 2.78% / 2.66% (1.05x) | 7.00% / 4.89% (1.43x) | 1.86% / 1.97% (0.94x) |
+| brk_q ev | 3.26% / 1.92% (1.70x) | 3.11% / 2.79% (1.11x) | 4.05% / 3.69% (1.10x) | 1.91% / 2.16% (0.89x) |
+| strong_q exi | 2.60% / 1.79% (1.45x) | 2.84% / 2.62% (1.08x) | 3.11% / 4.32% (0.72x) | 2.04% / 2.03% (1.01x) |
+| req_q exi | 2.60% / 1.82% (1.43x) | 2.85% / 2.62% (1.08x) | 3.10% / 4.19% (0.74x) | 2.04% / 2.06% (0.99x) |
+| rev_q ev | 2.53% / 1.94% (1.31x) | 2.68% / 2.75% (0.97x) | 3.68% / 4.03% (0.91x) | 2.27% / 2.14% (1.06x) |
+| cross ev | 2.27% / 1.75% (1.30x) | 2.75% / 2.74% (1.01x) | 3.58% / 3.36% (1.07x) | 1.96% / 1.99% (0.99x) |
+| trig ev | 2.52% / 2.10% (1.20x) | 3.43% / 3.11% (1.10x) | - | - |
+| hi_q ent | 3.11% / 2.77% (1.12x) | 3.86% / 3.78% (1.02x) | 3.15% / 2.77% (1.14x) | 3.16% / 2.98% (1.06x) |
+| lo_q ent | 2.72% / 2.55% (1.07x) | 3.40% / 3.11% (1.09x) | 1.98% / 2.02% (0.98x) | 3.18% / 3.36% (0.95x) |
+| turn ev | 1.18% / 1.14% (1.03x) | 1.69% / 1.78% (0.95x) | 3.70% / 4.07% (0.91x) | 1.24% / 1.32% (0.94x) |
+| lo_q exi | 2.22% / 2.45% (0.90x) | 3.47% / 2.78% (1.25x) | 1.25% / 1.36% (0.92x) | 2.81% / 3.04% (0.93x) |
+| rise ev | 1.54% / 1.77% (0.87x) | 2.68% / 2.73% (0.98x) | 3.10% / 3.97% (0.78x) | 2.05% / 2.09% (0.98x) |
+| fall ev | 1.45% / 1.72% (0.84x) | 3.12% / 2.88% (1.08x) | 3.60% / 4.08% (0.88x) | 2.06% / 2.03% (1.01x) |
+| hi_q exi | 2.11% / 2.57% (0.82x) | 3.39% / 3.24% (1.05x) | 1.50% / 1.62% (0.93x) | 3.34% / 2.89% (1.16x) |
 
 By row role (own row / slower rows slow1, slow2 / faster row / other instruments):
 | group | Asia real / null (ratio) | NY AM real / null (ratio) | NY PM real / null (ratio) | London real / null (ratio) |
 |---|---|---|---|---|
-| slow2 | 4.04% / 2.53% (1.60x) | 3.44% / 3.64% (0.94x) | 4.04% / 4.00% (1.01x) | 2.72% / 2.91% (0.94x) |
-| slow1 | 3.38% / 2.13% (1.59x) | 3.33% / 2.86% (1.16x) | 3.90% / 3.74% (1.04x) | 1.77% / 1.97% (0.90x) |
-| own | 2.69% / 1.71% (1.57x) | 2.19% / 2.03% (1.08x) | 4.38% / 4.22% (1.04x) | 1.93% / 1.80% (1.07x) |
-| fast | 2.33% / 1.52% (1.53x) | 2.98% / 2.46% (1.21x) | 5.04% / 4.47% (1.13x) | - |
-| x_other | 1.89% / 1.68% (1.13x) | - | - | - |
+| slow2 | 3.76% / 2.34% (1.61x) | 3.44% / 3.64% (0.94x) | 4.04% / 4.00% (1.01x) | 2.51% / 2.66% (0.94x) |
+| own | 2.66% / 1.70% (1.57x) | 2.12% / 1.98% (1.07x) | 4.42% / 4.26% (1.04x) | 1.90% / 1.80% (1.06x) |
+| slow1 | 3.00% / 1.95% (1.54x) | 3.33% / 2.86% (1.16x) | 3.90% / 3.74% (1.04x) | 1.77% / 1.97% (0.90x) |
+| fast | 2.33% / 1.52% (1.53x) | 2.71% / 2.17% (1.25x) | 5.04% / 4.47% (1.13x) | - |
+| x_other | 1.89% / 1.68% (1.13x) | 2.14% / 2.39% (0.89x) | 3.96% / 3.72% (1.06x) | 2.47% / 2.11% (1.17x) |
 
 By catalogue family (top 30 by Asia ratio):
 | group | Asia real / null (ratio) | NY AM real / null (ratio) | NY PM real / null (ratio) | London real / null (ratio) |
 |---|---|---|---|---|
-| price | 3.92% / 1.77% (2.22x) | 2.65% / 2.74% (0.96x) | 4.87% / 4.62% (1.05x) | 1.65% / 1.82% (0.91x) |
-| overlap | 3.40% / 1.73% (1.96x) | 2.74% / 2.56% (1.07x) | 4.70% / 4.72% (1.00x) | 1.65% / 1.84% (0.90x) |
-| performance | 3.41% / 1.79% (1.90x) | 2.59% / 2.65% (0.97x) | 4.62% / 4.07% (1.13x) | 1.91% / 1.97% (0.97x) |
-| momentum | 3.30% / 1.86% (1.78x) | 2.92% / 2.77% (1.05x) | 4.73% / 4.25% (1.11x) | 2.03% / 2.02% (1.00x) |
-| trend | 3.15% / 1.80% (1.75x) | 2.93% / 2.75% (1.06x) | 4.74% / 4.06% (1.17x) | 2.00% / 1.96% (1.02x) |
-| ehlers | 3.38% / 1.98% (1.71x) | 2.97% / 2.92% (1.02x) | 4.47% / 4.10% (1.09x) | 1.97% / 2.16% (0.91x) |
-| statespace | 3.75% / 2.20% (1.70x) | 2.87% / 2.85% (1.01x) | 5.06% / 4.19% (1.21x) | 2.31% / 2.38% (0.97x) |
-| structure | 2.78% / 1.74% (1.59x) | 2.63% / 2.85% (0.92x) | 4.51% / 4.81% (0.94x) | 1.44% / 2.16% (0.67x) |
-| connors | 2.06% / 1.30% (1.58x) | 2.44% / 1.92% (1.27x) | 5.04% / 4.72% (1.07x) | 1.31% / 1.37% (0.96x) |
-| volume | 3.10% / 1.99% (1.56x) | 2.79% / 2.66% (1.05x) | 4.53% / 4.18% (1.08x) | 2.01% / 2.10% (0.95x) |
-| statistic | 3.26% / 2.10% (1.55x) | 3.25% / 3.00% (1.08x) | 4.17% / 4.01% (1.04x) | 2.40% / 2.33% (1.03x) |
-| profile | 4.03% / 2.61% (1.54x) | 4.26% / 3.43% (1.24x) | 3.30% / 3.03% (1.09x) | 2.39% / 2.98% (0.80x) |
-| levels | 4.42% / 2.90% (1.52x) | 4.79% / 4.29% (1.12x) | 3.21% / 2.44% (1.31x) | 3.67% / 3.53% (1.04x) |
-| cycle | 2.56% / 1.69% (1.52x) | 2.64% / 2.67% (0.99x) | 5.56% / 4.77% (1.17x) | 1.56% / 1.74% (0.90x) |
-| demark | 2.36% / 1.65% (1.43x) | 2.88% / 2.78% (1.04x) | 5.02% / 4.64% (1.08x) | 1.80% / 1.96% (0.92x) |
-| volatility | 3.07% / 2.17% (1.42x) | 3.30% / 2.91% (1.13x) | 4.12% / 3.86% (1.07x) | 2.19% / 2.30% (0.95x) |
-| changepoint | 2.78% / 2.13% (1.31x) | - | - | - |
-| wavelet | 2.29% / 1.92% (1.19x) | 2.60% / 2.42% (1.07x) | 4.23% / 3.87% (1.09x) | 2.06% / 2.18% (0.94x) |
-| orderflow | 2.25% / 1.93% (1.17x) | 2.79% / 2.82% (0.99x) | 3.55% / 4.01% (0.89x) | 1.92% / 2.19% (0.88x) |
-| stat | 2.75% / 2.36% (1.17x) | 3.09% / 2.98% (1.04x) | 3.90% / 4.19% (0.93x) | 2.98% / 2.84% (1.05x) |
-| tsfresh | 2.67% / 2.30% (1.16x) | 3.48% / 3.23% (1.08x) | 3.04% / 3.00% (1.01x) | 2.62% / 2.64% (0.99x) |
-| cross | 1.89% / 1.68% (1.13x) | - | - | - |
-| l2flow | 1.82% / 1.62% (1.12x) | - | - | - |
-| regime | 1.39% / 1.25% (1.11x) | 2.22% / 2.16% (1.03x) | 2.48% / 4.37% (0.57x) | 1.46% / 1.51% (0.97x) |
-| l2state | 1.21% / 1.14% (1.06x) | - | - | - |
+| price | 3.76% / 1.69% (2.23x) | 2.66% / 2.65% (1.00x) | 4.87% / 4.62% (1.05x) | 1.64% / 1.81% (0.91x) |
+| overlap | 3.27% / 1.67% (1.95x) | 2.72% / 2.49% (1.09x) | 4.70% / 4.72% (1.00x) | 1.64% / 1.84% (0.89x) |
+| performance | 3.34% / 1.74% (1.92x) | 2.55% / 2.55% (1.00x) | 4.62% / 4.07% (1.13x) | 1.98% / 2.04% (0.97x) |
+| momentum | 3.24% / 1.82% (1.79x) | 2.86% / 2.69% (1.06x) | 4.73% / 4.25% (1.11x) | 2.04% / 2.03% (1.01x) |
+| trend | 3.06% / 1.75% (1.75x) | 2.93% / 2.75% (1.06x) | 4.74% / 4.06% (1.17x) | 2.00% / 2.00% (1.00x) |
+| statespace | 3.72% / 2.17% (1.71x) | 2.87% / 2.85% (1.01x) | 5.06% / 4.19% (1.21x) | 2.24% / 2.40% (0.93x) |
+| ehlers | 3.31% / 1.94% (1.70x) | 2.91% / 2.84% (1.02x) | 4.47% / 4.10% (1.09x) | 1.96% / 2.13% (0.92x) |
+| structure | 2.71% / 1.71% (1.59x) | 2.63% / 2.85% (0.92x) | 4.51% / 4.81% (0.94x) | 1.48% / 2.11% (0.70x) |
+| statistic | 3.15% / 2.05% (1.54x) | 3.25% / 3.00% (1.08x) | 4.17% / 4.01% (1.04x) | 2.43% / 2.34% (1.04x) |
+| cycle | 2.52% / 1.64% (1.53x) | 2.61% / 2.57% (1.01x) | 5.56% / 4.77% (1.17x) | 1.57% / 1.74% (0.90x) |
+| profile | 3.97% / 2.59% (1.53x) | 4.15% / 3.35% (1.24x) | 3.30% / 3.03% (1.09x) | 2.44% / 2.97% (0.82x) |
+| volume | 2.97% / 1.95% (1.52x) | 2.79% / 2.66% (1.05x) | 4.53% / 4.18% (1.08x) | 1.98% / 2.12% (0.93x) |
+| connors | 1.91% / 1.27% (1.50x) | 2.39% / 1.88% (1.27x) | 5.04% / 4.72% (1.07x) | 1.31% / 1.37% (0.95x) |
+| levels | 4.37% / 2.94% (1.49x) | 4.71% / 4.24% (1.11x) | 3.21% / 2.44% (1.31x) | 3.52% / 3.52% (1.00x) |
+| demark | 2.28% / 1.63% (1.40x) | 2.86% / 2.70% (1.06x) | 5.02% / 4.64% (1.08x) | 1.78% / 2.00% (0.89x) |
+| volatility | 2.97% / 2.13% (1.40x) | 3.30% / 2.91% (1.13x) | 4.12% / 3.86% (1.07x) | 2.21% / 2.32% (0.95x) |
+| changepoint | 2.67% / 2.09% (1.28x) | 2.71% / 2.46% (1.10x) | - | - |
+| stat | 2.77% / 2.35% (1.18x) | 3.04% / 2.95% (1.03x) | 3.90% / 4.19% (0.93x) | 2.89% / 2.80% (1.03x) |
+| wavelet | 2.24% / 1.90% (1.18x) | 2.60% / 2.42% (1.07x) | 4.23% / 3.87% (1.09x) | 2.05% / 2.17% (0.94x) |
+| regime | 1.38% / 1.20% (1.14x) | 2.14% / 2.06% (1.04x) | 2.48% / 4.37% (0.57x) | 1.49% / 1.46% (1.02x) |
+| orderflow | 2.16% / 1.90% (1.13x) | 2.74% / 2.76% (0.99x) | 3.55% / 4.01% (0.89x) | 1.92% / 2.19% (0.88x) |
+| tsfresh | 2.54% / 2.24% (1.13x) | 3.48% / 3.23% (1.08x) | 3.04% / 3.00% (1.01x) | 2.63% / 2.64% (0.99x) |
+| cross | 1.89% / 1.68% (1.13x) | 2.14% / 2.39% (0.89x) | 3.96% / 3.72% (1.06x) | 2.47% / 2.11% (1.17x) |
+| l2flow | 1.80% / 1.61% (1.12x) | 1.46% / 1.50% (0.98x) | 4.67% / 4.69% (0.99x) | 1.69% / 1.93% (0.88x) |
+| candle | 2.71% / 2.44% (1.11x) | - | - | - |
+| l2state | 1.18% / 1.12% (1.05x) | 1.51% / 1.52% (1.00x) | 5.32% / 4.66% (1.14x) | 1.01% / 1.39% (0.73x) |
 
 ## 2. Full tables (regenerated)
 ```
 ## A. coverage and counts tried
         rows  state_files  base_cols_tested  base_cells_withINV  cell_brackets_tested  cols_skipped_lt150sig  cols_duplicate
-Asia      24         1238            604978             1209956              87116832                  16351              75
-London     3          192             97031              194062              13972464                   1257              13
-NY AM      4          312            153183              306366              22058352                   5193              23
-NY PM      2          190            113351              226702              16322544                  33130              63
+Asia      25         1451            716006             1432012             103104864                  17265              87
+London     3          235            116787              233574              16817328                   1517              13
+NY AM      4          349            169469              338938              24403536                   5308              23
+NY PM      2          204            118342              236684              17041248                  34309              64
 
 ## B. depth-1 pass share (regtrack bare gate: nE,nL>=100, net>0 E,L,L6M,L3M after fee), cell x bracket
         tested_real  pass_real  share_real  tested_null  pass_null  share_null  ratio  surv_real  surv_null  base_cells_real
-Asia       87116832    2596921       2.981     87288768    1664218       1.907  1.564     459163     407250           604978
-London     13972464     288475       2.065     13976928     298356       2.135  0.967      69616      70752            97031
-NY AM      22058352     657084       2.979     22063248     618174       2.802  1.063     114417     110914           153183
-NY PM      16322544     717186       4.394     16515504     682564       4.133  1.063      71950      74823           113351
+Asia      103104864    2996190       2.906    103280112    1932291       1.871  1.553     539556     482310           716006
+London     16817328     347676       2.067     16822512     358361       2.130  0.970      83399      85137           116787
+NY AM      24403536     703653       2.883     24408432     660599       2.706  1.065     125821     122006           169469
+NY PM      17041248     749464       4.398     17236368     713800       4.141  1.062      75977      78791           118342
 
 ## C. survivors (base cell = column x kind x WITH/INV with >= 1 passing bracket); strict = n_L6M>=100; allpos = all four later buckets > 0
 session                   gate  score_ge      real  null_scaled  est_FDR
-   Asia                 strict       0.0 456322.00    406556.00     0.89
-   Asia                 strict       2.0 101969.00     56971.00     0.56
-   Asia                 strict       4.0  13407.00      7654.00     0.57
-   Asia                 strict       6.0   1516.00      1196.00     0.79
-   Asia                 strict       8.0    224.00       237.00     1.00
-   Asia        strict BEST-FDR       3.0  39242.00     20725.00     0.53
-   Asia          strict+allpos       0.0 107171.00     71859.00     0.67
-   Asia          strict+allpos       2.0  28633.00     11329.00     0.40
-   Asia          strict+allpos       4.0   3664.00      1624.00     0.44
-   Asia          strict+allpos       6.0    449.00       278.00     0.62
-   Asia          strict+allpos       8.0     64.00        55.00     0.86
-   Asia strict+allpos BEST-FDR       2.5  18141.00      6943.00     0.38
+   Asia                 strict       0.0 538174.00    484417.00     0.90
+   Asia                 strict       2.0 117589.00     67203.00     0.57
+   Asia                 strict       4.0  14981.00      8800.00     0.59
+   Asia                 strict       6.0   1629.00      1312.00     0.81
+   Asia                 strict       8.0    239.00       243.00     1.00
+   Asia        strict BEST-FDR       3.0  44607.00     24279.00     0.54
+   Asia          strict+allpos       0.0 130548.00     85562.00     0.66
+   Asia          strict+allpos       2.0  34017.00     13371.00     0.39
+   Asia          strict+allpos       4.0   4175.00      1845.00     0.44
+   Asia          strict+allpos       6.0    476.00       299.00     0.63
+   Asia          strict+allpos       8.0     67.00        56.00     0.83
+   Asia strict+allpos BEST-FDR       2.5  21355.00      8170.00     0.38
    Asia    max score real/null       0.0     18.65        18.27      NaN
- London                 strict       0.0  72058.00     72079.00     1.00
- London                 strict       2.0   6272.00      9250.00     1.00
- London                 strict       4.0    463.00      1032.00     1.00
- London                 strict       6.0     48.00        79.00     1.00
- London                 strict       8.0     10.00         4.00     0.40
- London        strict BEST-FDR       0.0  72058.00     72079.00     1.00
- London          strict+allpos       0.0  12474.00     13056.00     1.00
- London          strict+allpos       2.0   1265.00      1865.00     1.00
- London          strict+allpos       4.0     84.00       201.00     1.00
- London          strict+allpos       6.0     12.00        15.00     1.00
- London          strict+allpos       8.0      0.00         2.00     1.00
- London strict+allpos BEST-FDR       0.0  12474.00     13056.00     1.05
- London    max score real/null       0.0     10.55        12.14      NaN
-  NY AM                 strict       0.0 113452.00    105402.00     0.93
-  NY AM                 strict       2.0  25195.00     21126.00     0.84
-  NY AM                 strict       4.0   3960.00      3964.00     1.00
-  NY AM                 strict       6.0    494.00       633.00     1.00
-  NY AM                 strict       8.0     63.00        94.00     1.00
-  NY AM        strict BEST-FDR       2.0  25195.00     21126.00     0.84
-  NY AM          strict+allpos       0.0  18330.00     16395.00     0.89
-  NY AM          strict+allpos       2.0   5593.00      3816.00     0.68
-  NY AM          strict+allpos       4.0   1087.00       814.00     0.75
-  NY AM          strict+allpos       6.0    138.00       123.00     0.89
-  NY AM          strict+allpos       8.0     12.00        18.00     1.00
-  NY AM strict+allpos BEST-FDR       3.0   2669.00      1751.00     0.66
+ London                 strict       0.0  85890.00     86831.00     1.00
+ London                 strict       2.0   7937.00     11178.00     1.00
+ London                 strict       4.0    632.00      1265.00     1.00
+ London                 strict       6.0     59.00        98.00     1.00
+ London                 strict       8.0     10.00         5.00     0.50
+ London        strict BEST-FDR       0.0  85890.00     86831.00     1.01
+ London          strict+allpos       0.0  14690.00     15515.00     1.00
+ London          strict+allpos       2.0   1611.00      2252.00     1.00
+ London          strict+allpos       4.0    110.00       243.00     1.00
+ London          strict+allpos       6.0     12.00        16.00     1.00
+ London          strict+allpos       8.0      0.00         3.00     1.00
+ London strict+allpos BEST-FDR       0.0  14690.00     15515.00     1.06
+ London    max score real/null       0.0     10.99        12.14      NaN
+  NY AM                 strict       0.0 125052.00    116916.00     0.93
+  NY AM                 strict       2.0  27918.00     22931.00     0.82
+  NY AM                 strict       4.0   4506.00      4208.00     0.93
+  NY AM                 strict       6.0    566.00       661.00     1.00
+  NY AM                 strict       8.0     69.00        98.00     1.00
+  NY AM        strict BEST-FDR       2.5  18393.00     15107.00     0.82
+  NY AM          strict+allpos       0.0  20509.00     18127.00     0.88
+  NY AM          strict+allpos       2.0   6345.00      4139.00     0.65
+  NY AM          strict+allpos       4.0   1241.00       869.00     0.70
+  NY AM          strict+allpos       6.0    154.00       128.00     0.83
+  NY AM          strict+allpos       8.0     13.00        18.00     1.00
+  NY AM strict+allpos BEST-FDR       3.0   3042.00      1883.00     0.62
   NY AM    max score real/null       0.0     16.53        19.36      NaN
-  NY PM                 strict       0.0  19061.00     24691.00     1.00
-  NY PM                 strict       2.0   4144.00      7173.00     1.00
-  NY PM                 strict       4.0    746.00      1221.00     1.00
-  NY PM                 strict       6.0    147.00       158.00     1.00
-  NY PM                 strict       8.0     57.00        22.00     0.38
-  NY PM        strict BEST-FDR       8.5     45.00        13.00     0.29
-  NY PM          strict+allpos       0.0   4746.00      4299.00     0.91
-  NY PM          strict+allpos       2.0   1317.00      1437.00     1.00
-  NY PM          strict+allpos       4.0    206.00       263.00     1.00
-  NY PM          strict+allpos       6.0     36.00        38.00     1.00
-  NY PM          strict+allpos       8.0      8.00         5.00     0.62
-  NY PM strict+allpos BEST-FDR       0.0   4746.00      4299.00     0.91
+  NY PM                 strict       0.0  21396.00     27400.00     1.00
+  NY PM                 strict       2.0   4736.00      7808.00     1.00
+  NY PM                 strict       4.0    835.00      1309.00     1.00
+  NY PM                 strict       6.0    173.00       171.00     0.99
+  NY PM                 strict       8.0     59.00        26.00     0.44
+  NY PM        strict BEST-FDR       8.5     45.00        14.00     0.31
+  NY PM          strict+allpos       0.0   5120.00      4787.00     0.93
+  NY PM          strict+allpos       2.0   1419.00      1559.00     1.00
+  NY PM          strict+allpos       4.0    223.00       279.00     1.00
+  NY PM          strict+allpos       6.0     45.00        41.00     0.90
+  NY PM          strict+allpos       8.0     10.00         6.00     0.59
+  NY PM strict+allpos BEST-FDR       6.5     31.00        19.00     0.61
   NY PM    max score real/null       0.0     18.23        17.12      NaN
 
-unique trade series among good survivors (twins removed) per session: {'Asia': 33489, 'NY PM': 11} vs good incl. twins {'Asia': 46613, 'NY PM': 45}
+unique trade series among good survivors (twins removed) per session: {'Asia': 38328, 'NY PM': 11} vs good incl. twins {'Asia': 53366, 'NY PM': 45}
 
 ## D. NEW survivors above the null-FDR threshold (see C) per session and catalogue family / role / form
 sname     Asia  NY PM  total
 role                        
-own      15347      1  15348
-slow1     8381      4   8385
-slow2     4962      6   4968
+own      15692      1  15693
+slow1    10156      7  10163
+slow2     7681      3   7684
 fast      4053      0   4053
 x_other    746      0    746
 
 sname            Asia  NY PM  total
 catfam                             
-momentum         8268      5   8273
-overlap          4541      1   4542
-tsfresh          2418      0   2418
-statistic        2367      3   2370
-volatility       2199      0   2199
-volume           2176      1   2177
-trend            2066      1   2067
-l2flow           1754      0   1754
-orderflow        1134      0   1134
-ehlers            958      0    958
-wavelet           793      0    793
+momentum         9551      5   9556
+overlap          5119      1   5120
+statistic        2808      3   2811
+tsfresh          2735      0   2735
+volume           2613      1   2614
+volatility       2553      0   2553
+trend            2434      1   2435
+l2flow           1814      0   1814
+orderflow        1226      0   1226
+ehlers           1110      0   1110
+wavelet           973      0    973
+price             810      0    810
 cross             746      0    746
-price             706      0    706
-demark            461      0    461
-statespace        446      0    446
-connors           351      0    351
-profile           311      0    311
-cycle             293      0    293
-l2state           279      0    279
-stat              246      0    246
-levels            209      0    209
-performance       204      0    204
-structure         132      0    132
-regime            120      0    120
-changepoint        95      0     95
-candle             90      0     90
+demark            531      0    531
+statespace        522      0    522
+connors           379      0    379
+profile           357      0    357
+cycle             352      0    352
+stat              294      0    294
+l2state           285      0    285
+levels            257      0    257
+performance       229      0    229
+structure         150      0    150
+regime            141      0    141
+changepoint       112      0    112
+candle             99      0     99
 registry_module    82      0     82
-math               44      0     44
+math               46      0     46
 
 sname     Asia  NY PM  total
 form                        
-brk_q     6495      1   6496
-strong_q  6110      6   6116
-req_q     5922      4   5926
-div       4776      0   4776
-rev_q     3421      0   3421
-hi_q      2367      0   2367
-lo_q      1786      0   1786
-cross     1389      0   1389
-turn       484      0    484
-rise       294      0    294
-fall       248      0    248
-trig       197      0    197
+brk_q     7622      1   7623
+req_q     6899      8   6907
+strong_q  6758      2   6760
+div       5598      0   5598
+rev_q     3869      0   3869
+hi_q      2682      0   2682
+lo_q      2022      0   2022
+cross     1563      0   1563
+turn       542      0    542
+rise       304      0    304
+fall       253      0    253
+trig       216      0    216
 
 
 ## D2. same by raw (strict, all tested) survivors minus null-rate expectation, by family (Asia)
                    real      null   excess
 catfam                                    
-momentum         122252  105814.0  16438.0
-overlap           69779   58877.0  10902.0
-volume            34020   30172.0   3848.0
-trend             27741   24032.0   3709.0
-statistic         35806   32566.0   3240.0
-ehlers            13967   12001.0   1966.0
-price             10270    8349.0   1921.0
-volatility        24792   22890.0   1902.0
-wavelet           13755   12790.0    965.0
-tsfresh           41822   40991.0    831.0
-cycle              6594    5807.0    787.0
-demark             8135    7550.0    585.0
-l2flow            22408   21835.0    573.0
-statespace         5679    5170.0    509.0
-orderflow         16462   15977.0    485.0
-connors            6147    5667.0    480.0
-performance        3057    2658.0    399.0
-levels             3902    3506.0    396.0
-profile            4030    3675.0    355.0
-structure          1907    1734.0    173.0
-math                792     725.0     67.0
-regime             2295    2231.0     64.0
+momentum         142761  124335.0  18426.0
+overlap           82530   70201.0  12329.0
+volume            41550   37149.0   4401.0
+trend             33682   29433.0   4249.0
+statistic         42454   39213.0   3241.0
+price             12280    9949.0   2331.0
+ehlers            16257   14073.0   2184.0
+volatility        29974   28238.0   1736.0
+wavelet           16702   15816.0    886.0
+cycle              7678    6794.0    884.0
+demark             9517    8915.0    602.0
+statespace         6616    6032.0    584.0
+l2flow            23301   22786.0    515.0
+levels             4672    4194.0    478.0
+performance        3642    3167.0    475.0
+profile            4863    4468.0    395.0
+connors            7029    6644.0    385.0
+structure          2262    2078.0    184.0
+orderflow         18889   18792.0     97.0
+math                913     847.0     66.0
+regime             2701    2648.0     53.0
 registry_module    1077    1026.0     51.0
-candle              856     856.0      0.0
-changepoint         942     970.0    -28.0
+stat               4202    4233.0    -31.0
+candle             1032    1065.0    -33.0
+changepoint        1069    1130.0    -61.0
 
 ## E. best 30 per session by min(netE, net L6M, net L3M) among the null-FDR survivors (n_L3M>=30)
 --- Asia
-sname      row             tag                                         name kind  inv       cellname    n3    n6    nE    nL    m3    m6    mB2    mL    mE  wrL  npass  twins  rows_same_col  param_nbrs
- Asia  rv_10_8     own__l2flow               own|L2_CAN_IMB23|w=30||req_q10  exi    1 e_t120_s120_T0  65.0 200.0 187.0 321.0 25.77 13.40   1.96 10.04 13.56 0.54     10      2              9           2
- Asia  rv_5_13     own__l2flow              own|L2_CAN_IMB23|w=120||req_q10  ent    1  e_t120_s60_T0  83.0 243.0 181.0 361.0 17.76 13.34  -4.30  9.06 16.07 0.42      9      2             15           2
- Asia  rv_25_5  own__orderflow            own|OF_VPIN_KYLE|n=50|kyle|hi_q10  ent    0 e_t120_s120_T0  43.0 111.0 107.0 163.0 19.18 15.58  -3.55 11.07 12.73 0.56     19      1              2          16
- Asia  rv_10_8     own__l2flow               own|L2_CAN_IMB23|w=30||rev_q10   ev    1 e_t120_s120_T0  65.0 199.0 190.0 320.0 25.21 12.69   1.96 10.34 16.77 0.54      7      1              8           2
- Asia  rv_5_13     own__l2flow              own|L2_CAN_IMB23|w=120||brk_q10   ev    0  e_t120_s60_T0  83.0 242.0 181.0 360.0 17.76 12.44  -4.30  8.38 15.35 0.41      8      1             14           4
- Asia rv_12_20    own__tsfresh              own|TSF_ABS_ENERGY|n=30||hi_q10  exi    0 e_t120_s120_T0  62.0 100.0 106.0 163.0 12.73 17.86  -8.67 10.49 12.07 0.55     22      1              1           1
- Asia  rv_10_8  own__orderflow           own|OF_INTENSITY|n=20|speed|hi_q10  ent    0  e_t60_s120_T0  54.0 108.0 138.0 176.0 13.90 19.93  -1.95 12.87 11.96 0.72     20      1              2           9
- Asia  rv_25_5     own__l2flow                own|L2_ADD_IMB1|w=30||rev_q10   ev    0 e_t120_s120_T0  33.0 142.0 156.0 239.0 26.50 11.82 -17.46  4.80 15.80 0.54      5      1              8           2
- Asia  rv_5_14     own__l2flow               own|L2_CAN_IMB23|w=30||rev_q10   ev    1 e_t120_s120_T0  71.0 224.0 210.0 356.0 18.90 15.86   3.13 11.00 11.75 0.54     10      1              8           3
- Asia  vol_500 slow1__momentum              slow1|PPO|f=20,s=50|ppo|brk_q10   ev    0 e_t120_s120_T0  58.0 114.0 155.0 206.0 14.74 11.69   3.42  8.27 16.06 0.53     19      1              2          13
- Asia time_m_7  fast__momentum          fast|MACD|f=8,s=21,g=5|macd|brk_q10   ev    0 e_t120_s120_T0  48.0 106.0 176.0 190.0 26.12 18.90  -0.03 10.19 11.55 0.58      9      2              2           8
- Asia rv_12_20    own__wavelet   own|WAVELET_DETAIL|w=db4,j=3|energy|lo_q30  exi    0 e_t120_s120_T0  56.0 115.0 126.0 170.0 11.93 11.50   1.30 10.36 13.41 0.58     27      1              2           7
- Asia rv_12_20 own__statespace own|KALMAN_TREND|qr=0.001|slope_z|strong_q30  exi    1 e_t120_s120_T0  58.0 120.0 118.0 182.0 14.68 14.16 -24.97  5.26 11.50 0.56     28      2              1           2
- Asia  rv_25_5     own__l2flow               own|L2_BIGD1|w=120||strong_q10  exi    1 e_t120_s120_T0  49.0 120.0 130.0 193.0 25.45 23.27 -12.53  9.64 11.48 0.53     16      2             10           2
- Asia  rv_25_5   slow2__volume               slow2|NVI_PVI|n=50|nvi|rev_q10   ev    1 e_t120_s120_T0  48.0 115.0 155.0 191.0 12.98 13.74  -0.84  9.93 11.24 0.53     10      1              2           4
- Asia  vol_350     own__l2flow                own|L2_OFI5|w=120||strong_q10  ent    0  e_t60_s120_T0  56.0 165.0 161.0 249.0 21.49 11.46  -5.32  6.66 11.02 0.66     12      3              3           1
- Asia time_m_7   fast__wavelet    fast|WAVELET_DETAIL|w=db4,j=3|det|brk_q10   ev    1 e_t120_s120_T0  90.0 197.0 428.0 349.0 24.12 23.00  -1.44 14.84 11.02 0.58      8      1              2          21
- Asia  rv_25_5     own__l2flow                  own|L2_BIGD1|w=120||rev_q10   ev    0 e_t120_s120_T0  52.0 123.0 143.0 200.0 21.33 17.67  -9.72  8.12 10.84 0.53     15      1             11           3
- Asia  rv_5_15     own__l2flow               own|L2_CAN_IMB23|w=30||brk_q10   ev    0  e_t120_s60_T0  88.0 284.0 238.0 463.0 11.12 10.77   1.18  7.47 11.91 0.42     13      1              7           3
- Asia  rv_5_15     own__l2flow              own|L2_CAN_IMB23|w=120||req_q10  ent    1  e_t120_s60_T0  84.0 239.0 174.0 356.0 18.15 10.70   0.45  7.97 11.05 0.40      5      2             15           2
- Asia  rv_5_14     own__l2flow               own|L2_CAN_IMB23|w=30||brk_q10   ev    0  e_t120_s60_T0  93.0 296.0 244.0 478.0 12.65 10.92  -1.59  6.15 10.63 0.41     11      1              7           3
- Asia tick_800  fast__momentum          fast|DMI|n=28|pdm_minus_mdm|rev_q10   ev    1  e_t120_s60_T0  67.0 133.0 201.0 233.0 14.25 12.22  21.25 11.01 10.61 0.45     19      1              3           8
- Asia  rv_25_5    own__tsfresh                 own|TSF_CID_CE|n=100||lo_q10  ent    0  e_t120_s60_T0  61.0 121.0 178.0 209.0 10.63 11.28  -6.53  5.96 10.55 0.43     21      1              4           8
- Asia  rv_5_15     own__l2flow               own|L2_CAN_IMB23|w=30||rev_q10   ev    1 e_t120_s120_T0  69.0 217.0 204.0 346.0 10.46 10.66   4.49  9.21 14.76 0.54     12      1              8           3
- Asia  rv_5_15     own__l2flow              own|L2_CAN_IMB23|w=120||brk_q10   ev    0  e_t120_s60_T0  84.0 239.0 173.0 355.0 18.15 10.70  -0.07  7.88 10.42 0.40      5      1             14           3
- Asia  vol_750   slow1__volume                      slow1|PVT|n=20||brk_q10   ev    0  e_t60_s120_T0  57.0 117.0 143.0 198.0 13.66 10.39   3.60  6.93 12.40 0.67     11      1              1           6
- Asia tick_800     own__l2flow              own|L2_ADD_IMB1|w=1||strong_q10  ent    1 e_t120_s120_T0  33.0 126.0 197.0 210.0 35.94 18.92   4.40 10.19 10.38 0.52     19      2              2           2
- Asia  rv_10_8    x_RTY__cross         x_RTY|X_COINT_RESID_Z|n=800||brk_q20   ev    0  e_t120_s60_T0  43.0 112.0 111.0 185.0 15.22 22.49 -16.55  8.04 10.35 0.45      3      1              1           4
- Asia rv_12_20     own__volume                own|NVI_PVI|n=255|nvi|req_q20  exi    0  e_t120_s30_T0  72.0 159.0 149.0 240.0 11.78 10.53   3.44  8.52 10.33 0.30     20      2              1           3
- Asia  vol_750   slow1__volume                      slow1|PVT|n=20||brk_q20   ev    0 e_t120_s120_T0 110.0 226.0 351.0 373.0 10.45 10.28 -16.15  4.57 10.49 0.55     17      1              5           6
+sname      row             tag                                       name kind  inv       cellname    n3    n6    nE    nL    m3    m6    mB2    mL    mE  wrL  npass  twins  rows_same_col  param_nbrs
+ Asia  rv_10_8     own__l2flow             own|L2_CAN_IMB23|w=30||req_q10  exi    1 e_t120_s120_T0  65.0 200.0 187.0 321.0 25.77 13.40   1.96 10.04 13.56 0.54     10      2              9           1
+ Asia  rv_5_13     own__l2flow         own|L2_CAN_IMB23|w=120||strong_q10  ent    0  e_t120_s60_T0  83.0 243.0 181.0 361.0 17.76 13.34  -4.30  9.06 16.07 0.42      9      2             15           2
+ Asia  rv_25_5  own__orderflow          own|OF_VPIN_KYLE|n=50|kyle|hi_q10  ent    0 e_t120_s120_T0  43.0 111.0 107.0 163.0 19.18 15.58  -3.55 11.07 12.73 0.56     19      1              2          16
+ Asia  rv_10_8     own__l2flow             own|L2_CAN_IMB23|w=30||rev_q10   ev    1 e_t120_s120_T0  65.0 199.0 190.0 320.0 25.21 12.69   1.96 10.34 16.77 0.54      7      1              8           2
+ Asia  rv_5_13     own__l2flow            own|L2_CAN_IMB23|w=120||brk_q10   ev    0  e_t120_s60_T0  83.0 242.0 181.0 360.0 17.76 12.44  -4.30  8.38 15.35 0.41      8      1             14           4
+ Asia rv_12_20    own__tsfresh            own|TSF_ABS_ENERGY|n=30||hi_q10  exi    0 e_t120_s120_T0  62.0 100.0 106.0 163.0 12.73 17.86  -8.67 10.49 12.07 0.55     22      1              1           1
+ Asia  rv_10_8  own__orderflow         own|OF_INTENSITY|n=20|speed|hi_q10  ent    0  e_t60_s120_T0  54.0 108.0 138.0 176.0 13.90 19.93  -1.95 12.87 11.96 0.72     20      1              2           9
+ Asia  rv_25_5     own__l2flow              own|L2_ADD_IMB1|w=30||rev_q10   ev    0 e_t120_s120_T0  33.0 142.0 156.0 239.0 26.50 11.82 -17.46  4.80 15.80 0.54      5      1              8           2
+ Asia  rv_5_14     own__l2flow             own|L2_CAN_IMB23|w=30||rev_q10   ev    1 e_t120_s120_T0  71.0 224.0 210.0 356.0 18.90 15.86   3.13 11.00 11.75 0.54     10      1              8           3
+ Asia  vol_500 slow1__momentum            slow1|PPO|f=20,s=50|ppo|brk_q10   ev    0 e_t120_s120_T0  58.0 114.0 155.0 206.0 14.74 11.69   3.42  8.27 16.06 0.53     19      1              4          16
+ Asia time_m_7  fast__momentum        fast|MACD|f=8,s=21,g=5|macd|brk_q10   ev    0 e_t120_s120_T0  48.0 106.0 176.0 190.0 26.12 18.90  -0.03 10.19 11.55 0.58      9      2              2           8
+ Asia rv_12_20    own__wavelet own|WAVELET_DETAIL|w=db4,j=3|energy|lo_q30  exi    0 e_t120_s120_T0  56.0 115.0 126.0 170.0 11.93 11.50   1.30 10.36 13.41 0.58     27      1              2           7
+ Asia rv_12_20 own__statespace  own|KALMAN_TREND|qr=0.001|slope_z|req_q30  exi    0 e_t120_s120_T0  58.0 120.0 118.0 182.0 14.68 14.16 -24.97  5.26 11.50 0.56     28      2              2           3
+ Asia  rv_25_5     own__l2flow                own|L2_BIGD1|w=120||req_q10  exi    0 e_t120_s120_T0  49.0 120.0 130.0 193.0 25.45 23.27 -12.53  9.64 11.48 0.53     16      2             10           1
+ Asia  rv_25_5   slow2__volume             slow2|NVI_PVI|n=50|nvi|rev_q10   ev    1 e_t120_s120_T0  48.0 115.0 155.0 191.0 12.98 13.74  -0.84  9.93 11.24 0.53     10      1              3           4
+ Asia  vol_350     own__l2flow                 own|L2_OFI5|w=120||req_q10  ent    1  e_t60_s120_T0  56.0 165.0 161.0 249.0 21.49 11.46  -5.32  6.66 11.02 0.66     12      3              3           1
+ Asia time_m_7   fast__wavelet  fast|WAVELET_DETAIL|w=db4,j=3|det|brk_q10   ev    1 e_t120_s120_T0  90.0 197.0 428.0 349.0 24.12 23.00  -1.44 14.84 11.02 0.58      8      1              2          20
+ Asia  rv_25_5     own__l2flow                own|L2_BIGD1|w=120||rev_q10   ev    0 e_t120_s120_T0  52.0 123.0 143.0 200.0 21.33 17.67  -9.72  8.12 10.84 0.53     15      1             11           3
+ Asia  rv_5_15     own__l2flow             own|L2_CAN_IMB23|w=30||brk_q10   ev    0  e_t120_s60_T0  88.0 284.0 238.0 463.0 11.12 10.77   1.18  7.47 11.91 0.42     13      1              7           3
+ Asia  rv_5_15     own__l2flow            own|L2_CAN_IMB23|w=120||req_q10  ent    1  e_t120_s60_T0  84.0 239.0 174.0 356.0 18.15 10.70   0.45  7.97 11.05 0.40      5      2             15           2
+ Asia  rv_5_14     own__l2flow             own|L2_CAN_IMB23|w=30||brk_q10   ev    0  e_t120_s60_T0  93.0 296.0 244.0 478.0 12.65 10.92  -1.59  6.15 10.63 0.41     11      1              7           3
+ Asia tick_800  fast__momentum        fast|DMI|n=28|pdm_minus_mdm|rev_q10   ev    1  e_t120_s60_T0  67.0 133.0 201.0 233.0 14.25 12.22  21.25 11.01 10.61 0.45     19      1              3           8
+ Asia  rv_25_5    own__tsfresh               own|TSF_CID_CE|n=100||lo_q10  ent    0  e_t120_s60_T0  61.0 121.0 178.0 209.0 10.63 11.28  -6.53  5.96 10.55 0.43     21      1              4           8
+ Asia  rv_5_15     own__l2flow             own|L2_CAN_IMB23|w=30||rev_q10   ev    1 e_t120_s120_T0  69.0 217.0 204.0 346.0 10.46 10.66   4.49  9.21 14.76 0.54     12      1              8           3
+ Asia  rv_5_15     own__l2flow            own|L2_CAN_IMB23|w=120||brk_q10   ev    0  e_t120_s60_T0  84.0 239.0 173.0 355.0 18.15 10.70  -0.07  7.88 10.42 0.40      5      1             14           3
+ Asia  vol_750   slow1__volume                    slow1|PVT|n=20||brk_q10   ev    0  e_t60_s120_T0  57.0 117.0 143.0 198.0 13.66 10.39   3.60  6.93 12.40 0.67     11      1              1           6
+ Asia tick_800     own__l2flow            own|L2_ADD_IMB1|w=1||strong_q10  ent    1 e_t120_s120_T0  33.0 126.0 197.0 210.0 35.94 18.92   4.40 10.19 10.38 0.52     19      2              2           3
+ Asia  rv_10_8    x_RTY__cross       x_RTY|X_COINT_RESID_Z|n=800||brk_q20   ev    0  e_t120_s60_T0  43.0 112.0 111.0 185.0 15.22 22.49 -16.55  8.04 10.35 0.45      3      1              1           5
+ Asia rv_12_20     own__volume           own|NVI_PVI|n=255|nvi|strong_q20  exi    1  e_t120_s30_T0  72.0 159.0 149.0 240.0 11.78 10.53   3.44  8.52 10.33 0.30     20      2              1           2
+ Asia  vol_750   slow1__volume                    slow1|PVT|n=20||brk_q20   ev    0 e_t120_s120_T0 110.0 226.0 351.0 373.0 10.45 10.28 -16.15  4.57 10.49 0.55     17      1              8           6
 --- London
 Empty DataFrame
 Columns: [sname, row, tag, name, kind, inv, cellname, n3, n6, nE, nL, m3, m6, mB2, mL, mE, wrL, npass, twins, rows_same_col, param_nbrs]
@@ -278,15 +279,15 @@ Index: []
 sname          row              tag                                          name kind  inv       cellname   n3    n6    nE    nL    m3    m6    mB2    mL    mE  wrL  npass  twins  rows_same_col  param_nbrs
 NY PM    time_m_30     slow2__trend slow2|ICHIMOKU|a=9,b=26,c=52|cloud|strong_q20  ent    0 e_t120_s120_T0 53.0 101.0 347.0 197.0 29.92 22.63  -6.31 13.57 10.91 0.55     20      4              4           1
 NY PM anch_PDN_B25      own__volume       own|ADL_CUMDELTA_VOL|n=20|dlt_z|brk_q30   ev    1  e_t60_s120_T0 52.0 103.0 315.0 218.0 26.83 12.14 -12.20  3.86 10.53 0.63      9      1              1           1
-NY PM    time_m_30   slow2__overlap      slow2|MAMA|fl=0.5,sl=0.05|spread|req_q20  ent    1 e_t120_s120_T0 53.0 102.0 313.0 190.0 37.14 25.43 -14.00 14.38  9.56 0.59     22      4              6           1
+NY PM    time_m_30   slow1__overlap   slow1|MAMA|fl=0.5,sl=0.05|spread|strong_q20  ent    0 e_t120_s120_T0 53.0 102.0 313.0 190.0 37.14 25.43 -14.00 14.38  9.56 0.59     22      4              6           1
 NY PM    time_m_30 slow1__statistic              slow1|LINREG|n=100|slope|req_q20  ent    1 e_t120_s120_T0 57.0 103.0 283.0 184.0 25.99 19.90 -11.29 11.63  9.19 0.60     15      4              4           1
-NY PM    time_m_30 slow2__statistic             slow2|MINMAX|n=100|pos|strong_q30  ent    0 e_t120_s120_T0 52.0 102.0 441.0 210.0 30.13 23.09   0.12 14.06  9.06 0.55     23      4              3           1
-NY PM    time_m_30  slow1__momentum               slow1|PPO|f=20,s=50|apo|req_q20  ent    1 e_t120_s120_T0 54.0 101.0 310.0 188.0 37.87 24.04  -3.35 13.77  8.98 0.57     25      8              7           1
-NY PM    time_m_30 slow2__statistic        slow2|MINMAX|n=100|since_lo|strong_q30  ent    1 e_t120_s120_T0 57.0 106.0 369.0 206.0 29.61 19.11  -7.04  6.06  8.98 0.54     20      4              4           1
-NY PM    time_m_30  slow2__momentum                  slow2|KST|s=1|kst|strong_q30  ent    0 e_t120_s120_T0 63.0 116.0 384.0 221.0 23.99 18.46   4.66 11.42  8.89 0.54     14      4              2           1
-NY PM    time_m_30  slow1__momentum                   slow1|TRIX|n=15||strong_q30  ent    0 e_t120_s120_T0 63.0 116.0 379.0 222.0 18.44 19.37  -5.33  8.52  8.87 0.54     15      4              3           1
-NY PM    time_m_30  slow1__momentum            slow1|PPO|f=20,s=50|ppo|strong_q30  ent    0 e_t120_s120_T0 59.0 109.0 380.0 211.0 29.98 20.26  -4.70 11.27  8.87 0.55     20      4              3           1
-NY PM    time_m_30  slow2__momentum        slow2|MACD|f=24,s=52,g=18|macd|req_q20  ent    1 e_t120_s120_T0 55.0 107.0 302.0 196.0 31.95 19.00 -11.92  9.89  8.58 0.57     24      4              5           1
+NY PM    time_m_30 slow1__statistic                slow1|MINMAX|n=100|pos|req_q30  ent    1 e_t120_s120_T0 52.0 102.0 441.0 210.0 30.13 23.09   0.12 14.06  9.06 0.55     23      4              3           1
+NY PM    time_m_30  slow2__momentum               slow2|PPO|f=20,s=50|apo|req_q20  ent    1 e_t120_s120_T0 54.0 101.0 310.0 188.0 37.87 24.04  -3.35 13.77  8.98 0.57     25      8              5           2
+NY PM    time_m_30 slow1__statistic           slow1|MINMAX|n=100|since_lo|req_q30  ent    0 e_t120_s120_T0 57.0 106.0 369.0 206.0 29.61 19.11  -7.04  6.06  8.98 0.54     20      4              3           1
+NY PM    time_m_30  slow1__momentum                     slow1|KST|s=1|kst|req_q30  ent    1 e_t120_s120_T0 63.0 116.0 384.0 221.0 23.99 18.46   4.66 11.42  8.89 0.54     14      4              3           1
+NY PM    time_m_30  slow2__momentum                      slow2|TRIX|n=15||req_q30  ent    1 e_t120_s120_T0 63.0 116.0 379.0 222.0 18.44 19.37  -5.33  8.52  8.87 0.54     15      4              2           1
+NY PM    time_m_30  slow1__momentum               slow1|PPO|f=20,s=50|ppo|req_q30  ent    1 e_t120_s120_T0 59.0 109.0 380.0 211.0 29.98 20.26  -4.70 11.27  8.87 0.55     20      4              3           2
+NY PM    time_m_30  slow1__momentum        slow1|MACD|f=24,s=52,g=18|macd|req_q20  ent    1 e_t120_s120_T0 55.0 107.0 302.0 196.0 31.95 19.00 -11.92  9.89  8.58 0.57     24      4             10           1
 
 ```
 

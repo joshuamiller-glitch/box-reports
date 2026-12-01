@@ -573,3 +573,49 @@ APPENDIX thin >= 0.5 trade/session,81,dol_500,LAD_levels_vwap_break_98160_both_W
 APPENDIX thin >= 0.5 trade/session,82,time_m_4,LAD_structure_breakout_brk_native_64482_both_WITH,G&1|own|TSF_COUNT_ABOVE_MEAN|n=30||req_q20,e_t120_s120_T0_cd5,14,157,28354,12568,2.26,50838,34736,15064,45767,-1591,6743,0
 APPENDIX thin >= 0.5 trade/session,83,time_m_3,LAD_levels_opens_break_native_25839_both_INV,B_macd&B_hma_turn+vwap,c_t12_s40_cd1,17,152,6860,3048,2.25,4728,4341,-7225,-8698,-1546,-6905,0
 ```
+
+## BASKETS of both-sided balanced pass-60 cells (tape, 1 lot per cell, fee in; one cell per bar row, top N by P0 R/DD at >= 1/session; computed separately on server C and server D cells as two replicates; EX-OOS 2026-12-01)
+
+RANDOM-BASKET CONTROL: 300 draws of N random BOTH-mode cells (one per bar row) from the same population that meet the >= 1/session floor in P0..P2 and have net > 0 in P0 (selection on P0 only, no hold-up test), equal lots; p10 / p50 / p90 of the draws shown. Shifted-null basket: NOT run (null has no per-trade lists; asked EX-HF). 'earlier' = 2023-04..2025-09 (P3, P4 and older; P2 overlaps it by 4 months), 'later' = 2025-10..2026-11-13.
+
+Replicate server C:
+
+| basket | N | L3M net / maxDD | L6M net / maxDD | later net / maxDD | earlier net / maxDD | earlier worst week |
+|---|---|---|---|---|---|---|
+| real_equal | 5 | 60,782 / 12,881 | 146,267 / 15,516 | 310,307 / 28,439 | 180,337 / 28,054 | -16,939 |
+| real_invDD | 5 | 49,027 / 12,278 | 122,945 / 12,278 | 255,014 / 20,253 | 147,781 / 28,265 | -15,029 |
+| random_p10 | 5 | 15,069 / 5,608 | 41,441 / 9,282 | 32,465 / 17,650 | -85,347 / 29,948 | -17,068 |
+| random_p50 | 5 | 34,688 / 10,689 | 67,215 / 15,185 | 71,299 / 31,220 | -38,616 / 58,005 | -10,836 |
+| random_p90 | 5 | 53,634 / 17,992 | 113,821 / 25,403 | 137,822 / 52,801 | 23,767 / 95,037 | -7,037 |
+| real_equal | 10 | 101,991 / 35,286 | 299,076 / 38,097 | 617,872 / 66,103 | 409,908 / 46,276 | -27,225 |
+| real_invDD | 10 | 92,144 / 25,999 | 255,865 / 25,999 | 529,158 / 38,937 | 325,599 / 42,667 | -23,903 |
+| random_p10 | 10 | 49,860 / 8,283 | 102,042 / 12,630 | 77,510 / 28,777 | -142,399 / 59,633 | -26,444 |
+| random_p50 | 10 | 73,841 / 14,311 | 144,362 / 19,581 | 147,987 / 50,589 | -63,880 / 97,253 | -17,528 |
+| random_p90 | 10 | 100,975 / 25,341 | 210,257 / 29,293 | 242,016 / 87,777 | 18,502 / 150,140 | -11,700 |
+| real_equal | 20 | 202,972 / 50,153 | 478,386 / 71,627 | 1,031,719 / 73,078 | 567,391 / 95,543 | -62,835 |
+| real_invDD | 20 | 160,388 / 28,559 | 376,478 / 37,638 | 843,305 / 40,184 | 387,356 / 71,891 | -47,753 |
+| random_p10 | 20 | 102,098 / 11,341 | 216,456 / 18,211 | 188,149 / 47,406 | -258,205 / 118,689 | -44,384 |
+| random_p50 | 20 | 137,317 / 21,104 | 286,999 / 29,529 | 292,187 / 81,034 | -128,600 / 179,453 | -30,240 |
+| random_p90 | 20 | 178,711 / 34,558 | 370,668 / 45,165 | 410,211 / 121,398 | -25,063 / 266,223 | -20,884 |
+
+Replicate server D:
+
+| basket | N | L3M net / maxDD | L6M net / maxDD | later net / maxDD | earlier net / maxDD | earlier worst week |
+|---|---|---|---|---|---|---|
+| real_equal | 5 | 45,210 / 11,390 | 123,569 / 18,364 | 247,489 / 37,228 | 138,434 / 36,486 | -13,651 |
+| real_invDD | 5 | 33,242 / 6,644 | 86,483 / 10,006 | 181,654 / 20,684 | 70,786 / 50,167 | -11,841 |
+| random_p10 | 5 | 6,585 / 6,544 | 29,737 / 8,856 | 3,487 / 18,246 | -101,657 / 28,348 | -15,608 |
+| random_p50 | 5 | 25,997 / 11,224 | 59,797 / 15,294 | 58,074 / 33,152 | -35,539 / 52,201 | -9,939 |
+| random_p90 | 5 | 50,390 / 20,124 | 99,431 / 25,768 | 124,031 / 59,305 | 28,865 / 108,867 | -6,808 |
+| real_equal | 10 | 88,208 / 19,031 | 215,092 / 21,881 | 480,479 / 33,396 | 240,313 / 43,503 | -25,568 |
+| real_invDD | 10 | 67,640 / 16,263 | 168,577 / 16,263 | 389,224 / 22,189 | 154,980 / 55,971 | -19,985 |
+| random_p10 | 10 | 26,281 / 9,953 | 87,047 / 13,629 | 57,539 / 30,352 | -164,483 / 52,121 | -24,273 |
+| random_p50 | 10 | 52,932 / 14,738 | 126,444 / 20,384 | 124,988 / 56,588 | -75,235 / 96,683 | -15,535 |
+| random_p90 | 10 | 83,663 / 23,367 | 173,610 / 31,021 | 194,005 / 91,777 | 10,148 / 176,658 | -11,079 |
+| real_equal | 20 | 212,090 / 50,980 | 406,657 / 50,980 | 911,825 / 99,629 | 529,970 / 114,681 | -59,907 |
+| real_invDD | 20 | 155,062 / 34,329 | 327,057 / 36,586 | 756,857 / 62,297 | 353,776 / 114,000 | -42,856 |
+| random_p10 | 20 | 66,684 / 13,535 | 194,283 / 18,700 | 142,816 / 62,738 | -262,371 / 113,347 | -36,682 |
+| random_p50 | 20 | 111,626 / 21,687 | 249,774 / 29,146 | 246,277 / 96,903 | -157,022 / 176,238 | -25,306 |
+| random_p90 | 20 | 154,063 / 34,462 | 326,136 / 42,072 | 346,749 / 141,819 | -43,856 / 271,116 | -19,165 |
+
+Reading: the real baskets beat the random P0-positive both-mode baskets by a wide margin in every window, including the EARLIER half (2023-04..2025-09), which is mostly outside the selection (only the 4 overlapping months of P2): N=5 earlier net +$180k (C) / +$138k (D) vs random median -$39k / -$36k (p90 +$24k / +$29k), N=10 +$410k / +$240k vs -$64k / -$75k, N=20 +$567k / +$530k vs -$129k / -$157k; earlier max DD $28-115k for the real baskets vs $58-180k random median. Inverse-DD lots cut the DD by about a third at about 20% less net. So, unlike the long-only list, the both-sided passers carry information that survives into the pre-selection history: the random P0-positive both-mode cells LOSE in that history, the passers earn. Caveat: N is 5-20 out of thousands of passers (many are neighbours of the same triggers); the P3 / P4 reads of the single cells are on the page; exact engine for the top 30 queued with EX-HF.
