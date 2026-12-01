@@ -67247,3 +67247,4 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 - 10:17Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
 - 10:20Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
 10:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 10:24Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
