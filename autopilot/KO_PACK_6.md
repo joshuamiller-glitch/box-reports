@@ -478,3 +478,30 @@ bar | close ts ET | sess_id | sma30 | sd30(pop) | up=mid+1.5sd | lo=mid-1.5sd | 
 319279 | 2026-11-13 00:56:00 | 202611130 | 28349.05 | 26.874 | 28389.36 | 28308.74 | 0 | 1 | 0 | 3 | -1 | 28341.84 | -1 | 28265.00 | 0.18 | 27.52 | 13.38 | 35.57 | -1 | L0S1 | L0S1
 ```
 
+
+
+## SPEC 1732Z (RDO2; EX-PACKS, order DIRECTIVE_20261201_1732Z): the checklist for coding, test-vector dates 2026-11-10 and 2026-11-13
+Checklist cross-reference (where each item is in this page): bar row builder = 'Bar row' and the code-level Item on the row builder (times in this page are ET; time-bar boundaries / brick / box rules and the scale rule are stated there); trigger = code-level trigger Items (every parameter, formula, closed-bar reads, warm-up, seeds); filters = code-level filter section ('Filters, seeds and session behaviour as coded'); entry + bracket = the block right below; test vectors = the 'Extended 60-bar vector' (>= 40 consecutive bars with O/H/L/C-level inputs and every indicator value, ending on trading date 2026-11-13) and the two signal tables below (EVERY eligible signal of trading dates 2026-11-10 and 2026-11-13 with each filter PASS/BLOCK and the number behind it). Dates 2026-11-06 and 2026-11-10 (inside the relay's NT8 tick files); tm240 time row (UTC epoch grid, closes at the nominal end or the first print of the next bucket).
+
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261106, 20261110] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `tm240`, known at its `t_close` (known_ts). Eligible = Asia (sess_id % 10 == 0, 18:00-02:00 ET) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is traded as emitted (WITH): +1 buy, -1 sell.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, Asia x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t120_s30_T0_cd5`: target 120 pt, stop 30 pt FIXED points from the entry fill, time exit 0; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (02:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261106: 3 eligible Asia signals listed (the date has 10 base signals in all sessions; the other 7 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_psar (value) | B_adx_di (value) | ALL | TAKEN
+2026-11-05 18:20:00 | 317455 | E | -1 | -1 | PASS state-1 | PASS state-1 | PASS | TAKEN
+2026-11-05 19:12:00 | 317468 | E | +1 | +1 | PASS state+1 | PASS state+1 | PASS | TAKEN
+2026-11-05 21:12:00 | 317498 | E | +1 | +1 | PASS state+1 | PASS state+1 | PASS | TAKEN
+```
+##### trading date 20261110: 5 eligible Asia signals listed (the date has 14 base signals in all sessions; the other 9 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_psar (value) | B_adx_di (value) | ALL | TAKEN
+2026-11-09 19:52:00 | 318168 | E | -1 | -1 | PASS state-1 | PASS state-1 | PASS | TAKEN
+2026-11-09 20:16:00 | 318174 | E | -1 | -1 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 22:36:00 | 318209 | E | -1 | -1 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-10 00:24:00 | 318236 | E | +1 | +1 | PASS state+1 | PASS state+1 | PASS | TAKEN
+2026-11-10 00:44:00 | 318241 | E | +1 | +1 | PASS state+1 | PASS state+1 | PASS | -
+```
+

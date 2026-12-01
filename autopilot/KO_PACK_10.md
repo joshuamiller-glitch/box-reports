@@ -690,3 +690,117 @@ time ET (bar close) | bar | E | module side | trade side | vwap side (value) | e
 ## EX-PACKS 18:02Z 1810Z: SESSION-BOUNDARY RULE for any run-merged builder (applies to this page's bar row when built on the D8 run-merged print rule)
 - The last merged run before the 17:00 ET break is only KNOWN when the next different print arrives (the 18:00 ET reopen), but it belongs to the session of its FIRST record (session 5, close). It must NOT become the first print of the Asia session: the first print of the Asia session (18:00 ET) is the first record at/after 18:00 ET, and that print anchors the brick grid / first bar of Asia. Otherwise the anchor moves by the price difference between the last pre-break run and the reopen print.
 - Check of ours: (1) D8_PRINT_RULE.md rule 2 says a run never crosses a session boundary (02:00, 08:30, 09:30, 12:00, 16:00, 18:00 ET) and carries the timestamp of its first record, which is the rule above; (2) the stored D8 `_CANC` row wrenko_10 in 2026-10: the open of the first Asia brick equals the first Asia print in 21 of 22 sessions, identical to the T-record row (the 22nd, 2026-10-01 session, is the same in both rows, so it is a roll-day artefact and not the boundary rule); (3) my local run-merged rebuilds (EX-PACKS, KO_SCALE_AND_PRINT_COUNT.md section E) key a run by (session, contract, price, side) so a run can never join the next session's first print. What differs from the relay's live case: the D8 builder stamps the LAST run of a session with its own last record time (it has no later print in the session), while a live builder only learns it at the reopen; this changes the known time of the last bar of session 5 only, never an Asia bar.
+
+
+## SPEC 1732Z (RDO6-second-date; EX-PACKS, order DIRECTIVE_20261201_1732Z): the checklist for coding, test-vector dates 2026-11-10 and 2026-11-13
+Checklist cross-reference (where each item is in this page): bar row builder = 'Bar row' and the code-level Item on the row builder (times in this page are ET; time-bar boundaries / brick / box rules and the scale rule are stated there); trigger = code-level trigger Items (every parameter, formula, closed-bar reads, warm-up, seeds); filters = code-level filter section ('Filters, seeds and session behaviour as coded'); entry + bracket = the block right below; test vectors = the 'Extended 60-bar vector' (>= 40 consecutive bars with O/H/L/C-level inputs and every indicator value, ending on trading date 2026-11-13) and the two signal tables below (EVERY eligible signal of trading dates 2026-11-10 and 2026-11-13 with each filter PASS/BLOCK and the number behind it). Dates 2026-11-06 and 2026-11-10; wrenko rows rebuilt locally with the corrected scale (reproduce pack bars 60/60).
+
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261106, 20261110] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `wrenko_10`, known at its `t_close` (known_ts). Eligible = Asia (sess_id % 10 == 0, 18:00-02:00 ET) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is traded as emitted (WITH): +1 buy, -1 sell.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, Asia x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t60_s60_T0_cd5`: target 60 pt, stop 60 pt FIXED points from the entry fill, time exit 0; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (02:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261106: 56 eligible Asia signals listed (the date has 314 base signals in all sessions; the other 258 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema200 (value) | bar delta (value) | B_supertrend (value) | ALL | TAKEN
+2026-11-05 18:32:20 | 105578 | E | -1 | -1 | BLOCK c26596.75<vw26539.17 | BLOCK c26596.75 ema200 26546.96 | PASS dlt-4 | BLOCK state+1 | BLOCK | -
+2026-11-05 18:33:17 | 105590 | E | -1 | -1 | BLOCK c26596.75<vw26540.17 | BLOCK c26596.75 ema200 26552.22 | PASS dlt-15 | BLOCK state+1 | BLOCK | -
+2026-11-05 18:38:19 | 105628 | E | +1 | +1 | BLOCK c26488.00>vw26539.19 | BLOCK c26488.00 ema200 26543.47 | PASS dlt10 | BLOCK state-1 | BLOCK | -
+2026-11-05 18:39:25 | 105636 | E | +1 | +1 | BLOCK c26488.00>vw26538.34 | BLOCK c26488.00 ema200 26538.78 | PASS dlt7 | BLOCK state-1 | BLOCK | -
+2026-11-05 18:45:09 | 105670 | E | -1 | -1 | BLOCK c26596.75<vw26539.11 | BLOCK c26596.75 ema200 26544.78 | BLOCK dlt1 | BLOCK state+1 | BLOCK | -
+2026-11-05 18:45:40 | 105673 | E | -1 | -1 | BLOCK c26589.50<vw26539.52 | BLOCK c26589.50 ema200 26546.39 | PASS dlt-24 | BLOCK state+1 | BLOCK | -
+2026-11-05 18:58:10 | 105752 | E | -1 | -1 | BLOCK c26596.75<vw26543.37 | BLOCK c26596.75 ema200 26557.01 | PASS dlt-10 | BLOCK state+1 | BLOCK | -
+2026-11-05 18:59:25 | 105759 | E | +1 | +1 | PASS c26625.75>vw26544.40 | PASS c26625.75 ema200 26560.20 | PASS dlt8 | PASS state+1 | PASS | TAKEN
+2026-11-05 19:02:19 | 105788 | E | -1 | -1 | BLOCK c26669.25<vw26551.97 | BLOCK c26669.25 ema200 26583.23 | BLOCK dlt19 | BLOCK state+1 | BLOCK | -
+2026-11-05 19:02:45 | 105792 | E | +1 | +1 | PASS c26705.50>vw26553.28 | PASS c26705.50 ema200 26587.60 | PASS dlt31 | PASS state+1 | PASS | TAKEN
+2026-11-05 19:03:34 | 105797 | E | +1 | +1 | PASS c26712.75>vw26555.32 | PASS c26712.75 ema200 26593.14 | PASS dlt2 | PASS state+1 | PASS | -
+2026-11-05 19:05:10 | 105813 | E | -1 | -1 | BLOCK c26705.50<vw26561.96 | BLOCK c26705.50 ema200 26612.96 | PASS dlt-19 | BLOCK state+1 | BLOCK | -
+2026-11-05 19:05:41 | 105816 | E | -1 | -1 | BLOCK c26698.25<vw26563.12 | BLOCK c26698.25 ema200 26615.77 | PASS dlt-9 | PASS state-1 | BLOCK | -
+2026-11-05 19:06:35 | 105822 | E | +1 | +1 | PASS c26734.50>vw26565.19 | PASS c26734.50 ema200 26621.57 | BLOCK dlt-1 | BLOCK state-1 | BLOCK | -
+2026-11-05 19:13:45 | 105854 | E | -1 | -1 | BLOCK c26770.75<vw26589.33 | BLOCK c26770.75 ema200 26665.67 | PASS dlt-35 | PASS state-1 | BLOCK | -
+2026-11-05 19:15:37 | 105873 | E | +1 | +1 | PASS c26814.25>vw26595.26 | PASS c26814.25 ema200 26683.80 | PASS dlt4 | PASS state+1 | PASS | TAKEN
+2026-11-05 19:18:40 | 105902 | E | -1 | -1 | BLOCK c26828.75<vw26610.85 | BLOCK c26828.75 ema200 26726.15 | PASS dlt-11 | PASS state-1 | BLOCK | -
+2026-11-05 19:25:20 | 105933 | E | -1 | -1 | BLOCK c26850.50<vw26624.01 | BLOCK c26850.50 ema200 26755.98 | PASS dlt-5 | BLOCK state+1 | BLOCK | -
+2026-11-05 19:27:16 | 105940 | E | +1 | +1 | PASS c26894.00>vw26627.71 | PASS c26894.00 ema200 26763.79 | PASS dlt40 | PASS state+1 | PASS | TAKEN
+2026-11-05 19:27:45 | 105943 | E | +1 | +1 | PASS c26901.25>vw26629.57 | PASS c26901.25 ema200 26767.57 | PASS dlt60 | PASS state+1 | PASS | -
+2026-11-05 19:32:30 | 105969 | E | +1 | +1 | PASS c26930.25>vw26643.04 | PASS c26930.25 ema200 26794.67 | PASS dlt24 | PASS state+1 | PASS | -
+2026-11-05 19:34:42 | 105983 | E | +1 | +1 | PASS c26944.75>vw26649.53 | PASS c26944.75 ema200 26810.58 | PASS dlt35 | PASS state+1 | PASS | -
+2026-11-05 19:36:22 | 105988 | E | -1 | -1 | BLOCK c26930.25<vw26654.25 | BLOCK c26930.25 ema200 26817.12 | PASS dlt-18 | BLOCK state+1 | BLOCK | -
+2026-11-05 19:37:18 | 105993 | E | +1 | +1 | PASS c26959.25>vw26656.45 | PASS c26959.25 ema200 26823.28 | PASS dlt18 | PASS state+1 | PASS | TAKEN
+2026-11-05 19:38:02 | 105996 | E | +1 | +1 | PASS c26966.50>vw26658.04 | PASS c26966.50 ema200 26827.23 | PASS dlt19 | PASS state+1 | PASS | -
+2026-11-05 19:38:36 | 106000 | E | -1 | -1 | BLOCK c26944.75<vw26660.26 | BLOCK c26944.75 ema200 26832.33 | PASS dlt-15 | BLOCK state+1 | BLOCK | -
+2026-11-05 19:39:13 | 106003 | E | +1 | +1 | PASS c26973.75>vw26661.67 | PASS c26973.75 ema200 26836.30 | BLOCK dlt-4 | PASS state+1 | BLOCK | -
+2026-11-05 19:51:05 | 106051 | E | +1 | +1 | PASS c26872.25>vw26687.08 | PASS c26872.25 ema200 26867.80 | PASS dlt6 | BLOCK state-1 | BLOCK | -
+2026-11-05 19:58:00 | 106073 | E | -1 | -1 | BLOCK c26850.50<vw26695.64 | PASS c26850.50 ema200 26872.22 | PASS dlt-71 | PASS state-1 | BLOCK | -
+2026-11-05 19:59:51 | 106078 | E | +1 | +1 | PASS c26879.50>vw26696.75 | PASS c26879.50 ema200 26871.94 | PASS dlt19 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:01:12 | 106083 | E | +1 | +1 | PASS c26886.75>vw26698.17 | PASS c26886.75 ema200 26872.24 | PASS dlt14 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:01:39 | 106087 | E | +1 | +1 | PASS c26886.75>vw26698.85 | PASS c26886.75 ema200 26872.39 | PASS dlt8 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:02:16 | 106092 | E | +1 | +1 | PASS c26879.50>vw26699.50 | PASS c26879.50 ema200 26872.24 | PASS dlt3 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:02:35 | 106095 | E | +1 | +1 | PASS c26886.75>vw26699.72 | PASS c26886.75 ema200 26872.39 | PASS dlt10 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:03:33 | 106099 | E | +1 | +1 | PASS c26886.75>vw26700.79 | PASS c26886.75 ema200 26872.53 | PASS dlt56 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:04:21 | 106103 | E | -1 | -1 | BLOCK c26850.50<vw26701.42 | PASS c26850.50 ema200 26872.09 | PASS dlt-13 | PASS state-1 | BLOCK | -
+2026-11-05 20:05:31 | 106117 | E | +1 | +1 | PASS c26886.75>vw26703.39 | PASS c26886.75 ema200 26869.35 | PASS dlt36 | PASS state+1 | PASS | TAKEN
+2026-11-05 20:10:53 | 106175 | E | +1 | +1 | PASS c26901.25>vw26716.27 | PASS c26901.25 ema200 26896.82 | PASS dlt18 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:12:20 | 106180 | E | +1 | +1 | PASS c26908.50>vw26717.64 | PASS c26908.50 ema200 26896.97 | PASS dlt7 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:19:04 | 106223 | E | +1 | +1 | PASS c26915.75>vw26726.42 | PASS c26915.75 ema200 26909.60 | BLOCK dlt-1 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:20:07 | 106226 | E | +1 | +1 | PASS c26923.00>vw26726.86 | PASS c26923.00 ema200 26909.71 | PASS dlt43 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:22:00 | 106236 | E | -1 | -1 | BLOCK c26886.75<vw26728.70 | PASS c26886.75 ema200 26910.38 | PASS dlt-24 | PASS state-1 | BLOCK | -
+2026-11-05 20:24:03 | 106245 | E | -1 | -1 | BLOCK c26879.50<vw26730.12 | PASS c26879.50 ema200 26908.01 | PASS dlt-11 | PASS state-1 | BLOCK | -
+2026-11-05 20:27:44 | 106259 | E | +1 | +1 | PASS c26915.75>vw26733.03 | PASS c26915.75 ema200 26904.10 | PASS dlt38 | PASS state+1 | PASS | TAKEN
+2026-11-05 20:28:37 | 106263 | E | -1 | -1 | BLOCK c26894.00<vw26733.76 | PASS c26894.00 ema200 26904.20 | PASS dlt-7 | BLOCK state+1 | BLOCK | -
+2026-11-05 20:31:08 | 106288 | E | +1 | +1 | PASS c26923.00>vw26736.36 | PASS c26923.00 ema200 26899.49 | PASS dlt30 | PASS state+1 | PASS | TAKEN
+2026-11-05 20:33:07 | 106292 | E | +1 | +1 | PASS c26923.00>vw26737.57 | PASS c26923.00 ema200 26899.99 | PASS dlt27 | PASS state+1 | PASS | -
+2026-11-05 20:37:58 | 106311 | E | +1 | +1 | PASS c26930.25>vw26742.03 | PASS c26930.25 ema200 26906.75 | PASS dlt5 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:39:29 | 106314 | E | -1 | -1 | BLOCK c26901.25<vw26742.57 | PASS c26901.25 ema200 26906.80 | PASS dlt-16 | PASS state-1 | BLOCK | -
+2026-11-05 20:41:40 | 106318 | E | -1 | -1 | BLOCK c26901.25<vw26743.36 | PASS c26901.25 ema200 26907.00 | BLOCK dlt13 | PASS state-1 | BLOCK | -
+2026-11-05 20:47:18 | 106333 | E | +1 | +1 | PASS c26930.25>vw26746.34 | PASS c26930.25 ema200 26906.33 | PASS dlt23 | PASS state+1 | PASS | -
+2026-11-05 20:57:30 | 106368 | E | +1 | +1 | PASS c26952.00>vw26756.41 | PASS c26952.00 ema200 26923.25 | PASS dlt22 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:58:19 | 106374 | E | -1 | -1 | BLOCK c26915.75<vw26757.11 | PASS c26915.75 ema200 26923.65 | PASS dlt-6 | PASS state-1 | BLOCK | -
+2026-11-05 20:59:01 | 106377 | E | +1 | +1 | PASS c26944.75>vw26757.54 | PASS c26944.75 ema200 26924.06 | PASS dlt1 | BLOCK state-1 | BLOCK | -
+2026-11-05 22:21:02 | 106573 | E | -1 | -1 | BLOCK c27024.50<vw26830.76 | PASS c27024.50 ema200 27060.29 | PASS dlt-12 | PASS state-1 | BLOCK | -
+2026-11-06 00:05:20 | 106774 | E | -1 | -1 | BLOCK c27031.75<vw26854.89 | BLOCK c27031.75 ema200 27001.71 | PASS dlt-11 | BLOCK state+1 | BLOCK | -
+```
+##### trading date 20261110: 39 eligible Asia signals listed (the date has 224 base signals in all sessions; the other 185 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema200 (value) | bar delta (value) | B_supertrend (value) | ALL | TAKEN
+2026-11-09 18:31:48 | 112610 | E | -1 | -1 | PASS c28022.75<vw28053.92 | PASS c28022.75 ema200 28031.22 | PASS dlt-67 | PASS state-1 | PASS | TAKEN
+2026-11-09 18:35:28 | 112612 | E | +1 | +1 | BLOCK c28047.50>vw28051.00 | PASS c28047.50 ema200 28031.47 | PASS dlt35 | BLOCK state-1 | BLOCK | -
+2026-11-09 18:35:37 | 112613 | E | +1 | +1 | PASS c28055.75>vw28051.03 | PASS c28055.75 ema200 28031.71 | PASS dlt25 | BLOCK state-1 | BLOCK | -
+2026-11-09 18:37:48 | 112616 | E | -1 | -1 | PASS c28039.25<vw28051.44 | BLOCK c28039.25 ema200 28032.25 | PASS dlt-16 | PASS state-1 | BLOCK | -
+2026-11-09 18:45:26 | 112618 | E | +1 | +1 | PASS c28064.00>vw28051.06 | PASS c28064.00 ema200 28032.80 | PASS dlt18 | BLOCK state-1 | BLOCK | -
+2026-11-09 18:59:23 | 112620 | E | +1 | +1 | PASS c28080.50>vw28053.58 | PASS c28080.50 ema200 28033.66 | PASS dlt48 | PASS state+1 | PASS | -
+2026-11-09 19:00:18 | 112622 | E | -1 | -1 | BLOCK c28055.75<vw28054.07 | BLOCK c28055.75 ema200 28034.18 | PASS dlt-22 | BLOCK state+1 | BLOCK | -
+2026-11-09 19:01:54 | 112624 | E | +1 | +1 | PASS c28080.50>vw28054.78 | PASS c28080.50 ema200 28035.02 | PASS dlt27 | PASS state+1 | PASS | -
+2026-11-09 19:03:24 | 112626 | E | +1 | +1 | PASS c28097.00>vw28056.38 | PASS c28097.00 ema200 28036.16 | PASS dlt63 | PASS state+1 | PASS | TAKEN
+2026-11-09 19:06:34 | 112629 | E | -1 | -1 | BLOCK c28080.50<vw28060.79 | BLOCK c28080.50 ema200 28037.80 | PASS dlt-35 | BLOCK state+1 | BLOCK | -
+2026-11-09 19:08:23 | 112632 | E | +1 | +1 | PASS c28097.00>vw28061.78 | PASS c28097.00 ema200 28039.22 | PASS dlt32 | PASS state+1 | PASS | -
+2026-11-09 19:18:46 | 112635 | E | -1 | -1 | PASS c28064.00<vw28064.29 | BLOCK c28064.00 ema200 28040.20 | BLOCK dlt57 | BLOCK state+1 | BLOCK | -
+2026-11-09 19:31:11 | 112641 | E | -1 | -1 | PASS c28031.00<vw28062.49 | PASS c28031.00 ema200 28040.62 | PASS dlt-5 | PASS state-1 | PASS | -
+2026-11-09 19:50:30 | 112647 | E | -1 | -1 | PASS c27998.00<vw28053.54 | PASS c27998.00 ema200 28039.09 | PASS dlt-21 | PASS state-1 | PASS | TAKEN
+2026-11-09 20:00:07 | 112654 | E | +1 | +1 | BLOCK c27998.00>vw28043.37 | BLOCK c27998.00 ema200 28035.44 | PASS dlt30 | BLOCK state-1 | BLOCK | -
+2026-11-09 20:00:31 | 112657 | E | +1 | +1 | BLOCK c28022.75>vw28042.73 | BLOCK c28022.75 ema200 28034.82 | PASS dlt17 | BLOCK state-1 | BLOCK | -
+2026-11-09 20:01:31 | 112662 | E | +1 | +1 | BLOCK c28031.00>vw28042.06 | BLOCK c28031.00 ema200 28034.15 | PASS dlt14 | PASS state+1 | BLOCK | -
+2026-11-09 20:06:01 | 112674 | E | -1 | -1 | PASS c27989.75<vw28040.53 | PASS c27989.75 ema200 28032.81 | PASS dlt-27 | PASS state-1 | PASS | -
+2026-11-09 20:09:48 | 112680 | E | -1 | -1 | PASS c27989.75<vw28037.86 | PASS c27989.75 ema200 28030.78 | PASS dlt-19 | PASS state-1 | PASS | -
+2026-11-09 20:11:01 | 112683 | E | -1 | -1 | PASS c27981.50<vw28036.84 | PASS c27981.50 ema200 28029.65 | PASS dlt-30 | PASS state-1 | PASS | -
+2026-11-09 20:11:31 | 112686 | E | -1 | -1 | PASS c27956.75<vw28035.68 | PASS c27956.75 ema200 28027.74 | PASS dlt-28 | PASS state-1 | PASS | -
+2026-11-09 20:12:32 | 112693 | E | +1 | +1 | BLOCK c27973.25>vw28032.64 | BLOCK c27973.25 ema200 28022.63 | PASS dlt18 | BLOCK state-1 | BLOCK | -
+2026-11-09 20:16:32 | 112699 | E | +1 | +1 | BLOCK c28006.25>vw28030.41 | BLOCK c28006.25 ema200 28020.57 | PASS dlt76 | PASS state+1 | BLOCK | -
+2026-11-09 20:17:46 | 112702 | E | +1 | +1 | BLOCK c28014.50>vw28030.00 | BLOCK c28014.50 ema200 28020.07 | PASS dlt52 | PASS state+1 | BLOCK | -
+2026-11-09 20:31:26 | 112714 | E | -1 | -1 | PASS c27973.25<vw28026.36 | PASS c27973.25 ema200 28017.52 | PASS dlt-33 | PASS state-1 | PASS | TAKEN
+2026-11-09 20:33:53 | 112717 | E | +1 | +1 | BLOCK c28006.25>vw28025.52 | BLOCK c28006.25 ema200 28016.95 | BLOCK dlt-4 | BLOCK state-1 | BLOCK | -
+2026-11-09 20:37:28 | 112720 | E | -1 | -1 | PASS c27973.25<vw28024.71 | PASS c27973.25 ema200 28015.90 | PASS dlt-38 | PASS state-1 | PASS | -
+2026-11-09 20:39:33 | 112722 | E | +1 | +1 | BLOCK c27998.00>vw28024.38 | BLOCK c27998.00 ema200 28015.46 | PASS dlt7 | BLOCK state-1 | BLOCK | -
+2026-11-09 20:55:46 | 112735 | E | +1 | +1 | BLOCK c28006.25>vw28022.84 | BLOCK c28006.25 ema200 28013.85 | PASS dlt13 | BLOCK state-1 | BLOCK | -
+2026-11-09 21:44:35 | 112751 | E | +1 | +1 | BLOCK c28006.25>vw28021.37 | BLOCK c28006.25 ema200 28013.00 | PASS dlt2 | BLOCK state-1 | BLOCK | -
+2026-11-09 22:01:49 | 112758 | E | -1 | -1 | PASS c27973.25<vw28020.16 | PASS c27973.25 ema200 28011.96 | PASS dlt-70 | PASS state-1 | PASS | TAKEN
+2026-11-09 22:11:26 | 112761 | E | -1 | -1 | PASS c27965.00<vw28019.29 | PASS c27965.00 ema200 28010.90 | PASS dlt-19 | PASS state-1 | PASS | -
+2026-11-09 22:25:43 | 112764 | E | -1 | -1 | PASS c27956.75<vw28017.40 | PASS c27956.75 ema200 28009.62 | PASS dlt-42 | PASS state-1 | PASS | -
+2026-11-09 22:36:53 | 112767 | E | -1 | -1 | PASS c27932.00<vw28015.20 | PASS c27932.00 ema200 28007.57 | PASS dlt-15 | PASS state-1 | PASS | -
+2026-11-09 23:18:45 | 112789 | E | +1 | +1 | BLOCK c27907.25>vw27996.46 | BLOCK c27907.25 ema200 27986.13 | PASS dlt30 | PASS state+1 | BLOCK | -
+2026-11-09 23:28:15 | 112797 | E | +1 | +1 | BLOCK c27956.75>vw27994.07 | BLOCK c27956.75 ema200 27982.38 | PASS dlt11 | PASS state+1 | BLOCK | -
+2026-11-09 23:53:25 | 112801 | E | +1 | +1 | BLOCK c27956.75>vw27992.33 | BLOCK c27956.75 ema200 27980.89 | PASS dlt31 | PASS state+1 | BLOCK | -
+2026-11-10 00:07:11 | 112808 | E | +1 | +1 | BLOCK c27965.00>vw27991.55 | BLOCK c27965.00 ema200 27979.34 | BLOCK dlt-3 | PASS state+1 | BLOCK | -
+2026-11-10 00:53:02 | 112822 | E | -1 | -1 | BLOCK c28022.75<vw27993.62 | BLOCK c28022.75 ema200 27983.57 | PASS dlt-22 | BLOCK state+1 | BLOCK | -
+```
+
