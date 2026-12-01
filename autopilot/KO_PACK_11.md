@@ -529,3 +529,38 @@ bar | close ts ET | sess_id | part | o | h | l | c | c(-1) | c(-2) | v | T0 ET (
 219394 | 2026-11-12 23:05:42 | 202611130 | 0 | 28373.00 | 28374.25 | 28315.25 | 28365.25 | 28372.75 | 28398.75 | 2967 | 22:52:07 | 5.00 | 2.50 | 28509.37 | . | . | 28394.44 | 28458.32 | 28408.18 | 28046.65 | 27721.81 | YVWAP__V | 0 | 1 | -1
 ```
 (`LONG`/`SHORT` = event on any line before the both-sides drop; base_signal = after it. Line values at the bar's T0; '.' = NaN.)
+
+
+## SPEC 1732Z (RDO18; EX-PACKS, order DIRECTIVE_20261201_1732Z): the checklist for coding, test-vector dates 2026-11-10 and 2026-11-13
+Checklist cross-reference (where each item is in this page): bar row builder = 'Bar row' and the code-level Item on the row builder (times in this page are ET; time-bar boundaries / brick / box rules and the scale rule are stated there); trigger = code-level trigger Items (every parameter, formula, closed-bar reads, warm-up, seeds); filters = code-level filter section ('Filters, seeds and session behaviour as coded'); entry + bracket = the block right below; test vectors = the 'Extended 60-bar vector' (>= 40 consecutive bars with O/H/L/C-level inputs and every indicator value, ending on trading date 2026-11-13) and the two signal tables below (EVERY eligible signal of trading dates 2026-11-10 and 2026-11-13 with each filter PASS/BLOCK and the number behind it). Bar row of this page: built on the stored W-BAR rule (MBO T records, the closing record stays in the bar) with the CORRECTED scale (stats_day rebuilt by EX_SCALEFIX; larger-UTC-piece rule; scale per trading date from the 20 prior table rows). NOT the D8 run-merged print rule: boundaries of volume/session-volume bars can differ by up to one print from a run-merged builder; a boundary-sensitivity test of this cell follows in a separate LEAD NOTE. Reproduced locally: the 60 bars of this page's vector match bar for bar (time, O, H, L, C) with a rebuild from the trade store + MBO-filled hole days.
+
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261110, 20261113] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `vol_2600`, known at its `t_close` (known_ts). Eligible = Asia (sess_id % 10 == 0, 18:00-02:00 ET) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is traded as emitted (WITH): +1 buy, -1 sell.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, Asia x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t40_s15_T0_cd5`: target 40 pt, stop 15 pt FIXED points from the entry fill, time exit 0; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (02:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261110: 7 eligible Asia signals listed (the date has 48 base signals in all sessions; the other 41 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side |  | ALL | TAKEN
+2026-11-09 19:19:48 | 17568 | E | +1 | +1 |  | PASS | TAKEN
+2026-11-09 19:44:31 | 17569 | E | -1 | -1 |  | PASS | -
+2026-11-09 20:00:07 | 17570 | E | -1 | -1 |  | PASS | -
+2026-11-09 22:14:43 | 17577 | E | -1 | -1 |  | PASS | TAKEN
+2026-11-10 00:10:30 | 17582 | E | +1 | +1 |  | PASS | -
+2026-11-10 01:09:09 | 17584 | E | +1 | +1 |  | PASS | TAKEN
+2026-11-10 01:35:19 | 17585 | E | -1 | -1 |  | PASS | -
+```
+##### trading date 20261113: 9 eligible Asia signals listed (the date has 41 base signals in all sessions; the other 32 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side |  | ALL | TAKEN
+2026-11-12 18:36:35 | 18229 | E | +1 | +1 |  | PASS | TAKEN
+2026-11-12 18:43:12 | 18230 | E | +1 | +1 |  | PASS | -
+2026-11-12 19:20:34 | 18233 | E | +1 | +1 |  | PASS | -
+2026-11-12 19:57:14 | 18235 | E | -1 | -1 |  | PASS | TAKEN
+2026-11-12 20:46:02 | 18238 | E | +1 | +1 |  | PASS | -
+2026-11-12 21:51:14 | 18241 | E | -1 | -1 |  | PASS | TAKEN
+2026-11-12 22:33:05 | 18243 | E | -1 | -1 |  | PASS | -
+2026-11-12 22:52:07 | 18244 | E | -1 | -1 |  | PASS | -
+2026-11-12 23:05:42 | 18245 | E | -1 | -1 |  | PASS | -
+```
+

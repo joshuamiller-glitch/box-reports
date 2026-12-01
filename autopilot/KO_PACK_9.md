@@ -586,3 +586,40 @@ bar | close ts ET | sess_id | part | o | h | l | c | adj | v | tp | avwap vw | s
 1126124 | 2026-11-12 22:07:34 | 202611130 | 0 | 28504.25 | 28510.75 | 28489.75 | 28492.00 | 0.00 | 572 | 28497.50 | 28523.41 | 37.835 | 28561.25 | 28485.58 | 1 | 0 | 0 | 0 | 0 | 0 | 28523.41 | 28463.20 | 27.006 | 28555.87 | -1 | 19.85 | 20.25 | 27.62 | -1 | L0S1 | L1S0 | L0S1 | L0S1
 1126125 | 2026-11-12 22:10:58 | 202611130 | 0 | 28492.00 | 28492.75 | 28456.25 | 28456.25 | 0.00 | 572 | 28468.42 | 28522.70 | 38.102 | 28560.80 | 28484.60 | 1 | 0 | 1 | 0 | 1 | -1 | 28522.70 | 28463.14 | 27.955 | 28555.87 | -1 | 20.54 | 18.33 | 33.72 | -1 | L0S1 | L0S1 | L0S1 | L0S1
 ```
+
+
+## SPEC 1732Z (RDO15; EX-PACKS, order DIRECTIVE_20261201_1732Z): the checklist for coding, test-vector dates 2026-11-10 and 2026-11-13
+Checklist cross-reference (where each item is in this page): bar row builder = 'Bar row' and the code-level Item on the row builder (times in this page are ET; time-bar boundaries / brick / box rules and the scale rule are stated there); trigger = code-level trigger Items (every parameter, formula, closed-bar reads, warm-up, seeds); filters = code-level filter section ('Filters, seeds and session behaviour as coded'); entry + bracket = the block right below; test vectors = the 'Extended 60-bar vector' (>= 40 consecutive bars with O/H/L/C-level inputs and every indicator value, ending on trading date 2026-11-13) and the two signal tables below (EVERY eligible signal of trading dates 2026-11-10 and 2026-11-13 with each filter PASS/BLOCK and the number behind it). Bar row of this page: built on the stored W-BAR rule (MBO T records, the closing record stays in the bar) with the CORRECTED scale (stats_day rebuilt by EX_SCALEFIX; larger-UTC-piece rule; scale per trading date from the 20 prior table rows). NOT the D8 run-merged print rule: boundaries of volume/session-volume bars can differ by up to one print from a run-merged builder; a boundary-sensitivity test of this cell follows in a separate LEAD NOTE. Reproduced locally: the 60 bars of this page's vector match bar for bar (time, O, H, L, C) with a rebuild from the trade store + MBO-filled hole days.
+
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261110, 20261113] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `vol_500`, known at its `t_close` (known_ts). Eligible = Asia (sess_id % 10 == 0, 18:00-02:00 ET) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is traded as emitted (WITH): +1 buy, -1 sell.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, Asia x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t120_s30_T0_cd5`: target 120 pt, stop 30 pt FIXED points from the entry fill, time exit 0; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (02:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261110: 8 eligible Asia signals listed (the date has 28 base signals in all sessions; the other 20 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema200 (value) | B_supertrend (value) | B_adx_di (value) | ALL | TAKEN
+2026-11-09 18:31:51 | 90249 | E | -1 | -1 | PASS c28019.00<vw28053.68 | PASS c28019.00 ema200 28030.11 | BLOCK state+1 | BLOCK state+1 | BLOCK | -
+2026-11-09 19:01:44 | 90254 | E | +1 | +1 | PASS c28075.25>vw28054.60 | PASS c28075.25 ema200 28031.52 | PASS state+1 | PASS state+1 | PASS | TAKEN
+2026-11-09 19:31:57 | 90262 | E | -1 | -1 | PASS c28030.50<vw28061.39 | PASS c28030.50 ema200 28034.18 | BLOCK state+1 | PASS state-1 | BLOCK | -
+2026-11-09 20:05:43 | 90274 | E | -1 | -1 | PASS c28005.50<vw28040.41 | PASS c28005.50 ema200 28031.16 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 20:11:01 | 90277 | E | -1 | -1 | PASS c27983.75<vw28036.42 | PASS c27983.75 ema200 28030.06 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 20:26:44 | 90284 | E | -1 | -1 | PASS c27985.75<vw28027.60 | PASS c27985.75 ema200 28027.20 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 21:02:00 | 90293 | E | -1 | -1 | PASS c27984.75<vw28022.19 | PASS c27984.75 ema200 28024.82 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 22:01:27 | 90304 | E | -1 | -1 | PASS c27978.25<vw28019.98 | PASS c27978.25 ema200 28023.22 | PASS state-1 | BLOCK state+1 | BLOCK | -
+```
+##### trading date 20261113: 10 eligible Asia signals listed (the date has 25 base signals in all sessions; the other 15 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema200 (value) | B_supertrend (value) | B_adx_di (value) | ALL | TAKEN
+2026-11-12 18:28:41 | 93652 | E | +1 | +1 | PASS c28483.25>vw28462.65 | PASS c28483.25 ema200 28399.17 | PASS state+1 | BLOCK state-1 | BLOCK | -
+2026-11-12 19:03:00 | 93670 | E | +1 | +1 | PASS c28569.75>vw28522.18 | PASS c28569.75 ema200 28423.55 | BLOCK state-1 | BLOCK state-1 | BLOCK | -
+2026-11-12 19:15:19 | 93674 | E | +1 | +1 | PASS c28589.75>vw28529.48 | PASS c28589.75 ema200 28429.68 | BLOCK state-1 | BLOCK state-1 | BLOCK | -
+2026-11-12 19:35:56 | 93681 | E | -1 | -1 | PASS c28481.50<vw28530.01 | BLOCK c28481.50 ema200 28436.18 | PASS state-1 | PASS state-1 | BLOCK | -
+2026-11-12 20:05:09 | 93689 | E | -1 | -1 | PASS c28472.25<vw28521.09 | BLOCK c28472.25 ema200 28439.69 | PASS state-1 | PASS state-1 | BLOCK | -
+2026-11-12 20:12:21 | 93692 | E | -1 | -1 | PASS c28472.25<vw28518.25 | BLOCK c28472.25 ema200 28440.77 | PASS state-1 | PASS state-1 | BLOCK | -
+2026-11-12 20:22:42 | 93696 | E | +1 | +1 | PASS c28560.75>vw28519.12 | PASS c28560.75 ema200 28444.58 | PASS state+1 | PASS state+1 | PASS | TAKEN
+2026-11-12 20:54:01 | 93704 | E | +1 | +1 | PASS c28566.00>vw28523.71 | PASS c28566.00 ema200 28452.87 | PASS state+1 | PASS state+1 | PASS | TAKEN
+2026-11-12 21:51:58 | 93718 | E | -1 | -1 | PASS c28477.50<vw28524.85 | BLOCK c28477.50 ema200 28462.37 | PASS state-1 | PASS state-1 | BLOCK | -
+2026-11-12 22:10:58 | 93722 | E | -1 | -1 | PASS c28456.25<vw28522.70 | PASS c28456.25 ema200 28463.14 | PASS state-1 | PASS state-1 | PASS | TAKEN
+```
+
