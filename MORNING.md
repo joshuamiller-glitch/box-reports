@@ -67784,3 +67784,4 @@ LEAD TO JOSH 18:11Z: ASIA FIT RESULT, FITTED vs FITTED (EX-FIT; EX_FIT.md sectio
 - 18:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 18:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 648 vs baseline 404 (guard: cut if < 95% twice).
 - 18:32Z WATCHDOG fired: B/E/F/G
+- 18:38Z W-EXITENG HB exits | step stage1 sets landed 534/534, stage2 sets queued 56 / complete 56 / kept_new_gates 1 | waiting_on 0 sets | queued_or_running 0 | last_progress 13:49Z | cron 18:13Z
