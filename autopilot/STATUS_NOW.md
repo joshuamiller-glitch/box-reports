@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 13:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 13:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-01 13:10Z | HOST server2 PRODUCING NOTHING (grid workers 86 but 74 results in 30 min (usual 535) and engine slots 0/None)
+LATEST CORES.md LINE: 2026-12-01 13:30Z | box1: busy n/a%, load1 0.43, workers 0, MemAvail 184 GB | server2: busy n/a%, load1 56.65, workers 0, MemAvail 686 GB | pending box1-eligible 471522 / server2-eligible 471674 (shared queues count in both; unleased, not DONE) | serverA: busy n/a%, load1 77.87, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1019 GB | serverB: busy n/a%, load1 64.38, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 987 GB | serverC: busy n/a%, load1 150.07, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1423 GB | serverD: busy n/a%, load1 26.01, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1473 GB
 
 ## UTC TIME WRITTEN
-2026-12-01 13:15Z
+2026-12-01 13:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-01 13:10Z | HOST server2 PRODUCING NOTHING (grid w
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): 
-  caps:  | load1/5/15: 0.02, 0.14, 0.17
+Server 1 (this box): MemAvail 184.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 0.43, 0.32, 0.26
   by tag: 
-  cell-months finished last hour (DONE markers): 0
-  top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 55.13, 55.86, 55.66|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
+  cell-months finished last hour (DONE markers): 
+  top running jobs: TL3_NYE_Lc8d00bb0_ALN (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 59.28, 58.11, 57.52|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 55.13, 55.86, 55.66|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261201_0108Z_Josh-knockouts-both-sided-next.md 20261201_0242Z_Josh-read-both-sided-exact-and-packs.md 20261201_0318Z_Josh-ko-packs-need-code-level-definitions.md 20261201_0358Z_Josh-ko-packs-scale-and-print-count-questions.md 20261201_0920Z_Josh-status-check-mirror-stale.md
+20261201_0358Z_Josh-ko-packs-scale-and-print-count-questions.md 20261201_0920Z_Josh-status-check-mirror-stale.md 20261201_1330Z_Josh-all-new-asia-lineup-like-for-like.md 20261201_1333Z_Josh-knockout-mix-drawdown-offset.md 20261201_1336Z_Josh-session-procedure-ny-am-then-london.md
+- lead 13:30Z INBOX 20261201_1336Z_Josh-session-procedure-ny-am-then-london.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)

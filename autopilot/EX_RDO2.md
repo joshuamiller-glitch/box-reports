@@ -181,7 +181,7 @@ Per cell (alone; added to the Asia row; replacing NR7 / RSI / PNF on the Asia ro
 | 20 | invdd | 625,181 / 825,921 / 440,415 / 163,950 | 78,557 / 103,239 / 52,994 / -27,458 | 0% / 0% / 0% / 0% | 43,675 / 87,216 | 0% | -120,175 / -22,416 / -5,712 | 0.0% / 0.0% / 0.1% | 171,178 |
 
 ## 7. NY AM redo and k4 (item 4)
-STATUS: k4 population null COMPLETE (all 21 shifts); NY AM aggregate for server C's 87 rows NOT finished (bulk stats stage at ~3% when written; ETA about 11:30Z, a watcher on C then aggregates it automatically, see below). So the both-sided tables and null ratios for the whole NY AM population cannot be stated yet; the D-half numbers (52 rows) are in EX_REDO.md section 11 and are unchanged.
+STATUS: k4 population null COMPLETE (all 21 shifts); NY AM aggregate for all 139 rows COMPLETE (7b). Both-sided balanced tables and the NY null ratio are not re-run (see 7b).
 
 ### 7a. k4 (renko_14, structure_fvg_retest 61905 both WITH, B_ma_ema&B_heikin+vwap+L2_ofi5, e_t60_s120_T0_cd5) against its population, corrected bars, tape, 21 day shifts (+1..+21 calendar days of the same 84,672 renko_14 stat rows)
 Rules: NY AM sessions P0 130 / P1 126 / P2 132; floor >= 1 trade/session in each of P0, P1, P2; pass-60 = net > 0 in P0, P1, P2 and P1, P2 >= 60% of P0; balanced = 35-65% long trades in each of P0, P1, P2. Code: code/ex_rdo2/k4_popnull.py (runs on the server that holds the stats).
@@ -199,8 +199,15 @@ Rules: NY AM sessions P0 130 / P1 126 / P2 132; floor >= 1 trade/session in each
 * Cell-level day-shift null (EX_REDO section 11, unchanged): k4's own P0 real +54.4k vs null median -10.9k (max +15.3k), 0 of 21 shifts reach it in P0, P1, P2, P4. So the cell is not noise as a fixed rule; the population selection that picked it is.
 * L2 caveat: k4 has an L2_ofi5 filter, so for signals after 2026-10-11 its state is NaN (no trade): the P0 tail 2026-10-12..11-13 is missing from every number here, real and null alike.
 
-### 7b. NY AM population aggregate, server C rows
-Pending: C's 87 NY AM rows finished the ladder and pick (3,193,535 cells, 4,764 files) and the bulk stats stage started at 07:49Z (154 of 4,764 files at 07:56Z at load ~190). A small watcher on C (script /mnt/l2/l2vast/_redo/rdo2_nyC_watch.sh, nice 19, touches nothing else) waits for ny.done and then writes agg/nyC_new_summary.json (new) and agg/nyC_old_summary.json (stored reg_stats5_nyam, same rows). Null ratios for NY AM (shifted-signal null) need NY null rows that have not been built in the redo; not available.
+### 7b. NY AM population aggregate, all 139 scale-built rows (server C 87 rows finished after the first write of this page; D 52 rows from EX_REDO section 11), tape, old = stored reg_stats5_nyam, new = corrected bars
+| floor / session | cells meeting floor old / new | net>0 in P0,P1,P2 old / new | pass-60 old / new | of which both-mode old / new | long old / new | short old / new | pass-80 old / new |
+|---|---|---|---|---|---|---|---|
+| >= 1 | 1,176,616 / 1,124,487 | 212,924 / 203,540 | 50,726 / 48,900 | 20,404 / 19,564 | 28,440 / 27,056 | 1,882 / 2,280 | 30,714 / 29,434 |
+| >= 2 | 572,821 / 547,730 | 35,170 / 34,091 | 9,587 / 9,394 | 5,182 / 5,246 | 4,095 / 3,714 | 310 / 434 | 6,504 / 6,542 |
+| >= 4 | 307,930 / 292,633 | 5,321 / 4,523 | 1,378 / 1,432 | 906 / 1,014 | 430 / 353 | 42 / 65 | 1,060 / 1,085 |
+| >= 0.5 | 3,211,600 / 3,079,570 | 868,834 / 833,066 | 207,062 / 193,614 | 53,514 / 51,783 | 136,626 / 124,787 | 16,922 / 17,044 | 122,212 / 112,767 |
+
+Split at >= 1: D rows (52) pass-60 21,658 -> 24,046 (+11%); C rows (87) 29,068 -> 24,854 (-14%); C cells 3,190,978 old vs 3,101,392 new (not like for like: the pick of top variants per row changes with the bars). Whole NY AM: pass-60 -3.6% at >= 1, -2.0% at >= 2, +3.9% at >= 4; both-mode -4.1% / +1.2% / +11.9%. As for Asia, population counts do not collapse on corrected bars. NOT produced: NY both-sided balanced top tables and a NY shifted-signal null ratio (no NY null rows exist in the redo; multi-hour run, not started).
 
 ## 8. KO packs for the best 3 new cells (item 5)
 Selection rule: among the 7 cells positive in all five periods AND both worst quarters on the exact engine (RDO 4, 5, 6, 15, 18, 21, 25), drop those that already have a pack (RDO4 = BOTH8 = KO_PACK_4, RDO5 = BOTH10 = KO_PACK_7, RDO21 = BOTH19 = KO_PACK_5; none of BOTH25 / 7 / 13 is itself in the list) and rank the rest by exact 42-month return/maxDD: RDO15 9.5, RDO6 8.6, RDO18 7.5 (next: RDO25 vsess_30 vote 3-of-5, 6.7, not packed).
@@ -222,3 +229,4 @@ Each pack has the KO_PACK_4 format: status + weak spots, exact-vs-tape period ta
 * Basket null and random controls use TAPE series of the same cells (the exact per-trade lists of the shifted cells do not exist); the random pool is non-pass-60 cells (weak by construction); null resolution 1/21.
 * Cell identity with the old BOTH list is by (row, base, filter set, bracket); RDO5 differs from BOTH10 only in the base tag text ('native' in the name), same trigger, filter and bracket.
 * mf_inject lot defect (AUD_LOTS.md) irrelevant: 1-lot sets. Box-1 writes: ~40 MB scratch copies of tape lists, 5 small CSVs, the scripts. No purchases, no execution-server access.
+* Integrity after the 08:03Z unmount / 08:35Z-09:13Z outage (checked 13:30Z): all 30 RDO sets have 42 month dirs, 1,260 of 1,260 with DONE and non-empty readable trades.parquet and mlog.parquet; nothing mid-write, nothing re-queued, nothing deleted. Servers C and D stayed up; the NY AM bulk on C finished meanwhile.
