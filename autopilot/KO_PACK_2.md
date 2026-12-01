@@ -561,3 +561,5 @@ bar | ts ET | side | close | vwap | sd | up | lo | cnt | PASS
 ```
 
 ## EX-PACKS ADDENDUM 2 (03:58Z 2026-12-01): print-count questions are answered in autopilot/KO_SCALE_AND_PRINT_COUNT.md section C (T records vs run-merged vs same-timestamp merge, NT8 window calibration, tick_300 rebuilt on each convention)
+
+## EX-PACKS ADDENDUM 3 (05:04Z): VERDICT, NOT PORTABLE. tick_300 rebuilt on run-merged and same-timestamp-merged prints (tape estimator, same cell): P0 +15,103 becomes -4,122 / +5,975 / +3,600 / -3,061 and 1-2 periods turn negative in every variant. The edge needs the exact MBO T-record bar boundaries; this pack is dropped in favour of KO_PACK_4..7 (time-built rows). Tables and counts for 11-05..11-13 in autopilot/KO_SCALE_AND_PRINT_COUNT.md section C.
