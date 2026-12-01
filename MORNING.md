@@ -67159,3 +67159,6 @@ LEAD TO JOSH 07:29Z: CORRECTED-SCALE POPULATION REDO (EX-REDO; EX_REDO.md, EX_RE
 - 08:18Z WATCHDOG fired: C/B
 08:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
 - 08:20Z WATCHDOG fired: C/B
+- 08:20Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- 08:22Z WATCHDOG fired: C/B
+- 08:24Z WATCHDOG fired: C/B
