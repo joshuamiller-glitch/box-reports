@@ -819,3 +819,36 @@ Reading: the chosen-on-P0 cells hold up exactly in P1 and P2 (by construction of
 * As a 4th book every cell adds in P0 (+$0 to +$41k). Cleanest on drawdown: 23_tm30 (L3M weekly DD $20k vs $29k live; positive in P0/P1/P2) and 22_tm240 (weekly DD $23k; positive in P0/P1/P2).
 * Long share: 20 of 30 cells are 100% long; the rest 50-63% long by trades; 24_vol_500 106% long by net (its short side loses). So any add is a long-drift add.
 * Additional from EX-SLEEVE: live Asia (3 books, 2 lots each) L3M +$82k / weekly DD $29k, P0 +$455k, P1 +$166k (DD $34k), P2 +$131k (DD $37k). Added as a 4th book, weekly DD rises in P1/P2 for several cells (up to $45k for 30_vsess_80 in P1). The tick_300 and renko cells are two-sided (28-50% of net from the long side). These are 1-lot cells chosen on the same windows, so P0-P2 are in-sample for them.
+
+## BASKET (exact, 1 lot per cell; live Asia = TL3_DX_AS_LATE_off as built, lots 2-6; weekly DD from weekly P&L; EX-OOS 2026-12-01)
+Basket = first N de-duplicated cells (distinct bar rows) of the 30 in P0 return/DD order. Cells: net / max DD (trade sequence) / worst week / weekly DD, $.
+
+| set | L3M net / maxDD / worst wk / weekly DD | L6M net / maxDD / worst wk / weekly DD | 2026 net / maxDD / worst wk / weekly DD | earlier net / maxDD / worst wk / weekly DD | later net / maxDD / worst wk / weekly DD | all net / maxDD / worst wk / weekly DD |
+|---|---|---|---|---|---|---|
+| live Asia (3 books, as built) |78,096 / 28,698 / -12,055 / 15,110 | 440,876 / 41,550 / -12,055 / 16,177 | 596,551 / 43,646 / -27,036 / 33,354 | 400,959 / 56,929 / -37,871 / 47,425 | 669,293 / 44,073 / -27,036 / 33,354 | 1,070,253 / 56,929 / -37,871 / 47,425 |
+| basket 5 cells (1 lot each) |19,682 / 17,104 / -8,734 / 14,379 | 67,540 / 17,104 / -8,734 / 14,379 | 123,045 / 17,104 / -8,734 / 14,379 | 94,723 / 28,301 / -10,558 / 28,189 | 147,394 / 17,104 / -8,734 / 14,379 | 242,117 / 28,301 / -10,558 / 28,189 |
+| live + basket 5 |97,778 / 35,103 / -13,243 / 13,929 | 508,416 / 38,261 / -13,243 / 13,243 | 719,596 / 52,337 / -25,147 / 39,417 | 495,683 / 62,386 / -41,582 / 53,199 | 816,687 / 52,337 / -25,147 / 39,417 | 1,312,370 / 62,386 / -41,582 / 53,199 |
+|   concurrent lots basket 5: max 5, p95 3 | | | | | | | |
+| basket 10 cells (1 lot each) |39,895 / 25,213 / -12,209 / 19,210 | 150,397 / 25,213 / -12,209 / 19,210 | 278,516 / 25,213 / -14,501 / 19,210 | 138,057 / 65,213 / -14,964 / 63,299 | 316,732 / 25,213 / -14,501 / 19,210 | 454,788 / 65,213 / -14,964 / 63,299 |
+| live + basket 10 |117,991 / 44,414 / -11,510 / 11,510 | 591,274 / 44,414 / -11,510 / 11,510 | 875,067 / 54,397 / -22,202 / 43,021 | 539,016 / 81,295 / -46,267 / 65,500 | 986,025 / 54,397 / -22,202 / 43,021 | 1,525,041 / 81,295 / -46,267 / 65,500 |
+|   concurrent lots basket 10: max 9, p95 5 | | | | | | | |
+| basket 20 cells (1 lot each) |109,523 / 53,644 / -26,337 / 32,746 | 357,759 / 53,644 / -26,337 / 32,746 | 729,336 / 61,760 / -35,949 / 35,949 | 411,306 / 133,934 / -51,652 / 120,294 | 820,789 / 61,760 / -35,949 / 35,949 | 1,232,095 / 133,934 / -51,652 / 120,294 |
+| live + basket 20 |187,620 / 61,095 / -10,918 / 20,243 | 798,635 / 61,095 / -11,663 / 20,243 | 1,325,887 / 87,297 / -30,705 / 60,180 | 812,265 / 132,367 / -78,700 / 111,028 | 1,490,083 / 87,297 / -30,705 / 60,180 | 2,302,348 / 132,367 / -78,700 / 111,028 |
+|   concurrent lots basket 20: max 18, p95 12 | | | | | | | |
+
+Reading: adding 20 cells doubles the earlier-half (pre-2025-10) DD (basket-20 earlier max DD $134k vs live $57k, weekly $120k): the knock-out basket is dangerous in the regime the cells were not chosen in. Concurrent exposure: basket-20 peaks at 18 simultaneous lots (p95 12). RANDOM-BASKET and SHIFTED-NULL BASKET controls NOT run (need per-trade exact lists for random eligible cells; asked EX-HF). The all-day joint was not available to me (EX-SLEEVE holds it).
+
+## LONG-DRIFT STRESS (exact, 30 cells: 20 pure LONG, 10 BOTH-side; NQ monthly returns from the vsess_50 bars; four worst non-overlapping 3-month NQ windows)
+
+| window | NQ return | group | cells | cells positive | group net $ | median cell $ |
+|---|---|---|---|---|---|---|
+| 202308..202310 | -8.9% | LONG | 20 | 4 | -43,313 | -2,141 |
+| 202308..202310 | -8.9% | BOTH | 10 | 7 | 10,941 | 681 |
+| 202501..202503 | -8.7% | LONG | 20 | 6 | -31,703 | -1,085 |
+| 202501..202503 | -8.7% | BOTH | 10 | 6 | 4,323 | 1,507 |
+| 202601..202603 | -6.2% | LONG | 20 | 17 | 138,397 | 6,557 |
+| 202601..202603 | -6.2% | BOTH | 10 | 9 | 79,480 | 7,282 |
+| 202609..202611 | -5.4% | LONG | 20 | 18 | 55,120 | 2,410 |
+| 202609..202611 | -5.4% | BOTH | 10 | 8 | 34,684 | 3,225 |
+
+Reading: in the two big NQ drawdown quarters inside the search-free history (Aug-Oct 2023 -8.9%, Jan-Mar 2025 -8.7%) the LONG-only passers LOSE as a group (-$43k and -$32k; only 4 and 6 of 20 positive) while the both-side passers hold (+$11k, +$4k); in the 2026 down quarters (Jan-Mar -6.2%, Sep-Nov -5.4%) all groups profit, but those quarters are inside P0/P1 (in-sample). Across all months with NQ down more than 2% (10 months), LONG cells net +$3.4k per month vs +$1.6k in up months; BOTH cells +$12.5k per month: the pure-long group does not break on every down month, it breaks in a persistent decline.

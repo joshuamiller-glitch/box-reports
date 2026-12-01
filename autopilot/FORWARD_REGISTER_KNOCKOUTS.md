@@ -1,69 +1,59 @@
-# FORWARD_REGISTER_KNOCKOUTS - paper register of the current knock-outs (EX-OOS, 2026-11-30; research only, no build change)
+# FORWARD_REGISTER_KNOCKOUTS v2 - paper register, top 50 pass-60 cells (EX-OOS, 2026-12-01; research only, no build change)
 
-Start date: first trading day after the data cap 2026-11-13 (tape lists end at the cap; no later days were on disk in the pool lists, so the first untouched slice is the first live-tape days after 2026-11-13). Population is the 11,546-cell pool sample, not the full ladder population; only 16 cells pass (net>0 in P0/P1/P2 with >=1 trade/session, P1 and P2 >=60% of P0 net $/session), so the register holds 16 not 50; the 44 thin cells (>=0.5/session) are listed second.
-Definition per cell: cid = pool row | base__variant__bracket__s0 (row = bar row, base = trigger module + WITH/INV, variant = filter set, bracket = e/c/p cell). Recompute: hf_template/hf_bulk.py with a cells.csv row,base,variant,cell on the tape (corrected lists, fee 0.242 pt, 1 lot), then net per trade since 2026-11-14.
-Expected net per trade band: the walk-forward says plan for roughly 0 to +1.5 pt/trade (P0 values +0.2..+1.4 pt with SE ~1.3-3.4 each; walk-forward keeps >=50% of net in about 48% of picks): treat anything >= +1 pt/trade after 100 trades as confirmation, <= 0 after 100 trades as failure.
+Source: KNOCKOUT_TOP100_ASIA.md v3 MAIN table (>= 1 trade/session; net > 0 in P0, P1, P2 and P1, P2 >= 60% of P0 net/session; ranked by P0 return/DD; best cell per cluster; identical trade streams removed). Selection window P0 = 2026-05-13..2026-11-13.
+Start date: first Asia session after the data cap, 2026-11-14 (bars/prints beyond 2026-11-13 are not on disk in the research tape: the first untouched slice is read when they arrive; tape lists end 2026-11-13, exact runs end 2026-10-30).
+Definition per cell: Asia ladder base file (bar row + trigger module with settings, WITH/INV, mode long/short/both), filter set (variant), bracket cell (family letter, target, stop, time exit, cooldown), 1 lot, entry first print >= signal ts + 1 s + measured slip, fee $4.84/trade. Recompute: add the row,base,variant,cell to a cells.csv and run hf_bulk2.py (server tape) or the exact sets TL3_HF_OOS<k> for the first 30 (ids in HF_OOS30_SETS.csv); net per trade since 2026-11-14.
+Expected band (per 6 months per cell, exact, 1 lot, from the 30 exact sets): P0..P2 medians +$11k..+$17k and R/DD 2.3-3.3 are IN-SAMPLE; the honest band is the read-only periods: P4 median +$5.7k (26/30 positive) and P3 median -$0.4k (14/30 positive). Plan for -$8k..+$25k per 6 months per cell, about 0 to +3 pt/trade; LONG-only cells (20 of 30) should be expected to lose in a down regime (2023-08..10 and 2025-01..03: LONG cells -$43k / -$32k as a group, both-side cells +$11k / +$4k). Confirmation: >= +1 pt/trade after 100 trades and weekly DD within 1.5x the P0 DD; failure: net <= 0 after 100 trades.
 
-## Main (>=1 trade/session)
-1. uni_20_40 | trend_hma_turn_WITH | vwap+ema200+vr800_1.5+B_ma_ema | larger-target e_t60_s60_T0_cd5 | P0 +1.20 pt/trade over 866 trades, R/DD 0.7
-2. gren_7_21 | momentum_stoch_INV | ema200+vr100_1.2+B_supertrend | larger-target e_t120_s30_T0_cd5 | P0 +1.25 pt/trade over 1060 trades, R/DD 0.7
-3. uni_7_21 | sw_L10R20_INV | ema200+vr100_1.2 | half-at-target p_t5_s30_cd5 | P0 +1.42 pt/trade over 413 trades, R/DD 0.5
-4. rv1m_5_3 | trend_macd_INV | vr800_1.3+B_ma_kama | half-at-target p_t5_s30_cd5 | P0 +0.84 pt/trade over 520 trades, R/DD 0.4
-5. vsess_80 | trend_hma_turn_INV | vwap+B_ma_kama | larger-target e_t60_s60_T0_cd5 | P0 +0.61 pt/trade over 331 trades, R/DD 0.3
-6. rv_25_3 | trend_heikin_WITH | vr800_1.5+B_supertrend | larger-target e_t120_s60_T0_cd5 | P0 +0.94 pt/trade over 512 trades, R/DD 0.3
-7. lbk_10_4 | trend_hma_turn_INV | vwap+ema500+vr100_1.5+B_psar | wide c_t12_s60_cd1 | P0 +0.23 pt/trade over 768 trades, R/DD 0.3
-8. gren_7_28 | sw_L3R8_WITH | vwap+ema200+vr800_1.3+B_supertrend | larger-target e_t40_s60_T0_cd5 | P0 +0.23 pt/trade over 1256 trades, R/DD 0.3
-9. uni_10_30 | bands_donchian_WITH | ema500+vr800_1.5+dlt+B_ma_kama | larger-target e_t120_s30_T0_cd5 | P0 +0.42 pt/trade over 1085 trades, R/DD 0.3
-10. rv1m_12_12 | momentum_cci_WITH | ema100+vr100_1.5+B_ma_kama | half-at-target p_t8_s22_cd5 | P0 +0.53 pt/trade over 461 trades, R/DD 0.3
-11. uni_7_28 | sw_L5R10_WITH | ema100+vr800_1+B_adx_di | half-at-target p_t2_s30_cd5 | P0 +0.34 pt/trade over 509 trades, R/DD 0.2
-12. gren_10_30 | bands_keltner_WITH | ema100+vr100_1.2+B_supertrend | larger-target e_t60_s120_T0_cd5 | P0 +0.75 pt/trade over 627 trades, R/DD 0.2
-13. uni_40_120 | trend_heikin_WITH | vr800_1.3+dlt+B_psar | larger-target e_t40_s60_T0_cd5 | P0 +0.35 pt/trade over 654 trades, R/DD 0.2
-14. cusum_28 | trend_hma_turn_INV | vwap+ema100+B_adx_di | half-at-target p_t3.75_s15_cd5 | P0 +0.17 pt/trade over 309 trades, R/DD 0.1
-15. gren_5_10 | momentum_stoch_WITH | ema100+vr1000_1.3 | half-at-target p_t3.75_s30_cd5 | P0 +0.19 pt/trade over 565 trades, R/DD 0.1
-16. lbk_20_2 | trend_ma_ema_WITH | vwap+ema200+vr800_1.5+B_psar | larger-target e_t120_s60_T0_cd5 | P0 +0.52 pt/trade over 513 trades, R/DD 0.1
-
-## Thin (>=0.5 trade/session)
-1. rv1m_12_15 | momentum_stoch_INV | vwap+ema100+vr1000_1.3+B_supertrend | half-at-target p_t5_s8_cd5 | P0 +0.72 pt/trade over 479 trades, R/DD 1.6
-2. ha_time_m_10 | structure_orb_WITH | ema200+vr1000_1.3 | larger-target e_t120_s15_T0_cd5 | P0 +2.92 pt/trade over 99 trades, R/DD 1.1
-3. rv1m_12_3 | momentum_stoch_INV | vwap+ema500+lb20+vr100_1.2+B_supertrend | half-at-target p_t5_s22_cd5 | P0 +1.49 pt/trade over 228 trades, R/DD 1.0
-4. rv_12_3 | momentum_cci_INV | vwap+vr100_1.2+B_heikin | larger-target e_t40_s120_T0_cd5 | P0 +1.33 pt/trade over 405 trades, R/DD 0.7
-5. uni_20_40 | trend_hma_turn_WITH | vwap+ema200+vr800_1.5+B_ma_ema | larger-target e_t60_s60_T0_cd5 | P0 +1.20 pt/trade over 866 trades, R/DD 0.7
-6. gren_7_21 | momentum_stoch_INV | ema200+vr100_1.2+B_supertrend | larger-target e_t120_s30_T0_cd5 | P0 +1.25 pt/trade over 1060 trades, R/DD 0.7
-7. rv1m_10_3 | trend_macd_INV | vwap+ema100+vr100_1.2+B_adx_di | half-at-target p_t3.75_s30_cd5 | P0 +1.32 pt/trade over 273 trades, R/DD 0.6
-8. rv1m_10_19 | trend_heikin_WITH | ema500+vr800_1 | half-at-target p_t5_s15_cd5 | P0 +0.63 pt/trade over 346 trades, R/DD 0.6
-9. ha_time_m_10 | bands_donchian_WITH | vwap+ema100+vr100_1.5 | larger-target e_t120_s60_T0_cd5 | P0 +2.74 pt/trade over 150 trades, R/DD 0.6
-10. rv1m_12_18 | trend_psar_WITH | vwap+ema200+vr800_1.3+B_hma_turn | wide c_t6_s100_cd1 | P0 +0.63 pt/trade over 307 trades, R/DD 0.6
-11. uni_7_21 | sw_L10R20_INV | ema200+vr100_1.2 | half-at-target p_t5_s30_cd5 | P0 +1.42 pt/trade over 413 trades, R/DD 0.5
-12. gren_14_84 | sw_L5R10_WITH | ema500+lb20+B_psar | half-at-target p_t2_s30_cd5 | P0 +0.72 pt/trade over 380 trades, R/DD 0.5
-13. rv1m_30_3 | momentum_stoch_INV | vwap+lb20+vr800_1.3+B_macd | larger-target e_t60_s120_T0_cd5 | P0 +1.89 pt/trade over 219 trades, R/DD 0.5
-14. rv1m_5_3 | trend_macd_INV | vr800_1.3+B_ma_kama | half-at-target p_t5_s30_cd5 | P0 +0.84 pt/trade over 520 trades, R/DD 0.4
-15. rv_10_19 | trend_psar_INV | vwap+ema100+lb20+vr100_1.5+B_supertrend | half-at-target p_t3.75_s30_cd5 | P0 +0.57 pt/trade over 382 trades, R/DD 0.4
-16. rv1m_10_12 | momentum_stoch_INV | ema500+vr1000_1.3 | half-at-target p_t3.75_s30_cd5 | P0 +0.50 pt/trade over 364 trades, R/DD 0.4
-17. rng_56 | momentum_roc_WITH | vwap+ema500+B_supertrend | half-at-target p_t3.75_s30_cd5 | P0 +1.23 pt/trade over 136 trades, R/DD 0.4
-18. kagi_20 | momentum_cci_WITH | vwap+ema200+lb20+vr800_1+B_macd | half-at-target p_t8_s22_cd5 | P0 +0.85 pt/trade over 211 trades, R/DD 0.4
-19. vsess_80 | trend_hma_turn_INV | vwap+B_ma_kama | larger-target e_t60_s60_T0_cd5 | P0 +0.61 pt/trade over 331 trades, R/DD 0.3
-20. uni_30_60 | bands_vwap_WITH | ema100+vr100_1.5+B_adx_di | half-at-target p_t5_s30_cd5 | P0 +0.90 pt/trade over 217 trades, R/DD 0.3
-21. rv1m_5_3 | momentum_cci_INV | ema200+B_hma_turn | larger-target e_t120_s30_T60_cd5 | P0 +1.11 pt/trade over 238 trades, R/DD 0.3
-22. rv_25_3 | trend_heikin_WITH | vr800_1.5+B_supertrend | larger-target e_t120_s60_T0_cd5 | P0 +0.94 pt/trade over 512 trades, R/DD 0.3
-23. lbk_10_4 | trend_hma_turn_INV | vwap+ema500+vr100_1.5+B_psar | wide c_t12_s60_cd1 | P0 +0.23 pt/trade over 768 trades, R/DD 0.3
-24. gren_7_28 | sw_L3R8_WITH | vwap+ema200+vr800_1.3+B_supertrend | larger-target e_t40_s60_T0_cd5 | P0 +0.23 pt/trade over 1256 trades, R/DD 0.3
-25. uni_10_30 | bands_donchian_WITH | ema500+vr800_1.5+dlt+B_ma_kama | larger-target e_t120_s30_T0_cd5 | P0 +0.42 pt/trade over 1085 trades, R/DD 0.3
-26. rv1m_12_12 | momentum_cci_WITH | ema100+vr100_1.5+B_ma_kama | half-at-target p_t8_s22_cd5 | P0 +0.53 pt/trade over 461 trades, R/DD 0.3
-27. ha_rng_40 | momentum_roc_INV | ema200+vr100_1.2 | wide c_t8_s100_cd1 | P0 +0.56 pt/trade over 180 trades, R/DD 0.2
-28. vsess_120 | momentum_stoch_INV | lb100 | half-at-target p_t8_s30_cd5 | P0 +0.68 pt/trade over 165 trades, R/DD 0.2
-29. uni_7_28 | sw_L5R10_WITH | ema100+vr800_1+B_adx_di | half-at-target p_t2_s30_cd5 | P0 +0.34 pt/trade over 509 trades, R/DD 0.2
-30. rng_20 | sw_L7R15_INV | ema200+vr1000_1.3 | half-at-target p_t8_s30_cd5 | P0 +0.57 pt/trade over 162 trades, R/DD 0.2
-31. gren_10_30 | bands_keltner_WITH | ema100+vr100_1.2+B_supertrend | larger-target e_t60_s120_T0_cd5 | P0 +0.75 pt/trade over 627 trades, R/DD 0.2
-32. dol_500 | trend_psar_INV | vwap+ema500+vr100_1.5+B_macd | larger-target e_t40_s120_T60_cd5 | P0 +0.45 pt/trade over 218 trades, R/DD 0.2
-33. uni_40_120 | trend_heikin_WITH | vr800_1.3+dlt+B_psar | larger-target e_t40_s60_T0_cd5 | P0 +0.35 pt/trade over 654 trades, R/DD 0.2
-34. rv1m_20_15 | trend_heikin_WITH | vwap+vr100_1.5+B_hma_turn | larger-target e_t40_s15_T0_cd5 | P0 +0.28 pt/trade over 327 trades, R/DD 0.2
-35. vib_10000 | trend_heikin_WITH | vwap+ema500+vr800_1.5+B_adx_di | larger-target e_t60_s60_T0_cd5 | P0 +0.52 pt/trade over 191 trades, R/DD 0.1
-36. cusum_28 | trend_hma_turn_INV | vwap+ema100+B_adx_di | half-at-target p_t3.75_s15_cd5 | P0 +0.17 pt/trade over 309 trades, R/DD 0.1
-37. gren_5_10 | momentum_stoch_WITH | ema100+vr1000_1.3 | half-at-target p_t3.75_s30_cd5 | P0 +0.19 pt/trade over 565 trades, R/DD 0.1
-38. lbk_20_2 | trend_ma_ema_WITH | vwap+ema200+vr800_1.5+B_psar | larger-target e_t120_s60_T0_cd5 | P0 +0.52 pt/trade over 513 trades, R/DD 0.1
-39. gren_40_160 | momentum_willr_INV | ema100+vr800_1.3+B_psar | half-at-target p_t8_s15_cd5 | P0 +0.13 pt/trade over 433 trades, R/DD 0.1
-40. rv1m_12_10 | structure_breakout_WITH | vwap+ema100+vr1000_1.3+B_hma_turn | larger-target e_t60_s60_T0_cd5 | P0 +0.19 pt/trade over 433 trades, R/DD 0.1
-41. gren_10_40 | sw_L5R10_INV | ema200+vr100_1.2+B_adx_di | half-at-target p_t2_s22_cd5 | P0 +0.19 pt/trade over 300 trades, R/DD 0.1
-42. gren_7_28 | pullback_ema_INV | vwap+vr100_1.2+B_ma_kama | larger-target e_t120_s60_T0_cd5 | P0 +0.15 pt/trade over 488 trades, R/DD 0.0
-43. rv_12_4 | sw_L10R20_WITH | vwap+ema500+lb100+dlt+B_supertrend | larger-target e_t20_s120_T60_cd5 | P0 +0.12 pt/trade over 431 trades, R/DD 0.0
-44. uni_5_30 | trend_supertrend_INV | vr800_1+dlt+B_ma_kama | wide c_t12_s150_cd1 | P0 +0.04 pt/trade over 375 trades, R/DD 0.0
+| # | row | trigger | filter set | bracket | cluster | P0 n | P0 net $ | P0 DD $ | P0 R/DD | P1 net $ | P2 net $ | P3 net $ | P4 net $ |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| 1 | tick_300 | LAD_bands_vwap_break_native_35136_both_WITH | ema500+vr800_1.3+B_psar | c_t8_s60_cd1 | 6 | 168 | 8,855 | 1,494 | 5.9 | 7,127 | 6,242 | 3,041 | 3,747 |
+| 2 | rng_14 | LAD_structure_swing_bos_92491_long_WITH | lb100+vr800_1 | c_t12_s100_cd1 | 45 | 240 | 16,399 | 3,614 | 4.5 | 11,533 | 20,647 | -22,835 | 1,024 |
+| 3 | vsess_50 | LAD_momentum_mvote_v4of5_76438_long_WITH | bare | e_t120_s15_T0_cd5 | 1 | 242 | 30,815 | 7,151 | 4.3 | 21,045 | 21,831 | 5,895 | 26,854 |
+| 4 | renko_10 | LAD_pullback_ema_depth_native_25030_long_WITH | ema100+vr800_1+dlt+B_ma_ema | e_t120_s120_T60_cd5 | 1 | 201 | 27,723 | 6,434 | 4.3 | 24,329 | 18,077 | -4,683 | 5,726 |
+| 5 | dchg_20 | LAD_momentum_cci_brk_native_54400_long_WITH | vwap+ema200+vr800_1+dlt+B_supertrend | c_t6_s40_cd1 | 1 | 250 | 8,817 | 2,103 | 4.2 | 6,302 | 6,243 | -7,682 | -1,144 |
+| 6 | vsess_120 | LAD_tape_sizemix_small_fade_84033_long_WITH | vwap+vr800_1 | c_t12_s40_cd1 | 64 | 220 | 14,494 | 3,461 | 4.2 | 12,292 | 10,252 | -10,503 | 2,125 |
+| 7 | vsess_200 | LAD_barnative_run_cont_28519_long_WITH | B_supertrend&B_macd+vwap+ema200 | e_t120_s30_T0_cd5 | 11 | 236 | 41,153 | 9,828 | 4.2 | 25,310 | 30,185 | -18,089 | 23,397 |
+| 8 | kagi_20 | LAD_levels_fibr_dev_false_break_native_10586_long_WITH | vwap+lb20+B_macd | e_t120_s120_T60_cd5 | 1 | 281 | 50,203 | 12,027 | 4.2 | 32,813 | 32,584 | 11,004 | 9,021 |
+| 9 | renko_10 | LAD_pullback_ema_depth_native_69571_long_WITH | ema100+vr800_1+dlt+B_ma_ema | e_t120_s120_T60_cd5 | 3 | 203 | 27,302 | 6,562 | 4.2 | 24,329 | 17,130 | -2,240 | 6,278 |
+| 10 | tm15 | LAD_momentum_mvote_v4of5_native_2562_long_WITH | B_supertrend&B_macd | e_t120_s30_T0_cd5 | 34 | 247 | 31,897 | 7,941 | 4.0 | 30,371 | 23,631 | -343 | 13,837 |
+| 11 | tm240 | LAD_bands_bollinger_walk_25825_both_WITH | B_psar&B_adx_di | e_t120_s30_T0_cd5 | 1 | 253 | 39,203 | 9,867 | 4.0 | 27,359 | 25,774 | 4,393 | 3,137 |
+| 12 | kagi_14 | LAD_bands_bollinger_break_68980_long_WITH | lb100+vr800_1+B_macd | c_t12_s60_cd1 | 9 | 229 | 13,806 | 3,531 | 3.9 | 9,407 | 10,955 | -9,283 | 1,474 |
+| 13 | kagi_20 | LAD_bands_atrchan_break_ext_native_90416_long_WITH | vwap+lb20+B_macd | e_t120_s30_T0_cd5 | 2 | 210 | 34,101 | 8,733 | 3.9 | 37,002 | 20,796 | 4,605 | 16,300 |
+| 14 | tick_300 | LAD_bands_vwap_break_native_86192_both_WITH | B_ma_ema&B_psar+vwap+ema200+vr800_1.3+dlt | c_t12_s60_cd1 | 11 | 164 | 10,918 | 2,854 | 3.8 | 6,661 | 12,318 | 6,254 | 8,230 |
+| 15 | rng_14 | LAD_tape_div_conf_follow_27246_long_WITH | ema500+lb100+vr800_1+dlt+B_hma_turn | c_t12_s100_cd1 | 28 | 344 | 16,308 | 4,313 | 3.8 | 23,902 | 11,055 | -6,483 | -373 |
+| 16 | tm15 | LAD_structure_inside_outside_38633_long_WITH | vwap+ema200+lb20+vr100_1.2+B_heikin | e_t120_s15_T0_cd5 | 3 | 296 | 21,265 | 5,785 | 3.7 | 17,769 | 22,309 | 6,200 | 14,565 |
+| 17 | time_s_5 | LAD_pullback_ema_count_native_53648_both_WITH | ema200+lb20+vr800_1.5+B_adx_di | e_t120_s30_T0_cd5 | 15 | 390 | 35,862 | 9,849 | 3.6 | 25,350 | 23,316 | 2,851 | 22,404 |
+| 18 | vsess_80 | LAD_trend_libstack_ema_hold_86224_both_WITH | vr100_1.2+B_supertrend | e_t120_s30_T0_cd5 | 3 | 182 | 28,870 | 8,086 | 3.6 | 19,328 | 18,925 | 16,532 | 9,448 |
+| 19 | dchg_10 | LAD_levels_stack_reject_96666_both_INV | ema500+vr800_1+B_supertrend | c_t12_s60_cd1 | 1 | 220 | 13,322 | 3,760 | 3.5 | 9,089 | 12,539 | 6,046 | 4,127 |
+| 20 | pasl_10 | LAD_bands_envelope_break_sma_16099_both_WITH | ema200+lb20+vr1000_1.3+B_heikin | c_t12_s40_cd1 | 10 | 578 | 19,648 | 5,714 | 3.4 | 13,985 | 11,954 | 134 | 1,759 |
+| 21 | vol_500 | LAD_momentum_rsi_mom_58935_both_WITH | vwap+vr800_1.3+dlt+B_macd | c_t4_s100_cd1 | 4 | 171 | 6,814 | 2,012 | 3.4 | 7,514 | 4,714 | -11,827 | 2,127 |
+| 22 | vsess_120 | LAD_bands_atrchan_break_ext_native_13365_long_WITH | vwap+vr100_1.2+B_supertrend | e_t120_s30_T0_cd5 | 2 | 161 | 24,959 | 7,374 | 3.4 | 15,229 | 20,206 | -527 | 9,815 |
+| 23 | vsess_120 | LAD_levels_opens_false_break_native_16517_long_WITH | bare | e_t120_s15_T0_cd5 | 4 | 216 | 23,207 | 6,886 | 3.4 | 16,649 | 20,053 | -10,289 | 7,303 |
+| 24 | kagi_14 | LAD_bands_bollinger_break_native_13365_long_WITH | lb100+vr800_1+B_macd | c_t12_s60_cd1 | 12 | 227 | 12,537 | 3,729 | 3.4 | 9,648 | 9,723 | -2,995 | 616 |
+| 25 | tm30 | LAD_bands_vwap_break_55586_both_WITH | ema100+vr800_1+B_macd | e_t120_s60_T0_cd5 | 9 | 280 | 38,440 | 11,646 | 3.3 | 35,715 | 30,299 | 4,232 | 31,240 |
+| 26 | tm120 | LAD_manual_macd_sigcross_native_64413_long_WITH | vwap+vr800_1.5+dlt+B_supertrend | e_t120_s30_T0_cd5 | 9 | 278 | 29,183 | 8,901 | 3.3 | 20,969 | 18,127 | 932 | 23,286 |
+| 27 | mrenko_14 | LAD_trend_libstack_ema_hold_18325_long_WITH | bare | e_t120_s30_T0_cd5 | 2 | 429 | 47,639 | 14,789 | 3.2 | 29,070 | 29,747 | -172 | 17,875 |
+| 28 | dchg_10 | LAD_momentum_mvote_v4of5_native_76438_long_WITH | lb20+vr800_1+dlt | c_t12_s60_cd1 | 14 | 270 | 10,366 | 3,232 | 3.2 | 6,858 | 6,753 | 8,322 | -3,880 |
+| 29 | swing_atr_0.1 | LAD_momentum_rsi_mom_native_47558_long_WITH | vwap+lb100+vr800_1+B_hma_turn | e_t120_s15_T0_cd5 | 5 | 242 | 28,962 | 9,051 | 3.2 | 26,430 | 20,101 | -1,448 | 34,106 |
+| 30 | renko_10 | LAD_structure_libpattern_threebar_97866_both_WITH | ema200+vr800_1+B_macd | e_t40_s120_T0_cd5 | 12 | 333 | 33,511 | 10,737 | 3.1 | 28,429 | 21,815 | -5,961 | 1,400 |
+| 31 | cusum_14 | LAD_momentum_cci_brk_55513_long_WITH | B_psar&B_adx_di+vwap+ema200 | e_t120_s30_T0_cd5 | 1 | 329 | 36,621 | 11,772 | 3.1 | 29,791 | 26,271 | -8,198 | 16,574 |
+| 32 | tm15 | LAD_levels_book_walls_loose_break_25839_both_INV | vwap+ema200+vr800_1.5+B_adx_di | e_t120_s30_T0_cd5 | 4 | 172 | 29,813 | 9,639 | 3.1 | 19,148 | 17,899 | 14,117 | 10,019 |
+| 33 | drb_700 | LAD_bands_envelope_break_sma_57394_long_WITH | K2of3[supertrend;psar;adx_di] | e_t120_s30_T0_cd5 | 7 | 286 | 28,681 | 9,276 | 3.1 | 19,896 | 18,473 | 14,404 | 22,892 |
+| 34 | dol_500 | LAD_momentum_roc_break_native_4043_both_WITH | bare | e_t40_s60_T0_cd5 | 7 | 435 | 23,728 | 7,861 | 3.0 | 15,348 | 21,562 | 9,812 | -4,756 |
+| 35 | dib_400 | LAD_bands_bollinger_break_17265_long_WITH | vwap+ema500+lb100+vr800_1.3+dlt+B_supertrend | c_t12_s60_cd1 | 26 | 442 | 21,202 | 7,056 | 3.0 | 14,397 | 13,533 | -4,352 | 8,231 |
+| 36 | rng_10 | LAD_tape_speed_follow_native_60694_long_WITH | lb100+B_heikin | e_t120_s60_T0_cd5 | 19 | 308 | 43,987 | 15,414 | 2.9 | 34,199 | 27,503 | 7,317 | 13,133 |
+| 37 | kagi_14 | LAD_tape_div_conf_follow_30336_long_WITH | ema500+lb100+vr800_1+dlt+B_heikin | c_t12_s40_cd1 | 14 | 252 | 11,982 | 4,231 | 2.8 | 7,435 | 7,982 | -10,125 | 1,602 |
+| 38 | renko_40 | LAD_levels_profile_nodes_break_55298_both_WITH | bare | e_t120_s15_T0_cd5 | 1 | 284 | 21,125 | 7,469 | 2.8 | 23,818 | 12,923 | 16,810 | 3,235 |
+| 39 | cusum_28 | LAD_momentum_mvote_v3of5_native_65625_both_WITH | vwap+ema500+dlt+B_psar | c_t8_s150_cd1 | 8 | 409 | 19,505 | 6,915 | 2.8 | 17,764 | 12,043 | 7,804 | 2,094 |
+| 40 | renko_10 | LAD_levels_gaps_break_native_1274_both_WITH | vwap+ema200+lb20+B_heikin | d_x25_T35_cd1 | 45 | 348 | 11,945 | 4,252 | 2.8 | 11,097 | 7,254 | 2,083 | 4,398 |
+| 41 | vol_1100 | LAD_momentum_mvote_v3of5_76438_long_WITH | bare | e_t20_s60_T0_cd5 | 3 | 303 | 15,773 | 5,651 | 2.8 | 11,492 | 18,664 | -471 | 10,521 |
+| 42 | vsess_600 | LAD_xmarket_rates_against_ZN_19780_long_WITH | ema200+vr1000_1.3 | e_t120_s30_T0_cd5 | 5 | 155 | 17,855 | 6,455 | 2.8 | 18,673 | 24,605 | 2,031 | 27,773 |
+| 43 | time_m_5 | LAD_bands_vwap_break_native_30200_long_WITH | bare | e_t120_s30_T0_cd5 | 1 | 249 | 23,825 | 8,637 | 2.8 | 23,058 | 18,449 | -2,873 | 24,302 |
+| 44 | tm120 | LAD_trend_libstack_ema_stack_154_long_WITH | bare | c_t6_s60_cd1 | 1 | 297 | 6,986 | 2,567 | 2.7 | 5,792 | 6,174 | -6,815 | -7,367 |
+| 45 | tick_800 | LAD_tape_delta_follow_84473_both_WITH | bare | e_t60_s30_T0_cd5 | 4 | 394 | 21,798 | 8,054 | 2.7 | 19,698 | 14,217 | -14,351 | 13,739 |
+| 46 | pnf_7 | LAD_levels_vwap_break_63797_long_WITH | ema200+vr100_1.2+B_supertrend | d_x25_T60_cd1 | 8 | 318 | 11,506 | 4,300 | 2.7 | 9,167 | 15,106 | -3,248 | 6,819 |
+| 47 | renko_10 | LAD_structure_libpattern_threebar_97866_long_WITH | vwap+vr800_1+B_macd | e_t120_s60_T60_cd5 | 19 | 215 | 26,625 | 10,017 | 2.7 | 16,493 | 17,922 | -744 | 8,828 |
+| 48 | rng_10 | LAD_structure_libpattern_engulf_57885_long_WITH | vwap+ema500+vr800_1+dlt | e_t60_s60_T0_cd5 | 36 | 391 | 32,049 | 12,111 | 2.6 | 26,296 | 20,480 | 5,349 | 10,122 |
+| 49 | tm15 | LAD_tape_stoprun_fade_30336_long_WITH | vwap+vr100_1.2+dlt+B_adx_di | e_t60_s30_T0_cd5 | 23 | 584 | 25,960 | 9,856 | 2.6 | 15,793 | 18,586 | -8,609 | 10,807 |
+| 50 | tick_800 | LAD_bands_atrchan_break_ext_259_long_WITH | bare | e_t120_s15_T0_cd5 | 2 | 250 | 20,092 | 7,687 | 2.6 | 16,047 | 23,589 | 5,713 | -4,408 |
