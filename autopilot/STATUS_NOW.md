@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 20:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 20:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-01 20:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 6 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-01 20:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -10 s; ql_drivers alive before=30 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-01 20:30Z
+2026-12-01 20:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-01 20:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 175.3 GB; live reservations 80 (80 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.97, 4.70, 5.38
+Server 1 (this box): MemAvail 174.4 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.49, 4.94, 5.33
   by tag: 
-  cell-months finished last hour (DONE markers): 9700
+  cell-months finished last hour (DONE markers): 10649
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 91.95, 93.82, 94.76|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 87.65, 88.75, 91.35|/dev/md2         28T  2.9T   26T  11% /mnt/l2|76|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 91.95, 93.82, 94.76|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261201_1815Z_Josh-fix-the-volume-bar-mismatch.md 20261201_1820Z_Josh-asia-lineup-from-the-whole-passer-list.md 20261201_1938Z_Josh-robust-cells-only-and-next-packs.md 20261201_1945Z_Josh-go-asia-true-passer-list-and-exact-split.md 20261201_1948Z_Josh-ny-fib-in-ny-pm-test.md
+20261201_1820Z_Josh-asia-lineup-from-the-whole-passer-list.md 20261201_1938Z_Josh-robust-cells-only-and-next-packs.md 20261201_1945Z_Josh-go-asia-true-passer-list-and-exact-split.md 20261201_1948Z_Josh-ny-fib-in-ny-pm-test.md 20261201_2050Z_Josh-momentum-bars-not-reproducible-on-nt8.md
