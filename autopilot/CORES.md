@@ -1,4 +1,3 @@
-2026-11-30 15:10Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
 2026-11-30 15:10Z | WARNING serverD below 85% busy for 16 readings in a row with jobs pending
 2026-11-30 15:10Z | WARNING server2 below 85% busy for 15 readings in a row with jobs pending
 2026-11-30 15:10Z | AUTO-FILL step run: dispatcher alive pid 150564/150565
@@ -298,3 +297,5 @@
 2026-12-01 01:20Z | WARNING serverB below 85% busy for 14 readings in a row with jobs pending
 2026-12-01 01:20Z | HOST SLOT_HEAL PRODUCING NOTHING (01:20Z W-GRIDOPS SELF-HEAL: serverB engine slots 7 of 102 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3474261, supervisor restarts it (once per 30 min per ho)
 2026-12-01 01:25Z | box1: busy 98%, load1 59.59, workers 16, MemAvail 65 GB | server2: busy 100%, load1 98.23, workers 44, MemAvail 800 GB | pending box1-eligible 473918 / server2-eligible 664 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 183.76, workers 105 (grid) + 100 (engine), 128 threads, MemAvail 894 GB | serverB: busy 90%, load1 109.58, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 933 GB | serverC: busy 100%, load1 365.93, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 1096 GB | serverD: busy 100%, load1 238.63, workers 1 (grid) + 146 (engine), 64 threads, MemAvail 1263 GB
+2026-12-01 01:30Z | box1: busy 98%, load1 55.50, workers 15, MemAvail 62 GB | server2: busy 100%, load1 100.74, workers 44, MemAvail 737 GB | pending box1-eligible 473881 / server2-eligible 386 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 184.62, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 887 GB | serverB: busy 100%, load1 188.23, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 851 GB | serverC: busy 100%, load1 355.25, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 1149 GB | serverD: busy 100%, load1 260.39, workers 1 (grid) + 149 (engine), 64 threads, MemAvail 1242 GB
+2026-12-01 01:30Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
