@@ -623,3 +623,114 @@ time ET (bar close) | bar | E | module side | trade side | vwap side (value) | e
 2026-11-12 22:10:58 | 93722 | E | -1 | -1 | PASS c28456.25<vw28522.70 | PASS c28456.25 ema200 28463.14 | PASS state-1 | PASS state-1 | PASS | TAKEN
 ```
 
+
+
+## EX-PACKS 19:39Z 1938Z: EXACT-SPLIT BUILDER for vol_500 (EX_RM.md finding A; volume-clock rows are exact-split from now on) - the rule in code form
+This page's older vectors above are on the STORED rule (the crossing print stays whole in the closing bar). The relay codes the exact-split rule below; the SPEC table at the end of this section is on EXACT-SPLIT run-merged (xR) rows rebuilt locally. For vol_500: threshold per print = 500 x s_vol(td) contracts, s_vol = median of the prior 20 corrected stats_day volumes (> 0, >= 5) / R0 vol (610,702), per trading date; N_eff = ceil(threshold).
+#### Builder code and rule
+```
+# code/ex_rm/split_build.py (verbatim): prints(), k_split(), the row table and build()
+def prints(ts, px, sz, side, iid, key, mode):
+    n = len(ts); same = np.r_[False, (key[1:] == key[:-1]) & (iid[1:] == iid[:-1]) & (px[1:] == px[:-1]) & (side[1:] == side[:-1])]
+    if mode == 'T': same[:] = False
+    s = np.flatnonzero(~same); e = np.r_[s[1:], n] - 1
+    sz2 = np.add.reduceat(sz.astype(np.int64), s)
+    nxt = np.r_[ts[s[1:]], ts[-1]]; lastin = np.r_[(key[s[1:]] != key[s[:-1]]) | (iid[s[1:]] != iid[s[:-1]]), True]
+    known = np.where(lastin, ts[e], nxt)
+    return ts[s], known, px[s], sz2, side[s], iid[s], key[s], s
+@njit(cache=True)
+def k_split(t0s, kts, px, sz, side, iid, key, unit, thr, mode, cap):
+    nn = len(px); out = np.zeros((cap, NC), np.int64); nb = 0; opn = False; bidx = 0
+    o = h = l = c = 0; vol = 0; n = 0; dlt = 0; t0 = 0; cum = 0.0
+    for i in range(nn):
+        if i > 0 and (key[i] != key[i-1] or iid[i] != iid[i-1]):
+            if opn:
+                _emit(out, nb, key[i-1], bidx, o, h, l, c, vol, n, dlt, t0, kts[i-1], kts[i-1], iid[i-1], 1); nb += 1
+            opn = False; bidx = 0; cum = 0.0
+        rem = sz[i]; p = px[i]; s = side[i]; first = True
+        while rem > 0:
+            if not opn:
+                opn = True; o = p; h = p; l = p; vol = 0; n = 0; dlt = 0; t0 = t0s[i]; cum = 0.0
+            if mode == 0: need = int(np.ceil((thr[i] - cum) / unit[i] - 1e-9))
+            else:
+                if s > 0: need = int(np.ceil(thr[i] - cum - 1e-9))
+                elif s < 0: need = int(np.ceil(thr[i] + cum - 1e-9))
+                else: need = rem + 1
+            if need < 1: need = 1
+            take = need if rem >= need else rem
+            if p > h: h = p
+            if p < l: l = p
+            c = p; vol += take; n += 1; dlt += s * take
+            if mode == 0: cum += unit[i] * take
+            else: cum += s * take
+            rem -= take
+            if take == need:
+                _emit(out, nb, key[i], bidx, o, h, l, c, vol, n, dlt, t0, kts[i], kts[i], iid[i], 0); nb += 1; bidx += 1; opn = False; cum = 0.0
+    if opn:
+        _emit(out, nb, key[nn-1], bidx, o, h, l, c, vol, n, dlt, t0, kts[nn-1], kts[nn-1], iid[nn-1], 1); nb += 1
+    return out[:nb]
+    t, td, code = r; key = td * 10 + code; ts = t.ts.values; px = t.px.values.astype(np.int64); sz = t.sz.values.astype(np.int64); sd = t.side.values.astype(np.int64); iid = t.iid.values.astype(np.int64)
+def build(ym):
+    r = BM.month_trades(ym)
+    if r is None: return
+    t, td, code = r; key = td * 10 + code; ts = t.ts.values; px = t.px.values.astype(np.int64); sz = t.sz.values.astype(np.int64); sd = t.side.values.astype(np.int64); iid = t.iid.values.astype(np.int64)
+    sc = BM.scales()
+    for conv in CONVS:
+        t0s, kts, p2, s2, d2, i2, k2, ix0 = prints(ts, px, sz, sd, iid, key, conv)
+        tdp = td[ix0]; ix = np.minimum(np.searchsorted(sc['td'], tdp), len(sc['td']) - 1); codep = code[ix0]
+        svol = np.zeros(len(p2))
+        for cd in range(6):
+            m = codep == cd; svol[m] = sc['sess_vol'][cd][ix[m]]
+        for nm, fam, P in ROWS:
+            if SEL and nm not in SEL: continue
+            unit = np.ones(len(p2)); mode = 0
+            if fam == 'vol': thr = P * sc['s_vol'][ix]
+            elif fam == 'vsess': thr = np.maximum(svol / P, 1.0)
+            elif fam == 'dlt': thr = P * sc['s_vol'][ix]; mode = 1
+            else: thr = P * 300000.0 * sc['s_dol'][ix]; unit = p2 * 5.0
+            thr = thr * JIT
+            o = k_split(t0s, kts, p2, s2, d2, i2, k2, unit, thr, mode, len(p2) + 10)
+            df = BM.finish(o, nm)
+            if df is None: continue
+            d = '%s/x%s%s/%s/' % (OUT, conv, ('' if JIT == 1 else 'j%g' % JIT), nm); os.makedirs(d, exist_ok=True); df.to_parquet(d + ym + '.parquet', compression='zstd', index=False)
+    print('built', ym, flush=True)
+```
+- Rule in words (all from the code above): (1) PRINT = D8 run merge: consecutive records with the same price AND the same aggressor side, no time condition, never across a session (sess_id) or contract change; size summed; the merged print's ts = FIRST record; its KNOWN time = the first record of the NEXT print (last print of a session = its own last record). (2) THRESHOLD per print = max(sess_vol(td, session code) / 50, 1.0) contracts, sess_vol = median of the previous 20 corrected stats_sess volumes of THAT session code (>= 5 positive, else nearest valid, bfill/ffill); N_eff = ceil(threshold - 1e-9) contracts remaining. (3) CROSSING PRINT IS SPLIT: need = ceil(thr - cum); if the print's remaining size >= need, take = need: the bar closes with `take` contracts of this print at THIS print's price (high/low/close include that price, delta += side x take, vol += take, n += 1), the REMAINDER (rem - take) opens the NEXT bar at the SAME price and side (o = h = l = p, delta = side x remainder carried into the next bar) and the loop repeats if the remainder alone crosses again; so every full bar holds exactly N_eff contracts. (4) Known time of a closing bar = the known time of the print that carried the closing contracts (xR: the first record of the next print; xT = raw T records: the record's own ts). (5) Resets: cum, open bar and bidx reset at every session or contract change; the unfinished last bar of the session is emitted with part = 1 (known at its last print, never a signal bar). (6) Scale: thresholds change only at the trading-date roll (18:00 ET), from the corrected tables.
+
+
+## SPEC 1732Z (RDO15-exact-split; EX-PACKS, order DIRECTIVE_20261201_1732Z): the checklist for coding, test-vector dates 2026-11-10 and 2026-11-13
+Checklist cross-reference (where each item is in this page): bar row builder = 'Bar row' and the code-level Item on the row builder (times in this page are ET; time-bar boundaries / brick / box rules and the scale rule are stated there); trigger = code-level trigger Items (every parameter, formula, closed-bar reads, warm-up, seeds); filters = code-level filter section ('Filters, seeds and session behaviour as coded'); entry + bracket = the block right below; test vectors = the 'Extended 60-bar vector' (>= 40 consecutive bars with O/H/L/C-level inputs and every indicator value, ending on trading date 2026-11-13) and the two signal tables below (EVERY eligible signal of trading dates 2026-11-10 and 2026-11-13 with each filter PASS/BLOCK and the number behind it). SECOND DATE FORMAT: dates 2026-11-06 and 2026-11-10, rows = EXACT-SPLIT (xR).
+
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261106, 20261110] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `vol_500`, known at its `t_close` (known_ts). Eligible = Asia (sess_id % 10 == 0, 18:00-02:00 ET) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is traded as emitted (WITH): +1 buy, -1 sell.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, Asia x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t120_s30_T0_cd5`: target 120 pt, stop 30 pt FIXED points from the entry fill, time exit 0; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (02:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261106: 10 eligible Asia signals listed (the date has 48 base signals in all sessions; the other 38 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema200 (value) | B_supertrend (value) | B_adx_di (value) | ALL | TAKEN
+2026-11-05 18:09:14 | 87545 | E | -1 | -1 | PASS c26582.25<vw26638.55 | PASS c26582.25 ema200 26733.70 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-05 18:17:40 | 87554 | E | -1 | -1 | PASS c26487.75<vw26579.02 | PASS c26487.75 ema200 26715.93 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-05 18:26:15 | 87566 | E | +1 | +1 | PASS c26619.75>vw26532.17 | BLOCK c26619.75 ema200 26688.75 | PASS state+1 | PASS state+1 | BLOCK | -
+2026-11-05 18:59:53 | 87586 | E | +1 | +1 | PASS c26624.50>vw26545.11 | BLOCK c26624.50 ema200 26666.07 | PASS state+1 | PASS state+1 | BLOCK | -
+2026-11-05 20:00:35 | 87637 | E | +1 | +1 | PASS c26872.50>vw26697.72 | PASS c26872.50 ema200 26740.77 | PASS state+1 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:03:52 | 87639 | E | +1 | +1 | PASS c26868.25>vw26701.16 | PASS c26868.25 ema200 26743.24 | PASS state+1 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:05:36 | 87641 | E | +1 | +1 | PASS c26908.50>vw26704.30 | PASS c26908.50 ema200 26745.75 | BLOCK state-1 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:31:19 | 87660 | E | +1 | +1 | PASS c26916.00>vw26736.82 | PASS c26916.00 ema200 26774.47 | PASS state+1 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:39:50 | 87664 | E | +1 | +1 | PASS c26918.50>vw26742.90 | PASS c26918.50 ema200 26780.42 | PASS state+1 | BLOCK state-1 | BLOCK | -
+2026-11-05 20:47:21 | 87667 | E | +1 | +1 | PASS c26940.00>vw26746.69 | PASS c26940.00 ema200 26784.31 | PASS state+1 | BLOCK state-1 | BLOCK | -
+```
+##### trading date 20261110: 9 eligible Asia signals listed (the date has 30 base signals in all sessions; the other 21 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema200 (value) | B_supertrend (value) | B_adx_di (value) | ALL | TAKEN
+2026-11-09 18:31:51 | 90421 | E | -1 | -1 | PASS c28019.00<vw28053.68 | PASS c28019.00 ema200 28029.62 | BLOCK state+1 | PASS state-1 | BLOCK | -
+2026-11-09 19:01:44 | 90426 | E | +1 | +1 | PASS c28075.00>vw28054.53 | PASS c28075.00 ema200 28031.03 | PASS state+1 | BLOCK state-1 | BLOCK | -
+2026-11-09 19:31:53 | 90434 | E | -1 | -1 | PASS c28033.00<vw28061.47 | PASS c28033.00 ema200 28033.79 | BLOCK state+1 | PASS state-1 | BLOCK | -
+2026-11-09 20:05:42 | 90446 | E | -1 | -1 | PASS c28003.00<vw28040.47 | PASS c28003.00 ema200 28030.81 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 20:11:01 | 90449 | E | -1 | -1 | PASS c27986.25<vw28036.63 | PASS c27986.25 ema200 28029.80 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 20:26:38 | 90456 | E | -1 | -1 | PASS c27989.25<vw28027.82 | PASS c27989.25 ema200 28026.99 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 20:35:06 | 90459 | E | -1 | -1 | PASS c27983.50<vw28025.21 | PASS c27983.50 ema200 28025.91 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 22:01:14 | 90476 | E | -1 | -1 | PASS c27981.75<vw28020.37 | PASS c27981.75 ema200 28023.15 | PASS state-1 | BLOCK state+1 | BLOCK | -
+2026-11-09 23:26:03 | 90498 | E | -1 | -1 | PASS c27935.50<vw27994.21 | PASS c27935.50 ema200 28003.09 | PASS state-1 | BLOCK state+1 | BLOCK | -
+```
+

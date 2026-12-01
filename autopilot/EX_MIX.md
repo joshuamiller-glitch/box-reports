@@ -8,8 +8,8 @@ LABELS. Engine = TAPE estimator (corrected-scale bars, hf_bulk2 pipeline, Asia s
 * IN-SAMPLE DD vs the 14-cell pool (same search, same N, same income floor, fade cell forced; T3): the best whole-list mix has a LOWER max DD in all 20 (N, floor) cells: median -32% (range -6% to -60%). Plainly, at the same 18 lots and income: N=6, income about +$1.56M: $44.2k vs $66.7k = 34% lower (worst week -$31.4k vs -$40.6k); N=6 at +$1.0M: $32.2k vs $44.7k = 28% lower; N=8 at +$1.3M: $32.7k vs $53.4k = 39% lower. Against the current real-size re-pick lineup (RDO4 x2, RDO5 x4, RDO6 x2, RDO18 x6, RDO25 x4; tape: +$1,568k, DD $99.6k, worst week -$62.7k, worst period +$180k) the whole-list N=6 mix at the same income has DD $44.2k (-56%), worst week -$31.4k. Live rows (EXACT engine): BARE trio +$1,918k / DD $116.1k / worst week -$76.0k; AS BUILT +$1,070k / $51.1k / -$36.5k: the whole-list N=6 mix at +$1.0M (DD $32.2k, worst week -$19.4k, worst period +$147k) is below AS BUILT on DD at equal income, but that is a tape in-sample row against an exact row.
 * IT IS NOT A TIMING EDGE (T6). The same search on week-permuted or day-shifted copies of the cells finds the same DD ($28-39k at N=6, +$1.0M); the best of 4,000 random whole-list mixes at that income has DD $68k (median $147k). The lower DD is diversification of positive-drift, weakly correlated cells.
 * OUT OF SAMPLE (T5, 3 half-year cuts, pick on data before the cut): the UNFILTERED whole-list picks do NOT hold: OOS DD $41-122k per half-year (in-sample $14-39k), OOS net $413-498k over 18 months vs $927k for the fixed re-pick lineup and $766-918k for the 14-pool picks, and they are no better than random mixes from the same list (R/DD percentile 15-85%). With a per-cell consistency filter (5P list: cell positive in every pre-cut block, 650 cells / 308 clusters) the picks beat random mixes (N=6: 98% / 99% / 85%) and N=6 has OOS DD $21k / $32k / $79k per half-year vs 14-pool picks $63k / $63k / $48k, re-pick $51k / $100k / $52k, live AS BUILT $40k / $41k / $31k; OOS net $139k / $201k / $218k (the floor is 70% of the re-pick income by construction). So: the 15-cell pool is NOT a ceiling on DD in-sample, the out-of-sample support for replacing it is partial and only for consistent cells; the latest half-year (2026-05..11) is the weak one (5P N=6 DD $79k).
-* FADE (T7, T9, EX_MIX_fade_passers.csv): 407 fade/inverse passers (180 inverse), 57 positive in all five tape periods, 13 both-sided pure-bar ones. Forcing a fade cell into the mix costs DD in 5 of 12 (floor, N) cells and saves in 4 (T7); differences are small (-4.6k to +2.6k). The forced fade is usually a small cell (rng_20 structure-breakout INV, DD $7k, positive in 3 of 5 periods, or RDO5, which needs depth), not a strong edge. Reproducible on a live NT8 bar feed without depth: pure-bar fades only (T9): vsess_50 VWAP-reject (RDO22 and brackets; volume-session bars, bar convention pending EX-RM), dchg_10 stack-reject (delta-change bars + dlt filter), urenko_20 VWAP-bands reject, time_m_2 VWAP-break INV, cusum_80 profile false-break. RDO5 is NOT live-reproducible (depth, phase-fragile, EX_WALL).
-* EXACT STAGE: tranche 1 (10 time / price-bar cells MX01-MX10) and tranche 2 (MX11-MX20) queued at class -3 (840 rows); partly finished (T10). First exact reads: time_m_10 (MX02) agrees with tape (exact +$64k vs tape +$54k on the same 21 months); pasl_40 (MX01, the most used cell) is weaker on exact in P0 (exact -$7.0k vs tape in the same months higher; 20 of 42 months). Re-pick on exact numbers is not final until the sets reach 42 months; no cell has been chosen for the fit or packs yet.
+* FADE (T7, T9, EX_MIX_fade_passers.csv): 407 fade/inverse passers (180 inverse), 57 positive in all five tape periods, 13 both-sided pure-bar ones. Forcing a fade cell into the mix costs DD in 5 of 12 (floor, N) cells, saves in 6, ties in 1 (T7); the differences are small (-3.5k to +5.9k). The forced fade is usually a small cell (rng_20 structure-breakout INV, DD $7k, positive in 3 of 5 periods, or RDO5, which needs depth), not a strong edge. Reproducible on a live NT8 bar feed without depth: pure-bar fades only (T9): vsess_50 VWAP-reject (RDO22 and brackets; volume-session bars, bar convention pending EX-RM), dchg_10 stack-reject (delta-change bars + dlt filter), urenko_20 VWAP-bands reject, time_m_2 VWAP-break INV, cusum_80 profile false-break. RDO5 is NOT live-reproducible (depth, phase-fragile, EX_WALL).
+* EXACT STAGE: tranche 1 (10 time / price-bar cells MX01-MX10) and tranche 2 (MX11-MX20) queued at class -3 (840 rows); partly finished (T10). First exact reads: time_m_10 (MX02) agrees with tape (exact +$64k vs tape +$54k on the same 21 months); pasl_40 (MX01, the most used cell) is weaker on exact (exact +$13k vs tape +$35k on the same 20 months, P0 -$7.0k). Re-pick on exact numbers is not final until the sets reach 42 months; no cell has been chosen for the fit or packs yet.
 
 
 ### T1. Reference rows (same windows; P0..P4 net, worst week, max DD)
@@ -236,29 +236,111 @@ Pure-bar both-sided fade / inverse passers positive in all five TAPE periods (re
 
 ### T10. Exact stage: exact-engine 1-lot sets TL3_HF_MX01..MX20 (book MF1, p484 fee, day = ET exit + 7 h, Nov 2025 zeroed) vs the tape series of the same cell on the SAME months (months = months finished at write time; only rows with 42 months are final)
 ```
-            set          row                cell  months  trades   P0    P1   P2    P3   P4   ALL    DD  tapeALL(same months)  tapeDD
-0   TL3_HF_MX01      pasl_40   e_t20_s120_T0_cd5      20     570 -7.0  10.5  2.8  -1.7  7.7  13.0  16.8                  35.1    11.8
-1   TL3_HF_MX02    time_m_10    e_t40_s60_T0_cd5      21     605  9.1  11.4  8.3  18.6  1.1  64.2   7.8                  53.8    12.6
-2   TL3_HF_MX03  swing_pct_8  e_t40_s120_T60_cd5       8     458 -4.3   9.3  0.0   0.0  0.0   5.0  17.6                  13.9    15.3
-3   TL3_HF_MX04      pasl_14       c_t12_s60_cd1       3      90  0.0   0.0  0.0   4.1  2.3   8.5   2.2                   9.5     2.3
-4   TL3_HF_MX05         tm30   e_t120_s60_T0_cd5       1      58 -3.7   0.0  0.0   0.0  0.0  -3.7  11.2                  -3.5    11.8
-5   TL3_HF_MX06      pasl_10       c_t12_s40_cd1       2      66  1.5  -1.0  0.0  -2.3  0.0  -1.8   3.7                  -1.7     3.9
-6   TL3_HF_MX07      pasl_14      c_t12_s100_cd1       1      32  0.0   0.6  0.0   0.0  0.0   0.6   2.9                   1.9     3.0
-7   TL3_HF_MX08     renko_20    e_t40_s60_T0_cd5       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                  -4.2     4.2
-8   TL3_HF_MX09    wrenko_10   e_t120_s60_T0_cd5       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   1.1     0.0
-9   TL3_HF_MX10    wrenko_10   e_t120_s60_T0_cd5       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   3.5     0.0
-10  TL3_HF_MX11     time_m_4      c_t12_s150_cd1       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   0.0     0.0
-11  TL3_HF_MX12      pasl_14      c_t12_s100_cd1       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   0.5     0.0
-12  TL3_HF_MX13     time_m_4       d_x25_T60_cd1       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   0.0     0.0
-13  TL3_HF_MX14         tm15   e_t120_s30_T0_cd5       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   2.4     0.0
-14  TL3_HF_MX15     renko_10       d_x25_T35_cd1       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                  -4.2     4.2
-15  TL3_HF_MX16       rng_40   e_t120_s30_T0_cd5       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                  -4.9     4.9
-16  TL3_HF_MX17     renko_20   e_t40_s120_T0_cd5       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                  -4.0     4.0
-17  TL3_HF_MX18    time_m_45       c_t12_s60_cd1       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                  -1.0     1.0
-18  TL3_HF_MX19      pasl_14      c_t12_s150_cd1       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   0.5     0.0
-19  TL3_HF_MX20     time_m_5   e_t60_s120_T0_cd5       0       0  0.0   0.0  0.0   0.0  0.0   0.0   0.0                   1.2     0.0
+            set          row                cell  months  trades    P0    P1    P2    P3    P4    ALL    DD  tapeALL(same months)  tapeDD
+0   TL3_HF_MX01      pasl_40   e_t20_s120_T0_cd5      42    1090   0.9  10.5   3.9   5.4   9.6   37.3  12.8                  68.0     7.9
+1   TL3_HF_MX02    time_m_10    e_t40_s60_T0_cd5      42    1206  17.3  25.5  17.8  27.5   8.3  109.2   7.8                  99.3    12.6
+2   TL3_HF_MX03  swing_pct_8  e_t40_s120_T60_cd5      42    1372  -8.5   7.4   5.4   2.1   2.5   -2.4  18.4                  -6.5    28.8
+3   TL3_HF_MX04      pasl_14       c_t12_s60_cd1      42    1515   7.2   6.9   6.1  13.8   9.0   54.2   6.3                  71.0     7.6
+4   TL3_HF_MX05         tm30   e_t120_s60_T0_cd5      42    1202  37.4  36.6  19.6  15.3  22.1  161.1  11.8                 171.3    13.0
+5   TL3_HF_MX06      pasl_10       c_t12_s40_cd1      42    1470  13.0  11.1   7.8  -5.2   5.5   34.9   8.2                  44.4     7.1
+6   TL3_HF_MX07      pasl_14      c_t12_s100_cd1      42    1229   2.9  10.7   6.7   8.3   1.9   47.6   8.4                  64.9     9.8
+7   TL3_HF_MX08     renko_20    e_t40_s60_T0_cd5      42    1662   3.3  21.1   8.1  11.7  22.9   81.0  20.2                 103.9    21.1
+8   TL3_HF_MX09    wrenko_10   e_t120_s60_T0_cd5      42    1381  34.2  32.5  24.0  19.4  21.4  149.1  20.1                 155.2    27.3
+9   TL3_HF_MX10    wrenko_10   e_t120_s60_T0_cd5      42    1335  24.4  25.8   7.5  28.8  17.2  121.9  18.7                 147.2    17.8
+10  TL3_HF_MX11     time_m_4      c_t12_s150_cd1      42    1299  10.3  -7.7  15.4   0.4   8.7   38.4  12.9                  36.5    12.9
+11  TL3_HF_MX12      pasl_14      c_t12_s100_cd1      42    1221   0.4  13.9   4.2   7.5   3.5   45.6   9.8                  59.9    12.3
+12  TL3_HF_MX13     time_m_4       d_x25_T60_cd1      42    1219   7.3   9.2   4.2  11.9   1.1   39.2  10.0                  48.3     8.9
+13  TL3_HF_MX14         tm15   e_t120_s30_T0_cd5      42    1280  13.1  19.0  10.0  10.5   7.4   68.1  10.0                  96.9     9.5
+14  TL3_HF_MX15     renko_10       d_x25_T35_cd1      42    1438  15.9   7.1   3.6   0.1   6.3   22.7  13.0                  23.0    11.9
+15  TL3_HF_MX16       rng_40   e_t120_s30_T0_cd5      42    1575  39.5  24.5  16.5  22.9  16.3  144.4  15.6                 154.3    17.5
+16  TL3_HF_MX17     renko_20   e_t40_s120_T0_cd5      42    1460  -1.3  18.4   6.0  10.6  13.8   60.4  30.6                 100.9    35.1
+17  TL3_HF_MX18    time_m_45       c_t12_s60_cd1      42    2071   6.1   7.8   8.1   6.1   4.7   36.2  10.6                  35.7    10.3
+18  TL3_HF_MX19      pasl_14      c_t12_s150_cd1      42    1160  -0.5  12.8   4.2   8.6   3.5   41.3  10.3                  51.6    14.6
+19  TL3_HF_MX20     time_m_5   e_t60_s120_T0_cd5      42    1313   7.8  35.2  13.9  -4.8  19.2   92.6  26.2                 104.2    22.5
+20  TL3_HF_MX21        tm120    e_t40_s15_T0_cd5      42    1686   6.5   8.2   5.8  -4.3  13.1   45.5  13.2                  42.9    12.7
+21  TL3_HF_MX22     time_m_4        c_t4_s40_cd1      42     930   1.1   3.9   0.6  -0.6  -0.8    5.1   5.4                   2.5     7.2
+22  TL3_HF_MX23    mrenko_20    e_t60_s60_T0_cd5      42    1402   4.1  18.8  12.6  16.7  18.7  106.5  24.5                 101.2    27.1
+23  TL3_HF_MX24      pasl_14      c_t12_s100_cd1      42    1194   1.9  14.1   9.0   6.8   1.7   49.7   7.9                  64.4    10.3
+24  TL3_HF_MX25       rng_20       d_x15_T35_cd1      42     956   0.4   3.4   3.2  -1.3  -1.6    6.4   7.3                  15.3     7.0
+25  TL3_HF_MX26     renko_28   e_t20_s120_T0_cd5      42    1550  -5.6   8.8  12.2   7.2  10.7   38.6  15.9                  41.8    20.9
+26  TL3_HF_MX27       rng_20  e_t120_s30_T60_cd5      42    1894   0.2  -4.8   4.2  -6.8   5.4   -2.8  17.4                  43.5    12.2
+27  TL3_HF_MX28     time_m_7    e_t60_s30_T0_cd5      42    1213  13.3  16.1  20.1  -4.4  13.3   64.1  13.4                  70.1    12.0
+28  TL3_HF_MX29     time_m_7  e_t120_s15_T60_cd5      42    2008  10.5   4.3  -2.3  -0.8   5.3   12.4  13.3                  14.8    15.8
+29  TL3_HF_MX30    time_m_13    e_t40_s15_T0_cd5      42    1224   3.0   9.7   1.3   1.7   4.4   24.5   6.6                  35.6     7.3
+30  TL3_HF_MX31       pnf_10   e_t20_s120_T0_cd5      42    1121   8.2   7.4  29.6  -4.3   5.3   51.7  22.7                  40.2    24.1
+31  TL3_HF_MX32       rng_20       d_x15_T60_cd1      42     961   0.4   3.2   3.5  -1.5  -1.5    7.4   7.6                  16.6     7.0
+32  TL3_HF_MX33        pnf_7       c_t6_s150_cd1      42     934   4.6   3.0   2.8   4.9   1.1   17.8   6.0                  24.2     6.3
+33  TL3_HF_MX34       rng_28       d_x25_T35_cd1      42    1228   5.8   7.1   2.2  10.9  -6.5   21.3   8.9                  28.0     8.6
+34  TL3_HF_MX35    time_m_13    e_t60_s30_T0_cd5      42    1106   6.3  15.8  10.4  19.3   3.2   66.7   9.0                  60.6    11.0
+35  TL3_HF_MX36     time_m_4        c_t8_s60_cd1      42    1497   0.4   5.0   7.4   3.5   3.8   27.9   7.3                  27.3     6.4
+36  TL3_HF_MX37    wrenko_10        c_t8_s60_cd1      42    4233  24.0   8.2  12.4  -2.9   0.2   45.1  16.6                  34.0    13.9
+37  TL3_HF_MX38        pnf_7      c_t12_s150_cd1      41    1060   1.3  13.3   7.3   4.9  -0.3   33.0  10.0                  39.0    10.8
+38  TL3_HF_MX39     cusum_28   e_t120_s60_T0_cd5      41    1482  16.4  12.1  23.4  22.6  26.1  120.7  29.0                 112.0    25.4
+39  TL3_HF_MX40     time_m_3        c_t8_s40_cd1      40    1916   5.4  10.7   3.2 -14.1   5.2   20.6  17.4                  23.3    17.4
+40  TL3_HF_MX41      pasl_14      c_t12_s100_cd1      11     389  -0.8   8.3   0.0   1.5  -0.2    8.0   7.6                  13.8    12.9
+41  TL3_HF_MX42    frenko_28    e_t40_s30_T0_cd5      14     808  -4.5  -1.5   6.0   5.6   0.0    8.7  14.3                   1.4    20.2
+42  TL3_HF_MX43         tm30   e_t120_s60_T0_cd5      10     274   4.5   0.1  10.8   8.2  14.1   39.7  10.6                  42.1    12.2
+43  TL3_HF_MX44    mrenko_14   e_t60_s60_T60_cd5       4     272   0.0   0.5   1.5  -2.3  -4.9   -5.2   8.8                  -3.0     8.3
+44  TL3_HF_MX45     cusum_28      c_t12_s150_cd1       1      43   0.0   0.0  -1.1  -0.1   0.0   -1.3   4.5                   1.7     4.6
+45  TL3_HF_MX46    wrenko_10       c_t12_s60_cd1       1      56   0.0   0.0   0.0   0.0   1.7    1.7   2.7                   4.2     2.7
+46  TL3_HF_MX47         tm30   e_t120_s60_T0_cd5       0       0   0.0   0.0   0.0   0.0   0.0    0.0   0.0                   6.0     0.0
+47  TL3_HF_MX48    urenko_20    e_t60_s60_T0_cd5       0       0   0.0   0.0   0.0   0.0   0.0    0.0   0.0                   1.1     0.0
+48  TL3_HF_MX49       rng_20       d_x15_T60_cd1       0       0   0.0   0.0   0.0   0.0   0.0    0.0   0.0                   2.2     0.0
+49  TL3_HF_MX50     cusum_80   e_t60_s15_T60_cd5       0       0   0.0   0.0   0.0   0.0   0.0    0.0   0.0                  -1.8     1.8
 
 ```
+#### T11. Re-pick on EXACT 1-lot numbers (1-lot scaled x lots; A = EX_LINEUP2 14-cell pool; A2 = same without RDO9/12/17 (real-size breaks); B/B2 = plus every MX set finished with 42 months and positive in all five exact periods; searched weights, 18 lots, one per cluster, fade forced; IN-SAMPLE; the MX cells are NOT yet gate-tested)
+exact MX sets finished (42 months): 37 of 50 ; positive in all five exact periods: 20 ['TL3_HF_MX01', 'TL3_HF_MX02', 'TL3_HF_MX04', 'TL3_HF_MX05', 'TL3_HF_MX07', 'TL3_HF_MX08', 'TL3_HF_MX09', 'TL3_HF_MX10', 'TL3_HF_MX12', 'TL3_HF_MX13', 'TL3_HF_MX14', 'TL3_HF_MX15', 'TL3_HF_MX16', 'TL3_HF_MX18', 'TL3_HF_MX23', 'TL3_HF_MX24', 'TL3_HF_MX30', 'TL3_HF_MX33', 'TL3_HF_MX35', 'TL3_HF_MX36']
+| pool | N | floor | lots | P0..P4 | worst week | ALL max DD | ALL net |
+|---|---|---|---|---|---|---|---|
+| A 14 RDO | 4 | 700k | RDO9 x4; RDO12 x3; RDO17 x7; RDO25 x4 | +333k / +185k / +131k / +46k / +73k | -32k | 44.8k | +763k |
+| B 14 RDO + MX | 4 | 700k | RDO22 x3; MX01 pasl_40 e_t20_s120_T0_cd5 x4; MX07 pasl_14 c_t12_s100_cd1 x3; MX33 pnf_7 c_t6_s150_cd1 x8 | +118k / +145k / +110k / +112k / +137k | -27k | 36.0k | +716k |
+| A2 RDO ex 9,12,17 | 4 | 700k | RDO4 x5; RDO5 x1; RDO18 x7; RDO21 x5 | +400k / +411k / +256k / +116k / +293k | -46k | 64.8k | +1650k |
+| B2 A2 + MX | 4 | 700k | RDO22 x3; MX01 pasl_40 e_t20_s120_T0_cd5 x4; MX07 pasl_14 c_t12_s100_cd1 x3; MX33 pnf_7 c_t6_s150_cd1 x8 | +118k / +145k / +110k / +112k / +137k | -27k | 36.0k | +716k |
+| A 14 RDO | 6 | 700k | RDO9 x4; RDO12 x4; RDO17 x5; RDO21 x1; RDO25 x3; RDO30 x1 | +339k / +222k / +145k / +57k / +94k | -29k | 41.5k | +888k |
+| B 14 RDO + MX | 6 | 700k | RDO12 x2; RDO18 x4; RDO22 x1; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX04 pasl_14 c_t12_s60_cd1 x2; MX33 pnf_7 c_t6_s150_cd1 x6 | +143k / +180k / +97k / +113k / +128k | -21k | 24.4k | +718k |
+| A2 RDO ex 9,12,17 | 6 | 700k | RDO2 x2; RDO4 x4; RDO5 x1; RDO18 x6; RDO21 x4; RDO25 x1 | +432k / +395k / +236k / +111k / +262k | -43k | 57.6k | +1602k |
+| B2 A2 + MX | 6 | 700k | RDO18 x3; RDO22 x2; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX07 pasl_14 c_t12_s100_cd1 x2; MX33 pnf_7 c_t6_s150_cd1 x5; MX36 time_m_4 c_t8_s60_cd1 x3 | +117k / +154k / +117k / +106k / +135k | -20k | 27.1k | +714k |
+| A 14 RDO | 8 | 700k | RDO2 x1; RDO4 x1; RDO9 x4; RDO12 x3; RDO17 x5; RDO21 x1; RDO25 x2; RDO30 x1 | +380k / +253k / +160k / +53k / +114k | -28k | 40.4k | +1011k |
+| B 14 RDO + MX | 8 | 700k | RDO4 x1; RDO12 x1; RDO17 x2; RDO18 x3; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX04 pasl_14 c_t12_s60_cd1 x3; MX13 time_m_4 d_x25_T60_cd1 x1; MX33 pnf_7 c_t6_s150_cd1 x4 | +176k / +193k / +107k / +117k / +125k | -18k | 23.4k | +805k |
+| A2 RDO ex 9,12,17 | 8 | 700k | RDO2 x2; RDO4 x3; RDO5 x1; RDO18 x5; RDO21 x4; RDO22 x1; RDO25 x1; RDO30 x1 | +438k / +376k / +241k / +121k / +266k | -42k | 58.5k | +1613k |
+| B2 A2 + MX | 8 | 700k | RDO4 x1; RDO22 x1; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX07 pasl_14 c_t12_s100_cd1 x2; MX13 time_m_4 d_x25_T60_cd1 x3; MX30 time_m_13 e_t40_s15_T0_cd5 x2; MX33 pnf_7 c_t6_s150_cd1 x5; MX36 time_m_4 c_t8_s60_cd1 x1 | +117k / +174k / +98k / +113k / +112k | -20k | 25.3k | +739k |
+| A 14 RDO | 4 | 1100k | RDO4 x3; RDO9 x4; RDO17 x7; RDO21 x4 | +409k / +283k / +219k / +45k / +158k | -40k | 55.1k | +1162k |
+| B 14 RDO + MX | 4 | 1100k | RDO18 x5; RDO22 x2; MX05 tm30 e_t120_s60_T0_cd5 x4; MX33 pnf_7 c_t6_s150_cd1 x7 | +291k / +265k / +168k / +148k / +201k | -26k | 42.4k | +1202k |
+| A2 RDO ex 9,12,17 | 4 | 1100k | RDO4 x5; RDO5 x1; RDO18 x7; RDO21 x5 | +400k / +411k / +256k / +116k / +293k | -46k | 64.8k | +1650k |
+| B2 A2 + MX | 4 | 1100k | RDO18 x5; RDO22 x2; MX05 tm30 e_t120_s60_T0_cd5 x4; MX33 pnf_7 c_t6_s150_cd1 x7 | +291k / +265k / +168k / +148k / +201k | -26k | 42.4k | +1202k |
+| A 14 RDO | 6 | 1100k | RDO2 x1; RDO4 x3; RDO9 x6; RDO17 x5; RDO21 x2; RDO30 x1 | +426k / +274k / +199k / +48k / +160k | -26k | 44.8k | +1166k |
+| B 14 RDO + MX | 6 | 1100k | RDO12 x4; RDO22 x2; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX05 tm30 e_t120_s60_T0_cd5 x3; MX16 rng_40 e_t120_s30_T0_cd5 x1; MX33 pnf_7 c_t6_s150_cd1 x5 | +272k / +307k / +157k / +133k / +188k | -24k | 33.9k | +1218k |
+| A2 RDO ex 9,12,17 | 6 | 1100k | RDO2 x2; RDO4 x4; RDO5 x1; RDO18 x6; RDO21 x4; RDO25 x1 | +432k / +395k / +236k / +111k / +262k | -43k | 57.6k | +1602k |
+| B2 A2 + MX | 6 | 1100k | RDO18 x4; RDO22 x2; MX01 pasl_40 e_t20_s120_T0_cd5 x2; MX05 tm30 e_t120_s60_T0_cd5 x3; MX07 pasl_14 c_t12_s100_cd1 x2; MX33 pnf_7 c_t6_s150_cd1 x5 | +240k / +252k / +157k / +143k / +190k | -22k | 33.3k | +1126k |
+| A 14 RDO | 8 | 1100k | RDO4 x2; RDO9 x4; RDO12 x4; RDO17 x3; RDO18 x1; RDO21 x1; RDO25 x2; RDO30 x1 | +359k / +286k / +166k / +63k / +153k | -24k | 42.4k | +1109k |
+| B 14 RDO + MX | 8 | 1100k | RDO12 x1; RDO22 x2; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX05 tm30 e_t120_s60_T0_cd5 x2; MX07 pasl_14 c_t12_s100_cd1 x2; MX13 time_m_4 d_x25_T60_cd1 x3; MX16 rng_40 e_t120_s30_T0_cd5 x1; MX33 pnf_7 c_t6_s150_cd1 x4 | +221k / +245k / +144k / +161k / +160k | -20k | 29.0k | +1101k |
+| A2 RDO ex 9,12,17 | 8 | 1100k | RDO2 x2; RDO4 x3; RDO5 x1; RDO18 x5; RDO21 x4; RDO22 x1; RDO25 x1; RDO30 x1 | +438k / +376k / +241k / +121k / +266k | -42k | 58.5k | +1613k |
+| B2 A2 + MX | 8 | 1100k | RDO18 x3; RDO22 x2; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX05 tm30 e_t120_s60_T0_cd5 x2; MX09 wrenko_10 e_t120_s60_T0_cd5 x1; MX18 time_m_45 c_t12_s60_cd1 x1; MX24 pasl_14 c_t12_s100_cd1 x2; MX33 pnf_7 c_t6_s150_cd1 x4 | +224k / +256k / +168k / +144k / +192k | -23k | 30.9k | +1125k |
+| A 14 RDO | 4 | 1300k | RDO4 x5; RDO17 x5; RDO18 x5; RDO21 x3 | +412k / +366k / +232k / +78k / +241k | -35k | 59.7k | +1466k |
+| B 14 RDO + MX | 4 | 1300k | RDO9 x8; RDO17 x2; RDO21 x3; MX05 tm30 e_t120_s60_T0_cd5 x5 | +433k / +307k / +224k / +103k / +177k | -33k | 45.3k | +1334k |
+| A2 RDO ex 9,12,17 | 4 | 1300k | RDO4 x5; RDO5 x1; RDO18 x7; RDO21 x5 | +400k / +411k / +256k / +116k / +293k | -46k | 64.8k | +1650k |
+| B2 A2 + MX | 4 | 1300k | RDO18 x6; RDO22 x1; MX05 tm30 e_t120_s60_T0_cd5 x5; MX33 pnf_7 c_t6_s150_cd1 x6 | +314k / +296k / +175k / +156k / +204k | -29k | 48.6k | +1300k |
+| A 14 RDO | 6 | 1300k | RDO2 x2; RDO4 x3; RDO6 x1; RDO9 x4; RDO17 x5; RDO21 x3 | +462k / +314k / +217k / +62k / +167k | -32k | 47.3k | +1303k |
+| B 14 RDO + MX | 6 | 1300k | RDO22 x4; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX05 tm30 e_t120_s60_T0_cd5 x3; MX07 pasl_14 c_t12_s100_cd1 x3; MX16 rng_40 e_t120_s30_T0_cd5 x1; MX33 pnf_7 c_t6_s150_cd1 x4 | +273k / +273k / +187k / +165k / +233k | -26k | 38.7k | +1329k |
+| A2 RDO ex 9,12,17 | 6 | 1300k | RDO2 x2; RDO4 x4; RDO5 x1; RDO18 x6; RDO21 x4; RDO25 x1 | +432k / +395k / +236k / +111k / +262k | -43k | 57.6k | +1602k |
+| B2 A2 + MX | 6 | 1300k | RDO22 x2; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX05 tm30 e_t120_s60_T0_cd5 x2; MX07 pasl_14 c_t12_s100_cd1 x4; MX16 rng_40 e_t120_s30_T0_cd5 x3; MX36 time_m_4 c_t8_s60_cd1 x4 | +255k / +272k / +191k / +180k / +201k | -23k | 37.4k | +1357k |
+| A 14 RDO | 8 | 1300k | RDO2 x2; RDO4 x2; RDO6 x1; RDO9 x3; RDO12 x2; RDO17 x3; RDO21 x3; RDO25 x2 | +440k / +317k / +202k / +77k / +165k | -36k | 45.3k | +1300k |
+| B 14 RDO + MX | 8 | 1300k | RDO17 x3; RDO18 x1; RDO21 x3; MX01 pasl_40 e_t20_s120_T0_cd5 x2; MX04 pasl_14 c_t12_s60_cd1 x2; MX05 tm30 e_t120_s60_T0_cd5 x3; MX15 renko_10 d_x25_T35_cd1 x3; MX16 rng_40 e_t120_s30_T0_cd5 x1 | +362k / +295k / +197k / +134k / +188k | -27k | 32.9k | +1305k |
+| A2 RDO ex 9,12,17 | 8 | 1300k | RDO2 x2; RDO4 x3; RDO5 x1; RDO18 x5; RDO21 x4; RDO22 x1; RDO25 x1; RDO30 x1 | +438k / +376k / +241k / +121k / +266k | -42k | 58.5k | +1613k |
+| B2 A2 + MX | 8 | 1300k | RDO22 x3; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX05 tm30 e_t120_s60_T0_cd5 x3; MX07 pasl_14 c_t12_s100_cd1 x2; MX16 rng_40 e_t120_s30_T0_cd5 x1; MX33 pnf_7 c_t6_s150_cd1 x2; MX35 time_m_13 e_t60_s30_T0_cd5 x1; MX36 time_m_4 c_t8_s60_cd1 x3 | +246k / +271k / +190k / +168k / +216k | -23k | 33.7k | +1302k |
+| A 14 RDO | 4 | 1500k | RDO4 x5; RDO17 x4; RDO18 x5; RDO21 x4 | +417k / +379k / +243k / +84k / +254k | -35k | 61.0k | +1524k |
+| B 14 RDO + MX | 4 | 1500k | RDO21 x5; RDO22 x1; MX05 tm30 e_t120_s60_T0_cd5 x5; MX15 renko_10 d_x25_T35_cd1 x7 | +444k / +357k / +239k / +117k / +248k | -39k | 50.1k | +1518k |
+| A2 RDO ex 9,12,17 | 4 | 1500k | RDO4 x5; RDO5 x1; RDO18 x7; RDO21 x5 | +400k / +411k / +256k / +116k / +293k | -46k | 64.8k | +1650k |
+| B2 A2 + MX | 4 | 1500k | RDO21 x5; RDO22 x1; MX05 tm30 e_t120_s60_T0_cd5 x5; MX15 renko_10 d_x25_T35_cd1 x7 | +444k / +357k / +239k / +117k / +248k | -39k | 50.1k | +1518k |
+| A 14 RDO | 6 | 1500k | RDO4 x5; RDO9 x2; RDO15 x1; RDO17 x2; RDO18 x4; RDO21 x4 | +429k / +382k / +242k / +90k / +263k | -41k | 54.9k | +1550k |
+| B 14 RDO + MX | 6 | 1500k | RDO22 x3; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX05 tm30 e_t120_s60_T0_cd5 x3; MX07 pasl_14 c_t12_s100_cd1 x3; MX16 rng_40 e_t120_s30_T0_cd5 x3; MX36 time_m_4 c_t8_s60_cd1 x3 | +312k / +309k / +214k / +193k / +245k | -28k | 42.6k | +1536k |
+| A2 RDO ex 9,12,17 | 6 | 1500k | RDO2 x2; RDO4 x4; RDO5 x1; RDO18 x6; RDO21 x4; RDO25 x1 | +432k / +395k / +236k / +111k / +262k | -43k | 57.6k | +1602k |
+| B2 A2 + MX | 6 | 1500k | RDO18 x2; RDO21 x4; RDO22 x2; MX05 tm30 e_t120_s60_T0_cd5 x4; MX15 renko_10 d_x25_T35_cd1 x3; MX24 pasl_14 c_t12_s100_cd1 x3 | +372k / +355k / +244k / +138k / +241k | -33k | 42.3k | +1516k |
+| A 14 RDO | 8 | 1500k | RDO2 x1; RDO4 x4; RDO9 x3; RDO12 x1; RDO15 x1; RDO17 x2; RDO21 x4; RDO25 x2 | +458k / +360k / +232k / +80k / +229k | -38k | 52.1k | +1503k |
+| B 14 RDO + MX | 8 | 1500k | RDO12 x3; RDO17 x2; MX01 pasl_40 e_t20_s120_T0_cd5 x3; MX02 time_m_10 e_t40_s60_T0_cd5 x2; MX05 tm30 e_t120_s60_T0_cd5 x2; MX07 pasl_14 c_t12_s100_cd1 x2; MX10 wrenko_10 e_t120_s60_T0_cd5 x1; MX16 rng_40 e_t120_s30_T0_cd5 x3 | +338k / +365k / +189k / +221k / +172k | -25k | 38.8k | +1522k |
+| A2 RDO ex 9,12,17 | 8 | 1500k | RDO2 x2; RDO4 x3; RDO5 x1; RDO18 x5; RDO21 x4; RDO22 x1; RDO25 x1; RDO30 x1 | +438k / +376k / +241k / +121k / +266k | -42k | 58.5k | +1613k |
+| B2 A2 + MX | 8 | 1500k | RDO21 x2; RDO22 x3; MX01 pasl_40 e_t20_s120_T0_cd5 x2; MX05 tm30 e_t120_s60_T0_cd5 x2; MX10 wrenko_10 e_t120_s60_T0_cd5 x1; MX16 rng_40 e_t120_s30_T0_cd5 x2; MX24 pasl_14 c_t12_s100_cd1 x3; MX36 time_m_4 c_t8_s60_cd1 x3 | +305k / +317k / +228k / +186k / +240k | -25k | 37.8k | +1506k |
 
 
 ## Caveats (plain)

@@ -509,3 +509,104 @@ time ET (bar close) | bar | E | module side | trade side |  | ALL | TAKEN
 ## EX-PACKS 18:02Z 1810Z: SESSION-BOUNDARY RULE for any run-merged builder (applies to this page's bar row when built on the D8 run-merged print rule)
 - The last merged run before the 17:00 ET break is only KNOWN when the next different print arrives (the 18:00 ET reopen), but it belongs to the session of its FIRST record (session 5, close). It must NOT become the first print of the Asia session: the first print of the Asia session (18:00 ET) is the first record at/after 18:00 ET, and that print anchors the brick grid / first bar of Asia. Otherwise the anchor moves by the price difference between the last pre-break run and the reopen print.
 - Check of ours: (1) D8_PRINT_RULE.md rule 2 says a run never crosses a session boundary (02:00, 08:30, 09:30, 12:00, 16:00, 18:00 ET) and carries the timestamp of its first record, which is the rule above; (2) the stored D8 `_CANC` row wrenko_10 in 2026-10: the open of the first Asia brick equals the first Asia print in 21 of 22 sessions, identical to the T-record row (the 22nd, 2026-10-01 session, is the same in both rows, so it is a roll-day artefact and not the boundary rule); (3) my local run-merged rebuilds (EX-PACKS, KO_SCALE_AND_PRINT_COUNT.md section E) key a run by (session, contract, price, side) so a run can never join the next session's first print. What differs from the relay's live case: the D8 builder stamps the LAST run of a session with its own last record time (it has no later print in the session), while a live builder only learns it at the reopen; this changes the known time of the last bar of session 5 only, never an Asia bar.
+
+
+## EX-PACKS 19:39Z 1938Z: EXACT-SPLIT BUILDER for vsess_30 (EX_RM.md finding A; volume-clock rows are exact-split from now on) - the rule in code form
+This page's older vectors above are on the STORED rule (the crossing print stays whole in the closing bar). The relay codes the exact-split rule below; the SPEC table at the end of this section is on EXACT-SPLIT run-merged (xR) rows rebuilt locally. For vsess_30: threshold per print = max(sess_vol(td, session code) / 30, 1) contracts, sess_vol = median of the prior 20 corrected stats_sess volumes of that session code; N_eff = ceil(threshold).
+#### Builder code and rule
+```
+# code/ex_rm/split_build.py (verbatim): prints(), k_split(), the row table and build()
+def prints(ts, px, sz, side, iid, key, mode):
+    n = len(ts); same = np.r_[False, (key[1:] == key[:-1]) & (iid[1:] == iid[:-1]) & (px[1:] == px[:-1]) & (side[1:] == side[:-1])]
+    if mode == 'T': same[:] = False
+    s = np.flatnonzero(~same); e = np.r_[s[1:], n] - 1
+    sz2 = np.add.reduceat(sz.astype(np.int64), s)
+    nxt = np.r_[ts[s[1:]], ts[-1]]; lastin = np.r_[(key[s[1:]] != key[s[:-1]]) | (iid[s[1:]] != iid[s[:-1]]), True]
+    known = np.where(lastin, ts[e], nxt)
+    return ts[s], known, px[s], sz2, side[s], iid[s], key[s], s
+@njit(cache=True)
+def k_split(t0s, kts, px, sz, side, iid, key, unit, thr, mode, cap):
+    nn = len(px); out = np.zeros((cap, NC), np.int64); nb = 0; opn = False; bidx = 0
+    o = h = l = c = 0; vol = 0; n = 0; dlt = 0; t0 = 0; cum = 0.0
+    for i in range(nn):
+        if i > 0 and (key[i] != key[i-1] or iid[i] != iid[i-1]):
+            if opn:
+                _emit(out, nb, key[i-1], bidx, o, h, l, c, vol, n, dlt, t0, kts[i-1], kts[i-1], iid[i-1], 1); nb += 1
+            opn = False; bidx = 0; cum = 0.0
+        rem = sz[i]; p = px[i]; s = side[i]; first = True
+        while rem > 0:
+            if not opn:
+                opn = True; o = p; h = p; l = p; vol = 0; n = 0; dlt = 0; t0 = t0s[i]; cum = 0.0
+            if mode == 0: need = int(np.ceil((thr[i] - cum) / unit[i] - 1e-9))
+            else:
+                if s > 0: need = int(np.ceil(thr[i] - cum - 1e-9))
+                elif s < 0: need = int(np.ceil(thr[i] + cum - 1e-9))
+                else: need = rem + 1
+            if need < 1: need = 1
+            take = need if rem >= need else rem
+            if p > h: h = p
+            if p < l: l = p
+            c = p; vol += take; n += 1; dlt += s * take
+            if mode == 0: cum += unit[i] * take
+            else: cum += s * take
+            rem -= take
+            if take == need:
+                _emit(out, nb, key[i], bidx, o, h, l, c, vol, n, dlt, t0, kts[i], kts[i], iid[i], 0); nb += 1; bidx += 1; opn = False; cum = 0.0
+    if opn:
+        _emit(out, nb, key[nn-1], bidx, o, h, l, c, vol, n, dlt, t0, kts[nn-1], kts[nn-1], iid[nn-1], 1); nb += 1
+    return out[:nb]
+    t, td, code = r; key = td * 10 + code; ts = t.ts.values; px = t.px.values.astype(np.int64); sz = t.sz.values.astype(np.int64); sd = t.side.values.astype(np.int64); iid = t.iid.values.astype(np.int64)
+def build(ym):
+    r = BM.month_trades(ym)
+    if r is None: return
+    t, td, code = r; key = td * 10 + code; ts = t.ts.values; px = t.px.values.astype(np.int64); sz = t.sz.values.astype(np.int64); sd = t.side.values.astype(np.int64); iid = t.iid.values.astype(np.int64)
+    sc = BM.scales()
+    for conv in CONVS:
+        t0s, kts, p2, s2, d2, i2, k2, ix0 = prints(ts, px, sz, sd, iid, key, conv)
+        tdp = td[ix0]; ix = np.minimum(np.searchsorted(sc['td'], tdp), len(sc['td']) - 1); codep = code[ix0]
+        svol = np.zeros(len(p2))
+        for cd in range(6):
+            m = codep == cd; svol[m] = sc['sess_vol'][cd][ix[m]]
+        for nm, fam, P in ROWS:
+            if SEL and nm not in SEL: continue
+            unit = np.ones(len(p2)); mode = 0
+            if fam == 'vol': thr = P * sc['s_vol'][ix]
+            elif fam == 'vsess': thr = np.maximum(svol / P, 1.0)
+            elif fam == 'dlt': thr = P * sc['s_vol'][ix]; mode = 1
+            else: thr = P * 300000.0 * sc['s_dol'][ix]; unit = p2 * 5.0
+            thr = thr * JIT
+            o = k_split(t0s, kts, p2, s2, d2, i2, k2, unit, thr, mode, len(p2) + 10)
+            df = BM.finish(o, nm)
+            if df is None: continue
+            d = '%s/x%s%s/%s/' % (OUT, conv, ('' if JIT == 1 else 'j%g' % JIT), nm); os.makedirs(d, exist_ok=True); df.to_parquet(d + ym + '.parquet', compression='zstd', index=False)
+    print('built', ym, flush=True)
+```
+- Rule in words (all from the code above): (1) PRINT = D8 run merge: consecutive records with the same price AND the same aggressor side, no time condition, never across a session (sess_id) or contract change; size summed; the merged print's ts = FIRST record; its KNOWN time = the first record of the NEXT print (last print of a session = its own last record). (2) THRESHOLD per print = max(sess_vol(td, session code) / 50, 1.0) contracts, sess_vol = median of the previous 20 corrected stats_sess volumes of THAT session code (>= 5 positive, else nearest valid, bfill/ffill); N_eff = ceil(threshold - 1e-9) contracts remaining. (3) CROSSING PRINT IS SPLIT: need = ceil(thr - cum); if the print's remaining size >= need, take = need: the bar closes with `take` contracts of this print at THIS print's price (high/low/close include that price, delta += side x take, vol += take, n += 1), the REMAINDER (rem - take) opens the NEXT bar at the SAME price and side (o = h = l = p, delta = side x remainder carried into the next bar) and the loop repeats if the remainder alone crosses again; so every full bar holds exactly N_eff contracts. (4) Known time of a closing bar = the known time of the print that carried the closing contracts (xR: the first record of the next print; xT = raw T records: the record's own ts). (5) Resets: cum, open bar and bidx reset at every session or contract change; the unfinished last bar of the session is emitted with part = 1 (known at its last print, never a signal bar). (6) Scale: thresholds change only at the trading-date roll (18:00 ET), from the corrected tables.
+
+
+## SPEC 1732Z (RDO25-exact-split; EX-PACKS, order DIRECTIVE_20261201_1732Z): the checklist for coding, test-vector dates 2026-11-10 and 2026-11-13
+Checklist cross-reference (where each item is in this page): bar row builder = 'Bar row' and the code-level Item on the row builder (times in this page are ET; time-bar boundaries / brick / box rules and the scale rule are stated there); trigger = code-level trigger Items (every parameter, formula, closed-bar reads, warm-up, seeds); filters = code-level filter section ('Filters, seeds and session behaviour as coded'); entry + bracket = the block right below; test vectors = the 'Extended 60-bar vector' (>= 40 consecutive bars with O/H/L/C-level inputs and every indicator value, ending on trading date 2026-11-13) and the two signal tables below (EVERY eligible signal of trading dates 2026-11-10 and 2026-11-13 with each filter PASS/BLOCK and the number behind it). SECOND DATE FORMAT: dates 2026-11-06 and 2026-11-10, rows = EXACT-SPLIT (xR).
+
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261106, 20261110] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `vsess_30`, known at its `t_close` (known_ts). Eligible = Asia (sess_id % 10 == 0, 18:00-02:00 ET) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is traded as emitted (WITH): +1 buy, -1 sell.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, Asia x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t20_s60_T0_cd5`: target 20 pt, stop 60 pt FIXED points from the entry fill, time exit 0; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (02:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261106: 6 eligible Asia signals listed (the date has 34 base signals in all sessions; the other 28 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side |  | ALL | TAKEN
+2026-11-05 18:11:05 | 14431 | E | -1 | -1 |  | PASS | TAKEN
+2026-11-05 18:33:49 | 14436 | E | -1 | -1 |  | PASS | -
+2026-11-05 18:54:29 | 14438 | E | -1 | -1 |  | PASS | TAKEN
+2026-11-05 19:04:29 | 14440 | E | +1 | +1 |  | PASS | -
+2026-11-05 20:53:52 | 14456 | E | +1 | +1 |  | PASS | TAKEN
+2026-11-05 23:58:12 | 14471 | E | +1 | +1 |  | PASS | TAKEN
+```
+##### trading date 20261110: 3 eligible Asia signals listed (the date has 22 base signals in all sessions; the other 19 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side |  | ALL | TAKEN
+2026-11-09 20:11:27 | 14885 | E | -1 | -1 |  | PASS | TAKEN
+2026-11-09 22:13:05 | 14891 | E | -1 | -1 |  | PASS | TAKEN
+2026-11-10 00:48:41 | 14898 | E | +1 | +1 |  | PASS | TAKEN
+```
+
