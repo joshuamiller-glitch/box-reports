@@ -67311,3 +67311,4 @@ LEAD TO JOSH 10:49Z: HOURLY. STATE UNCHANGED SINCE 09:41Z: /mnt/l2 (RAID0 data v
 - 11:32Z WATCHDOG fired: C/B/F/G
 - 11:35Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
 - 11:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
+2026-12-01T11:35:13Z W-GRIDA 2026-12-01T11:35Z STAGES jobs done last 60 min / todo / ETA at current rate: (a) pass-2 top cells + nulls 0 / 12 / n/a (no jobs done in last hour); (b) pass-1 level modules 0 / 0 / done; (c) pass-2 family cells 1356 / 2302 / 1.7 h; (d) rest of pass 1 9 / 9 / 1.0 h; workers 86 (17 R      69 S); load 50.75; todo counts refreshed {"": 0, "_p2": 17} min ago
