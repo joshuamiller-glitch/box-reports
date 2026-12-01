@@ -67363,3 +67363,4 @@ LEAD TO JOSH 11:50Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, now 
 - 12:38Z WATCHDOG fired: C/B/F/G
 - 12:40Z W-PROOF feeder_rerun: W-BEST rank Asia file best_books_asia.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
 12:40Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 12:45Z W-EXITENG (auto): n/a | EXE set-months DONE 0, queued lines 0 | identity: n/a | next: n/a
