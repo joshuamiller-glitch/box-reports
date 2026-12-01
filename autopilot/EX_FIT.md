@@ -192,3 +192,39 @@ MF3 RDO6 wrenko_10 x2   bracket stop 60 / tgt 60    G=-  TR=-   (no setting chan
 MF4 RDO18 / MF5 RDO25   volume-clock books: NOT fitted further on T-record bars (1810Z); fit on run-merged bars when Asia_LINEUP_FROZEN_RM.json exists
 ```
 Cost for the rest: RDO22 / 15 / 16 / 21 / 30 are in no carried lineup yet: 26 settings x 42 months = ~1.1k rows each, ~10 min each at the present ~150 rows per minute, about 1 h for the five, plus ~20 min to combine with the fitted session layers; the live trio's wide grid (MF1 target 80, MF2 60) is not needed (targets not wide).
+
+## 10. Gate passers (Asia_GATE_PASS.csv: MX05, MX43, MX16, MX14, MX02) and RDO4 / RDO6: profit-side and loss-side BUILD KEYS (exact, 1-lot cell sets, 44 settings each incl. wide G/TR grid with and without target, 42m, in-sample, book-only; ranked DD, worst week, give-back, income last; PASS = all three better than the fixed bracket and income >= 80%). 'Neighbours' = next-ranked settings (G keep 67/75/85 x arm 30/40/50/60 grid, TR 30/50 x k 1/2). Gate's failing bracket steps: RDO4 e_t120_s120, RDO6 e_t60_s120 (keys fit on the base bracket only; not re-fit there). WF label WEAK if the better share < 58%.
+
+```
+RDO4 tm30  x2 (stop 60 / tgt 120)  G=75/50 (target kept)  TR=-  CUTAT=15/-0.75  STK=-  RE=1   # PASS, WEAK (WF 45/34/21), DD -43%, give-back -22%, income -11%; fit at base bracket, e_t120_s120 is the gate failing step
+RDO6 wrenko_10 x2 (60 / 60)        G=-  TR=50/1.0 (target kept)  CUTAT=30/-0.50  STK=-  RE=1   # PASS, WEAK (WF 51/30/19), DD -7%, ww -16%, give-back -10%, income 0%; failing step e_t60_s120
+```
+
+MX05 (exact, 1 lot, target distance 120 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: TR=30/1.0 NO-TARGET  | loss side: CUTAT=15/-0.50.
+profit side NT_W_TR30_1: PASS; 2 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 40/43/16 = WEAK.
+before (fixed bracket) ALL DD / ww / net 11.0k / -7.2k / +177k, give-back $975k, reach-50%-then-loss 16% ($55k); after 10.5k / -4.9k / +159k, give-back $922k, 0% ($-0k). L6M DD/ww/net before 11.0k / -7.2k / +40k after 6.8k / -4.9k / +48k.
+neighbours/next-ranked (DD / ww / net): W_G85_30 8.8k / -3.9k / +103k; W_G67_30 9.2k / -3.5k / +117k; NT_W_G85_30 8.8k / -3.9k / +103k; NT_W_G67_30 9.2k / -3.5k / +120k
+loss side best CUT15_50 (CUTAT=15/-0.50): DD 10.0k / -7.1k / +168k vs fixed 11.0k / -7.2k / +177k; WF 6/85/9.
+
+
+MX43 (exact, 1 lot, target distance 120 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: TR=50/1.0  | loss side: CUTAT=15/-0.50.
+profit side TR50_1: PASS; 7 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 21/67/12 = WEAK.
+before (fixed bracket) ALL DD / ww / net 14.5k / -7.2k / +163k, give-back $997k, reach-50%-then-loss 16% ($59k); after 13.3k / -5.8k / +154k, give-back $923k, 0% ($-0k). L6M DD/ww/net before 14.5k / -7.2k / +37k after 7.8k / -5.6k / +46k.
+neighbours/next-ranked (DD / ww / net): W_G75_40 10.2k / -5.9k / +127k; W_G85_40 10.0k / -5.6k / +117k; NT_W_G85_40 10.0k / -5.6k / +117k; NT_W_G75_40 10.2k / -5.9k / +129k
+loss side best CUT15_50 (CUTAT=15/-0.50): DD 13.9k / -7.1k / +150k vs fixed 14.5k / -7.2k / +163k; WF 6/85/9.
+
+
+MX16 (exact, 1 lot, target distance 120 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: G=85/50 TR=- (target kept)  | loss side: CUTAT=15/-0.50.
+profit side W_G85_50: PASS; 6 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 39/34/27 = WEAK.
+before (fixed bracket) ALL DD / ww / net 20.7k / -8.0k / +173k, give-back $1294k, reach-50%-then-loss 23% ($60k); after 13.1k / -6.2k / +140k, give-back $920k, 0% ($-0k). L6M DD/ww/net before 20.7k / -6.7k / +29k after 13.1k / -3.7k / +31k.
+neighbours/next-ranked (DD / ww / net): W_G85_30 13.4k / -4.4k / +90k; NT_W_G85_30 13.4k / -4.4k / +92k; G75_30 13.9k / -4.5k / +96k; G75_30_TR50 13.9k / -4.5k / +96k
+loss side best CUT15_50 (CUTAT=15/-0.50): DD 18.4k / -7.9k / +177k vs fixed 20.7k / -8.0k / +173k; WF 7/85/7.
+
+
+MX14 (exact, 1 lot, target distance 120 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: TR=30/1.0 NO-TARGET  | loss side: CUTAT=15/-0.50.
+profit side NT_W_TR30_1: PASS; 3 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 52/30/18 = WEAK.
+before (fixed bracket) ALL DD / ww / net 8.7k / -3.5k / +93k, give-back $800k, reach-50%-then-loss 12% ($16k); after 8.5k / -3.5k / +80k, give-back $697k, 0% ($-0k). L6M DD/ww/net before 8.6k / -3.5k / +25k after 4.0k / -2.5k / +14k.
+neighbours/next-ranked (DD / ww / net): W_G85_30 8.7k / -3.9k / +51k; W_G67_30 9.2k / -3.4k / +64k; NT_W_G85_30 8.7k / -3.9k / +51k; NT_W_G67_30 9.2k / -3.4k / +66k
+loss side best CUT15_50 (CUTAT=15/-0.50): DD 9.7k / -3.4k / +86k vs fixed 8.7k / -3.5k / +93k; WF 1/91/7.
+
+
