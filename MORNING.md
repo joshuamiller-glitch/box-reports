@@ -67949,3 +67949,10 @@ LEAD TO JOSH 21:08Z: FADE ON NT8-REPRODUCIBLE MOMENTUM BARS: POSITIVE BUT DOES N
 - 21:28Z WATCHDOG fired: B/E/F/G
 - 21:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 29 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 606082
 - 21:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 21:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 21:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-01T19  box1  6531  Dallas  1055  A  1231  B  1339  tot  10156 ;  12-01T20  box1  10458  Dallas  1636  A  1884  B  2228  tot  16206 ;  12-01T21  box1  860  Dallas  158  A  204  B  248  tot  1470 ; 
+- 21:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 21:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 21:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 844 vs baseline 404 (guard: cut if < 95% twice).
+- 21:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 21:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 21:32Z WATCHDOG L3: restart FAILED
