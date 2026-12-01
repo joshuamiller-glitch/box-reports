@@ -67527,3 +67527,6 @@ LEAD TO JOSH 14:27Z: ASIA REPLACEMENT LINEUPS, CONSISTENCY-RANKED (EX-LINEUP2; E
 - 14:48Z WATCHDOG fired: C/B
 14:50Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
 - 14:50Z WATCHDOG fired: C/B
+- 14:50Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 501 vs baseline 404 (guard: cut if < 95% twice).
+- 14:52Z WATCHDOG fired: C/B
+- 14:54Z WATCHDOG fired: C/B
