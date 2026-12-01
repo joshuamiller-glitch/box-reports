@@ -67219,3 +67219,5 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 - 09:40Z W-PROOF feeder_rerun: W-BEST rank NY AM file best_books_nyam.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
 - 09:40Z WATCHDOG fired: C/B/F/G
 09:40Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 09:40Z SUPERVISOR restarted 11 dead loop(s): box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 s2_pull.py; box1: python3 s2_dispatch.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 20
+- 09:45Z W-EXITENG (auto): n/a | EXE set-months DONE 0, queued lines 0 | identity: n/a | next: n/a
