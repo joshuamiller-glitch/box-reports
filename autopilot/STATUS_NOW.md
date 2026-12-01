@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 14:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 14:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-01 14:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -8 s; ql_drivers alive before=28 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-01 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 2 s; ql_drivers alive before=28 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-01 14:00Z
+2026-12-01 14:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-01 14:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 177.6 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.52, 3.70, 3.35
+Server 1 (this box): MemAvail 177.4 GB; live reservations 80 (80 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.81, 5.02, 4.75
   by tag: 
-  cell-months finished last hour (DONE markers): 1443
-  top running jobs: TL3_NYE_L033f89b3_ALNCT63p (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 102.08, 102.76, 89.91|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
+  cell-months finished last hour (DONE markers): 3713
+  top running jobs: 
+Server 2 (rs4 metal): load / disk / tp_launch procs: 100.91, 102.24, 97.66|/dev/md2         28T  2.9T   26T  11% /mnt/l2|82|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,6 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 102.08, 102.76, 89.91|/dev/
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261201_0920Z_Josh-status-check-mirror-stale.md 20261201_1330Z_Josh-all-new-asia-lineup-like-for-like.md 20261201_1333Z_Josh-knockout-mix-drawdown-offset.md 20261201_1336Z_Josh-session-procedure-ny-am-then-london.md 20261201_1339Z_Josh-procedure-step-fit-the-lineup.md
+20261201_1333Z_Josh-knockout-mix-drawdown-offset.md 20261201_1336Z_Josh-session-procedure-ny-am-then-london.md 20261201_1339Z_Josh-procedure-step-fit-the-lineup.md 20261201_1400Z_Josh-asia-replace-then-fit.md 20261201_1416Z_Josh-one-lot-scaled-is-fine.md
+- lead 14:15Z INBOX 20261201_1416Z_Josh-one-lot-scaled-is-fine.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+- INBOX ack 14:15Z: 20261201_1416Z Josh 'ok 1 lot scaled up is fine': part A of 1400Z is no longer a gate; build lineups (B) and start the joint fit (C) NOW on
