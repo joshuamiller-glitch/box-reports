@@ -85,3 +85,36 @@ Candidates: C1 = frozen best all-new (RDO5, 6, 9, 12, 22, 25 x3 lots); C2 = froz
 
 Reading (said plainly): bare vs bare, the lineups carry less max DD than the live trio bare (C1 84.0k, C3A 85.5k vs 116.1k; C2 and C3B, which keep AS-PNF bare, 122.2k / 121.6k = no cut), as EX_BARE found. Fitted vs fitted (JT lineups vs FL1): C1 679k / 41.1k / -21.8k and C3A 592k / 49.4k / -22.3k against FL1 1,071k / 51.1k / -36.0k: lower max DD (-20% / -3%) and a much smaller worst week (-40%), but 37-45% less income and a lower worst period (+52k / +48k vs +74k); L6M DD is WORSE for C1 (41.1k vs 27.0k) and better for C3A (26.0k vs 27.0k, at +138k vs +468k income). C2 (758k / 61.3k / -27.1k) and C3B (983k / 76.3k / -46.4k) do not beat fitted live on max DD. So: the fitted replacement does NOT beat the fitted live trio on income, worst period or recent drawdown; it beats it on worst week and (C1) full-history max DD, at roughly half the income. Fitting lowers DD on every lineup versus its own default layers (C1 89.3k -> 41.1k, C3A 50.1k -> 49.4k, C2 52.6k -> 61.3k WORSE, C3B 71.5k -> 76.3k WORSE), so "the fit reduces drawdown" is true for the all-new lineups only. The default generic layers (sizer, halts) halve the lineup income: the layer values were not fitted for these books at these lots beyond the screen above.
 Real size: the lineup runs use the engine at the lineup lots (fills at real size); C1 includes RDO9 and RDO12, which EX_LINEUP2 found break at real 6-lot (P3 negative); C3A / C3B avoid them. Per-lineup real-size holds (the exact _L6 rows) are the EX_LINEUP2 capacity table; not re-run here.
+
+## 7. PROFIT side (give-back ratchet G, trail TR, ES/RTY/YM screen XI, with and without target) and LOSS side (CutAt, stuck STK, one-re-entry RE) per book, through the LS manager params (th_ls/ls_mgr.py), live trio first (exact, real 6-lot, 42 months, in-sample; each setting alone on the BARE live row; 63 sets)
+
+Grid per book: profit G=keep/arm in {75/30 (NY-FIB's own), 67/50, 75/50, 50/30, 75/75}, TR arm/k in {30/1, 50/1 (live MF1, MF3), 50/2, 75/1, 50/0.5}, G75/30 + TR50/1, XI tight / all (ES RTY YM 1.5 sigma against, arm 50%); loss CUTAT {15, 30} min at -0.5R / -0.75R, STK(stuck) {30, 60} min best < 0.25R / 0.5R, RE off (the live one-new-extreme re-entry removed). Targets: MF1 / MF2 have targets (rr 2.0 / 1.0), MF3 is the no-target form (NaN target, as NY-FIB). Pick = recent equal-mean DD cut (min of L6M, L3M) vs BARE, no RED prior-year band; WF = share of 67 two-week periods better / equal / worse than bare (DD or net by > $500), gate 58%.
+
+| book | side | best setting | ALL net / DD / worst wk | BARE ALL | L6M net / DD | BARE L6M | prior-year band vs bare (23/24/25) | WF better / equal / worse | gate 58% | settings tried |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MF1 | loss | CUT15_50 | +1863k / 113.6k / -78.0k | +1918k / 116.1k / -76.0k | +877k / 102.6k | +858k / 108.0k | 023G 024A 025G | 42% / 34% / 24% | WEAK | 8 |
+| MF1 | profit | TR50_2 | +2003k / 115.6k / -88.8k | +1918k / 116.1k / -76.0k | +856k / 79.7k | +858k / 108.0k | 023G 024G 025G | 45% / 7% / 48% | WEAK | 13 |
+| MF2 | loss | NOREENTRY | +1993k / 117.1k / -76.0k | +1918k / 116.1k / -76.0k | +881k / 94.7k | +858k / 108.0k | 023G 024G 025G | 31% / 54% / 15% | WEAK | 8 |
+| MF2 | profit | TR50_2 | +2049k / 102.5k / -76.1k | +1918k / 116.1k / -76.0k | +957k / 84.8k | +858k / 108.0k | 023G 024G 025G | 48% / 13% / 39% | WEAK | 13 |
+| MF3 | loss | NOREENTRY | +2084k / 145.8k / -109.4k | +1918k / 116.1k / -76.0k | +927k / 90.1k | +858k / 108.0k | 023G 024G 025G | 45% / 19% / 36% | WEAK | 8 |
+| MF3 | profit | G75_75 | +1535k / 98.7k / -63.2k | +1918k / 116.1k / -76.0k | +712k / 69.6k | +858k / 108.0k | 023G 024A 025G | 45% / 0% / 55% | WEAK | 13 |
+
+HEADLINE, live trio, bare -> profit side only -> profit + loss side (picks combined across the 3 books, exact; ALL net / max DD / worst wk | L6M net / DD / worst wk | L3M net / DD | prior-year band vs bare 23/24/25):
+| row | ALL | L6M | L3M | band | WF vs reference (better/equal/worse) |
+|---|---|---|---|---|---|
+| BARE | +1,918k / 116.1k / -76.0k | +858k / 108.0k / -48.4k | +201k / 108.0k | G G G | |
+| profit side only (MF1 TR50/2R, MF2 TR50/2R, MF3 G75/75) | +1,751k / 155.7k / -97.0k | +809k / 48.4k / -33.1k | +293k / 46.5k | G A G | 40 / 0 / 60 % |
+| profit + loss side (+ MF1 CUTAT 15 min -0.5R, MF2 RE off, MF3 RE off) | +1,970k / 166.3k / -115.9k | +934k / 52.8k / -27.7k | +342k / 52.8k | G RED G | 39 / 0 / 61 % |
+| AS BUILT (v47 layers) | +1,070k / 51.1k / -36.5k | +443k / 31.3k / -14.2k | +82k / 31.3k | G G G | |
+| FITTED LIVE FL1 | +1,071k / 51.1k / -36.0k | +468k / 27.0k / -8.9k | +96k / 21.6k | G G G | 27 / 51 / 22 % vs as built |
+| FL1 + profit side | +894k / 68.5k / -30.8k | +431k / 39.0k / -17.9k | +88k / 39.0k | G G G | 39 / 0 / 61 % vs as built |
+| FL1 + profit + loss side | +957k / 93.7k / -33.3k | +472k / 44.2k / -28.6k | +118k / 43.6k | G RED G | 37 / 1 / 61 % vs as built |
+
+Reading, said plainly. On the bare live row the per-book profit and loss picks cut recent drawdown by half (L6M DD 108.0k -> 48.4k / 52.8k, income -9% / +9%) but RAISE full-history max DD (116.1k -> 155.7k / 166.3k) and worst week; the loss-side set turns 2024 RED. They are recent-only gains. On top of the fitted layers (FL1) they make everything worse (ALL DD 51.1k -> 68.5k / 93.7k, L6M DD 27.0k -> 39.0k / 44.2k, income -17% / -11%). So for the live trio the delivered fit stays FL1 with the books' own LS managers; the per-book profit / loss picks below are the best settings found, ALL labelled WEAK (every one fails the 58% walk-forward gate: 31-48% better periods) and none improves the layered live row. The earlier Josh question: the trail is in the live books already (MF1, MF3 TR 50/1R, MF2 G 50/67); the screen's best trail is TR 50/2R on MF1 and MF2 and G 75/75 on MF3 (NY-FIB's G75/30 is in the grid and ranks below); no-target (MF3's own form) is what the live runs.
+
+BUILD KEYS, live trio, best setting per book (weak; NOT adopted over FL1): key language as the live build: G = keep/arm (percent of peak kept / percent of target to arm), TR = arm% / k (chandelier k x risk behind best), CUTAT = minutes / open R, STK = minutes / best R below, RE = one-re-entry rule.
+```
+MF1  (NR7, stop 40 / target 80)  G=-   TR=50/2.0  CUTAT=15/-0.50  STK=-     RE=1   # as built TR=50/1.0, no CutAt   [WEAK 45% / 42%]
+MF2  (RSI, stop 60 / target 60)  G=-   TR=50/2.0  CUTAT=-         STK=-     RE=0   # as built G=67/50                [WEAK 48% / 31%]
+MF3  (PNF, no target)            G=75/75 TR=-     CUTAT=15/-0.75  STK=-     RE=0   # as built TR=50/1.0 CUTAT 15/-0.75   [WEAK 45% / 45%]
+```
