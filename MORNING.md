@@ -67288,3 +67288,12 @@ LEAD TO JOSH 10:49Z: HOURLY. STATE UNCHANGED SINCE 09:41Z: /mnt/l2 (RAID0 data v
 - 11:10Z W-PROOF feeder_rerun: W-BEST rank Asia file best_books_asia.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
 - 11:10Z WATCHDOG fired: C/B/F/G
 11:10Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 11:12Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 11:13Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 11:14Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 11:14Z WATCHDOG L3: restart FAILED
+- 11:15Z W-PROOF feeder_rerun: W-BEST rank NY AM file best_books_nyam.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
+- 11:15Z W-EXITENG (auto): n/a | EXE set-months DONE 0, queued lines 0 | identity: n/a | next: n/a
+- 11:15Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 11:15Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
+- 11:15Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
