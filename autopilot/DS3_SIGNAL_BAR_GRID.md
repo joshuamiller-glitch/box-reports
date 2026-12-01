@@ -1,14 +1,14 @@
 # DS3_SIGNAL_BAR_GRID - whole trigger library x every bar row x session (W-GRIDA), FIRST PASS, NAKED SCREEN
 VERDICT (data ends 2026-11-12; naked screen with bar-scaled brackets, no layers, NOT an engine verdict; first heat table on built bars; nulls: random-entry replicas rand1,randd8a,randd8ax,randd8b,randd8bx): see the headline table - a trigger x bar counts only by EXCESS over the null distribution of the BEST pick; nothing here is a pass until the engine row with layers exists.
 
-Header: pick window end = newest data week (2026-11-12); refit date = every 2 weeks, this table refreshed 2026-12-01 15:10Z; trials counted = number of cells (below); correction = best-pick null (random-entry replicas, shifted labels 2/3/5 weeks), no White/SPA at screen level; PBO not computed here; selection = walk-forward rolling (trailing 26 weeks pick, next 2 weeks scored), all numbers out of sample; prior-year flags AMBER 15-30% / RED >30% worse than doing nothing; data end 2026-11-12. Spec: autopilot/PREREG_SIGNAL_BAR_GRID.md.
+Header: pick window end = newest data week (2026-11-12); refit date = every 2 weeks, this table refreshed 2026-12-01 15:40Z; trials counted = number of cells (below); correction = best-pick null (random-entry replicas, shifted labels 2/3/5 weeks), no White/SPA at screen level; PBO not computed here; selection = walk-forward rolling (trailing 26 weeks pick, next 2 weeks scored), all numbers out of sample; prior-year flags AMBER 15-30% / RED >30% worse than doing nothing; data end 2026-11-12. Spec: autopilot/PREREG_SIGNAL_BAR_GRID.md.
 
 **CORRECTION 02:30Z (read first): every random-entry null file produced by the fast path before 02:30Z was an exact COPY of the real result (the fast runner did not recognise the tag p1randN), so all earlier excess / percentile / null columns and the claim of null draws were INVALID (excess 0.0, percentile 1.00 = no null). 31,413 such files were deleted; the 1,411 legacy-runner null files are valid. Nulls are being regenerated; a null column is shown only when the null pool covers >= 80% of the real pool, otherwise it reads NO NULL YET. Real results are unaffected.**
 
 **NULL AUDIT (assertions: a null file must differ from its real file; null mean pts/trade at plain 60/60 must be negative and above -6; a tag failing is rejected and its columns read NO NULL YET):**
 | null tag | files | sampled | identical to real | mean pts/trade London / NYAM / NYPM / Asia | accepted | share of real cells covered (per session) | note |
 |---|---|---|---|---|---|---|---|
-| p1rand1 | 67096 | 400 | 0.000 | -0.66 / -0.61 / -0.62 / -0.94 | YES | {"Asia": 0.926, "London": 0.951, "NYAM": 0.925, "NYPM": 0.925} |  |
+| p1rand1 | 67096 | 400 | 0.000 | -0.66 / -0.61 / -0.62 / -0.94 | YES | {"Asia": 0.964, "London": 0.951, "NYAM": 0.925, "NYPM": 0.925} |  |
 | p1rand10 | 459 | 400 | 0.000 | -0.66 / -0.57 / -0.59 / -0.97 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 | p1rand11 | 459 | 400 | 0.000 | -0.67 / -0.58 / -0.58 / -0.99 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 | p1rand12 | 453 | 400 | 0.000 | -0.65 / -0.59 / -0.59 / -0.99 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
@@ -19,7 +19,7 @@ Header: pick window end = newest data week (2026-11-12); refit date = every 2 we
 | p1rand17 | 317 | 317 | 0.000 | -0.64 / -0.60 / -0.59 / -0.98 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 | p1rand18 | 317 | 317 | 0.000 | -0.66 / -0.59 / -0.61 / -0.96 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 | p1rand19 | 400 | 400 | 0.000 | -0.66 / -0.61 / -0.62 / -0.95 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
-| p1rand2 | 67096 | 400 | 0.000 | -0.62 / -0.61 / -0.66 / -0.94 | YES | {"Asia": 0.928, "London": 0.957, "NYAM": 0.926, "NYPM": 0.926} |  |
+| p1rand2 | 67096 | 400 | 0.000 | -0.62 / -0.61 / -0.66 / -0.94 | YES | {"Asia": 0.964, "London": 0.957, "NYAM": 0.926, "NYPM": 0.926} |  |
 | p1rand20 | 527 | 400 | 0.000 | -0.65 / -0.61 / -0.62 / -0.98 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 | p1rand21 | 135 | 135 | 0.000 | -0.65 / -0.62 / -0.61 / -0.92 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 | p1rand22 | 135 | 135 | 0.000 | -0.66 / -0.61 / -0.60 / -0.94 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
@@ -40,7 +40,7 @@ Header: pick window end = newest data week (2026-11-12); refit date = every 2 we
 | p1rand9 | 459 | 400 | 0.000 | -0.66 / -0.59 / -0.59 / -0.98 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 Draws per cell = number of accepted null tags covering the pool (see per-session null_cover); needs >= 5 before any LEAD label.
 
-**STATUS (PARTIAL until pass 1 completes; refreshed 2026-12-01 15:10Z):** result files per tag {"acctt1": 4, "acctt2": 1, "bench14": 1, "bench7": 1, "bfl17": 6036, "bfl17test": 1, "bfl7test": 1, "d8real": 24, "d8realx": 622, "p1audit": 436, "p1audit2": 436, "p1det": 3, "p1flow_absorbx": 213, "p1flow_bookx": 213, "p1flow_deltax": 214, "p1flow_speedx": 212, "p1flow_wallx": 212, "p1gridops_test": 0, "p1probe": 2, "p1rand1": 67386, "p1rand10": 459, "p1rand11": 459, "p1rand12": 453, "p1rand13": 348, "p1rand14": 317, "p1rand15": 317, "p1rand16": 317, "p1rand17": 317, "p1rand18": 317, "p1rand19": 400, "p1rand2": 67386, "p1rand20": 527, "p1rand21": 135, "p1rand22": 135, "p1rand23": 135, "p1rand24": 135, "p1rand25": 135, "p1rand26": 2, "p1rand27": 2, "p1rand28": 2, "p1rand29": 2, "p1rand3": 26674, "p1rand30": 2, "p1rand4": 26536, "p1rand5": 26443, "p1rand6": 459, "p1rand7": 459, "p1rand8": 459, "p1rand9": 459, "p1real": 69447, "p1realx": 4124, "p1stale": 67, "p1stamptest": 1, "rand1": 0, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1654}; bar families present as columns: ACTIVITY, ACTIVITY(book), ANCHORED, COMPOSITE, FOOTPRINT, INFORMATION, INFORMATION(book), PRICE, PROFILE, SESSION-RELATIVE, SMOOTHING, TIME, UNKNOWN; null draws per cell (random-entry replicas in the scored sessions): {"Asia": 2, "London": 2, "NYAM": 2, "NYPM": 2}; live-seven baseline: IN (125 rows). Sessions published: Asia, London, NYAM, NYPM (a session whose scoring failed is simply absent). Next refresh within 30 min (gcycle).
+**STATUS (PARTIAL until pass 1 completes; refreshed 2026-12-01 15:40Z):** result files per tag {"acctt1": 4, "acctt2": 1, "bench14": 1, "bench7": 1, "bfl17": 6036, "bfl17test": 1, "bfl7test": 1, "d8real": 24, "d8realx": 622, "p1audit": 436, "p1audit2": 436, "p1det": 3, "p1flow_absorbx": 213, "p1flow_bookx": 213, "p1flow_deltax": 214, "p1flow_speedx": 212, "p1flow_wallx": 212, "p1gridops_test": 0, "p1probe": 2, "p1rand1": 67386, "p1rand10": 459, "p1rand11": 459, "p1rand12": 453, "p1rand13": 348, "p1rand14": 317, "p1rand15": 317, "p1rand16": 317, "p1rand17": 317, "p1rand18": 317, "p1rand19": 400, "p1rand2": 67386, "p1rand20": 527, "p1rand21": 135, "p1rand22": 135, "p1rand23": 135, "p1rand24": 135, "p1rand25": 135, "p1rand26": 2, "p1rand27": 2, "p1rand28": 2, "p1rand29": 2, "p1rand3": 26674, "p1rand30": 2, "p1rand4": 26536, "p1rand5": 26443, "p1rand6": 459, "p1rand7": 459, "p1rand8": 459, "p1rand9": 459, "p1real": 69447, "p1realx": 4124, "p1stale": 67, "p1stamptest": 1, "rand1": 0, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1654}; bar families present as columns: ACTIVITY, ACTIVITY(book), ANCHORED, COMPOSITE, FOOTPRINT, INFORMATION, INFORMATION(book), PRICE, PROFILE, SESSION-RELATIVE, SMOOTHING, TIME, UNKNOWN; null draws per cell (random-entry replicas in the scored sessions): {"Asia": 2, "London": 2, "NYAM": 2, "NYPM": 2}; live-seven baseline: IN (125 rows). Sessions published: Asia, London, NYAM, NYPM (a session whose scoring failed is simply absent). Next refresh within 30 min (gcycle).
 
 **Every number on this page comes from: PASS 1 (coarse grid: 2-3 settings per variant spanning the range; brackets plain 60/60 + sym15u; real + rand1/rand2 nulls; long/short = side split).**
 
@@ -51,8 +51,8 @@ Draws per cell = number of accepted null tags covering the pool (see per-session
 4. Needs in D7: trigger modules are bar-indicator only (no new feed) except book/tape families flagged in TRIGGER_REGISTRY.md; non-time bars need a custom BarsType (BAR_REGISTRY.md).
 5. Next: top cells -> live layers (fast replay) -> exact JL3 engine with controls (identity first); then Asia.
 
-## Progress (2026-12-01 15:10Z)
-COVERAGE (this table is PARTIAL while pass 1 runs): result files per tag {"acctt1": 4, "acctt2": 1, "bench14": 1, "bench7": 1, "bfl17": 6036, "bfl17test": 1, "bfl7test": 1, "d8real": 24, "d8realx": 622, "p1audit": 436, "p1audit2": 436, "p1det": 3, "p1flow_absorbx": 213, "p1flow_bookx": 213, "p1flow_deltax": 214, "p1flow_speedx": 212, "p1flow_wallx": 212, "p1gridops_test": 0, "p1probe": 2, "p1rand1": 67386, "p1rand10": 459, "p1rand11": 459, "p1rand12": 453, "p1rand13": 348, "p1rand14": 317, "p1rand15": 317, "p1rand16": 317, "p1rand17": 317, "p1rand18": 317, "p1rand19": 400, "p1rand2": 67386, "p1rand20": 527, "p1rand21": 135, "p1rand22": 135, "p1rand23": 135, "p1rand24": 135, "p1rand25": 135, "p1rand26": 2, "p1rand27": 2, "p1rand28": 2, "p1rand29": 2, "p1rand3": 26674, "p1rand30": 2, "p1rand4": 26536, "p1rand5": 26443, "p1rand6": 459, "p1rand7": 459, "p1rand8": 459, "p1rand9": 459, "p1real": 69447, "p1realx": 4124, "p1stale": 67, "p1stamptest": 1, "rand1": 0, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1654}; loop status: 2026-12-01T15:10Z rows=327 mods=146 todo=9 running=0. 
+## Progress (2026-12-01 15:40Z)
+COVERAGE (this table is PARTIAL while pass 1 runs): result files per tag {"acctt1": 4, "acctt2": 1, "bench14": 1, "bench7": 1, "bfl17": 6036, "bfl17test": 1, "bfl7test": 1, "d8real": 24, "d8realx": 622, "p1audit": 436, "p1audit2": 436, "p1det": 3, "p1flow_absorbx": 213, "p1flow_bookx": 213, "p1flow_deltax": 214, "p1flow_speedx": 212, "p1flow_wallx": 212, "p1gridops_test": 0, "p1probe": 2, "p1rand1": 67386, "p1rand10": 459, "p1rand11": 459, "p1rand12": 453, "p1rand13": 348, "p1rand14": 317, "p1rand15": 317, "p1rand16": 317, "p1rand17": 317, "p1rand18": 317, "p1rand19": 400, "p1rand2": 67386, "p1rand20": 527, "p1rand21": 135, "p1rand22": 135, "p1rand23": 135, "p1rand24": 135, "p1rand25": 135, "p1rand26": 2, "p1rand27": 2, "p1rand28": 2, "p1rand29": 2, "p1rand3": 26674, "p1rand30": 2, "p1rand4": 26536, "p1rand5": 26443, "p1rand6": 459, "p1rand7": 459, "p1rand8": 459, "p1rand9": 459, "p1real": 69447, "p1realx": 4124, "p1stale": 67, "p1stamptest": 1, "rand1": 0, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1654}; loop status: 2026-12-01T15:40Z rows=327 mods=146 todo=9 running=0. 
 Cells scored per session: {"Asia": 11810619, "London": 12744628, "NYAM": 13939987, "NYPM": 13951402}
 
 ## London
@@ -106,12 +106,12 @@ Live books in London on their live bars (same screen, plain 60/60): K7 tm180 L6M
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | levels|PRICE | 20.4 | 0.020 | 385.4 | 0.56 | 52.8 | 96.1 | {"2023": -49.6, "2024": 31.2, "2025": 2.1, "2026": 51.6} | -5.6 | 26.0 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | barnative|PRICE | 16.2 | 0.010 | 532.4 | 0.54 | 57.6 | 114.1 | {"2023": -16.3, "2024": 43.7, "2025": -35.7, "2026": 55.2} | -24.1 | 40.3 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "RED", "2026": "ok"} |
-| levels (native)|INFORMATION | 13.4 | 0.018 | 313.0 | 0.54 | 62.6 | 35.7 | {"2023": 14.9, "2024": 1.9, "2025": -20.5, "2026": 66.5} | -16.8 | 30.2 | 0.50 | {"2023": "ok", "2024": "ok", "2025": "RED", "2026": "ok"} |
+| levels (native)|INFORMATION | 13.4 | 0.018 | 313.0 | 0.54 | 62.6 | 35.7 | {"2023": 14.9, "2024": 1.9, "2025": -20.5, "2026": 66.5} | -13.2 | 26.6 | 0.50 | {"2023": "ok", "2024": "ok", "2025": "RED", "2026": "ok"} |
 | structure (native)|PRICE | 13.3 | 0.017 | 354.6 | 0.53 | 52.3 | 190.9 | {"2023": 17.8, "2024": 7.0, "2025": -17.2, "2026": 55.4} | -20.3 | 33.6 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "RED", "2026": "ok"} |
 | levels (native)|COMPOSITE | 12.6 | 0.013 | 328.0 | 0.54 | 101.6 | 70.6 | {"2023": -44.6, "2024": 13.0, "2025": -4.7, "2026": 50.7} | -18.4 | 31.0 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "RED", "2026": "ok"} |
 | momentum|PRICE | 11.0 | 0.013 | 327.3 | 0.58 | -12.9 | -84.0 | {"2023": -21.8, "2024": 28.7, "2025": 16.5, "2026": -6.1} | 19.2 | -8.3 | 0.50 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "RED"} |
 | tape|COMPOSITE | 6.4 | 0.006 | 685.1 | 0.53 | 102.4 | 13.8 | {"2023": -26.1, "2024": -34.2, "2025": 11.3, "2026": 58.8} | 8.4 | -2.0 | 0.50 | {"2023": "RED", "2024": "RED", "2025": "ok", "2026": "ok"} |
-| pullback (native)|INFORMATION | 4.7 | 0.010 | 328.8 | 0.54 | 7.9 | 45.8 | {"2023": -34.5, "2024": 23.8, "2025": -2.3, "2026": 3.0} | 0.9 | 3.8 | 0.50 | {"2023": "RED", "2024": "ok", "2025": "RED", "2026": "ok"} |
+| pullback (native)|INFORMATION | 4.7 | 0.010 | 328.8 | 0.54 | 7.9 | 45.8 | {"2023": -34.5, "2024": 23.8, "2025": -2.3, "2026": 3.0} | 1.5 | 3.3 | 0.50 | {"2023": "RED", "2024": "ok", "2025": "RED", "2026": "ok"} |
 | live|TIME | 4.4 | -0.007 | 388.6 | 0.51 | 49.4 | 19.6 | {"2023": -44.0, "2024": -5.4, "2025": 8.4, "2026": 26.7} | -15.5 | 19.9 | 1.00 | {"2023": "RED", "2024": "RED", "2025": "ok", "2026": "ok"} |
 | confluence|TIME | 3.8 | -0.007 | 284.1 | 0.56 | -2.1 | -52.6 | {"2023": -34.3, "2024": 12.4, "2025": 21.8, "2026": -15.7} | -11.7 | 15.4 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "RED"} |
 
@@ -194,7 +194,7 @@ Live books in NYAM on their live bars (same screen, plain 60/60): K7 tm180 L6M -
 | momentum (native)|PRICE | 53.1 | 0.030 | 534.1 | 0.56 | -25.6 | 86.2 | {"2023": 26.1, "2024": 7.2, "2025": 145.2, "2026": 7.1} | -46.8 | 99.9 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | bands (native)|TIME | 48.4 | 0.031 | 516.9 | 0.54 | -23.9 | 44.8 | {"2023": 15.7, "2024": -2.5, "2025": 140.8, "2026": 9.9} | -28.5 | 77.0 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | momentum|PRICE | 42.3 | 0.030 | 856.4 | 0.57 | 24.1 | 175.4 | {"2023": 77.7, "2024": -28.3, "2025": 115.0, "2026": 28.4} | -26.3 | 68.6 | 1.00 | {"2023": "ok", "2024": "RED", "2025": "ok", "2026": "ok"} |
-| structure|INFORMATION | 42.2 | 0.032 | 764.3 | 0.65 | -7.0 | 130.1 | {"2023": 60.9, "2024": 26.1, "2025": 97.7, "2026": -10.5} | -34.4 | 76.6 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "AMBER"} |
+| structure|INFORMATION | 42.2 | 0.032 | 764.3 | 0.65 | -7.0 | 130.1 | {"2023": 60.9, "2024": 26.1, "2025": 97.7, "2026": -10.5} | -33.8 | 76.0 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "AMBER"} |
 | structure (native)|ACTIVITY | 38.3 | 0.028 | 817.5 | 0.59 | -16.8 | 60.5 | {"2023": 12.5, "2024": 39.1, "2025": 94.6, "2026": -21.1} | -36.0 | 74.3 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "RED"} |
 | manual|TIME | 37.9 | 0.027 | 627.7 | 0.63 | 27.7 | 281.0 | {"2023": -23.4, "2024": 17.6, "2025": 69.5, "2026": 43.9} | 6.4 | 31.4 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | levels (native)|TIME | 37.2 | 0.044 | 302.9 | 0.57 | 27.9 | -23.2 | {"2023": 36.3, "2024": 4.2, "2025": 62.5, "2026": 46.6} | -5.2 | 42.5 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
@@ -274,14 +274,14 @@ Live books in NYPM on their live bars (same screen, plain 60/60): K7 tm180 L6M -
 |---|---|---|---|---|---|---|---|---|---|---|---|
 | momentum|ACTIVITY | 61.3 | 0.052 | 229.5 | 0.62 | 89.0 | -74.6 | {"2023": 89.1, "2024": 25.9, "2025": 62.7, "2026": 92.5} | 15.2 | 46.0 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | trend|TIME | 42.0 | 0.026 | 323.5 | 0.57 | 98.7 | -47.7 | {"2023": -34.1, "2024": -2.6, "2025": 86.1, "2026": 66.9} | 16.2 | 25.8 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "ok"} |
-| trend|INFORMATION | 41.3 | 0.025 | 851.5 | 0.53 | 77.3 | 71.7 | {"2023": 26.8, "2024": -50.3, "2025": 134.1, "2026": 44.6} | -34.4 | 75.8 | 1.00 | {"2023": "ok", "2024": "RED", "2025": "ok", "2026": "ok"} |
+| trend|INFORMATION | 41.3 | 0.025 | 851.5 | 0.53 | 77.3 | 71.7 | {"2023": 26.8, "2024": -50.3, "2025": 134.1, "2026": 44.6} | -32.0 | 73.3 | 1.00 | {"2023": "ok", "2024": "RED", "2025": "ok", "2026": "ok"} |
 | confluence|INFORMATION | 38.4 | 0.022 | 446.6 | 0.52 | 41.1 | 70.9 | {"2023": 19.1, "2024": 7.0, "2025": 119.0, "2026": -13.7} | 11.3 | 27.0 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "RED"} |
 | structure|ACTIVITY | 33.6 | 0.023 | 510.6 | 0.53 | 111.9 | 189.5 | {"2023": -23.2, "2024": 6.9, "2025": 29.5, "2026": 88.0} | -22.7 | 56.3 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | manual (native)|ACTIVITY | 28.1 | 0.029 | 324.7 | 0.58 | 29.2 | -2.4 | {"2023": -42.5, "2024": 7.0, "2025": 83.4, "2026": 10.2} | 10.2 | 17.9 | 0.50 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | bands (native)|ACTIVITY | 27.5 | 0.031 | 345.5 | 0.52 | 56.3 | 3.0 | {"2023": 25.8, "2024": 49.9, "2025": 27.4, "2026": 1.8} | -6.4 | 33.9 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | trend (native)|TIME | 27.5 | 0.013 | 440.0 | 0.57 | 8.4 | -26.8 | {"2023": -59.9, "2024": 6.7, "2025": 114.6, "2026": -23.0} | -23.6 | 51.1 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "RED"} |
 | trend (native)|ACTIVITY | 27.0 | 0.027 | 357.0 | 0.53 | 60.0 | 89.7 | {"2023": 22.5, "2024": -6.7, "2025": 56.4, "2026": 33.7} | -6.2 | 33.2 | 1.00 | {"2023": "ok", "2024": "AMBER", "2025": "ok", "2026": "ok"} |
-| structure|INFORMATION | 26.9 | 0.011 | 445.0 | 0.53 | 97.5 | 52.9 | {"2023": 50.5, "2024": 2.0, "2025": 2.9, "2026": 77.1} | -22.1 | 49.0 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
+| structure|INFORMATION | 26.9 | 0.011 | 445.0 | 0.53 | 97.5 | 52.9 | {"2023": 50.5, "2024": 2.0, "2025": 2.9, "2026": 77.1} | -22.7 | 49.6 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 
 ### Top 20 cells (pick window = trailing 26 weeks to the newest data day; agreed by neighbours; naked)
 | # | bar row | trigger.variant | params | bracket | side | L6M pts | L3M pts | trades | nb agree | cell null draws / mean / max L6M pts / pctile | pts by year |
@@ -311,58 +311,58 @@ Live books in NYPM on their live bars (same screen, plain 60/60): K7 tm180 L6M -
 ### Headline: best pick over the whole grid (OOS mean pts/week at 1 lot, 4.84 incl)
 | pick | OOS pts/wk | R/trade | ulcer (wk pts) | persistence | L6M pts/wk | L3M pts/wk | null mean | null max | excess | pctile | shifted-label mean | year flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| free | -21.0 | -0.015 | 1551.3 | 0.44 | 28.1 | -2.1 | -12.5 | -12.4 | -8.6 | 0.00 | -12.9 | {"2023": "RED", "2024": "RED", "2025": "RED", "2026": "RED"} |
-| agreed | -19.5 | -0.013 | 1526.0 | 0.44 | 28.1 | -2.1 | -26.7 | -26.6 | 7.2 | 1.00 | -13.8 | {"2023": "RED", "2024": "RED", "2025": "RED", "2026": "ok"} |
+| free | -21.0 | -0.015 | 1551.3 | 0.44 | 28.1 | -2.1 | -13.4 | -12.4 | -7.6 | 0.00 | -12.9 | {"2023": "RED", "2024": "RED", "2025": "RED", "2026": "RED"} |
+| agreed | -19.5 | -0.013 | 1526.0 | 0.44 | 28.1 | -2.1 | -19.8 | -15.1 | 0.3 | 0.50 | -13.8 | {"2023": "RED", "2024": "RED", "2025": "RED", "2026": "ok"} |
 ### Heat table (neighbour-agreed pick): trigger family x bar family; cell = OOS pts/wk [excess over null best-pick; percentile among null draws]; ulcer/persistence in the csv
 | trigger family | ACTIVITY | INFORMATION | PRICE | TIME | UNKNOWN |
 |---|---|---|---|---|---|
-| bands | 8.0 [26.1; 1.00] | 16.1 [12.0; 0.50] | 20.7 [17.2; 1.00] | 13.5 [13.2; 1.00] | 8.0 [14.7; 1.00] |
-| bands (native) | -3.1 [6.1; 1.00] | 34.5 [48.9; 1.00] | -1.4 [33.9; 1.00] | 15.0 [19.9; 1.00] | -17.2 [-12.7; 0.00] |
-| barnative | -15.4 [-8.3; 0.50] | -45.5 [-35.3; 0.00] | -20.3 [-13.3; 0.50] | -23.0 [-11.2; 0.50] | -18.2 [-7.1; 0.50] |
-| book | -10.4 [3.0; 0.50] | -8.3 [-5.7; 0.50] | -7.0 [30.0; 1.00] | -8.2 [3.4; 0.50] | n/a (no signals by construction) |
-| book (native) | 1.7 [10.1; 1.00] | -34.7 [-20.5; 0.00] | 1.7 [8.2; 1.00] | -28.8 [-13.2; 0.00] | n/a (no signals by construction) |
-| confluence | 17.9 [20.1; 1.00] | 7.8 [19.8; 1.00] | 26.0 [27.8; 1.00] | -19.5 [-9.9; 0.50] | 6.8 [8.0; 1.00] |
-| levels | 9.8 [32.0; 1.00] | 7.6 [13.2; 1.00] | -7.4 [0.1; 0.50] | -9.4 [23.6; 1.00] | 12.6 [16.4; 1.00] |
-| levels (native) | 26.8 [54.2; 1.00] | -15.8 [-2.6; 0.00] | -0.9 [0.3; 0.50] | -18.7 [4.3; 0.50] | -12.3 [-2.1; 0.50] |
-| live | 15.4 [11.9; 1.00] | -2.5 [10.1; 1.00] | -4.9 [-1.5; 0.00] | -4.1 [4.7; 1.00] | n/a (no signals by construction) |
-| manual | 12.9 [12.1; 1.00] | 0.5 [-3.0; 0.50] | 4.6 [24.5; 1.00] | -19.3 [-2.0; 0.50] | 19.3 [25.9; 1.00] |
-| manual (native) | -1.9 [16.4; 1.00] | -25.3 [-34.8; 0.00] | -15.1 [0.6; 0.50] | 7.4 [17.0; 1.00] | n/a (no signals by construction) |
-| momentum | 12.0 [21.3; 1.00] | -4.7 [21.5; 1.00] | 28.7 [35.7; 1.00] | -0.5 [17.7; 1.00] | 4.8 [11.8; 1.00] |
-| momentum (native) | -8.7 [-12.8; 0.00] | 14.1 [6.6; 1.00] | 7.6 [5.9; 0.50] | 3.7 [-23.3; 0.00] | 10.0 [22.1; 1.00] |
-| pullback | 18.6 [26.7; 1.00] | 4.7 [15.1; 0.50] | -17.6 [5.9; 1.00] | -22.2 [-19.7; 0.00] | 6.1 [3.2; 0.50] |
-| pullback (native) | 16.8 [28.9; 1.00] | 8.2 [-0.7; 0.50] | 23.6 [41.4; 1.00] | 6.1 [30.7; 1.00] | 18.8 [18.0; 1.00] |
-| structure | -19.2 [-5.3; 0.00] | 7.1 [-6.6; 0.00] | 5.6 [11.3; 1.00] | -7.1 [1.6; 0.50] | 24.0 [28.1; 1.00] |
-| structure (native) | 17.8 [13.6; 0.50] | 15.7 [0.1; 0.50] | 16.2 [52.9; 1.00] | -20.1 [-13.9; 0.00] | -6.0 [11.7; 0.50] |
-| tape | 3.5 [-8.6; 0.00] | -11.8 [0.4; 1.00] | -0.7 [-1.7; 0.50] | 8.6 [25.6; 1.00] | -5.2 [17.3; 1.00] |
-| tape (native) | 9.1 [14.6; 1.00] | 20.1 [32.6; 1.00] | -0.8 [42.5; 1.00] | -1.7 [-2.1; 0.50] | -11.3 [-4.5; 0.50] |
-| trend | 5.4 [28.5; 1.00] | 21.6 [34.9; 1.00] | -10.2 [4.7; 0.50] | -1.2 [6.3; 1.00] | 3.0 [-2.6; 0.50] |
-| trend (native) | -14.1 [-14.2; 0.00] | 14.0 [47.8; 1.00] | -12.4 [-4.9; 0.50] | -20.1 [-27.9; 0.00] | -1.3 [-0.2; 0.50] |
-| xmarket | 7.4 [34.2; 1.00] | -26.6 [-8.9; 0.00] | 10.1 [-14.7; 0.00] | -26.0 [-15.6; 0.00] | -6.5 [-18.4; 0.00] |
+| bands | 8.0 [26.1; 1.00] | 16.1 [12.5; 0.50] | 20.7 [17.2; 1.00] | 13.5 [13.2; 1.00] | 8.0 [14.7; 1.00] |
+| bands (native) | -3.1 [6.1; 1.00] | 34.5 [51.7; 1.00] | -1.4 [33.9; 1.00] | 15.0 [19.9; 1.00] | -17.2 [-12.7; 0.00] |
+| barnative | -15.4 [-8.3; 0.50] | -45.5 [-31.5; 0.00] | -20.3 [-13.3; 0.50] | -23.0 [-11.2; 0.50] | -18.2 [-7.1; 0.50] |
+| book | -10.4 [3.0; 0.50] | -8.3 [-5.8; 0.50] | -7.0 [30.0; 1.00] | -8.2 [3.4; 0.50] | n/a (no signals by construction) |
+| book (native) | 1.7 [10.1; 1.00] | -34.7 [-18.3; 0.50] | 1.7 [8.2; 1.00] | -28.8 [-13.2; 0.00] | n/a (no signals by construction) |
+| confluence | 17.9 [20.1; 1.00] | 7.8 [19.8; 1.00] | 26.0 [21.3; 1.00] | -19.5 [-9.9; 0.50] | 6.8 [8.0; 1.00] |
+| levels | 9.8 [32.0; 1.00] | 7.6 [13.8; 1.00] | -7.4 [-3.6; 0.50] | -9.4 [23.6; 1.00] | 12.6 [16.4; 1.00] |
+| levels (native) | 26.8 [54.2; 1.00] | -15.8 [-0.4; 0.00] | -0.9 [-4.8; 0.50] | -18.7 [4.3; 0.50] | -12.3 [-2.1; 0.50] |
+| live | 15.4 [11.9; 1.00] | -2.5 [8.0; 0.50] | -4.9 [-1.5; 0.00] | -4.1 [4.7; 1.00] | n/a (no signals by construction) |
+| manual | 12.9 [12.1; 1.00] | 0.5 [-6.8; 0.00] | 4.6 [23.7; 1.00] | -19.3 [-2.0; 0.50] | 19.3 [25.9; 1.00] |
+| manual (native) | -1.9 [16.4; 1.00] | -25.3 [-23.8; 0.00] | -15.1 [0.6; 0.50] | 7.4 [17.0; 1.00] | n/a (no signals by construction) |
+| momentum | 12.0 [21.3; 1.00] | -4.7 [20.9; 1.00] | 28.7 [35.7; 1.00] | -0.5 [17.7; 1.00] | 4.8 [11.8; 1.00] |
+| momentum (native) | -8.7 [-12.8; 0.00] | 14.1 [11.1; 1.00] | 7.6 [5.9; 0.50] | 3.7 [-23.3; 0.00] | 10.0 [22.1; 1.00] |
+| pullback | 18.6 [26.7; 1.00] | 4.7 [9.3; 0.50] | -17.6 [6.0; 1.00] | -22.2 [-19.7; 0.00] | 6.1 [3.2; 0.50] |
+| pullback (native) | 16.8 [28.9; 1.00] | 8.2 [-4.2; 0.00] | 23.6 [39.6; 1.00] | 6.1 [30.7; 1.00] | 18.8 [18.0; 1.00] |
+| structure | -19.2 [-5.3; 0.00] | 7.1 [-6.9; 0.00] | 5.6 [10.4; 0.50] | -7.1 [1.6; 0.50] | 24.0 [28.1; 1.00] |
+| structure (native) | 17.8 [13.6; 0.50] | 15.7 [2.3; 0.50] | 16.2 [41.6; 1.00] | -20.1 [-13.9; 0.00] | -6.0 [11.7; 0.50] |
+| tape | 3.5 [-8.6; 0.00] | -11.8 [1.3; 0.50] | -0.7 [-2.6; 0.50] | 8.6 [25.6; 1.00] | -5.2 [17.3; 1.00] |
+| tape (native) | 9.1 [14.6; 1.00] | 20.1 [36.9; 1.00] | -0.8 [43.2; 1.00] | -1.7 [-2.1; 0.50] | -11.3 [-4.5; 0.50] |
+| trend | 5.4 [28.5; 1.00] | 21.6 [32.2; 1.00] | -10.2 [4.2; 0.50] | -1.2 [6.3; 1.00] | 3.0 [-2.6; 0.50] |
+| trend (native) | -14.1 [-14.2; 0.00] | 14.0 [48.1; 1.00] | -12.4 [-4.8; 0.50] | -20.1 [-27.9; 0.00] | -1.3 [-0.2; 0.50] |
+| xmarket | 7.4 [34.2; 1.00] | -26.6 [-6.5; 0.50] | 10.1 [-14.7; 0.00] | -26.0 [-15.6; 0.00] | -6.5 [-18.4; 0.00] |
 ### PASS 1: 10 best family cells in Asia (trigger family x bar family; neighbour-agreed rolling pick, out of sample, pts/week per lot)
 | family cell | OOS pts/wk | R/trade | ulcer | persistence | L6M | L3M | by year (pts/wk) | null mean | excess | pctile | year flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| bands (native)|INFORMATION | 34.5 | 0.040 | 239.3 | 0.60 | 117.2 | 78.2 | {"2023": 10.9, "2024": 13.1, "2025": 24.2, "2026": 79.4} | -14.4 | 48.9 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
+| bands (native)|INFORMATION | 34.5 | 0.040 | 239.3 | 0.60 | 117.2 | 78.2 | {"2023": 10.9, "2024": 13.1, "2025": 24.2, "2026": 79.4} | -17.2 | 51.7 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | momentum|PRICE | 28.7 | 0.022 | 302.4 | 0.59 | 4.3 | -2.8 | {"2023": 8.9, "2024": 37.5, "2025": 48.5, "2026": 1.3} | -7.0 | 35.7 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | levels (native)|ACTIVITY | 26.8 | 0.031 | 183.0 | 0.56 | 51.8 | 12.3 | {"2023": 14.2, "2024": 7.5, "2025": 40.5, "2026": 37.3} | -27.4 | 54.2 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
-| confluence|PRICE | 26.0 | 0.029 | 565.5 | 0.48 | 114.1 | 72.4 | {"2023": -7.8, "2024": -18.9, "2025": 3.3, "2026": 116.8} | -1.8 | 27.8 | 1.00 | {"2023": "AMBER", "2024": "RED", "2025": "ok", "2026": "ok"} |
+| confluence|PRICE | 26.0 | 0.029 | 565.5 | 0.48 | 114.1 | 72.4 | {"2023": -7.8, "2024": -18.9, "2025": 3.3, "2026": 116.8} | 4.8 | 21.3 | 1.00 | {"2023": "AMBER", "2024": "RED", "2025": "ok", "2026": "ok"} |
 | structure|UNKNOWN | 24.0 | 0.019 | 329.9 | 0.56 | 139.3 | 93.6 | {"2023": 7.6, "2024": 38.8, "2025": -9.4, "2026": 51.2} | -4.1 | 28.1 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "RED", "2026": "ok"} |
-| pullback (native)|PRICE | 23.6 | 0.024 | 217.3 | 0.57 | -29.3 | 16.9 | {"2023": 42.5, "2024": 26.8, "2025": 18.5, "2026": 19.8} | -17.8 | 41.4 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
-| trend|INFORMATION | 21.6 | 0.025 | 219.8 | 0.54 | 2.8 | -33.4 | {"2023": 6.6, "2024": 24.0, "2025": 7.4, "2026": 40.2} | -13.3 | 34.9 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
+| pullback (native)|PRICE | 23.6 | 0.024 | 217.3 | 0.57 | -29.3 | 16.9 | {"2023": 42.5, "2024": 26.8, "2025": 18.5, "2026": 19.8} | -15.9 | 39.6 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
+| trend|INFORMATION | 21.6 | 0.025 | 219.8 | 0.54 | 2.8 | -33.4 | {"2023": 6.6, "2024": 24.0, "2025": 7.4, "2026": 40.2} | -10.6 | 32.2 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | bands|PRICE | 20.7 | 0.018 | 218.9 | 0.52 | 36.8 | -14.0 | {"2023": 9.4, "2024": 10.6, "2025": 30.2, "2026": 24.8} | 3.5 | 17.2 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
-| tape (native)|INFORMATION | 20.1 | 0.022 | 478.8 | 0.53 | 64.2 | 8.1 | {"2023": -37.6, "2024": 22.2, "2025": -25.3, "2026": 89.6} | -12.6 | 32.6 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "RED", "2026": "ok"} |
+| tape (native)|INFORMATION | 20.1 | 0.022 | 478.8 | 0.53 | 64.2 | 8.1 | {"2023": -37.6, "2024": 22.2, "2025": -25.3, "2026": 89.6} | -16.8 | 36.9 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "RED", "2026": "ok"} |
 | manual|UNKNOWN | 19.3 | 0.021 | 164.5 | 0.60 | 14.1 | 52.5 | {"2023": -1.9, "2024": 25.6, "2025": 35.6, "2026": -0.7} | -6.6 | 25.9 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 Live books in Asia on their live bars (same screen, plain 60/60): K7 tm180 L6M 72.1 pts/wk, rank 98% (top 2.0%); M7 tm60 L6M 80.8 pts/wk, rank 99% (top 1.4%); U7 tm600 L6M 35.4 pts/wk, rank 90% (top 10.2%); P7 tm60 L6M 66.1 pts/wk, rank 97% (top 2.7%); H7 tm60 L6M 25.1 pts/wk, rank 84% (top 15.9%); A7 tm60 L6M 6.5 pts/wk, rank 65% (top 34.7%). Rank = share of ALL Asia cells with a lower trailing-26w result.
 
 ### PASS 2 (full grid, 7 brackets, selected pairs, own nulls): 10 best family cells in Asia (trigger family x bar family; neighbour-agreed rolling pick, out of sample, pts/week per lot)
 | family cell | OOS pts/wk | R/trade | ulcer | persistence | L6M | L3M | by year (pts/wk) | null mean | excess | pctile | year flags |
 |---|---|---|---|---|---|---|---|---|---|---|---|
-| bands (native)|INFORMATION | 43.2 | 0.050 | 219.5 | 0.63 | 117.2 | 78.2 | {"2023": 10.9, "2024": 11.4, "2025": 50.4, "2026": 82.6} | -6.7 | 49.9 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
+| bands (native)|INFORMATION | 43.2 | 0.050 | 219.5 | 0.63 | 117.2 | 78.2 | {"2023": 10.9, "2024": 11.4, "2025": 50.4, "2026": 82.6} | -8.1 | 51.4 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | live|INFORMATION | 37.7 | 0.054 | 150.5 | 0.60 | 69.0 | 11.2 | {"2023": 51.3, "2024": 49.1, "2025": 11.7, "2026": 50.7} | 17.9 | 19.9 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | confluence|PRICE | 33.3 | 0.036 | 442.6 | 0.49 | 114.1 | 72.4 | {"2023": -11.1, "2024": -12.0, "2025": 20.1, "2026": 116.5} | 8.0 | 25.2 | 1.00 | {"2023": "RED", "2024": "RED", "2025": "ok", "2026": "ok"} |
 | pullback (native)|PRICE | 33.0 | 0.040 | 174.6 | 0.56 | 20.6 | -62.6 | {"2023": 42.5, "2024": 32.9, "2025": 16.6, "2026": 49.3} | -28.8 | 61.8 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | momentum (native)|PRICE | 28.8 | 0.034 | 250.5 | 0.57 | -18.1 | -167.0 | {"2023": -11.2, "2024": 23.0, "2025": 30.6, "2026": 46.3} | -22.2 | 51.1 | 1.00 | {"2023": "RED", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | levels (native)|ACTIVITY | 28.6 | 0.035 | 178.5 | 0.54 | 74.8 | 12.3 | {"2023": 11.9, "2024": 12.9, "2025": 29.2, "2026": 51.6} | -26.0 | 54.6 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
-| trend|INFORMATION | 26.9 | 0.031 | 181.2 | 0.57 | 2.8 | -33.4 | {"2023": 6.6, "2024": 32.9, "2025": 15.0, "2026": 40.2} | -11.8 | 38.7 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
+| trend|INFORMATION | 26.9 | 0.031 | 181.2 | 0.57 | 2.8 | -33.4 | {"2023": 6.6, "2024": 32.9, "2025": 15.0, "2026": 40.2} | -8.7 | 35.5 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | book (native)|ACTIVITY | 26.4 | 0.028 | 227.0 | 0.52 | 59.5 | 125.0 | {"2023": 6.5, "2024": 8.7, "2025": 18.9, "2026": 62.6} | 4.6 | 21.8 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | trend (native)|INFORMATION | 22.4 | 0.020 | 214.9 | 0.60 | 48.7 | -8.0 | {"2023": -1.5, "2024": 31.2, "2025": 7.5, "2026": 37.3} | -12.9 | 35.3 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "ok", "2026": "ok"} |
 | book|ACTIVITY | 22.1 | 0.035 | 602.1 | 0.62 | 76.9 | 156.8 | {"2023": 24.8, "2024": 19.5, "2025": -7.5, "2026": 59.4} | -22.7 | 44.8 | 1.00 | {"2023": "ok", "2024": "ok", "2025": "RED", "2026": "ok"} |
@@ -2157,6 +2157,6 @@ Live bar per book used here: EXACT live bars: K7 tm180 (3-min), M7 tm60 (1-min),
 | zones | retest_native | urenko_14 | {"M": 3, "tol": 0.5} | sym30u / both | 138 | 3160 | -470 | -589 | -815 | 2282 | 2 | 316 |
 
 ## DATA-QUALITY NOTICE: the load-dependent "SLOW" acceptance check silently dropped 30 modules from the job lists (found 05:00Z, fixed 05:40Z)
-Affected modules (pass-1 cells missing for them while rejected): bands_donchian, bands_envelope, bands_keltner, momentum_cci, momentum_mvote, momentum_willr, trend_heikin, trend_hma_turn, trend_supertrend, xmarket_commod, xmarket_es, xmarket_nkd, xmarket_rates, xmarket_rty, xmarket_tick, xmarket_leaders, levels_sd5, levels_sd15, levels_sd60, levels_fib5, levels_fib15, levels_fib60, levels_sdx3, levels_sdx5, levels_sdx15, levels_sdx30, levels_sdx60, levels_sdx_rng28, levels_sdx_vol1100, levels_sdx_renko28. All 146 modules are accepted again; their missing (row, module) pass-1 jobs are re-queued (stage b for level modules on time/volume/range rows, stage d for the rest). Missing pairs now: 0 of 14310 (modules x 477 bar rows); pass-1 result files written in the last hour: 21 (all modules); ETA for these at that rate if they were alone: 0.0 h, real ETA depends on stage order (b before d).
+Affected modules (pass-1 cells missing for them while rejected): bands_donchian, bands_envelope, bands_keltner, momentum_cci, momentum_mvote, momentum_willr, trend_heikin, trend_hma_turn, trend_supertrend, xmarket_commod, xmarket_es, xmarket_nkd, xmarket_rates, xmarket_rty, xmarket_tick, xmarket_leaders, levels_sd5, levels_sd15, levels_sd60, levels_fib5, levels_fib15, levels_fib60, levels_sdx3, levels_sdx5, levels_sdx15, levels_sdx30, levels_sdx60, levels_sdx_rng28, levels_sdx_vol1100, levels_sdx_renko28. All 146 modules are accepted again; their missing (row, module) pass-1 jobs are re-queued (stage b for level modules on time/volume/range rows, stage d for the rest). Missing pairs now: 0 of 14310 (modules x 477 bar rows); pass-1 result files written in the last hour: 19 (all modules); ETA for these at that rate if they were alone: 0.0 h, real ETA depends on stage order (b before d).
 Their pass-1 tables above are therefore PARTIAL for those modules (bands: Keltner/Donchian/envelope; momentum: CCI/mvote/Williams %R; trend: Supertrend/HMA turn/Heikin-Ashi; xmarket: ES/RTY/NKD/rates/commodities/tick/leaders; levels: supply-demand sd5/15/60, sdx3/5/15/30/60 + rng/vol/renko variants, Fibonacci 5/15/60).
 
