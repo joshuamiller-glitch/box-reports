@@ -67263,3 +67263,7 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 2026-12-01T10:35:09Z W-GRIDA 2026-12-01T10:35Z STAGES jobs done last 60 min / todo / ETA at current rate: (a) pass-2 top cells + nulls 0 / 12 / n/a (no jobs done in last hour); (b) pass-1 level modules 0 / 0 / done; (c) pass-2 family cells 923 / 3788 / 4.1 h; (d) rest of pass 1 9 / 9 / 1.0 h; workers 86 (17 R      69 S); load 52.72; todo counts refreshed {"": 0, "_p2": 17} min ago
 - 10:36Z WATCHDOG fired: C/B/F
 10:40Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 10:40Z SUPERVISOR restarted 18 dead loop(s): box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 s2_pull.py; box1: python3 s2_dispatch.py; box1: python3 ql_driv
+- 10:45Z W-EXITENG (auto): n/a | EXE set-months DONE 0, queued lines 0 | identity: n/a | next: n/a
+- 10:45Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+- 10:45Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
