@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 09:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 09:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
 LATEST CORES.md LINE: 2026-12-01 07:55Z | AUTO-FILL step run: dispatcher alive pid 1464271/1464272
 
 ## UTC TIME WRITTEN
-2026-12-01 09:30Z
+2026-12-01 09:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,11 +22,11 @@ LATEST CORES.md LINE: 2026-12-01 07:55Z | AUTO-FILL step run: dispatcher alive p
 
 ## EACH SERVER
 Server 1 (this box): 
-  caps:  | load1/5/15: 0.00, 0.12, 0.13
+  caps:  | load1/5/15: 0.18, 0.52, 0.33
   by tag: 
   cell-months finished last hour (DONE markers): 0
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 51.02, 50.49, 52.80|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 47.83, 48.73, 50.65|/dev/md2         28T  2.8T   26T  10% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 51.02, 50.49, 52.80|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261130_2302Z_Josh-knockout-table-full-population.md 20261201_0108Z_Josh-knockouts-both-sided-next.md 20261201_0242Z_Josh-read-both-sided-exact-and-packs.md 20261201_0318Z_Josh-ko-packs-need-code-level-definitions.md 20261201_0358Z_Josh-ko-packs-scale-and-print-count-questions.md
+20261201_0108Z_Josh-knockouts-both-sided-next.md 20261201_0242Z_Josh-read-both-sided-exact-and-packs.md 20261201_0318Z_Josh-ko-packs-need-code-level-definitions.md 20261201_0358Z_Josh-ko-packs-scale-and-print-count-questions.md 20261201_0920Z_Josh-status-check-mirror-stale.md
