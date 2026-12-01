@@ -298,3 +298,4 @@
 2026-12-01 07:55Z | WARNING serverD below 85% busy for 5 readings in a row with jobs pending
 2026-12-01 07:55Z | WARNING server2 below 85% busy for 9 readings in a row with jobs pending
 2026-12-01 07:55Z | AUTO-FILL step run: dispatcher alive pid 1464271/1464272
+2026-12-01 13:00Z | HOST server2 PRODUCING NOTHING (grid workers 86 but 70 results in 30 min (usual 535) and engine slots 0/None)
