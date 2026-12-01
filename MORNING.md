@@ -67364,3 +67364,13 @@ LEAD TO JOSH 11:50Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, now 
 - 12:40Z W-PROOF feeder_rerun: W-BEST rank Asia file best_books_asia.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
 12:40Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
 - 12:45Z W-EXITENG (auto): n/a | EXE set-months DONE 0, queued lines 0 | identity: n/a | next: n/a
+- 12:45Z SUPERVISOR restarted 18 dead loop(s): box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 s2_pull.py; box1: python3 s2_dispatch.py; box1: python3 ql_driv
+- 12:47Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
+- 12:48Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+LEAD TO JOSH 12:48Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, md127) still NOT MOUNTED; mount attempt denied by the classifier, not retried; exact queue, grid pulls, EX-RDO2, EX-CAT blocked; nothing deleted. Root-disk jobs alive (mirror push, crons, k4_writer, heartbeat). FOR YOU ~13:00Z: approve 'sudo mount /dev/md127 /mnt/l2' then fstab to UUID 424e26ee-88ae-41b3-9ffb-4c0ffbd73560. Inbox clear.
+- 12:49Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 12:50Z W-PROOF feeder_rerun: W-BEST rank NY AM file best_books_nyam.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
+- 12:50Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 12:50Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
+- 12:50Z WATCHDOG fired: C/B/F
+12:50Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
