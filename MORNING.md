@@ -67534,3 +67534,15 @@ LEAD TO JOSH 14:27Z: ASIA REPLACEMENT LINEUPS, CONSISTENCY-RANKED (EX-LINEUP2; E
 - 14:58Z WATCHDOG fired: C/B
 - 15:00Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1733 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
 - 15:00Z WATCHDOG fired: C/B
+15:00Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 15:00Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 15:00Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-01T07  box1  840  Dallas  32  A  89  B  73  tot  1034 ;  12-01T13  box1  1445  Dallas  296  A  200  B  256  tot  2197 ;  12-01T14  box1  872  Dallas  165  A  194  B  221  tot  1452 ; 
+- 15:00Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 15:00Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 15:00Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 157 vs baseline 404 (guard: cut if < 95% twice).
+- 15:01Z W-GRIDOPS ASIA STAGE-C SHARE SWITCH (auto, order 0025Z): mode None -> BASE, share 0.25; unstarted Asia stage-C rows: wave 1 0 (+ 0 item-6), waves 2/3 0.
+- 15:01Z W-PROOF box1_guard: /mnt/l2 free 44 GB < 150 GB: pausing writers first (cold copy, pushes, builders/London shards, pass-2 screens); engine, dispatchers, pullers untouched
+- 15:02Z LEAD AUTO HOURLY (cron night_hourly.sh): dead: w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  | daemons: w_layers_stackrule_driver DEAD;w_combo_chain DEAD;w_combo_recent_chain DEAD;w_short_null_daemon DEAD;w_brkt_step2b_daemon DEAD;w_brkt_night_daemon DEAD;w_exiteng_follow DEAD;w_gridops_sr_mover DEAD;w_layers_barefit_auto DEAD;w_gridops_meters_loop DEAD;mirror: 15:01:01 MORNING mtime; 15:02:02Z now; | rows left per file:
+- 15:05Z W-PROOF feeder_rerun: W-BEST rank Asia file best_books_asia.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
+- 15:05Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 15:05Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+- 15:05Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
