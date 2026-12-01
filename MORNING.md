@@ -67162,3 +67162,7 @@ LEAD TO JOSH 07:29Z: CORRECTED-SCALE POPULATION REDO (EX-REDO; EX_REDO.md, EX_RE
 - 08:20Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
 - 08:22Z WATCHDOG fired: C/B
 - 08:24Z WATCHDOG fired: C/B
+- 08:26Z WATCHDOG fired: C/B
+- 08:28Z WATCHDOG fired: C/B
+- 08:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1343 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
+- 08:30Z WATCHDOG fired: C/B
