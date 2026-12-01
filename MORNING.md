@@ -67248,3 +67248,8 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 - 10:20Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
 10:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
 - 10:24Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 10:25Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 10:26Z WATCHDOG fired: C/B/F/G
+- 10:26Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 10:26Z WATCHDOG L3: restart FAILED
+- 10:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1463 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
