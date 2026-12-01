@@ -228,3 +228,10 @@ neighbours/next-ranked (DD / ww / net): W_G85_30 8.7k / -3.9k / +51k; W_G67_30 9
 loss side best CUT15_50 (CUTAT=15/-0.50): DD 9.7k / -3.4k / +86k vs fixed 8.7k / -3.5k / +93k; WF 1/91/7.
 
 
+
+MX02 (exact, 1 lot, target distance 40 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: G=75/30 TR=- (target kept)  | loss side: CUTAT=30/-0.50.
+profit side G75_30: NO PASS (best rank); 0 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 57/15/28 = WEAK.
+before (fixed bracket) ALL DD / ww / net 8.5k / -5.1k / +104k, give-back $525k, reach-50%-then-loss 15% ($86k); after 8.2k / -2.7k / +29k, give-back $246k, 1% ($0k). L6M DD/ww/net before 8.5k / -3.8k / +15k after 8.2k / -2.6k / +2k.
+neighbours/next-ranked (DD / ww / net): G75_30_TR50 8.2k / -2.7k / +29k; W_G85_30 8.2k / -2.6k / +24k; NT_W_G85_30 8.2k / -2.6k / +24k; NT_G75_30_TR50 8.2k / -2.7k / +29k
+loss side best CUT30_50 (CUTAT=30/-0.50): DD 7.5k / -4.8k / +100k vs fixed 8.5k / -5.1k / +104k; WF 4/87/9.
+
