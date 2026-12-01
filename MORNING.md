@@ -67224,3 +67224,6 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 - 09:45Z SUPERVISOR restarted 10 dead loop(s): box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 s2_pull.py; box1: python3 s2_dispatch.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 206.223.224.21 B; box1: START_DISPATCH 67
 - 09:47Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
 09:50Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 09:52Z WATCHDOG fired: C/B/F
+- 09:55Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 09:55Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
