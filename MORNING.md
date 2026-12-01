@@ -67400,3 +67400,4 @@ LEAD TO JOSH 12:48Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, md12
 - 13:20Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
 - 13:20Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
 13:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 13:24Z WATCHDOG fired: C/B/F/G
