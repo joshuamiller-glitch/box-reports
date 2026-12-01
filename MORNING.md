@@ -67390,3 +67390,5 @@ LEAD TO JOSH 12:48Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, md12
 - 13:02Z WATCHDOG fired: C/B/E/F/G
 - 13:05Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
 - 13:05Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
+- 13:05Z W-GRIDOPS: jobs/h last 60 min: pass 1 9 (real 9), pass 2 518 (total results 527); todo pass 1 9 (ETA 1.0 h at this rate), pass 2 1224 (ETA 2.4 h); server 2 load 207.18:56.01 109.94:68.85 206.22:88.96, grid workers 294 (141 computing), engine workers 0; error stubs 5731. Page autopilot/SEARCH_STATUS.md.
+13:10Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)

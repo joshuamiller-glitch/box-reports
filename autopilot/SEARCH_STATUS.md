@@ -1,4 +1,4 @@
-# SEARCH_STATUS - full-search programme (plan 1722Z: no Globex deadline), W-GRIDOPS, refreshed 2026-12-01 12:35Z
+# SEARCH_STATUS - full-search programme (plan 1722Z: no Globex deadline), W-GRIDOPS, refreshed 2026-12-01 13:05Z
 
 Plain words. Data end 2026-11-15 (NQ). Research only, no spend. Phases: 1 finish the whole search -> 2 prove it is not luck (30 controls, selection-corrected null, trust) -> 3 gates/layers one by one then jointly -> 4 D8 spec. Every number below is a screen-level number unless it says engine.
 
@@ -6,16 +6,16 @@ Plain words. Data end 2026-11-15 (NQ). Research only, no spend. Phases: 1 finish
 
 | item | done | todo | jobs/hour (last 60 min) | ETA at that rate |
 |---|---|---|---|---|
-| pass 1, all tags (real + random-entry nulls 1/2 + extra null draws) | 296172 result files | 9 jobs | 9 | 1.0 h |
-| pass 2 (family cells, exits a2, top cells) | n/a | 1298 (a top cells 12, a2 exit families 0, c family cells 1286) | 916 | 1.4 h |
+| pass 1, all tags (real + random-entry nulls 1/2 + extra null draws) | 296171 result files | 9 jobs | 9 | 1.0 h |
+| pass 2 (family cells, exits a2, top cells) | n/a | 1224 (a top cells 12, a2 exit families 0, c family cells 1212) | 518 | 2.4 h |
 
 NOTE (18:40Z): the grid is partitioned over server 2 (rows 0-1 of 12), A (2-6) and B (7-11) by W-S3; finished results are merged into server 2 every ~5 min (lag <= 10 min), the todo and worker counts are summed over the three servers. A and B also see 172 bar rows that are complete on box 1 but not yet on server 2, so total todo is higher than the earlier single-server figure (about +50%).
 
-Pass-1 results on disk by tag: real 69447, null draw 1 67097, null draw 2 67096, extra draws (3-25) 86397 files. Pass-1 results still waiting for their pass-2 upgrade: real 54034.
+Pass-1 results on disk by tag: real 69447, null draw 1 67096, null draw 2 67096, extra draws (3-25) 86397 files. Pass-1 results still waiting for their pass-2 upgrade: real 54034.
 
-Machines (grid partitioned across servers): 207.188.7.103 load 55.82 workers 86; 109.94.96.39 load 62.67 workers 104; 206.223.224.21 load 88.95 workers 104; grid workers 294 (141 computing), engine workers 0; forward-path tables built (summed over servers) 733.
+Machines (grid partitioned across servers): 207.188.7.103 load 56.01 workers 86; 109.94.96.39 load 68.85 workers 104; 206.223.224.21 load 88.96 workers 104; grid workers 294 (141 computing), engine workers 0; forward-path tables built (summed over servers) 733.
 
-Since 09:35Z: pass-1 todo 9 -> 9 (+0), pass-2 todo 4456 -> 1298 (-3158). Pass-2 todo grows when pass 1 delivers cells that earn pass 2.
+Since 09:35Z: pass-1 todo 9 -> 9 (+0), pass-2 todo 4456 -> 1224 (-3232). Pass-2 todo grows when pass 1 delivers cells that earn pass 2.
 
 ## R4 - selection-corrected null of the whole search: FIVE draws, calibration check of the ladder (orders 1932Z + 2042Z; prereg sha 125fd12566e72aa6 + amendment)
 
@@ -24,8 +24,8 @@ What it is: 5 random-entry draws (tags p1rand1..p1rand5; draws 6-20 cancelled 20
 | item | now |
 |---|---|
 | results/hour, REAL search (p1real files, pass 1 and 2 together) | 19 |
-| results/hour, NULL draws (p1rand1..20 files) | 906 |
-| null result files on disk, draws 1 / 2 | 67097 / 67096 (real: 69447) |
+| results/hour, NULL draws (p1rand1..20 files) | 508 |
+| null result files on disk, draws 1 / 2 | 67096 / 67096 (real: 69447) |
 | null result files, draws 3-20 (all) | 85714 |
 | share of the (row, module) files complete incl. error stubs, per draw (total ~65.8k jobs per draw; grid is not split by session, so every session sees the same share) | draw 1 105%, draw 2 105%, draw 3 41%, draw 4 40%, draw 5 40% |
 | draws complete (files incl. error stubs >= 99.5 percent of ~65.8k) | 0 of 5 |
@@ -35,7 +35,7 @@ Estimate: about 18 more full draws at the null share of the fleet (64 threads, ~
 
 ### False-discovery counts (W-SHORT, rule/null_summary.md: per accepted null draw per session, null cells passing vs the real search on the SAME coverage; ratio null/real = false-discovery ratio)
 
-# NULL DRAWS vs REAL (same coverage) - cells passing R0 (bare) per session, W-SHORT 12:30Z
+# NULL DRAWS vs REAL (same coverage) - cells passing R0 (bare) per session, W-SHORT 13:00Z
 
 | tag | audit | Asia null / real (ratio) | London null / real (ratio) | NYAM null / real (ratio) | NYPM null / real (ratio) |
 |---|---|---|---|---|---|
@@ -73,10 +73,10 @@ Counts are the files on each host before the merge (A and B results are copied t
 
 | machine | real threads | busy % | load1 | grid workers (computing) | engine workers | re-rank/other workers | results/hour (this machine) |
 |---|---|---|---|---|---|---|---|
-| server 2 Dallas | 64 | 73.3 | 55.82 | 294 (141) | 0 | 0 | 925 |
-| A Frankfurt | 128 | 41.3 | 62.67 | 104 (54) | 0 | 0 | 283 |
-| B Singapore | 128 | 69.5 | 88.95 | 104 (46) | 0 | 0 | 264 |
-| box 1 London (lead, engine fillers) | 32 | 0 | 0.38 | 0 | see CORES.md | - | - |
+| server 2 Dallas | 64 | 78.6 | 56.01 | 294 (141) | 0 | 0 | 527 |
+| A Frankfurt | 128 | 42.0 | 68.85 | 104 (54) | 0 | 0 | 287 |
+| B Singapore | 128 | 70.0 | 88.96 | 104 (46) | 0 | 0 | 277 |
+| box 1 London (lead, engine fillers) | 32 | 3 | 0.43 | 0 | see CORES.md | - | - |
 
 Server 2 has 64 threads (SMT off in firmware, order 1830Z check), A and B 128 each, box 1 32. Total jobs/hour and the phase-1 ETA are in the table above (sum over servers; double counting warning applies until W-S3 merges results). Any machine under 85% busy for 3 readings with work pending gets a one-line explanation in MORNING.md.
 
@@ -1028,11 +1028,11 @@ Phase 1 is NOT split by session (one grid job feeds all four sessions), so the g
 - Screen numbers are naked triggers; the engine rows (NEW_BOOK_ENGINE*.md) show layers and account rules change results both ways.
 
 <!-- ENGINE_PLAN_ETAS -->
-**Phase ETAs (W-PLAN, from ENGINE_PLAN.md section 11, 2026-12-01 12:05Z):**
+**Phase ETAs (W-PLAN, from ENGINE_PLAN.md section 11, 2026-12-01 13:05Z):**
 
 - phase 1 pass 1: 9 jobs left at 9/h = 1.0 h (rate from the grid line above; sums over machines).
-- phase 1 pass 2: 1973 jobs left at 1080/h = 1.8 h at today's allocation.
-- phases 2-3 engine, N = 6 passing cells per session: 30400 set-months = 61 h at the current fleet (501/h) or 11.4 h with A and B engine-ready (projected 2666/h). Full table: ENGINE_PLAN.md section 11.
+- phase 1 pass 2: 1224 jobs left at 518/h = 2.4 h at today's allocation.
+- phases 2-3 engine, N = 6 passing cells per session: 30400 set-months = 85 h at the current fleet (358/h) or 11.5 h with A and B engine-ready (projected 2653/h). Full table: ENGINE_PLAN.md section 11.
 - luck test (order 2042Z): R3 = per-cell p-values with BH at q = 10% (stages A 30 / B 200 / C 1,000 draws); screen cost ~454-1759 core-h in all (hours on the 262 pool 1.7-6.7); R4 = 5 null draws, 1,585 core-h = 38 h at 25% of A+B; engine for the BH passers: ~68 core-h per passer incl. layers, 48 h on the pool for up to ~186 passers; BH passer counts per session come from W-SHORT (SURVIVOR_COUNTS.md). Dated D8-spec estimates: ENGINE_PLAN.md section 0.
 - N is not a limit (order 1845Z): N only sizes the estimate; engine capacity decides the ORDER, never whether a passing cell is tested.
 
