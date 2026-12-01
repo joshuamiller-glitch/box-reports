@@ -1,0 +1,55 @@
+# EX_FIT: step 8 FIT of the Asia lineup (EX-FIT, 1 Dec 2026; research only; first page = the fitted live trio; lineups follow)
+
+LABELS: EXACT engine (mx_algo / mf_multi sets, set JSONs TL3_EXF_*), REAL 6-lot books as live (events x2_ff6), p484 basis (gross - $4.84 x lots), day = ET exit + 7 h, weeks Mon-Sun, 42 months 2023-04..2026-10, Nov 2025 zeroed. ALL numbers IN-SAMPLE (one history) unless marked. Cell = income / max DD / worst week. L6M = 2026-05..10, L3M = 2026-08..10. Code code/ex_fit/ (adapter.py, build_screen.py, joint_build.py, fit_run.py, screen_read.py, analytics.py). Work files autopilot/ex_fit_work/.
+
+## 1. Answer first (fitted live trio, AS-NR7 + AS-RSI + AS-PNF, 6 lots each as live)
+| row (exact, real lots, in-sample) | ALL | L6M | L3M | prior-year DD 2023 / 2024 / 2025 |
+|---|---|---|---|---|
+| TRULY BARE (every layer inert, own brackets + LS exit managers kept) | +1,918k / 116.1k / -76.0k | +858k / 108.0k / -48.4k | +201k / 108.0k / -48.4k | n/a |
+| AS BUILT = v47 layers = the UNFITTED reference | +1,070k / 51.1k / -36.5k | +443k / 31.3k / -14.2k | +82k / 31.3k / -14.2k | 51.1k / 48.3k / 50.1k |
+| **FITTED LIVE FL1** = as built + TAKE.MF1 SHV3 (target shave 8 ticks) + BL3 (BookLock arm 1.5R give-back 67%) | +1,071k / 51.1k / -36.0k | +468k / 27.0k / -8.9k | +96k / 21.6k / -8.9k | 51.1k / 48.9k / 50.3k |
+| FL5 = FL2 + LOSS.MF3 CX2 | +1,049k / 52.6k / -31.1k | +448k / 28.8k / -6.8k | +103k / 20.4k / -6.8k | 47.7k / 52.6k / 52.2k |
+| FL3 = FL2 + CG2 (skip after 2 same-side losses) | +1,107k / 45.5k / -34.3k | +468k / 35.4k / -12.7k | +145k / 20.9k / -8.4k | 45.5k / 44.0k / 44.8k |
+| FL7 = FL2 + CG2 + CX2 | +1,064k / 53.5k / -29.1k | +464k / 34.4k / -11.0k | +154k / 17.9k / -4.8k | 36.9k / 38.1k / 53.5k |
+| FL8 = FL2 + late 50 | +972k / 51.5k / -35.7k | +399k / 34.5k / -9.2k | +99k / 20.1k / -5.5k | 47.0k / 51.5k / 43.2k |
+| JOINT of the screen-best per layer (J1, picked on bare) | +981k / 65.1k / -37.9k | +375k / 65.1k / -20.6k | +156k / 29.6k / -11.8k | 2024 band +2% |
+(FL2 = FL1 + ZONE.MF2 skip 30: +1,054k / 50.4k / -34.6k; L6M +454k / 29.8k / -7.9k. FL4, FL6 (add TAKE.MF3 NRT1) are RED in 2024: DD +45% / +50% vs as built, rejected.)
+
+**Does the fit reduce drawdown? Partly, and only recently.** The v47 layer stack already does most of the work: bare to as built cuts max DD 116.1k -> 51.1k (-56%) at 44% of the income. The fit on top of as built (FL1) leaves ALL-history max DD unchanged (51.1k) and prior-year DDs unchanged (+0 to +1%, GREEN), lowers L6M max DD 31.3k -> 27.0k (-14%), L3M 31.3k -> 21.6k (-31%), and L6M worst week -14.2k -> -8.9k (-37%), with income +5.7% L6M, +17% L3M, +0.1% ALL. Layers beyond FL1 buy a shallower worst week or ALL-history DD (FL3: ALL DD 45.5k, -11%) by giving back L6M DD (35.4k): no setting wins every window. The picking from bare (J1) is WORSE than as built (ALL DD 65.1k): the as-built stack is a better point than the joint of per-layer bests.
+
+**Gates, said plainly.** Walk-forward share (2-week periods, 2024-04..2026-10, 67 periods; period DD or net better by more than $500): FL1 better 27% / equal 51% / worse 22% = FAILS the >= 58% gate (the shave and BookLock change little in a typical 2-week window; what they do shows in the recent deep weeks). FL8 61% passes the gate but costs 9% of income and has L6M DD 34.5k (worse than as built). Best-of-many null on FL1 (delta vs as built circularly shifted 300 times, key = equal-mean DD cut, min of L6M and L3M): real 0.181, null median -0.026, 90th percentile 0.036, p = 0.00; trials: 174 screen settings, 49 joint sets, 8 combos; the null covers the final pick only, not the whole search. Prior years vs as built: all GREEN for FL1.
+
+## 2. Per-layer screen (single setting added to BARE, 42 months exact, 174 sets; picks rule: recent equal-mean cut key vs bare, no RED prior-year band)
+Best setting per layer and its effect, ALL / L6M DD / L3M DD vs bare (116.1k / 108.0k / 108.0k):
+| layer | best setting | ALL net / DD | L6M DD | L3M DD | key | as built uses |
+|---|---|---|---|---|---|---|
+| NTS no-trade-set halving | NTS1 (0.5) | +1,798k / 109.9k | 68.5k | 68.5k | +0.330 | NTS1 |
+| SZW choppy sizer | SZW1 (ER<0.20, x0.5) | +1,650k / 82.2k | 56.8k | 56.8k | +0.278 | SZW3 (ER<0.40) |
+| BL book lock | BL3 (1.5R, 67%) | +1,766k / 115.7k | 76.9k | 76.9k | +0.218 | none (off) |
+| STK stack stop | STK4 (loss -3R) | +1,837k / 110.8k | 82.0k | 82.0k | +0.177 | loss 13.6k |
+| CG same-side-loss governor | CGB2 | +2,023k / 123.9k | 102.9k | 102.9k | +0.089 | CGB1 |
+| DLA / DLB / DLC day loss halts | DLA13 / DLB4 / DLC4 | ~ bare | -3 to -7k | | +0.04 / +0.03 / +0.01 | DLA4 / DLB14 / DLC4 |
+| late-entry | LATE50 | +1,742k / 102.6k | 99.0k | 99.0k | +0.014 | off |
+| SC StackCut | SC1 25% (best of 3, still key -0.43: WORSE than bare at equal mean; Josh's rule keeps it ON, say so) | +1,766k / 113.0k | 113.0k | 113.0k | -0.43 | off |
+| TAKE.MF1 | SHV3 | +1,948k / 109.4k | 89.9k | 89.9k | +0.232 | none |
+| ZONE.MF1 / MF2 / MF3 | ZONE3 / ZONE5 / ZONE4 | | 78.0k / 99.9k / 78.8k | | +0.259 / +0.022 / +0.231 | Half50 / Half20 / Skip20 |
+| TAKE.MF3 | NRT1 | +1,798k / 131.3k | 84.8k | 84.8k | +0.161 | none |
+| LOSS.MF3 | CX2 | +1,820k / 118.4k | 99.0k | 99.0k | +0.058 | none |
+| CAP per-book day profit | CAP1 +5R | ~ bare | 108.0k | | 0.00 | off |
+| LOCK.MF1-3, LOSS.MF1-2, TAKE.MF2 | settings identical to bare to the dollar (inert) | | | | 0.00 | LK2 / LK7 / scratch / 95%-30s |
+Inert on this base (leave-one-out from J1 and swap from as built give identical series): DLA, DLB, DLC, CAP, NTS, all three LOCK keys, ZONE MF1 and MF3, LOSS MF1 and MF2, TAKE MF2: they never bind at the real lots here (the LS exit managers own the exits). "Least-cost setting" for each of them = the as-built value, kept ON.
+
+## 3. Single swaps from as built (exact; tells which layers still earn)
+AS BUILT +1,070k / 51.1k / -36.5k (L6M +443k / 31.3k / -14.2k). Swap one layer: TAKE.MF1 SHV3 +1,084k / 51.1k / -36.8k, L6M +473k / 27.0k / -10.1k (best single); BL3 +1,071k / 51.1k / -35.7k, L6M 30.1k; CG2 +1,127k / 46.3k / -35.3k, L6M 34.8k (worse); ZONE.MF2 ZONE5 +1,053k / 50.4k / -35.2k, L6M 29.1k; LOSS.MF3 CX2 +1,064k / 53.5k / -34.4k, L6M 28.1k; TAKE.MF3 NRT1 +974k / 55.8k / -36.5k, L6M 21.5k (income -9%, ALL DD worse); late50 +1,006k / 48.9k / -32.6k (income -6%); SC 100% -6% income; SZW1 +1,318k but DD 66.5k.
+
+## 4. Fitted key strings (live trio, in the build's own syntax; one change set against the as-built page)
+```
+TAKE.MF1 = SHV3    # target shave MF1 8 ticks   (NEW)
+BL = BL3           # BookLock arm 1.5R give-back 67%   (NEW; as built: off)
+# unchanged from as built: LOCK.MF1 = LK2, LOCK.MF2 = LK7, LOSS.MF2 = FR_LOSS9 (scratch -45 -> -5), TAKE.MF2 = FR_TAKE2 (95%/30 s),
+# ZONE.MF1 = ZONE3, ZONE.MF2 = Half 20, ZONE.MF3 = ZONE4, DLA4, DLB(14: 8000 per lot, close, pause 60), DLC4, STK loss 13,600, SZW3, NTS1, CGB1, late off
+```
+Identity: bare + the as-built spec reproduces TL3_DX_AS_LATE_off at JSON level exactly (code/ex_fit/ident.py).
+
+## 5. Caveats
+Fit is in-sample on one history; picks on L6M/L3M (recents first), prior years only as the band; only the final pick has a null. Single-layer picks were taken from BARE (as in the JT210-era fits) and the joint of those is worse than as built, so the delivered fit is a coordinate search FROM as built (8 exact combos): a smaller search than a full joint, and the search count is part of the null caveat. Walk-forward share is a fixed-pick persistence, not a refit walk-forward. Layers inert on this base are listed, not hidden. Reboot 14:42Z truncated 101 month rows of my sets; re-run as clone sets TL3_EXF_AL_*_R1 and merged by fitlib.
