@@ -67338,3 +67338,8 @@ LEAD TO JOSH 11:50Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, now 
 - 12:02Z WATCHDOG L3: FAILED to start Claude Code in b5
 - 12:02Z WATCHDOG L3: restart FAILED
 - 12:04Z WATCHDOG fired: C/B/F
+- 12:05Z W-GRIDOPS: jobs/h last 60 min: pass 1 9 (real 9), pass 2 1080 (total results 1089); todo pass 1 9 (ETA 1.0 h at this rate), pass 2 1973 (ETA 1.8 h); server 2 load 207.18:54.46 109.94:60.84 206.22:88.18, grid workers 294 (141 computing), engine workers 0; error stubs 5731. Page autopilot/SEARCH_STATUS.md.
+- 12:10Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 12:10Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+- 12:10Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
+12:10Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
