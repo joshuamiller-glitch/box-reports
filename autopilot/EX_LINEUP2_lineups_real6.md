@@ -1,71 +1,71 @@
 #### Best lineup per set (rank-1 by the consistency rule), basis: real exact 6-lot runs / 6 x lots (cells without a real run use the 1-lot run)
 | lineup (lots) | P0 | P1 | P2 | P3 | P4 | worst period | periods + | worst week | ALL net | ALL max DD | Q Aug-Oct 23 | R/DD | Q Jan-Mar 25 | L3M net | L6M net / DD |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| N=3 eq: RDO5 tm15 x6; RDO18 vol_2600 x6; RDO25 vsess_30 x6 [best of 144 passing / 144] | +317.3k | +232.2k | +144.7k | +149.5k | +161.4k | +144.7k | 5 | -43.4k | +1110.3k | 78.8k | +40.7k | 14.1 | +47.4k | +176.0k | +304.2k / 36.7k |
-| N=3 invdd: RDO5 tm15 x6; RDO9 renko_10 x5; RDO18 vol_2600 x7 [best of 144 passing / 144] | +278.9k | +223.2k | +133.9k | +107.0k | +117.2k | +107.0k | 5 | -26.6k | +849.7k | 81.5k | +12.0k | 10.4 | +61.9k | +80.3k | +265.8k / 65.2k |
-| N=4 eq: RDO5 tm15 x5; RDO12 dlt_100 x5; RDO18 vol_2600 x4; RDO25 vsess_30 x4 [best of 506 passing / 506] | +290.7k | +291.4k | +131.8k | +116.0k | +132.3k | +116.0k | 5 | -27.4k | +1058.2k | 68.8k | +22.0k | 15.4 | +85.3k | +126.5k | +303.9k / 25.7k |
-| N=4 invdd: RDO5 tm15 x4; RDO12 dlt_100 x4; RDO18 vol_2600 x6; RDO25 vsess_30 x4 [best of 506 passing / 506] | +286.2k | +276.7k | +131.7k | +119.5k | +142.8k | +119.5k | 5 | -28.8k | +1040.6k | 67.6k | +20.8k | 15.4 | +74.5k | +124.2k | +297.2k / 25.8k |
-| N=5 eq: RDO4 tm30 x4; RDO5 tm15 x4; RDO18 vol_2600 x4; RDO22 vsess_50 x3; RDO25 vsess_30 x3 [best of 1210 passing / 1210] | +374.1k | +352.7k | +231.7k | +153.6k | +267.3k | +153.6k | 5 | -39.1k | +1541.4k | 73.7k | +26.4k | 20.9 | +64.2k | +120.3k | +391.3k / 40.4k |
-| N=5 invdd: RDO5 tm15 x4; RDO6 wrenko_10 x2; RDO12 dlt_100 x4; RDO18 vol_2600 x5; RDO25 vsess_30 x3 [best of 1210 passing / 1210] | +309.8k | +291.8k | +139.0k | +130.5k | +132.5k | +130.5k | 5 | -33.5k | +1108.0k | 65.2k | +27.9k | 17.0 | +92.5k | +106.2k | +315.4k / 31.9k |
-| N=6 eq: RDO4 tm30 x3; RDO5 tm15 x3; RDO12 dlt_100 x3; RDO18 vol_2600 x3; RDO22 vsess_50 x3; RDO25 vsess_30 x3 [best of 2079 passing / 2079] | +351.4k | +353.8k | +208.8k | +133.1k | +242.0k | +133.1k | 5 | -29.8k | +1431.3k | 71.2k | +15.9k | 20.1 | +78.1k | +107.7k | +381.8k / 39.2k |
-| N=6 invdd: RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO12 dlt_100 x3; RDO18 vol_2600 x4; RDO25 vsess_30 x3 [best of 2079 passing / 2079] | +316.7k | +252.9k | +136.8k | +115.8k | +123.7k | +115.8k | 5 | -28.4k | +1012.3k | 57.3k | +17.3k | 17.7 | +83.4k | +109.7k | +318.7k / 27.1k |
+| N=3 eq: RDO5 tm15 x6; RDO18 vol_2600 x6; RDO25 vsess_30 x6 [best of 130 passing / 144] | +235.0k | +174.5k | +132.1k | +135.3k | +120.8k | +120.8k | 5 | -38.1k | +890.7k | 82.6k | +35.1k | 10.8 | +36.9k | +128.1k | +221.9k / 48.4k |
+| N=3 invdd: RDO5 tm15 x5; RDO18 vol_2600 x8; RDO25 vsess_30 x5 [best of 129 passing / 144] | +218.8k | +160.2k | +134.6k | +133.4k | +122.7k | +122.7k | 5 | -33.0k | +846.5k | 83.1k | +29.7k | 10.2 | +40.5k | +109.9k | +209.5k / 43.7k |
+| N=4 eq: RDO5 tm15 x5; RDO18 vol_2600 x5; RDO21 time_m_7 x4; RDO25 vsess_30 x4 [best of 477 passing / 506] | +261.9k | +213.4k | +159.3k | +110.9k | +143.0k | +110.9k | 5 | -39.9k | +991.6k | 70.1k | +33.5k | 14.1 | +35.4k | +128.8k | +259.4k / 70.1k |
+| N=4 invdd: RDO5 tm15 x5; RDO18 vol_2600 x6; RDO21 time_m_7 x3; RDO25 vsess_30 x4 [best of 482 passing / 506] | +249.6k | +199.7k | +153.9k | +116.5k | +137.9k | +116.5k | 5 | -37.2k | +951.9k | 70.6k | +32.1k | 13.5 | +38.2k | +120.9k | +245.7k / 62.0k |
+| N=5 eq: RDO5 tm15 x4; RDO9 renko_10 x4; RDO18 vol_2600 x4; RDO25 vsess_30 x3; RDO30 tick_300 x3 [best of 1174 passing / 1210] | +232.2k | +158.8k | +119.7k | +105.9k | +111.5k | +105.9k | 5 | -39.8k | +822.0k | 65.9k | +22.4k | 12.5 | +18.6k | +94.0k | +202.0k / 62.6k |
+| N=5 invdd: RDO4 tm30 x2; RDO5 tm15 x4; RDO18 vol_2600 x6; RDO21 time_m_7 x2; RDO25 vsess_30 x4 [best of 1184 passing / 1210] | +270.0k | +243.0k | +177.4k | +124.5k | +164.0k | +124.5k | 5 | -39.9k | +1107.5k | 63.9k | +28.6k | 17.3 | +46.9k | +114.9k | +272.8k / 33.4k |
+| N=6 eq: RDO4 tm30 x3; RDO5 tm15 x3; RDO18 vol_2600 x3; RDO21 time_m_7 x3; RDO22 vsess_50 x3; RDO25 vsess_30 x3 [best of 2063 passing / 2079] | +315.7k | +293.6k | +225.7k | +115.0k | +229.7k | +115.0k | 5 | -40.9k | +1321.9k | 63.0k | +19.8k | 21.0 | +43.1k | +93.2k | +341.7k / 46.3k |
+| N=6 invdd: RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO25 vsess_30 x3 [best of 2067 passing / 2079] | +253.3k | +181.2k | +137.6k | +107.4k | +115.5k | +107.4k | 5 | -34.5k | +861.7k | 58.4k | +23.5k | 14.8 | +48.2k | +94.2k | +246.2k / 36.4k |
 | LIVE trio as built (AS-NR7+RSI+PNF) | +455.0k | +166.4k | +131.1k | +79.0k | +77.1k | +77.1k | 5 | -36.5k | +1070.3k | 51.1k | +41.7k | 20.9 | -8.5k | +82.4k | +443.4k / 31.3k |
 | LIVE trio per lot x 6 each (18 lots) | +829.9k | +255.9k | +145.7k | +222.5k | +129.1k | +129.1k | 5 | -70.9k | +1806.7k | 81.7k | +63.5k | 22.1 | -13.3k | +176.8k | +831.1k / 68.6k |
 
 #### Runners-up (rank 2 and 3)
 | lineup (lots) | P0 | P1 | P2 | P3 | P4 | worst period | periods + | worst week | ALL net | ALL max DD | Q Aug-Oct 23 | R/DD | Q Jan-Mar 25 | L3M net | L6M net / DD |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| N=3 eq #2: RDO5 tm15 x6; RDO9 renko_10 x6; RDO18 vol_2600 x6 | +282.7k | +215.2k | +133.2k | +100.9k | +110.8k | +100.9k | 5 | -26.8k | +823.7k | 77.9k | +8.9k | 10.6 | +62.4k | +82.2k | +269.2k / 65.9k |
-| N=3 eq #3: RDO5 tm15 x6; RDO9 renko_10 x6; RDO25 vsess_30 x6 | +340.0k | +183.9k | +140.5k | +113.4k | +122.9k | +113.4k | 5 | -36.7k | +954.3k | 78.3k | +22.0k | 12.2 | +50.8k | +187.7k | +324.4k / 31.0k |
-| N=3 invdd #2: RDO5 tm15 x6; RDO18 vol_2600 x7; RDO25 vsess_30 x5 | +307.7k | +237.4k | +143.5k | +147.4k | +159.3k | +143.5k | 5 | -38.8k | +1088.5k | 80.4k | +38.5k | 13.5 | +49.3k | +158.4k | +295.0k / 38.2k |
-| N=3 invdd #3: RDO5 tm15 x7; RDO9 renko_10 x6; RDO25 vsess_30 x5 | +335.4k | +193.2k | +141.0k | +113.3k | +116.3k | +113.3k | 5 | -33.0k | +948.7k | 73.4k | +23.2k | 12.9 | +56.1k | +174.4k | +317.8k / 36.9k |
-| N=4 eq #2: RDO5 tm15 x5; RDO9 renko_10 x5; RDO18 vol_2600 x4; RDO25 vsess_30 x4 | +312.1k | +198.3k | +136.9k | +113.2k | +129.8k | +113.2k | 5 | -24.5k | +920.6k | 71.5k | +17.3k | 12.9 | +50.8k | +146.3k | +300.0k / 34.3k |
-| N=4 eq #3: RDO4 tm30 x5; RDO5 tm15 x5; RDO18 vol_2600 x4; RDO22 vsess_50 x4 | +376.9k | +401.4k | +255.9k | +153.4k | +287.0k | +153.4k | 5 | -43.5k | +1635.7k | 84.1k | +22.7k | 19.5 | +77.5k | +73.0k | +399.9k / 64.7k |
-| N=4 invdd #2: RDO5 tm15 x4; RDO9 renko_10 x4; RDO18 vol_2600 x6; RDO25 vsess_30 x4 | +303.4k | +202.2k | +135.9k | +117.2k | +140.8k | +117.2k | 5 | -27.0k | +930.5k | 75.2k | +17.0k | 12.4 | +46.9k | +140.0k | +294.0k / 32.5k |
-| N=4 invdd #3: RDO4 tm30 x3; RDO5 tm15 x4; RDO17 dol_350 x5; RDO18 vol_2600 x6 | +335.3k | +311.4k | +186.6k | +106.2k | +146.1k | +106.2k | 5 | -26.1k | +1166.3k | 67.6k | +20.3k | 17.3 | +61.0k | +122.9k | +346.5k / 41.3k |
-| N=5 eq #2: RDO5 tm15 x4; RDO9 renko_10 x4; RDO18 vol_2600 x4; RDO25 vsess_30 x3; RDO30 tick_300 x3 | +349.6k | +217.0k | +154.5k | +131.0k | +158.0k | +131.0k | 5 | -39.3k | +1123.5k | 66.1k | +27.1k | 17.0 | +31.2k | +143.3k | +320.5k / 48.2k |
-| N=5 eq #3: RDO4 tm30 x4; RDO5 tm15 x4; RDO9 renko_10 x4; RDO22 vsess_50 x3; RDO25 vsess_30 x3 | +389.3k | +320.5k | +228.9k | +129.5k | +241.7k | +129.5k | 5 | -37.4k | +1437.5k | 70.4k | +13.9k | 20.4 | +66.4k | +128.2k | +404.8k / 41.2k |
-| N=5 invdd #2: RDO4 tm30 x2; RDO5 tm15 x4; RDO12 dlt_100 x4; RDO18 vol_2600 x5; RDO25 vsess_30 x3 | +309.2k | +334.8k | +162.3k | +121.7k | +165.0k | +121.7k | 5 | -31.0k | +1216.0k | 66.3k | +19.7k | 18.3 | +86.8k | +111.3k | +326.6k / 30.3k |
-| N=5 invdd #3: RDO4 tm30 x3; RDO5 tm15 x4; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO25 vsess_30 x3 | +338.9k | +294.9k | +183.1k | +127.5k | +181.6k | +127.5k | 5 | -37.1k | +1230.4k | 57.9k | +19.5k | 21.3 | +63.9k | +127.6k | +339.5k / 32.4k |
-| N=6 eq #2: RDO4 tm30 x3; RDO5 tm15 x3; RDO9 renko_10 x3; RDO18 vol_2600 x3; RDO22 vsess_50 x3; RDO25 vsess_30 x3 | +364.3k | +298.0k | +211.9k | +131.4k | +240.5k | +131.4k | 5 | -29.6k | +1348.7k | 70.9k | +13.1k | 19.0 | +57.3k | +119.6k | +379.5k / 34.6k |
-| N=6 eq #3: RDO5 tm15 x3; RDO12 dlt_100 x3; RDO18 vol_2600 x3; RDO22 vsess_50 x3; RDO25 vsess_30 x3; RDO30 tick_300 x3 | +358.3k | +284.0k | +180.9k | +142.6k | +224.9k | +142.6k | 5 | -37.9k | +1350.4k | 73.0k | +26.5k | 18.5 | +44.9k | +121.5k | +359.5k / 47.7k |
-| N=6 invdd #2: RDO4 tm30 x2; RDO5 tm15 x4; RDO12 dlt_100 x3; RDO18 vol_2600 x4; RDO22 vsess_50 x2; RDO25 vsess_30 x3 | +330.0k | +329.1k | +184.5k | +131.0k | +207.2k | +131.0k | 5 | -28.0k | +1304.1k | 70.7k | +19.8k | 18.4 | +77.2k | +110.8k | +350.9k / 31.4k |
-| N=6 invdd #3: RDO4 tm30 x2; RDO5 tm15 x3; RDO12 dlt_100 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO25 vsess_30 x3 | +319.1k | +331.0k | +175.3k | +113.6k | +180.8k | +113.6k | 5 | -30.6k | +1249.1k | 57.1k | +20.7k | 21.9 | +72.7k | +121.8k | +337.8k / 45.8k |
+| N=3 eq #2: RDO5 tm15 x6; RDO9 renko_10 x6; RDO25 vsess_30 x6 | +232.9k | +165.4k | +94.3k | +87.2k | +84.9k | +84.9k | 5 | -36.0k | +703.4k | 73.3k | +19.4k | 9.6 | +21.3k | +133.4k | +216.0k / 55.8k |
+| N=3 eq #3: RDO5 tm15 x6; RDO9 renko_10 x6; RDO18 vol_2600 x6 | +196.3k | +154.5k | +112.9k | +88.2k | +83.9k | +83.9k | 5 | -27.9k | +621.0k | 78.5k | +8.7k | 7.9 | +56.2k | +58.6k | +186.1k / 72.3k |
+| N=3 invdd #2: RDO5 tm15 x6; RDO17 dol_350 x4; RDO18 vol_2600 x8 | +216.9k | +168.9k | +141.6k | +92.9k | +88.6k | +88.6k | 5 | -27.6k | +732.2k | 78.1k | +23.9k | 9.4 | +49.8k | +85.0k | +213.5k / 68.2k |
+| N=3 invdd #3: RDO5 tm15 x6; RDO9 renko_10 x4; RDO18 vol_2600 x8 | +197.0k | +157.5k | +125.5k | +104.3k | +95.8k | +95.8k | 5 | -27.7k | +683.4k | 82.9k | +14.0k | 8.2 | +61.4k | +56.8k | +188.0k / 69.5k |
+| N=4 eq #2: RDO5 tm15 x5; RDO9 renko_10 x5; RDO18 vol_2600 x4; RDO25 vsess_30 x4 | +210.9k | +150.8k | +106.2k | +93.5k | +92.6k | +92.6k | 5 | -25.7k | +676.7k | 72.0k | +14.8k | 9.4 | +33.3k | +101.9k | +199.7k / 49.7k |
+| N=4 eq #3: RDO5 tm15 x5; RDO12 dlt_100 x5; RDO18 vol_2600 x4; RDO25 vsess_30 x4 | +207.4k | +213.3k | +123.6k | +90.6k | +88.6k | +88.6k | 5 | -29.5k | +790.6k | 75.9k | +15.3k | 10.4 | +72.3k | +77.7k | +214.3k / 28.3k |
+| N=4 invdd #2: RDO5 tm15 x5; RDO9 renko_10 x3; RDO18 vol_2600 x6; RDO25 vsess_30 x4 | +211.6k | +153.9k | +118.8k | +109.5k | +104.6k | +104.6k | 5 | -27.9k | +739.2k | 76.3k | +20.0k | 9.7 | +38.5k | +100.1k | +201.6k / 47.6k |
+| N=4 invdd #3: RDO5 tm15 x5; RDO18 vol_2600 x7; RDO21 time_m_7 x3; RDO22 vsess_50 x3 | +253.4k | +208.6k | +192.0k | +113.1k | +181.2k | +113.1k | 5 | -29.3k | +1003.0k | 85.6k | +19.5k | 11.7 | +52.7k | +55.9k | +269.2k / 72.5k |
+| N=5 eq #2: RDO5 tm15 x4; RDO6 wrenko_10 x4; RDO9 renko_10 x4; RDO18 vol_2600 x3; RDO21 time_m_7 x3 | +300.5k | +227.1k | +152.8k | +109.4k | +108.6k | +108.6k | 5 | -44.1k | +977.2k | 59.8k | +30.4k | 16.3 | +76.5k | +73.7k | +288.3k / 53.3k |
+| N=5 eq #3: RDO5 tm15 x4; RDO18 vol_2600 x4; RDO21 time_m_7 x4; RDO22 vsess_50 x3; RDO25 vsess_30 x3 | +273.9k | +215.4k | +187.4k | +104.9k | +188.9k | +104.9k | 5 | -38.7k | +1053.5k | 75.0k | +22.5k | 14.0 | +30.3k | +95.4k | +290.5k / 57.6k |
+| N=5 invdd #2: RDO4 tm30 x2; RDO5 tm15 x4; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO25 vsess_30 x4 | +244.3k | +211.0k | +147.7k | +111.8k | +135.9k | +111.8k | 5 | -36.3k | +934.5k | 65.3k | +17.9k | 14.3 | +44.5k | +101.9k | +242.4k / 36.0k |
+| N=5 invdd #3: RDO5 tm15 x4; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO25 vsess_30 x4 | +226.2k | +168.9k | +128.9k | +96.1k | +116.9k | +96.1k | 5 | -28.7k | +788.1k | 68.1k | +19.2k | 11.6 | +30.8k | +110.0k | +221.7k / 51.2k |
+| N=6 eq #2: RDO5 tm15 x3; RDO6 wrenko_10 x3; RDO9 renko_10 x3; RDO18 vol_2600 x3; RDO21 time_m_7 x3; RDO25 vsess_30 x3 | +287.3k | +208.3k | +146.1k | +108.3k | +118.9k | +108.3k | 5 | -42.7k | +960.3k | 56.2k | +29.8k | 17.1 | +52.5k | +103.3k | +278.4k / 46.5k |
+| N=6 eq #3: RDO4 tm30 x3; RDO5 tm15 x3; RDO15 vol_500 x3; RDO17 dol_350 x3; RDO18 vol_2600 x3; RDO25 vsess_30 x3 | +334.6k | +265.2k | +174.7k | +113.7k | +151.6k | +113.7k | 5 | -43.9k | +1158.7k | 62.3k | +18.1k | 18.6 | +37.1k | +113.9k | +349.9k / 38.5k |
+| N=6 invdd #2: RDO4 tm30 x2; RDO5 tm15 x4; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO22 vsess_50 x2; RDO25 vsess_30 x3 | +282.7k | +252.1k | +197.6k | +121.9k | +193.2k | +121.9k | 5 | -38.3k | +1164.5k | 67.9k | +23.2k | 17.2 | +46.9k | +92.4k | +296.7k / 36.2k |
+| N=6 invdd #3: RDO4 tm30 x2; RDO5 tm15 x3; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO25 vsess_30 x3 | +252.8k | +224.2k | +160.9k | +98.6k | +148.0k | +98.6k | 5 | -34.5k | +969.7k | 57.3k | +15.3k | 16.9 | +42.6k | +99.4k | +257.5k / 33.2k |
 
 #### MIXED lineups keeping AS-PNF (12 lots of knock-out cells replace AS-NR7 and AS-RSI), basis: real exact 6-lot runs / 6 x lots (cells without a real run use the 1-lot run)
 | lineup (lots) | P0 | P1 | P2 | P3 | P4 | worst period | periods + | worst week | ALL net | ALL max DD | Q Aug-Oct 23 | R/DD | Q Jan-Mar 25 | L3M net | L6M net / DD |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
-| MIXED PNF as built + N=2 eq 12 lots: RDO5 tm15 x6; RDO18 vol_2600 x6 [25 pass] | +311.5k | +341.7k | +186.1k | +100.0k | +124.5k | +100.0k | 5 | -39.2k | +1154.0k | 93.0k | +44.1k | 12.4 | +28.7k | +88.7k | +285.2k / 63.6k |
-| MIXED PNF as built + N=2 invdd 12 lots: RDO5 tm15 x5; RDO18 vol_2600 x7 [25 pass] | +306.5k | +337.6k | +184.4k | +98.0k | +129.1k | +98.0k | 5 | -37.9k | +1137.9k | 91.5k | +40.7k | 12.4 | +25.4k | +84.4k | +282.6k / 64.2k |
-| MIXED PNF as built + N=3 eq 12 lots: RDO4 tm30 x4; RDO5 tm15 x4; RDO18 vol_2600 x4 [144 pass] | +366.7k | +439.3k | +246.2k | +104.4k | +182.1k | +104.4k | 5 | -34.0k | +1516.1k | 82.3k | +39.4k | 18.4 | +42.9k | +89.5k | +357.3k / 51.9k |
-| MIXED PNF as built + N=3 invdd 12 lots: RDO4 tm30 x2; RDO5 tm15 x4; RDO18 vol_2600 x6 [144 pass] | +334.1k | +386.4k | +214.4k | +100.2k | +157.9k | +100.2k | 5 | -28.0k | +1318.9k | 86.0k | +38.3k | 15.3 | +32.5k | +84.8k | +318.6k / 43.1k |
-| MIXED PNF as built + N=4 eq 12 lots: RDO5 tm15 x3; RDO6 wrenko_10 x3; RDO9 renko_10 x3; RDO18 vol_2600 x3 [506 pass] | +357.6k | +320.0k | +191.3k | +95.4k | +106.5k | +95.4k | 5 | -35.4k | +1161.4k | 75.1k | +38.3k | 15.5 | +44.5k | +81.0k | +328.6k / 59.3k |
-| MIXED PNF as built + N=4 invdd 12 lots: RDO5 tm15 x3; RDO9 renko_10 x3; RDO18 vol_2600 x4; RDO25 vsess_30 x2 [506 pass] | +327.1k | +294.7k | +181.1k | +80.0k | +123.0k | +80.0k | 5 | -28.7k | +1071.1k | 71.7k | +28.9k | 14.9 | +16.5k | +116.8k | +305.8k / 47.7k |
-| MIXED PNF per lot x6 + N=2 eq 12 lots: RDO4 tm30 x6; RDO17 dol_350 x6 [25 pass] | +529.5k | +549.9k | +278.6k | +136.9k | +155.7k | +136.9k | 5 | -49.6k | +1839.1k | 87.7k | +29.9k | 21.0 | +40.0k | +160.9k | +542.9k / 57.7k |
-| MIXED PNF per lot x6 + N=2 invdd 12 lots: RDO4 tm30 x4; RDO17 dol_350 x8 [25 pass] | +511.5k | +487.7k | +248.8k | +119.5k | +112.0k | +112.0k | 5 | -51.8k | +1611.2k | 90.6k | +28.0k | 17.8 | +26.8k | +177.8k | +522.1k / 51.7k |
-| MIXED PNF per lot x6 + N=3 eq 12 lots: RDO4 tm30 x4; RDO5 tm15 x4; RDO18 vol_2600 x4 [144 pass] | +473.0k | +541.3k | +247.8k | +180.6k | +171.6k | +171.6k | 5 | -39.7k | +1798.8k | 100.2k | +44.9k | 17.9 | +51.2k | +108.7k | +461.0k / 57.0k |
-| MIXED PNF per lot x6 + N=3 invdd 12 lots: RDO5 tm15 x4; RDO18 vol_2600 x5; RDO21 time_m_7 x3 [144 pass] | +429.5k | +451.8k | +203.7k | +154.9k | +131.1k | +131.1k | 5 | -46.9k | +1480.7k | 94.8k | +46.2k | 15.6 | +25.5k | +118.5k | +410.6k / 88.8k |
-| MIXED PNF per lot x6 + N=4 eq 12 lots: RDO4 tm30 x3; RDO5 tm15 x3; RDO18 vol_2600 x3; RDO21 time_m_7 x3 [506 pass] | +473.3k | +527.1k | +249.7k | +159.2k | +172.0k | +159.2k | 5 | -45.9k | +1760.3k | 87.4k | +44.4k | 20.1 | +37.7k | +121.3k | +466.0k / 58.4k |
-| MIXED PNF per lot x6 + N=4 invdd 12 lots: RDO4 tm30 x2; RDO5 tm15 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2 [506 pass] | +449.9k | +495.1k | +227.2k | +162.9k | +157.2k | +157.2k | 5 | -42.1k | +1636.3k | 93.8k | +42.7k | 17.4 | +34.2k | +112.5k | +437.7k / 63.0k |
+| MIXED PNF as built + N=2 eq 12 lots: RDO5 tm15 x6; RDO18 vol_2600 x6 [20 pass] | +280.7k | +291.7k | +192.8k | +99.6k | +109.8k | +99.6k | 5 | -36.1k | +1068.3k | 87.9k | +42.5k | 12.2 | +35.1k | +80.1k | +256.7k / 67.4k |
+| MIXED PNF as built + N=2 invdd 12 lots: RDO5 tm15 x5; RDO18 vol_2600 x7 [20 pass] | +270.6k | +279.3k | +192.2k | +97.5k | +111.9k | +97.5k | 5 | -34.3k | +1037.9k | 85.5k | +38.8k | 12.1 | +32.8k | +74.3k | +249.3k / 68.0k |
+| MIXED PNF as built + N=3 eq 12 lots: RDO4 tm30 x4; RDO5 tm15 x4; RDO18 vol_2600 x4 [132 pass] | +346.2k | +406.0k | +250.7k | +104.2k | +172.3k | +104.2k | 5 | -37.4k | +1459.0k | 78.8k | +38.3k | 18.5 | +47.1k | +83.8k | +338.3k / 52.8k |
+| MIXED PNF as built + N=3 invdd 12 lots: RDO5 tm15 x4; RDO18 vol_2600 x5; RDO25 vsess_30 x3 [131 pass] | +278.8k | +272.2k | +182.2k | +94.9k | +114.5k | +94.9k | 5 | -36.8k | +1048.7k | 72.2k | +40.5k | 14.5 | +13.1k | +106.0k | +256.9k / 47.8k |
+| MIXED PNF as built + N=4 eq 12 lots: RDO4 tm30 x3; RDO5 tm15 x3; RDO18 vol_2600 x3; RDO21 time_m_7 x3 [490 pass] | +351.6k | +400.0k | +251.4k | +82.9k | +175.2k | +82.9k | 5 | -34.9k | +1434.8k | 66.8k | +38.1k | 21.5 | +32.6k | +97.7k | +348.0k / 53.4k |
+| MIXED PNF as built + N=4 invdd 12 lots: RDO4 tm30 x2; RDO5 tm15 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2 [490 pass] | +317.9k | +351.5k | +231.2k | +86.4k | +155.5k | +86.4k | 5 | -31.2k | +1282.2k | 71.4k | +35.9k | 18.0 | +31.2k | +86.1k | +310.2k / 45.5k |
+| MIXED PNF per lot x6 + N=2 eq 12 lots: RDO4 tm30 x6; RDO5 tm15 x6 [25 pass] | +515.5k | +602.5k | +283.2k | +188.8k | +186.8k | +186.8k | 5 | -49.2k | +2028.2k | 102.4k | +52.7k | 19.8 | +68.3k | +122.1k | +504.9k / 68.0k |
+| MIXED PNF per lot x6 + N=2 invdd 12 lots: RDO5 tm15 x5; RDO18 vol_2600 x7 [25 pass] | +377.0k | +381.3k | +193.8k | +173.7k | +101.4k | +101.4k | 5 | -45.4k | +1320.6k | 103.7k | +44.3k | 12.7 | +41.2k | +93.6k | +353.0k / 90.7k |
+| MIXED PNF per lot x6 + N=3 eq 12 lots: RDO4 tm30 x4; RDO17 dol_350 x4; RDO18 vol_2600 x4 [144 pass] | +430.5k | +463.5k | +240.5k | +128.6k | +139.0k | +128.6k | 5 | -45.3k | +1543.9k | 87.8k | +28.6k | 17.6 | +24.4k | +111.8k | +434.1k / 57.3k |
+| MIXED PNF per lot x6 + N=3 invdd 12 lots: RDO4 tm30 x3; RDO17 dol_350 x3; RDO18 vol_2600 x6 [144 pass] | +404.5k | +427.4k | +228.0k | +137.3k | +132.2k | +132.2k | 5 | -41.7k | +1450.0k | 88.8k | +28.0k | 16.3 | +25.8k | +100.1k | +404.6k / 56.6k |
+| MIXED PNF per lot x6 + N=4 eq 12 lots: RDO4 tm30 x3; RDO5 tm15 x3; RDO18 vol_2600 x3; RDO21 time_m_7 x3 [506 pass] | +457.9k | +502.1k | +253.0k | +159.0k | +164.7k | +159.0k | 5 | -47.3k | +1717.5k | 84.9k | +43.6k | 20.2 | +40.9k | +117.0k | +451.7k / 58.4k |
+| MIXED PNF per lot x6 + N=4 invdd 12 lots: RDO4 tm30 x2; RDO5 tm15 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2 [506 pass] | +424.2k | +453.5k | +232.8k | +162.5k | +145.0k | +145.0k | 5 | -43.1k | +1564.9k | 89.5k | +41.4k | 17.5 | +39.5k | +105.4k | +413.9k / 64.4k |
 | LIVE trio as built | +455.0k | +166.4k | +131.1k | +79.0k | +77.1k | +77.1k | 5 | -36.5k | +1070.3k | 51.1k | +41.7k | 20.9 | -8.5k | +82.4k | +443.4k / 31.3k |
 | LIVE trio per lot x6 | +829.9k | +255.9k | +145.7k | +222.5k | +129.1k | +129.1k | 5 | -70.9k | +1806.7k | 81.7k | +63.5k | 22.1 | -13.3k | +176.8k | +831.1k / 68.6k |
 
 #### Equal-DD comparison (every row scaled linearly so ALL-window max DD equals the reference; basis: real exact 6-lot runs / 6 x lots (cells without a real run use the 1-lot run))
 | set | scaled to max DD of | scale | worst period | worst week | ALL net | P0..P4 |
 |---|---|---|---|---|---|---|
-| BEST ALL-NEW (RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO12 dlt_100 x3; RDO18 vol_2600 x4; RDO25 vsess_30 x3) | live as built (51.1k) | x0.89 | +103.3k | -25.4k | +902.9k | +282.4k +225.6k +122.0k +103.3k +110.4k |
-| BEST MIXED (PNF as built RDO4 tm30 x4; RDO5 tm15 x4; RDO18 vol_2600 x4) | live as built (51.1k) | x0.62 | +64.9k | -21.2k | +941.9k | +227.8k +272.9k +153.0k +64.9k +113.2k |
+| BEST ALL-NEW (RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO25 vsess_30 x3) | live as built (51.1k) | x0.88 | +94.0k | -30.2k | +754.6k | +221.8k +158.7k +120.5k +94.0k +101.1k |
+| BEST MIXED (PNF as built RDO4 tm30 x2; RDO5 tm15 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2) | live as built (51.1k) | x0.72 | +61.8k | -22.3k | +917.7k | +227.5k +251.5k +165.5k +61.8k +111.3k |
 | LIVE as built | live as built (51.1k) | x1.00 | +77.1k | -36.5k | +1070.3k | +455.0k +166.4k +131.1k +79.0k +77.1k |
 | LIVE x6 | live as built (51.1k) | x0.63 | +80.8k | -44.3k | +1129.9k | +519.0k +160.0k +91.1k +139.1k +80.8k |
-| BEST ALL-NEW (RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO12 dlt_100 x3; RDO18 vol_2600 x4; RDO25 vsess_30 x3) | live x6 (81.7k) | x1.43 | +165.2k | -40.5k | +1443.6k | +451.6k +360.7k +195.1k +165.2k +176.5k |
-| BEST MIXED (PNF as built RDO4 tm30 x4; RDO5 tm15 x4; RDO18 vol_2600 x4) | live x6 (81.7k) | x0.99 | +103.7k | -33.8k | +1506.0k | +364.2k +436.4k +244.6k +103.7k +180.9k |
+| BEST ALL-NEW (RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO25 vsess_30 x3) | live x6 (81.7k) | x1.40 | +150.3k | -48.4k | +1206.6k | +354.7k +253.7k +192.6k +150.3k +161.7k |
+| BEST MIXED (PNF as built RDO4 tm30 x2; RDO5 tm15 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2) | live x6 (81.7k) | x1.14 | +98.9k | -35.7k | +1467.3k | +363.7k +402.2k +264.6k +98.9k +177.9k |
 | LIVE as built | live x6 (81.7k) | x1.60 | +123.3k | -58.4k | +1711.3k | +727.6k +266.0k +209.7k +126.3k +123.3k |
 | LIVE x6 | live x6 (81.7k) | x1.00 | +129.1k | -70.9k | +1806.7k | +829.9k +255.9k +145.7k +222.5k +129.1k |
 
 #### Max drawdown inside each period
 | set | max DD P0 / P1 / P2 / P3 / P4 (within each period) |
 |---|---|
-| BEST ALL-NEW (RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO12 dlt_100 x3; RDO18 vol_2600 x4; RDO25 vsess_30 x3) | 27.1k / 52.9k / 30.9k / 34.1k / 56.1k |
-| BEST MIXED (PNF as built RDO4 tm30 x4; RDO5 tm15 x4; RDO18 vol_2600 x4) | 51.9k / 49.2k / 42.7k / 53.0k / 68.4k |
+| BEST ALL-NEW (RDO5 tm15 x3; RDO6 wrenko_10 x2; RDO9 renko_10 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2; RDO25 vsess_30 x3) | 36.4k / 49.6k / 35.9k / 38.5k / 55.5k |
+| BEST MIXED (PNF as built RDO4 tm30 x2; RDO5 tm15 x3; RDO18 vol_2600 x5; RDO21 time_m_7 x2) | 45.5k / 37.6k / 36.7k / 53.8k / 56.5k |
 | LIVE as built | 31.3k / 40.8k / 40.2k / 42.4k / 48.3k |
 | LIVE x6 | 68.6k / 79.6k / 78.3k / 80.2k / 66.7k |
