@@ -1,0 +1,6 @@
+# HF_BOTH30_NULL_PATHS (EX-HF) - per-trade shifted-null lists for the BOTH30 cells (TAPE only, not exact sets)
+All files are TAPE-estimator per-trade lists (1 lot, measured fills): parquet columns entry_ns, exit_ns, lots (=1), gross (USD before the $4.84 fee), side, session, sess_id, sig_ns, bar; plus PERIOD_*.csv per row (P0..P4: n, sess, net $, maxdd, worstwk, weekly, long/short n and net).
+1. CELL-SPECIFIC DAY-SHIFT NULL for the 30 BOTH cells (cells list autopilot/EX_OOS_BOTH30_CELLS.csv; set map autopilot/HF_BOTH30_SETS.csv: TL3_HF_BOTH<k>_<row> = row k of the CSV): k = +1..+21 calendar days on server C, k = -1..-21 on server D, same side: /mnt/l2/l2vast/_hf/null_day_both30/k<k>/<row>/<cellid>.parquet, cellid = <base>__<crc32(variant)%1e8>__<cell>__s0 (same cellid as the real list in /mnt/l2/l2vast/_hf/both30_trades/<row>/ on server C). 42 shifts per cell. RUNNING (started 02:0xZ, ~1-2 h); each k writes null_day_both30_k<k>.done in /mnt/l2/l2vast/_hf/.
+2. POPULATION null, both-mode cells (bar shift, one shift per base, deterministic): /mnt/l2/l2vast/_hf/null_both_trades/<row>/ on servers C (42,368 cells) and D (22,848); NOT the BOTH30 cells themselves.
+3. Random both-mode basket (real data, not pass-60): /mnt/l2/l2vast/_hf/rand_basket/<row>/ (300 per server).
+4. The earlier day-shift null (44 EX-OOS cells): /mnt/l2/l2vast/_hf/null_day/k<k>/.
