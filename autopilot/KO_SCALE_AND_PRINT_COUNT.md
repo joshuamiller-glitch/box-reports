@@ -57,3 +57,14 @@ Result: the cell's edge does NOT survive any rebuilt convention: P0 +15,103 on T
 
 ## D. Finding: the stored scale table is frozen for 2025-11-07..2026-04-30
 stats_day.parquet (and the D8 runstats copy) has NO rows for the 122 trading dates 2025-11-07 .. 2026-04-30 although the trade store has them (a top-up appended the table again only from 2026-05-01). For a bar whose td is missing, build_month.scales() looks up np.searchsorted(table td, td) = the NEXT existing row (2026-05-01), whose trailing window is the 20 rows ending 2025-11-06: every bar of those 122 dates uses the scale of 2025-11-06 (tick_300 = 305 prints/bar, wrenko_10 = 19 ticks, dchg_10 theta 19 ticks, verified on the stored bars for 2026-01..04) for six months, and from 2026-05 the scale follows the market (wrenko 26 ticks end of May, 30-32 ticks in November). So period P1 (2025-11-13..2026-05-12) and the end of P2 of every scale-built row (tick, wrenko, dchg, rng-scaled rows) were measured with bars frozen at the Nov-2025 size; the live build's rolling scale would have given larger bricks/thetas in 2026. This is a property of the stored rows, not of the cells; it should be repaired (rebuild stats_day for all dates) before the P1/P0 numbers of KO_PACK_1 and KO_PACK_3 are used as the live expectation. Not done here (rebuilding the rows is a bulk /mnt/l2 write; guard 25 GB, 22 GB free).
+
+## E. Print-convention sensitivity of the volume-clock books (EX-PACKS, 1732Z order; tape estimator, P0 only)
+Rows rebuilt from the trade store (+ MBO-filled hole days) for 2026-05..11 with the corrected scale, once on MBO T records (the stored rule, closing record stays in the bar) and once on D8 run-merged prints (consecutive same price + same side, no time condition, causal _CANC stamp = time the run is known complete); same cells, filters, brackets; period P0 (2026-05-13..11-13) only because the rows start 2026-05-01.
+```
+book (row) | T records: net / max DD / trades | run-merged: net / max DD / trades | change in net
+RDO18 vol_2600 VWAP-family break bare 40/15 | +14,080 / 5,466 / 320 | +10,186 / 5,456 / 318 | -28%
+RDO22 vsess_50 VWAP-family reject bare 60/30 | +24,183 / 15,011 / 445 | +20,899 / 14,626 / 436 | -14%
+RDO15 vol_500 avwap break, supertrend+adx+vwap+ema200 120/30 | +29,024 / 10,791 / 246 | +27,347 / 15,017 / 252 | -6% (DD +39%)
+RDO25 vsess_30 momentum vote bare 20/60 | +3,208 / 14,127 / 407 | -319 / 17,773 / 406 | edge gone (weak on T records too)
+```
+Reading: volume / session-volume bars are far less boundary-fragile than the 300-tick row (BOTH12 collapsed), because a boundary moves by at most one print's volume; but the run-merged (causal) convention costs 6-28% of P0 net on three books and removes RDO25. The relay's NT8 volume bars (closing print stays in the bar, ticks as NT8 delivers them) sit between the two conventions; the P0 numbers on the packs are the T-record convention.
