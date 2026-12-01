@@ -67522,3 +67522,8 @@ LEAD TO JOSH 14:27Z: ASIA REPLACEMENT LINEUPS, CONSISTENCY-RANKED (EX-LINEUP2; E
 - 14:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 14:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 14:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 898 vs baseline 404 (guard: cut if < 95% twice).
+- 14:46Z WATCHDOG fired: C/B
+- 14:47Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
+- 14:48Z WATCHDOG fired: C/B
+14:50Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 14:50Z WATCHDOG fired: C/B
