@@ -1,11 +1,3 @@
-2026-12-01 00:40Z | HOST server2 PRODUCING NOTHING (E-ENGINE host server2 slots 0/44)
-2026-12-01 00:40Z | HOST serverA PRODUCING NOTHING (E-ENGINE host serverA slots 3/102)
-2026-12-01 00:40Z | HOST serverB PRODUCING NOTHING (E-ENGINE host serverB slots 1/102)
-2026-12-01 00:40Z | HOST serverC PRODUCING NOTHING (E-ENGINE host serverC slots 39/140)
-2026-12-01 00:40Z | HOST serverD PRODUCING NOTHING (E-ENGINE host serverD slots 1/150)
-2026-12-01 00:45Z | box1: busy 99%, load1 66.62, workers 11, MemAvail 66 GB | server2: busy 78%, load1 58.05, workers 4, MemAvail 804 GB | pending box1-eligible 474166 / server2-eligible 196 (shared queues count in both; unleased, not DONE) | serverA: busy 42%, load1 54.90, workers 105 (grid) + 5 (engine), 128 threads, MemAvail 1012 GB | serverB: busy 51%, load1 65.53, workers 105 (grid) + 2 (engine), 128 threads, MemAvail 981 GB | serverC: busy 94%, load1 218.90, workers 1 (grid) + 27 (engine), 128 threads, MemAvail 1276 GB | serverD: busy 50%, load1 58.46, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1432 GB
-2026-12-01 00:45Z | WARNING serverA below 85% busy for 7 readings in a row with jobs pending
-2026-12-01 00:45Z | WARNING serverB below 85% busy for 7 readings in a row with jobs pending
 2026-12-01 00:45Z | WARNING serverD below 85% busy for 3 readings in a row with jobs pending
 2026-12-01 00:45Z | WARNING server2 below 85% busy for 8 readings in a row with jobs pending
 2026-12-01 00:45Z | AUTO-FILL step run: dispatcher alive pid 3325783/3325785
@@ -301,3 +293,8 @@
 2026-12-01 06:10Z | HOST server2 PRODUCING NOTHING (E-ENGINE host server2 slots 0/44)
 2026-12-01 06:10Z | HOST serverC PRODUCING NOTHING (E-ENGINE host serverC slots 0/140)
 2026-12-01 06:10Z | HOST serverD PRODUCING NOTHING (E-ENGINE host serverD slots 0/150)
+2026-12-01 06:15Z | box1: busy 100%, load1 75.42, workers 11, MemAvail 57 GB | server2: busy 73%, load1 51.25, workers 0, MemAvail 976 GB | pending box1-eligible 472177 / server2-eligible 196 (shared queues count in both; unleased, not DONE) | serverA: busy 42%, load1 53.52, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1025 GB | serverB: busy 50%, load1 61.96, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 982 GB | serverC: busy 92%, load1 253.39, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1249 GB | serverD: busy 77%, load1 76.80, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1382 GB
+2026-12-01 06:15Z | WARNING serverA below 85% busy for 2 readings in a row with jobs pending
+2026-12-01 06:15Z | WARNING serverB below 85% busy for 3 readings in a row with jobs pending
+2026-12-01 06:15Z | WARNING server2 below 85% busy for 3 readings in a row with jobs pending
+2026-12-01 06:15Z | AUTO-FILL step run: dispatcher alive pid 959046/959047
