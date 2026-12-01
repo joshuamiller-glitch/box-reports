@@ -314,3 +314,32 @@ Catalogue rows still open: NY-VA (dib_6000) and LO-IMB (rng_20): fast role still
 - **Reading: the book-level surrogate lead does NOT survive the session exact run.** At book level M1 looks like the strongest catalogue lead of the whole study (null p about 0.04); in the exact NY AM joint the same pick gives all months $2,191,561 / -$157,596 vs base $2,280,660 / -$113,020 (income -4%, drawdown 39% deeper), EARLY $1,184,228 vs $1,181,134, LATE $1,007,333 vs $1,099,526, L3M $226,949 / -$54,857 vs $209,442 / -$78,756. The engine's re-entry, caps and layers refill the dropped signals differently from the trade-drop surrogate, which is the same surrogate-vs-exact gap seen on the Asia books. The best exact row is M2 (own-row L2 sweep-delta request q30 + slower-row Vortex turn): all months $2,298,842 / -$139,862 / -$58,281 vs $2,280,660 / -$113,020 / -$57,330, EARLY $1,282,711 vs $1,181,134, LATE $1,016,131 vs $1,099,526, L3M $240,879 / -$73,823 vs $209,442 / -$78,756, L6M $860,466 / -$73,823 vs $865,164 / -$78,756: income-neutral, recents slightly better, history drawdown worse and the later half weaker. No catalogue condition is a pick for NY-VA; the L2-sweep family is the one to watch.
 
 Catalogue rows still open: LO-IMB (rng_20), fast role still running at EX-CAT.
+
+
+## CATALOGUE SCREEN, LO-IMB (rng_20, all four roles complete; 45,367 singles scored, 3,732 trades) - last row; the catalogue pass is now complete for all nine live books except where noted
+- **Family level:** 20.7% of singles beat the bare book in both halves; 0.53% also beat the same-count random skip.
+- **Exact finalists (London session joint, LO-IMB changed; base all months $283,162 / -$119,264):**
+| row | L3M | L6M | 2026 | all | EARLY | LATE | all-day all | all-day L6M | all-day L3M |
+|---|---|---|---|---|---|---|---|---|---|
+| BASE (as built) | $80,221 / -$33,808 / -$18,323 | $178,307 / -$33,808 / -$18,323 | $225,966 / -$38,596 / -$20,508 | $283,162 / -$119,264 / -$33,456 | $25,239 / -$119,264 / -$33,456 | $257,924 / -$38,596 / -$20,508 | $4,790,236 / -$99,266 / -$67,695 | $1,738,397 / -$51,205 / -$26,664 | $539,573 / -$51,205 / -$26,664 |
+| XC_LOIMBv2_F1 | $76,470 / -$34,651 / -$18,365 | $147,478 / -$37,488 / -$18,885 | $186,641 / -$38,879 / -$19,950 | $236,071 / -$115,765 / -$34,665 | $26,392 / -$115,765 / -$34,665 | $209,679 / -$41,438 / -$19,950 | $4,743,145 / -$96,131 / -$67,137 | $1,707,568 / -$50,381 / -$26,706 | $535,821 / -$50,381 / -$26,706 |
+| XC_LOIMBv2_F2 | $78,264 / -$34,451 / -$18,165 | $151,572 / -$38,097 / -$18,415 | $191,230 / -$39,917 / -$20,595 | $236,016 / -$114,536 / -$35,181 | $23,144 / -$114,536 / -$35,181 | $212,872 / -$43,279 / -$20,595 | $4,743,090 / -$97,026 / -$67,782 | $1,711,662 / -$50,181 / -$26,506 | $537,615 / -$50,181 / -$26,506 |
+| XC_LOIMBv2_M1 | $91,718 / -$35,036 / -$18,750 | $179,174 / -$35,036 / -$18,750 | $216,970 / -$39,935 / -$22,094 | $267,056 / -$108,534 / -$36,306 | $26,297 / -$108,534 / -$36,306 | $240,758 / -$43,566 / -$22,094 | $4,774,130 / -$98,525 / -$69,281 | $1,739,263 / -$50,766 / -$27,748 | $551,070 / -$50,766 / -$27,091 |
+| XC_LOIMBv2_M2 | $91,699 / -$34,451 / -$18,165 | $179,622 / -$34,451 / -$18,165 | $223,126 / -$40,581 / -$21,084 | $284,527 / -$105,496 / -$35,411 | $38,719 / -$103,980 / -$35,411 | $245,808 / -$43,526 / -$21,084 | $4,791,601 / -$97,515 / -$68,271 | $1,739,712 / -$50,181 / -$26,743 | $551,051 / -$50,181 / -$26,506 |
+
+- **Controls (book level):** real M1 (slower-row cumulative-delta divergence; keeps 545 of 3,732): L6M $27,656 / -$1,579 vs bare $27,227 / -$7,096; all months $39,882 / -$8,489 vs $52,217 / -$26,101 (income -24%). Shifted null: 0 of 24 worlds as shallow in L6M drawdown (the pick is tiny); random skip at the kept share matches its all-months drawdown in 12% of draws.
+- **Reading:** flat. M2 (slower-row STC + sign-runs imbalance) all months $284,527 / -$105,496 vs $283,162 / -$119,264, L3M $91,699 vs $80,221, EARLY $38,719 vs $25,239, LATE $245,808 vs $257,924: within noise of base; M1 and fold-A F1 / F2 are worse over the history (all $236k-$267k). No catalogue condition helps LO-IMB.
+
+## CATALOGUE PASS, ALL LIVE BOOKS (EX-CAT states, own + slower + faster rows; screens on complete arrays only; scale tag: all rows except time_m_30 are scale-built on the stored frozen bars, corrected-bar rebuilds pending, so these results should be repeated when those rebuilds exist)
+| book | singles scored | beat bare in both halves | also beat same-count random skip | best exact finalist vs live book |
+|---|---|---|---|---|
+| NY-FIB pnf_14 | 32,332 | 23% | 0.24% | all four worse over the history |
+| NY-VA dib_6000 | 44,377 | 21.6% | 0.63% | M2 income-neutral, history DD worse; book-level lead fails the exact joint |
+| NY-NODE swing_atr_0.4 | 43,767 | 25.5% | 0.37% | none better |
+| NY-OFI renko_20 | ~44,300 | 25.0% | 0.28% | flat |
+| LO-CRUDE trend_20 | 39,669 | 19.9% | 0.11% | drawdown cut with 14% less income, later half weaker (lead, not a pick) |
+| LO-IMB rng_20 | 45,367 | 20.7% | 0.53% | flat |
+| LO-BOND vsess_200 | 45,974 | 27.0% | 0.32% | none better |
+| NP-BOND anch_PDN_B25 | 34,037 | 19.5% | 0.31% | M1 +2% income, DD -26%, both halves about equal (lead, one cell of 39k; null 1 of 24) |
+| NP-DOW tm1800 = time_m_30 | 31,948 | 9.3% | 0.056% | all worse |
+**Overall:** across about 360,000 catalogue single conditions on nine live books, 20-27% beat the bare book in both halves but at most 0.6% also beat the same-count random skip; exact finalists do not improve any live book robustly. The only leads (LO-CRUDE drawdown thinning, NP-BOND M1) share the weaknesses already stated (multiplicity, weaker later half or a single cell). The Heikin-Ashi agree state on AS-NR7 (width 0.25 N 3) and the registry-state London M3 row remain the only stacked results with a both-halves exact gain, and neither passes the walk-forward gate.
