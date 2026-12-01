@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 15:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-01 14:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -9 s; ql_drivers alive before=28 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-01 15:15Z | box1: busy 16%, load1 4.05, workers 0, MemAvail 181 GB | server2: busy 98%, load1 97.72, workers 38, MemAvail 743 GB | pending box1-eligible 466106 / server2-eligible 482204 (shared queues count in both; unleased, not DONE) | serverA: busy 93%, load1 159.06, workers 105 (grid) + 98 (engine), 128 threads, MemAvail 988 GB | serverB: busy 100%, load1 179.44, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 954 GB | serverC: busy 100%, load1 321.21, workers 1 (grid) + 135 (engine), 128 threads, MemAvail 1328 GB | serverD: busy 100%, load1 216.19, workers 1 (grid) + 147 (engine), 64 threads, MemAvail 1383 GB
 
 ## UTC TIME WRITTEN
-2026-12-01 15:00Z
+2026-12-01 15:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-01 14:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): 
-  caps:  | load1/5/15: 0.00, 0.05, 0.07
+Server 1 (this box): MemAvail 181.0 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.05, 3.76, 1.86
   by tag: 
-  cell-months finished last hour (DONE markers): 0
+  cell-months finished last hour (DONE markers): 5491
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 48.71, 48.93, 56.67|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 100.28, 81.92, 66.63|/dev/md2         28T  2.9T   26T  11% /mnt/l2|87|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
