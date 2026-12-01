@@ -67253,3 +67253,10 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 - 10:26Z WATCHDOG L3: FAILED to start Claude Code in b5
 - 10:26Z WATCHDOG L3: restart FAILED
 - 10:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1463 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
+10:30Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 10:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 08:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-01T05  box1  0  Dallas  193  A  397  B  263  tot  853 ;  12-01T06  box1  0  Dallas  129  A  120  B  156  tot  405 ;  12-01T07  box1  0  Dallas  90  A  156  B  162  tot  408 ; 
+- 10:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 10:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 10:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- 10:35Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 10:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
