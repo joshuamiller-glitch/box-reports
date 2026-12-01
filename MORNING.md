@@ -67192,3 +67192,17 @@ LEAD TO JOSH 07:29Z: CORRECTED-SCALE POPULATION REDO (EX-REDO; EX_REDO.md, EX_RE
 - 09:28Z WATCHDOG fired: A/C/B
 - 09:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1403 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
 - 09:30Z WATCHDOG fired: A/C/B
+09:30Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 09:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 08:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-01T05  box1  0  Dallas  193  A  397  B  263  tot  853 ;  12-01T06  box1  0  Dallas  129  A  120  B  156  tot  405 ;  12-01T07  box1  0  Dallas  64  A  77  B  103  tot  244 ; 
+- 09:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 09:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 09:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- 09:31Z W-GRIDOPS ASIA STAGE-C SHARE SWITCH (auto, order 0025Z): mode None -> BASE, share 0.25; unstarted Asia stage-C rows: wave 1 0 (+ 0 item-6), waves 2/3 0.
+- 09:31Z W-PROOF box1_guard: /mnt/l2 free 45 GB < 150 GB: pausing writers first (cold copy, pushes, builders/London shards, pass-2 screens); engine, dispatchers, pullers untouched
+- 09:35Z W-PROOF feeder_rerun: W-BEST rank Asia file best_books_asia.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
+- 09:35Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 09:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+- 09:35Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
+- 09:35Z W-P2P (auto) fleet 0 sm/h (HEALTH), queue 471545 lines, fast share None%; PASS2_COMBINER.md present (mtime 21:29Z; last status line: The GRID's fixed-bracket tape walk (gcore2.walk1, identical rules to gcore2.sim_slice / build_chunk / run_tabl) | PASS2_HOOKS.md present (mtime 23:06Z; last status line: | 4d entry: order-book confirmed | bookconf wait_s, min_imb, levels | BUILT, RUNNING (BC1, BC2; BC inert insid); FAST_KINDS pass-2 related lines 0; Asia first look end ~23:20Z (order 1850Z; recheck W-ASIA), NY AM first looks end ?; dates (Asia/NY AM done, top N per session, base 1,214 sm/book): 50: >120d/>120
+- 09:35Z W-PROOF feeder_rerun: pass2_status file PASS2_COST.md is 138 min old (limit 90): re-running its cron command -> rc 0, file age now 0 min
+- lead 09:35Z INBOX 20261201_0920Z_Josh-status-check-mirror-stale.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
