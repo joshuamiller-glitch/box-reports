@@ -67378,3 +67378,6 @@ LEAD TO JOSH 12:48Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, md12
 - 12:50Z WATCHDOG L3: restart FAILED
 - 12:55Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
 - 12:55Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
+- 12:55Z SUPERVISOR restarted 11 dead loop(s): box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 s2_pull.py; box1: python3 s2_dispatch.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 20
+- 13:00Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1613 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
+13:00Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
