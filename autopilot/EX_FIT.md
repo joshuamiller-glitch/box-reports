@@ -252,3 +252,36 @@ loss side best CUT30_50 (CUTAT=30/-0.50): DD 7.5k / -4.8k / +100k vs fixed 8.5k 
 
 Reading, plainly: against the FITTED live trio (FL1, 51.1k max DD, -36.0k worst week, +1,071k) the four-book Asia at 6 lots each is WORSE on drawdown (182.1k, 3.6x) and worst week (-134.8k, 3.7x) and better on income (+2,394k, 2.2x); at equal lots (18) with the searched weights 1/3/8/6 it is still worse on DD (102.9k vs 51.1k) and worst week (-88.4k vs -36.0k) and better on income (+1,707k vs +1,071k, +59%) and on the worst quarters (Jan-Mar 2025 +221k vs live -17k; Aug-Oct 2023 +53k vs +41k). Against the live trio BARE (116.1k / -76.0k) the 18-lot four-book is lower on DD (-11%) but a worse worst week (-88.4k vs -76.0k). It is not a drawdown improvement over the layered live trio; it is an income and worst-quarter improvement. The keys help the four books at 24 lots vs fixed brackets (max DD 182.1k vs 189.5k, L6M DD 111.9k vs 161.2k, L3M 97.9k vs 156.6k) but cost 17% of income (+2,394k vs +2,884k) and P4 (+124k vs +359k): the keys are a recent-period gain. No session layers are applied here (sizer, halts, book lock): the live trio has them, so section 11b below tests the day-loss stop and stack cap on the four-book.
 Best weights (MX43 / RDO6 / MX02 / MX16): 24 lots 3/3/10/8 (DD 141.9k, ww -115.1k, income +2,250k); 18 lots 1/3/8/6 (102.9k / -88.4k / +1,707k) or 3/2/7/6 (108.6k / -84.9k / +1,789k, better worst week and income). The search shifts weight into MX02 and MX16 (smaller DD per lot); note the weight search is on linear 1-lot series and the exact rows confirm it (24 lots: -22% DD vs equal 6/6/6/6).
+
+## 11b. FIRST ANSWER on the four-book v61 mix (24 lots, with keys, exact, 42m, in-sample): the choppy-market ER sizer (SZW: lots x factor when ER(20, 5 min) is below the threshold, half-up, min 1) and the day-loss / stack-stop family, one layer at a time added to the keyed mix. Units scale with lots: DLA = per-book day loss halt in R (R = book stop x lots), DLB = stack day halt in $ per lot per book, STK = whole-stack day stop in R (R = per-book stop x lots = $7,200 here; levels 1.5 R .. 6 R), CG = skip after n same-side losses, SC = StackCut share. Cuts are vs the keyed mix (KEYS24).
+
+| setting | ALL net | max DD | worst week | worst day | L6M net / DD | income cost | worst-week cut | worst-day cut | DD cut |
+|---|---|---|---|---|---|---|---|---|---|
+| none (KEYS24 reference) | +2394k | 182.1k | -134.8k | -77.2k | +623k / 111.9k | | | | |
+| DLA.2 | +2313k | 147.1k | -104.4k | -38.6k | +539k / 135.6k | -3% | 23% | 50% | 19% |
+| DLA.3 | +2330k | 153.6k | -113.7k | -43.4k | +547k / 131.9k | -3% | 16% | 44% | 16% |
+| DLA.4 | +2302k | 171.2k | -121.7k | -49.8k | +549k / 132.4k | -4% | 10% | 36% | 6% |
+| DLA.5 | +2359k | 166.1k | -113.8k | -54.1k | +613k / 120.0k | -1% | 16% | 30% | 9% |
+| DLA.6 | +2404k | 166.0k | -118.6k | -61.0k | +627k / 116.7k | 0% | 12% | 21% | 9% |
+| DLB.3 | +1818k | 157.7k | -106.5k | -29.9k | +297k / 157.7k | -24% | 21% | 61% | 13% |
+| DLB.5 | +2240k | 167.7k | -103.0k | -41.6k | +493k / 161.5k | -6% | 24% | 46% | 8% |
+| DLB.7 | +2396k | 165.4k | -118.1k | -64.1k | +623k / 111.9k | 0% | 12% | 17% | 9% |
+| DLB.14 | +2347k | 172.5k | -125.1k | -67.5k | +605k / 121.0k | -2% | 7% | 12% | 5% |
+| STK.1 | +1998k | 141.8k | -76.1k | -28.4k | +431k / 114.7k | -17% | 44% | 63% | 22% |
+| STK.2 | +2037k | 170.9k | -89.4k | -31.6k | +358k / 157.1k | -15% | 34% | 59% | 6% |
+| STK.4 | +2087k | 186.2k | -114.4k | -37.3k | +420k / 186.2k | -13% | 15% | 52% | -2% |
+| STK.5 | +2274k | 168.8k | -99.5k | -41.1k | +517k / 168.8k | -5% | 26% | 47% | 7% |
+| STK.6 | +2392k | 159.2k | -111.9k | -55.0k | +609k / 134.1k | -0% | 17% | 29% | 13% |
+| CG.1 | +2222k | 162.2k | -109.1k | -51.7k | +529k / 139.4k | -7% | 19% | 33% | 11% |
+| CG.2 | +2342k | 176.2k | -130.5k | -69.8k | +596k / 112.1k | -2% | 3% | 10% | 3% |
+| CG.3 | +2399k | 182.1k | -134.8k | -77.2k | +636k / 104.5k | 0% | 0% | 0% | 0% |
+| SC.1 | +2266k | 185.0k | -126.2k | -74.2k | +605k / 120.9k | -5% | 6% | 4% | -2% |
+| SC.2 | +2198k | 188.3k | -122.0k | -72.5k | +593k / 123.9k | -8% | 9% | 6% | -3% |
+| SC.3 | +2070k | 189.7k | -123.8k | -69.4k | +610k / 141.5k | -14% | 8% | 10% | -4% |
+| SZW.1 | +2090k | 153.2k | -102.5k | -55.5k | +470k / 96.5k | -13% | 24% | 28% | 16% |
+| SZW.2 | +1863k | 113.7k | -70.9k | -44.5k | +472k / 82.3k | -22% | 47% | 42% | 38% |
+| SZW.3 | +1696k | 104.4k | -70.4k | -44.5k | +420k / 72.7k | -29% | 48% | 42% | 43% |
+| SZW.4 | +2218k | 158.2k | -114.0k | -65.8k | +582k / 103.9k | -7% | 15% | 15% | 13% |
+
+Reading: (a) ER sizer on the mix: SZW2 (ER < 0.30, lots x 0.5): DD -38%, worst week -47%, worst day -42% for -22% income and L6M DD 82.3k vs 111.9k (L6M net -24%); SZW3 (ER < 0.40, the live Asia value) DD -43%, worst week -48%, income -29%; SZW4 (< 0.30 x 0.75) DD -13% for -7% income; SZW1 (< 0.20 x 0.5) -16% DD for -13% income. The sizer is the strongest single DD cut, at a price over the 20% income rule except SZW1 / SZW4. (b) Day-loss stops: per-book DLA 1.5 R: worst day -50%, worst week -23%, DD -19%, income only -3% (best cost for the cut) but L6M DD worse (135.6k vs 111.9k) = a history cut, not a recent one; whole-stack STK 6 R ($43.2k): free (income -0%), DD -13%, worst week -17%, worst day -29%; STK 1.5 R: worst week -44%, worst day -63%, DD -22% for -17% income. DLB (per lot dollars) and CG 1-3 are weaker; SC (StackCut) does not help (DD +2..3%, income -5..-8%). (c) Not yet screened here: zones, book lock, CAP, no-trade set, DLC, one-re-entry (35 sets, 1.2k rows, queued class -3 / -5), then the joint.
+Provisional BUILD KEYS (first answer, to be replaced by the joint): SZW2 [ER(20,5m) < 0.30 -> x0.5 half-up min 1] weak-pass on cost, STK 6R (whole-stack day loss stop -6.0 R) free, DLA 1.5R per book (-1.5R) cheap cut. In the live key language: SZW=2  STK=-6.0R  DLA=-1.5R.
