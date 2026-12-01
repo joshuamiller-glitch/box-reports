@@ -67177,3 +67177,11 @@ LEAD TO JOSH 07:29Z: CORRECTED-SCALE POPULATION REDO (EX-REDO; EX_REDO.md, EX_RE
 - 08:35Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
 - 08:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
 - 08:35Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
+2026-12-01T08:35:05Z W-GRIDA 2026-12-01T08:35Z STAGES jobs done last 60 min / todo / ETA at current rate: (a) pass-2 top cells + nulls 2 / 14 / 7.0 h; (b) pass-1 level modules 0 / 0 / done; (c) pass-2 family cells 110 / 5007 / 45.5 h; (d) rest of pass 1 68 / 9 / 0.1 h; workers 86 (15 R      71 S); load 53.24; todo counts refreshed {"": 0, "_p2": 17} min ago
+- 08:35Z SUPERVISOR restarted 24 dead loop(s): box1: bash code/th_s3/results_sync_loop.sh; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: bash code/th_nyeng/ny_ladde
+- 08:35Z W-PROOF feeder_rerun: PLUMBING guard.py file guard.log is missing min old (limit 25): re-running its cron command -> rc 0, file age now 0 min
+- 08:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
+- 09:17Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
+- 09:18Z WATCHDOG fired: A/C/B
+09:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 09:20Z WATCHDOG fired: A/C/B
