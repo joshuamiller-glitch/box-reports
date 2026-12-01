@@ -53,3 +53,35 @@ Identity: bare + the as-built spec reproduces TL3_DX_AS_LATE_off at JSON level e
 
 ## 5. Caveats
 Fit is in-sample on one history; picks on L6M/L3M (recents first), prior years only as the band; only the final pick has a null. Single-layer picks were taken from BARE (as in the JT210-era fits) and the joint of those is worse than as built, so the delivered fit is a coordinate search FROM as built (8 exact combos): a smaller search than a full joint, and the search count is part of the null caveat. Walk-forward share is a fixed-pick persistence, not a refit walk-forward. Layers inert on this base are listed, not hidden. Reboot 14:42Z truncated 101 month rows of my sets; re-run as clone sets TL3_EXF_AL_*_R1 and merged by fitlib.
+
+## 6. Lineups (session layers + per-book Trade Health keys, joint; exact engine at the lineup lots, 1-lot cell events scaled to lots in the engine run with lot-correct lin, p484, 42 months, in-sample). Both live rows and bare-vs-bare AND fitted-vs-fitted shown (Josh rule).
+Candidates: C1 = frozen best all-new (RDO5, 6, 9, 12, 22, 25 x3 lots); C2 = frozen mixed (AS-PNF as built 6 lots + RDO5, 6, 9, 18 x3); C3A = real-size re-pick all-new (RDO4 x2, 5 x4, 6 x2, 18 x6, 25 x4); C3B = real-size mixed (AS-PNF + RDO4, 5, 6, 18 x3). 'default layers' = the generic live-page layers (NTS1, SZW3, CG1, DLA4, DLB14, DLC4, stack stop -2R); J1 = best setting per layer picked on bare; JS = session layers only; JT = default session layers + best per-book Trade Health keys from the screen (LOSS / LOCK / TAKE / ZONE). The fitted row for the lineup = the best of J1 / JS / JT by recent DD (JT in all four).
+
+| row (exact engine, engine at lineup lots, in-sample) | ALL net | P0 / P1 / P2 / P3 / P4 net (k) | periods positive | worst period | max DD | worst week | L6M DD / L3M DD | weekly sd |
+|---|---|---|---|---|---|---|---|---|
+| LIVE trio TRULY BARE | +1918k | +837 / +293 / +181 / +185 / +195 | 5/5 | +181k | 116.1k | -76.0k | 108.0k / 108.0k | 31.1k |
+| LIVE trio AS BUILT (unfitted) | +1070k | +455 / +166 / +131 / +79 / +77 | 5/5 | +77k | 51.1k | -36.5k | 31.3k / 31.3k | 17.6k |
+| LIVE trio FITTED FL1 | +1071k | +480 / +161 / +123 / +75 / +74 | 5/5 | +74k | 51.1k | -36.0k | 27.0k / 21.6k | 17.2k |
+| C1 BARE | +1335k | +401 / +302 / +208 / +138 / +187 | 5/5 | +138k | 84.0k | -47.9k | 60.1k / 60.1k | 20.5k |
+| C1 default layers (unfitted) | +708k | +123 / +192 / +153 / +95 / +45 | 5/5 | +45k | 89.3k | -22.6k | 89.3k / 58.6k | 13.0k |
+| C1 J1 | +578k | +86 / +154 / +121 / +61 / +98 | 5/5 | +61k | 56.1k | -21.7k | 56.1k / 27.7k | 11.5k |
+| C1 JS | +660k | +78 / +197 / +157 / +86 / +63 | 5/5 | +63k | 107.7k | -22.4k | 107.7k / 66.9k | 12.8k |
+| C1 JT | +679k | +140 / +173 / +128 / +52 / +109 | 5/5 | +52k | 41.1k | -21.8k | 41.1k / 26.3k | 12.1k |
+| C2 BARE | +1511k | +455 / +340 / +203 / +190 / +199 | 5/5 | +190k | 122.2k | -50.9k | 122.2k / 122.2k | 25.2k |
+| C2 default layers (unfitted) | +780k | +200 / +200 / +158 / +42 / +103 | 5/5 | +42k | 52.6k | -21.9k | 46.1k / 38.8k | 15.1k |
+| C2 J1 | +816k | +208 / +261 / +153 / +34 / +101 | 5/5 | +34k | 77.8k | -34.7k | 77.8k / 53.7k | 16.3k |
+| C2 JS | +813k | +257 / +202 / +166 / +61 / +71 | 5/5 | +61k | 67.5k | -28.2k | 67.5k / 42.5k | 17.7k |
+| C2 JT | +758k | +226 / +199 / +148 / +6 / +103 | 5/5 | +6k | 61.3k | -27.1k | 57.5k / 36.1k | 14.4k |
+| C3A BARE | +1383k | +341 / +285 / +191 / +181 / +235 | 5/5 | +181k | 85.5k | -64.5k | 47.3k / 47.3k | 21.3k |
+| C3A default layers (unfitted) | +714k | +131 / +129 / +110 / +91 / +144 | 5/5 | +91k | 50.1k | -29.9k | 42.3k / 37.1k | 12.9k |
+| C3A J1 | +527k | +107 / +80 / +108 / +22 / +115 | 5/5 | +22k | 71.3k | -28.6k | 42.0k / 28.5k | 12.6k |
+| C3A JS | +685k | +125 / +125 / +109 / +80 / +121 | 5/5 | +80k | 76.1k | -34.2k | 50.5k / 50.5k | 14.1k |
+| C3A JT | +592k | +145 / +97 / +91 / +48 / +119 | 5/5 | +48k | 49.4k | -22.3k | 26.0k / 26.0k | 11.6k |
+| C3B BARE | +1941k | +529 / +438 / +265 / +197 / +279 | 5/5 | +197k | 121.6k | -75.0k | 121.6k / 121.6k | 29.4k |
+| C3B default layers (unfitted) | +1170k | +212 / +286 / +241 / +54 / +202 | 5/5 | +54k | 71.5k | -33.1k | 57.6k / 57.6k | 19.1k |
+| C3B J1 | +955k | +126 / +339 / +171 / +36 / +157 | 5/5 | +36k | 104.3k | -57.7k | 104.3k / 70.0k | 18.8k |
+| C3B JS | +1150k | +172 / +388 / +193 / +72 / +173 | 5/5 | +72k | 110.8k | -43.9k | 110.8k / 77.2k | 20.3k |
+| C3B JT | +983k | +189 / +242 / +165 / +47 / +178 | 5/5 | +47k | 76.3k | -46.4k | 67.5k / 42.9k | 17.4k |
+
+Reading (said plainly): bare vs bare, the lineups carry less max DD than the live trio bare (C1 84.0k, C3A 85.5k vs 116.1k; C2 and C3B, which keep AS-PNF bare, 122.2k / 121.6k = no cut), as EX_BARE found. Fitted vs fitted (JT lineups vs FL1): C1 679k / 41.1k / -21.8k and C3A 592k / 49.4k / -22.3k against FL1 1,071k / 51.1k / -36.0k: lower max DD (-20% / -3%) and a much smaller worst week (-40%), but 37-45% less income and a lower worst period (+52k / +48k vs +74k); L6M DD is WORSE for C1 (41.1k vs 27.0k) and better for C3A (26.0k vs 27.0k, at +138k vs +468k income). C2 (758k / 61.3k / -27.1k) and C3B (983k / 76.3k / -46.4k) do not beat fitted live on max DD. So: the fitted replacement does NOT beat the fitted live trio on income, worst period or recent drawdown; it beats it on worst week and (C1) full-history max DD, at roughly half the income. Fitting lowers DD on every lineup versus its own default layers (C1 89.3k -> 41.1k, C3A 50.1k -> 49.4k, C2 52.6k -> 61.3k WORSE, C3B 71.5k -> 76.3k WORSE), so "the fit reduces drawdown" is true for the all-new lineups only. The default generic layers (sizer, halts) halve the lineup income: the layer values were not fitted for these books at these lots beyond the screen above.
+Real size: the lineup runs use the engine at the lineup lots (fills at real size); C1 includes RDO9 and RDO12, which EX_LINEUP2 found break at real 6-lot (P3 negative); C3A / C3B avoid them. Per-lineup real-size holds (the exact _L6 rows) are the EX_LINEUP2 capacity table; not re-run here.
