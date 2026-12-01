@@ -67359,3 +67359,7 @@ LEAD TO JOSH 11:50Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, now 
 - 12:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 12:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
 - 12:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+2026-12-01T12:35:18Z W-GRIDA 2026-12-01T12:35Z STAGES jobs done last 60 min / todo / ETA at current rate: (a) pass-2 top cells + nulls 0 / 12 / n/a (no jobs done in last hour); (b) pass-1 level modules 0 / 0 / done; (c) pass-2 family cells 914 / 1286 / 1.4 h; (d) rest of pass 1 9 / 9 / 1.0 h; workers 86 (19 R      67 S); load 55.82; todo counts refreshed {"": 0, "_p2": 16} min ago
+- 12:38Z WATCHDOG fired: C/B/F/G
+- 12:40Z W-PROOF feeder_rerun: W-BEST rank Asia file best_books_asia.status is missing min old (limit 90): re-running its cron command -> rc 1, file age now 1000000000 min
+12:40Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
