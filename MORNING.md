@@ -67275,3 +67275,5 @@ LEAD TO JOSH 10:49Z: HOURLY. STATE UNCHANGED SINCE 09:41Z: /mnt/l2 (RAID0 data v
 - 10:50Z SUPERVISOR restarted 10 dead loop(s): box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 s2_pull.py; box1: python3 s2_dispatch.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 206.223.224.21 B; box1: START_DISPATCH 67
 - 10:55Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
 - 10:55Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
+- 10:58Z WATCHDOG fired: C/B/F
+- 11:00Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1493 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
