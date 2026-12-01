@@ -145,3 +145,50 @@ MF4 RDO18 vol_2600 x6  bracket stop 15 / tgt 40  G=67/50  TR=-    with target   
 MF5 RDO25 vsess_30 x4  bracket stop 60 / tgt 20  G=-      TR=-    XI=tight (no trades changed)  CUTAT=15/-0.75  STK=-  RE=1   # WEAK
 ```
 (G = keep% / arm% of target, TR = arm% / k x risk, CUTAT = minutes / open R, RE = one-new-extreme re-entry kept.) Combined (profit-only, profit + loss, and on top of the fitted session layers JT) headline for C3A: sets TL3_EXF_C3A_LSC_PS / PSL / PS_JT / PSL_JT queued class -5 (168 rows each... 4 sets x 42); table follows when they land. Cost for the rest: C1, C2, C3B per-book screens 8.7k rows already queued class -3, about 1 h; their combos about 20 min; the RDO22 / 15 / 16 / 21 / 30 books are NOT in any lineup yet (they are outside the carried lineups): per book 13 settings x 42 months = 550 rows (about 4 min each), so all five about 25 min once asked.
+
+## 9. WIDE-TARGET books first, ranked per Josh 1752Z: (1) max DD, (2) worst week, (3) profit given back, (4) income last (PASS = DD, worst week and give-back all better than the fixed bracket and income >= 80% of it). C3A real-size lineup, RDO4 tm30 (MF1, 2 lots, stop 60 / target 120) and RDO5 tm15 inverse (MF2, 4 lots, stop 30 / target 120); both CONVENTION-PROOF books (1810Z). Exact engine at the lineup lots, bare layers, 1-lot cell events scaled to lots, p484, 42 months, in-sample. Per-BOOK numbers (that book's trades only). Give-back = mean over trades of (best open profit reached, exact MFE = trades.parquet best_px, minus realised result) in points and $ per trade; 'then LOSS' = share of trades that reached >= 50% (75%) of the 120-pt target distance and then closed net negative. FIXED/BARE = the cell's fixed bracket with an inert manager (the reference row). 56 wide-grid sets + the 13 standard ones; G = keep% / arm% of target: W_G75_50 = keep 75% once the peak is 50% of the target; NT_ = target removed (the NY-FIB form); TR a/k = chandelier k x risk behind the best once the peak is a% of target. Only PASS rows and the reference are shown; full table in code/ex_fit/ls_read2.py output.
+
+**MF1 (target distance 120 pts)** ranked by DD (ALL), worst week, give-back $, DD L6M (rank sum), income last. Reference = fixed bracket / bare manager.
+| setting | rank sum | give-back avg pts / $ per trade | give-back total | % >=50% target then LOSS (n) / $ lost | % >=75% then loss / $ lost | ALL net / DD / ww | L6M | L3M | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| W_G85_50 | 43 | 32.3 / $1291 | $1482k | 0% (349) / $-0k | 0% / $-0k | +264k / 21.2k / -13.7k | +52k / 20.7k / -13.7k | +35k / 12.8k / -12.6k | PASS |
+| W_G75_50 | 45 | 34.2 / $1367 | $1585k | 0% (355) / $-0k | 0% / $-0k | +279k / 20.9k / -14.3k | +54k / 20.5k / -14.3k | +32k / 12.4k / -12.1k | PASS |
+| NT_W_G85_50 | 47 | 32.4 / $1294 | $1484k | 0% (349) / $-0k | 0% / $-0k | +264k / 21.2k / -13.7k | +52k / 20.7k / -13.7k | +35k / 12.8k / -12.6k | PASS |
+| NT_W_G75_50 | 49 | 34.9 / $1394 | $1599k | 0% (350) / $-0k | 0% / $-0k | +279k / 20.9k / -14.3k | +55k / 20.5k / -14.3k | +34k / 12.4k / -12.1k | PASS |
+| NT_W_G67_50 | 71 | 37.0 / $1480 | $1698k | 0% (351) / $-0k | 0% / $-0k | +258k / 22.1k / -14.9k | +46k / 22.1k / -14.9k | +30k / 12.4k / -11.6k | PASS |
+| NT_W_TR30_1 | 76 | 41.5 / $1658 | $1889k | 0% (324) / $0k | 0% / $-0k | +297k / 23.6k / -15.2k | +87k / 17.2k / -15.2k | +20k / 15.4k / -15.2k | PASS |
+| G67_50 | 92 | 35.6 / $1425 | $1666k | 0% (360) / $-0k | 0% / $-0k | +263k / 23.6k / -14.9k | +54k / 23.6k / -14.9k | +29k / 13.3k / -13.1k | PASS |
+| W_G85_60 | 96 | 35.3 / $1413 | $1632k | 7% (353) / $46k | 0% / $-0k | +266k / 25.0k / -15.4k | +55k / 22.4k / -12.6k | +30k / 13.5k / -11.3k | PASS |
+| W_G67_50 | 96 | 35.6 / $1425 | $1666k | 0% (360) / $-0k | 0% / $-0k | +263k / 23.6k / -14.9k | +54k / 23.6k / -14.9k | +29k / 13.3k / -13.1k | PASS |
+| FIXED/BARE | 99 | 40.6 / $1622 | $2022k | 17% (395) / $123k | 8% / $35k | +314k / 36.6k / -16.1k | +75k / 16.4k / -14.4k | +19k / 15.1k / -11.1k | REFERENCE |
+| NT_W_G85_60 | 100 | 35.4 / $1418 | $1634k | 7% (353) / $46k | 0% / $-0k | +268k / 25.0k / -15.4k | +55k / 22.8k / -12.6k | +30k / 13.5k / -11.3k | PASS |
+| TR50_1 | 102 | 38.7 / $1550 | $1860k | 0% (376) / $0k | 0% / $-0k | +313k / 34.9k / -15.7k | +88k / 20.8k / -12.7k | +35k / 10.4k / -9.1k | PASS |
+| NT_TR50_1 | 106 | 42.6 / $1704 | $1955k | 0% (351) / $0k | 0% / $-0k | +310k / 32.5k / -15.7k | +88k / 21.1k / -10.4k | +28k / 10.4k / -7.3k | PASS |
+| NT_W_TR50_1 | 110 | 42.6 / $1704 | $1955k | 0% (351) / $0k | 0% / $-0k | +310k / 32.5k / -15.7k | +88k / 21.1k / -10.4k | +28k / 10.4k / -7.3k | PASS |
+**MF2 (target distance 120 pts)** ranked by DD (ALL), worst week, give-back $, DD L6M (rank sum), income last. Reference = fixed bracket / bare manager.
+| setting | rank sum | give-back avg pts / $ per trade | give-back total | % >=50% target then LOSS (n) / $ lost | % >=75% then loss / $ lost | ALL net / DD / ww | L6M | L3M | verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| NT_W_TR30_1 | 41 | 27.9 / $2234 | $2813k | 0% (183) / $-0k | 0% / $-0k | +287k / 34.8k / -14.2k | +47k / 16.0k / -10.0k | +20k / 16.0k / -7.1k | PASS |
+| W_G85_60 | 62 | 28.3 / $2264 | $2888k | 5% (239) / $26k | 0% / $-0k | +296k / 34.5k / -14.3k | +50k / 26.1k / -14.3k | +9k / 18.7k / -7.5k | PASS |
+| NT_W_G85_60 | 66 | 28.4 / $2271 | $2888k | 5% (239) / $26k | 0% / $-0k | +298k / 34.5k / -14.3k | +51k / 26.1k / -14.3k | +9k / 18.7k / -7.5k | PASS |
+| W_G75_60 | 73 | 29.2 / $2332 | $2999k | 5% (240) / $26k | 0% / $-0k | +300k / 35.1k / -14.3k | +56k / 27.1k / -14.3k | +20k / 19.5k / -7.5k | PASS |
+| NT_W_G75_60 | 78 | 29.7 / $2377 | $3023k | 5% (239) / $26k | 0% / $-0k | +316k / 35.1k / -14.3k | +52k / 27.1k / -14.3k | +9k / 19.5k / -7.5k | PASS |
+| W_G67_60 | 87 | 29.7 / $2374 | $3069k | 5% (242) / $26k | 0% / $-0k | +301k / 35.1k / -14.3k | +64k / 27.6k / -14.3k | +31k / 19.8k / -7.5k | PASS |
+| NT_W_G67_60 | 91 | 30.6 / $2446 | $3112k | 5% (239) / $26k | 0% / $-0k | +315k / 35.1k / -14.3k | +63k / 27.6k / -14.3k | +25k / 19.8k / -7.5k | PASS |
+| FIXED/BARE | 102 | 30.6 / $2449 | $3216k | 12% (248) / $67k | 8% / $22k | +347k / 37.4k / -14.3k | +91k / 35.0k / -14.3k | +27k / 27.3k / -8.9k | REFERENCE |
+
+PICKS (best by the 1752Z ranking; walk-forward judged on DD / worst week, 67 two-week periods better / equal / worse than the fixed bracket; prior-year ulcer band vs fixed):
+* RDO4 MF1: **G=75/50 with target (W_G75_50)**: book max DD 36.6k -> 20.9k (-43%), worst week -16.1k -> -14.3k, give-back $2,022k -> $1,585k (-22%), trades that reached 50% of the target and then lost 17% -> 0% (395 trades, $123k lost -> $0), income 314k -> 279k (-11%); L6M DD 20.5k vs 16.4k fixed (a little worse recently), L3M DD 12.4k vs 15.1k. WF 45 / 34 / 21 (worse in only 21% of periods; better share 45% < 58%) = WEAK; bands 2023 +2% G, 2024 -7% G, 2025 -30% G. Same result without a target (NT_W_G75_50). G=85/50 is the lower-give-back neighbour (give-back $1,482k, DD 21.2k, income -16%).
+* RDO5 MF2: **TR=30/1.0 without target (NT_W_TR30_1)**: book max DD 37.4k -> 34.8k (-7%), worst week -14.3k -> -14.2k, give-back $3,216k -> $2,813k (-13%), 'reached 50% then lost' 12% -> 0%, income 347k -> 287k (-17%); L6M DD 35.0k -> 16.0k (-54%), L3M DD 27.3k -> 16.0k. WF 60 / 16 / 24 = PASSES the 58% gate on DD / worst week; bands 2023 -19%, 2024 -3%, 2025 -8% (all GREEN). The G=75/30 ratchet (NY-FIB form) cuts L6M DD to 10.9k but costs 42% of the income (not PASS).
+* RDO6 MF3 (60 / 60, target distance 60): the standard grid (section 8) has no setting that changes it materially (XI no-op); the wide grid is not run on it (target is not wide).
+
+WHICH 30 NOV CONCLUSIONS CHANGE (EX_BOTH_EXITS.md / EX_OOS3.md ranked on income and return per DD, walk-forward on net): (1) "non-fixed exits do not improve the both-sided cells": on the wide-target RDO4 and RDO5 a give-back ratchet / trail DOES pass when ranked on DD, worst week and give-back, at -7% to -17% income; (2) "no exit passes walk-forward": on DD / worst week RDO5 TR30/1 passes (60%), RDO4 G75/50 is weak (45% better, 21% worse); (3) the give-back lock LT30 / LT50 of that page is the same family as G; its 4-of-10 helpful cells are consistent with this table. Those pages did not test G=keep/arm with 85% keeps, no-target trails, or the loss-side keys, so they do not cover this.
+
+BUILD KEYS, real-size re-pick, wide-target books (order 1732Z / 1752Z; replaces the section 8 lines for MF1 / MF2):
+```
+MF1 RDO4 tm30 x2        bracket stop 60 / tgt 120   G=75/50 (target kept; NY-FIB form NT_ identical)  TR=-        CUTAT=15/-0.75  STK=-  RE=1   # WEAK (WF 45/34/21), DD -43%, worst wk +11%, give-back -22%, income -11%
+MF2 RDO5 tm15 INV x4    bracket stop 30 / tgt 120   G=-  TR=30/1.0 NO-TARGET                          CUTAT=15/-0.50  STK=-  RE=1   # PASS (WF 60/16/24), DD -7%, L6M DD -54%, give-back -13%, income -17%
+MF3 RDO6 wrenko_10 x2   bracket stop 60 / tgt 60    G=-  TR=-   (no setting changes it)               CUTAT=30/-0.50  STK=-  RE=1   # WEAK
+MF4 RDO18 / MF5 RDO25   volume-clock books: NOT fitted further on T-record bars (1810Z); fit on run-merged bars when Asia_LINEUP_FROZEN_RM.json exists
+```
+Cost for the rest: RDO22 / 15 / 16 / 21 / 30 are in no carried lineup yet: 26 settings x 42 months = ~1.1k rows each, ~10 min each at the present ~150 rows per minute, about 1 h for the five, plus ~20 min to combine with the fitted session layers; the live trio's wide grid (MF1 target 80, MF2 60) is not needed (targets not wide).
