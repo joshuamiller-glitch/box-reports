@@ -67227,3 +67227,6 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 - 09:52Z WATCHDOG fired: C/B/F
 - 09:55Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
 - 09:55Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
+- 10:00Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1433 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
+- 10:00Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+10:00Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
