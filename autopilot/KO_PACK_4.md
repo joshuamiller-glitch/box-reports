@@ -569,3 +569,6 @@ time ET (bar close) | bar | E | module side | trade side | ema100 (value) | vr80
 2026-11-12 22:08:30 | 2547593 | E | -1 | -1 | PASS c28470.50 ema100 28507.86 | PASS vr0.734 | PASS state-1 | PASS | -
 ```
 
+
+
+## EX-PACKS 18:02Z 1810Z: session-boundary rule for run-merged builders: NOT APPLICABLE to this page's bar row (time bars are built from every tick's own timestamp, no run merge); if a live builder merges prints for any other purpose, the last run before the 17:00 ET break belongs to the session of its first record and must not become the first print of Asia.

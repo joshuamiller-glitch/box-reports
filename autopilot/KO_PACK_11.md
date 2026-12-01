@@ -564,3 +564,8 @@ time ET (bar close) | bar | E | module side | trade side |  | ALL | TAKEN
 2026-11-12 23:05:42 | 18245 | E | -1 | -1 |  | PASS | -
 ```
 
+
+
+## EX-PACKS 18:02Z 1810Z: SESSION-BOUNDARY RULE for any run-merged builder (applies to this page's bar row when built on the D8 run-merged print rule)
+- The last merged run before the 17:00 ET break is only KNOWN when the next different print arrives (the 18:00 ET reopen), but it belongs to the session of its FIRST record (session 5, close). It must NOT become the first print of the Asia session: the first print of the Asia session (18:00 ET) is the first record at/after 18:00 ET, and that print anchors the brick grid / first bar of Asia. Otherwise the anchor moves by the price difference between the last pre-break run and the reopen print.
+- Check of ours: (1) D8_PRINT_RULE.md rule 2 says a run never crosses a session boundary (02:00, 08:30, 09:30, 12:00, 16:00, 18:00 ET) and carries the timestamp of its first record, which is the rule above; (2) the stored D8 `_CANC` row wrenko_10 in 2026-10: the open of the first Asia brick equals the first Asia print in 21 of 22 sessions, identical to the T-record row (the 22nd, 2026-10-01 session, is the same in both rows, so it is a roll-day artefact and not the boundary rule); (3) my local run-merged rebuilds (EX-PACKS, KO_SCALE_AND_PRINT_COUNT.md section E) key a run by (session, contract, price, side) so a run can never join the next session's first print. What differs from the relay's live case: the D8 builder stamps the LAST run of a session with its own last record time (it has no later print in the session), while a live builder only learns it at the reopen; this changes the known time of the last bar of session 5 only, never an Asia bar.

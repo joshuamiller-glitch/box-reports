@@ -662,3 +662,6 @@ bar close ET | O | H | L | C | prev C | T0 ET (prev close, whole s) | minute use
 ```
 
 LIVE-FEED RISK (what this data says, no more): the research book is the exchange mbp-10 aggregated by price; NinjaTrader's 10 levels come from the broker feed. Nothing in this data can show whether the broker's level sizes differ (implied/spread orders, aggregation, update throttling); the sensitivity run (snapshot instant +/- 1 s, sizes +/- 10%) is EX-WALL's.
+
+
+## EX-PACKS 18:02Z 1810Z: session-boundary rule for run-merged builders: NOT APPLICABLE to this page's bar row (time bars are built from every tick's own timestamp, no run merge); if a live builder merges prints for any other purpose, the last run before the 17:00 ET break belongs to the session of its first record and must not become the first print of Asia.
