@@ -67239,3 +67239,7 @@ LEAD TO JOSH 09:38Z: BOX 1 STATUS. BOX 1 REBOOTED TWICE TODAY AND THE BIG DATA V
 - 10:05Z W-GRIDOPS: jobs/h last 60 min: pass 1 9 (real 9), pass 2 413 (total results 422); todo pass 1 9 (ETA 1.0 h at this rate), pass 2 4297 (ETA 10.4 h); server 2 load 207.18:54.93 109.94:58.18 206.22:88.76, grid workers 294 (141 computing), engine workers 0; error stubs 5731. Page autopilot/SEARCH_STATUS.md.
 - 10:10Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
 10:10Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 10:14Z WATCHDOG fired: C/B/F
+- 10:15Z W-EXITENG (auto): n/a | EXE set-months DONE 0, queued lines 0 | identity: n/a | next: n/a
+- 10:15Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 10:15Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
