@@ -67316,3 +67316,9 @@ LEAD TO JOSH 10:49Z: HOURLY. STATE UNCHANGED SINCE 09:41Z: /mnt/l2 (RAID0 data v
 - 11:40Z SUPERVISOR restarted 18 dead loop(s): box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 ql_driver.py; box1: python3 code/th_s2/ql_driver.py; box1: python3 s2_pull.py; box1: python3 s2_dispatch.py; box1: python3 ql_driv
 - 11:44Z WATCHDOG fired: C/B/F
 - 11:45Z W-EXITENG (auto): n/a | EXE set-months DONE 0, queued lines 0 | identity: n/a | next: n/a
+- 11:47Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
+- 11:50Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 11:50Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+- 11:50Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
+11:50Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 11:50Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
