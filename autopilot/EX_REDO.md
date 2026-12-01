@@ -187,10 +187,28 @@ Pass-60: main 76 of 76, full-range 36 of 76. Sum over the 76 cells P0 1.36M -> 0
 * 01:37Z / 01:38Z real vs null (4x per cell; both-sided 6.7x-7.1x): per-cell 4x at >=1/session HOLDS (4.1x old, 4.1x new); the >=2 and >=0.5 ratios soften (4.6x -> 3.7x, 3.2x -> 2.3x); the >=4 ratio (5x) is 5 vs 4 cells and is dropped; the both-sided ratio falls to 2.6-3.0x (null both-mode passers 46 -> 102).
 * 02:43Z BOTH top 30: the list changes (7 of 30 cells remain; BOTH25 wrenko_10 holds, BOTH7, BOTH13 hold, BOTH4 dchg_10 fails, 12 not re-found). The 'positive in all five periods 13 of 30' count is void for the old scale-built cells; re-derive on RDO1..30 after the exact rows.
 * 02:44Z baskets: tape baskets of the new top 30 beat day-shift null and random in all four windows incl. L3M; the old 'not in L3M' reading does not repeat in this tape table, but the exact basket (joint DD vs live $98k) is not yet read.
-* k4 NY AM: see section 11.
+* k4 NY AM: cell-level day-shift null unchanged (0/21 in P0..P2, P4), but P0 R/DD 8.4 -> 4.2 on corrected bars and the population null is weaker (1 of 5 shifts so far reaches the real best R/DD); see section 11.
 
 ## 11. NY AM redo (k4 renko_14 FVG retest)
-SEE_NY
+NY AM (session 3, sessions per period 130 / 126 / 132, real L2 state: every cell with an L2_* filter is NaN-state for signals after 2026-10-11, same as the stored NY AM table, so P0 of such cells misses 10-12..11-13). Done: server D half (52 scale-built NY AM rows, 2,223,291 cells; old stored 2,223,361) and the whole renko_14 row (server C). NOT done: the rest of server C's NY AM rows (87 rows; ladder still on rng_10, rng_14, vol_350, vol_500 when written; pick and stats follow) - results will appear in /mnt/l2/l2vast/_redo/stats_ny on C.
+
+| NY AM, server D rows, tape | floor | cells meeting floor old / new | net>0 in all three old / new | pass-60 old / new | of which both-mode old / new | long old / new |
+|---|---|---|---|---|---|---|
+| >= 1 | | 505,002 / 511,762 | 91,169 / 94,085 | 21,658 / 24,046 | 8,099 / 8,767 | 12,733 / 14,152 |
+| >= 2 | | 239,258 / 242,594 | 14,770 / 15,385 | 3,901 / 4,263 | 1,976 / 2,396 | 1,819 / 1,676 |
+| >= 4 | | 126,627 / 127,496 | 2,236 / 2,314 | 627 / 779 | 460 / 559 | 154 / 185 |
+| >= 0.5 | | 1,342,472 / 1,353,986 | 359,045 / 363,171 | 86,215 / 87,394 | 21,359 / 23,451 | 58,045 / 56,246 |
+
+As for Asia, population pass-60 counts do not fall on corrected bars (they rise by 5-20% here).
+
+**k4 (renko_14, structure_fvg_retest 61905 both WITH, B_ma_ema&B_heikin+vwap+L2_ofi5, e_t60_s120_T0_cd5), tape, corrected bars vs old (old = EX-NYK4 PART B):**
+
+| | P0 n | P0 net | P0 DD | P0 R/DD | P1 net | P2 net | P3 net | P4 net |
+|---|---|---|---|---|---|---|---|---|
+| old (frozen bars) | 357 | 60,777 | 7,237 | 8.4 | 47,154 | 44,029 | 9,598 | 37,185 |
+| corrected | 357 | 54,419 | 13,082 | 4.16 | 69,540 | 40,173 | 9,598 | 37,185 |
+
+k4 still passes pass-60, balanced, >= 1/session, and is rank 1 of 301 balanced passers in the renko_14 both-mode population (21,504 cells, same cell count as the old population); P0 net -10%, P0 max DD +81% (R/DD 8.4 -> 4.2), P1 +47%. Cell-specific day-shift null (21 shifts, tape): P0 real 54,419 vs null median -10,930 (max +15,297), P(null >= real) 0/21 in P0, P1, P2, P4 and 8/21 in P3 (unchanged vs old); all of P0, P1, P2 positive in 3 of 21 shifts; null R/DD median -0.36, max 1.35 (real 4.16). So the cell-level null verdict is unchanged. Population null (same 21,504 cells, 21 day shifts; ONLY 5 of 21 shifts finished at write time, the rest keep running in /mnt/l2/l2vast/_redo/k4/popnd): balanced >= 1/session pass-60 cells real 301, shifts 393 / 136 / 180 / 245 / 254; best R/DD among balanced streams real 4.16, shifts 1.40 / 4.21 / 1.51 / 1.74 / 1.60. The old population-null reading (real 8.4 vs null max 6.9, 0/21 reach it; pass count 666 vs null median 285) is WEAKER on corrected bars: one of five shifts already reaches the real best R/DD (4.21 vs 4.16) and the pass-count excess over the null median is about 1.4x, not 2.3x. The exact NY AM k4 set (TL3_HF_NYB4) was not rerun.
 
 ## 12. Caveats
 * Population selection (bases, ladder inputs lad_in) is the stored one; only bar rows changed. Stored Asia population has no L2-filter variants (L2 NaN), reproduced; no Asia cell is L2-filtered; L2 cells in NY AM are NaN after 2026-10-11 (ext file not read).
