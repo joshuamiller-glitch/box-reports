@@ -673,3 +673,43 @@ Summary: positive in all five periods 13 of 30; positive in both worst NQ quarte
 * As a 4th book each of the nine priority cells adds +$54-155k (ALL) to the joint at unchanged L3M/L6M max DD; best BOTH8 tm30.
 * Baskets of 5 / 10 / 20 add +$0.5M / +$0.9M / +$1.4M alone; joint max DD rises to $99k / $112k / $123k vs $98k live. The pick beats random baskets in L6M but not in L3M.
 * Caveat: 13 of the 30 sets lacked month 202511 in EX-SLEEVE's glob (Nov 2025 absent from the v47 base), so 42 of 43 months were used and 2025-11 zeroed in every series including live.
+
+## SHIFTED-NULL BASKET (EX-OOS 2026-12-01; tape 1 lot, fee in; per-trade lists of EX-HF's shifted-signal null with the same pass-60 + 35-65% balance rule as the real pick; same 16 rows)
+Real basket = top N balanced pass-60 both-mode cells of the same rows (distinct row + trigger, by P0 R/DD). Null baskets = 300 random N-subsets of the null passers (C: 18 null passers, 8 distinct row/trigger after de-duplication; D: 28 passers, 11 distinct). Windows: fold B = 2025-10..2026-11-13 ('later'), L6M, L3M. Share of null baskets with net >= the real basket:
+
+| server | N | lots | real fold B / L6M / L3M net $ | null median fold B / L6M / L3M | share of null >= real: fold B / L6M / L3M |
+|---|---|---|---|---|---|
+| C | 5 | equal | 306,669 / 109,995 / 54,060 | 120,757 / 52,695 / 60,454 | 0% / 0% / 52% |
+| C | 5 | inverse DD | 240,335 / 94,477 / 40,939 | 116,298 / 49,215 / 35,027 | 0% / 0% / 33% |
+| D | 5 | equal | 207,283 / 79,040 / 50,317 | 90,852 / 27,376 / 19,078 | 0% / 0% / 0% |
+| D | 5 | inverse DD | 190,410 / 72,512 / 42,648 | 81,769 / 26,050 / 20,250 | 0% / 0% / 0% |
+| D | 10 | equal | 283,752 / 113,823 / 78,320 | 184,608 / 55,691 / 39,498 | 0% / 0% / 0% |
+| D | 10 | inverse DD | 250,144 / 100,479 / 64,174 | 160,705 / 55,848 / 41,308 | 0% / 0% / 0% |
+
+N = 10 (C) and N = 20 (both) could not be run: the null has only 8 (C) and 11 (D) distinct passers. Null baskets are NOT worthless (median fold B +$82k to +$185k): the shifted null also picks up the 2025-26 long drift, so the real basket's edge over the null is about 2-3x in fold B and L6M and nil in L3M on server C. The earlier half (2023-04..2025-09): null baskets lose (median -$39k to -$99k) while the real baskets earned +$140-570k (above). Caveat: tiny null passer sets; with 8-11 candidates the null draws overlap heavily.
+
+## TAPE-TO-EXACT GAP on BOTH6 (tick_300), BOTH13 (renko_40), BOTH30 (tm45), P0 up to 2026-10-30 (EX-OOS 2026-12-01)
+| cell | exact n / net | tape n / net (same dates) | matched trades (same entry within 10 s, same side) | tape trades NOT taken by the engine | exact on the matched vs tape on the matched |
+|---|---|---|---|---|---|
+| BOTH6 tick_300 | 228 / $16.6k | 249 / $29.1k | 224 | 25 trades, +$11.4k | $16.0k vs $17.7k |
+| BOTH13 renko_40 | 202 / -$4.7k | 257 / +$16.2k | 202 | 55 trades, +$6.1k | -$4.7k vs +$10.1k |
+| BOTH30 tm45 | 338 / $3.2k | 574 / $31.8k | 338 | 236 trades, +$20.4k | $3.2k vs $11.4k |
+Why exact P0 is lower: (1) the 2-week shorter P0 is NOT the reason (tape 10-31..11-13 adds only +$0.5k to +$5.3k); (2) the bar row and the signals are the same (every exact trade matches a tape trade); (3) the exact engine TAKES FEWER TRADES: it skips tape signals that the tape estimator takes (engine gates / position state: 25, 55 and 236 trades), and those skipped trades are net winners (+$11k, +$6k, +$20k); (4) on the trades both take, the exact engine closes 20-30% of them early with its own exits (BookLock 31 / 45 / 77 trades, UWTime 27 / 8 / 10): for the 120-point runner brackets these cut the runners the tape lets run to the target (matched pairs differ by more than $40 in 31-39% of cases; BOTH13 matched net -$4.7k exact vs +$10.1k tape); (5) fills (slippage) are a minor part. So the P0 tape edge of these larger-target cells depends on letting runners run, and the live-engine exits (BookLock / UWTime) remove part of it.
+
+## BRACKET-GRID PLATEAU for the best 10 both-sided cells (tape, 1 lot, fee in; EX-OOS 2026-12-01; the full family grid of each cell's base + filter set run through hf_bulk2: e family 32 brackets = targets 20/40/60/120 x stops 15/30/60/120 x time exit 0/60 min; c family 16 = targets 4/6/8/12 x stops 40/60/100/150)
+'all five' = net > 0 in P0..P4; 'P0-P2' = net > 0 in P0, P1, P2. Neighbours = one grid step in target and in stop (up to 8, here those on the grid with the same time exit).
+
+| BOTH # | row | cell | family brackets | positive all five | positive P0-P2 | neighbours | neighbours all five | neighbours P0-P2 | centre all five | median neighbour net P0 / P3 / P4 $ |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 25 | wrenko_10 | e_t120_s60_T0_cd5 | 32 | 11 | 12 | 5 | 3 | 3 | yes | 14,079 / 21,170 / 18,676 |
+| 12 | tick_300 | c_t12_s60_cd1 | 16 | 6 | 6 | 5 | 4 | 4 | yes | 2,323 / 9,707 / 3,981 |
+| 4 | dchg_10 | c_t12_s60_cd1 | 16 | 8 | 10 | 5 | 3 | 5 | yes | 13,282 / 2,737 / 1,994 |
+| 20 | vol_500 | e_t120_s30_T0_cd5 | 32 | 13 | 15 | 5 | 3 | 3 | no | 6,756 / 14,973 / 6,043 |
+| 19 | time_m_7 | e_t120_s30_T0_cd5 | 32 | 7 | 13 | 5 | 3 | 4 | yes | 14,278 / 941 / 11,856 |
+| 10 | tm15 | e_t120_s30_T0_cd5 | 32 | 12 | 12 | 5 | 5 | 5 | yes | 21,099 / 13,622 / 10,194 |
+| 8 | tm30 | e_t120_s60_T0_cd5 | 32 | 6 | 13 | 5 | 3 | 5 | yes | 16,064 / 13,945 / 23,665 |
+| 3 | vsess_80 | e_t120_s30_T0_cd5 | 32 | 6 | 14 | 5 | 3 | 3 | yes | 18,546 / 13,229 / 1,220 |
+| 17 | vsess_600 | e_t120_s60_T0_cd5 | 32 | 9 | 18 | 5 | 2 | 4 | yes | 29,744 / 1,757 / 6,408 |
+| 27 | trend_20 | c_t12_s150_cd1 | 16 | 2 | 4 | 3 | 1 | 3 | yes | 6,488 / -2,607 / 314 |
+
+Reading: the cells sit on a broad but not flat plateau: 6 to 13 of 32 e-family brackets (2 to 8 of 16 in the c family) are positive in all five periods; the immediate neighbours hold in all five in 1 to 5 of about 5 cases (tm15 5 of 5, tick_300 4 of 5, wrenko_10 / dchg_10 / time_m_7 / tm30 / vsess_80 / vol_500 3 of 5, vsess_600 2 of 5, trend_20 1 of 3). The 120-point target is on the edge of the grid (no larger targets tested), so the plateau on the target side is one-sided. Exact engine on the neighbours not run (engine exits cut runners: see tape-to-exact gap).
