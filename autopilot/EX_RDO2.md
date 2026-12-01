@@ -181,10 +181,39 @@ Per cell (alone; added to the Asia row; replacing NR7 / RSI / PNF on the Asia ro
 | 20 | invdd | 625,181 / 825,921 / 440,415 / 163,950 | 78,557 / 103,239 / 52,994 / -27,458 | 0% / 0% / 0% / 0% | 43,675 / 87,216 | 0% | -120,175 / -22,416 / -5,712 | 0.0% / 0.0% / 0.1% | 171,178 |
 
 ## 7. NY AM redo and k4 (item 4)
-STATUS AT WRITE TIME: NOT FINISHED. Server D half (52 scale-built NY AM rows) is done (see EX_REDO.md section 11); server C's 87 NY AM rows are still in the ladder stage (87 of 87 row directories exist, the last four rows rng_10, rng_14, vol_350, vol_500 still running at load ~180), pick and stats follow (stats_ny does not exist yet on C); the k4 population-null shifts are at 14 of 21 started (7 finished at 07:30Z). Re-run of the aggregate and the population null follows when they finish; this section is updated in place then.
+STATUS: k4 population null COMPLETE (all 21 shifts); NY AM aggregate for server C's 87 rows NOT finished (bulk stats stage at ~3% when written; ETA about 11:30Z, a watcher on C then aggregates it automatically, see below). So the both-sided tables and null ratios for the whole NY AM population cannot be stated yet; the D-half numbers (52 rows) are in EX_REDO.md section 11 and are unchanged.
+
+### 7a. k4 (renko_14, structure_fvg_retest 61905 both WITH, B_ma_ema&B_heikin+vwap+L2_ofi5, e_t60_s120_T0_cd5) against its population, corrected bars, tape, 21 day shifts (+1..+21 calendar days of the same 84,672 renko_14 stat rows)
+Rules: NY AM sessions P0 130 / P1 126 / P2 132; floor >= 1 trade/session in each of P0, P1, P2; pass-60 = net > 0 in P0, P1, P2 and P1, P2 >= 60% of P0; balanced = 35-65% long trades in each of P0, P1, P2. Code: code/ex_rdo2/k4_popnull.py (runs on the server that holds the stats).
+
+| quantity | real | 21 shifts: median | min .. max | share of shifts >= real |
+|---|---|---|---|---|
+| cells meeting the floor | 20,971 | 17,033 | 15,125 .. 29,897 | n/a |
+| pass-60 cells | 711 | 623 | 270 .. 2,130 | 8 of 21 (38%) |
+| balanced pass-60 cells | 301 | 308 | 116 .. 1,620 | 12 of 21 (57%) |
+| best P0 return/maxDD among balanced pass-60 cells | 4.16 (= k4) | 2.52 | 1.23 .. 4.30 | 2 of 21 (4.21 in shift 2, 4.30 in shift 20) |
+
+* k4 on corrected bars: P0 +54,419 on max DD 13,082 (R/DD 4.16), rank 1 of the 301 real balanced pass-60 cells by P0 return/DD, but only rank 332 of 7,076 balanced cells at the floor if the pass-60 gate is dropped.
+* The population null does NOT show an excess: the balanced pass-60 count is 301 real vs a null median of 308 (the earlier 5-shift reading of 'about 1.4x' is gone with the other 16 shifts: 57% of shifts have at least the real count); the pass-60 count excess is 711 vs 623 (1.14x).
+* k4 as the best of its population: the best balanced pass-60 P0 return/DD of the real population (4.16) is matched or beaten by 2 of 21 null populations (4.21, 4.30), null median 2.52. So k4 is the best cell of its population, but the same selection applied to a day-shifted population finds a best cell as good as k4 about 1 time in 10 (2 of 21). The old reading (real best 8.4 vs null max 6.9, 0 of 21) does not hold on corrected bars: k4 does NOT stand out as the best of its population at the 5% level (resolution 1/21).
+* Cell-level day-shift null (EX_REDO section 11, unchanged): k4's own P0 real +54.4k vs null median -10.9k (max +15.3k), 0 of 21 shifts reach it in P0, P1, P2, P4. So the cell is not noise as a fixed rule; the population selection that picked it is.
+* L2 caveat: k4 has an L2_ofi5 filter, so for signals after 2026-10-11 its state is NaN (no trade): the P0 tail 2026-10-12..11-13 is missing from every number here, real and null alike.
+
+### 7b. NY AM population aggregate, server C rows
+Pending: C's 87 NY AM rows finished the ladder and pick (3,193,535 cells, 4,764 files) and the bulk stats stage started at 07:49Z (154 of 4,764 files at 07:56Z at load ~190). A small watcher on C (script /mnt/l2/l2vast/_redo/rdo2_nyC_watch.sh, nice 19, touches nothing else) waits for ny.done and then writes agg/nyC_new_summary.json (new) and agg/nyC_old_summary.json (stored reg_stats5_nyam, same rows). Null ratios for NY AM (shifted-signal null) need NY null rows that have not been built in the redo; not available.
 
 ## 8. KO packs for the best 3 new cells (item 5)
-IN PROGRESS at write time (generator code/ex_rdo2/ko_pack4.py). Selection rule: among the 7 BOTH cells, drop cells already packed (RDO4 = KO_PACK_4, RDO5 = KO_PACK_7, RDO21 = KO_PACK_5) and rank by exact 42-month return/DD: RDO15 vol_500 avwap break 9.5, RDO6 wrenko_10 VWAP-bands break 8.6, RDO18 vol_2600 VWAP break 7.5 (next: RDO25 vsess_30 6.7). Packs: KO_PACK_9 (RDO15), KO_PACK_10 (RDO6), KO_PACK_11 (RDO18).
+Selection rule: among the 7 cells positive in all five periods AND both worst quarters on the exact engine (RDO 4, 5, 6, 15, 18, 21, 25), drop those that already have a pack (RDO4 = BOTH8 = KO_PACK_4, RDO5 = BOTH10 = KO_PACK_7, RDO21 = BOTH19 = KO_PACK_5; none of BOTH25 / 7 / 13 is itself in the list) and rank the rest by exact 42-month return/maxDD: RDO15 9.5, RDO6 8.6, RDO18 7.5 (next: RDO25 vsess_30 vote 3-of-5, 6.7, not packed).
+
+| pack | cell | bars | trigger | filter set | bracket | exact P0 / P1 / P2 / P3 / P4 net $ | Q23 / Q25 | 42m net / DD |
+|---|---|---|---|---|---|---|---|---|
+| KO_PACK_9 | RDO15 vol_500 | 500 x s_vol-contract volume bars (corrected scale) | barnative_avwap break {anchor day, k 1.0} both WITH | B_supertrend & B_adx_di + vwap + ema200 | e_t120_s30_T0_cd5 | 33,063 / 22,602 / 8,163 / 11,476 / 12,365 | +749 / +365 | 95,976 / 10,114 |
+| KO_PACK_10 | RDO6 wrenko_10 | wicked Renko, brick = max(2, round(10 x s_rng)) ticks (corrected scale) | levels_vwap_bands break_native {n 2, k 0.25} both WITH | vwap + ema200 + dlt + B_supertrend | e_t60_s60_T0_cd5 | 35,528 / 20,692 / 16,989 / 18,404 / 11,912 | +6,881 / +11,383 | 122,337 / 14,243 |
+| KO_PACK_11 | RDO18 vol_2600 | 2600 x s_vol-contract volume bars (corrected scale) | levels_vwap break {n 2, k 0.5} both WITH | bare | e_t40_s15_T0_cd5 | 11,988 / 14,368 / 7,338 / 5,850 / 10,604 | +397 / +2,451 | 49,354 / 6,600 |
+
+Each pack has the KO_PACK_4 format: status + weak spots, exact-vs-tape period table, definitions, bar row, trigger, filters, tape-blocked signal rule and bracket (shared text), then VECTORS (code/ex_rdo2/ko_pack4v.py = ko_pack.py on the corrected rows: counts, last 30 PASS and 30 BLOCKED signals with every filter state, 60-bar vector) and the EX-RDO2 code-level appendix (code/ex_rdo2/ko_pack4.py: verbatim module source for trigger, helper functions, filter states, bar builder, scale table with the observed bar sizes on 3 recent dates, session / cooldown code, extended 60-bar vector). Checks that passed in the generator: own recompute of the trigger equal to the module output (assert), PSAR / Supertrend numba copies equal to ind.* (assert), Supertrend warm-up convergence from K = 100 bars, bar sizes on 2026-11-11..13 equal the thresholds computed from the corrected scale table (vol_500: 603 / 584 / 571 contracts; vol_2600: 3,131 / 3,034 / 2,967; wrenko_10 brick 33 / 33 / 34 ticks). Run on server D at nice 19 (all three in under 2 minutes); nothing written outside new files.
+* Counts (Asia eligible signal bars / pass the mask / tape trades): RDO15 6,996 / 2,710 / 1,094; RDO6 19,183 / 7,113 / 1,741; RDO18 3,090 / 3,090 / 1,453.
+* Caveats specific to the packs: (1) core.prep (triggers_b) takes the contract id for the roll back-adjustment from the STORED row of the same name matched on (sess_id, bidx) when the frame has no iid; the corrected rows carry none, so on rebuilt dates the roll adjustment of the avwap trigger (KO_PACK_9) comes from the stored row's iid at the same (sess_id, bidx) - this is how the tape and the exact events were produced, a port on continuous contracts does not need it; (2) the wrenko VWAP lines of KO_PACK_10 and the vwap lines of KO_PACK_11 come from the 1-minute line store, not from the bars; (3) RDO6 is the sibling of BOTH25 / KO_PACK_1 (same row and trigger), so the two are not independent candidates.
 
 ## 9. Caveats
 * Exact sets run 2023-04..2026-10 with 2025-11 absent in all 30 sets (and in the live rows, which are zeroed for that month in every series here); P0 therefore ends 2026-10-30 and P1 starts 2025-11-13 with the November hole. Tape sides of T3 use the same months.
