@@ -776,3 +776,46 @@ APPENDIX thin >= 0.5 trade/session,98,time_m_13,LAD_bands_vwap_break_native_8619
 APPENDIX thin >= 0.5 trade/session,99,time_m_13,LAD_bands_vwap_break_native_35136_both_WITH,ema500+vr800_1.5+dlt+B_adx_di,e_t40_s30_T0_cd5,4,112,13685,3684,3.71,2.88,11144,8415,6486,-3473
 APPENDIX thin >= 0.5 trade/session,100,pasl_20,LAD_levels_fib15_break_63797_both_WITH,ema500+lb20+vr800_1+dlt,c_t8_s60_cd1,2,117,6694,1805,3.71,1.47,6168,4062,-4832,-1254
 ```
+
+## EXACT ENGINE on the top 30 pass-60 cells (>= 1/session; EX-OOS + EX-HF 2026-12-01; sets TL3_HF_OOS1..30_<row>, 1 lot, book MF1, fee $4.84/trade, 43 months; per-period net, max DD, return/DD)
+Summary over the 30 sets: net > 0 in P0 30/30, P1 30/30, P2 30/30 (as selected); read-only older periods: P3 (2024-11..2025-05) positive in 14/30 (sum -$67k, median -$358: the knock-outs LOSE in the previous half-year on the median), P4 (2024-05..11) positive in 26/30 (median +$5.7k); positive in all five: 13/30. P0 sum +$573k, median +$16.8k, median R/DD 3.3; P1 median +$15.1k (R/DD 2.3); P2 median +$11.0k (2.4). Exact agrees with tape (e.g. tick_300 vwap-break P0 exact $8,826 vs tape $8,855). Per set:
+
+```
+TL3_HF_OOS1_dchg_10 43 months | P0 n203 $13,977 DD$3,384 R/DD 4.1 | P1 n232 $9,202 DD$6,896 R/DD 1.3 | P2 n243 $11,394 DD$4,347 R/DD 2.6 | P3 n144 $5,238 DD$3,104 R/DD 1.7 | P4 n180 $8,389 DD$5,374 R/DD 1.6
+TL3_HF_OOS2_dchg_10 43 months | P0 n240 $12,643 DD$2,808 R/DD 4.5 | P1 n295 $8,542 DD$5,792 R/DD 1.5 | P2 n207 $5,303 DD$4,536 R/DD 1.2 | P3 n187 $7,175 DD$4,841 R/DD 1.5 | P4 n176 $-5,607 DD$11,941 R/DD -0.5
+TL3_HF_OOS3_dchg_20 42 months | P0 n233 $4,932 DD$2,860 R/DD 1.7 | P1 n197 $682 DD$4,291 R/DD 0.2 | P2 n186 $4,170 DD$2,796 R/DD 1.5 | P3 n137 $-6,378 DD$8,536 R/DD -0.7 | P4 n153 $264 DD$3,645 R/DD 0.1
+TL3_HF_OOS4_kagi_14 43 months | P0 n200 $14,052 DD$3,336 R/DD 4.2 | P1 n262 $8,087 DD$7,343 R/DD 1.1 | P2 n162 $10,846 DD$3,173 R/DD 3.4 | P3 n127 $-8,795 DD$14,861 R/DD -0.6 | P4 n138 $3,857 DD$5,488 R/DD 0.7
+TL3_HF_OOS5_kagi_14 42 months | P0 n201 $12,347 DD$3,493 R/DD 3.5 | P1 n228 $6,976 DD$5,250 R/DD 1.3 | P2 n159 $7,240 DD$4,464 R/DD 1.6 | P3 n127 $-4,035 DD$10,279 R/DD -0.4 | P4 n136 $2,752 DD$5,975 R/DD 0.5
+TL3_HF_OOS6_kagi_20 42 months | P0 n166 $14,957 DD$7,876 R/DD 1.9 | P1 n128 $14,520 DD$3,799 R/DD 3.8 | P2 n149 $14,264 DD$5,061 R/DD 2.8 | P3 n112 $-207 DD$7,009 R/DD -0.0 | P4 n122 $17,600 DD$4,112 R/DD 4.3
+TL3_HF_OOS7_kagi_20 42 months | P0 n253 $34,480 DD$10,391 R/DD 3.3 | P1 n224 $27,636 DD$11,279 R/DD 2.5 | P2 n212 $27,059 DD$3,562 R/DD 7.6 | P3 n186 $1,000 DD$14,281 R/DD 0.1 | P4 n160 $6,396 DD$3,172 R/DD 2.0
+TL3_HF_OOS8_mrenko_14 42 months | P0 n303 $26,138 DD$14,430 R/DD 1.8 | P1 n242 $22,169 DD$9,402 R/DD 2.4 | P2 n209 $24,343 DD$6,838 R/DD 3.6 | P3 n221 $1,755 DD$13,697 R/DD 0.1 | P4 n189 $12,880 DD$13,259 R/DD 1.0
+TL3_HF_OOS9_pasl_10 43 months | P0 n540 $18,621 DD$6,223 R/DD 3.0 | P1 n400 $10,814 DD$6,662 R/DD 1.6 | P2 n278 $9,209 DD$7,028 R/DD 1.3 | P3 n248 $-2,870 DD$9,657 R/DD -0.3 | P4 n241 $-1,056 DD$6,773 R/DD -0.2
+TL3_HF_OOS10_renko_10 43 months | P0 n188 $22,210 DD$6,702 R/DD 3.3 | P1 n179 $20,634 DD$8,202 R/DD 2.5 | P2 n175 $16,223 DD$3,875 R/DD 4.2 | P3 n127 $-8,340 DD$13,712 R/DD -0.6 | P4 n121 $5,089 DD$3,425 R/DD 1.5
+TL3_HF_OOS11_renko_10 43 months | P0 n190 $22,830 DD$6,837 R/DD 3.3 | P1 n179 $20,634 DD$8,202 R/DD 2.5 | P2 n179 $15,234 DD$3,875 R/DD 3.9 | P3 n131 $-5,954 DD$13,632 R/DD -0.4 | P4 n127 $5,580 DD$3,425 R/DD 1.6
+TL3_HF_OOS12_renko_10 43 months | P0 n299 $31,673 DD$10,655 R/DD 3.0 | P1 n279 $28,545 DD$12,657 R/DD 2.3 | P2 n187 $18,545 DD$8,959 R/DD 2.1 | P3 n179 $-2,996 DD$20,399 R/DD -0.1 | P4 n136 $5,587 DD$10,245 R/DD 0.5
+TL3_HF_OOS13_rng_14 42 months | P0 n220 $19,940 DD$2,416 R/DD 8.3 | P1 n253 $15,025 DD$4,259 R/DD 3.5 | P2 n157 $16,920 DD$2,618 R/DD 6.5 | P3 n126 $-22,755 DD$24,753 R/DD -0.9 | P4 n121 $-2,746 DD$9,786 R/DD -0.3
+TL3_HF_OOS14_rng_14 42 months | P0 n307 $24,204 DD$4,152 R/DD 5.8 | P1 n340 $27,624 DD$8,418 R/DD 3.3 | P2 n212 $6,299 DD$4,330 R/DD 1.5 | P3 n210 $-8,881 DD$13,889 R/DD -0.6 | P4 n166 $1,222 DD$7,285 R/DD 0.2
+TL3_HF_OOS15_swing_atr_0.1 43 months | P0 n163 $15,601 DD$7,888 R/DD 2.0 | P1 n183 $14,669 DD$4,011 R/DD 3.7 | P2 n150 $8,484 DD$3,108 R/DD 2.7 | P3 n124 $975 DD$4,343 R/DD 0.2 | P4 n120 $18,304 DD$3,904 R/DD 4.7
+TL3_HF_OOS16_tick_300 43 months | P0 n163 $8,826 DD$1,659 R/DD 5.3 | P1 n208 $7,003 DD$4,639 R/DD 1.5 | P2 n178 $6,158 DD$2,856 R/DD 2.2 | P3 n190 $2,855 DD$3,873 R/DD 0.7 | P4 n159 $5,490 DD$2,148 R/DD 2.6
+TL3_HF_OOS17_tick_300 42 months | P0 n159 $8,510 DD$2,704 R/DD 3.1 | P1 n177 $7,098 DD$4,293 R/DD 1.7 | P2 n154 $13,765 DD$4,767 R/DD 2.9 | P3 n183 $4,259 DD$5,148 R/DD 0.8 | P4 n160 $8,001 DD$2,894 R/DD 2.8
+TL3_HF_OOS18_time_s_5 43 months | P0 n285 $18,496 DD$11,501 R/DD 1.6 | P1 n246 $26,839 DD$9,440 R/DD 2.8 | P2 n197 $21,127 DD$5,747 R/DD 3.7 | P3 n241 $-1,961 DD$16,182 R/DD -0.1 | P4 n168 $17,927 DD$7,710 R/DD 2.3
+TL3_HF_OOS19_tm120 42 months | P0 n229 $32,147 DD$8,487 R/DD 3.8 | P1 n167 $27,007 DD$6,876 R/DD 3.9 | P2 n163 $10,311 DD$8,896 R/DD 1.2 | P3 n182 $444 DD$12,355 R/DD 0.0 | P4 n179 $16,579 DD$7,405 R/DD 2.2
+TL3_HF_OOS20_tm15 43 months | P0 n203 $25,247 DD$6,348 R/DD 4.0 | P1 n152 $21,579 DD$6,168 R/DD 3.5 | P2 n156 $15,575 DD$6,566 R/DD 2.4 | P3 n174 $428 DD$8,911 R/DD 0.0 | P4 n165 $12,301 DD$8,075 R/DD 1.5
+TL3_HF_OOS21_tm15 43 months | P0 n219 $3,715 DD$6,348 R/DD 0.6 | P1 n189 $15,180 DD$6,546 R/DD 2.3 | P2 n177 $10,923 DD$2,912 R/DD 3.8 | P3 n201 $2,057 DD$7,358 R/DD 0.3 | P4 n189 $8,325 DD$5,509 R/DD 1.5
+TL3_HF_OOS22_tm240 43 months | P0 n222 $42,031 DD$5,847 R/DD 7.2 | P1 n180 $24,139 DD$12,690 R/DD 1.9 | P2 n169 $10,267 DD$7,455 R/DD 1.4 | P3 n163 $2,346 DD$13,957 R/DD 0.2 | P4 n163 $5,751 DD$8,285 R/DD 0.7
+TL3_HF_OOS23_tm30 42 months | P0 n240 $34,783 DD$11,251 R/DD 3.1 | P1 n183 $38,384 DD$9,187 R/DD 4.2 | P2 n145 $17,998 DD$9,751 R/DD 1.8 | P3 n186 $5,320 DD$17,796 R/DD 0.3 | P4 n165 $30,131 DD$8,931 R/DD 3.4
+TL3_HF_OOS24_vol_500 43 months | P0 n159 $2,805 DD$2,202 R/DD 1.3 | P1 n235 $7,188 DD$1,945 R/DD 3.7 | P2 n194 $5,621 DD$2,316 R/DD 2.4 | P3 n195 $-6,464 DD$9,696 R/DD -0.7 | P4 n175 $-232 DD$5,652 R/DD -0.0
+TL3_HF_OOS25_vsess_120 42 months | P0 n143 $13,378 DD$7,442 R/DD 1.8 | P1 n176 $16,043 DD$9,819 R/DD 1.6 | P2 n157 $12,115 DD$6,351 R/DD 1.9 | P3 n195 $2,751 DD$13,931 R/DD 0.2 | P4 n173 $4,423 DD$8,531 R/DD 0.5
+TL3_HF_OOS26_vsess_120 43 months | P0 n173 $16,593 DD$3,567 R/DD 4.7 | P1 n164 $8,736 DD$4,719 R/DD 1.9 | P2 n158 $11,120 DD$4,456 R/DD 2.5 | P3 n154 $-9,775 DD$12,651 R/DD -0.8 | P4 n138 $8,412 DD$5,536 R/DD 1.5
+TL3_HF_OOS27_vsess_120 42 months | P0 n201 $16,932 DD$3,188 R/DD 5.3 | P1 n447 $10,857 DD$6,694 R/DD 1.6 | P2 n368 $9,994 DD$4,993 R/DD 2.0 | P3 n445 $-7,279 DD$9,417 R/DD -0.8 | P4 n397 $2,324 DD$9,277 R/DD 0.3
+TL3_HF_OOS28_vsess_200 42 months | P0 n199 $31,917 DD$8,043 R/DD 4.0 | P1 n155 $25,585 DD$7,406 R/DD 3.5 | P2 n150 $19,909 DD$5,857 R/DD 3.4 | P3 n190 $-17,455 DD$19,676 R/DD -0.9 | P4 n161 $13,781 DD$9,415 R/DD 1.5
+TL3_HF_OOS29_vsess_50 43 months | P0 n190 $14,245 DD$5,663 R/DD 2.5 | P1 n199 $642 DD$14,123 R/DD 0.0 | P2 n193 $10,911 DD$2,777 R/DD 3.9 | P3 n186 $-510 DD$8,481 R/DD -0.1 | P4 n169 $18,227 DD$5,858 R/DD 3.1
+TL3_HF_OOS30_vsess_80 42 months | P0 n159 $14,765 DD$10,993 R/DD 1.3 | P1 n240 $29,028 DD$13,190 R/DD 2.2 | P2 n191 $4,356 DD$14,755 R/DD 0.3 | P3 n222 $10,751 DD$9,031 R/DD 1.2 | P4 n208 $4,418 DD$12,878 R/DD 0.3
+```
+Reading: the chosen-on-P0 cells hold up exactly in P1 and P2 (by construction of the rule) and in P4, but P3 (Nov 2024-May 2025) is flat-to-negative for half of them: a regime change, not a stable edge; with the long-drift section (long-WITH larger-target runners) this is consistent with a rising-market effect plus some persistence. Replacement/add value vs the live Asia book: EX-SLEEVE asked.
+
+## REPLACEMENT / ADD vs the live Asia book (EX-SLEEVE, autopilot/EX_OOS30_REPL.csv, summary EX_STACK.md Addendum 7, code/ex_sleeve/oos_repl.py; 1 lot)
+* Replacing the weakest live book (MF3 by L6M net) with any of the 30 cells LOSES money for every cell (L3M +$48-65k vs live +$82k): none replaces a live book.
+* As a 4th book every cell adds in P0 (+$0 to +$41k). Cleanest on drawdown: 23_tm30 (L3M weekly DD $20k vs $29k live; positive in P0/P1/P2) and 22_tm240 (weekly DD $23k; positive in P0/P1/P2).
+* Long share: 20 of 30 cells are 100% long; the rest 50-63% long by trades; 24_vol_500 106% long by net (its short side loses). So any add is a long-drift add.
+* Additional from EX-SLEEVE: live Asia (3 books, 2 lots each) L3M +$82k / weekly DD $29k, P0 +$455k, P1 +$166k (DD $34k), P2 +$131k (DD $37k). Added as a 4th book, weekly DD rises in P1/P2 for several cells (up to $45k for 30_vsess_80 in P1). The tick_300 and renko cells are two-sided (28-50% of net from the long side). These are 1-lot cells chosen on the same windows, so P0-P2 are in-sample for them.
