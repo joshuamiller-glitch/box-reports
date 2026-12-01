@@ -67301,3 +67301,6 @@ LEAD TO JOSH 10:49Z: HOURLY. STATE UNCHANGED SINCE 09:41Z: /mnt/l2 (RAID0 data v
 - 11:17Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
 11:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
 - 11:22Z WATCHDOG fired: C/B/F
+- 11:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1523 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
+- 11:30Z W-PROOF feeder_rerun: ny_refill file refill_state.json is missing min old (limit 20): re-running its cron command -> rc 1, file age now 1000000000 min
+11:30Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
