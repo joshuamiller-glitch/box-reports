@@ -194,3 +194,45 @@ Each push: queue_rows_safe, append to the class file, reorder.py --dry, then rea
 * 2025-11 is zeroed in all series (not in the 42 months). Two months of FD_R5J1 and FD_V50B sat on leases for 30 min; results are the first completed run (the clone rows were not needed).
 * Exact vs tape P0: RDO5 0.45, FD_M28 0.61, FD_M28N 0.82, RDO22 0.81, FD_V22R 1.02, FD_V50AR 0.93, FD_V50A 0.97, FD_D20 1.05, FD_DOL 1.32, FD_R5EP 0.02, FD_R5J1 -1.62, FD_R5P6 0.13 (P0 window to 11-01).
 * Server work only on C and D at nice 19; box 1 wrote only event files, set JSONs and queue rows (< 5 MB). Nothing deleted outside own scratch; no host names or addresses on this page.
+
+## 10. ADDENDUM (order 2050Z, 1 Dec evening): NT8 ticks do not reproduce FD_M28; carry-form momentum bars
+Labels: mom N = round(p x s_rng) ticks (corrected stats fix2); tape estimator = ko_sf.evalrow code path, 1 lot, fee .84, P0..P4 to 11-13; exact engine = TL3_HF_FDC_D (with dlt) / FDC_N (without), 1 lot, and _L6 twins /6 x 4 lots; in-sample. Code: code/ex_fade/path_split.py, momc_build.py, momc_eval.py.
+
+### 10.1 Where the old rule splits from NT8 (item 1; Asia td 20261110, N = 91 ticks, same NT8 tick file)
+* Our T-record row and NT8 raw agree on the first three bars: closes 18:00:00 28087.75, 18:00:04 28063.75, 18:28:00 28039.25 (within 14 ms). Bar 4 differs: T 18:35:46.239 28061.25, NT8 18:35:46.240 28062.00 (merged-print variants 28061.25). Bar counts: T records 61, NT8 raw 59, T prints merged on price 59.
+* CAUSE (print by print): the old rule opens the next bar at the first print AFTER the closing print. After the 18:28:00 close the next prints sit inside a same-millisecond sweep: ours 28044.75, 28044.5 ... at 00.553, NT8 28047.75, 28047.5 ... at 00.552. Same price path, different chopping and stamping of the sweep, so the bar opens 0.75 pt apart (28038.50 vs 28039.25), closes at the next level (28061.25 vs 28062.00) and every later bar is shifted. N, scale and bar rule are not the cause; the open is a function of how a sweep is split into prints. This hits every bar after a sweep close, so the 9 listed signal bars do not exist on NT8.
+* CARRY rule (next bar opens at the closing price; first bar of a session at its first print): T records and NT8 raw ticks both give 63 bars, 63 of 63 closes equal in price and within 50 ms.
+
+### 10.2 Identity on all 44 months
+Carry rows mom_27 / 28 / 29 built from T records and from run-merged prints (same price + side): 0 differences in session / bar index / O / H / L / C over 132 month-rows and 1,173,422 closed bars. (Only the unclosed end-of-session stub bar can differ: one 1-print stub in 2023-07.)
+
+### 10.3 The VWAP-line reject fade on the carry row (tape, 1 lot; trigger levels_vwap_reject_native tol 0.0 close, bracket 60 / 120 no time exit)
+| variant | P0 | P1 | P2 | P3 | P4 | Q Aug-Oct23 | Q Jan-Mar25 | max DD of five | gate verdict |
+|---|---|---|---|---|---|---|---|---|---|
+| old rule (stored row), with dlt | +23.6k | +19.3k | +17.2k | +22.4k | +21.5k | | | 11.8k | |
+| CARRY, with dlt (N as built) | +26.2k | +28.0k | +8.8k | +6.4k | +5.7k | +1.6k | +3.1k | 11.0k | base pass |
+| CARRY, without dlt | +21.0k | +26.2k | -1.4k | +7.5k | +10.4k | +1.6k | +3.1k | 14.5k | base FAIL (P2 -1.4k vs -10% of mean 1.27k) |
+| with dlt, N 27 (-3.6%) | +13.9k | +4.4k | +3.7k | +15.9k | +15.6k | +3.5k | +2.8k | 13.0k | pass |
+| with dlt, N 29 (+3.6%) | +7.4k | +9.6k | +5.7k | +13.0k | +10.3k | +2.1k | -2.3k | 11.3k | pass |
+| with dlt, bracket t40 s120 | +21.0k | +29.2k | +6.7k | +8.0k | +4.6k | +0.8k | -0.4k | 9.5k | pass |
+| with dlt, bracket t120 s120 | +20.3k | +27.8k | -1.3k | +19.6k | +6.9k | +1.7k | +3.7k | 14.4k | pass (4/5, -1.3k > -10% of mean) |
+| with dlt, bracket t60 s60 | +16.4k | +21.1k | +10.4k | +0.3k | +4.8k | +1.5k | -3.6k | 12.3k | pass |
+| with dlt, TOL 1.0 (trigger neighbour, base 62975) | +12.7k | +5.9k | -7.5k | +14.5k | +8.9k | +3.3k | +5.5k | 16.0k | FAIL (P2 -7.5k) |
+| without dlt, N 27 | +7.6k | +13.2k | -5.1k | +20.4k | +16.9k | | | 15.6k | FAIL |
+| without dlt, N 29 | +3.0k | +15.7k | +4.9k | +11.8k | +12.7k | | | 11.3k | pass |
+| without dlt, tol 1.0 | +21.2k | -3.2k | -10.6k | +12.9k | +19.5k | | | 25.4k | FAIL |
+GATE (code/gate rule: 5 of 5, or 4 of 5 with the fifth > -10% of the cell mean): with dlt the cell passes the bar-size and bracket steps and FAILS the trigger step (tol 1.0); without dlt it fails the base. So the fade is positive in every period on carry bars but its income falls 60-75% in P2..P4 against the old rule and it does NOT pass the full gate.
+
+### 10.4 Exact engine on the carry row (TL3_HF_FDC_D, FDC_N; 1 lot; P0 to 10-30)
+| set | trades | P0 | P1 | P2 | P3 | P4 | QA | QB | ALL | max DD | exact / tape P0 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FDC_D (with dlt) | 561 | +10.7k | +22.5k | +7.9k | +5.0k | +5.6k | +1.4k | +0.6k | +61.0k | 13.1k | 0.38 |
+| FDC_N (without dlt) | 600 | +7.5k | +21.2k | -0.3k | +6.2k | +10.3k | +1.4k | +0.7k | +56.8k | 16.6k | 0.33 |
+Real size (4 lots): FDC_D +53.6k / +87.8k / +26.4k / +20.1k / +22.3k (5/5), QA -1.8k, QB +2.0k (fails Aug-Oct 2023 at real size), max DD 46.2k, worst week -14.6k; FDC_N 4/5 (P2 -8.9k), QA -1.8k, QB +1.1k.
+Lineup (real-size 18 lots, RDO5 slot replaced; stored-rule other books): RDO5 -> FDC_D x4: worst period +133.3k (RDO5 +149.0k), worst week -37.4k (-49.9k), max DD 62.4k (67.7k), income +1,115.5k (+1,145.9k); RDO5 x2 + FDC_D x2: +141.2k / -43.6k / 64.7k / +1,130.7k; RDO5 -> FDC_N x4: +128.7k / -32.9k / 71.6k / +1,096.2k. Against the FD_M28 slot (+190.5k / -34.0k / 62.4k / +1,211.6k) the carry fade gives the same DD and a smaller worst week but 57k less worst period and 96k less income.
+
+### 10.5 FD_V22R through the gate (item 3; code/gate, vsess_50 exact-split bars, EX_RM builder)
+FD_V22R (RDO22 cell, bracket 60 / 30): FAIL. Bar size x0.98 gives P1 -15.5k; bracket step s-1 (e_t60_s15) fails; trigger step passes. FD_V50A (120 / 30): FAIL (bar x0.98 P1 -26.2k, trigger tol-1 and bracket s-1 fail). So vsess_50 VWAP reject is not a gated pass either. NOT DONE: the ladP true-passer list (time-bar / renko fades) was not available to this task; no ranking of gated fades was made.
+
+### 10.6 Plain answer
+On carry-form bars the mom_28 VWAP-reject fade survives as a positive result (5 of 5 periods with dlt, both worst quarters positive at 1 lot, N +-3.6% and bracket steps pass, T records = run-merged = NT8 raw identical) but it is much weaker than the old row (the old edge in P2..P4 was a bar-boundary artefact of the sweep splitting), fails the Aug-Oct 2023 quarter at real size, fails the tol-1.0 trigger step, and the exact engine reaches only 0.38 of the tape P0. By the gate rule no fade passes: do not force one into the lineup; FDC_D x4 or RDO5 x2 + FDC_D x2 is the best available shadow candidate (lower DD and worst week, lower income). Servers: <= 14 workers on C at nice 19; sets TL3_HF_FDC_D / FDC_N and _L6 (168 rows, class -5, all DONE).
