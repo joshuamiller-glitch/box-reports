@@ -67530,3 +67530,7 @@ LEAD TO JOSH 14:27Z: ASIA REPLACEMENT LINEUPS, CONSISTENCY-RANKED (EX-LINEUP2; E
 - 14:50Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 501 vs baseline 404 (guard: cut if < 95% twice).
 - 14:52Z WATCHDOG fired: C/B
 - 14:54Z WATCHDOG fired: C/B
+- 14:56Z WATCHDOG fired: C/B
+- 14:58Z WATCHDOG fired: C/B
+- 15:00Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1733 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
+- 15:00Z WATCHDOG fired: C/B
