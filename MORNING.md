@@ -67349,3 +67349,7 @@ LEAD TO JOSH 11:50Z: HOURLY. UNCHANGED: /mnt/l2 (healthy RAID0 data volume, now 
 - 12:17Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
 - 12:20Z W-PROOF feeder_rerun: layer_cron file state.json is missing min old (limit 30): re-running its cron command -> rc 1, file age now 1000000000 min
 12:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 12:28Z WATCHDOG fired: C/B/F
+- 12:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1583 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 0
+- 12:30Z W-PROOF feeder_rerun: ny_mix3 file pending_mix3.txt is missing min old (limit 5): re-running its cron command -> rc 1, file age now 1000000000 min
+- 12:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is missing min old (limit 8): re-running its cron command -> rc 1, file age now 1000000000 min
