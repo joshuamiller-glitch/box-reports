@@ -619,3 +619,15 @@ Replicate server D:
 | random_p90 | 20 | 154,063 / 34,462 | 326,136 / 42,072 | 346,749 / 141,819 | -43,856 / 271,116 | -19,165 |
 
 Reading: the real baskets beat the random P0-positive both-mode baskets by a wide margin in every window, including the EARLIER half (2023-04..2025-09), which is mostly outside the selection (only the 4 overlapping months of P2): N=5 earlier net +$180k (C) / +$138k (D) vs random median -$39k / -$36k (p90 +$24k / +$29k), N=10 +$410k / +$240k vs -$64k / -$75k, N=20 +$567k / +$530k vs -$129k / -$157k; earlier max DD $28-115k for the real baskets vs $58-180k random median. Inverse-DD lots cut the DD by about a third at about 20% less net. So, unlike the long-only list, the both-sided passers carry information that survives into the pre-selection history: the random P0-positive both-mode cells LOSE in that history, the passers earn. Caveat: N is 5-20 out of thousands of passers (many are neighbours of the same triggers); the P3 / P4 reads of the single cells are on the page; exact engine for the top 30 queued with EX-HF.
+
+## REAL vs SHIFTED-SIGNAL NULL for the BALANCED both-sided subset (EX-HF null_both_trades with side columns; same 16 rows: C 11 rows, D 5 rows; both-mode cells only: real 65,856 vs null 65,216; EX-OOS 2026-12-01)
+Pass-60 and 35-65% long in each of P0, P1, P2 (balanced pass-60), by trade floor per session in each period:
+
+| floor | real (C + D) | shifted null (C + D) | ratio |
+|---|---|---|---|
+| >= 1 | 240 + 69 = 309 | 18 + 28 = 46 | 6.7x |
+| >= 2 | 51 + 14 = 65 | 0 + 4 = 4 | 16x |
+| >= 4 | 9 + 0 = 9 | 0 + 0 = 0 | - |
+| >= 0.5 | 354 + 130 = 484 | 89 + 70 = 159 | 3.0x |
+
+(Null per-trade lists for the whole null both-mode population: cells meeting the >= 1/session floor 3,874 C + 1,865 D.) So the balanced both-sided passers are 3-7x more numerous than under the shifted null, and the null passers are also almost all balanced (46 of 46 at >= 1), i.e. balance alone is not what separates real from null.
