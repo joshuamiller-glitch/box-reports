@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 18:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 18:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-01 18:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -9 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-01 18:45Z | box1: busy 93%, load1 53.77, workers 1, MemAvail 171 GB | server2: busy 96%, load1 81.55, workers 38, MemAvail 1095 GB | pending box1-eligible 453128 / server2-eligible 453199 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 174.90, workers 105 (grid) + 84 (engine), 128 threads, MemAvail 940 GB | serverB: busy 96%, load1 164.79, workers 105 (grid) + 77 (engine), 128 threads, MemAvail 923 GB | serverC: busy 100%, load1 474.28, workers 1 (grid) + 137 (engine), 128 threads, MemAvail 1113 GB | serverD: busy 100%, load1 219.72, workers 1 (grid) + 142 (engine), 64 threads, MemAvail 1253 GB
 
 ## UTC TIME WRITTEN
-2026-12-01 18:30Z
+2026-12-01 18:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-01 18:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 175.9 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.61, 4.73, 6.45
-  by tag: 
-  cell-months finished last hour (DONE markers): 9542
-  top running jobs: TL3_NYE_L9feed0c9_ALNCT56p (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 92.29, 95.71, 97.34|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
+Server 1 (this box): MemAvail 170.7 GB; live reservations 64 (64 GB); workers 1, of which TP-adopted 1 (RSS 2.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 53.77, 46.08, 29.24
+  by tag: NYR quota 12 running 1 hungry True RSS 2.0 GB PSS 1.9 GB
+  cell-months finished last hour (DONE markers): 
+  top running jobs: TL3_NYE_L9feed0c9_ALNCT63p (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 77.90, 83.14, 88.93|/dev/md2         28T  2.9T   26T  11% /mnt/l2|46|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
