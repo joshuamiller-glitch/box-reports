@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-01 19:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-01 20:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-01 19:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -10 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-01 20:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -5 s; ql_drivers alive before=30 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-01 19:45Z
+2026-12-01 20:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-01 19:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 175.8 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.88, 5.96, 7.64
+Server 1 (this box): MemAvail 173.5 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.66, 4.11, 5.56
   by tag: 
-  cell-months finished last hour (DONE markers): 6149
-  top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 89.00, 92.08, 95.49|/dev/md2         28T  2.9T   26T  11% /mnt/l2|85|
+  cell-months finished last hour (DONE markers): 
+  top running jobs: TL3_NYE_Lf5298792_ALN (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 97.21, 95.80, 95.08|/dev/md2         28T  2.9T   26T  11% /mnt/l2|82|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -36,5 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 89.00, 92.08, 95.49|/dev/md
 
 ## INBOX (last 5 received)
 20261201_1815Z_Josh-fix-the-volume-bar-mismatch.md 20261201_1820Z_Josh-asia-lineup-from-the-whole-passer-list.md 20261201_1938Z_Josh-robust-cells-only-and-next-packs.md 20261201_1945Z_Josh-go-asia-true-passer-list-and-exact-split.md 20261201_1948Z_Josh-ny-fib-in-ny-pm-test.md
-- lead 19:44Z INBOX 20261201_1948Z_Josh-ny-fib-in-ny-pm-test.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-- INBOX ack 19:45Z: 20261201_1948Z test NY-FIB in NY PM as well (Josh 'what about London? can we just run NY FIB in NY PM too?'): exact engine NY-FIB exactly as
