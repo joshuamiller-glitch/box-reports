@@ -67154,3 +67154,8 @@ LEAD TO JOSH 07:29Z: CORRECTED-SCALE POPULATION REDO (EX-REDO; EX_REDO.md, EX_RE
 - 08:10Z WATCHDOG fired: B
 - 08:12Z WATCHDOG fired: B
 - 08:14Z WATCHDOG fired: B
+- 08:16Z WATCHDOG fired: C/B
+- 08:17Z LEAD AUTO CHECK (cron night_hourly.sh): DEAD DAEMON(S): w_layers_stackrule_driver DEAD w_combo_chain DEAD w_combo_recent_chain DEAD w_short_null_daemon DEAD w_brkt_step2b_daemon DEAD w_brkt_night_daemon DEAD w_exiteng_follow DEAD w_gridops_sr_mover DEAD w_layers_barefit_auto DEAD w_gridops_meters_loop DEAD  (restart by explicit pid; see each owner's MORNING restart line)
+- 08:18Z WATCHDOG fired: C/B
+08:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 08:20Z WATCHDOG fired: C/B
