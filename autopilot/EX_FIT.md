@@ -118,3 +118,30 @@ MF1  (NR7, stop 40 / target 80)  G=-   TR=50/2.0  CUTAT=15/-0.50  STK=-     RE=1
 MF2  (RSI, stop 60 / target 60)  G=-   TR=50/2.0  CUTAT=-         STK=-     RE=0   # as built G=67/50                [WEAK 48% / 31%]
 MF3  (PNF, no target)            G=75/75 TR=-     CUTAT=15/-0.75  STK=-     RE=0   # as built TR=50/1.0 CUTAT 15/-0.75   [WEAK 45% / 45%]
 ```
+
+## 8. Real-size re-pick lineup C3A (all-new: RDO4 tm30 x2, RDO5 tm15 inverse x4, RDO6 wrenko_10 x2, RDO18 vol_2600 x6, RDO25 vsess_30 x4 = 18 lots; MF1..MF5): per-book profit-side and loss-side screen (65 sets x 42 months, exact engine at the lineup lots, bare layers, 1-lot cell events scaled to lots, in-sample). Identity: LS manager attached inert == bare mf_multi lineup trade for trade (daily difference 0.0 over 42 months). Same grid as section 7 plus the no-target forms (NT_ = target removed, manager rr = old target/stop).
+
+| book | side | best setting | ALL net / DD / worst wk | BARE ALL | L6M net / DD | BARE L6M | prior-year band vs bare (23/24/25) | WF better / equal / worse | gate 58% | settings tried |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MF1 | loss | CUT15_75 | +1379k / 85.5k / -64.5k | +1383k / 85.5k / -64.5k | +336k / 46.8k | +333k / 47.3k | 023G 024G 025G | 3% / 96% / 1% | WEAK | 5 |
+| MF1 | profit | NT_TR50_1 | +1379k / 87.0k / -64.2k | +1383k / 85.5k / -64.5k | +346k / 39.6k | +333k / 47.3k | 023G 024G 025G | 42% / 27% / 31% | WEAK | 8 |
+| MF2 | loss | CUT15_50 | +1361k / 84.6k / -64.5k | +1383k / 85.5k / -64.5k | +343k / 45.7k | +333k / 47.3k | 023G 024G 025G | 49% / 42% / 9% | WEAK | 5 |
+| MF2 | profit | NT_G75_30_TR50 | +1241k / 78.8k / -55.2k | +1383k / 85.5k / -64.5k | +304k / 37.2k | +333k / 47.3k | 023G 024G 025G | 57% / 3% / 40% | WEAK | 8 |
+| MF3 | loss | CUT30_50 | +1373k / 84.3k / -64.5k | +1383k / 85.5k / -64.5k | +340k / 45.9k | +333k / 47.3k | 023G 024G 025G | 36% / 52% / 12% | WEAK | 5 |
+| MF3 | profit | XI_T | +1383k / 85.5k / -64.5k | +1383k / 85.5k / -64.5k | +333k / 47.3k | +333k / 47.3k | 023G 024G 025G | 0% / 100% / 0% | WEAK | 8 |
+| MF4 | loss | CUT30_50 | +1374k / 85.5k / -64.5k | +1383k / 85.5k / -64.5k | +336k / 46.0k | +333k / 47.3k | 023G 024G 025G | 21% / 73% / 6% | WEAK | 5 |
+| MF4 | profit | G67_50 | +1294k / 83.4k / -53.6k | +1383k / 85.5k / -64.5k | +390k / 37.7k | +333k / 47.3k | 023G 024G 025G | 52% / 3% / 45% | WEAK | 8 |
+| MF5 | loss | CUT15_75 | +1390k / 85.5k / -64.5k | +1383k / 85.5k / -64.5k | +338k / 46.3k | +333k / 47.3k | 023G 024G 025G | 10% / 90% / 0% | WEAK | 5 |
+| MF5 | profit | XI_T | +1383k / 85.5k / -64.5k | +1383k / 85.5k / -64.5k | +333k / 47.3k | +333k / 47.3k | 023G 024G 025G | 0% / 100% / 0% | WEAK | 8 |
+
+Reading: on the real-size re-pick books the LS-manager settings change little (bare ALL net moves within 1-10%, max DD 78.8k-87.0k vs 85.5k); the largest effects are MF2 (RDO5) G75/30 + TR50/1 no-target (DD 85.5k -> 78.8k, worst week -64.5k -> -55.2k, income -10%) and MF4 (RDO18) G67/50 (L6M +390k vs +333k, worst week -53.6k). ES/RTY/YM screens (XI) never fire on MF3 / MF5 (identical to bare). Every pick fails the 58% walk-forward gate (best 57%): all WEAK. Labelled settings, not "none".
+
+BUILD KEYS, C3A real-size re-pick (profit side, loss side per book; WEAK unless stated; bracket = the frozen cell bracket, manager rr = old target / stop):
+```
+MF1 RDO4  tm30 x2   bracket stop 60 / tgt 120  G=-      TR=50/1.0 NO-TARGET   CUTAT=15/-0.75  STK=-  RE=1   # WEAK 42% / 3%
+MF2 RDO5  tm15 INV x4  bracket stop 30 / tgt 120 G=75/30 TR=50/1.0 NO-TARGET   CUTAT=15/-0.50  STK=-  RE=1   # WEAK 57% (nearest to the gate) / 49%
+MF3 RDO6  wrenko_10 x2 bracket stop 60 / tgt 60  G=-      TR=-    XI=tight ES/RTY/YM 1.5s arm 50% (no trades changed)  CUTAT=30/-0.50  STK=-  RE=1   # WEAK
+MF4 RDO18 vol_2600 x6  bracket stop 15 / tgt 40  G=67/50  TR=-    with target   CUTAT=30/-0.50  STK=-  RE=1   # WEAK 52% / 21%
+MF5 RDO25 vsess_30 x4  bracket stop 60 / tgt 20  G=-      TR=-    XI=tight (no trades changed)  CUTAT=15/-0.75  STK=-  RE=1   # WEAK
+```
+(G = keep% / arm% of target, TR = arm% / k x risk, CUTAT = minutes / open R, RE = one-new-extreme re-entry kept.) Combined (profit-only, profit + loss, and on top of the fitted session layers JT) headline for C3A: sets TL3_EXF_C3A_LSC_PS / PSL / PS_JT / PSL_JT queued class -5 (168 rows each... 4 sets x 42); table follows when they land. Cost for the rest: C1, C2, C3B per-book screens 8.7k rows already queued class -3, about 1 h; their combos about 20 min; the RDO22 / 15 / 16 / 21 / 30 books are NOT in any lineup yet (they are outside the carried lineups): per book 13 settings x 42 months = 550 rows (about 4 min each), so all five about 25 min once asked.

@@ -522,3 +522,143 @@ time ET (bar close) | bar | E | module side | trade side | vwap side (value) | e
     sample j-2 (previous): bid levels 0..9 price(points)/size: 28998.00/1 28997.75/1 28997.50/2 28997.25/2 28996.75/6 28996.50/3 28996.25/1 28996.00/2 28995.75/4 28995.50/2 | median size 2 -> wall threshold max(8, 2 x median) = 8 (* = wall)
     sample j-3 (previous): bid levels 0..9 price(points)/size: 28998.50/1 28998.25/1 28998.00/2 28997.75/3 28997.50/4 28997.25/4 28997.00/3 28996.75/3 28996.50/4 28996.25/2 | median size 3 -> wall threshold max(8, 2 x median) = 8 (* = wall)
 
+
+
+## WALL BUILDER SPEC FOR LIVE RECREATION (EX-PACKS, order DIRECTIVE_20261201_1748Z items 1a-1e; code copied from code/th_grid/triggers_d/fd_walls.py, nothing paraphrased in the code blocks)
+Josh's order: this fade book must be reproducible live. The relay cannot replay depth on NT8 history, so section (e) is the only check of the wall builder; every number in it comes from the stored book history of 2026-10-29 / 10-30 and the stored minute lines (0 differences between the table and the stored lines over the 2 hours listed).
+
+```
+# code/th_grid/triggers_d/fd_walls.py (verbatim; loose set = tag 'L': R = 2.0, MIN = 8.0, MC = 1; the strict set '1' (2.5 / 10 / 2) is NOT used by this book)
+SP=15*10**9
+def walls(px,sz,R,MIN):
+    med=np.median(sz,axis=1,keepdims=True); return (sz>=np.maximum(MIN,R*med))&(sz>0)
+def persist_all(px,fl,minc=2):
+    """px,fl: (ns,10); persistent wall at sample j (j>=3): flagged now and the same price flagged in >=2 of the 3 previous samples"""
+    ns=len(px); P=np.zeros((ns,10),bool)
+    if ns<4: return P
+    cnt=np.zeros((ns-3,10),np.int8)
+    for d in range(1,4):
+        eq=(px[3:,:,None]==px[3-d:ns-d,None,:])&fl[3-d:ns-d,None,:]; cnt+=eq.any(2)
+    P[3:]=fl[3:]&(cnt>=minc); return P
+def proc(path,ymd):
+    out=FD+'walls_days/%d.npz'%ymd
+    if os.path.exists(out): return
+    d=unpack(np.load(path)); g=d['g']; gts=g['g_ts_recv']
+    if len(gts)<1000: return
+    first=int(gts[0]); last=int(gts[-1]); ns=(last-first)//SP+1; S=first+SP*np.arange(ns); idx=np.searchsorted(gts,S,'right')-1
+    bpx=g['g_bpx'][idx]; apx=g['g_apx'][idx]; bsz=g['g_bsz'][idx].astype(np.float64); asz=g['g_asz'][idx].astype(np.float64)
+    res={}
+    for tag,R,MIN,MC in (('1',2.5,10.0,2),('L',2.0,8.0,1)):
+        fa=walls(apx,asz,R,MIN); fb=walls(bpx,bsz,R,MIN)
+        res[tag]=(persist_all(apx,fa,MC),persist_all(bpx,fb,MC))
+    # minute lines: minutes whose start T in [first+45s,last]
+    m0=ts[(ts*10**9>=first+3*SP)&(ts*10**9<=last)]
+    j=((m0*10**9-first)//SP).astype(np.int64)
+    o=dict(ts=m0)
+    for tag,(PA,PB) in res.items():
+        for side,P,px in (('A',PA,apx),('B',PB,bpx)):
+            F=P[j]; Px=px[j]; any_=F.any(1); k1=np.argmax(F,1)
+            p1=np.where(any_,Px[np.arange(len(j)),k1]*0.25,np.nan); o[side+'WALL'+('1' if tag=='1' else 'L')]=p1
+            if tag=='1':
+                F2=F.copy(); F2[np.arange(len(j)),k1]=False; a2=F2.any(1); k2=np.argmax(F2,1); o[side+'WALL2']=np.where(a2&any_,Px[np.arange(len(j)),k2]*0.25,np.nan)
+    np.savez(out,**o)
+# assembly of the minute-line store (verbatim)
+if __name__=='__main__':
+    fs=sorted(glob.glob(HP+'*/NQ_*.npz'),reverse=True)      # newest first (recents first)
+    for f in fs:
+        ymd=int(os.path.basename(f)[3:11]); 
+        try: proc(f,ymd)
+        except Exception as e: print('ERR',ymd,repr(e)[:200],flush=True)
+    # assemble
+    names=['AWALL1','AWALL2','BWALL1','BWALL2','AWALLL','BWALLL']; arr={k:np.full(n,np.nan,np.float32) for k in names}
+    pos={int(t):i for i,t in enumerate(ts)} if False else None
+    for f in sorted(glob.glob(FD+'walls_days/*.npz')):
+        z=np.load(f); i=np.searchsorted(ts,z['ts'])
+        for k in names:
+            if k in z.files: arr[k][i]=z[k]
+    for k,a in arr.items(): _asave(FD+'lines/BK_%s.npy'%k,a); print(k,float(np.isfinite(a).mean()))
+
+```
+
+(a) SNAPSHOT CLOCK. Sample j is taken at the instant S_j = first + 15 s x j, where `first` = ts_recv of the first record of that book-day file (the day file starts at 18:00 ET of the evening before the trading date). The grid is therefore NOT anchored on the epoch; it is anchored on the file's first record, which is always the first 100 ms bucket after 18:00:00 ET, so in practice the instants are :00, :15, :30, :45 of every minute PLUS 0.08-0.10 s (first-record sub-second phases below; 11-09 Sunday 0.19 s). A live clock at 18:00:00.09 ET + 15 s steps (or simply :00/:15/:30/:45 + 0.09 s) is the same grid. Book state at S_j = the LAST record of the 100 ms final-snapshot stream with ts_recv <= S_j (`idx = np.searchsorted(gts, S, 'right') - 1`; the record used is typically 0-100 ms before S_j, up to a few hundred ms in a quiet book; the table below prints its time as rec). Levels: bid levels 0..9 = the 10 best occupied bid prices from the best bid down, ask levels 0..9 from the best ask up; size = total resting contracts at that price (all orders aggregated; mbp-10).
+```
+file (book day) | first record ts_recv ET | sub-second phase
+20261020 | 2026-10-19 18:00:00.08748 | 0.087484
+20261021 | 2026-10-20 18:00:00.09959 | 0.099593
+20261022 | 2026-10-21 18:00:00.09991 | 0.099918
+20261023 | 2026-10-22 18:00:00.09920 | 0.099205
+20261026 | 2026-10-25 18:00:00.09890 | 0.098910
+20261027 | 2026-10-26 18:00:00.09331 | 0.093319
+20261028 | 2026-10-27 18:00:00.08566 | 0.085663
+20261029 | 2026-10-28 18:00:00.09920 | 0.099203
+20261102 | 2026-11-01 18:00:00.09993 | 0.099933
+20261103 | 2026-11-02 18:00:00.08027 | 0.080274
+20261104 | 2026-11-03 18:00:00.09921 | 0.099211
+20261105 | 2026-11-04 18:00:00.09457 | 0.094578
+20261106 | 2026-11-05 18:00:00.09145 | 0.091452
+20261109 | 2026-11-08 18:00:00.19474 | 0.194746
+```
+(b) 'SEEN IN >= 1 OF THE 3 PREVIOUS SAMPLES'. In `persist_all` (the code above): a level k of sample j on a side is PERSISTENT when (1) it is flagged at j (size >= max(8, 2.0 x median of the 10 level sizes of that side at j) and size > 0) AND (2) for at least MC = 1 of d = 1, 2, 3 the SAME PRICE is itself FLAGGED (by the same size rule, computed with that previous sample's own median) at ANY level index of the SAME side's 10 levels in sample j-d (`eq = (px[3:,:,None]==px[3-d:ns-d,None,:]) & fl[3-d:ns-d,None,:]`). Merely being present as a level in a previous sample does not count; the opposite side is never consulted. Samples j < 3 are never persistent.
+(c) 'TOUCH'. There is no touch and no last-trade input anywhere: the candidates are simply the 10 levels of each side as given by the book. The best level (index 0) IS eligible: ask walls may sit at the best ask or any ask level above it, bid walls at the best bid or any bid level below it. `k1 = argmax(F, 1)` picks the LOWEST level index that is persistent, i.e. the wall nearest to the market on that side; AWALLL = that ask price, BWALLL = that bid price (price in ticks x 0.25 = points); NaN when no level is persistent. The median uses all 10 sizes of the side including level 0 and including small ones (np.median of 10 values = mean of the 5th and 6th sorted).
+(d) MINUTE LINE. Confirmed: the line is a per-MINUTE array. For each minute start T of the 1-minute grid (the minutes that have a row in nq1m.npz, i.e. minutes with trades) with first + 45 s <= T <= last, j = floor((T - first) / 15 s) = the LATEST sample at or before T (so up to 15 s older than the minute start; it is NOT the latest of the four samples inside the minute), and the minute value is that sample's nearest persistent wall (persistence looks back j-1, j-2, j-3). A 15-second bar reads the line at T0 = the previous bar's t_close in whole seconds: i = the last minute row with start <= T0 (searchsorted(ts, T0, 'right') - 1), accepted only if T0 - ts[i] <= 120 s (else NaN). So a wall seen at a bar close can be up to 60 s + 15 s old (example: bar closing 22:30:15 reads the 22:30 minute line = sample j = 1079 at 22:29:45.09 ET). Live: keep the four latest 15 s samples; at each minute start publish the nearest persistent wall of the latest sample taken at or before that instant; a bar then uses the value published at the last minute start <= the previous bar's close second.
+(e) VECTOR. Date: trading date 2026-10-30 (book file NQ_20261030), the 2 Asia hours 22:00-00:00 ET of 2026-10-29/30. Snapshots j = 1061..1100 (22:25:15 .. 22:35:00 ET), the minute lines of the 2 hours and every base signal of the window follow.
+- file NQ_20261030 = book history of trading date 2026-10-30 (2026-10-29 18:00 ET .. 2026-10-30 17:00 ET): first record ts_recv = 2026-10-29 18:00:00.091675664-04:00 (phase 0.091676 s after the second); last = 2026-10-30 17:00:00.151453695-04:00; samples ns = 5521; sample j instant S_j = first + 15 s * j (NOT epoch-aligned :00/:15/:30/:45: the phase is the first record's sub-second part, 0.091675 s here); book state = the last 100 ms snapshot record with ts_recv <= S_j (np.searchsorted(gts, S, 'right') - 1).
+#### 40 consecutive snapshots, j = 1061 .. 1100: instant S_j (ET), bid levels 0..9 as price/size (level 0 = best bid), ask levels 0..9 (level 0 = best ask), median size per side, flagged (size >= max(8, 2 x median), size > 0) level indices, persistent walls (flag AND same price flagged in >= 1 of samples j-1..j-3 on the same side), nearest persistent wall = the line value at that sample
+```
+j1061 22:25:15.091 (rec 22:25:15.091) BID 28883.25/1 28883.00/4 28882.75/2 28882.50/3 28882.25/2 28882.00/2 28881.75/2 28881.50/2 28881.25/4 28881.00/5 | med 2 | ASK 28884.00/1 28884.25/1 28884.50/2 28884.75/3 28885.00/2 28885.25/3 28885.50/3 28885.75/4 28886.00/3 28886.25/4 | med 3 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1062 22:25:30.091 (rec 22:25:29.998) BID 28886.00/2 28885.75/3 28885.50/3 28885.25/3 28885.00/3 28884.75/2 28884.50/4 28884.25/3 28884.00/3 28883.75/4 | med 3 | ASK 28887.00/1 28887.25/3 28887.50/3 28887.75/2 28888.00/2 28888.25/2 28888.50/4 28888.75/2 28889.00/3 28889.25/4 | med 2.5 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1063 22:25:45.091 (rec 22:25:45.022) BID 28887.25/1 28887.00/2 28886.75/3 28886.50/1 28886.25/5 28886.00/3 28885.75/3 28885.50/3 28885.25/3 28885.00/6 | med 3 | ASK 28888.00/1 28888.25/1 28888.50/3 28888.75/2 28889.00/3 28889.25/3 28889.50/3 28889.75/1 28890.00/2 28890.25/3 | med 2.5 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1064 22:26:00.091 (rec 22:25:59.940) BID 28890.00/2 28889.75/4 28889.50/2 28889.25/3 28889.00/3 28888.75/3 28888.50/3 28888.25/3 28888.00/3 28887.75/3 | med 3 | ASK 28890.75/1 28891.00/2 28891.25/3 28891.50/2 28891.75/2 28892.00/2 28892.25/5 28892.50/3 28892.75/3 28893.00/3 | med 2.5 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1065 22:26:15.091 (rec 22:26:15.083) BID 28887.75/1 28887.50/3 28887.25/3 28887.00/4 28886.75/4 28886.50/3 28886.25/4 28886.00/3 28885.75/3 28885.50/3 | med 3 | ASK 28888.50/1 28888.75/1 28889.00/2 28889.25/2 28889.50/2 28889.75/2 28890.00/3 28890.25/3 28890.50/3 28890.75/3 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1066 22:26:30.091 (rec 22:26:29.999) BID 28894.00/2 28893.75/3 28893.50/2 28893.25/4 28893.00/3 28892.75/3 28892.50/3 28892.25/2 28892.00/2 28891.75/3 | med 3 | ASK 28894.75/1 28895.00/1 28895.25/3 28895.50/3 28895.75/3 28896.00/6 28896.25/1 28896.50/2 28896.75/4 28897.00/5 | med 3 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1067 22:26:45.091 (rec 22:26:44.998) BID 28893.00/1 28892.75/2 28892.50/3 28892.25/3 28892.00/20 28891.75/2 28891.50/2 28891.25/2 28891.00/3 28890.75/3 | med 2.5 | ASK 28893.75/1 28894.00/2 28894.25/4 28894.50/3 28894.75/3 28895.00/1 28895.25/4 28895.50/3 28895.75/3 28896.00/4 | med 3 | flagged bid [4] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1068 22:27:00.091 (rec 22:26:59.894) BID 28897.00/1 28896.75/5 28896.50/3 28896.25/3 28896.00/4 28895.75/2 28895.50/4 28895.25/3 28895.00/3 28894.75/22 | med 3 | ASK 28897.75/1 28898.00/2 28898.25/2 28898.50/1 28898.75/2 28899.00/5 28899.25/5 28899.50/5 28899.75/3 28900.00/2 | med 2 | flagged bid [9] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1069 22:27:15.091 (rec 22:27:14.999) BID 28895.00/5 28894.75/21 28894.50/3 28894.25/4 28894.00/3 28893.75/3 28893.50/3 28893.25/4 28893.00/3 28892.75/2 | med 3 | ASK 28896.25/2 28896.50/7 28896.75/7 28897.00/4 28897.25/6 28897.50/3 28897.75/3 28898.00/1 28898.25/3 28898.50/1 | med 3 | flagged bid [1] ask [] | persistent bid [1] ask [] | BWALLL 28894.75 AWALLL NaN
+j1070 22:27:30.091 (rec 22:27:29.974) BID 28898.50/3 28898.25/3 28898.00/1 28897.75/4 28897.50/1 28897.25/1 28897.00/3 28896.75/3 28896.50/4 28896.25/4 | med 3 | ASK 28899.75/3 28900.00/5 28900.25/4 28900.50/1 28900.75/1 28901.00/4 28901.25/2 28901.50/3 28901.75/3 28902.00/4 | med 3 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1071 22:27:45.091 (rec 22:27:44.982) BID 28899.50/1 28899.25/4 28899.00/5 28898.75/4 28898.50/2 28898.25/4 28898.00/5 28897.75/6 28897.50/4 28897.25/3 | med 4 | ASK 28900.50/4 28900.75/3 28901.00/2 28901.25/2 28901.50/2 28901.75/3 28902.00/4 28902.25/4 28902.50/4 28902.75/4 | med 3.5 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1072 22:28:00.091 (rec 22:28:00.062) BID 28895.00/4 28894.75/24 28894.50/3 28894.25/3 28894.00/5 28893.75/3 28893.50/3 28893.25/4 28893.00/3 28892.75/2 | med 3 | ASK 28896.00/1 28896.25/4 28896.50/3 28896.75/3 28897.00/3 28897.25/2 28897.50/3 28897.75/3 28898.00/4 28898.25/2 | med 3 | flagged bid [1] ask [] | persistent bid [1] ask [] | BWALLL 28894.75 AWALLL NaN
+j1073 22:28:15.091 (rec 22:28:14.996) BID 28893.25/3 28893.00/2 28892.75/4 28892.50/3 28892.25/11 28892.00/3 28891.75/4 28891.50/2 28891.25/2 28891.00/2 | med 3 | ASK 28894.50/2 28894.75/2 28895.00/3 28895.25/1 28895.50/3 28895.75/3 28896.00/2 28896.25/4 28896.50/5 28896.75/6 | med 3 | flagged bid [4] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1074 22:28:30.091 (rec 22:28:30.064) BID 28892.75/3 28892.50/2 28892.25/2 28892.00/2 28891.75/1 28891.50/3 28891.25/2 28891.00/5 28890.75/3 28890.50/4 | med 2.5 | ASK 28893.75/1 28894.00/1 28894.25/2 28894.50/2 28894.75/2 28895.00/3 28895.25/2 28895.50/4 28895.75/5 28896.00/4 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1075 22:28:45.091 (rec 22:28:44.925) BID 28884.75/2 28884.50/3 28884.25/14 28884.00/5 28883.75/3 28883.50/5 28883.25/4 28883.00/3 28882.75/2 28882.50/2 | med 3 | ASK 28886.00/1 28886.25/3 28886.50/2 28886.75/4 28887.00/3 28887.25/2 28887.50/2 28887.75/1 28888.00/3 28888.25/4 | med 2.5 | flagged bid [2] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1076 22:29:00.091 (rec 22:29:00.087) BID 28888.25/2 28888.00/5 28887.75/3 28887.50/1 28887.25/2 28887.00/5 28886.75/6 28886.50/5 28886.25/5 28886.00/4 | med 4.5 | ASK 28889.50/1 28889.75/1 28890.00/2 28890.25/12 28890.50/1 28890.75/4 28891.00/2 28891.25/3 28891.50/12 28891.75/2 | med 2 | flagged bid [] ask [3, 8] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1077 22:29:15.091 (rec 22:29:15.089) BID 28888.00/3 28887.75/4 28887.50/3 28887.25/1 28887.00/2 28886.75/3 28886.50/2 28886.25/5 28886.00/4 28885.75/5 | med 3 | ASK 28889.50/1 28889.75/1 28890.00/3 28890.25/10 28890.50/1 28890.75/2 28891.00/1 28891.25/3 28891.50/11 28891.75/2 | med 2 | flagged bid [] ask [3, 8] | persistent bid [] ask [3, 8] | BWALLL NaN AWALLL 28890.25
+j1078 22:29:30.091 (rec 22:29:30.084) BID 28888.25/3 28888.00/5 28887.75/4 28887.50/1 28887.25/3 28887.00/3 28886.75/4 28886.50/2 28886.25/4 28886.00/3 | med 3 | ASK 28889.75/1 28890.25/11 28890.75/1 28891.00/1 28891.25/3 28891.50/11 28891.75/2 28892.00/2 28892.25/4 28892.50/2 | med 2 | flagged bid [] ask [1, 5] | persistent bid [] ask [1, 5] | BWALLL NaN AWALLL 28890.25
+j1079 22:29:45.091 (rec 22:29:44.887) BID 28887.25/1 28887.00/2 28886.75/3 28886.50/1 28886.25/3 28886.00/3 28885.75/4 28885.50/4 28885.25/4 28885.00/4 | med 3 | ASK 28888.25/2 28888.50/2 28888.75/3 28889.00/2 28889.25/3 28889.50/4 28889.75/3 28890.00/4 28890.25/10 28890.50/2 | med 3 | flagged bid [] ask [8] | persistent bid [] ask [8] | BWALLL NaN AWALLL 28890.25
+j1080 22:30:00.091 (rec 22:29:59.940) BID 28888.50/1 28888.25/2 28888.00/4 28887.75/5 28887.50/4 28887.25/4 28887.00/4 28886.75/4 28886.50/3 28886.25/5 | med 4 | ASK 28889.75/2 28890.00/5 28890.25/4 28890.50/5 28890.75/4 28891.00/11 28891.25/3 28891.50/2 28891.75/2 28892.25/4 | med 4 | flagged bid [] ask [5] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1081 22:30:15.091 (rec 22:30:15.046) BID 28891.50/2 28891.25/5 28891.00/2 28890.75/4 28890.50/3 28890.25/3 28890.00/13 28889.75/2 28889.50/3 28889.25/3 | med 3 | ASK 28892.75/1 28893.00/11 28893.25/2 28893.50/2 28893.75/2 28894.00/4 28894.25/3 28894.50/3 28894.75/2 28895.00/3 | med 2.5 | flagged bid [6] ask [1] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1082 22:30:30.091 (rec 22:30:30.064) BID 28890.00/2 28889.75/1 28889.50/4 28889.25/2 28889.00/2 28888.75/3 28888.50/3 28888.25/3 28888.00/2 28887.75/4 | med 2.5 | ASK 28891.50/1 28891.75/3 28892.00/3 28892.25/3 28892.50/3 28892.75/4 28893.00/8 28893.25/4 28893.50/4 28893.75/3 | med 3 | flagged bid [] ask [6] | persistent bid [] ask [6] | BWALLL NaN AWALLL 28893.00
+j1083 22:30:45.091 (rec 22:30:45.087) BID 28892.00/1 28891.75/2 28891.50/2 28891.25/2 28891.00/2 28890.75/2 28890.50/2 28890.25/2 28890.00/14 28889.75/6 | med 2 | ASK 28893.25/3 28893.50/5 28893.75/2 28894.00/2 28894.25/4 28894.50/2 28895.00/4 28895.25/4 28895.50/5 28895.75/3 | med 3.5 | flagged bid [8] ask [] | persistent bid [8] ask [] | BWALLL 28890.00 AWALLL NaN
+j1084 22:31:00.091 (rec 22:31:00.088) BID 28887.25/3 28887.00/3 28886.75/4 28886.50/1 28886.25/2 28886.00/5 28885.75/3 28885.50/2 28885.25/4 28885.00/3 | med 3 | ASK 28888.75/3 28889.00/2 28889.25/3 28889.50/3 28889.75/1 28890.00/3 28890.25/2 28890.50/1 28890.75/5 28891.00/5 | med 3 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1085 22:31:15.091 (rec 22:31:14.674) BID 28886.00/2 28885.75/1 28885.50/2 28885.25/2 28885.00/3 28884.75/2 28884.50/4 28884.25/1 28884.00/3 28883.75/2 | med 2 | ASK 28887.50/4 28887.75/4 28888.00/2 28888.25/3 28888.50/2 28888.75/2 28889.00/1 28889.25/4 28889.50/5 28889.75/1 | med 2.5 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1086 22:31:30.091 (rec 22:31:30.088) BID 28887.50/2 28887.00/3 28886.75/3 28886.50/1 28886.25/3 28886.00/4 28885.75/3 28885.50/2 28885.25/3 28885.00/2 | med 3 | ASK 28888.25/1 28888.50/4 28888.75/2 28889.00/2 28889.25/1 28889.50/4 28889.75/2 28890.00/3 28890.25/1 28890.50/2 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1087 22:31:45.091 (rec 22:31:44.996) BID 28879.50/1 28879.25/3 28879.00/2 28878.75/3 28878.50/4 28878.25/3 28878.00/4 28877.75/3 28877.50/2 28877.25/4 | med 3 | ASK 28880.00/1 28880.25/2 28880.50/2 28880.75/2 28881.00/3 28881.25/2 28881.50/3 28881.75/2 28882.00/3 28882.25/3 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1088 22:32:00.091 (rec 22:32:00.074) BID 28877.25/1 28877.00/2 28876.75/1 28876.50/2 28876.25/3 28876.00/3 28875.75/2 28875.50/3 28875.25/3 28875.00/3 | med 2.5 | ASK 28878.00/1 28878.25/3 28878.50/3 28878.75/1 28879.00/2 28879.25/3 28879.50/1 28879.75/4 28880.00/2 28880.25/4 | med 2.5 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1089 22:32:15.091 (rec 22:32:15.088) BID 28875.75/1 28875.50/1 28875.25/3 28875.00/3 28874.75/3 28874.50/2 28874.25/3 28874.00/4 28873.75/5 28873.50/4 | med 3 | ASK 28876.50/1 28876.75/1 28877.00/3 28877.25/4 28877.50/2 28877.75/4 28878.00/3 28878.50/3 28878.75/3 28879.00/3 | med 3 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1090 22:32:30.091 (rec 22:32:29.998) BID 28869.75/1 28869.00/3 28868.75/4 28868.50/2 28868.25/4 28868.00/5 28867.75/2 28867.50/4 28867.25/2 28867.00/3 | med 3 | ASK 28870.50/2 28870.75/3 28871.00/1 28871.25/2 28871.50/3 28871.75/3 28872.00/1 28872.25/3 28872.50/3 28872.75/3 | med 3 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1091 22:32:45.091 (rec 22:32:44.996) BID 28865.00/2 28864.75/2 28864.50/4 28864.25/2 28864.00/2 28863.75/5 28863.50/4 28863.25/2 28863.00/5 28862.75/3 | med 2.5 | ASK 28865.75/1 28866.00/3 28866.25/2 28866.50/2 28866.75/4 28867.00/4 28867.25/2 28867.50/2 28867.75/1 28868.00/3 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1092 22:33:00.091 (rec 22:33:00.068) BID 28865.75/1 28865.50/2 28865.25/3 28865.00/3 28864.75/3 28864.50/2 28864.25/3 28864.00/3 28863.75/4 28863.50/4 | med 3 | ASK 28866.50/1 28866.75/4 28867.00/1 28867.25/1 28867.50/2 28867.75/2 28868.00/1 28868.25/3 28868.50/3 28868.75/3 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1093 22:33:15.091 (rec 22:33:15.079) BID 28863.25/2 28863.00/3 28862.75/5 28862.50/2 28862.25/5 28862.00/2 28861.75/4 28861.50/3 28861.25/3 28861.00/3 | med 3 | ASK 28864.00/1 28864.25/2 28864.50/3 28864.75/4 28865.00/3 28865.25/3 28865.50/3 28865.75/3 28866.00/8 28866.25/2 | med 3 | flagged bid [] ask [8] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1094 22:33:30.091 (rec 22:33:29.996) BID 28869.25/1 28869.00/4 28868.75/2 28868.50/1 28868.25/4 28868.00/4 28867.75/4 28867.50/4 28867.25/2 28867.00/3 | med 3.5 | ASK 28870.00/1 28870.25/2 28870.50/2 28870.75/3 28871.00/4 28871.25/5 28871.50/4 28871.75/2 28872.00/3 28872.25/3 | med 3 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1095 22:33:45.091 (rec 22:33:44.996) BID 28881.50/2 28881.25/3 28881.00/2 28880.75/4 28880.50/4 28880.25/5 28880.00/5 28879.75/7 28879.50/4 28879.25/4 | med 4 | ASK 28882.25/1 28882.50/2 28882.75/2 28883.00/3 28883.25/3 28883.50/4 28883.75/3 28884.00/11 28884.25/4 28884.50/4 | med 3 | flagged bid [] ask [7] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1096 22:34:00.091 (rec 22:34:00.050) BID 28878.25/1 28878.00/2 28877.75/3 28877.50/2 28877.25/1 28877.00/3 28876.75/2 28876.50/3 28876.25/2 28876.00/4 | med 2 | ASK 28879.25/2 28879.50/2 28879.75/4 28880.00/2 28880.25/3 28880.50/2 28880.75/2 28881.00/5 28881.25/3 28881.50/2 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1097 22:34:15.091 (rec 22:34:15.076) BID 28883.25/1 28883.00/1 28882.75/3 28882.50/3 28882.25/2 28882.00/4 28881.75/6 28881.50/3 28881.25/2 28881.00/4 | med 3 | ASK 28884.00/1 28884.25/2 28884.50/3 28884.75/2 28885.00/2 28885.25/3 28885.50/2 28885.75/4 28886.00/4 28886.25/3 | med 2.5 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1098 22:34:30.091 (rec 22:34:30.019) BID 28882.00/1 28881.75/3 28881.50/3 28881.00/5 28880.75/9 28880.50/4 28880.25/3 28880.00/3 28879.75/4 28879.50/4 | med 3.5 | ASK 28882.75/1 28883.00/3 28883.25/3 28883.50/3 28883.75/3 28884.00/3 28884.25/3 28884.50/3 28884.75/3 28885.00/2 | med 3 | flagged bid [4] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1099 22:34:45.091 (rec 22:34:44.845) BID 28876.25/1 28876.00/1 28875.75/3 28875.50/3 28875.25/2 28875.00/8 28874.75/2 28874.50/2 28874.25/4 28874.00/5 | med 2.5 | ASK 28877.25/1 28877.50/2 28877.75/3 28878.00/3 28878.25/3 28878.50/4 28878.75/3 28879.00/3 28879.25/4 28879.50/3 | med 3 | flagged bid [5] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+j1100 22:35:00.091 (rec 22:34:59.994) BID 28878.00/1 28877.75/1 28877.50/4 28877.25/1 28877.00/1 28876.75/3 28876.50/2 28876.25/2 28876.00/3 28875.75/2 | med 2 | ASK 28878.75/1 28879.00/3 28879.25/5 28879.50/2 28879.75/2 28880.00/2 28880.25/3 28880.50/1 28880.75/2 28881.00/3 | med 2 | flagged bid [] ask [] | persistent bid [] ask [] | BWALLL NaN AWALLL NaN
+```
+#### Minute lines for 22:00-00:00 ET of 2026-10-29/30: 120 minute rows in the minute grid, 2 with a wall line, recomputed from the snapshots with the fd_walls functions (walls, persist_all; R 2.0, MIN 8, MC 1) and compared with the stored BK_AWALLL / BK_BWALLL: 0 differences
+```
+minute start ET | sample j = floor((T - first)/15 s) | AWALLL (stored) | BWALLL (stored)
+22:30 | 1079 | 28890.25 | NaN
+22:31 | 1083 | NaN | 28890.00
+```
+#### Every base signal of the 22:00-00:00 ET window (tm15 bars; module side = side of the level event before INV; the book trades the flipped side)
+```
+bar close ET | O | H | L | C | prev C | T0 ET (prev close, whole s) | minute used | AWALLL | BWALLL | event | module side | trade side | filters (from SPEC table)
+2026-10-29 22:30:15 | 28888.75 | 28892.00 | 28888.75 | 28892.00 | 28889.00 | 22:30:00 | 22:30 | 28890.25 | NaN | AWALLL LONG (C 28892.00 > 28890.25 >= prev C 28889.00) | +1 | -1 | PASS c28892.00<vw28978.67 | BLOCK c28892.00 ema200 28877.64 | PASS vr0.666 | BLOCK state+1 | BLOCK
+2026-10-29 22:30:31 | 28892.50 | 28896.00 | 28889.75 | 28889.75 | 28892.00 | 22:30:15 | 22:30 | 28890.25 | NaN | AWALLL SHORT (C 28889.75 < 28890.25 <= prev C 28892.00) | -1 | +1 | BLOCK c28889.75>vw28978.58 | PASS c28889.75 ema200 28877.76 | PASS vr0.675 | PASS state+1 | BLOCK
+2026-10-29 22:30:46 | 28891.00 | 28894.00 | 28889.75 | 28891.75 | 28889.75 | 22:30:31 | 22:30 | 28890.25 | NaN | AWALLL LONG (C 28891.75 > 28890.25 >= prev C 28889.75) | +1 | -1 | PASS c28891.75<vw28978.53 | BLOCK c28891.75 ema200 28877.90 | PASS vr0.665 | BLOCK state+1 | BLOCK
+2026-10-29 22:31:00 | 28892.75 | 28893.00 | 28887.25 | 28888.25 | 28891.75 | 22:30:46 | 22:30 | 28890.25 | NaN | AWALLL SHORT (C 28888.25 < 28890.25 <= prev C 28891.75) | -1 | +1 | BLOCK c28888.25>vw28978.43 | PASS c28888.25 ema200 28878.00 | PASS vr0.670 | PASS state+1 | BLOCK
+```
+
+LIVE-FEED RISK (what this data says, no more): the research book is the exchange mbp-10 aggregated by price; NinjaTrader's 10 levels come from the broker feed. Nothing in this data can show whether the broker's level sizes differ (implied/spread orders, aggregation, update throttling); the sensitivity run (snapshot instant +/- 1 s, sizes +/- 10%) is EX-WALL's.
