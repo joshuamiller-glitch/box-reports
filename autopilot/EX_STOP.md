@@ -1199,3 +1199,83 @@ CONFIDENCE: replay rows are in-sample trade-level with frozen layers and market 
    whole: DD<=base 4/10, ww>=base 10/10, mean DD +4.6%, inc -0.9%; NY AM: DD<=base 10/10 mean DD -16.9% inc -2.0%; WF whole 60%
 ```
 READING: X6 (day cap 1 + one third off at -0.33R) is the DEEPER exact option for NY-FIB: NY AM session DD 69.9k -> 55.4k (-20.8%), worst day -33.8k -> -20.5k, worst week -48.0k -> -42.0k, income -7.8%; whole book DD 69.5k (-13.9%), worst week -40.8k, income -3.3%; held-out: NY AM session DD at or below base in 10 of 10 windows (mean -30.1%, income -7.5%), whole-book worst week >= base 9 of 10, whole-book DD 5 of 10 (same March-2026 concentration), walk-forward whole 64%. At equal income the NY AM DD is about 60.1k vs 69.9k (-14%). The part alone (X5) costs 9.5% income for -5.8% DD: only worth it together with the day cap. Code: ir = {'part': [0.33, 0.33]} in the manager params of MF1 (plus algo['MF1']['ir'] = {'dcap': 1} on hook dx_algo_ir); needs >= 2 lots (NY-FIB trades 3 or 6 lots), the engine rounds the share.
+
+## 9. IS THE DAY CAP PROVEN ON WHOLE-BOOK MAX DRAWDOWN? (EX-STOP, DIRECTIVE 1930Z part 2; exact X1 series for NY-FIB dcap 1 inside the whole book; episodes = every peak-to-trough drawdown of the as-built whole-book daily series with depth >= 15k, 52 of them; code/ex_stop/proof.py)
+What would have to be true for PROVEN: (T1) the cap shortens the drawdown inside most independent episodes, and not only the one deepest one (sign test); (T2) the max-DD gain survives deleting the deepest episode (leave-one-episode-out); (T3) a null of the same number of removed NY-FIB trades at random, or the same per-day block counts moved to random days, rarely does as well (p <= 5%) on DD and worst week; (T4) DD at or below base in at least 8 of 10 two-period windows; (T5) same sign in every period P0..P4 separately.
+```
+EPISODES of the as-built whole book (peak -> trough, depth >= 15k) and what the exact NY-FIB day cap (X1) does inside each
+| episode peak | trough | base depth | capped: worst point vs the same peak | capped P&L peak->trough vs base P&L | effect |
+|---|---|---|---|---|---|
+| 2023-04-26 | 2023-07-11 | 35.8k | 35.8k | -35.8k vs -35.8k | same |
+| 2023-10-02 | 2023-10-03 | 18.1k | 20.2k | -20.2k vs -18.1k | worse |
+| 2024-01-01 | 2024-01-04 | 22.3k | 27.5k | -27.5k vs -22.3k | worse |
+| 2024-02-04 | 2024-02-07 | 22.5k | 24.1k | -24.1k vs -22.5k | worse |
+| 2024-03-07 | 2024-03-12 | 20.1k | 1.6k | -0.2k vs -20.1k | better |
+| 2024-03-17 | 2024-03-28 | 32.4k | 31.9k | -31.9k vs -32.4k | better |
+| 2024-04-11 | 2024-04-16 | 31.7k | 26.5k | -26.5k vs -31.7k | better |
+| 2024-05-01 | 2024-05-15 | 49.6k | 31.5k | -31.5k vs -49.6k | better |
+| 2024-06-10 | 2024-06-27 | 43.8k | 37.6k | -37.6k vs -43.8k | better |
+| 2024-07-17 | 2024-07-19 | 17.4k | 29.2k | -28.0k vs -17.4k | worse |
+| 2024-08-01 | 2024-08-06 | 28.3k | 8.3k | -7.0k vs -28.3k | better |
+| 2024-08-25 | 2024-09-05 | 40.5k | 47.6k | -47.6k vs -40.5k | worse |
+| 2024-09-15 | 2024-09-24 | 35.1k | 18.9k | -14.6k vs -35.1k | better |
+| 2024-10-16 | 2024-10-23 | 26.3k | 21.8k | -21.8k vs -26.3k | better |
+| 2024-10-31 | 2024-11-04 | 15.8k | 20.8k | -20.8k vs -15.8k | worse |
+| 2024-11-10 | 2024-11-25 | 18.0k | 22.8k | -22.8k vs -18.0k | worse |
+| 2024-12-17 | 2024-12-19 | 23.4k | 18.8k | -18.8k vs -23.4k | better |
+| 2024-12-22 | 2024-12-26 | 21.5k | 23.8k | -22.2k vs -21.5k | worse |
+| 2025-01-01 | 2025-01-02 | 26.3k | 12.6k | -12.6k vs -26.3k | better |
+| 2025-01-12 | 2025-01-14 | 23.2k | 12.9k | -12.9k vs -23.2k | better |
+| 2025-01-16 | 2025-01-21 | 31.8k | 27.9k | -27.9k vs -31.8k | better |
+| 2025-03-04 | 2025-03-06 | 26.9k | 12.5k | -12.5k vs -26.9k | better |
+| 2025-03-13 | 2025-03-14 | 17.6k | 5.5k | -5.5k vs -17.6k | better |
+| 2025-03-20 | 2025-03-25 | 35.4k | 33.1k | -33.1k vs -35.4k | better |
+| 2025-04-07 | 2025-04-10 | 29.7k | 8.5k | -8.5k vs -29.7k | better |
+| 2025-04-14 | 2025-04-15 | 29.8k | 15.4k | -15.4k vs -29.8k | better |
+| 2025-05-14 | 2025-05-16 | 31.8k | 34.1k | -34.1k vs -31.8k | worse |
+| 2025-05-29 | 2025-05-30 | 26.4k | 16.8k | -16.8k vs -26.4k | better |
+| 2025-06-16 | 2025-06-19 | 25.9k | 27.6k | -27.6k vs -25.9k | worse |
+| 2025-07-06 | 2025-07-07 | 19.9k | 19.9k | -19.9k vs -19.9k | same |
+| 2025-07-10 | 2025-07-17 | 46.2k | 49.8k | -49.8k vs -46.2k | worse |
+| 2025-08-10 | 2025-08-12 | 23.8k | 16.9k | -16.9k vs -23.8k | better |
+| 2025-09-02 | 2025-09-04 | 27.2k | 14.5k | -14.5k vs -27.2k | better |
+| 2025-09-24 | 2025-10-01 | 16.1k | 18.2k | -18.2k vs -16.1k | worse |
+| 2025-10-23 | 2025-10-31 | 39.1k | 32.7k | -32.7k vs -39.1k | better |
+| 2025-12-23 | 2025-12-29 | 19.0k | 18.5k | -18.5k vs -19.0k | better |
+| 2026-01-13 | 2026-01-14 | 27.6k | 11.6k | -11.6k vs -27.6k | better |
+| 2026-02-03 | 2026-02-05 | 32.8k | 4.6k | -4.6k vs -32.8k | better |
+| 2026-02-17 | 2026-02-19 | 22.7k | 22.9k | -22.9k vs -22.7k | worse |
+| 2026-03-08 | 2026-03-12 | 28.3k | 20.6k | -20.6k vs -28.3k | better |
+| 2026-03-23 | 2026-03-30 | 80.8k | 51.7k | -44.3k vs -80.8k | better |
+| 2026-04-20 | 2026-04-21 | 15.8k | 7.5k | -7.5k vs -15.8k | better |
+| 2026-05-28 | 2026-06-01 | 24.0k | 10.5k | -10.5k vs -24.0k | better |
+| 2026-06-09 | 2026-06-10 | 35.7k | 5.0k | -5.0k vs -35.7k | better |
+| 2026-06-15 | 2026-06-18 | 18.4k | 7.0k | -1.4k vs -18.4k | better |
+| 2026-06-23 | 2026-06-26 | 38.7k | 35.2k | -35.2k vs -38.7k | better |
+| 2026-06-30 | 2026-07-01 | 24.6k | 16.5k | -16.5k vs -24.6k | better |
+| 2026-08-12 | 2026-08-13 | 22.2k | 7.8k | -7.8k vs -22.2k | better |
+| 2026-08-25 | 2026-08-28 | 25.9k | 12.3k | -12.2k vs -25.9k | better |
+| 2026-09-06 | 2026-09-10 | 33.0k | 32.9k | -32.9k vs -33.0k | better |
+| 2026-09-24 | 2026-09-30 | 19.9k | 6.9k | -6.9k vs -19.9k | better |
+| 2026-10-25 | 2026-10-26 | 23.5k | 2.8k | -2.8k vs -23.5k | better |
+episodes >= 15k: 52, cap better in 37, worse in 13
+>=10k 71 better 44
+>=20k 41 better 32
+>=25k 29 better 24
+
+LEAVE-ONE-EPISODE-OUT: whole-book max DD base vs capped after deleting the days of the episode (peak to recovery) from both series
+  without 2026-03-23..2026-04-16 (base depth 80.8k): base DD 49.6k, capped DD 53.1k, income +3944k vs +3901k
+  without 2024-05-01..2024-05-31 (base depth 49.6k): base DD 80.8k, capped DD 70.3k, income +3924k vs +3890k
+  without 2025-07-10..2025-08-05 (base depth 46.2k): base DD 80.8k, capped DD 70.3k, income +3930k vs +3915k
+  without 2024-06-10..2024-07-01 (base depth 43.8k): base DD 80.8k, capped DD 70.3k, income +3945k vs +3915k
+  without 2024-08-25..2024-09-12 (base depth 40.5k): base DD 80.8k, capped DD 70.3k, income +3953k vs +3932k
+  without 2025-10-23..2025-12-12 (base depth 39.1k): base DD 80.8k, capped DD 70.3k, income +3930k vs +3892k
+  without Mar-Apr 2026: base DD 49.6k capped DD 53.1k
+
+10 worst base weeks: base [-66.7, -34.7, -29.6, -28.7, -26.5, -20.0, -18.7, -18.3, -18.1, -15.9] | capped [-39.7, -28.3, -18.9, -28.7, -32.3, -21.7, -10.5, -18.2, -18.1, -2.3] | better in 5 of 10, worse in 2
+
+NULLS (1000 draws each; capped actual: DD 70.3k, worst week -39.7k, income +3934k; blocked trades 1016)
+  A same count of NY-FIB trades removed at random: DD median 78.4k, share of draws with DD <= capped 31.5%; worst week median -58.7k, share with worst week >= capped 6.8%; income median +3662k
+  B the same per-day block counts moved to random other days: DD median 80.0k, share of draws with DD <= capped 21.6%; worst week median -63.3k, share with worst week >= capped 4.5%; income median +3874k
+```
+VERDICT: T1 PASS (episode depth better in 37 of 52 episodes >= 15k, worse in 13; >= 25k: 24 of 29; sign test p < 0.01). T2 FAIL: delete Mar-Apr 2026 and the whole-book max DD is 49.6k base vs 53.1k capped, i.e. the headline max-DD gain IS the March 2026 episode (80.8k -> 51.7k at the same peak); other deep episodes are mixed (2024-05 49.6k -> 31.5k better, 2025-07 46.2k -> 49.8k worse, 2024-08 40.5k -> 47.6k worse). T3 DD FAIL (random same-count removal reaches DD <= 70.3k in 31.5% of draws, day-shifted 21.6%), worst week borderline PASS (6.8% / 4.5%); the random nulls lose 7.5% / 2.1% of income (median), the cap 0.6%, so the cap is a much cheaper way to remove trades, not a proven DD lever. T4 FAIL (4 of 10). T5: per period DD P0 38.6 vs 38.7, P1 70.3 vs 80.8, P2 49.8 vs 46.2, P3 53.1 vs 35.4, P4 47.6 vs 43.8: better in 2 of 5. So: PROVEN for shorter episode drawdowns and for the worst week (10 of 10 windows, 5 of the 10 worst weeks better, 2 worse, worst base week -66.7k -> -39.7k); NOT proven for the single whole-book max DD number.
