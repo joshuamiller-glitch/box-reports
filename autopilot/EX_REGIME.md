@@ -81,3 +81,27 @@ Time-ordered EXPANDING-WINDOW walk-forward (3-month blocks 2024-07..2026-10, rul
 ## C. Exact hedge test: requested from EX-FIT (SendMessage): HF_LND07 x4, HF_LNA04 x4, HF_LNE04 x8, HF_NMC04 x4, HF_NMA07 x2 as extra streams through ln_adapter / ny_adapter; result will be read at equal income when the sets exist. Not done yet. Tape result stays: held-out fails.
 ## Round 3 verdict
 Nothing passes the full bar (10-split held-out + window WF >= 58% + equal income). Leads kept as SHADOW lines for the next refit: (1) NY AM + PM half size when Asia closed <= -$7k that day; (2) chop A skip on NY-FIB + Asia MF1/MF3; both need an exact engine run.
+
+# ROUND 4: EXACT ENGINE implementations of the two leads (order 1930Z item 5; exact sets, 37 months, in-sample unless HELD-OUT)
+Method: PRE-FILTERED EVENT FILES (every book is an injected event-file stream; no engine hook). Built by code/ex_regime/build_rules.py and build_combo.py; read by read_rgx.py / read_combo.py. Sets TL3_EXF_RGX_{AS,NY}_CH*, TL3_EXF_RGX_{NY,NP}_CAR*, TL3_EXF_RGX_NY_CH*_CAR*. Whole book = Asia M6_W18b + London c6 TL3_EXF_LAF_c6_F1 + NY AM NYX_fib_J1G + NY PM TL3_DX_NP_SBK2_F2. Layers, keys, sizers run exactly on the changed event files. Signal-time features: chop computed at the event ts (not the later fill); Asia closed P&L from the exact Asia set trades with exit <= event ts; carry halves event lots as ceil(lots/2) (1-lot streams keep 1 lot).
+BASE exact: +4,024k / DD 93.0k / worst week -67.7k / worst day -45.4k (c6 raises DD vs v4-F1's 80.8k). Per period net/DD/WW (k): P0 +895/35.9/-14.4, P1 +708/93.0/-67.7, P2 +551/46.8/-42.3, P3 +818/39.5/-13.7, P4 +551/54.7/-20.7.
+| rule (exact) | income | max DD | worst week | worst day | L26 net/DD | L13 net/DD | window WF |
+|---|---|---|---|---|---|---|---|
+| CHOP (3,0.15) skip NY-FIB + Asia MX02/N0122 | +4,070k (+1.1%) | 59.9k | -44.4k | -33.4k | +949k/34.7k | +325k/29.6k | 55% |
+| CHOP (2,0.15) | -2.3% | 60.3k | -43.8k | -33.6k | | | 48% |
+| CHOP (4,0.15) | -0.6% | 59.9k | -44.4k | -35.4k | | | 46% |
+| CHOP (3,0.20) | +0.2% | 70.4k | -47.5k | -35.0k | | | 52% |
+| CHOP (3,0.25) | -2.9% | 81.3k | -44.1k | -34.7k | | | 46% |
+| CARRY T=5k half NY AM+PM | -3.3% | 85.0k | -52.6k | -33.6k | | | 34% |
+| CARRY T=6k | -1.1% | 76.0k | -50.8k | -33.6k | +927k/36.4k | +316k/34.0k | 31% |
+| CARRY T=7k | -0.2% | 76.0k | -50.8k | -33.6k | +946k/36.4k | +325k/34.0k | 21% |
+| CARRY T=8k | -0.4% | 76.1k | -50.8k | -35.9k | | | 12% |
+| CARRY T=10k | -0.6% | 101.7k (worse) | -76.4k | -45.4k | | | 3% |
+| CHOP(3,.15)+CARRY 6k | -0.8% (+3,992k) | 55.7k | -44.1k | -31.3k | +909k/31.8k | +285k/29.6k | 61% |
+| CHOP(3,.15)+CARRY 7k | -0.1% (+4,022k) | 59.9k | -44.4k | -31.3k | +920k/29.9k | +292k/29.6k | 58% |
+| CHOP(3,.15)+CARRY 8k | +0.8% (+4,058k) | 59.9k | -44.4k | -31.3k | +917k/29.9k | +292k/29.6k | 58% |
+| CHOP(4,.15)+CARRY 7k | -0.7% | 59.9k | -44.4k | -31.3k | | | 51% |
+Smoothness: chop is smooth in vwx 2-4 (DD 59.9-60.3k) and degrades as er30 widens (0.20 -> 70.4k, 0.25 -> 81.3k); carry is flat 6-8k (DD 76.0-76.1k), weaker at 5k, and has a cliff above 8k (10k is worse than base). Combined, 6/7/8k give the same 55.7-59.9k.
+Per period of CHOP(3,.15)+CARRY 7k (net/DD/WW k): P0 +868/29.9/-25.2 (base 35.9 / -14.4: DD better, worst week WORSE), P1 +808/37.9/-26.9 (base 93.0/-67.7), P2 +566/43.3/-38.9 (46.8/-42.3), P3 +772/33.8/-7.9 (39.5/-13.7), P4 +534/59.9/-22.8 (54.7/-20.7: slightly worse). So 3 periods better on DD and WW, P0 worst week and P4 DD/WW slightly worse.
+HELD-OUT (10 splits, pick on 3 periods at income >= 97%, read on 2): chop family 7/10 DD, 7/10 WW (mean DD -0.7%); carry family 9/10 DD, 9/10 WW (mean DD -6.0%, income +3k per window); combo family 7/10, 7/10, mean DD -4.7%; all 14 exact rules 7/10, 7/10, mean DD -10.2%, income -11k per window. Expanding-window WF (3-month blocks, re-picked on prior data): better in 5 of 10 blocks; out-of-sample income +3,431k vs +3,456k (-0.7%), DD 76.0k vs 93.0k, worst week -50.8k vs -67.7k.
+VERDICT: the combined rule CHOP(3,.15)+CARRY 7k is the first set that is equal income (-0.1%), cuts max DD 36% (93.0k to 59.9k), worst week 34%, worst day 31% in the exact engine, passes the 58% window walk-forward (58-61%) and is smooth across neighbours. It does NOT clear held-out cleanly: 7 of 10 splits (not 10 of 10), the carry component alone is 9 of 10, and P0 worst week / P4 DD get slightly worse; the largest gain is still the 2026-03 episode (P1: 93.0k to 37.9k). Recommended as a SHADOW then build candidate; Josh's call on whether 7/10 is enough.
