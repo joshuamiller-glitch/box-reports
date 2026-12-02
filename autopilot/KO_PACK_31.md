@@ -1,5 +1,8 @@
 # KO_PACK_31: V3T2N0321 (time_m_30, levels_fib15_break_63797, filters ema100+B_adx_di, bracket e_t40_s30_T0_cd5) - Asia V3 passer, not a fade (trades with the move) (EX-PACKS, order 2026-12-01 23:xxZ; research only)
 
+**EXACT ENGINE (V3C02 = TL3_HF_V3C02, 1 lot, book MF1, fee in, 42 months, P0 to 10-30, in-sample; EX-GATE Asia_GATE_V3C_exact.csv):** P0..P4 +7,836 / +9,408 / +5,646 / +4,497 / +9,655; Aug-Oct 2023 +2,348, Jan-Mar 2025 +5,008; max DD 6,511; worst week 3,909; 42 months +45,984; 742 trades; long share 0.54; all five periods positive True; exact correlation with the baseline mix 0.17.
+
+
 **Bar anchor of this pack's numbers: (a) stored `time_m_30` (session-first-trade buckets, merged prints at first-record time). Gate P0..P4 +8,062 / +12,858 / +7,028 / +7,135 / +8,772; tape on (a) +8,062 / +12,858 / +7,028 / +7,135 / +8,772; tape on the epoch row tm1800 (b) +8,817 / +10,821 / +8,150 / +5,697 / +8,734. Code (a).**
 
 
