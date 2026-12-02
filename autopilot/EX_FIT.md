@@ -685,3 +685,40 @@ HELD-OUT exact bare (pick the lot vector on 3 of 5 periods, read on 2; mean per 
 HELD-OUT exact lay (pick the lot vector on 3 of 5 periods, read on 2; mean per window vs NY-FIB): ['c44444', 'c33333', 'c33333', 'c44444', 'c44444', 'c44444', 'c44423', 'c44423', 'c22222', 'c44423'] | income +341k | DD -9.9% | ww -2.4k | DD<=FIB 5/10 ww>=FIB 7/10
 
 Reading (exact): (1) The FIB-only run (+1,054k / DD 109.4k / ww -48.7k) is the right base for the add-ons (the as-built 4-book run gives MF1 +1,098k / 112.1k: the other three books interact through the stack cap). (2) Adding the five cells at 2 lots each: +1,596k / DD 97.1k / ww -48.2k (bare), +1,621k / 107.7k (lay); at (3,0,4,0,1): +1,640k / 74.7k / -42.9k (DD -32% vs FIB-only, income +56%); at 3 lots each: +1,955k / 87.2k; at (4,4,4,2,3): +2,032k / 88.0k / -46.7k; at 4 each: +2,097k / 92.4k / -48.0k (bare) or +2,117k / 91.0k (lay). So at equal DD to NY-FIB (about 110k) the cells roughly double the income, and at about 75k DD (-32%) they still add +56%. (3) Worst week hardly moves (-48.7k -> -42.9k .. -48.0k): the NY-FIB worst week is not diversified by these cells. (4) DLC N=3 / STK add almost nothing here (bare vs lay within 1-2% income, DD equal or +3%): NY-FIB already carries the ER sizer, governor and stack cap. (5) HELD-OUT exact (pick the lot vector on 3 of the 5 periods, read on the other 2, 10 splits, mean per window vs the NY-FIB MF1 series): bare: income +\$307k, DD -7.7%, worst week 2.8k worse, DD <= FIB in 5/10; lay: +\$341k, DD -9.9%, worst week 2.4k worse, DD <= FIB in 5/10 (worst week >= FIB 7/10): the DD cut halves out of sample (-32% in-sample at the (3,0,4,0,1) point, -8..-10% held-out) while the income gain holds (+\$300-340k per window). Keys on give-back: grids queued (section 17 keys follow).
+
+### 17.2 Keys per cell, judged on give-back (exact 1 lot, 42m, in-sample; WF = 67 two-week periods better / equal / worse on DD and worst week; PASS = DD, ww, give-back all better and income >= 80%)
+
+NMC01 (exact, 1 lot, target distance 60 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: TR=50/1.0  | loss side: STK=30/0.25.
+profit side TR50_1: PASS; 1 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 36/54/10 = WEAK.
+before (fixed bracket) ALL DD / ww / net 13.2k / -5.6k / +134k, give-back $452k, reach-50%-then-loss 15% ($108k); after 12.8k / -5.0k / +127k, give-back $450k, 17% ($100k). L6M DD/ww/net before 8.7k / -2.7k / +29k after 6.8k / -4.0k / +14k.
+neighbours/next-ranked (DD / ww / net): W_G85_40 12.5k / -4.3k / +46k; W_G85_30 15.7k / -4.4k / +19k; NT_W_G85_40 12.5k / -4.3k / +46k; W_G85_50 16.6k / -4.2k / +61k
+loss side best STK30_25 (STK=30/0.25): DD 12.1k / -5.5k / +112k vs fixed 13.2k / -5.6k / +134k; WF 22/58/19.
+
+NMA04 (exact, 1 lot, target distance 40 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: G=75/30 TR=- (target kept)  | loss side: STK=30/0.25.
+profit side G75_30: NO PASS (best rank); 0 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 58/3/39 = ok.
+before (fixed bracket) ALL DD / ww / net 18.0k / -7.1k / +114k, give-back $765k, reach-50%-then-loss 17% ($188k); after 13.0k / -4.6k / +2k, give-back $284k, 0% ($-0k). L6M DD/ww/net before 5.9k / -2.8k / +34k after 7.5k / -3.0k / -1k.
+neighbours/next-ranked (DD / ww / net): G75_30_TR50 13.0k / -4.6k / +2k; W_G75_30 13.0k / -4.6k / +2k; NT_G75_30_TR50 13.2k / -4.6k / +2k; W_G85_60 10.4k / -5.8k / +48k
+loss side best STK30_25 (STK=30/0.25): DD 18.0k / -7.1k / +116k vs fixed 18.0k / -7.1k / +114k; WF 16/73/10.
+
+NMA06 (exact, 1 lot, target distance 40 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: G=50/30 TR=- (target kept)  | loss side: STK=30/0.25.
+profit side G50_30: NO PASS (best rank); 0 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 48/24/28 = WEAK.
+before (fixed bracket) ALL DD / ww / net 6.4k / -3.5k / +79k, give-back $278k, reach-50%-then-loss 16% ($51k); after 4.6k / -3.3k / +34k, give-back $171k, 0% ($-0k). L6M DD/ww/net before 2.7k / -1.7k / +22k after 3.0k / -2.1k / +7k.
+neighbours/next-ranked (DD / ww / net): W_G85_30 5.0k / -3.3k / +23k; W_G67_30 4.8k / -3.4k / +32k; G75_30 4.9k / -3.3k / +29k; NT_W_G85_30 5.0k / -3.3k / +23k
+loss side best STK30_25 (STK=30/0.25): DD 7.4k / -3.1k / +72k vs fixed 6.4k / -3.5k / +79k; WF 9/87/4.
+
+NMA07 (exact, 1 lot, target distance 40 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: G=75/30 TR=- (target kept)  | loss side: CUTAT=15/-0.50.
+profit side G75_30: NO PASS (best rank); 0 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 55/19/25 = WEAK.
+before (fixed bracket) ALL DD / ww / net 8.1k / -2.2k / +44k, give-back $212k, reach-50%-then-loss 22% ($37k); after 3.5k / -1.6k / +20k, give-back $102k, 0% ($-0k). L6M DD/ww/net before 3.0k / -1.9k / +14k after 2.5k / -1.1k / +3k.
+neighbours/next-ranked (DD / ww / net): G75_30_TR50 3.5k / -1.6k / +20k; W_G75_30 3.5k / -1.6k / +20k; W_G85_30 3.1k / -1.6k / +15k; NT_G75_30_TR50 3.5k / -1.6k / +21k
+loss side best CUT15_50 (CUTAT=15/-0.50): DD 7.8k / -2.1k / +45k vs fixed 8.1k / -2.2k / +44k; WF 0/100/0.
+
+NMC09 (exact, 1 lot, target distance 25 pts, 42m, in-sample; ranked DD, worst wk, give-back, income last): KEY  G/TR: G=67/40 TR=- (target kept)  | loss side: CUTAT=15/-0.50.
+profit side W_G67_40: NO PASS (best rank); 0 of 38 settings PASS the rule. WF (67 two-week periods better/equal/worse on DD, ww): 51/27/22 = WEAK.
+before (fixed bracket) ALL DD / ww / net 12.9k / -3.5k / +58k, give-back $472k, reach-50%-then-loss 21% ($78k); after 8.5k / -2.1k / +18k, give-back $220k, 1% ($0k). L6M DD/ww/net before 3.4k / -2.9k / +13k after 8.4k / -2.1k / -4k.
+neighbours/next-ranked (DD / ww / net): NT_W_G67_40 8.6k / -2.1k / +19k; NT_W_G67_30 9.4k / -2.2k / +6k; G50_30 8.0k / -2.2k / +3k; W_G67_30 9.5k / -2.2k / +4k
+loss side best CUT15_50 (CUTAT=15/-0.50): DD 12.9k / -3.5k / +58k vs fixed 12.9k / -3.5k / +58k; WF 0/100/0.
+
+
+KEY LINES (live key language): NMC01 (pasl_10, 60 / 120): TR=50/1.0 target kept, loss side none (PASS, WEAK WF 36/54/10: DD 13.2k -> 12.8k, ww -5.6k -> -5.0k, give-back \$452k -> \$450k, income -5%: a no-op); NMA04 (tm30 fade, 40 / 60): NO key (G=75/30 cuts DD 28% and ww 35% but income -98%; G=85/60 DD -42% / income -58%); NMA06: NO key (G=50/30 income -57%); NMA07: NO key (G=75/30 income -55%); NMC09 (INV): NO key (G=67/40 income -69%). No loss-side key helps (STK 30/0.25 costs 15-70% of income for 8% DD at best). Plain: on the NY cells the ratchets trade 55-98% of income for the DD; no cell passes except NMC01's near-no-op. RECOMMEND: NO keys (the cells run on their fixed brackets) inside the as-built NY layers.
+
+RECOMMENDATION (NY AM, exact, in-sample unless held-out; base NY-FIB alone +1,054k / DD 109.4k / ww -48.7k): add the cells KEYLESS inside the as-built NY layers (the extra DLC N=3 / STK -6R of 'lay' changes income by +1% and DD by -1..+10% and is not worth it): for LOW DD use NMC01 x3 + NMA06 x4 + NMC09 x1 (+1,640k / DD 74.7k / ww -42.9k: DD -32%, income +56%; held-out DD benefit about -8..-10%); for INCOME use NMC01 x3, NMA04 x3, NMA06 x3, NMA07 x3, NMC09 x3 (+1,955k / 87.2k / -47.1k; capacity 15 extra lots on top of FIB 4 lots: check against the NY AM lot cap); held-out income gain +\$307-341k per window. The NY-FIB worst week (-48.7k) is not diversified by any of these cells (best -42.9k).
