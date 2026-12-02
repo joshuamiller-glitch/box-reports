@@ -6,6 +6,8 @@
 Family note (EX-LON2): these 7 NY AM cells are 6 distinct triggers; NMA06 / NMA07 / NMA09 share the regchan_break family (daily correlation 0.39-0.74); correlations among the 7 are 0.00-0.18 outside that family.
 **Entry timing:** the signal is read on a CLOSED bar (known_ts = bar close / confirming print); the entry is a market order stamped t_close + 1 s (first print at/after it plus slip); never inside the bar.
 
+**CORRECTION (EX-LON2 check against the full-history tape, session_proc/NYAM_TAPE_SIGNALS_20261106_10.csv):** the signal table on this page disagrees with the tape on one cell-day: NMA07 on 2026-11-09 (pack shows TAKEN 09:43:00; tape has none). Cause: this page's time_m_13 rows were rebuilt for 2026-08..11 only, so the slow B states (macd / psar / hma_turn / kama) have a shorter warm-up than the full-history run behind the exact numbers. For these cell-days the TAPE FILE is the reference; the other listed dates agree. EX-LON2 copied the EX-RM time_m_13 bars 2026-08..11 to outputs/data_nyam2/time_m_13/. The B-state columns of the 60-bar vector have the same short-warm-up caveat. Not yet recomputed on full history.
+
 ## Definitions
 Cell: row `time_m_13`, base `LAD_bands_regchan_break_stderr_native_87533_both_WITH`, filter set `B_psar&B_hma_turn+vwap+vr800_1.3`, bracket `e_t40_s30_T0_cd5`. Session: NY AM = sess_id % 10 == 3 (09:30-12:00 ET), part 0 only; flat at 12:00 ET.
 
