@@ -30,6 +30,17 @@ files 1,662, combos 225,327,168 (79 price / B-family rows on stored-scale-correc
 | T2 time rows (EX-RM first-record bars, 30 rows) | 3922 | 2460 | 1462 | 424 | 423 | 1447 | 2811 | 911 | 94 |
 | T3 tick-count / imbalance / cdr rows (run-merged old rule, NON-PORTABLE, lead only) | 1056 | 495 | 561 | 188 | 187 | 124 | 416 | 80 | 1 |
 
+## GATE (gate.py London, session 1, L2 state ON via the ext-file reader, tape 1 lot $4.84, in-sample; leads = NARROW cluster leads of the 5/5-positive passers, T1 + T2; T3 print-count rows NOT gated, lead only)
+PASS = base and every perturbation pass (bar boundary x0.98/1.02 or brick x0.97/1.03 or epoch +-1 s and first-record merge; trigger ladder +-1; bracket target / stop +-1). Working tier FULL-1 = bar + trigger neighbours pass and at most one bracket neighbour fails.
+| family | leads | gated | literal PASS | FULL-1 | tier AB | tier A (bar) | not gated |
+|---|---|---|---|---|---|---|---|
+| price | 453 | 342 | 11 | 23 | 39 | 41 | 111 |
+| time | 232 | 214 | 13 | 28 | 50 | 56 | 18 |
+| volume | 276 | 242 | 1 | 4 | 7 | 9 | 34 |
+| ALL | 961 | 798 | 25 | 55 | 96 | 106 | 163 |
+
+Not gated: lbrk_3_40 (63 leads, no gate builder), K-of-n catalogue-mask variants, rows with no builder. Literal PASS by row: time_m_7 10, rng_28 5, cusum_20 4, cusum_28 2, vsess_120 1, tm15 1, tm10 1, tm420 1. Per-cell results (with correlation to the live London books): autopilot/session_proc/London_GATE_V3.csv. No volume row passes the literal gate except vsess_120 (1); delta and dollar rows: none.
+
 ## STEP 2 tables (both-sided balanced 35-65% long, floors 1 / 2 / 4 / 0.5, NARROW first within each floor, long / short split, worst full quarter, clusters; top-100 cluster leads; WIDE = stop > 2x target)
 ### BOTH-SIDED balanced (35-65% long in P0,P1,P2), floor >= 1 trade/session (corrected scale, tape, per-lot $4.84 fee): cells 22,656, after_identical 20,568, candidates 500, clusters 233
 | # | row | trigger base | filter set | bracket | P0 | P1 | P2 | P3 | P4 | P0 n/sess | P0 DD | R/DD | long% P0/P1/P2 | P0 long / short $ | Q1-25 | worst full qtr | cluster | port. (C12) |
