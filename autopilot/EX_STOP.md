@@ -95,3 +95,1024 @@ side: full stops long 76 short 64; by year: {2023: 10, 2024: 45, 2025: 43, 2026:
 runs (consecutive trades of the book that are full stops): 126 runs, lengths {1: 112, 2: 14}; longest 2; full stops in a run of >=2: 28 of 140 (20%); days with >=2 full stops: 10, >=3: 0 (max 2 on one day); full-stop days 130 of 675 trading days
 trade right after a full stop: mean net +873$ (n 140) vs book mean +371$
 
+
+## 2. THE IDEA GRID (a-k), per book. METHOD: trade-level REPLAY on the exact trade lists with 1-second tape paths (code/ex_stop/: lib.py, replay.py, grid.py, filt.py, feat.py, study.py); identity with every rule OFF = the engine's own result to the cent (income, every trade). Layers are frozen (no second-order effect of a changed trade on a later trade's lot size, stack cap, same-side governor or day halt); market exits fill at the second's close, stop-type exits at their level plus 0.5 pt; the live give-back lock stays as it ran (its arm distance is not re-scaled when a stop is tightened, so the tighter-stop rows are, if anything, flattering). All numbers per BOOK ALONE, 37 months, in-sample unless HELD-OUT; 'equal income' = lots x (base income / row income), linear. HELD-OUT = pick the setting with the lowest DD and income >= 85% of base on 3 of the 5 periods P0-P4, read on the other 2 (10 splits); 'FIXED' = the setting read unchanged on all 10 two-period windows; walk-forward better share = the fixed rule vs base on rolling 2-week periods from 2024-04 (bar 58%).
+ENGINE HOOKS per idea: (a) tighter stop = events stop_pts (rebuild events) - no hook change; (b) cutat / spd = ir_mgr / ls_mgr keys cutat [N min, x R], spd [secs, R] (exact hook exists); (c) stuck [N, x R] (exists; my NFT rule is 'best < y points', replay only); (d) struct = ir_mgr key struct (exists; mine uses different swing definitions, replay only); (e) ATR stop: no hook (replay); (f) scale-out part [f_R, share] in ir_mgr (exists, for >= 2 lots); scale-in: NO hook (readd only after a part) - replay only; (g) tighten / peaklock / trail exist (G, TR, BE keys); steps below the arm distance: replay only; (h) entry filters: events filters (ir_build trend / vol) - features here are replay only; (i) flow / VWAP exits: feeds exist in dx_algo (flow1s, inst1s) but no manager - replay only; (j) dcap / cool / kmax / dlcap = dx_algo_ir entry keys (exists, exact rerun below); (k) stop-and-reverse: no hook (replay); a standing hedge book is EX-REGIME's.
+
+### 2.NYFIB
+#### NYFIB base (replay identity = exact): income +1054k, max DD 109.4k, worst week -48.7k, worst day -31.4k, full-size losers 471
+
+**a. tighter fixed stop (+RE = one re-entry on reclaim of the entry price within 45 min with the same stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| a:S100 | +814k | 101.4k | -53.9k | -25.1k | 18 | 607 | -23% / -7% / -5.3k | 131.2k (+20%) / -69.8k |
+| a:S100+RE | +798k | 104.9k | -51.8k | -26.6k | 43 | 607 | -24% / -4% / -3.2k | 138.5k (+27%) / -68.5k |
+| a:S90 | +635k | 116.9k | -58.0k | -25.0k | 9 | 723 | -40% / +7% / -9.3k | 194.1k (+77%) / -96.3k |
+| a:S90+RE | +686k | 130.5k | -68.4k | -32.8k | 48 | 723 | -35% / +19% / -19.7k | 200.4k (+83%) / -105.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 10 of 10, mean DD change +0.0%, mean income change +0.0%, mean worst-week change +0.0k; picks: ['BASE']. Best in-sample row of the family a:S100: walk-forward better share (fixed rule, 2-week periods, bar 58%) 61%.
+
+**b. early loss cut by time and depth (CUT N min @ x of the stop) and speed (SPD M min @ y of the stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| b:CUT45@0.25 | +1022k | 88.4k | -53.2k | -31.4k | 392 | 280 | -3% / -19% / -4.5k | 91.1k (-17%) / -54.8k |
+| b:CUT60@0.5 | +1092k | 99.8k | -48.7k | -31.4k | 435 | 97 | +4% / -9% / +0.0k | 96.3k (-12%) / -47.0k |
+| b:CUT15@0.67 | +1037k | 97.2k | -48.5k | -31.4k | 419 | 73 | -2% / -11% / +0.1k | 98.9k (-10%) / -49.4k |
+| b:CUT45@0.33 | +997k | 93.7k | -48.7k | -31.4k | 401 | 223 | -5% / -14% / +0.0k | 99.1k (-9%) / -51.5k |
+| b:CUT5@0.67 | +1090k | 102.9k | -44.2k | -31.4k | 437 | 42 | +3% / -6% / +4.5k | 99.5k (-9%) / -42.7k |
+| b:CUT60@0.25 | +1026k | 100.3k | -54.4k | -31.4k | 421 | 218 | -3% / -8% / -5.8k | 103.0k (-6%) / -55.9k |
+| b:CUT60@0.67 | +1071k | 107.6k | -48.7k | -31.4k | 450 | 42 | +2% / -2% / +0.0k | 105.9k (-3%) / -47.9k |
+| b:CUT45@0.67 | +1040k | 105.3k | -48.7k | -31.4k | 441 | 55 | -1% / -4% / +0.0k | 106.7k (-2%) / -49.3k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 1 of 10, mean DD change +17.2%, mean income change -16.0%, mean worst-week change -1.2k; picks: ['b:CUT10@0.25', 'b:CUT3@0.25', 'b:CUT45@0.25']. Best in-sample row of the family b:CUT45@0.25: walk-forward better share (fixed rule, 2-week periods, bar 58%) 54%.
+
+**c. no-follow-through exit (NFT N min + y pts never reached; uw = only if under water)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| c:NFT45+30uw | +1019k | 92.9k | -53.2k | -31.4k | 390 | 429 | -3% / -15% / -4.5k | 96.1k (-12%) / -55.0k |
+| c:NFT45+20uw | +1095k | 103.0k | -53.2k | -31.4k | 414 | 308 | +4% / -6% / -4.5k | 99.1k (-9%) / -51.2k |
+| c:NFT45+20 | +1092k | 103.0k | -53.2k | -31.4k | 413 | 326 | +4% / -6% / -4.5k | 99.5k (-9%) / -51.3k |
+| c:NFT60+20uw | +1095k | 103.7k | -54.4k | -31.4k | 438 | 211 | +4% / -5% / -5.8k | 99.8k (-9%) / -52.4k |
+| c:NFT60+20 | +1090k | 103.7k | -54.4k | -31.4k | 438 | 226 | +3% / -5% / -5.8k | 100.3k (-8%) / -52.6k |
+| c:NFT45+30 | +974k | 95.4k | -53.2k | -31.4k | 389 | 502 | -8% / -13% / -4.5k | 103.2k (-6%) / -57.5k |
+| c:NFT60+30uw | +1012k | 101.0k | -54.4k | -31.4k | 425 | 299 | -4% / -8% / -5.8k | 105.3k (-4%) / -56.7k |
+| c:NFT60+30 | +991k | 100.2k | -54.4k | -31.4k | 425 | 353 | -6% / -8% / -5.8k | 106.6k (-3%) / -57.9k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 2 of 10, mean DD change +11.4%, mean income change -10.5%, mean worst-week change +3.8k; picks: ['c:NFT15+10', 'c:NFT15+20uw', 'c:NFT15+30uw', 'c:NFT45+10']. Best in-sample row of the family c:NFT45+30uw: walk-forward better share (fixed rule, 2-week periods, bar 58%) 60%.
+
+**d. structure stop (SW L = last L-minute swing + 5 pts, floor 30, cap = book stop; x1.25 = 25% beyond; close = 1-min close confirmation)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| d:SW60x1.25 | +906k | 91.5k | -48.8k | -31.4k | 350 | 312 | -14% / -16% / -0.2k | 106.5k (-3%) / -56.8k |
+| d:SW60-close | +924k | 113.3k | -48.8k | -31.4k | 337 | 0 | -12% / +4% / -0.1k | 129.2k (+18%) / -55.6k |
+| d:SW30x1.25 | +819k | 101.8k | -44.9k | -31.4k | 322 | 417 | -22% / -7% / +3.8k | 131.0k (+20%) / -57.8k |
+| d:SW60 | +883k | 109.7k | -45.3k | -31.4k | 318 | 416 | -16% / +0% / +3.4k | 131.0k (+20%) / -54.1k |
+| d:SW30 | +786k | 100.7k | -42.2k | -31.4k | 270 | 556 | -25% / -8% / +6.5k | 135.0k (+23%) / -56.5k |
+| d:SW15-close | +794k | 102.9k | -51.9k | -31.4k | 227 | 0 | -25% / -6% / -3.2k | 136.7k (+25%) / -68.9k |
+| d:SW30-close | +822k | 108.0k | -45.9k | -31.4k | 299 | 0 | -22% / -1% / +2.8k | 138.5k (+27%) / -58.8k |
+| d:SW10-close | +643k | 91.7k | -51.1k | -31.4k | 175 | 0 | -39% / -16% / -2.5k | 150.3k (+37%) / -83.8k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 3 of 10, mean DD change +5.2%, mean income change -18.6%, mean worst-week change +2.7k; picks: ['BASE', 'd:SW15', 'd:SW60', 'd:SW60-close', 'd:SW60x1.25']. Best in-sample row of the family d:SW60x1.25: walk-forward better share (fixed rule, 2-week periods, bar 58%) 63%.
+
+**e. volatility stop (k x 14-bar ATR of 1-min / 5-min bars, floor 20, cap stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| e:ATR1x6 | +1006k | 102.6k | -48.0k | -31.4k | 365 | 251 | -5% / -6% / +0.6k | 107.4k (-2%) / -50.3k |
+| e:ATR5x5 | +1004k | 103.1k | -48.7k | -31.4k | 429 | 100 | -5% / -6% / +0.0k | 108.2k (-1%) / -51.1k |
+| e:ATR5x4 | +1045k | 109.0k | -48.4k | -31.4k | 394 | 173 | -1% / -0% / +0.3k | 109.9k (+0%) / -48.8k |
+| e:ATR1x10 | +1048k | 109.7k | -48.7k | -31.4k | 457 | 32 | -1% / +0% / +0.0k | 110.3k (+1%) / -49.0k |
+| e:ATR1x8 | +989k | 107.4k | -49.6k | -31.4k | 423 | 103 | -6% / -2% / -1.0k | 114.4k (+5%) / -52.9k |
+| e:ATR5x3 | +964k | 141.5k | -61.3k | -31.4k | 322 | 341 | -9% / +29% / -12.7k | 154.7k (+41%) / -67.1k |
+| e:ATR1x4 | +696k | 112.2k | -57.6k | -31.4k | 198 | 672 | -34% / +3% / -8.9k | 170.1k (+55%) / -87.3k |
+| e:ATR5x2 | +671k | 118.2k | -50.2k | -31.4k | 183 | 726 | -36% / +8% / -1.5k | 185.6k (+70%) / -78.8k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change +9.4%, mean income change -6.1%, mean worst-week change -0.9k; picks: ['e:ATR1x10', 'e:ATR1x8', 'e:ATR5x4']. Best in-sample row of the family e:ATR1x6: walk-forward better share (fixed rule, 2-week periods, bar 58%) 48%.
+
+**f. scale-in (SIN f0@+y: fraction f0 at entry, rest when +y pts reached) and scale-out (SOUT g@-L: fraction g sold at -L pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| f:SIN0.34@+20 | +705k | 58.4k | -30.9k | -32.0k | 152 | 0 | -33% / -47% / +17.7k | 87.3k (-20%) / -46.2k |
+| f:SIN0.5@+20 | +790k | 70.8k | -32.6k | -31.2k | 150 | 0 | -25% / -35% / +16.0k | 94.5k (-14%) / -43.5k |
+| f:SOUT0.33@-60 | +890k | 92.9k | -42.8k | -24.9k | 1 | 0 | -16% / -15% / +5.9k | 110.0k (+1%) / -50.7k |
+| f:SIN0.5@+10 | +891k | 94.4k | -35.9k | -30.0k | 297 | 0 | -15% / -14% / +12.8k | 111.7k (+2%) / -42.4k |
+| f:SOUT0.33@-40 | +854k | 91.2k | -37.7k | -28.0k | 0 | 0 | -19% / -17% / +11.0k | 112.6k (+3%) / -46.6k |
+| f:SIN0.34@+10 | +839k | 90.5k | -39.6k | -30.4k | 299 | 0 | -20% / -17% / +9.1k | 113.7k (+4%) / -49.7k |
+| f:SOUT0.5@-40 | +750k | 82.0k | -32.1k | -26.3k | 0 | 0 | -29% / -25% / +16.6k | 115.2k (+5%) / -45.1k |
+| f:SOUT0.5@-60 | +805k | 89.0k | -39.8k | -23.1k | 0 | 0 | -24% / -19% / +8.9k | 116.5k (+6%) / -52.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 10 of 10, mean DD change -16.6%, mean income change -21.3%, mean worst-week change +9.3k; picks: ['BASE', 'f:SIN0.34@+10', 'f:SIN0.5@+10', 'f:SIN0.5@+20', 'f:SOUT0.33@-40', 'f:SOUT0.33@-60', 'f:SOUT0.5@-40']. Best in-sample row of the family f:SIN0.34@+20: walk-forward better share (fixed rule, 2-week periods, bar 58%) 82%.
+
+**g. break-even / stop-tightening steps (BE+y>z: after +y pts the stop moves to entry+z pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| g:BE+40>0 | +1054k | 109.4k | -48.7k | -31.4k | 471 | 0 | +0% / +0% / +0.0k | 109.4k (+0%) / -48.7k |
+| g:BE+40>10 | +1054k | 109.4k | -48.7k | -31.4k | 471 | 0 | +0% / +0% / +0.0k | 109.4k (+0%) / -48.7k |
+| g:BE+50>20 | +1054k | 109.4k | -48.7k | -31.4k | 471 | 0 | +0% / +0% / +0.0k | 109.4k (+0%) / -48.7k |
+| g:BE+60>20 | +1054k | 109.4k | -48.7k | -31.4k | 471 | 0 | +0% / +0% / +0.0k | 109.4k (+0%) / -48.7k |
+| g:BE+60>30 | +1054k | 109.4k | -48.7k | -31.4k | 471 | 0 | +0% / +0% / +0.0k | 109.4k (+0%) / -48.7k |
+| g:BE2 30>-60,50>0 | +925k | 101.2k | -48.5k | -33.0k | 424 | 0 | -12% / -7% / +0.1k | 115.3k (+5%) / -55.3k |
+| g:BE+20>-60 | +779k | 95.9k | -48.5k | -33.0k | 328 | 0 | -26% / -12% / +0.1k | 129.9k (+19%) / -65.7k |
+| g:BE2 20>-60,40>0 | +779k | 95.9k | -48.5k | -33.0k | 328 | 0 | -26% / -12% / +0.1k | 129.9k (+19%) / -65.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 4 of 10, mean DD change +7.4%, mean income change -11.5%, mean worst-week change -2.6k; picks: ['g:BE+40>0', 'g:BE2 30>-60,50>0']. Best in-sample row of the family g:BE+40>0: walk-forward better share (fixed rule, 2-week periods, bar 58%) 0%.
+
+**h. entry filters on the full-stop trades (veto = skip, half = half size), thresholds from the whole sample (in-sample)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| h:pos<=0.2[veto] | +1141k | 89.4k | -50.6k | -32.2k | 437 | 177 | +8% / -18% / -1.9k | 82.5k (-25%) / -46.7k |
+| h:dnfull>=1[veto] | +1030k | 84.6k | -48.5k | -22.0k | 320 | 1016 | -2% / -23% / +0.1k | 86.6k (-21%) / -49.7k |
+| h:lo60<=21.8[veto] | +1187k | 101.6k | -50.6k | -31.4k | 440 | 177 | +13% / -7% / -1.9k | 90.2k (-18%) / -44.9k |
+| h:lo2>=24.18[veto] | +951k | 82.8k | -33.0k | -28.8k | 264 | 1061 | -10% / -24% / +15.7k | 91.8k (-16%) / -36.5k |
+| h:same30>=1[half] | +862k | 75.7k | -43.9k | -28.8k | 469 | 1732 | -18% / -31% / +4.8k | 92.6k (-15%) / -53.6k |
+| h:pos<=0.2[half] | +1098k | 97.2k | -49.6k | -31.4k | 469 | 177 | +4% / -11% / -0.9k | 93.4k (-15%) / -47.6k |
+| h:lo1>=7.88[veto] | +920k | 81.9k | -34.6k | -28.8k | 272 | 1061 | -13% / -25% / +14.1k | 93.9k (-14%) / -39.6k |
+| h:dnfull>=1[half] | +1042k | 93.1k | -48.5k | -22.0k | 469 | 1016 | -1% / -15% / +0.1k | 94.2k (-14%) / -49.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change -7.9%, mean income change -22.1%, mean worst-week change +5.3k; picks: ['dayrng>=70%/veto', 'dntr>=70%/veto', 'lo2>=70%/veto', 'prevnet>=80%/half', 'to_ext>=70%/veto', 'to_ext>=80%/veto']. Best in-sample row of the family h:pos<=0.2[veto]: walk-forward better share (fixed rule, 2-week periods, bar 58%) 33%.
+
+**i. landscape exit (FLW = adverse order-flow flag in n of the last W seconds while open loss >= x; VWAP-m = close m pts beyond the session VWAP against the trade while open loss >= x)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| i:FLWadv_speed_15/30>=15&-20 | +1105k | 101.6k | -48.7k | -31.4k | 459 | 0 | +5% / -7% / +0.0k | 96.9k (-11%) / -46.4k |
+| i:FLWadv_speed_15/30>=15&-40 | +1100k | 101.6k | -48.7k | -31.4k | 459 | 0 | +4% / -7% / +0.0k | 97.4k (-11%) / -46.7k |
+| i:FLWadv_delta_15/30>=15&-20 | +1051k | 102.6k | -48.7k | -31.4k | 466 | 0 | -0% / -6% / +0.0k | 102.8k (-6%) / -48.8k |
+| i:FLWadv_book_15/30>=15&-20 | +1022k | 101.9k | -58.8k | -31.4k | 441 | 0 | -3% / -7% / -10.2k | 105.1k (-4%) / -60.7k |
+| i:FLWadv_delta_15/30>=15&-40 | +1036k | 104.0k | -48.7k | -31.4k | 469 | 0 | -2% / -5% / +0.0k | 105.8k (-3%) / -49.5k |
+| i:FLWadv_book_30/60>=30&-30 | +1068k | 109.4k | -48.5k | -31.4k | 467 | 0 | +1% / +0% / +0.1k | 108.0k (-1%) / -47.9k |
+| i:FLWadv_book_30/60>=30&-60 | +1066k | 109.4k | -48.5k | -31.4k | 467 | 0 | +1% / +0% / +0.1k | 108.1k (-1%) / -48.0k |
+| i:FLWadv_speed_30/60>=30&-30 | +1059k | 109.4k | -48.7k | -31.4k | 470 | 0 | +0% / +0% / +0.0k | 108.9k (-0%) / -48.4k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change +4.6%, mean income change -5.1%, mean worst-week change +2.5k; picks: ['i:FLWadv_book_30/60>=30&-30', 'i:FLWadv_delta_30/60>=30&-30', 'i:FLWadv_wall_15/30>=15&-20', 'i:VWAP-5&-60']. Best in-sample row of the family i:FLWadv_speed_15/30>=15&-20: walk-forward better share (fixed rule, 2-week periods, bar 58%) 13%.
+
+**j. size / pause rules after a full stop; per-day cap on full stops**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| j:PAUSE120 | +1031k | 84.6k | -48.5k | -22.0k | 320 | 1012 | -2% / -23% / +0.1k | 86.5k (-21%) / -49.6k |
+| j:DAYCAP1 | +1030k | 84.6k | -48.5k | -22.0k | 320 | 1016 | -2% / -23% / +0.1k | 86.6k (-21%) / -49.7k |
+| j:DAYLOSS-3R | +1054k | 109.4k | -48.7k | -31.4k | 469 | 1 | -0% / +0% / +0.0k | 109.5k (+0%) / -48.7k |
+| j:DAYLOSS-1.5R | +1072k | 113.1k | -53.7k | -28.3k | 450 | 146 | +2% / +3% / -5.1k | 111.2k (+2%) / -52.8k |
+| j:HALF-next1 | +980k | 104.4k | -50.3k | -29.2k | 469 | 469 | -7% / -5% / -1.6k | 112.3k (+3%) / -54.1k |
+| j:DAYCAP3 | +1019k | 109.4k | -48.7k | -30.7k | 457 | 89 | -3% / +0% / +0.0k | 113.1k (+3%) / -50.3k |
+| j:HALF-next3 | +904k | 98.9k | -45.4k | -22.0k | 469 | 1220 | -14% / -10% / +3.2k | 115.4k (+5%) / -53.0k |
+| j:PAUSE15 | +1027k | 113.3k | -57.5k | -28.8k | 379 | 545 | -3% / +4% / -8.9k | 116.3k (+6%) / -59.0k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 8 of 10, mean DD change -5.9%, mean income change -6.5%, mean worst-week change +1.2k; picks: ['j:HALF-next3', 'j:PAUSE120', 'j:PAUSE15']. Best in-sample row of the family j:PAUSE120: walk-forward better share (fixed rule, 2-week periods, bar 58%) 70%.
+
+**k. stop-and-reverse hedge after a full stop (opposite side at the stop-out, stop s, target t, within M min, fraction x of the lots)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| k:REV s40 t30 60m x0.5 | +1052k | 101.7k | -54.6k | -32.6k | 469 | 469 | -0% / -7% / -5.9k | 101.9k (-7%) / -54.7k |
+| k:REV s30 t30 60m x1 | +1058k | 104.0k | -56.3k | -33.3k | 469 | 469 | +0% / -5% / -7.6k | 103.5k (-5%) / -56.1k |
+| k:REV s40 t30 60m x1 | +1049k | 104.1k | -60.5k | -35.7k | 469 | 469 | -0% / -5% / -11.8k | 104.6k (-4%) / -60.8k |
+| k:REV s30 t30 60m x0.5 | +1056k | 106.7k | -52.5k | -31.7k | 469 | 469 | +0% / -2% / -3.8k | 106.5k (-3%) / -52.4k |
+| k:REV s20 t30 30m x1 | +1026k | 103.7k | -52.1k | -32.9k | 469 | 469 | -3% / -5% / -3.4k | 106.5k (-3%) / -53.5k |
+| k:REV s40 t30 30m x1 | +1030k | 104.4k | -60.5k | -35.7k | 469 | 469 | -2% / -5% / -11.8k | 106.8k (-2%) / -61.9k |
+| k:REV s20 t30 60m x1 | +1025k | 104.6k | -52.1k | -32.9k | 469 | 469 | -3% / -4% / -3.4k | 107.5k (-2%) / -53.6k |
+| k:REV s60 t80 60m x1 | +1185k | 121.4k | -59.7k | -41.8k | 469 | 469 | +12% / +11% / -11.0k | 108.0k (-1%) / -53.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 3 of 10, mean DD change +5.2%, mean income change -1.6%, mean worst-week change -4.0k; picks: ['k:REV s20 t30 30m x1', 'k:REV s30 t80 30m x1', 'k:REV s40 t60 30m x0.5']. Best in-sample row of the family k:REV s40 t30 60m x0.5: walk-forward better share (fixed rule, 2-week periods, bar 58%) 55%.
+
+### 2.NMC01
+#### NMC01 base (replay identity = exact): income +198k, max DD 11.7k, worst week -6.1k, worst day -4.8k, full-size losers 67
+
+**a. tighter fixed stop (+RE = one re-entry on reclaim of the entry price within 45 min with the same stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| a:S90+RE | +157k | 10.4k | -5.7k | -5.9k | 10 | 123 | -21% / -11% / +0.4k | 13.1k (+12%) / -7.2k |
+| a:S100+RE | +165k | 11.1k | -6.5k | -4.0k | 5 | 107 | -17% / -5% / -0.4k | 13.3k (+13%) / -7.8k |
+| a:S100 | +156k | 10.5k | -6.0k | -4.0k | 0 | 107 | -21% / -10% / +0.1k | 13.3k (+14%) / -7.7k |
+| a:S90 | +151k | 10.4k | -5.5k | -3.6k | 0 | 123 | -23% / -11% / +0.6k | 13.7k (+17%) / -7.2k |
+| a:S80+RE | +142k | 10.3k | -4.9k | -6.4k | 12 | 152 | -28% / -12% / +1.2k | 14.4k (+23%) / -6.9k |
+| a:S60+RE | +115k | 11.8k | -4.6k | -7.3k | 31 | 198 | -42% / +1% / +1.5k | 20.3k (+73%) / -7.8k |
+| a:S80 | +119k | 16.3k | -6.9k | -8.1k | 0 | 152 | -40% / +40% / -0.8k | 27.1k (+131%) / -11.4k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 9 of 10, mean DD change -5.4%, mean income change -14.0%, mean worst-week change -0.2k; picks: ['BASE', 'a:S100+RE', 'a:S90', 'a:S90+RE']. Best in-sample row of the family a:S90+RE: walk-forward better share (fixed rule, 2-week periods, bar 58%) 42%.
+
+**b. early loss cut by time and depth (CUT N min @ x of the stop) and speed (SPD M min @ y of the stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| b:CUT30@0.33 | +200k | 10.6k | -5.1k | -4.8k | 44 | 56 | +1% / -10% / +1.0k | 10.5k (-10%) / -5.0k |
+| b:CUT30@0.5 | +198k | 10.6k | -5.1k | -4.8k | 54 | 25 | +0% / -10% / +1.0k | 10.6k (-10%) / -5.1k |
+| b:CUT45@0.5 | +195k | 10.9k | -4.8k | -4.8k | 53 | 27 | -1% / -7% / +1.3k | 11.0k (-6%) / -4.8k |
+| b:CUT60@0.67 | +191k | 10.6k | -6.1k | -4.8k | 64 | 8 | -4% / -9% / +0.0k | 11.0k (-6%) / -6.3k |
+| b:CUT3@0.25 | +188k | 10.5k | -6.7k | -5.3k | 39 | 66 | -5% / -10% / -0.6k | 11.1k (-5%) / -7.1k |
+| b:CUT3@0.33 | +200k | 11.6k | -6.1k | -4.8k | 47 | 39 | +1% / -1% / +0.0k | 11.5k (-2%) / -6.0k |
+| b:CUT20@0.5 | +201k | 11.7k | -6.1k | -4.8k | 48 | 30 | +2% / +0% / +0.0k | 11.5k (-2%) / -6.0k |
+| b:CUT10@0.67 | +201k | 11.7k | -6.1k | -4.8k | 58 | 11 | +1% / +0% / +0.0k | 11.5k (-1%) / -6.0k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 9 of 10, mean DD change -0.4%, mean income change -10.3%, mean worst-week change -0.1k; picks: ['b:CUT15@0.5', 'b:CUT20@0.25', 'b:CUT20@0.33', 'b:CUT3@0.25', 'b:CUT3@0.33', 'b:SPD5@0.33']. Best in-sample row of the family b:CUT30@0.33: walk-forward better share (fixed rule, 2-week periods, bar 58%) 28%.
+
+**c. no-follow-through exit (NFT N min + y pts never reached; uw = only if under water)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| c:NFT15+5uw | +199k | 10.6k | -6.1k | -4.8k | 52 | 46 | +1% / -10% / +0.0k | 10.5k (-10%) / -6.1k |
+| c:NFT15+5 | +196k | 10.6k | -6.1k | -4.8k | 52 | 48 | -1% / -10% / +0.0k | 10.7k (-9%) / -6.1k |
+| c:NFT20+5 | +196k | 10.6k | -6.1k | -4.8k | 54 | 39 | -1% / -10% / +0.0k | 10.7k (-9%) / -6.2k |
+| c:NFT20+5uw | +196k | 10.6k | -6.1k | -4.8k | 54 | 39 | -1% / -10% / +0.0k | 10.7k (-9%) / -6.2k |
+| c:NFT30+5 | +194k | 10.6k | -6.1k | -4.8k | 59 | 28 | -2% / -10% / +0.0k | 10.8k (-8%) / -6.2k |
+| c:NFT30+5uw | +194k | 10.6k | -6.1k | -4.8k | 59 | 28 | -2% / -10% / +0.0k | 10.8k (-8%) / -6.2k |
+| c:NFT45+5 | +194k | 10.6k | -6.1k | -4.8k | 63 | 17 | -2% / -9% / +0.0k | 10.8k (-7%) / -6.2k |
+| c:NFT45+5uw | +194k | 10.6k | -6.1k | -4.8k | 63 | 17 | -2% / -9% / +0.0k | 10.8k (-7%) / -6.2k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 9 of 10, mean DD change -13.6%, mean income change -19.6%, mean worst-week change +0.6k; picks: ['c:NFT10+5', 'c:NFT15+5', 'c:NFT20+20', 'c:NFT20+20uw', 'c:NFT20+30']. Best in-sample row of the family c:NFT15+5uw: walk-forward better share (fixed rule, 2-week periods, bar 58%) 15%.
+
+**d. structure stop (SW L = last L-minute swing + 5 pts, floor 30, cap = book stop; x1.25 = 25% beyond; close = 1-min close confirmation)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| d:SW30-close | +122k | 10.3k | -3.9k | -4.8k | 15 | 0 | -38% / -12% / +2.2k | 16.6k (+42%) / -6.3k |
+| d:SW30x1.25 | +120k | 10.6k | -3.9k | -4.8k | 18 | 165 | -39% / -10% / +2.2k | 17.4k (+48%) / -6.4k |
+| d:SW60-close | +135k | 12.3k | -3.9k | -4.8k | 20 | 0 | -32% / +5% / +2.2k | 18.1k (+54%) / -5.7k |
+| d:SW60x1.25 | +132k | 12.7k | -4.1k | -4.8k | 26 | 138 | -33% / +8% / +2.0k | 19.1k (+63%) / -6.1k |
+| d:SW60 | +114k | 13.4k | -6.2k | -4.6k | 14 | 177 | -42% / +15% / -0.1k | 23.3k (+99%) / -10.8k |
+| d:SW5-close | +110k | 15.1k | -4.3k | -5.5k | 8 | 0 | -44% / +29% / +1.8k | 27.2k (+133%) / -7.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 10 of 10, mean DD change +0.0%, mean income change +0.0%, mean worst-week change +0.0k; picks: ['BASE']. Best in-sample row of the family d:SW30-close: walk-forward better share (fixed rule, 2-week periods, bar 58%) 39%.
+
+**e. volatility stop (k x 14-bar ATR of 1-min / 5-min bars, floor 20, cap stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| e:ATR5x5 | +195k | 10.6k | -5.6k | -4.8k | 50 | 46 | -2% / -9% / +0.5k | 10.8k (-8%) / -5.7k |
+| e:ATR1x8 | +186k | 11.0k | -5.1k | -4.8k | 48 | 53 | -6% / -6% / +1.0k | 11.8k (+0%) / -5.5k |
+| e:ATR1x10 | +194k | 11.7k | -5.6k | -4.8k | 58 | 22 | -2% / +0% / +0.5k | 11.9k (+2%) / -5.7k |
+| e:ATR5x4 | +165k | 10.6k | -5.3k | -4.8k | 36 | 82 | -17% / -9% / +0.8k | 12.7k (+9%) / -6.4k |
+| e:ATR1x6 | +167k | 10.9k | -4.6k | -4.8k | 33 | 94 | -15% / -7% / +1.5k | 12.9k (+10%) / -5.4k |
+| e:ATR5x3 | +138k | 9.5k | -4.8k | -4.8k | 23 | 137 | -30% / -19% / +1.3k | 13.6k (+17%) / -6.8k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 9 of 10, mean DD change -3.8%, mean income change -11.7%, mean worst-week change +0.8k; picks: ['e:ATR1x6', 'e:ATR1x8']. Best in-sample row of the family e:ATR5x5: walk-forward better share (fixed rule, 2-week periods, bar 58%) 21%.
+
+**f. scale-in (SIN f0@+y: fraction f0 at entry, rest when +y pts reached) and scale-out (SOUT g@-L: fraction g sold at -L pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| f:SIN0.5@+40 | +120k | 7.1k | -4.0k | -2.8k | 9 | 0 | -39% / -39% / +2.1k | 11.8k (+0%) / -6.7k |
+| f:SIN0.5@+10 | +180k | 10.8k | -6.4k | -5.0k | 42 | 0 | -9% / -8% / -0.3k | 11.9k (+1%) / -7.0k |
+| f:SOUT0.33@-60 | +165k | 10.0k | -5.3k | -4.0k | 0 | 0 | -17% / -14% / +0.8k | 12.0k (+3%) / -6.3k |
+| f:SIN0.34@+10 | +174k | 10.8k | -6.5k | -5.1k | 43 | 0 | -12% / -8% / -0.4k | 12.2k (+4%) / -7.4k |
+| f:SOUT0.33@-80 | +172k | 10.6k | -5.7k | -4.5k | 0 | 0 | -13% / -9% / +0.4k | 12.2k (+4%) / -6.5k |
+| f:SOUT0.5@-60 | +148k | 9.2k | -4.9k | -4.4k | 0 | 0 | -25% / -22% / +1.2k | 12.3k (+5%) / -6.5k |
+| f:SOUT0.33@-40 | +160k | 10.2k | -4.9k | -3.8k | 0 | 0 | -19% / -13% / +1.2k | 12.6k (+7%) / -6.0k |
+| f:SOUT0.5@-80 | +159k | 10.1k | -5.5k | -5.4k | 0 | 0 | -20% / -14% / +0.6k | 12.6k (+8%) / -6.8k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change -8.6%, mean income change -17.4%, mean worst-week change +0.5k; picks: ['f:SIN0.34@+10', 'f:SIN0.34@+20', 'f:SIN0.5@+10', 'f:SIN0.5@+20', 'f:SOUT0.33@-60', 'f:SOUT0.33@-80']. Best in-sample row of the family f:SIN0.5@+40: walk-forward better share (fixed rule, 2-week periods, bar 58%) 78%.
+
+**g. break-even / stop-tightening steps (BE+y>z: after +y pts the stop moves to entry+z pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| g:BE+60>20 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| g:BE+60>30 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| g:BE2 30>-60,50>0 | +189k | 11.6k | -6.1k | -4.8k | 48 | 0 | -5% / -1% / +0.0k | 12.2k (+4%) / -6.4k |
+| g:BE+50>20 | +195k | 12.2k | -6.1k | -4.8k | 67 | 0 | -1% / +4% / +0.0k | 12.4k (+6%) / -6.2k |
+| g:BE+20>-60 | +155k | 11.3k | -6.4k | -7.6k | 39 | 0 | -22% / -4% / -0.3k | 14.4k (+23%) / -8.1k |
+| g:BE3 20>-60,40>-20,60>10 | +149k | 11.3k | -6.4k | -7.6k | 39 | 0 | -24% / -4% / -0.3k | 14.9k (+27%) / -8.4k |
+| g:BE+20>-30 | +127k | 10.1k | -5.2k | -6.4k | 39 | 0 | -36% / -14% / +0.9k | 15.7k (+34%) / -8.1k |
+| g:BE+30>-30 | +166k | 13.7k | -6.1k | -4.8k | 48 | 0 | -16% / +17% / +0.0k | 16.3k (+39%) / -7.3k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change -0.7%, mean income change -9.7%, mean worst-week change +0.0k; picks: ['g:BE+30>-30', 'g:BE+40>10', 'g:BE+60>20', 'g:BE2 30>-60,50>0']. Best in-sample row of the family g:BE+60>20: walk-forward better share (fixed rule, 2-week periods, bar 58%) 0%.
+
+**h. entry filters on the full-stop trades (veto = skip, half = half size), thresholds from the whole sample (in-sample)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| h:dntr<=0[half] | +122k | 6.0k | -3.3k | -4.0k | 67 | 472 | -38% / -49% / +2.8k | 9.7k (-17%) / -5.4k |
+| h:ret60>=44.75[half] | +159k | 8.1k | -6.1k | -4.8k | 67 | 176 | -20% / -31% / +0.0k | 10.1k (-14%) / -7.6k |
+| h:ret15<=-6.95[veto] | +173k | 9.0k | -5.6k | -4.8k | 55 | 117 | -12% / -24% / +0.5k | 10.2k (-13%) / -6.4k |
+| h:lo10<=16[half] | +193k | 10.0k | -6.1k | -4.8k | 67 | 31 | -2% / -15% / +0.0k | 10.2k (-12%) / -6.3k |
+| h:lo10<=16[veto] | +188k | 9.7k | -6.1k | -4.8k | 65 | 31 | -5% / -17% / +0.0k | 10.2k (-12%) / -6.4k |
+| h:lastfull<=0[half] | +122k | 6.4k | -4.9k | -4.8k | 67 | 515 | -38% / -45% / +1.2k | 10.4k (-11%) / -8.0k |
+| h:dpnl>=0[half] | +110k | 5.9k | -3.0k | -2.4k | 67 | 565 | -44% / -50% / +3.0k | 10.5k (-10%) / -5.5k |
+| h:dnfull<=0[half] | +110k | 5.9k | -3.0k | -2.4k | 67 | 566 | -45% / -50% / +3.0k | 10.5k (-10%) / -5.5k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 10 of 10, mean DD change -20.2%, mean income change -18.5%, mean worst-week change +0.7k; picks: ['ES15<=20%/veto', 'RTY15<=20%/half', 'RTY15<=20%/veto', 'from_opp<=20%/veto', 'hh<=30%/half', 'rng30<=30%/veto', 'vwapd<=20%/half', 'vwapd<=5%/veto']. Best in-sample row of the family h:dntr<=0[half]: walk-forward better share (fixed rule, 2-week periods, bar 58%) 75%.
+
+**i. landscape exit (FLW = adverse order-flow flag in n of the last W seconds while open loss >= x; VWAP-m = close m pts beyond the session VWAP against the trade while open loss >= x)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| i:FLWadv_speed_15/30>=15&-20 | +198k | 11.1k | -6.1k | -4.8k | 65 | 0 | +0% / -5% / +0.0k | 11.1k (-5%) / -6.1k |
+| i:FLWadv_book_15/30>=15&-20 | +181k | 10.6k | -5.0k | -4.8k | 53 | 0 | -8% / -9% / +1.1k | 11.6k (-1%) / -5.5k |
+| i:FLWadv_speed_15/30>=15&-40 | +198k | 11.6k | -6.1k | -4.8k | 65 | 0 | -0% / -1% / +0.0k | 11.6k (-1%) / -6.1k |
+| i:FLWadv_delta_15/30>=15&-40 | +198k | 11.7k | -6.1k | -4.8k | 64 | 0 | +0% / +0% / +0.0k | 11.7k (-0%) / -6.1k |
+| i:FLWadv_speed_30/60>=30&-60 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (-0%) / -6.1k |
+| i:FLWadv_delta_30/60>=30&-30 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| i:FLWadv_delta_30/60>=30&-60 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| i:FLWadv_wall_30/60>=30&-30 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 9 of 10, mean DD change -13.9%, mean income change -13.1%, mean worst-week change +0.9k; picks: ['i:FLWadv_book_15/30>=15&-20', 'i:FLWadv_delta_15/30>=15&-20', 'i:VWAP-5&-20', 'i:VWAP-5&-60']. Best in-sample row of the family i:FLWadv_speed_15/30>=15&-20: walk-forward better share (fixed rule, 2-week periods, bar 58%) 3%.
+
+**j. size / pause rules after a full stop; per-day cap on full stops**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| j:DAYCAP2 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| j:DAYCAP3 | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| j:DAYLOSS-2R | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| j:DAYLOSS-3R | +198k | 11.7k | -6.1k | -4.8k | 67 | 0 | +0% / +0% / +0.0k | 11.7k (+0%) / -6.1k |
+| j:DAYLOSS-1R | +196k | 11.7k | -6.1k | -4.8k | 67 | 3 | -1% / +0% / +0.0k | 11.8k (+1%) / -6.2k |
+| j:DAYLOSS-1.5R | +195k | 11.7k | -6.1k | -4.8k | 67 | 1 | -1% / +0% / +0.0k | 11.9k (+1%) / -6.2k |
+| j:SAMESIDE-skip30m | +192k | 11.7k | -6.1k | -4.8k | 67 | 4 | -3% / +0% / +0.0k | 12.1k (+3%) / -6.3k |
+| j:SAMESIDE-skip60m | +192k | 11.7k | -6.1k | -4.8k | 67 | 4 | -3% / +0% / +0.0k | 12.1k (+3%) / -6.3k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 10 of 10, mean DD change -12.3%, mean income change -13.0%, mean worst-week change +0.9k; picks: ['j:HALF-next1', 'j:HALF-next2']. Best in-sample row of the family j:DAYCAP2: walk-forward better share (fixed rule, 2-week periods, bar 58%) 0%.
+
+**k. stop-and-reverse hedge after a full stop (opposite side at the stop-out, stop s, target t, within M min, fraction x of the lots)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| k:REV s40 t30 60m x1 | +198k | 10.1k | -6.2k | -6.5k | 67 | 67 | -0% / -14% / -0.1k | 10.1k (-14%) / -6.2k |
+| k:REV s40 t40 30m x1 | +201k | 10.4k | -6.2k | -6.5k | 67 | 67 | +1% / -11% / -0.1k | 10.2k (-13%) / -6.2k |
+| k:REV s40 t40 60m x1 | +200k | 10.7k | -6.2k | -6.5k | 67 | 67 | +1% / -9% / -0.1k | 10.6k (-10%) / -6.2k |
+| k:REV s30 t40 30m x1 | +200k | 10.8k | -6.1k | -6.1k | 67 | 67 | +1% / -8% / +0.0k | 10.6k (-9%) / -6.0k |
+| k:REV s40 t20 60m x1 | +199k | 10.7k | -6.2k | -6.5k | 67 | 67 | +0% / -9% / -0.1k | 10.6k (-9%) / -6.2k |
+| k:REV s30 t40 60m x1 | +200k | 10.8k | -6.2k | -6.1k | 67 | 67 | +1% / -8% / -0.1k | 10.7k (-9%) / -6.1k |
+| k:REV s40 t30 60m x0.5 | +198k | 10.8k | -5.8k | -5.6k | 67 | 67 | -0% / -7% / +0.3k | 10.8k (-7%) / -5.8k |
+| k:REV s40 t30 30m x1 | +196k | 10.8k | -6.2k | -6.5k | 67 | 67 | -1% / -8% / -0.1k | 10.9k (-7%) / -6.3k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 3 of 10, mean DD change +0.8%, mean income change -2.7%, mean worst-week change -0.5k; picks: ['k:REV s20 t40 30m x1', 'k:REV s20 t80 30m x0.5', 'k:REV s30 t60 30m x0.5', 'k:REV s30 t80 30m x0.5', 'k:REV s40 t20 30m x1']. Best in-sample row of the family k:REV s40 t30 60m x1: walk-forward better share (fixed rule, 2-week periods, bar 58%) 37%.
+
+### 2.LNC08
+#### LNC08 base (replay identity = exact): income +83k, max DD 13.8k, worst week -4.7k, worst day -7.0k, full-size losers 46
+
+**a. tighter fixed stop (+RE = one re-entry on reclaim of the entry price within 45 min with the same stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| a:S80+RE | +66k | 12.5k | -4.9k | -4.7k | 5 | 95 | -21% / -10% / -0.3k | 15.9k (+15%) / -6.3k |
+| a:S100+RE | +72k | 13.7k | -5.7k | -5.1k | 1 | 67 | -14% / -1% / -1.1k | 16.0k (+16%) / -6.7k |
+| a:S90+RE | +66k | 12.7k | -5.3k | -5.9k | 3 | 81 | -21% / -8% / -0.7k | 16.2k (+17%) / -6.8k |
+| a:S100 | +67k | 13.7k | -5.7k | -5.1k | 1 | 67 | -20% / -1% / -1.1k | 17.1k (+24%) / -7.2k |
+| a:S80 | +67k | 13.9k | -4.9k | -3.2k | 0 | 95 | -19% / +0% / -0.3k | 17.2k (+24%) / -6.1k |
+| a:S90 | +62k | 15.5k | -5.3k | -4.1k | 0 | 81 | -25% / +12% / -0.7k | 20.8k (+50%) / -7.1k |
+| a:S60+RE | +51k | 15.1k | -5.4k | -3.5k | 6 | 153 | -39% / +9% / -0.7k | 25.0k (+80%) / -8.9k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change +29.5%, mean income change -17.0%, mean worst-week change -0.6k; picks: ['BASE', 'a:S100+RE', 'a:S60+RE', 'a:S80', 'a:S80+RE']. Best in-sample row of the family a:S80+RE: walk-forward better share (fixed rule, 2-week periods, bar 58%) 27%.
+
+**b. early loss cut by time and depth (CUT N min @ x of the stop) and speed (SPD M min @ y of the stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| b:CUT45@0.33 | +89k | 13.8k | -4.7k | -7.0k | 31 | 30 | +7% / +0% / +0.0k | 12.9k (-6%) / -4.4k |
+| b:CUT60@0.67 | +85k | 13.8k | -4.7k | -7.0k | 43 | 3 | +2% / +0% / +0.0k | 13.6k (-2%) / -4.6k |
+| b:SPD3@0.33 | +84k | 13.8k | -4.7k | -4.8k | 40 | 10 | +1% / +0% / +0.0k | 13.7k (-1%) / -4.6k |
+| b:CUT45@0.5 | +84k | 13.8k | -4.7k | -7.0k | 40 | 11 | +0% / +0% / +0.0k | 13.8k (-0%) / -4.7k |
+| b:CUT3@0.67 | +83k | 13.8k | -4.7k | -7.0k | 46 | 0 | +0% / +0% / +0.0k | 13.8k (+0%) / -4.7k |
+| b:CUT5@0.33 | +83k | 13.8k | -4.7k | -4.8k | 42 | 6 | -0% / +0% / +0.0k | 13.9k (+0%) / -4.7k |
+| b:CUT30@0.67 | +83k | 13.8k | -4.7k | -7.0k | 43 | 4 | -0% / +0% / +0.0k | 13.9k (+0%) / -4.7k |
+| b:SPD5@0.33 | +83k | 13.8k | -4.7k | -4.8k | 40 | 12 | -0% / +0% / +0.0k | 13.9k (+0%) / -4.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change +7.5%, mean income change -10.8%, mean worst-week change +0.0k; picks: ['b:CUT3@0.25', 'b:CUT3@0.67', 'b:CUT45@0.25', 'b:CUT60@0.25', 'b:SPD3@0.33', 'b:SPD5@0.33']. Best in-sample row of the family b:CUT45@0.33: walk-forward better share (fixed rule, 2-week periods, bar 58%) 21%.
+
+**c. no-follow-through exit (NFT N min + y pts never reached; uw = only if under water)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| c:NFT60+20uw | +63k | 10.5k | -4.1k | -7.0k | 25 | 165 | -24% / -24% / +0.6k | 13.8k (-0%) / -5.3k |
+| c:NFT60+30uw | +59k | 10.5k | -4.1k | -7.0k | 23 | 184 | -29% / -24% / +0.6k | 14.7k (+6%) / -5.7k |
+| c:NFT60+5 | +69k | 12.4k | -4.7k | -7.0k | 39 | 59 | -17% / -10% / +0.0k | 15.1k (+9%) / -5.7k |
+| c:NFT60+5uw | +69k | 13.5k | -4.7k | -7.0k | 39 | 56 | -18% / -3% / +0.0k | 16.3k (+18%) / -5.7k |
+| c:NFT60+20 | +49k | 10.7k | -3.1k | -7.0k | 24 | 225 | -41% / -23% / +1.5k | 18.1k (+31%) / -5.3k |
+| c:NFT60+10uw | +58k | 12.8k | -4.7k | -7.0k | 38 | 102 | -31% / -8% / +0.0k | 18.4k (+33%) / -6.7k |
+| c:NFT45+5 | +63k | 14.4k | -4.7k | -7.0k | 39 | 73 | -24% / +4% / +0.0k | 19.0k (+38%) / -6.2k |
+| c:NFT45+5uw | +62k | 14.5k | -4.7k | -7.0k | 39 | 67 | -26% / +5% / +0.0k | 19.5k (+41%) / -6.3k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change +1.9%, mean income change -14.0%, mean worst-week change +0.1k; picks: ['BASE', 'c:NFT45+5', 'c:NFT60+5', 'c:NFT60+5uw']. Best in-sample row of the family c:NFT60+20uw: walk-forward better share (fixed rule, 2-week periods, bar 58%) 48%.
+
+**d. structure stop (SW L = last L-minute swing + 5 pts, floor 30, cap = book stop; x1.25 = 25% beyond; close = 1-min close confirmation)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| d:SW60x1.25 | +65k | 8.9k | -4.5k | -7.0k | 17 | 154 | -22% / -36% / +0.2k | 11.4k (-18%) / -5.8k |
+| d:SW60-close | +55k | 9.5k | -4.3k | -7.0k | 15 | 0 | -34% / -32% / +0.4k | 14.3k (+3%) / -6.4k |
+| d:SW60 | +48k | 9.5k | -4.2k | -7.0k | 13 | 182 | -43% / -31% / +0.5k | 16.6k (+20%) / -7.3k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 10 of 10, mean DD change +0.0%, mean income change +0.0%, mean worst-week change +0.0k; picks: ['BASE']. Best in-sample row of the family d:SW60x1.25: walk-forward better share (fixed rule, 2-week periods, bar 58%) 43%.
+
+**e. volatility stop (k x 14-bar ATR of 1-min / 5-min bars, floor 20, cap stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| e:ATR5x5 | +78k | 9.2k | -4.4k | -7.0k | 21 | 113 | -7% / -33% / +0.3k | 9.9k (-29%) / -4.7k |
+| e:ATR5x4 | +74k | 10.4k | -5.8k | -7.0k | 15 | 155 | -11% / -25% / -1.1k | 11.7k (-15%) / -6.5k |
+| e:ATR1x10 | +69k | 11.2k | -5.9k | -7.0k | 20 | 138 | -17% / -19% / -1.3k | 13.6k (-2%) / -7.2k |
+| e:ATR5x3 | +66k | 12.7k | -4.4k | -7.0k | 6 | 196 | -21% / -8% / +0.3k | 16.2k (+17%) / -5.5k |
+| e:ATR1x8 | +66k | 13.9k | -5.3k | -7.0k | 8 | 178 | -20% / +0% / -0.6k | 17.5k (+26%) / -6.6k |
+| e:ATR1x6 | +56k | 13.6k | -4.3k | -7.0k | 6 | 220 | -33% / -2% / +0.4k | 20.4k (+48%) / -6.4k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change +20.5%, mean income change -25.4%, mean worst-week change -0.2k; picks: ['BASE', 'e:ATR1x8', 'e:ATR5x3', 'e:ATR5x4', 'e:ATR5x5']. Best in-sample row of the family e:ATR5x5: walk-forward better share (fixed rule, 2-week periods, bar 58%) 36%.
+
+**f. scale-in (SIN f0@+y: fraction f0 at entry, rest when +y pts reached) and scale-out (SOUT g@-L: fraction g sold at -L pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| f:SIN0.34@+20 | +66k | 7.2k | -3.9k | -5.5k | 21 | 0 | -21% / -48% / +0.7k | 9.0k (-35%) / -5.0k |
+| f:SIN0.5@+20 | +70k | 8.4k | -3.7k | -5.8k | 21 | 0 | -16% / -39% / +0.9k | 9.9k (-28%) / -4.4k |
+| f:SIN0.5@+40 | +57k | 7.7k | -3.9k | -5.4k | 12 | 0 | -32% / -45% / +0.7k | 11.3k (-19%) / -5.8k |
+| f:SIN0.5@+30 | +58k | 8.0k | -4.1k | -6.4k | 18 | 0 | -30% / -42% / +0.5k | 11.5k (-17%) / -5.9k |
+| f:SIN0.34@+30 | +50k | 7.4k | -4.5k | -6.3k | 18 | 0 | -40% / -47% / +0.2k | 12.3k (-11%) / -7.4k |
+| f:SOUT0.33@-80 | +78k | 13.3k | -4.2k | -5.7k | 0 | 0 | -6% / -4% / +0.5k | 14.2k (+2%) / -4.4k |
+| f:SOUT0.5@-80 | +75k | 13.0k | -3.9k | -5.0k | 0 | 0 | -10% / -6% / +0.8k | 14.4k (+4%) / -4.3k |
+| f:SIN0.34@+40 | +48k | 8.9k | -4.1k | -4.9k | 12 | 0 | -42% / -36% / +0.6k | 15.4k (+11%) / -7.0k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change -3.3%, mean income change -20.3%, mean worst-week change +0.4k; picks: ['f:SIN0.5@+10', 'f:SIN0.5@+20', 'f:SOUT0.33@-40', 'f:SOUT0.33@-60', 'f:SOUT0.33@-80', 'f:SOUT0.5@-80']. Best in-sample row of the family f:SIN0.34@+20: walk-forward better share (fixed rule, 2-week periods, bar 58%) 49%.
+
+**g. break-even / stop-tightening steps (BE+y>z: after +y pts the stop moves to entry+z pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| g:BE+30>-30 | +69k | 14.1k | -4.1k | -4.0k | 30 | 0 | -17% / +2% / +0.6k | 17.0k (+23%) / -4.9k |
+| g:BE+60>20 | +73k | 15.5k | -5.1k | -7.0k | 44 | 0 | -13% / +12% / -0.5k | 17.7k (+28%) / -5.9k |
+| g:BE+60>30 | +69k | 14.9k | -4.9k | -7.0k | 44 | 0 | -17% / +8% / -0.3k | 18.0k (+30%) / -6.0k |
+| g:BE+40>10 | +62k | 13.9k | -4.6k | -4.8k | 35 | 0 | -25% / +0% / +0.1k | 18.5k (+34%) / -6.2k |
+| g:BE+50>20 | +67k | 15.7k | -4.1k | -4.8k | 40 | 0 | -19% / +14% / +0.6k | 19.5k (+41%) / -5.0k |
+| g:BE+20>-30 | +59k | 14.2k | -4.2k | -4.0k | 27 | 0 | -29% / +3% / +0.4k | 20.1k (+45%) / -6.0k |
+| g:BE+40>0 | +64k | 15.4k | -4.8k | -4.8k | 35 | 0 | -23% / +11% / -0.1k | 20.1k (+45%) / -6.3k |
+| g:BE+20>-60 | +62k | 17.3k | -4.8k | -4.0k | 27 | 0 | -26% / +25% / -0.2k | 23.3k (+68%) / -6.5k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 4 of 10, mean DD change +35.6%, mean income change -28.4%, mean worst-week change -0.2k; picks: ['BASE', 'g:BE+10>-60', 'g:BE+30>-30', 'g:BE+40>10', 'g:BE+50>20', 'g:BE+60>20', 'g:BE2 30>-60,50>0']. Best in-sample row of the family g:BE+30>-30: walk-forward better share (fixed rule, 2-week periods, bar 58%) 30%.
+
+**h. entry filters on the full-stop trades (veto = skip, half = half size), thresholds from the whole sample (in-sample)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| h:to_ext<=20.2[veto] | +81k | 7.6k | -3.8k | -7.0k | 35 | 149 | -3% / -45% / +0.9k | 7.8k (-44%) / -3.9k |
+| h:to_ext<=20.2[half] | +82k | 7.8k | -3.9k | -7.0k | 46 | 149 | -1% / -43% / +0.8k | 7.9k (-43%) / -4.0k |
+| h:dayrng<=43.25[veto] | +95k | 9.0k | -4.7k | -7.0k | 43 | 26 | +13% / -35% / +0.0k | 8.0k (-42%) / -4.1k |
+| h:pos>=0.87[veto] | +79k | 7.6k | -3.6k | -7.0k | 36 | 100 | -6% / -45% / +1.1k | 8.0k (-42%) / -3.8k |
+| h:to_ext<=2.75[veto] | +86k | 9.0k | -3.8k | -7.0k | 40 | 51 | +3% / -35% / +0.9k | 8.7k (-37%) / -3.7k |
+| h:to_ext<=0.5[veto] | +85k | 9.0k | -4.0k | -7.0k | 43 | 26 | +2% / -35% / +0.6k | 8.8k (-36%) / -3.9k |
+| h:atr5<=8.03[veto] | +85k | 9.0k | -4.7k | -7.0k | 42 | 100 | +1% / -35% / +0.0k | 8.9k (-36%) / -4.6k |
+| h:pos>=0.8[veto] | +67k | 7.3k | -3.6k | -6.1k | 32 | 149 | -19% / -47% / +1.1k | 9.0k (-35%) / -4.5k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 9 of 10, mean DD change -22.7%, mean income change -17.6%, mean worst-week change +0.6k; picks: ['RTY15>=70%/half', 'lo30>=70%/veto', 'pos>=80%/veto', 'ret15>=70%/half', 'ret15>=70%/veto', 'ret15>=80%/veto', 'ret5>=80%/veto', 'rng30>=70%/veto', 'to_ext<=20%/veto']. Best in-sample row of the family h:to_ext<=20.2[veto]: walk-forward better share (fixed rule, 2-week periods, bar 58%) 48%.
+
+**i. landscape exit (FLW = adverse order-flow flag in n of the last W seconds while open loss >= x; VWAP-m = close m pts beyond the session VWAP against the trade while open loss >= x)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| i:FLWadv_speed_15/30>=15&-40 | +91k | 12.7k | -4.7k | -7.0k | 36 | 0 | +9% / -8% / +0.0k | 11.6k (-16%) / -4.3k |
+| i:FLWadv_speed_15/30>=15&-20 | +90k | 13.3k | -4.7k | -7.0k | 36 | 0 | +8% / -4% / +0.0k | 12.3k (-11%) / -4.3k |
+| i:VWAP-5&-40 | +62k | 9.9k | -5.2k | -5.6k | 33 | 0 | -26% / -28% / -0.6k | 13.3k (-4%) / -7.1k |
+| i:VWAP-15&-40 | +62k | 9.9k | -5.2k | -5.6k | 33 | 0 | -26% / -28% / -0.6k | 13.3k (-4%) / -7.1k |
+| i:VWAP-30&-40 | +62k | 9.9k | -5.2k | -5.6k | 33 | 0 | -26% / -28% / -0.6k | 13.3k (-4%) / -7.1k |
+| i:FLWadv_delta_15/30>=15&-20 | +85k | 13.8k | -4.7k | -5.0k | 45 | 0 | +2% / +0% / +0.0k | 13.5k (-2%) / -4.6k |
+| i:FLWadv_delta_15/30>=15&-40 | +85k | 13.8k | -4.7k | -5.5k | 45 | 0 | +2% / +0% / +0.0k | 13.6k (-2%) / -4.6k |
+| i:FLWadv_book_15/30>=15&-40 | +88k | 14.6k | -4.7k | -7.0k | 37 | 0 | +5% / +5% / +0.0k | 13.8k (-0%) / -4.4k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 9 of 10, mean DD change +4.8%, mean income change -10.3%, mean worst-week change -0.1k; picks: ['i:FLWadv_delta_15/30>=15&-20', 'i:FLWadv_wall_15/30>=15&-20', 'i:FLWflow_adv_30/60>=30&-60', 'i:VWAP-5&-40']. Best in-sample row of the family i:FLWadv_speed_15/30>=15&-40: walk-forward better share (fixed rule, 2-week periods, bar 58%) 12%.
+
+**j. size / pause rules after a full stop; per-day cap on full stops**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| j:PAUSE60 | +93k | 13.8k | -5.4k | -4.0k | 39 | 15 | +11% / +0% / -0.8k | 12.4k (-10%) / -4.9k |
+| j:PAUSE120 | +92k | 13.8k | -5.4k | -4.0k | 39 | 17 | +10% / +0% / -0.8k | 12.6k (-9%) / -4.9k |
+| j:DAYCAP1 | +92k | 13.8k | -4.7k | -2.4k | 38 | 24 | +10% / +0% / -0.1k | 12.6k (-9%) / -4.3k |
+| j:PAUSE30 | +92k | 13.8k | -4.7k | -4.8k | 41 | 11 | +10% / +0% / +0.0k | 12.6k (-9%) / -4.3k |
+| j:SAMESIDE-skip60m | +89k | 13.8k | -4.7k | -4.8k | 43 | 6 | +6% / +0% / +0.0k | 13.0k (-6%) / -4.4k |
+| j:SAMESIDE-skip120m | +89k | 13.8k | -4.7k | -4.8k | 43 | 6 | +6% / +0% / +0.0k | 13.0k (-6%) / -4.4k |
+| j:DAYCAP3 | +88k | 13.8k | -4.7k | -4.8k | 44 | 2 | +6% / +0% / +0.0k | 13.1k (-5%) / -4.4k |
+| j:PAUSE15 | +88k | 13.8k | -4.7k | -4.8k | 43 | 7 | +5% / +0% / +0.0k | 13.2k (-5%) / -4.4k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 8 of 10, mean DD change +1.4%, mean income change -3.9%, mean worst-week change -0.5k; picks: ['j:DAYCAP1', 'j:DAYCAP2', 'j:DAYLOSS-1R', 'j:HALF-next2', 'j:HALF-next3', 'j:PAUSE120', 'j:PAUSE60']. Best in-sample row of the family j:PAUSE60: walk-forward better share (fixed rule, 2-week periods, bar 58%) 10%.
+
+**k. stop-and-reverse hedge after a full stop (opposite side at the stop-out, stop s, target t, within M min, fraction x of the lots)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| k:REV s30 t60 60m x1 | +90k | 13.5k | -4.1k | -6.4k | 46 | 46 | +8% / -2% / +0.6k | 12.5k (-10%) / -3.8k |
+| k:REV s30 t60 30m x1 | +89k | 13.4k | -4.5k | -6.4k | 46 | 46 | +7% / -3% / +0.2k | 12.6k (-9%) / -4.2k |
+| k:REV s60 t60 30m x1 | +88k | 13.4k | -5.6k | -8.2k | 46 | 46 | +6% / -3% / -1.0k | 12.7k (-9%) / -5.3k |
+| k:REV s60 t80 60m x1 | +92k | 14.0k | -7.6k | -10.2k | 46 | 46 | +10% / +1% / -3.0k | 12.7k (-8%) / -6.9k |
+| k:REV s30 t80 60m x1 | +89k | 13.5k | -4.6k | -7.8k | 46 | 46 | +6% / -2% / +0.0k | 12.7k (-8%) / -4.4k |
+| k:REV s40 t60 30m x1 | +88k | 13.4k | -4.7k | -7.0k | 46 | 46 | +5% / -3% / -0.0k | 12.8k (-8%) / -4.5k |
+| k:REV s30 t40 30m x1 | +86k | 13.3k | -4.5k | -7.2k | 46 | 46 | +3% / -4% / +0.2k | 12.9k (-7%) / -4.4k |
+| k:REV s60 t60 60m x1 | +91k | 14.0k | -5.6k | -8.2k | 46 | 46 | +9% / +1% / -1.0k | 12.9k (-7%) / -5.2k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change +2.8%, mean income change -1.3%, mean worst-week change -0.0k; picks: ['k:REV s20 t20 30m x0.5', 'k:REV s20 t60 30m x1', 'k:REV s20 t60 60m x1', 'k:REV s20 t80 60m x1']. Best in-sample row of the family k:REV s30 t60 60m x1: walk-forward better share (fixed rule, 2-week periods, bar 58%) 19%.
+
+### 2.LNB04
+#### LNB04 base (replay identity = exact): income +65k, max DD 12.2k, worst week -5.7k, worst day -4.8k, full-size losers 33
+
+**a. tighter fixed stop (+RE = one re-entry on reclaim of the entry price within 45 min with the same stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| a:S100+RE | +58k | 13.0k | -4.5k | -4.0k | 0 | 56 | -11% / +6% / +1.1k | 14.5k (+19%) / -5.1k |
+| a:S90+RE | +59k | 13.2k | -5.8k | -3.6k | 1 | 68 | -10% / +8% / -0.2k | 14.7k (+20%) / -6.5k |
+| a:S100 | +57k | 13.0k | -4.5k | -4.0k | 0 | 56 | -13% / +6% / +1.1k | 14.8k (+21%) / -5.2k |
+| a:S90 | +58k | 13.2k | -4.3k | -3.6k | 0 | 68 | -12% / +8% / +1.3k | 14.9k (+22%) / -4.9k |
+| a:S80+RE | +46k | 12.2k | -6.0k | -3.2k | 2 | 92 | -29% / +0% / -0.3k | 17.3k (+42%) / -8.4k |
+| a:S80 | +46k | 12.2k | -6.0k | -3.2k | 0 | 92 | -30% / +0% / -0.3k | 17.5k (+43%) / -8.5k |
+| a:S60 | +41k | 12.7k | -5.1k | -2.4k | 0 | 144 | -37% / +4% / +0.6k | 20.2k (+65%) / -8.1k |
+| a:S60+RE | +40k | 12.7k | -5.1k | -2.4k | 6 | 144 | -39% / +4% / +0.6k | 20.9k (+71%) / -8.4k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change +5.6%, mean income change -19.6%, mean worst-week change -0.4k; picks: ['BASE', 'a:S100', 'a:S100+RE', 'a:S90', 'a:S90+RE']. Best in-sample row of the family a:S100+RE: walk-forward better share (fixed rule, 2-week periods, bar 58%) 34%.
+
+**b. early loss cut by time and depth (CUT N min @ x of the stop) and speed (SPD M min @ y of the stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| b:CUT3@0.33 | +67k | 12.2k | -5.7k | -4.8k | 32 | 2 | +3% / +0% / +0.0k | 11.8k (-3%) / -5.5k |
+| b:SPD5@0.5 | +67k | 12.2k | -5.7k | -4.8k | 32 | 2 | +2% / +0% / +0.0k | 11.9k (-2%) / -5.5k |
+| b:CUT5@0.5 | +66k | 12.2k | -5.7k | -4.8k | 32 | 2 | +2% / +0% / +0.0k | 12.0k (-2%) / -5.6k |
+| b:SPD5@0.67 | +66k | 12.2k | -5.7k | -4.8k | 32 | 1 | +1% / +0% / +0.0k | 12.0k (-1%) / -5.6k |
+| b:SPD10@0.67 | +66k | 12.2k | -5.7k | -4.8k | 32 | 2 | +1% / +0% / +0.0k | 12.1k (-1%) / -5.6k |
+| b:CUT5@0.67 | +66k | 12.2k | -5.7k | -4.8k | 32 | 1 | +1% / +0% / +0.0k | 12.1k (-1%) / -5.6k |
+| b:SPD10@0.5 | +66k | 12.2k | -5.7k | -4.8k | 32 | 3 | +1% / +0% / +0.0k | 12.1k (-1%) / -5.6k |
+| b:CUT60@0.67 | +66k | 12.2k | -5.7k | -4.8k | 32 | 1 | +1% / +0% / +0.0k | 12.1k (-1%) / -5.6k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 8 of 10, mean DD change -1.7%, mean income change -12.5%, mean worst-week change +0.5k; picks: ['b:CUT20@0.25', 'b:CUT3@0.25', 'b:CUT60@0.25', 'b:CUT60@0.33', 'b:SPD3@0.33']. Best in-sample row of the family b:CUT3@0.33: walk-forward better share (fixed rule, 2-week periods, bar 58%) 3%.
+
+**c. no-follow-through exit (NFT N min + y pts never reached; uw = only if under water)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| c:NFT45+5uw | +57k | 10.5k | -6.1k | -4.8k | 24 | 99 | -12% / -14% / -0.4k | 11.9k (-2%) / -6.9k |
+| c:NFT45+5 | +57k | 10.5k | -6.1k | -4.8k | 24 | 105 | -12% / -14% / -0.4k | 11.9k (-2%) / -6.9k |
+| c:NFT60+5 | +63k | 11.6k | -4.7k | -4.8k | 26 | 80 | -4% / -5% / +1.0k | 12.0k (-2%) / -4.9k |
+| c:NFT60+5uw | +64k | 11.9k | -4.7k | -4.8k | 26 | 77 | -2% / -2% / +1.0k | 12.1k (-0%) / -4.8k |
+| c:NFT30+5uw | +60k | 11.4k | -6.3k | -4.8k | 21 | 128 | -8% / -7% / -0.7k | 12.3k (+1%) / -6.8k |
+| c:NFT30+5 | +59k | 11.4k | -6.3k | -4.8k | 21 | 136 | -9% / -7% / -0.7k | 12.6k (+3%) / -7.0k |
+| c:NFT60+20 | +55k | 11.1k | -6.6k | -4.8k | 13 | 271 | -16% / -9% / -0.9k | 13.2k (+8%) / -7.9k |
+| c:NFT20+5 | +54k | 11.1k | -6.2k | -4.8k | 19 | 176 | -17% / -9% / -0.6k | 13.5k (+11%) / -7.6k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change +1.1%, mean income change -31.2%, mean worst-week change +0.6k; picks: ['c:NFT10+5', 'c:NFT45+5', 'c:NFT60+30', 'c:NFT60+30uw', 'c:NFT60+5']. Best in-sample row of the family c:NFT45+5uw: walk-forward better share (fixed rule, 2-week periods, bar 58%) 30%.
+
+**d. structure stop (SW L = last L-minute swing + 5 pts, floor 30, cap = book stop; x1.25 = 25% beyond; close = 1-min close confirmation)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| d:SW60x1.25 | +51k | 13.9k | -4.9k | -2.6k | 1 | 212 | -21% / +14% / +0.8k | 17.6k (+45%) / -6.2k |
+| d:SW60 | +41k | 14.3k | -4.1k | -3.1k | 0 | 240 | -38% / +17% / +1.6k | 23.0k (+88%) / -6.6k |
+| d:SW10-close | +42k | 15.2k | -4.8k | -2.8k | 0 | 0 | -35% / +25% / +0.9k | 23.4k (+92%) / -7.4k |
+| d:SW10x1.25 | +38k | 13.9k | -5.1k | -2.7k | 0 | 271 | -41% / +14% / +0.6k | 23.5k (+93%) / -8.6k |
+| d:SW15x1.25 | +38k | 14.0k | -5.7k | -3.1k | 0 | 262 | -42% / +15% / -0.1k | 24.3k (+99%) / -10.0k |
+| d:SW15-close | +40k | 15.3k | -5.1k | -3.2k | 0 | 0 | -39% / +26% / +0.6k | 25.0k (+105%) / -8.3k |
+| d:SW60-close | +39k | 15.9k | -4.2k | -3.2k | 0 | 0 | -40% / +30% / +1.4k | 26.4k (+116%) / -7.0k |
+| d:SW5-close | +36k | 15.1k | -4.7k | -2.2k | 0 | 0 | -45% / +24% / +1.0k | 27.5k (+125%) / -8.5k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change +9.1%, mean income change -28.0%, mean worst-week change -0.1k; picks: ['BASE', 'd:SW10-close', 'd:SW60', 'd:SW60x1.25']. Best in-sample row of the family d:SW60x1.25: walk-forward better share (fixed rule, 2-week periods, bar 58%) 58%.
+
+**e. volatility stop (k x 14-bar ATR of 1-min / 5-min bars, floor 20, cap stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| e:ATR1x10 | +50k | 11.6k | -5.5k | -3.2k | 3 | 189 | -23% / -4% / +0.1k | 15.1k (+24%) / -7.2k |
+| e:ATR5x3 | +49k | 12.5k | -4.0k | -2.1k | 1 | 275 | -25% / +3% / +1.7k | 16.8k (+38%) / -5.3k |
+| e:ATR5x5 | +44k | 12.6k | -6.8k | -3.5k | 5 | 173 | -32% / +4% / -1.1k | 18.6k (+52%) / -9.9k |
+| e:ATR5x4 | +40k | 11.9k | -5.6k | -2.8k | 2 | 223 | -39% / -2% / +0.1k | 19.7k (+61%) / -9.2k |
+| e:ATR1x6 | +45k | 13.6k | -5.6k | -1.9k | 1 | 287 | -32% / +12% / +0.1k | 19.9k (+63%) / -8.1k |
+| e:ATR1x8 | +42k | 13.5k | -5.4k | -2.6k | 1 | 243 | -35% / +11% / +0.3k | 20.9k (+71%) / -8.3k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change +18.1%, mean income change -36.3%, mean worst-week change +0.3k; picks: ['BASE', 'e:ATR1x10', 'e:ATR1x6', 'e:ATR5x3', 'e:ATR5x5']. Best in-sample row of the family e:ATR1x10: walk-forward better share (fixed rule, 2-week periods, bar 58%) 54%.
+
+**f. scale-in (SIN f0@+y: fraction f0 at entry, rest when +y pts reached) and scale-out (SOUT g@-L: fraction g sold at -L pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| f:SIN0.5@+10 | +56k | 9.3k | -4.8k | -5.0k | 20 | 0 | -14% / -24% / +0.9k | 10.8k (-11%) / -5.5k |
+| f:SIN0.34@+30 | +43k | 7.2k | -3.9k | -2.8k | 5 | 0 | -34% / -41% / +1.7k | 10.9k (-11%) / -5.9k |
+| f:SIN0.5@+30 | +49k | 8.4k | -3.7k | -2.7k | 4 | 0 | -25% / -31% / +1.9k | 11.3k (-7%) / -5.0k |
+| f:SIN0.34@+20 | +50k | 8.7k | -3.4k | -3.4k | 10 | 0 | -24% / -28% / +2.3k | 11.5k (-6%) / -4.5k |
+| f:SIN0.5@+20 | +53k | 9.6k | -3.5k | -3.8k | 10 | 0 | -18% / -22% / +2.2k | 11.7k (-4%) / -4.2k |
+| f:SIN0.34@+10 | +53k | 10.2k | -4.9k | -5.0k | 20 | 0 | -18% / -17% / +0.8k | 12.4k (+2%) / -6.0k |
+| f:SIN0.5@+40 | +44k | 8.8k | -2.7k | -2.7k | 2 | 0 | -33% / -28% / +3.0k | 13.2k (+8%) / -4.0k |
+| f:SOUT0.33@-80 | +59k | 12.2k | -5.1k | -4.3k | 0 | 0 | -10% / +0% / +0.6k | 13.5k (+11%) / -5.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change -4.9%, mean income change -30.9%, mean worst-week change +0.1k; picks: ['BASE', 'f:SIN0.34@+30', 'f:SIN0.5@+10', 'f:SIN0.5@+30', 'f:SOUT0.33@-60', 'f:SOUT0.5@-40']. Best in-sample row of the family f:SIN0.5@+10: walk-forward better share (fixed rule, 2-week periods, bar 58%) 36%.
+
+**g. break-even / stop-tightening steps (BE+y>z: after +y pts the stop moves to entry+z pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| g:BE+50>20 | +54k | 9.6k | -5.7k | -4.8k | 33 | 0 | -17% / -21% / +0.0k | 11.6k (-5%) / -6.8k |
+| g:BE+60>20 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| g:BE+60>30 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| g:BE+40>0 | +54k | 10.9k | -5.7k | -4.8k | 32 | 0 | -17% / -11% / +0.0k | 13.2k (+8%) / -6.9k |
+| g:BE2 30>-60,50>0 | +54k | 10.9k | -5.7k | -4.8k | 31 | 0 | -18% / -10% / +0.0k | 13.3k (+9%) / -6.9k |
+| g:BE+30>-30 | +52k | 11.8k | -5.7k | -4.8k | 31 | 0 | -21% / -3% / +0.0k | 14.9k (+22%) / -7.2k |
+| g:BE+40>10 | +44k | 10.9k | -5.7k | -4.8k | 32 | 0 | -32% / -11% / +0.0k | 15.9k (+31%) / -8.3k |
+| g:BE+20>-60 | +48k | 12.6k | -5.7k | -4.8k | 25 | 0 | -26% / +4% / +0.0k | 17.0k (+39%) / -7.6k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change +6.7%, mean income change -25.0%, mean worst-week change -0.1k; picks: ['g:BE+10>-60', 'g:BE+20>-30', 'g:BE+30>-30', 'g:BE+50>20', 'g:BE+60>20']. Best in-sample row of the family g:BE+50>20: walk-forward better share (fixed rule, 2-week periods, bar 58%) 13%.
+
+**h. entry filters on the full-stop trades (veto = skip, half = half size), thresholds from the whole sample (in-sample)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| h:dayrng<=59.55[veto] | +81k | 9.1k | -5.7k | -4.8k | 28 | 120 | +24% / -25% / +0.0k | 7.3k (-40%) / -4.6k |
+| h:dayrng<=76.28[veto] | +74k | 9.1k | -4.7k | -4.8k | 26 | 180 | +13% / -25% / +1.0k | 8.0k (-34%) / -4.1k |
+| h:dayrng<=59.55[half] | +73k | 9.1k | -5.7k | -4.8k | 33 | 120 | +12% / -25% / +0.0k | 8.1k (-33%) / -5.1k |
+| h:atr5<=6.89[veto] | +73k | 9.1k | -5.7k | -4.8k | 28 | 120 | +11% / -25% / +0.0k | 8.2k (-33%) / -5.1k |
+| h:to_ext<=0.5[veto] | +71k | 9.1k | -5.7k | -4.8k | 32 | 68 | +10% / -25% / +0.0k | 8.3k (-32%) / -5.2k |
+| h:from_opp<=33.75[veto] | +71k | 9.1k | -5.7k | -4.8k | 27 | 122 | +9% / -25% / +0.0k | 8.3k (-32%) / -5.2k |
+| h:from_opp<=25.42[veto] | +71k | 9.1k | -5.7k | -4.8k | 30 | 60 | +8% / -25% / +0.0k | 8.4k (-31%) / -5.2k |
+| h:to_ext<=0.25[veto] | +73k | 9.4k | -5.7k | -4.8k | 32 | 41 | +12% / -23% / +0.0k | 8.4k (-31%) / -5.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change -1.7%, mean income change -16.7%, mean worst-week change +0.7k; picks: ['dntr>=90%/veto', 'dow>=70%/half', 'pos>=70%/half', 'prevnet<=20%/veto', 'prevnet<=30%/half', 'ret60<=20%/veto', 'ret60<=30%/veto']. Best in-sample row of the family h:dayrng<=59.55[veto]: walk-forward better share (fixed rule, 2-week periods, bar 58%) 25%.
+
+**i. landscape exit (FLW = adverse order-flow flag in n of the last W seconds while open loss >= x; VWAP-m = close m pts beyond the session VWAP against the trade while open loss >= x)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| i:FLWadv_absorb_30/60>=30&-60 | +64k | 11.9k | -4.9k | -4.0k | 14 | 0 | -2% / -3% / +0.8k | 12.1k (-1%) / -5.0k |
+| i:FLWadv_speed_30/60>=30&-30 | +65k | 12.2k | -5.7k | -4.8k | 32 | 0 | +0% / +0% / +0.0k | 12.2k (-0%) / -5.7k |
+| i:FLWadv_speed_30/60>=30&-60 | +65k | 12.2k | -5.7k | -4.8k | 32 | 0 | +0% / +0% / +0.0k | 12.2k (-0%) / -5.7k |
+| i:FLWadv_delta_15/30>=15&-40 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| i:FLWadv_delta_30/60>=30&-30 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| i:FLWadv_delta_30/60>=30&-60 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| i:FLWadv_wall_30/60>=30&-30 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| i:FLWadv_wall_30/60>=30&-60 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change +4.2%, mean income change -30.7%, mean worst-week change +0.5k; picks: ['i:FLWadv_absorb_30/60>=30&-30', 'i:FLWadv_absorb_30/60>=30&-60', 'i:FLWadv_delta_15/30>=15&-20', 'i:FLWflow_adv_15/30>=15&-20', 'i:VWAP-5&-40', 'i:VWAP-5&-60']. Best in-sample row of the family i:FLWadv_absorb_30/60>=30&-60: walk-forward better share (fixed rule, 2-week periods, bar 58%) 28%.
+
+**j. size / pause rules after a full stop; per-day cap on full stops**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| j:DAYCAP1 | +68k | 12.2k | -4.3k | -2.4k | 31 | 6 | +4% / +0% / +1.3k | 11.8k (-3%) / -4.2k |
+| j:DAYLOSS-1R | +67k | 12.2k | -4.7k | -4.8k | 32 | 2 | +3% / +0% / +1.0k | 11.8k (-3%) / -4.6k |
+| j:PAUSE15 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| j:PAUSE30 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| j:SAMESIDE-skip30m | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| j:DAYCAP2 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| j:DAYCAP3 | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+| j:DAYLOSS-1.5R | +65k | 12.2k | -5.7k | -4.8k | 33 | 0 | +0% / +0% / +0.0k | 12.2k (+0%) / -5.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 8 of 10, mean DD change -11.3%, mean income change -7.9%, mean worst-week change +0.8k; picks: ['j:DAYCAP1', 'j:HALF-next2', 'j:HALF-next3', 'j:PAUSE15']. Best in-sample row of the family j:DAYCAP1: walk-forward better share (fixed rule, 2-week periods, bar 58%) 4%.
+
+**k. stop-and-reverse hedge after a full stop (opposite side at the stop-out, stop s, target t, within M min, fraction x of the lots)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| k:REV s40 t80 30m x1 | +70k | 12.7k | -5.9k | -5.6k | 33 | 33 | +7% / +4% / -0.3k | 11.8k (-3%) / -5.5k |
+| k:REV s40 t80 30m x0.5 | +68k | 12.4k | -5.8k | -5.2k | 33 | 33 | +4% / +2% / -0.1k | 12.0k (-2%) / -5.6k |
+| k:REV s30 t80 30m x1 | +69k | 12.7k | -6.3k | -5.4k | 33 | 33 | +5% / +4% / -0.6k | 12.0k (-1%) / -6.0k |
+| k:REV s30 t80 60m x1 | +69k | 12.8k | -5.9k | -6.0k | 33 | 33 | +6% / +5% / -0.3k | 12.1k (-1%) / -5.6k |
+| k:REV s30 t80 30m x0.5 | +67k | 12.4k | -6.0k | -5.1k | 33 | 33 | +3% / +2% / -0.3k | 12.1k (-1%) / -5.8k |
+| k:REV s40 t60 30m x1 | +68k | 12.7k | -5.9k | -5.6k | 33 | 33 | +4% / +4% / -0.3k | 12.1k (-1%) / -5.7k |
+| k:REV s30 t80 60m x0.5 | +67k | 12.5k | -5.5k | -5.4k | 33 | 33 | +3% / +3% / +0.2k | 12.1k (-0%) / -5.3k |
+| k:REV s40 t60 30m x0.5 | +67k | 12.4k | -5.8k | -5.2k | 33 | 33 | +2% / +2% / -0.1k | 12.2k (-0%) / -5.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 1 of 10, mean DD change +12.1%, mean income change -4.9%, mean worst-week change -0.5k; picks: ['k:REV s20 t20 30m x0.5', 'k:REV s20 t60 30m x0.5', 'k:REV s40 t40 60m x1']. Best in-sample row of the family k:REV s40 t80 30m x1: walk-forward better share (fixed rule, 2-week periods, bar 58%) 15%.
+
+### 2.NPMF3
+#### NPMF3 base (replay identity = exact): income +414k, max DD 23.1k, worst week -20.1k, worst day -14.1k, full-size losers 144
+
+**a. tighter fixed stop (+RE = one re-entry on reclaim of the entry price within 45 min with the same stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| a:S60+RE | +389k | 27.8k | -20.8k | -14.6k | 7 | 229 | -6% / +21% / -0.7k | 29.6k (+28%) / -22.1k |
+| a:S66+RE | +368k | 29.3k | -23.6k | -16.0k | 6 | 204 | -11% / +27% / -3.5k | 33.0k (+43%) / -26.5k |
+| a:S54+RE | +391k | 33.0k | -18.1k | -13.1k | 8 | 262 | -6% / +43% / +2.0k | 35.0k (+52%) / -19.1k |
+| a:S60 | +369k | 33.1k | -15.1k | -10.9k | 1 | 229 | -11% / +43% / +4.9k | 37.2k (+61%) / -17.0k |
+| a:S66 | +359k | 32.4k | -15.6k | -12.0k | 1 | 204 | -13% / +41% / +4.5k | 37.4k (+62%) / -17.9k |
+| a:S54 | +358k | 34.8k | -13.3k | -9.9k | 0 | 262 | -13% / +51% / +6.7k | 40.2k (+74%) / -15.4k |
+| a:S40+RE | +357k | 37.6k | -18.9k | -11.4k | 30 | 354 | -14% / +63% / +1.1k | 43.6k (+89%) / -22.0k |
+| a:S40 | +318k | 40.5k | -16.9k | -9.0k | 0 | 354 | -23% / +75% / +3.2k | 52.8k (+129%) / -22.0k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 1 of 10, mean DD change +43.0%, mean income change -18.2%, mean worst-week change +0.4k; picks: ['BASE', 'a:S54+RE', 'a:S60', 'a:S60+RE', 'a:S66+RE']. Best in-sample row of the family a:S60+RE: walk-forward better share (fixed rule, 2-week periods, bar 58%) 64%.
+
+**b. early loss cut by time and depth (CUT N min @ x of the stop) and speed (SPD M min @ y of the stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| b:CUT20@0.5 | +414k | 21.8k | -18.8k | -14.1k | 118 | 42 | -0% / -6% / +1.3k | 21.8k (-6%) / -18.8k |
+| b:CUT45@0.5 | +438k | 23.1k | -20.1k | -13.7k | 118 | 39 | +6% / +0% / +0.0k | 21.8k (-5%) / -19.0k |
+| b:CUT10@0.5 | +405k | 21.6k | -18.5k | -13.7k | 124 | 32 | -2% / -6% / +1.6k | 22.1k (-4%) / -18.9k |
+| b:CUT45@0.33 | +431k | 23.1k | -20.1k | -13.7k | 100 | 88 | +4% / +0% / +0.0k | 22.2k (-4%) / -19.3k |
+| b:SPD3@0.5 | +426k | 23.1k | -20.1k | -14.1k | 131 | 43 | +3% / +0% / +0.0k | 22.5k (-3%) / -19.5k |
+| b:SPD5@0.67 | +422k | 23.1k | -20.1k | -14.1k | 125 | 35 | +2% / +0% / +0.0k | 22.6k (-2%) / -19.7k |
+| b:CUT5@0.5 | +422k | 23.1k | -20.1k | -14.1k | 130 | 18 | +2% / +0% / +0.0k | 22.7k (-2%) / -19.7k |
+| b:SPD10@0.67 | +420k | 23.1k | -20.1k | -14.1k | 109 | 61 | +2% / +0% / +0.0k | 22.7k (-2%) / -19.8k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change +14.2%, mean income change -7.5%, mean worst-week change -0.5k; picks: ['b:CUT15@0.33', 'b:CUT20@0.5', 'b:CUT30@0.25', 'b:CUT30@0.5', 'b:CUT45@0.5', 'b:SPD10@0.5']. Best in-sample row of the family b:CUT20@0.5: walk-forward better share (fixed rule, 2-week periods, bar 58%) 31%.
+
+**c. no-follow-through exit (NFT N min + y pts never reached; uw = only if under water)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| c:NFT45+10 | +429k | 22.6k | -14.5k | -14.1k | 115 | 103 | +4% / -2% / +5.5k | 21.8k (-5%) / -14.0k |
+| c:NFT45+10uw | +419k | 22.6k | -14.5k | -14.1k | 117 | 95 | +1% / -2% / +5.5k | 22.4k (-3%) / -14.4k |
+| c:NFT45+5 | +423k | 23.1k | -20.1k | -14.1k | 130 | 44 | +2% / +0% / +0.0k | 22.6k (-2%) / -19.6k |
+| c:NFT60+10 | +425k | 23.2k | -14.5k | -14.1k | 122 | 72 | +3% / +0% / +5.5k | 22.6k (-2%) / -14.2k |
+| c:NFT45+5uw | +421k | 23.1k | -20.1k | -14.1k | 130 | 43 | +2% / +0% / +0.0k | 22.7k (-2%) / -19.7k |
+| c:NFT60+5uw | +423k | 23.4k | -20.1k | -14.1k | 134 | 28 | +2% / +1% / +0.0k | 22.9k (-1%) / -19.6k |
+| c:NFT60+5 | +423k | 23.4k | -20.1k | -14.1k | 134 | 30 | +2% / +1% / +0.0k | 22.9k (-1%) / -19.6k |
+| c:NFT60+10uw | +415k | 23.2k | -20.1k | -14.1k | 123 | 69 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.0k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 3 of 10, mean DD change +23.5%, mean income change -17.7%, mean worst-week change +0.8k; picks: ['c:NFT10+20', 'c:NFT15+20', 'c:NFT20+5uw', 'c:NFT30+10', 'c:NFT30+20uw', 'c:NFT30+5', 'c:NFT45+10', 'c:NFT45+5']. Best in-sample row of the family c:NFT45+10: walk-forward better share (fixed rule, 2-week periods, bar 58%) 45%.
+
+**d. structure stop (SW L = last L-minute swing + 5 pts, floor 30, cap = book stop; x1.25 = 25% beyond; close = 1-min close confirmation)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| d:SW60-close | +322k | 28.9k | -17.2k | -14.1k | 34 | 0 | -22% / +25% / +2.9k | 37.2k (+61%) / -22.1k |
+| d:SW15-close | +347k | 32.5k | -10.1k | -9.3k | 4 | 0 | -16% / +41% / +9.9k | 38.8k (+68%) / -12.1k |
+| d:SW5-close | +351k | 36.7k | -10.1k | -9.3k | 1 | 0 | -15% / +59% / +9.9k | 43.3k (+88%) / -12.0k |
+| d:SW10-close | +342k | 38.7k | -10.1k | -9.3k | 2 | 0 | -17% / +67% / +9.9k | 46.8k (+103%) / -12.3k |
+| d:SW30x1.25 | +263k | 30.0k | -14.5k | -9.8k | 20 | 374 | -36% / +30% / +5.6k | 47.1k (+104%) / -22.8k |
+| d:SW30-close | +324k | 37.3k | -12.8k | -9.5k | 19 | 0 | -22% / +62% / +7.2k | 47.7k (+107%) / -16.4k |
+| d:SW60 | +280k | 32.5k | -17.1k | -14.1k | 29 | 338 | -32% / +41% / +2.9k | 48.1k (+108%) / -25.3k |
+| d:SW2-close | +335k | 40.3k | -14.2k | -9.3k | 1 | 0 | -19% / +74% / +5.9k | 49.8k (+116%) / -17.5k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 5 of 10, mean DD change +37.7%, mean income change -27.6%, mean worst-week change +2.1k; picks: ['BASE', 'd:SW1-close', 'd:SW5-close', 'd:SW60-close']. Best in-sample row of the family d:SW60-close: walk-forward better share (fixed rule, 2-week periods, bar 58%) 58%.
+
+**e. volatility stop (k x 14-bar ATR of 1-min / 5-min bars, floor 20, cap stop)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| e:ATR1x10 | +420k | 23.1k | -20.1k | -14.1k | 128 | 39 | +1% / +0% / +0.0k | 22.8k (-1%) / -19.8k |
+| e:ATR5x5 | +417k | 23.1k | -20.1k | -14.1k | 134 | 18 | +1% / +0% / +0.0k | 22.9k (-1%) / -19.9k |
+| e:ATR5x4 | +383k | 24.8k | -20.1k | -14.1k | 125 | 49 | -7% / +7% / +0.0k | 26.8k (+16%) / -21.7k |
+| e:ATR1x6 | +390k | 26.4k | -18.4k | -13.7k | 69 | 167 | -6% / +14% / +1.7k | 28.0k (+21%) / -19.5k |
+| e:ATR5x3 | +384k | 26.7k | -20.1k | -14.1k | 93 | 121 | -7% / +16% / +0.0k | 28.8k (+25%) / -21.6k |
+| e:ATR1x8 | +387k | 28.0k | -20.1k | -14.1k | 106 | 90 | -7% / +21% / +0.0k | 30.0k (+30%) / -21.5k |
+| e:ATR1x4 | +344k | 30.3k | -14.2k | -13.5k | 30 | 308 | -17% / +31% / +5.8k | 36.5k (+58%) / -17.1k |
+| e:ATR5x2 | +374k | 40.9k | -17.1k | -13.7k | 46 | 245 | -10% / +77% / +3.0k | 45.2k (+96%) / -18.9k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 4 of 10, mean DD change +20.2%, mean income change -13.0%, mean worst-week change +0.2k; picks: ['e:ATR1x10', 'e:ATR1x6', 'e:ATR5x2', 'e:ATR5x4']. Best in-sample row of the family e:ATR1x10: walk-forward better share (fixed rule, 2-week periods, bar 58%) 18%.
+
+**f. scale-in (SIN f0@+y: fraction f0 at entry, rest when +y pts reached) and scale-out (SOUT g@-L: fraction g sold at -L pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| f:SIN0.5@+30 | +252k | 11.3k | -8.9k | -7.1k | 0 | 0 | -39% / -51% / +11.2k | 18.5k (-20%) / -14.6k |
+| f:SIN0.5@+40 | +239k | 11.6k | -9.2k | -7.1k | 0 | 0 | -42% / -50% / +10.8k | 20.1k (-13%) / -16.0k |
+| f:SOUT0.33@-54 | +396k | 20.0k | -17.2k | -12.7k | 0 | 0 | -4% / -13% / +2.8k | 20.9k (-9%) / -18.0k |
+| f:SOUT0.5@-54 | +386k | 21.3k | -15.8k | -12.0k | 0 | 0 | -7% / -8% / +4.3k | 22.8k (-1%) / -16.9k |
+| f:SOUT0.33@-26 | +338k | 19.3k | -14.1k | -11.1k | 0 | 0 | -18% / -16% / +6.0k | 23.6k (+2%) / -17.3k |
+| f:SOUT0.33@-40 | +382k | 22.2k | -15.7k | -11.9k | 0 | 0 | -8% / -4% / +4.4k | 24.1k (+4%) / -17.0k |
+| f:SIN0.5@+10 | +353k | 24.1k | -17.3k | -12.4k | 86 | 0 | -15% / +5% / +2.8k | 28.3k (+23%) / -20.3k |
+| f:SOUT0.5@-26 | +299k | 20.9k | -11.2k | -9.5k | 0 | 0 | -28% / -10% / +8.8k | 28.9k (+25%) / -15.6k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change -2.0%, mean income change -14.5%, mean worst-week change +2.1k; picks: ['f:SIN0.5@+10', 'f:SOUT0.33@-26', 'f:SOUT0.33@-40', 'f:SOUT0.33@-54']. Best in-sample row of the family f:SIN0.5@+30: walk-forward better share (fixed rule, 2-week periods, bar 58%) 97%.
+
+**g. break-even / stop-tightening steps (BE+y>z: after +y pts the stop moves to entry+z pts)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| g:BE+30>-30 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| g:BE+30>0 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| g:BE+40>0 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| g:BE+40>10 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| g:BE+50>20 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| g:BE+60>20 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| g:BE+60>30 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| g:BE2 30>-60,50>0 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change +15.4%, mean income change -13.5%, mean worst-week change -0.2k; picks: ['g:BE+10>-60', 'g:BE+20>-60', 'g:BE+30>-30']. Best in-sample row of the family g:BE+30>-30: walk-forward better share (fixed rule, 2-week periods, bar 58%) 0%.
+
+**h. entry filters on the full-stop trades (veto = skip, half = half size), thresholds from the whole sample (in-sample)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| h:hh>=14[half] | +361k | 18.5k | -15.1k | -14.1k | 140 | 441 | -13% / -20% / +4.9k | 21.2k (-8%) / -17.3k |
+| h:rng30>=102.6[half] | +407k | 21.0k | -15.1k | -11.8k | 140 | 223 | -2% / -9% / +5.0k | 21.3k (-8%) / -15.3k |
+| h:ret5<=-57.22[veto] | +421k | 21.7k | -12.3k | -14.1k | 132 | 56 | +2% / -6% / +7.7k | 21.3k (-8%) / -12.1k |
+| h:ret5<=-57.22[half] | +417k | 21.6k | -15.2k | -14.1k | 140 | 56 | +1% / -6% / +4.8k | 21.5k (-7%) / -15.1k |
+| h:ES15<=-14.05[half] | +395k | 20.6k | -19.1k | -14.1k | 140 | 221 | -5% / -11% / +0.9k | 21.6k (-6%) / -20.0k |
+| h:ret30<=-52[half] | +392k | 20.6k | -19.1k | -14.1k | 140 | 224 | -5% / -11% / +0.9k | 21.8k (-6%) / -20.2k |
+| h:dow<=0[half] | +394k | 20.8k | -16.0k | -14.1k | 140 | 199 | -5% / -10% / +4.0k | 21.9k (-5%) / -16.9k |
+| h:RTY15>=24.72[half] | +409k | 21.6k | -18.5k | -13.7k | 140 | 56 | -1% / -6% / +1.6k | 21.9k (-5%) / -18.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 6 of 10, mean DD change -8.9%, mean income change -29.1%, mean worst-week change +2.5k; picks: ['RTY15<=30%/half', 'dntr>=70%/half', 'dow>=70%/veto', 'dpnl>=70%/veto', 'hh<=20%/half', 'rng30<=30%/half']. Best in-sample row of the family h:hh>=14[half]: walk-forward better share (fixed rule, 2-week periods, bar 58%) 72%.
+
+**i. landscape exit (FLW = adverse order-flow flag in n of the last W seconds while open loss >= x; VWAP-m = close m pts beyond the session VWAP against the trade while open loss >= x)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| i:FLWflow_adv_30/60>=30&-30 | +407k | 21.2k | -17.3k | -10.2k | 43 | 0 | -2% / -8% / +2.8k | 21.5k (-7%) / -17.6k |
+| i:FLWadv_speed_30/60>=30&-30 | +415k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.0k (-0%) / -20.0k |
+| i:FLWadv_wall_15/30>=15&-40 | +415k | 23.1k | -20.1k | -14.1k | 142 | 0 | +0% / +0% / +0.0k | 23.1k (-0%) / -20.0k |
+| i:FLWadv_delta_15/30>=15&-40 | +414k | 23.1k | -20.1k | -14.1k | 141 | 0 | +0% / +0% / +0.0k | 23.1k (-0%) / -20.0k |
+| i:FLWadv_delta_30/60>=30&-30 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| i:FLWadv_delta_30/60>=30&-60 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| i:FLWadv_book_30/60>=30&-30 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| i:FLWadv_book_30/60>=30&-60 | +414k | 23.1k | -20.1k | -14.1k | 144 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 7 of 10, mean DD change +11.5%, mean income change -13.0%, mean worst-week change +0.7k; picks: ['i:FLWadv_book_15/30>=15&-20', 'i:FLWadv_delta_15/30>=15&-20', 'i:FLWflow_adv_15/30>=15&-40', 'i:FLWflow_adv_30/60>=30&-30', 'i:VWAP-5&-60']. Best in-sample row of the family i:FLWflow_adv_30/60>=30&-30: walk-forward better share (fixed rule, 2-week periods, bar 58%) 61%.
+
+**j. size / pause rules after a full stop; per-day cap on full stops**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| j:DAYCAP3 | +414k | 23.1k | -20.1k | -14.1k | 140 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| j:DAYLOSS-3R | +414k | 23.1k | -20.1k | -14.1k | 140 | 0 | +0% / +0% / +0.0k | 23.1k (+0%) / -20.1k |
+| j:DAYCAP2 | +407k | 23.1k | -20.1k | -14.1k | 140 | 3 | -2% / +0% / +0.0k | 23.5k (+2%) / -20.4k |
+| j:DAYLOSS-2R | +406k | 23.1k | -20.1k | -14.1k | 140 | 5 | -2% / +0% / +0.0k | 23.5k (+2%) / -20.5k |
+| j:PAUSE15 | +410k | 24.2k | -20.1k | -14.1k | 139 | 7 | -1% / +5% / +0.0k | 24.5k (+6%) / -20.3k |
+| j:DAYLOSS-1.5R | +406k | 25.0k | -20.1k | -11.7k | 138 | 16 | -2% / +8% / +0.0k | 25.6k (+11%) / -20.5k |
+| j:DAYLOSS-1R | +383k | 25.0k | -20.1k | -11.7k | 138 | 26 | -7% / +8% / +0.0k | 27.0k (+17%) / -21.7k |
+| j:SAMESIDE-skip30m | +397k | 26.4k | -20.1k | -14.1k | 140 | 5 | -4% / +14% / +0.0k | 27.5k (+19%) / -20.9k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 4 of 10, mean DD change +9.8%, mean income change -13.0%, mean worst-week change +0.6k; picks: ['j:DAYCAP2', 'j:DAYCAP3', 'j:DAYLOSS-1R', 'j:HALF-next2', 'j:PAUSE30', 'j:PAUSE60', 'j:SAMESIDE-skip60m']. Best in-sample row of the family j:DAYCAP3: walk-forward better share (fixed rule, 2-week periods, bar 58%) 0%.
+
+**k. stop-and-reverse hedge after a full stop (opposite side at the stop-out, stop s, target t, within M min, fraction x of the lots)**
+
+| setting | income | max DD | worst week | worst day | full-size losers | changed trades | vs base: income / DD / worst week | DD and worst week at EQUAL income (lots x base/income, linear) |
+|---|---|---|---|---|---|---|---|---|
+| k:REV s30 t40 60m x0.5 | +412k | 23.2k | -19.0k | -16.9k | 140 | 140 | -0% / +1% / +1.1k | 23.3k (+1%) / -19.1k |
+| k:REV s20 t20 60m x0.5 | +400k | 22.6k | -19.2k | -14.8k | 140 | 140 | -3% / -2% / +0.9k | 23.4k (+1%) / -19.9k |
+| k:REV s20 t20 30m x0.5 | +396k | 22.6k | -19.2k | -14.8k | 140 | 140 | -4% / -2% / +0.9k | 23.7k (+3%) / -20.1k |
+| k:REV s30 t30 60m x0.5 | +408k | 23.6k | -19.9k | -16.9k | 140 | 140 | -2% / +2% / +0.2k | 24.0k (+4%) / -20.2k |
+| k:REV s30 t40 30m x0.5 | +408k | 24.0k | -18.0k | -16.9k | 140 | 140 | -2% / +4% / +2.0k | 24.4k (+6%) / -18.3k |
+| k:REV s30 t20 30m x0.5 | +398k | 23.4k | -19.8k | -15.4k | 140 | 140 | -4% / +1% / +0.3k | 24.4k (+6%) / -20.6k |
+| k:REV s30 t20 60m x0.5 | +401k | 23.8k | -19.8k | -15.4k | 140 | 140 | -3% / +3% / +0.3k | 24.5k (+6%) / -20.4k |
+| k:REV s40 t20 60m x0.5 | +408k | 24.2k | -20.4k | -13.1k | 140 | 140 | -1% / +5% / -0.3k | 24.6k (+6%) / -20.7k |
+
+HELD-OUT (pick on 3 of 5 periods = min DD with income >= 85% of base; read on the other 2; 10 splits): DD at or below base in 2 of 10, mean DD change +4.8%, mean income change -7.2%, mean worst-week change +0.1k; picks: ['k:REV s20 t20 30m x0.5', 'k:REV s20 t40 30m x0.5', 'k:REV s30 t30 60m x0.5', 'k:REV s30 t80 60m x0.5', 'k:REV s40 t40 60m x0.5', 'k:REV s60 t30 30m x0.5']. Best in-sample row of the family k:REV s30 t40 60m x0.5: walk-forward better share (fixed rule, 2-week periods, bar 58%) 40%.
+
+## 3. SCOREBOARD per book: rows that keep income >= 80% and cut DD, with the per-period and walk-forward checks
+
+**NYFIB** (base +1054k / DD 109.4k / worst week -48.7k / worst day -31.4k); rows with income >= 80% and DD <= 97% of base, best 8 non-filter rules and best 5 filter rules (filter thresholds fitted on the whole sample: treat as in-sample)
+
+| setting | income | max DD | worst week | worst day | periods with DD <= base | periods with income >= 80% | walk-forward better share (bar 58%) |
+|---|---|---|---|---|---|---|---|
+| j:PAUSE120 | +1031k (-2%) | 84.6k (-23%) | -48.5k | -22.0k | 5/5 | 4/5 | 70% |
+| j:DAYCAP1 | +1030k (-2%) | 84.6k (-23%) | -48.5k | -22.0k | 5/5 | 4/5 | 70% |
+| b:CUT45@0.25 | +1022k (-3%) | 88.4k (-19%) | -53.2k | -31.4k | 3/5 | 5/5 | 54% |
+| f:SOUT0.33@-40 | +854k (-19%) | 91.2k (-17%) | -37.7k | -28.0k | 5/5 | 2/5 | 96% |
+| d:SW60x1.25 | +906k (-14%) | 91.5k (-16%) | -48.8k | -31.4k | 3/5 | 3/5 | 63% |
+| f:SOUT0.33@-60 | +890k (-16%) | 92.9k (-15%) | -42.8k | -24.9k | 5/5 | 3/5 | 88% |
+| c:NFT45+30uw | +1019k (-3%) | 92.9k (-15%) | -53.2k | -31.4k | 3/5 | 5/5 | 60% |
+| b:CUT45@0.33 | +997k (-5%) | 93.7k (-14%) | -48.7k | -31.4k | 3/5 | 5/5 | 51% |
+| h:same30>=1[half] | +862k (-18%) | 75.7k (-31%) | -43.9k | -28.8k | 5/5 | 2/5 | 79% |
+| h:ret60>=133[veto] | +884k (-16%) | 80.8k (-26%) | -48.5k | -25.9k | 4/5 | 2/5 | 64% |
+| h:ret60>=101.25[half] | +874k (-17%) | 80.9k (-26%) | -48.5k | -27.5k | 4/5 | 3/5 | 66% |
+| h:lo1>=7.88[veto] | +920k (-13%) | 81.9k (-25%) | -34.6k | -28.8k | 3/5 | 4/5 | 64% |
+| h:lo2>=24.18[veto] | +951k (-10%) | 82.8k (-24%) | -33.0k | -28.8k | 4/5 | 4/5 | 58% |
+
+**NMC01** (base +198k / DD 11.7k / worst week -6.1k / worst day -4.8k); rows with income >= 80% and DD <= 97% of base, best 8 non-filter rules and best 5 filter rules (filter thresholds fitted on the whole sample: treat as in-sample)
+
+| setting | income | max DD | worst week | worst day | periods with DD <= base | periods with income >= 80% | walk-forward better share (bar 58%) |
+|---|---|---|---|---|---|---|---|
+| b:SPD10@0.5 | +159k (-20%) | 9.6k (-18%) | -6.1k | -4.6k | 4/5 | 2/5 | 34% |
+| f:SOUT0.33@-60 | +165k (-17%) | 10.0k (-14%) | -5.3k | -4.0k | 5/5 | 3/5 | 60% |
+| k:REV s40 t30 60m x1 | +198k (-0%) | 10.1k (-14%) | -6.2k | -6.5k | 2/5 | 5/5 | 37% |
+| f:SOUT0.5@-80 | +159k (-20%) | 10.1k (-14%) | -5.5k | -5.4k | 2/5 | 2/5 | 49% |
+| c:NFT10+5 | +178k (-10%) | 10.2k (-13%) | -6.1k | -4.8k | 5/5 | 4/5 | 19% |
+| c:NFT10+5uw | +178k (-10%) | 10.2k (-13%) | -6.1k | -4.8k | 5/5 | 4/5 | 19% |
+| f:SOUT0.33@-40 | +160k (-19%) | 10.2k (-13%) | -4.9k | -3.8k | 5/5 | 4/5 | 72% |
+| k:REV s40 t40 30m x1 | +201k (+1%) | 10.4k (-11%) | -6.2k | -6.5k | 2/5 | 4/5 | 30% |
+| h:ret60>=44.75[half] | +159k (-20%) | 8.1k (-31%) | -6.1k | -4.8k | 4/5 | 2/5 | 37% |
+| h:ret15<=-6.95[veto] | +173k (-12%) | 9.0k (-24%) | -5.6k | -4.8k | 4/5 | 4/5 | 25% |
+| h:rng30<=54[veto] | +168k (-15%) | 9.4k (-20%) | -4.4k | -4.8k | 4/5 | 4/5 | 34% |
+| h:lo2>=34.67[half] | +171k (-14%) | 9.7k (-17%) | -6.1k | -4.8k | 4/5 | 3/5 | 43% |
+| h:lo10<=16[veto] | +188k (-5%) | 9.7k (-17%) | -6.1k | -4.8k | 3/5 | 4/5 | 6% |
+
+**LNC08** (base +83k / DD 13.8k / worst week -4.7k / worst day -7.0k); rows with income >= 80% and DD <= 97% of base, best 8 non-filter rules and best 5 filter rules (filter thresholds fitted on the whole sample: treat as in-sample)
+
+| setting | income | max DD | worst week | worst day | periods with DD <= base | periods with income >= 80% | walk-forward better share (bar 58%) |
+|---|---|---|---|---|---|---|---|
+| f:SIN0.5@+20 | +70k (-16%) | 8.4k (-39%) | -3.7k | -5.8k | 3/5 | 2/5 | 49% |
+| e:ATR5x5 | +78k (-7%) | 9.2k (-33%) | -4.4k | -7.0k | 4/5 | 3/5 | 36% |
+| e:ATR5x4 | +74k (-11%) | 10.4k (-25%) | -5.8k | -7.0k | 4/5 | 3/5 | 42% |
+| e:ATR1x10 | +69k (-17%) | 11.2k (-19%) | -5.9k | -7.0k | 4/5 | 2/5 | 42% |
+| i:FLWadv_absorb_30/60>=30&-60 | +70k (-16%) | 12.2k (-12%) | -4.7k | -5.8k | 2/5 | 3/5 | 16% |
+| j:HALF-next2 | +74k (-11%) | 12.3k (-11%) | -4.0k | -5.9k | 4/5 | 5/5 | 24% |
+| c:NFT60+5 | +69k (-17%) | 12.4k (-10%) | -4.7k | -7.0k | 4/5 | 2/5 | 22% |
+| i:FLWadv_speed_15/30>=15&-40 | +91k (+9%) | 12.7k (-8%) | -4.7k | -7.0k | 4/5 | 5/5 | 12% |
+| h:pos>=0.8[veto] | +67k (-19%) | 7.3k (-47%) | -3.6k | -6.1k | 3/5 | 2/5 | 51% |
+| h:to_ext<=20.2[veto] | +81k (-3%) | 7.6k (-45%) | -3.8k | -7.0k | 5/5 | 2/5 | 48% |
+| h:pos>=0.87[veto] | +79k (-6%) | 7.6k (-45%) | -3.6k | -7.0k | 5/5 | 3/5 | 42% |
+| h:to_ext<=20.2[half] | +82k (-1%) | 7.8k (-43%) | -3.9k | -7.0k | 5/5 | 5/5 | 48% |
+| h:hh>=5.05[veto] | +75k (-10%) | 8.8k (-37%) | -4.1k | -4.8k | 4/5 | 2/5 | 49% |
+
+**LNB04** (base +65k / DD 12.2k / worst week -5.7k / worst day -4.8k); rows with income >= 80% and DD <= 97% of base, best 8 non-filter rules and best 5 filter rules (filter thresholds fitted on the whole sample: treat as in-sample)
+
+| setting | income | max DD | worst week | worst day | periods with DD <= base | periods with income >= 80% | walk-forward better share (bar 58%) |
+|---|---|---|---|---|---|---|---|
+| f:SIN0.5@+10 | +56k (-14%) | 9.3k (-24%) | -4.8k | -5.0k | 4/5 | 2/5 | 36% |
+| f:SIN0.5@+20 | +53k (-18%) | 9.6k (-22%) | -3.5k | -3.8k | 5/5 | 2/5 | 60% |
+| g:BE+50>20 | +54k (-17%) | 9.6k (-21%) | -5.7k | -4.8k | 2/5 | 3/5 | 13% |
+| f:SIN0.34@+10 | +53k (-18%) | 10.2k (-17%) | -4.9k | -5.0k | 3/5 | 2/5 | 34% |
+| c:NFT45+5 | +57k (-12%) | 10.5k (-14%) | -6.1k | -4.8k | 3/5 | 3/5 | 31% |
+| c:NFT45+5uw | +57k (-12%) | 10.5k (-14%) | -6.1k | -4.8k | 3/5 | 3/5 | 30% |
+| g:BE+40>0 | +54k (-17%) | 10.9k (-11%) | -5.7k | -4.8k | 3/5 | 1/5 | 22% |
+| g:BE2 30>-60,50>0 | +54k (-18%) | 10.9k (-10%) | -5.7k | -4.8k | 2/5 | 2/5 | 15% |
+| h:dow>=3[veto] | +54k (-18%) | 8.0k (-35%) | -4.1k | -4.8k | 4/5 | 1/5 | 61% |
+| h:lo30<=16.5[half] | +58k (-11%) | 8.1k (-34%) | -4.6k | -4.8k | 4/5 | 4/5 | 43% |
+| h:prevnet<=-324.84[half] | +64k (-2%) | 8.9k (-27%) | -4.0k | -3.6k | 4/5 | 4/5 | 51% |
+| h:lo60<=21.25[half] | +66k (+1%) | 8.9k (-27%) | -4.6k | -4.8k | 3/5 | 5/5 | 49% |
+| h:hh<=2.49[half] | +62k (-5%) | 8.9k (-27%) | -5.1k | -3.6k | 3/5 | 4/5 | 37% |
+
+**NPMF3** (base +414k / DD 23.1k / worst week -20.1k / worst day -14.1k); rows with income >= 80% and DD <= 97% of base, best 8 non-filter rules and best 5 filter rules (filter thresholds fitted on the whole sample: treat as in-sample)
+
+| setting | income | max DD | worst week | worst day | periods with DD <= base | periods with income >= 80% | walk-forward better share (bar 58%) |
+|---|---|---|---|---|---|---|---|
+| f:SOUT0.33@-26 | +338k (-18%) | 19.3k (-16%) | -14.1k | -11.1k | 5/5 | 3/5 | 90% |
+| f:SOUT0.33@-54 | +396k (-4%) | 20.0k (-13%) | -17.2k | -12.7k | 4/5 | 4/5 | 75% |
+| i:FLWflow_adv_30/60>=30&-30 | +407k (-2%) | 21.2k (-8%) | -17.3k | -10.2k | 4/5 | 4/5 | 61% |
+| f:SOUT0.5@-54 | +386k (-7%) | 21.3k (-8%) | -15.8k | -12.0k | 2/5 | 4/5 | 67% |
+| b:CUT10@0.5 | +405k (-2%) | 21.6k (-6%) | -18.5k | -13.7k | 5/5 | 4/5 | 21% |
+| b:CUT20@0.5 | +414k (-0%) | 21.8k (-6%) | -18.8k | -14.1k | 5/5 | 5/5 | 31% |
+| f:SOUT0.33@-40 | +382k (-8%) | 22.2k (-4%) | -15.7k | -11.9k | 3/5 | 3/5 | 79% |
+| b:CUT30@0.67 | +394k (-5%) | 22.3k (-3%) | -19.3k | -14.1k | 4/5 | 5/5 | 10% |
+| h:hh>=14[half] | +361k (-13%) | 18.5k (-20%) | -15.1k | -14.1k | 4/5 | 3/5 | 72% |
+| h:ret5<=-23.45[half] | +359k (-13%) | 19.6k (-15%) | -18.0k | -14.1k | 5/5 | 4/5 | 61% |
+| h:rng30>=85.5[half] | +359k (-13%) | 19.6k (-15%) | -16.4k | -11.8k | 5/5 | 3/5 | 57% |
+| h:dpnl>=89.15[half] | +379k (-9%) | 20.2k (-13%) | -15.3k | -14.1k | 5/5 | 4/5 | 63% |
+| h:RTY15<=-11.17[half] | +365k (-12%) | 20.2k (-12%) | -16.7k | -14.1k | 4/5 | 3/5 | 52% |
+
+## 4. FIXED-RULE read on the 10 two-period windows (the setting is not re-picked; DD/income/worst-week vs base on the 2 periods read)
+```
+NYFIB j:DAYCAP1 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 8/10, mean DD -13.6%, income -4.2%, ww +3.1k | by period DD: P0 84.6 vs 101.6 / P1 40.2 vs 69.6 / P2 66.4 vs 69.5 / P3 42.7 vs 50.5 / P4 61.5 vs 65.0
+NYFIB f:SIN0.5@+10 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 8/10, mean DD -22.3%, income -12.4%, ww +13.4k | by period DD: P0 73.6 vs 101.6 / P1 49.5 vs 69.6 / P2 50.9 vs 69.5 / P3 55.2 vs 50.5 / P4 57.9 vs 65.0
+NYFIB f:SIN0.5@+20 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 10/10, mean DD -30.0%, income -24.1%, ww +15.8k | by period DD: P0 66.8 vs 101.6 / P1 41.9 vs 69.6 / P2 51.2 vs 69.5 / P3 47.0 vs 50.5 / P4 46.3 vs 65.0
+NYFIB f:SOUT0.33@-40 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 10/10, mean DD -17.7%, income -15.2%, ww +9.0k | by period DD: P0 86.9 vs 101.6 / P1 54.2 vs 69.6 / P2 52.7 vs 69.5 / P3 43.7 vs 50.5 / P4 56.4 vs 65.0
+NYFIB f:SOUT0.33@-60 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 8/10, mean DD -10.2%, income -14.7%, ww +4.8k | by period DD: P0 92.5 vs 101.6 / P1 57.8 vs 69.6 / P2 56.5 vs 69.5 / P3 41.1 vs 50.5 / P4 64.9 vs 65.0
+NYFIB b:CUT45@0.25 FIXED rule read on the 10 two-period windows: DD<=base 5/10, worst week >= base 5/10, mean DD -0.7%, income -4.5%, ww +0.4k | by period DD: P0 88.4 vs 101.6 / P1 80.0 vs 69.6 / P2 59.0 vs 69.5 / P3 50.5 vs 50.5 / P4 70.7 vs 65.0
+NYFIB c:NFT45+30uw FIXED rule read on the 10 two-period windows: DD<=base 6/10, worst week >= base 3/10, mean DD -5.0%, income +2.0%, ww +2.1k | by period DD: P0 92.9 vs 101.6 / P1 73.1 vs 69.6 / P2 51.4 vs 69.5 / P3 50.5 vs 50.5 / P4 65.6 vs 65.0
+NYFIB h:pos<=0.2[veto] FIXED rule read on the 10 two-period windows: DD<=base 6/10, worst week >= base 3/10, mean DD -7.7%, income +3.2%, ww +1.9k | by period DD: P0 79.1 vs 101.6 / P1 66.1 vs 69.6 / P2 75.0 vs 69.5 / P3 41.1 vs 50.5 / P4 44.5 vs 65.0
+NYFIB J:DAYCAP1+CUT45 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 8/10, mean DD -21.5%, income -3.2%, ww +6.5k | by period DD: P0 75.3 vs 101.6 / P1 45.7 vs 69.6 / P2 57.2 vs 69.5 / P3 39.0 vs 50.5 / P4 58.4 vs 65.0
+NYFIB J:DAYCAP1+SIN.5@10 FIXED rule read on the 10 two-period windows: DD<=base 7/10, worst week >= base 9/10, mean DD -15.3%, income -17.2%, ww +14.4k | by period DD: P0 77.2 vs 101.6 / P1 44.7 vs 69.6 / P2 56.4 vs 69.5 / P3 29.0 vs 50.5 / P4 71.7 vs 65.0
+NMC01 f:SOUT0.33@-40 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 10/10, mean DD -15.0%, income -18.1%, ww +1.2k | by period DD: P0 9.0 vs 10.6 / P1 7.2 vs 9.7 / P2 2.7 vs 3.6 / P3 5.9 vs 7.2 / P4 7.8 vs 7.9
+NMC01 f:SOUT0.33@-60 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 10/10, mean DD -15.0%, income -17.8%, ww +0.8k | by period DD: P0 8.3 vs 10.6 / P1 7.9 vs 9.7 / P2 3.2 vs 3.6 / P3 7.0 vs 7.2 / P4 7.7 vs 7.9
+NMC01 b:CUT30@0.33 FIXED rule read on the 10 two-period windows: DD<=base 7/10, worst week >= base 10/10, mean DD -1.0%, income -5.0%, ww +0.7k | by period DD: P0 10.6 vs 10.6 / P1 6.5 vs 9.7 / P2 5.6 vs 3.6 / P3 7.2 vs 7.2 / P4 9.8 vs 7.9
+LNC08 j:DAYCAP1 FIXED rule read on the 10 two-period windows: DD<=base 8/10, worst week >= base 6/10, mean DD -16.9%, income +7.6%, ww -0.2k | by period DD: P0 7.2 vs 5.5 / P1 6.3 vs 8.7 / P2 5.0 vs 5.0 / P3 3.7 vs 9.0 / P4 4.9 vs 5.5
+LNC08 f:SIN0.5@+20 FIXED rule read on the 10 two-period windows: DD<=base 7/10, worst week >= base 8/10, mean DD -13.6%, income -19.2%, ww +0.6k | by period DD: P0 6.7 vs 5.5 / P1 6.7 vs 8.7 / P2 3.5 vs 5.0 / P3 6.4 vs 9.0 / P4 5.6 vs 5.5
+LNC08 f:SOUT0.33@-80 FIXED rule read on the 10 two-period windows: DD<=base 8/10, worst week >= base 7/10, mean DD -2.8%, income -6.9%, ww +0.2k | by period DD: P0 6.5 vs 5.5 / P1 7.8 vs 8.7 / P2 4.9 vs 5.0 / P3 8.6 vs 9.0 / P4 5.1 vs 5.5
+LNC08 e:ATR5x5 FIXED rule read on the 10 two-period windows: DD<=base 7/10, worst week >= base 6/10, mean DD +3.5%, income -11.6%, ww -0.0k | by period DD: P0 6.5 vs 5.5 / P1 7.8 vs 8.7 / P2 3.5 vs 5.0 / P3 9.0 vs 9.0 / P4 4.9 vs 5.5
+LNB04 j:DAYCAP1 FIXED rule read on the 10 two-period windows: DD<=base 9/10, worst week >= base 10/10, mean DD -11.9%, income +3.8%, ww +1.5k | by period DD: P0 7.1 vs 9.1 / P1 6.0 vs 4.8 / P2 5.4 vs 5.4 / P3 7.3 vs 8.5 / P4 6.5 vs 6.5
+LNB04 f:SIN0.5@+20 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 8/10, mean DD -22.9%, income -24.7%, ww +1.5k | by period DD: P0 7.1 vs 9.1 / P1 3.1 vs 4.8 / P2 4.1 vs 5.4 / P3 5.8 vs 8.5 / P4 5.5 vs 6.5
+NPMF3 f:SOUT0.33@-54 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 10/10, mean DD -10.2%, income -7.0%, ww +2.0k | by period DD: P0 16.1 vs 16.0 / P1 18.1 vs 20.4 / P2 18.6 vs 19.4 / P3 20.0 vs 23.1 / P4 17.8 vs 19.4
+NPMF3 f:SOUT0.33@-26 FIXED rule read on the 10 two-period windows: DD<=base 10/10, worst week >= base 10/10, mean DD -17.8%, income -21.8%, ww +3.9k | by period DD: P0 13.7 vs 16.0 / P1 17.6 vs 20.4 / P2 16.3 vs 19.4 / P3 16.5 vs 23.1 / P4 17.7 vs 19.4
+NPMF3 i:FLWflow_adv_30/60>=30&-30 FIXED rule read on the 10 two-period windows: DD<=base 7/10, worst week >= base 8/10, mean DD -8.1%, income -3.1%, ww +1.9k | by period DD: P0 12.4 vs 16.0 / P1 21.1 vs 20.4 / P2 18.1 vs 19.4 / P3 20.3 vs 23.1 / P4 12.9 vs 19.4
+```
+
+## 5. WHOLE-BOOK JOINT (summed exact daily series of the four session sets as built; the changed book(s) replaced by their replay series, all other books frozen; London = v4-F1 final, so the base is +3958k / 80.8k, not the v4 stand-in of EX_NYPM_WHOLEDAY_V4)
+| whole book (4 sessions at build lots; frozen other books) | income | max DD | worst week | worst day | L6M net / DD | L3M net / DD |
+|---|---|---|---|---|---|---|
+| as built (London v4-F1, NY AM fib_J1G, Asia v1, NY PM live) | +3958k | 80.8k | -66.7k | -42.9k | +961k / 38.7k | +355k / 33.0k |
+| NY-FIB day cap 1 | +3934k | 70.3k | -39.7k | -31.5k | +934k / 36.5k | +380k / 31.3k |
+| NY-FIB day cap 1 + LNC08 day cap 1 + LNB04 day cap 1 | +3944k | 70.3k | -39.7k | -31.5k | +938k / 36.5k | +380k / 31.3k |
+|   ... + NP MF3 scale-out 1/3 at -54 | +3926k | 68.9k | -38.4k | -31.2k | +931k / 38.0k | +376k / 31.3k |
+|   ... + NMC01 scale-out 1/3 at -40 | +3888k | 68.3k | -38.2k | -31.2k | +923k / 37.5k | +373k / 30.4k |
+| NY-FIB day cap 1 + cut 45 min @ -0.25R | +3952k | 70.3k | -39.7k | -34.6k | +938k / 36.5k | +381k / 26.3k |
+| NY-FIB day cap 1 + scale-in half @ +10 | +3779k | 57.9k | -40.3k | -32.8k | +868k / 29.3k | +337k / 29.3k |
+| NY-FIB scale-out 1/3 at -40 alone | +3757k | 79.8k | -63.0k | -37.5k | +902k / 36.0k | +336k / 32.2k |
+| NY-FIB scale-in half @ +20 alone | +3694k | 52.7k | -42.8k | -38.8k | +839k / 52.7k | +352k / 31.4k |
+
+## 1b. WHAT DISTINGUISHES THE FULL-STOP TRADES AT ENTRY (idea h screen; all entry-time features use data before the entry second; 20 features x 8 tail cut-offs per book; buckets with >= 60 trades; in-sample; features: retM = move in the trade direction over M minutes before entry, loL = distance from entry to the last L-minute extreme on the stop side, atr1 / atr5 = 14-bar ATR of 1 / 5-min bars, rngM = M-min range, dayrng / pos / to_ext / from_opp = day range, position in it, room to the day extreme, vwapd = distance from the session VWAP in the trade direction, ES15 / RTY15 = 15-min move of ES / RTY in the trade direction (bp), dpnl / dnfull / dntr = book P&L, full stops and trades earlier the same trading day, same30 = same-side entries of the book in the last 30 min)
+
+**NYFIB**: base full-stop rate 13.3%. Strongest buckets:
+
+| feature | cut | trades | full-stop rate | lift | avg net per trade in bucket vs book |
+|---|---|---|---|---|---|
+
+## 1b. WHAT DISTINGUISHES THE FULL-STOP TRADES AT ENTRY (idea h screen; all entry-time features use data before the entry second; 20 features x 8 tail cut-offs per book; buckets with >= 60 trades; in-sample; retM = move in the trade direction over M minutes before entry, loL = distance from entry to the last L-minute extreme on the stop side, atr1 / atr5 = 14-bar ATR of 1 / 5-min bars, rngM = M-min range, dayrng / pos / to_ext / from_opp = day range, position in it, room to the day extreme, vwapd = distance from the session VWAP in the trade direction, ES15 / RTY15 = 15-min move of ES / RTY in the trade direction (bp), dpnl / dnfull / dntr = book P&L, full stops and trades earlier the same trading day, same30 = same-side entries of the book in the last 30 min)
+
+**NYFIB**: base full-stop rate 13.3%. Strongest buckets:
+
+| feature | cut | trades | full-stop rate | lift | avg net per trade in bucket vs book |
+|---|---|---|---|---|---|
+| ret5 | >= 101.2 | 178 | 22.5% | x1.69 | -179$ vs +298$ |
+| lo5 | >= 124.7 | 178 | 22.5% | x1.69 | -174$ vs +298$ |
+| lo5 | >= 95.5 | 354 | 22.0% | x1.66 | -101$ vs +298$ |
+| ret5 | >= 76.2 | 357 | 21.6% | x1.63 | -26$ vs +298$ |
+| atr1 | >= 49.6 | 177 | 21.5% | x1.62 | -66$ vs +298$ |
+| lo10 | >= 162.0 | 177 | 21.5% | x1.62 | +26$ vs +298$ |
+
+**NMC01**: base full-stop rate 11.5%. Strongest buckets:
+
+| feature | cut | trades | full-stop rate | lift | avg net per trade in bucket vs book |
+|---|---|---|---|---|---|
+| lo1 | >= 43.5 | 60 | 25.0% | x2.17 | -14$ vs +340$ |
+| lo2 | >= 43.5 | 118 | 20.3% | x1.77 | +265$ vs +340$ |
+| lo5 | >= 76.2 | 60 | 18.3% | x1.59 | +439$ vs +340$ |
+| lo1 | >= 33.9 | 117 | 17.9% | x1.56 | +332$ vs +340$ |
+| lo2 | >= 34.7 | 175 | 17.1% | x1.49 | +306$ vs +340$ |
+| lo1 | >= 25.9 | 175 | 17.1% | x1.49 | +375$ vs +340$ |
+
+**LNC08**: base full-stop rate 9.3%. Strongest buckets:
+
+| feature | cut | trades | full-stop rate | lift | avg net per trade in bucket vs book |
+|---|---|---|---|---|---|
+| atr1 | >= 10.6 | 100 | 24.0% | x2.59 | +270$ vs +168$ |
+| from_opp | >= 191.2 | 100 | 24.0% | x2.59 | +193$ vs +168$ |
+| dayrng | >= 292.2 | 100 | 23.0% | x2.49 | +276$ vs +168$ |
+| rng30 | >= 66.7 | 100 | 23.0% | x2.49 | +104$ vs +168$ |
+| lo15 | >= 39.2 | 102 | 22.5% | x2.44 | +150$ vs +168$ |
+| dayrng | >= 222.4 | 149 | 20.8% | x2.25 | +230$ vs +168$ |
+
+**LNB04**: base full-stop rate 5.5%. Strongest buckets:
+
+| feature | cut | trades | full-stop rate | lift | avg net per trade in bucket vs book |
+|---|---|---|---|---|---|
+| vwapd | <= -2937.3 | 60 | 13.3% | x2.40 | +70$ vs +106$ |
+| lo30 | >= 49.8 | 60 | 11.7% | x2.11 | +199$ vs +109$ |
+| to_ext | >= 140.8 | 60 | 11.7% | x2.11 | +132$ vs +109$ |
+| ret30 | >= 34.1 | 60 | 10.0% | x1.81 | +253$ vs +109$ |
+| pos | <= 0.2 | 60 | 10.0% | x1.81 | +13$ vs +109$ |
+| rng30 | >= 56.7 | 60 | 10.0% | x1.81 | +304$ vs +109$ |
+
+**NPMF3**: base full-stop rate 12.6%. Strongest buckets:
+
+| feature | cut | trades | full-stop rate | lift | avg net per trade in bucket vs book |
+|---|---|---|---|---|---|
+| atr5 | >= 49.8 | 112 | 20.5% | x1.64 | +125$ vs +371$ |
+| lo60 | >= 91.6 | 112 | 20.5% | x1.64 | +87$ vs +371$ |
+| lo15 | >= 28.8 | 112 | 19.6% | x1.56 | -30$ vs +371$ |
+| atr1 | >= 21.8 | 113 | 18.6% | x1.48 | +148$ vs +371$ |
+| hh | <= 12.0 | 214 | 18.2% | x1.45 | +431$ vs +371$ |
+| hh | <= 12.0 | 214 | 18.2% | x1.45 | +431$ vs +371$ |
+
+READING: no entry-time feature isolates the full stops: the best bucket lifts the rate from about 13% to 22% (NY-FIB: chasing entries after a 5-min move in the trade direction of 76-100+ pts, or 5-min ATR / 1-min swing distance in the top 5-10%) and from 9% to 24% (LNC08: high volatility / wide day range); the veto rules built on these tails are in 2.h and mostly fail held-out / walk-forward.
