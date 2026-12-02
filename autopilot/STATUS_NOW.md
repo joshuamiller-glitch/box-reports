@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-02 14:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-02 14:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-02 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -9 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-02 14:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -2 s; ql_drivers alive before=30 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-02 14:15Z
+2026-12-02 14:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-02 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 175.1 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.28, 5.28, 5.46
+Server 1 (this box): MemAvail 174.9 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.44, 4.15, 4.82
   by tag: 
-  cell-months finished last hour (DONE markers): 6256
-  top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 92.78, 96.77, 97.17|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
+  cell-months finished last hour (DONE markers): 
+  top running jobs: TL3_NYE_Ld7f0fd6e_ALNCT35m (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 100.16, 98.22, 97.02|/dev/md2         28T  2.9T   26T  11% /mnt/l2|82|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,6 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 92.78, 96.77, 97.17|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261202_0755Z_Josh-london-two-cells-built.md 20261202_0822Z_Josh-range-rule-build-fact.md 20261202_1228Z_Josh-ny-state-line.md 20261202_1340Z_Josh-nyam-fit-with-nyfib.md 20261202_1430Z_Josh-nyam-search-done-and-pack79-lines.md
-- lead 14:13Z INBOX 20261202_1430Z_Josh-nyam-search-done-and-pack79-lines.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-INBOX ack 14:14Z 1430Z nyam-search-done-and-pack79-lines: (1) NY AM done? list not-run items and whether any could change the row; (2) KO_PACK_79 prior-day line
+20261202_0822Z_Josh-range-rule-build-fact.md 20261202_1228Z_Josh-ny-state-line.md 20261202_1340Z_Josh-nyam-fit-with-nyfib.md 20261202_1430Z_Josh-nyam-search-done-and-pack79-lines.md 20261202_1447Z_Josh-ny-layers-on-new-cells.md

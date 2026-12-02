@@ -883,3 +883,27 @@ Reading: (1,0,2,0,0,1) = NMC01 x1 + NMA06 x2 + NMD03 x1 (4 cell lots) is the 4-b
 ### 18.4 NMD03 key (exact 1 lot): TR=50/2.0 PASS by rule (DD 3.2k -> 2.5k, give-back $160k -> $155k, income -11
 ### 18.4 NMD03 key (exact 1 lot, in-sample)
 TR=50/2.0 passes the rule (DD 3.2k -> 2.5k, worst week -1.8k -> -1.5k, give-back $160k -> $155k, income -11%, WF 6/85/9 weak); the loss side CUTAT 15/-0.5 has no effect. The recommended rows stay KEYLESS. NMD02, NME05 and NME07 key grids are pending.
+
+### 18.5 v74 check: are the NY AM session layers applied to the new cells? (exact, 37 months; set TL3_EXF_NY7_four_l4 = whole NY AM stack + NMC01 x1 + NMA06 x2 + NMD03 x1; read from the set JSON and the exact trades)
+| layer (NY AM as built) | setting | applied to the new cells | evidence |
+|---|---|---|---|
+| choppy-market sizer | ER(20, 5-min) < 0.30 -> lots x 0.5 half-up, min 1, tags '*' | YES | NMA06: 329 trades at 1 lot, 241 at 2 lots of 570 |
+| stop-run pause | not in the NY as-built | n/a | no dl_hooks |
+| same-side-loss skip | 2 same-side losses, no evidence -> skip; gov_book = FIB + MF2 + MF4 + MF5 + the 3 new tags | YES | tags extended |
+| book lock | arm 2.0 R, keep 0.67, weekly floor -12 R; R = base lots x size mult x stop x $20 | YES | NMD03 26 BookLock exits |
+| per-book loss halt in R | none in the NY as-built | n/a | |
+| per-book day caps | stream cap +$72,000 / -$21,600 on every book | YES (copied; = 72 R for NMD03: inert there) | |
+| fixed session loss stop | $28,800 on CLOSED day P&L of the listed books | YES: the new cells' closed P&L counts and they are halted by it | DayHalt exits: NMA06 1, NMD03 3 |
+| late-entry rule | not in the NY as-built | n/a | |
+| zones | none in the NY set | n/a | |
+| stack cut share | None | n/a | |
+R of a new cell = its own stop x $20 x lots (NMD03 stop 15 pts: 1-lot R = $300; NMA06 stop 60: $1,200 per lot; NMC01 stop 120: $2,400): YES. Time exits: NMA06 and NMD03 carry the 60-minute time exit (UWTime exits, max hold 60 min); NMC01 (T0 bracket) has an event exit time of at most 150 min (median hold 28 min, 163 UWTime exits). NOT applied to the new cells: the live books' own fitted LS keys (FIB gb 75/30 + tstop 120, MF2 xs, MF4 tstop 90, MF5 stuck) -- by design the new cells keep their tested bracket; the 'one re-entry' key (mxre) in the new cells' algo entries is ignored by dx_algo (only mx_algo reads it). Nothing was missed, so the as-fitted row IS the all-applied row.
+
+Both rows (exact, in-sample; held-out = fixed vector on the 10 two-period windows vs the 4-book stack):
+| row (exact, 37 months, in-sample unless last column) | ALL net | max DD | worst wk | worst day | L6M net / DD | L3M net / DD | give-back total; new cells (\$k) | held-out windows DD<=stack / mean DD / ww |
+|---|---|---|---|---|---|---|---|---|
+| 4-book as built (no new cells) | +2281k | 113.0k | -57.3k | -42.5k | +865k / 78.8k | +209k / 78.8k | 28026; 0 | 10/10, +0.0%, 0.0k |
+| + NMC01 x1 / NMA06 x2 / NMD03 x1, NY layers as built = ALL APPLIED (as fitted) | +2563k | 110.1k | -57.7k | -41.7k | +938k / 69.1k | +246k / 69.1k | 28895; 886 | 10/10, -12.4%, -1.0k |
+| + same, plus Asia-style SZW3 / DLC N=3 / STK -6R (optional layers; NOT in the NY as-built) | +2,485k | 110.1k | -57.7k | -40.4k | +916k / 69.1k | +214k / 69.1k | 28,324; 877 | 10/10, -12.1%, +0.5k |
+
+Prior-day lines: my adapter builds NO prior-day lines; it scales the event files HF_<cell>.parquet that EX-LON2 built (lots only). Events on 2-6 Nov by ET year (2023 / 2024 / 2025 / 2026): NMC01 1 / 3 / 3 / 1; NMA04 1 / 6 / 6 / 1; NMA06 2 / 2 / 3 / 0; NMD03 0 / 3 / 2 / 0; NMD02 0 / 3 / 2 / 0 (2025-11 is zeroed in all exact sets). Whether any of those lines came from the holed store I cannot see: EX-LON2 states the holes (11-02..11-05) touch only tape on 11-05 / 11-06 and not the exact windows, so the exact and held-out numbers stand.
