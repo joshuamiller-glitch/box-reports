@@ -428,3 +428,7 @@ time ET (bar close) | bar | E | module side | trade side | ema200 (value) | vr10
 2026-11-10 08:28:00 | 182720 | E | +1 | +1 | PASS c27914.75 ema200 27845.39 | PASS vr0.833 | BLOCK state-1 | BLOCK | -
 ```
 
+
+
+## FULL-HISTORY TAPE VERIFICATION (EX-LON2, 2026-12-02T17:53:33Z; tape chain on the whole-history rows, 1 lot, in-sample)
+TAKEN entries agree with the full-history tape list of LT2143: 20261030 02:27:04 -1 (+120.0), 07:28:02 -1 (+32.9); 20261106 02:23:02 -1 (-120.3), 06:00:01 -1 (-120.3), 07:52:03 -1 (-56.6); 20261109 02:57:01 -1 (-120.8), 07:02:02 +1 (+120.0); 20261110 02:45:02 +1 (-120.3). No extra, no missing.

@@ -535,3 +535,7 @@ time ET (bar close) | bar | E | module side | trade side | vr1000<=1.3 (value) |
 2026-11-10 08:15:35 | 25027 | E | -1 | -1 | PASS vr1.271 | PASS state-1 | PASS | -
 ```
 
+
+
+## FULL-HISTORY TAPE VERIFICATION (EX-LON2, 2026-12-02T17:53:33Z; tape chain on the whole-history rows, 1 lot, in-sample)
+MISMATCH, NOT VALID until regenerated (EX-LON2, tape check): the SPEC tables for 20261109 and 20261110 in this pack do NOT match the full-history tape list of LT161. Tape (reference; exact numbers were built on it): 20261030 04:19:26 -1 (+60.0), 08:08:56 -1 (+13.9) [agree]; 20261106 none [agrees]; 20261109 08:07:58 -1 (+60.0) [pack lists 08:22:08]; 20261110 03:39:31 -1 (+60.0) and 06:59:56 +1 (-7.3) [pack lists 03:29:42 and 05:54:03]. The dlt_150 row on the local (Aug-Nov) rebuild differs from the whole-history row, so use the tape times above until the SPEC is regenerated on the whole-history dlt_150 row.

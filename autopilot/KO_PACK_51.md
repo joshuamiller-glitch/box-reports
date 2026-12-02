@@ -464,3 +464,7 @@ time ET (bar close) | bar | E | module side | trade side | vr100<=1.2 (value) | 
 
 
 **SIGNAL-FREQUENCY NOTE (tm10 profile va_fade, measured on the full row):** the base signals of this trigger are lumpy by date (checked: the value-area levels POC/VAH/VAL are present, not NaN, on every London bar of these dates): London base signals per trading date in 2026-10-20..11-13 are 20261020: 4, 10-21: 8, 10-23: 11, 10-26: 21, 10-27: 18, 11-06: 10, 11-09: 9, 11-10: 12, 11-13: 9, and ZERO on 10-22, 10-28, 10-29, 10-30, 11-05 (store hole) and 11-11/11-12 (no close went outside the value area by buf x ATR and came back inside on those dates). That is why the signal table of td 2026-10-30 is empty; test with 2026-11-06, 11-09 and 11-10.
+
+
+## FULL-HISTORY TAPE VERIFICATION (EX-LON2, 2026-12-02T17:53:33Z; tape chain on the whole-history rows, 1 lot, in-sample)
+TAKEN entries compared with the full-history tape list of LT232 (entry = bar close + 1 s or the first print after it): 20261106 03:23:42 -1 (-120.3 pts); 20261109 04:17:21 +1 (+18.4), 08:21:41 -1 (-38.6); 20261110 02:48:33 -1 (+4.9), 05:00:47 -1 (+65.7; the fill is 6 s after the bar close 05:00:41 + 1 s: first print at/after the entry stamp in the thin 05:00 ET tape). 20261030 none. All times and sides AGREE, no extra and no missing trade. tm10 rows are epoch-aligned (UTC multiples of 600 s), merged prints bucketed at the first record's time. daily-range table has every day 20261102..13.
