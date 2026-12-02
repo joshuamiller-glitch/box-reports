@@ -68699,3 +68699,9 @@ LEAD TO JOSH 09:30Z: no new inbox orders; /mnt/l2 74 GB free, no reboot since 14
 - 10:17Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_11162m)
 - 10:18Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 10:19Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 10:20Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 10:20Z WATCHDOG L3: restart FAILED
+- 10:20Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%); Dallas 31/42 (74%); Frankfurt 25/101 (25%); Singapore 19/100 (19%) | EXACT-path slots by kind: TL3_HF_NMB09 22, TL3_HF_NMB07 21, TL3_HF_NMB06 19, TL3_HF_NMB03 18, TL3_HF_NMB08 17, TL3_HF_NMB02 17, TL3_HF_NMB04 17, TL3_HF_NMB05 14; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
+- 10:20Z W-NYENG AUTO NOTE: NY AM set-months landed 1 h 9668 / 3 h 23630 (NY AM is behind Asia in the queue by order); fleet 10149.0 sm/h (tp_admit); ladder NY AM cells built 6493 of 9,081, advance stages {'A2': 734, 'out': 3322, 'looked': 3213, 'B': 5, 'C': 10}; ladder queue 570066 lines. Cells that beat K7 (yes rows, see NEW_BOOK_BEATS_LIVE_NYAM.md): L014ea865 ; L01811caa ; L09ae66e3 ; L0bd23639 ; L0c6c0074 ; L0f097450 ; L11631333 ; L13e165bc ; L1523dbb2 ; L1532bfaf ; L1fdcb7e2 ; L21f079b6 ; L301ff410 ; L34d66961 ; L3701b464 ; L4339355a ; L440aa51b ; L4560e541 ; L4899a551 ; L4ed22711 ; L4fd10b76 ; L571196bc ; L59b66d32 ; L5a49e86d ; L5c734a00 ; . EXIT ENGINE hooks built: 0 files (ex_*.py in code/th_nyeng); see D8_EXIT_ENGINE_SUPPORT.md.
+- 10:22Z WATCHDOG fired: B/E/F/G
+10:23Z W-GRIDOPS ROWS_C0 LOST-ROW AUDIT (hourly): union 286345 rows: done 282743, leased/running 0, queued/parked 13, GAVE UP feed-limited (parked-for-cause) 122, GAVE UP other cause 3467, LOST 0
