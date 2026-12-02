@@ -723,3 +723,7 @@ time ET (bar close) | bar | E | module side | trade side | vwap side (value) | e
 2026-11-10 08:18:00 | 184552 | E | -1 | +1 | BLOCK c27855.50>vw27970.92 | PASS c27855.50 ema200 27846.77 | BLOCK state-1 | BLOCK state-1 | BLOCK state-1 | BLOCK state-1 | BLOCK state-1 | 0 | BLOCK | -
 ```
 
+
+
+## FULL-HISTORY TAPE VERIFICATION (EX-LON2, 2026-12-02T17:48:14Z; tape chain on the whole-history rows, 1 lot, in-sample)
+Every TAKEN entry in the SPEC tables for 20261106 / 20261109 / 20261110 (and the 20261030 test vector) was compared with the full-history tape trade list of the same cell (session_proc London leads / h2 series, rows built on the whole 2023-2026 history, so vr800/ATR800 are converged and the stored-larger-UTC-piece s_rng uses the full daily-range table): bar-close time + 1 s entry, side and count AGREE on every listed date, no extra and no missing trade. Bar anchor / h / s_rng: as in the 'Bar row' and CUSUM h-table sections of this page; the daily-range table (stats_day) has all days 20261102..20261113 (no hole), so s_rng on 20261106 is not affected by the 20261102-04 line-store hole. Prior-day/PD lines are NOT used by this cell (swing/fib legs and VWAP/EMA from own bars). Tape P&L of those entries (gross pts, before fee): see list. (time_m_7 row: bars anchored at the session first trade, time_m rows epoch-aligned per the bar-anchor section.) Tape entries (ET, side, gross pts): 20261030 03:45:01 -1 +60.0, 05:30:01 -1 +60.0; 20261106 none; 20261109 06:40:03 +1 +60.0, 08:18:01 +1 +13.9; 20261110 03:10:01 +1 -61.1.
