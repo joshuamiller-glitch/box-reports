@@ -507,3 +507,5 @@ time ET (bar close) | bar | E | module side | trade side | ema200 (value) | vr80
 2026-11-10 08:18:00 | 184552 | E | -1 | -1 | BLOCK c27855.50 ema200 27846.77 | PASS vr0.775 | PASS state-1 | BLOCK l2=nan | BLOCK | -
 ```
 
+
+**L2 FILTER (NOT BUILDABLE ON NT8, per EX-LON2 / relay order 0630Z):** this cell has an L2 filter bit (see the 'Required bits of the mask' list in the filter section: 22 = micro - mid, 23 = ofi5); it needs the exchange 10-level book features of the per-second table, which the L2 table ends 2026-11-05 and NT8 cannot reproduce bit for bit. The shared filter section of this page was generated with Asia wording in two sentences (session cut sessions = (0,), 'flat at 02:00 ET'); for this London pack read sessions = (1,) and the 08:30 ET session end.
