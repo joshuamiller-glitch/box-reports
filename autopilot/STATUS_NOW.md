@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-02 01:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-02 01:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-02 01:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -1 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-02 01:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -2 s; ql_drivers alive before=30 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-02 01:00Z
+2026-12-02 01:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,11 +22,11 @@ LATEST CORES.md LINE: 2026-12-02 01:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 175.4 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.82, 4.75, 5.18
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.86, 5.35, 5.78
   by tag: 
-  cell-months finished last hour (DONE markers): 13401
+  cell-months finished last hour (DONE markers): 13357
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 98.52, 95.84, 93.77|/dev/md2         28T  2.9T   26T  11% /mnt/l2|79|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 94.01, 93.77, 94.29|/dev/md2         28T  2.9T   26T  11% /mnt/l2|79|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -36,5 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 98.52, 95.84, 93.77|/dev/md
 
 ## INBOX (last 5 received)
 20261201_2255Z_Josh-four-asia-books-built-next-steps.md 20261201_2307Z_Josh-test-all-layers-on-the-four-asia-books.md 20261201_2314Z_Josh-FULL-FIT-four-asia-books.md 20261201_2358Z_Josh-safety-layer-definitions-for-the-build.md 20261202_0100Z_Josh-settle-and-resize-the-six-book-asia.md
-- lead 00:58Z INBOX 20261202_0100Z_Josh-settle-and-resize-the-six-book-asia.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-- INBOX ack 00:59Z: 20261202_0100Z settle and resize the six-book Asia (Josh 'is six books the final?' / 'how much longer till this whole thing is settled and r
