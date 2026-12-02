@@ -1211,3 +1211,32 @@ Key fits (late-arming / partial grid, 24 settings, exact 1 lot, 42m, in-sample, 
 | L_G60_85 | +10k | 18.1k | -11.0k | -172k (-19%) | no income lost | 31/48/21 |
 | L_G60_67 | +12k | 18.4k | -11.0k | -96k (-11%) | no income lost | 31/51/18 |
 | L_G70_67 | +13k | 17.9k | -11.0k | -61k (-7%) | no income lost | 24/60/16 |
+
+### 20.3 Fitted all-new rows (keys + layers) and the fade effect (exact, 37 months, in-sample; layers = SZW3 + DLC N=3 + STK -6R across the all-new stack; F1 = cheap keys: LNC08 G=67/60 target kept, LNB09 G=90/85, LNC03 G=60/85; F2 = F1 + LNB07 TR=70/0.25 + LNB04 G=80/85)
+
+| live London AS BUILT (V47) |  | +283k | 119.3k | -33.5k | -26.6k | +178k / 33.8k | +80k / 33.8k | 7276 | 11 | 10/10, +0.0%, +0k |
+| live London BARE (BAREV47) |  | +921k | 224.3k | -107.3k | -81.8k | +528k / 39.8k | +234k / 39.8k | 12447 | 14 | 2/10, +82.4%, +179k |
+| live + LNB06 x2 + LNC08 x2, bare new books |  | +623k | 78.5k | -29.2k | -31.1k | +260k / 37.0k | +97k / 32.1k | 8905 | 15 | 9/10, -26.0%, +144k |
+| live + LNB06 x2 + LNC08 x2, keys + layers |  | +326k | 67.9k | -21.3k | -26.1k | +123k / 21.4k | +50k / 15.0k | 6637 | 15 | 10/10, -44.8%, +36k |
+| bare_v1 | 6 | +322k | 20.5k | -10.3k | -12.4k | +89k / 20.5k | +44k / 20.5k | 2716 | 6 | 10/10, -76.1%, +29k |
+| lay_v1 | 6 | +296k | 19.1k | -7.8k | -7.4k | +82k / 12.7k | +40k / 12.7k | 2325 | 6 | 10/10, -80.6%, +20k |
+| bare_v2 | 9 | +502k | 33.4k | -18.0k | -16.5k | +130k / 25.9k | +66k / 25.9k | 4220 | 9 | 10/10, -64.4%, +103k |
+| lay_v2 | 9 | +423k | 24.5k | -11.4k | -9.5k | +108k / 23.5k | +49k / 23.5k | 3255 | 8 | 10/10, -72.5%, +75k |
+| bare_v3 | 13 | +831k | 47.6k | -15.8k | -19.7k | +211k / 46.6k | +111k / 46.6k | 5905 | 13 | 9/10, -44.8%, +226k |
+| lay_v3 | 13 | +667k | 37.5k | -15.0k | -16.6k | +164k / 24.9k | +90k / 24.9k | 4496 | 12 | 10/10, -63.0%, +168k |
+| bare_v4 | 9 | +520k | 34.4k | -19.0k | -18.2k | +128k / 26.0k | +73k / 26.0k | 4382 | 9 | 10/10, -63.6%, +109k |
+| lay_v4 | 9 | +440k | 25.7k | -11.0k | -9.5k | +106k / 18.7k | +55k / 18.7k | 3417 | 8 | 10/10, -75.8%, +80k |
+| bare_v5 | 12 | +742k | 53.4k | -37.3k | -26.8k | +192k / 35.7k | +115k / 35.1k | 6360 | 12 | 10/10, -46.5%, +199k |
+| lay_v5 | 12 | +601k | 30.4k | -16.9k | -13.9k | +158k / 24.8k | +97k / 23.2k | 4956 | 11 | 10/10, -63.6%, +143k |
+| bare_v6 | 9 | +537k | 42.8k | -22.0k | -16.6k | +114k / 39.8k | +66k / 32.7k | 4762 | 9 | 9/10, -50.6%, +113k |
+| lay_v6 | 9 | +457k | 32.6k | -19.9k | -11.1k | +93k / 32.6k | +49k / 20.6k | 3797 | 9 | 10/10, -61.4%, +85k |
+| bare_nf | 8 | +477k | 35.1k | -12.9k | -16.5k | +109k / 27.4k | +58k / 24.4k | 3721 | 8 | 10/10, -64.0%, +92k |
+| lay_nf | 8 | +397k | 21.5k | -10.6k | -10.1k | +87k / 18.6k | +40k / 13.7k | 2755 | 8 | 10/10, -77.6%, +63k |
+| v4_F1 |  | +414k | 24.9k | -11.6k | -9.8k | +99k / 16.6k | +54k / 15.7k | 3402 | 8 | 10/10, -76.2%, +70k |
+| v4_F2 |  | +402k | 26.1k | -12.0k | -9.8k | +96k / 17.7k | +41k / 17.7k | 3323 | 8 | 10/10, -77.3%, +64k |
+| v5_F1 |  | +574k | 30.0k | -15.6k | -14.2k | +138k / 23.0k | +93k / 22.1k | 4817 | 11 | 10/10, -66.4%, +131k |
+| v5_F2 |  | +555k | 29.3k | -15.4k | -14.2k | +135k / 23.2k | +71k / 23.2k | 4684 | 11 | 10/10, -68.2%, +121k |
+HELD-OUT pick-3 / read-2 over 11 candidate rows (lowest training DD with training income >= live as built): chosen per split ['v4_F2', 'v4_F2', 'v4_F2', 'v4_F2', 'lay_v1', 'v4_F2', 'lay_nf', 'lay_v1', 'lay_nf', 'lay_nf']
+  read: DD <= live in 10 of 10 windows, mean DD -76.7%, income +54k per window, worst week +20.7k
+
+READING: (1) FITTED v4 (F1): LNC08 x1 (G=67/60 target kept) + LNB09 x1 (G=90/85) + LNB07 x2 + LNA03 x3 + LNB04 x1 + LNH07 x1, layers on: +414k / DD 24.9k / worst week -11.6k / worst day -9.8k / L6M +99k (DD 16.6k) / L3M +54k (DD 15.7k) / give-back \$3.40M / peak 8 open lots; versus live London as built +283k / DD 119.3k / -33.5k / -26.6k: income +46%, DD -79%, worst week -65%, worst day -63%. The cheap keys cost 6% of income (+440k -> +414k) for a 3% DD cut and a flat give-back: keys do little for the lineup, as in NY. (2) v5 F1 (12 lots, adds LNC03 and LNC08 x2): +574k / 30.0k / -15.6k / peak 11. (3) FADE EFFECT: the 8-lot base without a fade vs v4 with LNH07 x1 (exact, layered): +397k / DD 21.5k / ww -10.6k vs +440k / 25.7k / -11.0k: the fade LNH07 adds +43k income (+11%) and DD +4.2k, worst week -0.4k: it does NOT lower DD or worst week in the mix; bare: +477k / 35.1k / -12.9k vs +520k / 34.4k / -19.0k (DD -0.7k, worst week 6k worse): the best fade is an income / diversification leg, not a drawdown reducer; the EX-LON2 fade LNI07 is worse than LNH07 in the mix (v6: +457k / 32.6k / -19.9k layered). (4) held-out pick-3 / read-2 over 11 candidate rows (lowest training DD with training income >= live as built): picks v4 F2 in 5 of 10 splits, lay_nf in 3, lay_v1 in 2: read: DD <= live in 10 of 10 windows, mean -76.7%, income +54k per window, worst week +20.7k better.
