@@ -1240,3 +1240,22 @@ HELD-OUT pick-3 / read-2 over 11 candidate rows (lowest training DD with trainin
   read: DD <= live in 10 of 10 windows, mean DD -76.7%, income +54k per window, worst week +20.7k
 
 READING: (1) FITTED v4 (F1): LNC08 x1 (G=67/60 target kept) + LNB09 x1 (G=90/85) + LNB07 x2 + LNA03 x3 + LNB04 x1 + LNH07 x1, layers on: +414k / DD 24.9k / worst week -11.6k / worst day -9.8k / L6M +99k (DD 16.6k) / L3M +54k (DD 15.7k) / give-back \$3.40M / peak 8 open lots; versus live London as built +283k / DD 119.3k / -33.5k / -26.6k: income +46%, DD -79%, worst week -65%, worst day -63%. The cheap keys cost 6% of income (+440k -> +414k) for a 3% DD cut and a flat give-back: keys do little for the lineup, as in NY. (2) v5 F1 (12 lots, adds LNC03 and LNC08 x2): +574k / 30.0k / -15.6k / peak 11. (3) FADE EFFECT: the 8-lot base without a fade vs v4 with LNH07 x1 (exact, layered): +397k / DD 21.5k / ww -10.6k vs +440k / 25.7k / -11.0k: the fade LNH07 adds +43k income (+11%) and DD +4.2k, worst week -0.4k: it does NOT lower DD or worst week in the mix; bare: +477k / 35.1k / -12.9k vs +520k / 34.4k / -19.0k (DD -0.7k, worst week 6k worse): the best fade is an income / diversification leg, not a drawdown reducer; the EX-LON2 fade LNI07 is worse than LNH07 in the mix (v6: +457k / 32.6k / -19.9k layered). (4) held-out pick-3 / read-2 over 11 candidate rows (lowest training DD with training income >= live as built): picks v4 F2 in 5 of 10 splits, lay_nf in 3, lay_v1 in 2: read: DD <= live in 10 of 10 windows, mean -76.7%, income +54k per window, worst week +20.7k better.
+
+### 20.4 Second row WITHOUT the profile-fade family (LNA03 / LNA08 / LNI02) and with CODED books only (LNC08, LNC10, LNB09, LNB07, LNB03, LNH07, LNC03; exact, 37 months, in-sample): c1 = LNC10 1 / LNB09 1 / LNB07 2 / LNH07 1; c2 = LNC08 2 / LNB09 1 / LNB07 2 / LNC03 1 (no fade); c3 = LNC08 2 / LNB07 3 / LNH07 2; c4 = LNC08 3 / LNC10 1 / LNB03 2 / LNB07 4 / LNH07 1. 'lay' = + SZW3 / DLC N=3 / STK-6R; 'layK' = + cheap keys (F1)
+| live London AS BUILT (V47) |  | +283k | 119.3k | -33.5k | -26.6k | +178k / 33.8k | +80k / 33.8k | 7276 | 11 | 10/10, +0.0%, +0k |
+| bare_c1 | 5 | +313k | 32.3k | -13.8k | -16.6k | +71k / 25.1k | +45k / 23.3k | 2903 | 5 | 10/10, -65.5%, +26k |
+| lay_c1 | 5 | +245k | 33.0k | -10.9k | -9.0k | +61k / 19.1k | +35k / 13.8k | 2269 | 5 | 10/10, -73.0%, +1k |
+| layK_c1 |  | +235k | 34.1k | -10.9k | -9.3k | +56k / 19.4k | +32k / 13.1k | 2272 | 5 | 10/10, -72.9%, -2k |
+| bare_c2 | 6 | +476k | 48.7k | -38.8k | -25.1k | +119k / 35.6k | +61k / 18.9k | 3520 | 6 | 10/10, -48.5%, +98k |
+| lay_c2 | 6 | +347k | 27.7k | -19.0k | -13.4k | +87k / 27.7k | +43k / 15.2k | 2502 | 6 | 10/10, -67.1%, +46k |
+| layK_c2 |  | +321k | 27.6k | -18.8k | -13.5k | +67k / 27.6k | +39k / 12.9k | 2363 | 6 | 10/10, -69.1%, +33k |
+| bare_c3 | 7 | +392k | 73.9k | -53.8k | -32.1k | +99k / 38.8k | +67k / 28.3k | 4282 | 7 | 9/10, -34.8%, +71k |
+| lay_c3 | 7 | +245k | 37.5k | -14.8k | -10.8k | +62k / 26.5k | +44k / 21.1k | 2666 | 7 | 10/10, -65.5%, +11k |
+| layK_c3 |  | +232k | 36.0k | -14.8k | -10.8k | +60k / 26.6k | +47k / 21.1k | 2643 | 7 | 10/10, -64.8%, +5k |
+| bare_c4 | 11 | +705k | 94.4k | -69.8k | -46.4k | +164k / 82.4k | +76k / 42.9k | 6570 | 11 | 5/10, +3.6%, +192k |
+| lay_c4 | 11 | +454k | 75.6k | -22.8k | -17.7k | +93k / 60.6k | +45k / 42.0k | 4367 | 11 | 9/10, -36.2%, +98k |
+| layK_c4 |  | +422k | 72.0k | -22.8k | -17.6k | +90k / 60.7k | +50k / 27.0k | 4332 | 11 | 9/10, -36.2%, +84k |
+| v4_F1 |  | +414k | 24.9k | -11.6k | -9.8k | +99k / 16.6k | +54k / 15.7k | 3402 | 8 | 10/10, -76.2%, +70k |
+| v5_F1 |  | +574k | 30.0k | -15.6k | -14.2k | +138k / 23.0k | +93k / 22.1k | 4817 | 11 | 10/10, -66.4%, +131k |
+HELD-OUT pick-3 / read-2 over 19 candidate rows (lowest training DD with training income >= live as built): chosen per split ['v4_F2', 'v4_F2', 'v4_F2', 'v4_F2', 'lay_v1', 'v4_F2', 'lay_n1', 'lay_v1', 'lay_n1', 'lay_n1']
+  read: DD <= live in 10 of 10 windows, mean DD -80.2%, income +31k per window, worst week +21.3k
