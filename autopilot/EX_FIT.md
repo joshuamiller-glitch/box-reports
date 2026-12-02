@@ -545,3 +545,42 @@ Method: baseline = exact live London series (all books); add-on = exact 1-lot ba
 | LNA08 | +319k / 98.2k / -36.4k | 10/10 | 8218118111 | +30 | -3.9% | -3.5 | 7 / 4 |
 | LNB04 | +387k / 98.1k / -35.5k | 9/10 | 0181531531 | +56 | +2.0% | -6.5 | 7 / 5 |
 | LND02 | +366k / 116.9k / -31.4k | 7/10 | 1060230233 | +36 | +9.1% | -1.8 | 4 / 5 |
+
+## 15. LONDON: LNB06 + LNC08 added to the live London books, keys and layers (07:50-08:30Z; exact engine; in-sample unless HELD-OUT)
+METHOD (label: exact + sum of daily series): the new books LNB06 + LNC08 run as ONE exact lineup (Asia layer machinery, lots l each, 42m) with keys (LNC08 G=67/60 target kept; LNB06 no key) and layers SZW3 + DLC N=3 (+ STK -6R); the live London ladder is NOT in those sets, so 'live + new' = exact daily series of TL3_DX_LO_EXJ_V47 (as built) + exact daily series of the new lineup (no cross-book layer interaction; no London-stack adapter built: live London keeps its own layers). Held-out: choose lots l in {0,2,3,4,6,8} on 3 of 5 periods (training DD and worst week within 5% of live), read on the other 2; 10 splits; deltas are mean per held-out window.
+
+| row (exact; London live = exact, new books = exact standalone lineup, sum of daily series; in-sample) | ALL net | max DD | worst week | worst day | L6M net / DD | L3M net / DD |
+|---|---|---|---|---|---|---|---|
+| London live AS BUILT (V47) | +283k | 119.3k | -33.5k | -26.6k | +178k / 33.8k | +80k / 33.8k |
+| London live BARE (BAREV47) | +921k | 224.3k | -107.3k | -81.8k | +528k / 39.8k | +234k / 39.8k |
+| live + new bare lots 2 | +625k | 78.5k | -29.2k | -31.1k | +260k / 37.0k | +97k / 32.1k |
+| live + new key lots 2 | +599k | 82.9k | -32.7k | -31.1k | +257k / 39.0k | +102k / 28.9k |
+| live + new szdlc lots 2 | +439k | 88.5k | -34.0k | -28.1k | +209k / 36.2k | +82k / 31.3k |
+| live + new full lots 2 | +439k | 88.5k | -34.0k | -28.1k | +209k / 36.2k | +82k / 31.3k |
+| live + new bare lots 3 | +786k | 95.6k | -31.5k | -34.2k | +300k / 38.9k | +105k / 36.9k |
+| live + new key lots 3 | +747k | 88.3k | -32.7k | -34.2k | +296k / 41.9k | +113k / 27.1k |
+| live + new szdlc lots 3 | +591k | 85.2k | -33.9k | -31.3k | +249k / 38.9k | +93k / 28.9k |
+| live + new full lots 3 | +591k | 85.2k | -33.9k | -31.3k | +249k / 38.9k | +93k / 28.9k |
+| live + new bare lots 4 | +920k | 116.0k | -33.9k | -37.4k | +340k / 44.5k | +112k / 41.6k |
+| live + new key lots 4 | +867k | 106.2k | -33.9k | -37.4k | +334k / 44.8k | +123k / 28.3k |
+| live + new szdlc lots 4 | +574k | 87.5k | -35.1k | -31.4k | +239k / 38.8k | +83k / 28.9k |
+| live + new full lots 4 | +574k | 87.5k | -35.1k | -31.4k | +239k / 38.8k | +83k / 28.9k |
+| live + new bare lots 6 | +1197k | 158.1k | -38.7k | -47.1k | +405k / 58.7k | +114k / 51.5k |
+| live + new key lots 6 | +1113k | 143.3k | -38.7k | -47.1k | +408k / 58.6k | +143k / 43.8k |
+| live + new szdlc lots 6 | +706k | 103.5k | -36.3k | -38.4k | +268k / 41.5k | +84k / 29.1k |
+| live + new full lots 6 | +706k | 103.5k | -36.3k | -38.4k | +268k / 41.5k | +84k / 29.1k |
+| live + new bare lots 8 | +1449k | 202.9k | -44.1k | -73.6k | +475k / 74.8k | +123k / 64.9k |
+| live + new key lots 8 | +1350k | 183.3k | -44.1k | -57.7k | +480k / 75.2k | +161k / 64.9k |
+| live + new szdlc lots 8 | +821k | 128.1k | -37.6k | -46.1k | +296k / 44.3k | +84k / 39.6k |
+| live + new full lots 8 | +821k | 128.1k | -37.6k | -46.1k | +296k / 44.3k | +84k / 39.6k |
+--- new books alone:
+
+Bare vs bare (live BARE TL3_DX_LO_BAREV47 = +921k / DD 224.3k / ww -107.3k, all keys and layers off):
+|---|---|---|---|---|---|---|
+| live BARE | +921k | 224.3k | -107.3k | -81.8k | +528k / 39.8k | +234k / 39.8k |
+| live BARE + LNB06 x2 + LNC08 x2 bare | +1263k | 199.8k | -105.3k | -74.3k | +610k / 48.2k | +251k / 48.2k |
+| live BARE + LNB06 x3 + LNC08 x3 bare | +1424k | 189.4k | -104.3k | -70.6k | +650k / 53.0k | +259k / 53.0k |
+| live BARE + LNB06 x4 + LNC08 x4 bare | +1558k | 192.4k | -103.4k | -67.0k | +690k / 57.8k | +266k / 57.8k |
+| live BARE + LNB06 x6 + LNC08 x6 bare | +1835k | 193.4k | -101.7k | -64.7k | +754k / 67.5k | +268k / 67.5k |
+
+Reading: (1) The two new books are independent of the live London books (correlation 0.03 and -0.04; to each other 0.21), so they cut DD: as built live +283k / DD 119.3k / ww -33.5k becomes (bare new books, 2 lots each) +625k / 78.5k / -29.2k, (3 lots) +786k / 95.6k / -31.5k, (4 lots) +920k / 116.0k / -33.9k: income triples at equal DD. (2) Keys (LNC08 G=67/60) trim DD at 4 lots 116.0k -> 106.2k for -6% income. (3) The layers SZW3 + DLC N=3 halve the new books' income (live + new at 4 lots: +920k bare -> +574k with layers) and cut DD 116.0k -> 87.5k; STK -6R is inert (identical rows); layers are NOT free here: at equal DD the bare 2-lot (78.5k, +625k) beats the 4-lot layered (87.5k, +574k). (4) HELD-OUT exact (new books only added): bare: picks 0/3/4/4/4/4/4/4/4/4 lots each, income +\$243k per held-out window vs live, DD -18.8%, worst wk -1.2k, DD <= live in 9/10; keys: +\$226k, DD -17.9%; layers: +\$139k, DD -19.0%, ww -2.2k, DD<= live 9/10, ww>= live 4/10. So the DD cut of about 19% holds out of sample with or without layers; the layers cost income but not DD protection. (5) Pair LNB06 + LNC08: corr 0.214 daily / 0.166 weekly; 2 + 2 lots bare +341k / DD 47.0k / ww -22.1k alone (standalone, exact, in-sample). Resize (lots per book, both books equal): 1x = 2 lots each, 1.5x = 3, 2x = 4 (matching the exact grid; asymmetric lots not run): with keys + layers live + new: 2 lots +439k / 88.5k / -34.0k; 3 lots +591k / 85.2k / -33.9k; 4 lots +574k / 87.5k / -35.1k; 6 lots +706k / 103.5k / -36.3k. Give-back rule: LNB06 has no key passing (income -35..85%): shipped as 'no key'; the layers carry the loss protection.
