@@ -924,3 +924,97 @@ Prior-day lines: my adapter builds NO prior-day lines; it scales the event files
 | four | NMA04 1 in place of NMC09 keyless | +2951k | 117.8k | -61.3k | -42.0k | +1032k / 58.2k | +281k / 58.2k | 30461; 2436 | 10/10, -23.7%, 0.5k |
 
 READING (19.1): the two passing trails barely move the lineup: keys ON vs keyless: income -24k (-1.4%) on FIB alone (+1,692k vs +1,716k), max DD 73.7k vs 71.6k (+3%), L6M DD 73.7k vs 67.0k (worse), give-back total \$11,653k vs \$11,641k (NOT reduced: +0.1%). On the 4-book base the keys ON lower the DD 115.3k -> 111.8k and the worst week -59.7k -> -58.1k for -20k income (-0.7%) and the same give-back (\$30,222k vs \$30,208k). The NMC01 TR=50/1.0 trail (arm 30 pts, stop 120 pts behind) and the NMD03 TR=50/2.0 (arm 20 pts, 30 pts behind with a 15-pt initial stop) are too loose to bind: plainly, the passing keys do not cut give-back in the lineup; the late-arming / partial grid (19.2, running) is where a real give-back cut would have to come from. NMA04 x1 in place of NMC09 x1: keys ON +1,744k / DD 71.1k / ww -43.0k (FIB alone) and +2,932k / 114.4k (4-book): equal or slightly better than the v76 lineup on FIB alone (DD 71.1k vs 73.7k, income +52k) and 2.6k worse on the 4-book DD. Held-out (fixed vector, 10 two-period windows): all rows DD <= base in 10 of 10, mean -21% to -23% (FIB alone), -26% to -28% (4-book).
+
+### 19.2 Late-arming / partial trail search per new book (exact 1 lot, 42 months, in-sample; target kept; 24 settings each: G = arm 60/70/80/90% of target x keep 30/50/67/85% of the peak, TR = arm 50/70% x trail 0.25/0.5/0.75 x STOP behind the best, BE = break-even after 50/70% (peaklock keep 0). Time-based tighten in the last third of the time exit: NOT run (no engine hook; needs a new rule). Shown: the top 5 by give-back cut per $1 of income lost, with walk-forward (67 two-week periods better / equal / worse on DD and worst week); WF < 58% better = weak: every setting below is WEAK. The setting is delivered even though it fails the pass rule; the cost is the income-change column.)
+
+**NMC01** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +134k / DD 13.2k / ww -5.6k / give-back \$452k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G80_30 | +3k | 12.6k | -5.6k | -23k (-5%) | no income lost | 27/55/18 |
+| L_TR70_075 | +5k | 13.7k | -5.6k | -11k (-2%) | no income lost | 27/63/10 |
+| L_G90_30 | -1k | 11.7k | -5.6k | -5k (-1%) | 7.06 | 9/79/12 |
+| L_G80_50 | -6k | 13.4k | -5.6k | -25k (-6%) | 4.34 | 27/42/31 |
+| L_G80_67 | -10k | 13.7k | -6.0k | -33k (-7%) | 3.31 | 28/48/24 |
+
+**NMA04** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +114k / DD 18.0k / ww -7.1k / give-back \$765k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G70_85 | -51k | 12.6k | -5.7k | -268k (-35%) | 5.25 | 52/6/42 |
+| L_G90_85 | -24k | 14.5k | -4.7k | -122k (-16%) | 5.03 | 33/33/34 |
+| L_G60_85 | -66k | 10.4k | -5.8k | -328k (-43%) | 4.95 | 52/7/40 |
+| L_G70_67 | -46k | 12.0k | -4.7k | -193k (-25%) | 4.23 | 48/10/42 |
+| L_G80_85 | -48k | 13.9k | -5.5k | -187k (-24%) | 3.91 | 34/24/42 |
+
+**NMA06** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +79k / DD 6.4k / ww -3.5k / give-back \$278k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G60_85 | -35k | 6.5k | -3.5k | -64k (-23%) | 1.81 | 25/42/33 |
+| L_G70_85 | -28k | 5.5k | -3.5k | -41k (-15%) | 1.45 | 22/46/31 |
+| L_G60_67 | -28k | 6.8k | -3.2k | -38k (-14%) | 1.34 | 25/45/30 |
+| L_G80_85 | -20k | 6.6k | -3.5k | -25k (-9%) | 1.22 | 19/61/19 |
+| L_TR50_025 | -27k | 5.4k | -3.2k | -33k (-12%) | 1.20 | 33/36/31 |
+
+**NMC09** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +58k / DD 12.9k / ww -3.5k / give-back \$472k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G60_85 | -38k | 12.1k | -3.1k | -203k (-43%) | 5.31 | 42/34/24 |
+| L_G80_85 | -25k | 11.9k | -3.0k | -126k (-27%) | 5.08 | 30/49/21 |
+| L_G70_85 | -35k | 13.1k | -3.0k | -163k (-35%) | 4.68 | 40/42/18 |
+| L_TR50_025 | -40k | 8.2k | -3.0k | -189k (-40%) | 4.68 | 37/39/24 |
+| L_TR50_075 | -19k | 5.9k | -3.0k | -86k (-18%) | 4.62 | 31/42/27 |
+
+**NMD03** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +57k / DD 3.2k / ww -1.8k / give-back \$160k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_TR70_025 | -14k | 2.5k | -1.5k | -23k (-14%) | 1.60 | 13/85/1 |
+| L_TR50_025 | -28k | 3.0k | -1.5k | -45k (-28%) | 1.57 | 27/63/10 |
+| L_TR70_05 | -11k | 2.6k | -1.5k | -16k (-10%) | 1.49 | 13/82/4 |
+| L_G70_85 | -14k | 2.6k | -1.5k | -20k (-13%) | 1.47 | 13/82/4 |
+| L_G60_85 | -22k | 2.7k | -1.5k | -31k (-20%) | 1.42 | 21/72/7 |
+
+**NMC01** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +134k / DD 13.2k / ww -5.6k / give-back \$452k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G80_30 | +3k | 12.6k | -5.6k | -23k (-5%) | no income lost | 27/55/18 |
+| L_TR70_075 | +5k | 13.7k | -5.6k | -11k (-2%) | no income lost | 27/63/10 |
+| L_G90_30 | -1k | 11.7k | -5.6k | -5k (-1%) | 7.06 | 9/79/12 |
+| L_G80_50 | -6k | 13.4k | -5.6k | -25k (-6%) | 4.34 | 27/42/31 |
+| L_G80_67 | -10k | 13.7k | -6.0k | -33k (-7%) | 3.31 | 28/48/24 |
+
+**NMA04** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +114k / DD 18.0k / ww -7.1k / give-back \$765k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G70_85 | -51k | 12.6k | -5.7k | -268k (-35%) | 5.25 | 52/6/42 |
+| L_G90_85 | -24k | 14.5k | -4.7k | -122k (-16%) | 5.03 | 33/33/34 |
+| L_G60_85 | -66k | 10.4k | -5.8k | -328k (-43%) | 4.95 | 52/7/40 |
+| L_G70_67 | -46k | 12.0k | -4.7k | -193k (-25%) | 4.23 | 48/10/42 |
+| L_G80_85 | -48k | 13.9k | -5.5k | -187k (-24%) | 3.91 | 34/24/42 |
+
+**NMA06** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +79k / DD 6.4k / ww -3.5k / give-back \$278k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G60_85 | -35k | 6.5k | -3.5k | -64k (-23%) | 1.81 | 25/42/33 |
+| L_G70_85 | -28k | 5.5k | -3.5k | -41k (-15%) | 1.45 | 22/46/31 |
+| L_G60_67 | -28k | 6.8k | -3.2k | -38k (-14%) | 1.34 | 25/45/30 |
+| L_G80_85 | -20k | 6.6k | -3.5k | -25k (-9%) | 1.22 | 19/61/19 |
+| L_TR50_025 | -27k | 5.4k | -3.2k | -33k (-12%) | 1.20 | 33/36/31 |
+
+**NMC09** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +58k / DD 12.9k / ww -3.5k / give-back \$472k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G60_85 | -38k | 12.1k | -3.1k | -203k (-43%) | 5.31 | 42/34/24 |
+| L_G80_85 | -25k | 11.9k | -3.0k | -126k (-27%) | 5.08 | 30/49/21 |
+| L_G70_85 | -35k | 13.1k | -3.0k | -163k (-35%) | 4.68 | 40/42/18 |
+| L_TR50_025 | -40k | 8.2k | -3.0k | -189k (-40%) | 4.68 | 37/39/24 |
+| L_TR50_075 | -19k | 5.9k | -3.0k | -86k (-18%) | 4.62 | 31/42/27 |
+
+**NMD03** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +57k / DD 3.2k / ww -1.8k / give-back \$160k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_TR70_025 | -14k | 2.5k | -1.5k | -23k (-14%) | 1.60 | 13/85/1 |
+| L_TR50_025 | -28k | 3.0k | -1.5k | -45k (-28%) | 1.57 | 27/63/10 |
+| L_TR70_05 | -11k | 2.6k | -1.5k | -16k (-10%) | 1.49 | 13/82/4 |
+| L_G70_85 | -14k | 2.6k | -1.5k | -20k (-13%) | 1.47 | 13/82/4 |
+| L_G60_85 | -22k | 2.7k | -1.5k | -31k (-20%) | 1.42 | 21/72/7 |
+
+[exited with code 0]
