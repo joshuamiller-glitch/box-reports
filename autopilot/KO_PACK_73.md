@@ -411,3 +411,11 @@ time ET (bar close) | bar | E | module side | trade side | vwap side (value) | v
 2026-11-10 11:40:00 | 7731 | E | -1 | -1 | PASS c27709.00<vw27873.02 | BLOCK vr1.598 | PASS dlt-312 | PASS state-1 | BLOCK | -
 ```
 
+
+
+## BAR ANCHOR OF THE EXACT NUMBERS (EX-LON2 2026-12-02T13:45Z)
+NMA06 (time_m_13): the exact numbers and the gate tape are on the EX-RM first-record time_m_13 row: 13-minute buckets anchored at the SESSION'S FIRST TRADE (09:30 ET for NY AM; first bar closes 09:43:00 ET), merged prints bucketed at the first record's time, session key = first record. Entry = bar close + 1 s. Not epoch aligned.
+
+
+## RESOLUTION OF THE PACK-vs-TAPE CELL-DAY DISAGREEMENT (EX-LON2 2026-12-02T13:45Z; supersedes the warm-up guess above)
+Re-run on the FULL-history EX-RM time_m_13 row (100,029 bars from 2023-04, all sessions; code/nyam2/bar_diag.py): the 09:43:00 base signal bar FAILS the volatility-ratio bit on full history, while the pack lists PASS. The ratio is ATR14 / ATR800 of the bar series (hf_stack, Wilder). Full-history values: 20261106 09:43:00 vr800 = 1.618 (limit 1.5, BLOCK; the pack shows 1.490, PASS); the other NY AM base bar that day (10:35:00 short) also fails vr800 (1.999). So the 11-06 pack entry is NOT in the exact numbers. On 20261109 the 09:43:00 and 11:01:00 long bars: vr800 = 1.325 / 1.471 against this cell's vr800<=1.5 limit: see the pack's own table for 11-09 (09:43:01 and 11:01:01 entries agree with the tape).

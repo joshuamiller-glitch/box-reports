@@ -458,3 +458,7 @@ time ET (bar close) | bar | E | module side | trade side | B_adx_di (value) | AL
 - 2026-11-06: AGREE. No TAKEN signal in the pack (one eligible signal, blocked); no tape entry.
 - 2026-11-09: PARTIAL DISAGREEMENT. First entry agrees: pack signal bar 09:33:16, tape entry 09:33:17 LONG. The pack ALSO shows a TAKEN signal at 11:17:30 (long) that the full-history tape does NOT have. The tape file is the reference; probable cause is the short warm-up of the local B_adx_di state (local rows Aug-Nov 2026 only), not verified.
 - 2026-11-10: AGREE. Pack 09:58:20, tape entry 09:58:21 LONG.
+
+
+## RESOLUTION OF THE 11-09 11:17:30 DISAGREEMENT (EX-LON2 2026-12-02T13:45Z)
+On the full-history vsess_50 row (303,252 bars from 2023-04) the only NY AM base signal bar of 20261109 for this trigger is 09:33:16 (ALL filters pass, long); there is NO base signal bar at 11:17:30. The difference is in the BAR construction, not in the B_adx_di filter: the local rebuild's session-volume threshold (svol from the local trade store, trailing 20 NY AM sessions) differs from the stats-table svol behind the exact numbers, so a vsess_50 bar boundary falls elsewhere. The 11:17:30 TAKEN row is not an entry in the exact numbers; use the stats-table svol (EX-RM xs/vsess_50 row) for the threshold.

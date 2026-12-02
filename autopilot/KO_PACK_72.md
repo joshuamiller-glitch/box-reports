@@ -414,3 +414,7 @@ time ET (bar close) | bar | E | module side | trade side | ema200 (value) | B_he
 2026-11-10 10:15:30 | 2540767 | E | -1 | -1 | BLOCK c28002.50 ema200 27860.45 | PASS state-1 | BLOCK | -
 ```
 
+
+
+## BAR ANCHOR OF THE EXACT NUMBERS (EX-LON2 2026-12-02T13:45Z)
+NMA04 (tm30): the exact numbers and the gate tape are on the EPOCH-aligned 30-minute row tm30 from the EX-RM tb batch (bar buckets on the clock at :00 / :30 ET-equivalent UTC epoch multiples of 1800 s; merged prints bucketed at the FIRST record's time; the bar is known at its close t_close; NY AM bars are the ones whose close falls in 09:30-12:00 ET). It is NOT anchored to the session's first trade. Entry = bar close + 1 s.

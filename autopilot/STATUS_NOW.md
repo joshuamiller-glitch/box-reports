@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-02 13:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-02 13:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-02 13:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -12 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-02 13:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -4 s; ql_drivers alive before=30 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-02 13:30Z
+2026-12-02 13:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,11 +22,11 @@ LATEST CORES.md LINE: 2026-12-02 13:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 174.9 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.85, 4.17, 4.53
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.08, 5.27, 5.16
   by tag: 
-  cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_Lb9e9ac0f_ALNCT63p (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 105.17, 101.49, 98.30|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
+  cell-months finished last hour (DONE markers): 9239
+  top running jobs: 
+Server 2 (rs4 metal): load / disk / tp_launch procs: 98.82, 97.54, 98.12|/dev/md2         28T  2.9T   26T  11% /mnt/l2|86|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 105.17, 101.49, 98.30|/dev/
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261202_0425Z_Josh-london-now.md 20261202_0630Z_Josh-london-no-book-depth-filters.md 20261202_0755Z_Josh-london-two-cells-built.md 20261202_0822Z_Josh-range-rule-build-fact.md 20261202_1228Z_Josh-ny-state-line.md
+20261202_0630Z_Josh-london-no-book-depth-filters.md 20261202_0755Z_Josh-london-two-cells-built.md 20261202_0822Z_Josh-range-rule-build-fact.md 20261202_1228Z_Josh-ny-state-line.md 20261202_1340Z_Josh-nyam-fit-with-nyfib.md

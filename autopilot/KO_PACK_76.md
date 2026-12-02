@@ -309,3 +309,7 @@ time ET (bar close) | bar | E | module side | trade side | ema200 (value) | vr10
 2026-11-10 10:17:54 | 35200 | E | -1 | -1 | BLOCK c27960.25 ema200 27910.62 | PASS vr0.777 | PASS state-1 | BLOCK | -
 ```
 
+
+
+## BAR-SIZE CONFIRMATION (EX-LON2 2026-12-02T13:45Z)
+thmin = max(2, round(10 x s_rng(td))) ticks, kf 0.5: s_rng and the rounded values verified against th_bars.build_month.scales() on the corrected stats table (fix2stats, main rule): 20261106 s_rng 2.9295 -> 29 ticks (7.25 pt); 20261109 3.0483 -> 30 ticks (7.50 pt); 20261110 3.2657 -> 33 ticks (8.25 pt). Same values as the table above. Under the full-range rule (not the NT8 rule) the 20261110 s_rng would be 3.3087 (33 ticks as well).

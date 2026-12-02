@@ -439,3 +439,11 @@ time ET (bar close) | bar | E | module side | trade side | vwap side (value) | v
 2026-11-10 11:40:00 | 7731 | E | -1 | -1 | PASS c27709.00<vw27873.02 | BLOCK vr1.598 | PASS state-1 | PASS state-1 | BLOCK | -
 ```
 
+
+
+## BAR ANCHOR OF THE EXACT NUMBERS (EX-LON2 2026-12-02T13:45Z)
+NMA09 (time_m_13): same bar anchor as NMA06: EX-RM first-record time_m_13, anchored at the session's first trade, first bar closes 09:43:00 ET. Entry = bar close + 1 s.
+
+
+## RESOLUTION OF THE PACK-vs-TAPE CELL-DAY DISAGREEMENT (EX-LON2 2026-12-02T13:45Z; supersedes the warm-up guess above)
+Re-run on the FULL-history EX-RM time_m_13 row (100,029 bars from 2023-04, all sessions; code/nyam2/bar_diag.py): the 09:43:00 base signal bar FAILS the volatility-ratio bit on full history, while the pack lists PASS. The ratio is ATR14 / ATR800 of the bar series (hf_stack, Wilder). Full-history values: 20261109 09:43:00 vr800 = 1.325 (limit 1.3, BLOCK; the pack shows 1.238, PASS), 11:01:00 vr800 = 1.471 (BLOCK). So the 11-09 09:43:00 TAKEN row is NOT an entry in the exact numbers. Cause: the ATR800 Wilder warm-up of the local Aug-Nov rows (not the B states): code in the build must use the full bar history (or at least a long-converged ATR800 seed) for vr800.
