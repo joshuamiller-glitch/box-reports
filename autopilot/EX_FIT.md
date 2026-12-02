@@ -432,3 +432,19 @@ VERDICTS per book (plain):
 * RDO6 (60/60): only stop x1.5 / target x0.5 (90 / 30) PASSES (TR=50/1.0 key unchanged: +113k, -10% income, DD 9.7k, worst week -3.3k, give-back $585k, WF 46/22/31 WEAK) = NOT CLEARED, needs EX-GATE's re-run at that bracket; the G keys at that bracket cut give-back to $350-390k but cost 57-61% of income. Base bracket stays tonight.
 * MX02 (40/60, CUTAT only): NO trail passes at the 40/60 bracket: G=75/30 halves give-back ($523k -> $246k) and worst week (-4.8k -> -2.2k) for -71% income and DD 8.4k (worse than 7.5k). At the tighter bracket stop x0.5 / target x0.75 (30 / 30) the loss side CUTAT 30/-0.50: DD 5.8k (-23%), worst week -3.0k (-38%), give-back $397k (-24%), income +68k (-32%), WF 49/19/31 WEAK: not a pass; base stays with CUTAT=30/-0.50 and no trail.
 Trailing stops that PASS: only at RDO6 (90/30 bracket, uncleared) and the earlier per-book sections 9-10 results (RDO4, MX05/43/16/14). The grid at the other brackets shows the ratchets trade 30-70% of income for DD: so the fixed-pick recommendation of section 10 stands.
+
+## 13. Asia v66 baseline (MX02 x5, MX16 x3, N0122 x3, N0083 x7 = 18 lots, keys as fitted, SZW3 + DLC(family key 2 = HALT AFTER 3 CONSECUTIVE FULL STOPS) + STK -6R): exact, real size, in-sample. Baseline +1,013k / DD 50.6k / worst week -44.2k / worst day -15.0k. NOTE: the layer table's DLC2 is N = 3 consecutive full-stop losses (DLC1 = 2): corrected 02:20Z.
+
+### 13.1 Prior periods and calendar years (15-30% not-a-disaster band: a period passes if its max DD <= 1.30 x the full-sample DD = 65.8k and its net > 0)
+ALL: net 1013k DD 50.6k ww -44.2k
+| period | net | max DD in period | DD / full-sample DD | worst week | worst day | FL1 net / DD | status vs band (DD <= 1.30 x 50.6k = 65.8k and net > 0) |
+|---|---|---|---|---|---|---|---|
+| P0 | +190k | 25.6k | 51% | -18.3k | -12.2k | +480k / 27.0k | inside |
+| P1 | +204k | 50.6k | 100% | -44.2k | -11.0k | +161k / 39.8k | inside |
+| P2 | +146k | 36.0k | 71% | -24.8k | -15.0k | +123k / 40.4k | inside |
+| P3 | +202k | 23.1k | 46% | -9.8k | -12.2k | +75k / 47.5k | inside |
+| P4 | +126k | 33.8k | 67% | -19.6k | -12.0k | +74k / 48.9k | inside |
+| 2023 | +66k | 35.8k | 71% | -18.1k | -10.9k | +47k / 51.1k | inside |
+| 2024 | +209k | 33.8k | 67% | -19.6k | -12.2k | +242k / 48.9k | inside |
+| 2025 | +359k | 36.0k | 71% | -24.8k | -15.0k | +168k / 50.3k | inside |
+| 2026 | +379k | 50.6k | 100% | -44.2k | -12.2k | +615k / 39.8k | inside |
