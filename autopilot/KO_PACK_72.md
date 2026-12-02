@@ -418,3 +418,16 @@ time ET (bar close) | bar | E | module side | trade side | ema200 (value) | B_he
 
 ## BAR ANCHOR OF THE EXACT NUMBERS (EX-LON2 2026-12-02T13:45Z)
 NMA04 (tm30): the exact numbers and the gate tape are on the EPOCH-aligned 30-minute row tm30 from the EX-RM tb batch (bar buckets on the clock at :00 / :30 ET-equivalent UTC epoch multiples of 1800 s; merged prints bucketed at the FIRST record's time; the bar is known at its close t_close; NY AM bars are the ones whose close falls in 09:30-12:00 ET). It is NOT anchored to the session's first trade. Entry = bar close + 1 s.
+
+
+## PRIOR-DAY LINES IN FORCE, NY AM 20261106 / 09 / 10 (EX-LON2, 2026-12-02T14:23:08Z; tape line store, not exact)
+WARNING: 20261106 signal tables in this pack used STALE/PARTIAL prior-day lines and are NOT VALID. Affected dates: 20261105 (partial label day, 360 min) and 20261106.
+Store: /mnt/l2/l2vast/_bars/feat_d/nq1m.npz + lines/*.npy, built by code/th_grid/triggers_d/fd_levels.py. Label day = 18:00 ET start; prev_day = previous EXISTING label day. Label days 20261102, 03, 04 are ABSENT (holes); 20261105 has only 11:00-16:59 ET.
+| date | PD_RTH H | PD_RTH L | PD_FULL H | PD_FULL L | PD_C | status |
+| 20261106 store | 27358.00 | 26718.00 | 27358.00 | 26570.00 | 26746.25 | STALE (11-05 afternoon-only high) |
+| 20261106 relay/true | 28228.25 | 26718.00 | 28465.00 | 26570.00 | ~26753 | correct |
+| 20261109 store | 27425.00 | 26988.50 | 27425.00 | 26366.50 | 27074.50 | complete-day (11-06) |
+| 20261110 store | 28129.25 | 27316.25 | 28129.25 | 26751.25 | 28004.75 | complete-day (11-09) |
+The signals listed need a line between 27344.50 and 27359.10: the store PD_RTH/FULL H 27358.0 sits in that band, true 28228.25 does not. Cause of the NT8 mismatch = store holes, not the relay.
+Builder: tord=(et-1080)%1440; rth=(tord>=930)&(tord<1320); PD_RTH H/L=prev_day(day_hl(rth)); PD_FULL=prev_day(day_hl(tord>=0)); PD_C=prev_day(close at tord==1319).
+Exact numbers (months 2023-04..2026-10) are NOT affected (hole is 11-02..11-05). Tape P0 affected only on td 20261105/06. Label: tape. See session_proc/NYAM_PD_LINE_HOLE_IMPACT.csv.
