@@ -418,3 +418,29 @@ time ET (bar close) | bar | E | module side | trade side | ema500 (value) | vr80
 2026-11-10 08:20:01 | 68528 | E | +1 | +1 | BLOCK c27889.00 ema500 27890.42 | BLOCK vr1.047 | PASS dlt84 | BLOCK | -
 ```
 
+
+
+## BAR THRESHOLD TABLE for the London session (added 07:28Z, order DIRECTIVE_20261202_0755Z item 1)
+Rule in code: h = max(2.0, 28 x s_rng(td)) in TICKS, a FLOAT compared with the CUSUM sums (S+ > h or S- < -h); s_rng(td) = median of the prior 20 table rows of the corrected stats_day `rng` (larger-UTC-piece daily range, points; rows > 0, at least 5) / 191.5, constant for every session of the trading date, so London uses the same h as Asia of the same td. (Also in KO_PACK_61 / KO_PACK_62 by EX-LON2, same numbers.)
+```
+td | prior 20 table rows (first..last) | median daily range, points | s_rng = median / 191.5 | h = max(2.0, 28 x s_rng) ticks (float)
+20261030 | 20261002..20261029 | 497.375 | 2.597258 | 72.7232
+20261106 | 20261009..20261105 | 561.000 | 2.929504 | 82.0261
+20261109 | 20261012..20261106 | 583.750 | 3.048303 | 85.3525
+20261110 | 20261013..20261109 | 625.375 | 3.265666 | 91.4386
+```
+Arithmetic only (no in-sample / held-out label).
+
+## ADDENDUM (EX-LON2, 2026-12-02T07:28Z): CUSUM bar threshold h per London trading date (order 0755Z item 1; scale facts from the stats table, not an exact-engine number)
+Rule in code (th_bars/build_month.py): h (ticks, float, compared as sp > h or sn < -h on the running CUSUM of print price changes in ticks) = max(2.0, p x s_rng[td]); p = 28 for this cell's row cusum_28 (LNB06) and p = 20 for cusum_20 (LNC08); s_rng[td] = abs_rng[td] / r0, abs_rng = trailing median of the previous up to 20 daily NT high-low ranges (ticks, needs >= 5 non-zero days), r0 = median of the first 60 days of the table. The table is indexed by the trading date of the London session (same day as the date shown). Rows: stats_day 'rng' = that day's own range (not used for the same day: the median uses days BEFORE td).
+| trading date | rule | abs_rng (ticks) | s_rng | h cusum_28 (LNB06) | h cusum_20 (LNC08) |
+|---|---|---|---|---|---|
+| 20261030 | main | 497.375 | 2.597258 | 72.723 | 51.945 |
+| 20261106 | main | 561.0 | 2.929504 | 82.026 | 58.59 |
+| 20261109 | main | 583.75 | 3.048303 | 85.352 | 60.966 |
+| 20261110 | main | 625.375 | 3.265666 | 91.439 | 65.313 |
+| 20261030 | full range | 517.0 | 2.699739 | 75.593 | 53.995 |
+| 20261106 | full range | 561.0 | 2.929504 | 82.026 | 58.59 |
+| 20261109 | full range | 583.75 | 3.048303 | 85.352 | 60.966 |
+| 20261110 | full range | 633.625 | 3.308747 | 92.645 | 66.175 |
+main = the stored larger-UTC-piece rule (fix2stats), the rule the ladP, gate and exact numbers of this pack were made on: on 20261110 it gives h = 91.44 for cusum_28 (inside the relay scan 91 <= h < 92) and 65.31 for cusum_20 (inside 65 <= h < 66): the relay's NT8 scan matches the main rule to the tick. full range = the rule the live chart would use (NT high-low over the full trading date, C10): 20261110 gives 92.64 and 66.17 (outside both scan intervals), 20261030 gives 75.59 / 53.99 against 72.72 / 51.95 (2.9 and 2.0 ticks higher): 11-06 and 11-09 are identical under both rules. The 20261030 difference is the only large one in these four dates. Which rule the NT8 range table follows must be fixed before the cell is final (EX-LON2 C10 note in MORNING.md: LNB06 is thinner in P2 under the full rule, LNC08 holds).
