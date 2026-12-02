@@ -1,5 +1,8 @@
 # KO_PACK_38: V3T2N0095 (time_m_3, structure_orb_orb_56277, filters B_adx_di&B_heikin+vwap, bracket e_t60_s15_T0_cd5) - Asia V3 passer, not a fade (trades with the move) (EX-PACKS, order 2026-12-01 23:xxZ; research only)
 
+**Bar anchor of this pack's numbers: (a) stored `time_m_3` (session-first-trade buckets, merged prints at first-record time). Gate P0..P4 +9,582 / +11,530 / +9,846 / +3,615 / +12,263; tape on (a) +9,582 / +11,530 / +10,158 / +3,615 / +13,770; tape on the epoch row tm180 (b) +8,417 / +8,747 / +10,203 / +3,600 / +13,845. For THIS pack the gate base differs from the stored row by at most 1507 in a period: the gate scored its own T-record time-bar rebuild; the pack's vector and signals are on the stored row, which is what the relay should code and what the (a) numbers show. Code (a).**
+
+
 **READ FIRST.** Gate (Asia_GATE_PASS_V3.csv): GATE_PASS_FULL = True, bar perturbation failures 0, trigger perturbations failed 0 of 1, bracket perturbations failed 0 of 3; convention: time row, merged prints at first-record time / epoch (convention-light). NARROW lead (batch: T2 time NARROW leads (5P balanced)). No exact-engine set TL3_HF_V3T2N0095 exists yet (EX-GATE is queueing the V3 sets, class -3): ALL NUMBERS BELOW ARE TAPE ESTIMATOR, 1 lot, fee in, labelled tape.
 - tape (gate column v3_P0..P4, stored W-BAR time row `time_m_3`, = what the vector below is built on): +9,582 / +11,530 / +9,846 / +3,615 / +12,263; P0 max DD 3,470; P0 trades 104; P0 long share 0.55.
 - tape (Asia_DIVERSIFIER_RANK_V3.csv tape_P0..P4, the diversifier's own tape run): +9329 / +13591 / +9349 / +3615 / +13770; own DD 11424; NT8_rebuildable = True; correlation with the four-mix 0.266.

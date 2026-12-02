@@ -1,5 +1,8 @@
 # KO_PACK_31: V3T2N0321 (time_m_30, levels_fib15_break_63797, filters ema100+B_adx_di, bracket e_t40_s30_T0_cd5) - Asia V3 passer, not a fade (trades with the move) (EX-PACKS, order 2026-12-01 23:xxZ; research only)
 
+**Bar anchor of this pack's numbers: (a) stored `time_m_30` (session-first-trade buckets, merged prints at first-record time). Gate P0..P4 +8,062 / +12,858 / +7,028 / +7,135 / +8,772; tape on (a) +8,062 / +12,858 / +7,028 / +7,135 / +8,772; tape on the epoch row tm1800 (b) +8,817 / +10,821 / +8,150 / +5,697 / +8,734. Code (a).**
+
+
 **READ FIRST.** Gate (Asia_GATE_PASS_V3.csv): GATE_PASS_FULL = True, bar perturbation failures 0, trigger perturbations failed 0 of 0, bracket perturbations failed 0 of 4; convention: time row, merged prints at first-record time / epoch (convention-light). NARROW lead (batch: T2 time NARROW leads (5P balanced)). No exact-engine set TL3_HF_V3T2N0321 exists yet (EX-GATE is queueing the V3 sets, class -3): ALL NUMBERS BELOW ARE TAPE ESTIMATOR, 1 lot, fee in, labelled tape.
 - tape (gate column v3_P0..P4, stored W-BAR time row `time_m_30`, = what the vector below is built on): +8,062 / +12,858 / +7,028 / +7,135 / +8,772; P0 max DD 3,935; P0 trades 138; P0 long share 0.43.
 - tape (Asia_DIVERSIFIER_RANK_V3.csv tape_P0..P4, the diversifier's own tape run): +6719 / +10870 / +5386 / +7135 / +8772; own DD 6508; NT8_rebuildable = True; correlation with the four-mix 0.173.
