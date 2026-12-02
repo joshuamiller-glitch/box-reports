@@ -1071,3 +1071,50 @@ done 25 of 25
 | | tighten at 100 min to keep 0 (break-even) | +0k (+0%) | 18.0k | -7.1k | -0k (-0%) | 0/100/0 |
 | | tighten at 100 min to keep 50% | -0k (-0%) | 18.0k | -7.1k | +0k (+0%) | 0/99/1 |
 | | tighten at 100 min to keep 75% | -1k (-1%) | 18.0k | -7.1k | +0k (+0%) | 0/99/1 |
+
+(c) WHOLE-LINEUP effect of changing NY-FIB's profit-side key (FIB alone + the cells, exact, 37 months, in-sample; held-out = fixed vector, 10 two-period windows vs FIB alone as built):
+| lineup | FIB key | ALL net | max DD | worst wk | worst day | L6M net / DD | L3M net / DD | give-back total; cells (\$k) | held-out windows DD<=FIB-alone as built / mean DD / ww |
+|---|---|---|---|---|---|---|---|---|---|
+| J1 lots (NMC01 2 / NMA04 2 G70/85 / NMA06 4 / NMD03 4) | live G 75/30 + tstop 120 | +1677k | 68.4k | -48.0k | -33.8k | +472k / 67.8k | +91k / 67.8k | 11774; 2313 | 10/10, -16.7%, 4.2k |
+| J1 lots (NMC01 2 / NMA04 2 G70/85 / NMA06 4 / NMD03 4) | G70_85 + tstop 120 | +1941k | 94.3k | -49.5k | -31.1k | +611k / 49.0k | +152k / 49.0k | 11035; 2317 | 5/10, +5.2%, -0.7k |
+| J1 lots (NMC01 2 / NMA04 2 G70/85 / NMA06 4 / NMD03 4) | G80_85 + tstop 120 | +1867k | 88.9k | -45.4k | -38.3k | +498k / 66.7k | +103k / 66.7k | 10804; 2310 | 7/10, -5.2%, 2.8k |
+| J1 lots (NMC01 2 / NMA04 2 G70/85 / NMA06 4 / NMD03 4) | G90_85 + tstop 120 | +1741k | 98.1k | -45.4k | -38.3k | +479k / 57.7k | +142k / 57.7k | 10549; 2310 | 5/10, +3.4%, 0.6k |
+| J1 lots (NMC01 2 / NMA04 2 G70/85 / NMA06 4 / NMD03 4) | no ratchet (tstop 120 only) | +1674k | 100.8k | -51.7k | -38.3k | +552k / 71.5k | +193k / 45.4k | 10330; 2310 | 5/10, +5.3%, -3.2k |
+| section-18 lots (NMC01 3 / NMA04 1 / NMA06 4 / NMD03 2) keyless | live G 75/30 + tstop 120 | +1768k | 72.7k | -43.0k | -34.8k | +498k / 63.8k | +101k / 63.8k | 11906; 2446 | 10/10, -23.9%, 5.6k |
+| section-18 lots (NMC01 3 / NMA04 1 / NMA06 4 / NMD03 2) keyless | G70_85 + tstop 120 | +2034k | 86.1k | -49.5k | -29.9k | +639k / 39.7k | +163k / 39.7k | 11165; 2447 | 5/10, -0.4%, -0.6k |
+| section-18 lots (NMC01 3 / NMA04 1 / NMA06 4 / NMD03 2) keyless | G80_85 + tstop 120 | +1959k | 84.3k | -49.5k | -39.5k | +525k / 61.5k | +114k / 61.5k | 10937; 2443 | 7/10, -9.1%, 2.8k |
+| section-18 lots (NMC01 3 / NMA04 1 / NMA06 4 / NMD03 2) keyless | G90_85 + tstop 120 | +1832k | 87.6k | -49.5k | -39.5k | +505k / 56.2k | +153k / 56.2k | 10683; 2443 | 5/10, -2.8%, 0.4k |
+| section-18 lots (NMC01 3 / NMA04 1 / NMA06 4 / NMD03 2) keyless | no ratchet (tstop 120 only) | +1766k | 90.4k | -49.5k | -39.5k | +578k / 64.8k | +204k / 41.7k | 10464; 2443 | 6/10, -3.0%, -2.2k |
+
+(d) PD_C shifts (EX-LON2: TL3_HF_PCA04_* for NMA04, PCD03_* for NMD03; exact 1 lot, 42m) and the section-18 row (3,1,4,0,0,2) with the shifted series substituted (linear substitution of the exact 1-lot series: row - lots x as built + lots x shifted, layers ignored in the substitution):
+| cell | PD_C shift | 1-lot net | DD | P0..P4 net (k) | 5/5 positive | section-18 row with the shifted series (3,1,4,0,0,2): net / DD / ww | J2 keyless (2,2,4,0,0,4): net / DD / ww |
+|---|---|---|---|---|---|---|---|
+| NMA04 | as built (TL3_HF_NMA04) | +110k | 12.2k | +33 +19 +15 +3 +14 | True | | |
+| NMA04 | x (rebuilt, no shift) | +95k | 9.3k | +24 +16 +9 +5 +19 | True | | |
+| NMA04 | m4 | +116k | 12.3k | +31 +19 +11 +10 +15 | True | +1774k / 73.1k / -43.0k | +1738k / 82.9k / -47.0k |
+| NMA04 | m2 | +103k | 12.2k | +33 +19 +13 +7 +14 | True | +1760k / 77.1k / -43.0k | +1712k / 90.9k / -47.0k |
+| NMA04 | m1 | +108k | 12.3k | +34 +20 +15 +3 +11 | True | +1765k / 77.4k / -43.0k | +1722k / 91.6k / -47.0k |
+| NMA04 | p1 | +113k | 11.1k | +34 +20 +16 +5 +12 | True | +1770k / 72.8k / -43.0k | +1732k / 78.5k / -47.0k |
+| NMA04 | p2 | +111k | 11.2k | +33 +16 +14 +3 +13 | True | +1769k / 72.8k / -43.0k | +1728k / 81.6k / -47.0k |
+| NMA04 | p4 | +102k | 13.4k | +29 +23 +14 -4 +8 | False | +1760k / 70.3k / -43.0k | +1710k / 77.5k / -47.0k |
+| NMD03 | as built (TL3_HF_NMD03) | +46k | 3.2k | +9 +7 +10 +2 +7 | True | | |
+| NMD03 | x (rebuilt, no shift) | +45k | 2.7k | +9 +9 +7 +3 +6 | True | | |
+| NMD03 | m4 | +50k | 3.2k | +9 +10 +10 +1 +7 | True | +1775k / 71.4k / -43.0k | +1741k / 71.9k / -47.0k |
+| NMD03 | m2 | +47k | 3.2k | +9 +10 +11 +2 +7 | True | +1770k / 72.7k / -43.0k | +1731k / 77.8k / -47.0k |
+| NMD03 | m1 | +45k | 3.2k | +9 +8 +10 +2 +6 | True | +1767k / 72.7k / -43.0k | +1724k / 78.6k / -47.0k |
+| NMD03 | p1 | +46k | 2.4k | +9 +7 +10 +3 +6 | True | +1769k / 72.7k / -43.0k | +1728k / 78.5k / -47.0k |
+| NMD03 | p2 | +43k | 2.5k | +9 +5 +10 +3 +6 | True | +1762k / 72.7k / -43.0k | +1715k / 78.5k / -47.0k |
+| NMD03 | p4 | +43k | 2.6k | +9 +4 +11 +2 +8 | True | +1761k / 72.7k / -43.0k | +1713k / 74.2k / -47.0k |
+reference rows: section-18 row (3,1,4,0,0,2) net +1768k DD 72.7k; J2 keyless net +1726k DD 78.6k
+
+READING 19.4: (1) NY-FIB's own key: the live G 75/30 (arm at 30% of target, keep 75%) + tstop 120 is NOT the lowest give-back on FIB alone: no ratchet gives give-back -15% and DD -6% for -1% income; G 70/85 gives +25% income, -8% DD, -8% give-back: all WEAK (WF 51/49). But in the WHOLE LINEUP the live key is the one that produces the low drawdown: section-18 lots with the live key: +1,768k / DD 72.7k / held-out 10/10 (-23.9%) / give-back \$11.91M; with FIB G 80/85: +1,959k (+11%) / DD 84.3k (+16%) / give-back \$10.94M (-8%) / held-out 7/10 (-9.1%); with G 70/85: +2,034k / 86.1k / held-out 5/10; no ratchet: +1,766k / 90.4k / give-back \$10.46M (-12%) / L3M DD 41.7k (the best recent DD) / held-out 6/10. So the give-back cut Josh asked for is available only by giving up DD and held-out reliability: -8% give-back costs +16% DD (G 80/85), -12% give-back costs +24% DD (no ratchet). (2) Last-third tighten: nil (19.4 b). (3) PD_C: NMA04 shifted -4 / -2 / -1 / +1 / +2 / +4 stays positive in all five periods except +4 (P3 -4k); 1-lot net +102k to +116k (as built +110k; the rebuilt unshifted set x is +95k, a 15k difference to flag); NMD03 positive in all five periods at every shift (+43k to +50k). The section-18 row with the shifted series: NMA04 shifts net +1,760k to +1,774k and DD 70.3k to 77.4k (as built 72.7k), worst week unchanged -43.0k; NMD03 shifts +1,761k to +1,775k, DD 71.4k to 72.7k: the row HOLDS under every PD_C shift (income within +/-0.8%, DD within +6% / -3%). J2 (keyless J1 lots) 77.5k to 91.6k: more sensitive. (4) NMA04 G=70/85 failed walk-forward: J2 = the same lots keyless: +1,726k / DD 78.6k / ww -47.0k, held-out 10/10, -15.9%; J1 (keyed) +1,677k / 68.4k / -48.0k, held-out 10/10, -16.7%; and the section-18 keyless row (3,1,4,0,0,2) +1,768k / 72.7k / -43.0k, held-out 10/10, -23.9%, peak 14 lots, PD_C-robust, FIB's live key: it BEATS J2 on every column (income +2%, DD -8%, worst week +4k) and J1 on income, worst week, peak lots and held-out (J1's DD is 6% lower but rests on the key that failed walk-forward). RECOMMENDATION (one): the section-18 row, keyless in the new cells, with NY-FIB's live key unchanged: NMC01 x3 + NMA04 x1 + NMA06 x4 + NMD03 x2 on bracket + time exit; reason: lowest drawdown among rows with a passing held-out (10/10, -23.9%), best worst week (-43.0k), 14 open lots (queue-safe), PD_C-robust, no key that failed walk-forward. The trailing the new books can carry on a cost-per-give-back basis (19.2: NMA04 G=70/85 -35% give-back for -45% of the book, NMD03 TR=70/0.25 -14% for -25%) is optional and weak; the real give-back lives in NY-FIB's own key (G 80/85 -8% give-back for +16% DD) and is Josh's call.
+
+### 19.5 The NMA04 'x' gap explained, and the NMD02 / NME05 / NME07 key reads (exact 1 lot, 42m, in-sample)
+**The +95k vs +110k flag (NMA04).** It is NOT a defect in the as-built set and not a different bar root: TL3_HF_PCA04_x is EX-LON2's CONTROL with the PD_C line REMOVED, not an unshifted rebuild (I mislabelled it in 19.4). Event files: as built HF_NMA04.parquet 1,540 events (+110k, 1,228 trades); PCA04_x 1,176 events (+95k, 942 trades); the shifted sets m1 / p1 / m4 / p4 have 1,542 / 1,538 / 1,545 / 1,519 events, i.e. they are rebuilds of the same line (net +108k / +113k / +116k / +102k, bracketing the as-built +110k). Comparing events: 578 events exist only in the as-built file (they come from the PD_C line: EX-LON2's note of 15:26Z: 578 of 1,540 are lost when the line is removed = 37% of NMA04 trades), 214 only in the 'x' file; the 469 as-built-only trades net +6k, the 183 'x'-only trades -8k: the line adds about +15k to NMA04 (+110k vs +95k) and that is the gap. The exact lineups used the as-built file HF_NMA04.parquet (and HF_NMD03.parquet), the same events the NMA04 +110k refers to. No re-fit is needed: the shifted PD_C rebuilds (m1 / p1) reproduce the as-built number, and the section-18 row with the shifted series held (19.4 d).
+**NMD02 / NME05 / NME07 key reads:**
+| cell | key (give-back first) | DD | worst wk | give-back | income | WF b/e/w | verdict |
+|---|---|---|---|---|---|---|---|
+| NMD02 (40 / 60 bracket class e_t40_s30) | TR=50/1.0 target kept: PASS (1 of 38) | 4.5k -> 4.1k | -2.4k -> -2.0k | \$241k -> \$223k (-7%) | +70k -> +65k (-7%) | 24/64/12 weak | marginal; loss side no effect (0/97/3) |
+| NME05 (vsess_50 trend, 120 target) | no key passes (0 of 38); best G=75/30: DD 7.4k -> 7.1k, ww -4.7k -> -2.9k, give-back \$423k -> \$277k (-35%) but income +106k -> +51k (-52%); G=75/50: DD 6.0k, income +65k (-39%) | | | | | 48/33/19 weak | give-back is cut, the income cost is half the book |
+| NME07 (vsess_50 bands_atrchan) | TR=30/2.0 no-target: PASS (1 of 38): DD 13.2k -> 12.2k, ww -4.1k -> -3.9k, give-back \$673k -> \$654k (-3%), income +96k -> +85k (-11%) | | | | | 40/40/19 weak | marginal |
+None of the three changes the recommended row (NMC01 x3 + NMA04 x1 + NMA06 x4 + NMD03 x2, keyless on the cells, NY-FIB's live key): NMD02, NME05 and NME07 are not in it.
