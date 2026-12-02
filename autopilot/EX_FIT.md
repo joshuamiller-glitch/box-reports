@@ -348,3 +348,22 @@ Provisional BUILD KEYS (first answer, to be replaced by the joint): SZW2 [ER(20,
 | RE0.MF4.0 | +2462k | 172.2k | -122.4k | -70.4k | +617k / 126.6k | 3% | 9% | 9% | 5% |
 
 Free (income within 3%) and cutting DD: DLC2 (halt a book after 2 consecutive full-stop losses): +2% income, DD -10%, worst week -15%, worst day -31%; CAP5 (day profit cap +5R): 0% income, DD -10%, worst week -13%, worst day -31%; BL3 (BookLock arm 1.5R?, give-back table value 3): -2% income, DD -7%, L6M DD 96.9k (-13%); STK6 (whole-stack -6R): 0% income, DD -13%; DLA 1.5R per book: -3% income, DD -19%, worst day -50% (but L6M DD 135.6k, worse). Costly: ER sizer SZW2 -22% income for DD -38% / worst week -47%; DLB1 -49%; STK 1.5R -17%; DLA1 -22%. Zones per book: small and mostly negative (income -1 to -9%, DD -2% to -17%; ZONE MF1 5: DD -16% for -6%). One-re-entry OFF (RE0): income +2 to +6% but DD +1..+6% worse except MF4 (DD -5%, ww -9%, L6M DD 126.6k worse): the re-entry stays ON. NTS1 (no-trade-set halving 0.5): -7% income, DD -16%, ww -20%. These are single-layer rows; the joint, weights, bracket re-fit and causal walk-forward follow (stages 1-4).
+
+## 11d. Sizer SZW3 (ER(20) of 5-min closes < 0.40 -> lots x 0.5 half-up min 1, the live v62 default) combined with the free layers, on the KEYED four-book mix, exact, real size, 42m, in-sample. R (stack stop, cap) = median over the four books of stop x $20 x lots = $7,200 at 6 lots each, $3,600 at 3/2/7/6. Rule text in the MORNING.md 00:20Z LEAD NOTE.
+
+| row | ALL net | max DD | worst week | worst day | L6M net / DD | L3M net / DD | Aug-Oct 23 net / DD | Jan-Mar 25 net / DD |
+|---|---|---|---|---|---|---|---|---|
+| 24 lots keyed, no layers | +2394k | 182.1k | -134.8k | -77.2k | +623k / 111.9k | +215k / 97.9k | +89k / 68.0k | +274k / 65.8k |
+| 24 lots + SZ | +1696k | 104.4k | -70.4k | -44.5k | +420k / 72.7k | +159k / 56.4k | +60k / 35.1k | +201k / 44.2k |
+| 24 lots + SZ + DLC2 | +1697k | 94.4k | -56.5k | -29.0k | +440k / 74.3k | +154k / 58.8k | +60k / 35.1k | +188k / 54.5k |
+| 24 lots + SZ + STK6 | +1696k | 104.4k | -70.4k | -44.5k | +420k / 72.7k | +159k / 56.4k | +60k / 35.1k | +201k / 44.2k |
+| 24 lots + SZ + DLC2 + STK6 | +1697k | 94.4k | -56.5k | -29.0k | +440k / 74.3k | +154k / 58.8k | +60k / 35.1k | +188k / 54.5k |
+| 24 lots + SZ + DLC2 + CAP5 + STK6 | +1697k | 94.4k | -56.5k | -29.0k | +440k / 74.3k | +154k / 58.8k | +60k / 35.1k | +188k / 54.5k |
+| 18 lots 3/2/7/6 keyed, no layers | +1789k | 108.6k | -84.9k | -41.5k | +347k / 96.0k | +128k / 73.4k | +54k / 54.4k | +222k / 41.0k |
+| 18 lots 3/2/7/6 + SZ | +1336k | 66.1k | -50.3k | -26.6k | +273k / 60.6k | +114k / 45.9k | +35k / 31.6k | +158k / 28.5k |
+| 18 lots 3/2/7/6 + SZ + DLC2 | +1323k | 66.6k | -46.7k | -25.8k | +289k / 59.5k | +113k / 46.6k | +35k / 31.6k | +145k / 37.2k |
+| 18 lots 3/2/7/6 + SZ + STK6 | +1334k | 66.1k | -47.9k | -26.1k | +271k / 60.5k | +111k / 45.9k | +35k / 31.6k | +158k / 28.5k |
+| 18 lots 3/2/7/6 + SZ + DLC2 + STK6 | +1319k | 66.6k | -46.7k | -25.7k | +287k / 59.5k | +112k / 46.6k | +35k / 31.6k | +145k / 37.2k |
+| 18 lots 3/2/7/6 + SZ + DLC2 + CAP5 + STK6 | +1299k | 74.4k | -50.4k | -25.0k | +263k / 74.4k | +97k / 48.6k | +35k / 31.6k | +145k / 37.7k |
+
+Reading: with the sizer ON, the whole-stack stop (6R) and the day profit cap (5R) are inert at 24 lots (identical rows) and almost inert at 18 lots; DLC2 (per-book halt after 2 consecutive full stops) is the layer that still works: at 24 lots DD 104.4k -> 94.4k (-10%), worst week -70.4k -> -56.5k (-20%), worst day -44.5k -> -29.0k (-35%), income +0.0%; at 18 lots worst week -50.3k -> -46.7k, worst day -26.6k -> -25.8k, DD flat (66.1k -> 66.6k), income -1%. CAP5 makes the 18-lot mix worse (DD 74.4k, income -2%). RECOMMENDED for tonight: SZW3 + DLC2 + STK -6R (STK costs nothing and is the stack backstop; at 18 lots it trims the worst week -50.3k -> -47.9k alone). BUILD KEY: SZW=3  DLC=2 (per-book, halt after 2 consecutive full-stop losses, rest of session, open trade runs)  STK=-6.0R with R = median stop x 20 x median lots per book (= \$7,200 at 6 lots; \$3,600 at 3/2/7/6)  CAP=off. Sizer costs income: 24 lots +2,394k -> +1,696k (-29%), DD 182.1k -> 104.4k (-43%), worst week -134.8k -> -70.4k (-48%), worst day -77.2k -> -44.5k (-42%); 18 lots +1,789k -> +1,336k (-25%), DD 108.6k -> 66.1k (-39%), worst week -84.9k -> -50.3k (-41%), worst day -41.5k -> -26.6k (-36%). WF label: single full-sample runs, no refit walk-forward yet (WEAK-unknown); DLC2 recents: L6M DD 74.3k vs 72.7k (flat), Jan-Mar 2025 DD worse (54.5k vs 44.2k).
