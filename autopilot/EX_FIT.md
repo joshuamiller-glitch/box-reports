@@ -1261,3 +1261,23 @@ HELD-OUT pick-3 / read-2 over 19 candidate rows (lowest training DD with trainin
   read: DD <= live in 10 of 10 windows, mean DD -80.2%, income +31k per window, worst week +21.3k
 
 ### 20.5 No-profit-fade rows WITH the LNH07 fade (coded books only; exact, 37 months, in-sample; layers on): c5 = LNC08 2 / LNB09 1 / LNB07 2 / LNC03 1 / LNH07 1 (7 lots): +390k / DD 35.6k / ww -17.1k / worst day -13.4k / L6M +106k (DD 29.0k); keyed (F1) +362k / 34.0k; c6 = LNC08 3 / LNB09 1 / LNB07 2 / LNC03 1 / LNH07 1 (8 lots): +511k / DD 42.8k / ww -18.0k / worst day -13.9k / L6M +139k (DD 25.3k) / L3M +67k; keyed +463k / DD 37.5k. Held-out: DD <= live in 10 of 10 windows, mean -62% to -67%. Versus the profile-fade row v4-F1 (+414k / 24.9k / -11.6k): without LNA03, a fade-bearing row needs LNC08 x3 to match its income and then carries 70% more DD (42.8k vs 24.9k) and 55% more worst week; keyed c6 (+463k / 37.5k / -18.0k) is the best no-profile-fade row; both beat live as built (+283k / 119.3k / -33.5k) on DD by 64-69%.
+
+## 21. HEDGE TEST on the whole book (EX-REGIME order; exact engine, 37 common months, in-sample; base = Asia TL3_EXF_M6_W18b + London TL3_EXF_LAF_v4_F1 + NY AM TL3_EXF_NYX_fib_J1G + NY PM TL3_DX_NP_SBK2_F2 daily series summed; hedge = the HEDGE set of its session minus that session's base set; combinations add increments, at most one hedge per session)
+whole book base (Asia W18b + London v4-F1 + NY AM J1G + NY PM F2, 37 months): net +3958k / DD 80.8k / ww -66.7k / worst day -42.9k / L6M +961k, DD 38.7k
+| hedge set (exact increment on its session) | increment net | whole book net | max DD | worst wk | worst day | equal-income DD ratio (hedged DD / base DD scaled to the same income) | worst-wk ratio |
+|---|---|---|---|---|---|---|---|
+| LO_LND07_x4 | +136k | +4094k | 83.1k | -46.2k | -37.5k | 0.99 | 0.67 |
+| LO_LNA04_x4 | +151k | +4109k | 73.5k | -41.3k | -49.2k | 0.88 | 0.60 |
+| LO_LNE04_x8 | +174k | +4132k | 71.3k | -51.0k | -42.9k | 0.85 | 0.73 |
+| NY_NMC04_x4 | +218k | +4176k | 84.3k | -70.2k | -42.9k | 0.99 | 1.00 |
+| NY_NMA07_x2 | +65k | +4023k | 80.6k | -66.4k | -42.9k | 0.98 | 0.98 |
+| LO_LND07_x4 + NY_NMC04_x4 | +354k | +4312k | 87.9k | -49.7k | -37.5k | 1.00 | 0.68 |
+| LO_LND07_x4 + NY_NMA07_x2 | +201k | +4158k | 82.4k | -45.9k | -37.5k | 0.97 | 0.66 |
+| LO_LNA04_x4 + NY_NMC04_x4 | +369k | +4327k | 75.9k | -44.8k | -49.2k | 0.86 | 0.62 |
+| LO_LNA04_x4 + NY_NMA07_x2 | +216k | +4174k | 73.5k | -41.1k | -49.2k | 0.86 | 0.58 |
+| LO_LNE04_x8 + NY_NMC04_x4 | +392k | +4350k | 73.7k | -54.5k | -42.9k | 0.83 | 0.74 |
+| LO_LNE04_x8 + NY_NMA07_x2 | +239k | +4196k | 72.3k | -50.8k | -42.9k | 0.84 | 0.72 |
+| NY_NMC04_x4 + NY_NMA07_x2 | +283k | +4241k | 84.1k | -70.0k | -42.9k | 0.97 | 0.98 |
+| LO_LND07_x4 + NY_NMC04_x4 + NY_NMA07_x2 | +419k | +4377k | 87.2k | -49.5k | -37.5k | 0.98 | 0.67 |
+| LO_LNA04_x4 + NY_NMC04_x4 + NY_NMA07_x2 | +434k | +4392k | 75.9k | -44.6k | -49.2k | 0.85 | 0.60 |
+| LO_LNE04_x8 + NY_NMC04_x4 + NY_NMA07_x2 | +457k | +4415k | 73.7k | -54.3k | -42.9k | 0.82 | 0.73 |
