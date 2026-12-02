@@ -26,3 +26,4 @@ W-SRVD (server D new Dallas 72.46.85.15 setup; started 18:58Z; id a855ef1f755bfd
 # update 17:15Z 2026-11-23: W-NYENG and W-SHORT: finished sub-agents, no restart needed (G ANSWER in MORNING.md). Live this session: W-GRIDOPS aafc0a5, W-COMBO2 a2f7e47, W-LAYERS2 a85dfc9, W-XSESS a63247c, W-SESSEND ae85600, W-WEIGHTS a910f4c, W-STYLES a5757a7, W-COMBINED a0f3b8b, W-LOCKINFO ae43c15, W-D8SPEC2 ad635c5, W-D8SPEC3 abaad1a, W-D8SPEC4 a89265e, W-EXITSTAT a4e185d, W-DATA afd4d6d, W-SEED ab21214, W-BRKT2 aa52fdd (finished).
 # update 02:00Z 2026-11-28: W-NYENG and W-SHORT remain finished sub-agents, no restart needed (G ANSWER in MORNING.md).
 # update 11:54Z 2026-12-02: W-NYENG, W-SHORT finished (no restart); W-P2A finished (combiner delivered 21:29Z), pass-2 cron-owned by W-P2P. G ANSWER in MORNING.md.
+# update 14:18Z 2026-12-02: W-NYENG, W-SHORT, W-P2A finished/cron-owned (G ANSWER in MORNING.md); E-ENGINE box1 0/24 known, see MORNING.
