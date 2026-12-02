@@ -515,3 +515,16 @@ Exact (keys + SZW3 + DLC N=3 + STK-6R), baseline 5/3/3/7 + the add-on lots:
 | A_V3C02_3 | +1132k (+12%) | 50.7k | -46.7k | -15.0k | +214k / 29.6k | +72k / 29.6k |
 | A_V3B12_2 | +1232k (+22%) | 48.8k | -45.1k | -14.9k | +250k / 27.3k | +86k / 27.3k |
 | A_V3B03_2 | +1145k (+13%) | 51.5k | -45.4k | -15.0k | +229k / 31.0k | +73k / 23.9k |
+
+### 13.4 Add-ons out of sample, V3B14 recent DD, combination (04:20-04:50Z)
+OOS method and tables are in the MORNING.md 04:20Z note. Exact rows (keys + SZW3 + DLC N=3 + STK -6R; the add-ons carry NO exit keys: KEYS6['MF7'/'MF8'] = none, manager inert; in-sample):
+
+| exact row (keys + SZW3 + DLC N=3 + STK-6R; add-ons keyless, in-sample) | ALL net | max DD | worst week | worst day | L6M net / DD | L3M net / DD |
+|---|---|---|---|---|---|---|
+| baseline 5/3/3/7 (18 lots) | +1013k (+0%) | 50.6k | -44.2k | -15.0k | +184k / 25.6k | +64k / 25.6k |
+| + B14 x3 (21) | +1250k (+23%) | 47.2k | -39.7k | -16.7k | +238k / 40.8k | +78k / 40.8k |
+| + B12 x2 (20) | +1232k (+22%) | 48.8k | -45.1k | -14.9k | +250k / 27.3k | +86k / 27.3k |
+| + B14 x2 (20) | +1156k (+14%) | 48.4k | -42.3k | -14.7k | +215k / 33.3k | +72k / 33.3k |
+| swap: MX02 4, MX16 2, N0083 6 + B14 x3 (18) | +1000k (-1%) | 39.5k | -29.6k | -13.2k | +190k / 30.7k | +61k / 30.7k |
+| + B14 x3 + B12 x2 (23) | +1470k (+45%) | 48.3k | -40.7k | -16.2k | +303k / 40.2k | +101k / 40.2k |
+| equal 18: MX02 4, MX16 2, N0122 2, N0083 5 + B14 x3 + B12 x2 | +1146k (+13%) | 43.6k | -23.8k | -12.5k | +242k / 32.9k | +84k / 32.9k |
