@@ -1,5 +1,8 @@
 # KO_PACK_33: V3T2N0122 (time_m_2, levels_vwap_break_1274 INVERSE, filters vwap+ema100+vr100_1.2+B_supertrend, bracket e_t120_s60_T0_cd5) - Asia V3 passer, FADE (INVERSE or reject: trades against the touch/break) (EX-PACKS, order 2026-12-01 23:xxZ; research only)
 
+**EXACT ENGINE (V3A02 = TL3_HF_V3A02, 1 lot, book MF1, fee in, 42 months, P0 to 10-30, in-sample; EX-GATE Asia_GATE_V3A_exact.csv):** P0..P4 +23,329 / +21,934 / +12,553 / +7,011 / +9,036; Aug-Oct 2023 +1,592, Jan-Mar 2025 +5,116; max DD 6,739; worst week 5,769; 42 months +75,992; 577 trades; long share 0.51; all five periods positive True; correlation with the four-mix 0.33, max |corr| with a live book 0.32.
+
+
 **Bar anchor of this pack's numbers: (a) stored `time_m_2` (session-first-trade buckets, merged prints at first-record time). Gate P0..P4 +22,803 / +15,998 / +14,887 / +11,641 / +8,701; tape on (a) +22,803 / +15,998 / +14,887 / +11,641 / +8,701; tape on the epoch row tm120 (b) +24,205 / +14,885 / +13,872 / +11,761 / +8,586. Code (a).**
 
 

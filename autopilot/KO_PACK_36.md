@@ -1,5 +1,8 @@
 # KO_PACK_36: V3T2N0123 (time_m_4, structure_libpattern_threebar_97866, filters vwap+ema500+vr800_1+B_adx_di, bracket e_t20_s15_T0_cd5) - Asia V3 passer, not a fade (trades with the move) (EX-PACKS, order 2026-12-01 23:xxZ; research only)
 
+**EXACT ENGINE (V3A28 = TL3_HF_V3A28, 1 lot, book MF1, fee in, 42 months, P0 to 10-30, in-sample; EX-GATE Asia_GATE_V3A_exact.csv):** P0..P4 +8,029 / +13,923 / +5,926 / +6,157 / +3,928; Aug-Oct 2023 +2,799, Jan-Mar 2025 +4,301; max DD 4,643; worst week 2,353; 42 months +46,379; 1432 trades; long share 0.60; all five periods positive True; correlation with the four-mix 0.22, max |corr| with a live book 0.20.
+
+
 **Bar anchor of this pack's numbers: (a) stored `time_m_4` (session-first-trade buckets, merged prints at first-record time). Gate P0..P4 +10,320 / +14,009 / +6,323 / +6,575 / +4,496; tape on (a) +10,871 / +13,848 / +6,323 / +7,214 / +4,496; tape on the epoch row tm240 (b) +13,602 / +11,697 / +5,510 / +6,825 / +5,840. For THIS pack the gate base differs from the stored row by at most 639 in a period: the gate scored its own T-record time-bar rebuild; the pack's vector and signals are on the stored row, which is what the relay should code and what the (a) numbers show. Code (a).**
 
 

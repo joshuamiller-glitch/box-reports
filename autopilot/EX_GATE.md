@@ -27,6 +27,17 @@ LABELS (every number): TAPE ESTIMATOR (ko_eval / ko_sf.evalrow code path), 1 lot
 
 Files: autopilot/session_proc/Asia_GATE_PASS.csv (MX + fades + controls, with exact P0..P4 / DD / QA / QB for MX), Asia_GATE_PASS_650.csv, Asia_GATE_PASS_V3.csv (per batch), Asia_GATE_V3_T2_corr.csv (118 passers ranked by correlation with the four-book mix, columns per book).
 
+
+## 3b. V3 batches T1 and T3 (tape, NARROW balanced 5-period cluster leads; file Asia_GATE_PASS_V3.csv, column batch)
+| batch | leads | gated | literal PASS | FULL-1 | AB | A (bar) | passers by family |
+|---|---|---|---|---|---|---|---|
+| T2 time | 489 | 460 | 118 | 261 | 327 | 454 | time 118 |
+| T1 price / volume (exact-split volume rows) | 554 | 508 | 98 | 159 | 181 | 266 | volume 59, price 15, delta 13, tick/imbalance 11 |
+| T3 cdr / imbalance | 544 | 517 | 43 | 89 | 111 | 207 | cdr_100 24, dib/vrb/drb 19 (imbalance rows are NON-PORTABLE) |
+
+## 3c. V3A exact (1 lot, MF1, 42 months): 35 sets = the 15 fade/inverse T2 passers + 20 low-correlation cluster leads (Asia_GATE_V3A_exact.csv)
+25 of 35 positive in all five exact periods; 13 also positive in both worst quarters; fade/inverse: 10 of 15 five-period positive, 6 with both quarters (V3A02, A01, A13, A14, A11, A10; numbers in the MORNING LEAD NOTE and the CSV). V3B00..V3B19 (3 fades + 17 leads from T1) queued class -3.
+
 ## 4. London and other sessions (step 2b)
 code/session_proc/run_session.py runs step 2b = this gate after step 2 (both-sided filter + clusters) and before step 3 (exact top-30) / step 5 (lineup). Input: SESSION_GATE_CELLS.csv (cid,row,base,variant,cell). gate.py reads GATE_SESS (0 Asia, 1 London) for the evaluator and needs the session's corrected bar root; London: stub until its step-1 population is final. Nothing else in the gate is Asia specific: neighbour ladders come from lad_map.csv and the exit grid from S.exits().
 
