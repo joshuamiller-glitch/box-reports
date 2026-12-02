@@ -344,3 +344,6 @@ time ET (bar close) | bar | E | module side | trade side | ema200 (value) | vr10
 - 20261110: AGREE. Tape entries none; pack TAKEN signal-bar closes (entry = close + 1 s or first print after) none.
 Overall: every TAKEN entry reproduces the tape list (entry within 3 s after bar close + 1 s).
 Note: NMU07 has NO TAKEN trade on these three dates (every eligible signal is blocked by a filter), so this check is a negative test only (the PASS/BLOCK values in the table carry the information); NMC01 (pack 76, same trigger) has trades on 11-06 and 11-10.
+
+
+FLAG (EX-LON2, 2026-12-02T21:45:28Z): held-out worst block -5.9% = WORSE than the NY-FIB base (the only clean NMU passer with a worse worst block); DD -2.6% and income +19.1% are better. Exact, in-sample / held-out as labelled above.
