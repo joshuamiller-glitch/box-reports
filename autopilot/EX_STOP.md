@@ -1351,3 +1351,93 @@ GREEDY lots (<= 3 per cell, <= 10 lots, DD first, income not below d1) picked on
 Key sets for NPC06, NPB04, NPB05, NPA10, NPC02 (12 settings each: REF, G 75/50, 85/50, 75/30, 67/50, TR50, G75-30+TR50, no-target G75/50 and TR50, cutat 15 / 30, stuck 30; exact 1-lot, 42 months; sets TL3_EXF_NPK_<cell>_*; 2,016 rows) queued in class -4 (backup of rows_c000_top first, reorder dry then live). Not read yet (see the LEAD NOTE below for the read).
 ### 12.5 Packs (item 4)
 No clean passer yet: the 28 cells that ran exact are all in-sample selections from 600 gate leads of a population with no null excess (KNOCKOUT_NYPM sec 1), so no signal tables for 20261106/09/10 were produced; they should wait for a cell that holds on the d1 add-on read.
+
+## 13. NY-FIB REPLACEMENT / SPLIT SCREEN on the d1 whole book (DIRECTIVE 2150Z item 2; EX-STOP; ENGINE numbers, no slippage; d1 = R2_AS + R2_LO_cap + R2_NY_cap + R2_NPd exact: +3788k (EX-NYPM quotes +3804k: window edge) / max DD 45.1k / worst week -28.9k / worst day -27.0k / last 13 and 26 weeks DD 33.2k)
+Method: (replay) the NY-FIB trades of the uncapped NY AM set TL3_EXF_R2_NY with 1-s tape paths, rules replayed, the day cap re-applied on the realised full stops, whole = d1 minus NY-FIB(replayed, capped) plus the variant (identity: replayed capped NY-FIB 679k vs exact 693k, the gap is layer interplay, removed by differencing against the replayed row); (exact) sets TL3_EXS_R2NY_S0..S4 / P1..P4 on the d1 NY AM set (hook dx_algo_ir: dcap / cool; ir_mgr part / cutat; second half-lot stream MF12 with its own G / TR key; 37 months; 333 rows in rows_c0000_top.txt, backup first, reorder dry then live). Equal income = NY-FIB part scaled so the whole book income equals d1 (linear lots). Held-out = fixed rule on the 10 two-period windows; WF = fixed rule vs d1 on rolling 2-week periods (bar 58%).
+### 13.1 REPLAY screen (all ideas, each one rule + the day cap)
+| NY-FIB variant (whole book d1) | income | max DD | worst week | worst day | L13 / L26 DD | held-out DD<=base / ww>=base | mean DD / income | WF | at EQUAL income (NY-FIB part x f): DD / ww / wd, L13 / L26 DD |
+|---|---|---|---|---|---|---|---|---|---|
+| a:S100 same lots +cap1 | +3637k | 59.0k | -37.7k | -31.9k | 33.9k / 47.1k | 3/10 / 3/10 | +16.8% / -4.7% | 51%  x1.29: 69.1k / -41.6k / -36.3k, L13 36.8k L26 51.1k |
+| a:S100 lots x1.20 (equal $ risk) +cap1 | +3743k | 65.6k | -40.4k | -34.9k | 35.9k / 49.5k | 3/10 / 3/10 | +26.7% / -1.6% | 36%  x1.07: 69.1k / -41.6k / -36.3k, L13 36.8k L26 51.1k |
+| a:S100+RE same lots +cap1 | +3561k | 73.1k | -37.7k | -43.3k | 41.0k / 73.1k | 3/10 / 3/10 | +40.8% / -6.9% | 49%  x1.50: 76.8k / -44.5k / -43.3k, L13 51.4k L26 76.8k |
+| a:S100+RE lots x1.20 (equal $ risk) +cap1 | +3651k | 74.6k | -40.4k | -43.3k | 45.1k / 74.6k | 1/10 / 3/10 | +50.4% / -4.3% | 36%  x1.25: 76.8k / -44.5k / -43.3k, L13 51.4k L26 76.8k |
+| a:S90 same lots +cap1 | +3541k | 68.6k | -34.1k | -30.3k | 38.6k / 68.6k | 3/10 / 3/10 | +34.1% / -7.5% | 57%  x1.57: 75.2k / -39.8k / -38.2k, L13 47.0k L26 70.2k |
+| a:S90 lots x1.33 (equal $ risk) +cap1 | +3684k | 69.5k | -37.4k | -34.9k | 43.5k / 69.5k | 1/10 / 1/10 | +46.9% / -3.4% | 36%  x1.18: 75.2k / -39.8k / -38.2k, L13 47.0k L26 70.2k |
+| a:S90+RE same lots +cap1 | +3537k | 78.2k | -37.7k | -46.5k | 41.0k / 78.2k | 3/10 / 3/10 | +43.6% / -7.6% | 54%  x1.59: 85.6k / -45.7k / -48.3k, L13 53.2k L26 85.6k |
+| a:S90+RE lots x1.33 (equal $ risk) +cap1 | +3679k | 82.4k | -42.2k | -47.5k | 47.9k / 82.4k | 2/10 / 3/10 | +59.5% / -3.5% | 34%  x1.19: 85.6k / -45.7k / -48.3k, L13 53.2k L26 85.6k |
+| a:S80 same lots +cap1 | +3468k | 63.6k | -31.7k | -30.3k | 36.6k / 61.3k | 0/10 / 3/10 | +38.2% / -9.4% | 46%  x1.90: 103.4k / -45.3k / -39.6k, L13 47.9k L26 69.3k |
+| a:S80 lots x1.50 (equal $ risk) +cap1 | +3647k | 82.7k | -37.8k | -34.8k | 42.9k / 60.3k | 0/10 / 2/10 | +61.1% / -4.1% | 33%  x1.26: 103.4k / -45.3k / -39.6k, L13 47.9k L26 69.3k |
+| a:S80+RE same lots +cap1 | +3483k | 77.8k | -35.0k | -45.3k | 37.0k / 77.8k | 1/10 / 3/10 | +48.2% / -9.3% | 42%  x1.82: 87.6k / -43.8k / -46.8k, L13 50.7k L26 87.6k |
+| a:S80+RE lots x1.50 (equal $ risk) +cap1 | +3670k | 83.8k | -40.3k | -46.2k | 45.4k / 83.8k | 0/10 / 2/10 | +68.0% / -3.9% | 30%  x1.21: 87.6k / -43.8k / -46.8k, L13 50.7k L26 87.6k |
+| a:S60 same lots +cap1 | +3476k | 71.3k | -45.3k | -29.0k | 40.8k / 41.3k | 3/10 / 3/10 | +25.5% / -8.6% | 51%  x1.85: 102.0k / -63.2k / -42.1k, L13 65.2k L26 65.2k |
+| a:S60 lots x2.00 (equal $ risk) +cap1 | +3843k | 107.5k | -66.4k | -45.5k | 71.0k / 71.0k | 0/10 / 1/10 | +91.7% / +2.7% | 25%  x0.93: 102.0k / -63.2k / -42.1k, L13 65.2k L26 65.2k |
+| a:S60+RE same lots +cap1 | +3471k | 70.5k | -38.6k | -42.9k | 42.0k / 70.5k | 3/10 / 4/10 | +41.7% / -8.9% | 48%  x1.88: 85.0k / -51.2k / -42.4k, L13 73.5k L26 74.6k |
+| a:S60+RE lots x2.00 (equal $ risk) +cap1 | +3832k | 89.0k | -53.0k | -42.3k | 78.7k / 78.7k | 0/10 / 2/10 | +85.1% / +2.1% | 25%  x0.94: 85.0k / -51.2k / -42.4k, L13 73.5k L26 74.6k |
+| d:SIN0.5@+10 +cap1 | +3695k | 43.4k | -33.5k | -26.2k | 31.9k / 31.9k | 7/10 / 4/10 | -1.6% / -2.4% | 42%  x1.16: 45.8k / -35.0k / -27.5k, L13 33.1k L26 33.1k |
+| d:SIN0.5@+20 +cap1 | +3657k | 43.3k | -28.3k | -27.0k | 32.6k / 38.3k | 8/10 / 5/10 | -2.3% / -3.5% | 57%  x1.24: 45.9k / -29.3k / -29.1k, L13 34.6k L26 34.6k |
+| d:SIN0.34@+20 +cap1 | +3606k | 46.4k | -28.6k | -27.5k | 31.7k / 46.4k | 6/10 / 8/10 | +1.8% / -5.0% | 60%  x1.37: 43.3k / -30.3k / -30.9k, L13 34.5k L26 41.4k |
+| d:SOUT0.33@-40 +cap1 | +3674k | 53.8k | -41.7k | -30.8k | 33.8k / 36.4k | 5/10 / 3/10 | +5.1% / -2.5% | 48%  x1.20: 58.1k / -45.2k / -33.8k, L13 35.8k L26 37.2k |
+| d:SOUT0.5@-40 +cap1 | +3599k | 51.7k | -40.4k | -31.2k | 33.6k / 39.2k | 4/10 / 4/10 | +5.6% / -4.4% | 49%  x1.39: 57.8k / -46.7k / -37.8k, L13 37.2k L26 37.8k |
+| d:SOUT0.33@-60 +cap1 | +3708k | 55.7k | -44.5k | -32.7k | 34.1k / 38.6k | 4/10 / 3/10 | +8.5% / -2.1% | 51%  x1.13: 59.3k / -47.2k / -34.9k, L13 35.4k L26 40.2k |
+| d:SIN.5@10 + SOUT.33@-40 +cap1 | +3597k | 46.6k | -35.2k | -30.3k | 31.8k / 44.2k | 1/10 / 1/10 | +6.4% / -4.4% | 52%  x1.39: 52.2k / -39.5k / -38.8k, L13 34.9k L26 42.7k |
+| d:cap1 + cut 45 min @ -0.25R | +3803k | 45.1k | -28.4k | -27.0k | 29.9k / 29.9k | 7/10 / 8/10 | +0.1% / +0.1% | 51%  x0.98: 45.0k / -28.3k / -26.8k, L13 29.7k L26 29.7k |
+| d:cool120 (instead of cap) | +3789k | 42.6k | -28.9k | -27.0k | 33.2k / 33.2k | 10/10 / 10/10 | -2.2% / +0.0% | 10%  x1.00: 42.5k / -28.9k / -26.9k, L13 33.2k L26 33.2k |
+| d:cap1 + cool30 | +3788k | 45.1k | -28.9k | -27.0k | 33.2k / 33.2k | 10/10 / 10/10 | +0.0% / -0.0% | 7%  x1.00: 45.1k / -28.9k / -27.0k, L13 33.2k L26 33.2k |
+| b:veto prevnet>=2763.64 +cap1 | +3670k | 40.2k | -28.9k | -27.0k | 33.2k / 33.5k | 9/10 / 10/10 | -6.9% / -4.5% | 28%  x1.21: 41.8k / -29.9k / -28.0k, L13 35.1k L26 35.1k |
+| b:veto lo2<=1.50 +cap1 | +3769k | 41.8k | -30.0k | -27.0k | 37.9k / 37.9k | 8/10 / 1/10 | -1.7% / -2.4% | 46%  x1.03: 42.1k / -30.2k / -27.1k, L13 38.3k L26 38.3k |
+| b:veto lo1<=1.25 +cap1 | +3738k | 41.8k | -28.3k | -27.0k | 31.0k / 31.0k | 7/10 / 7/10 | -3.2% / -2.0% | 42%  x1.08: 42.6k / -28.7k / -27.3k, L13 31.5k L26 31.5k |
+| b:veto lo2<=2.38 +cap1 | +3729k | 41.8k | -31.4k | -27.0k | 34.1k / 34.1k | 9/10 / 1/10 | -4.4% / -3.1% | 49%  x1.10: 42.7k / -31.8k / -27.4k, L13 35.1k L26 35.1k |
+| b:veto ret5>=53.05 +cap1 | +3682k | 45.2k | -25.4k | -28.9k | 37.2k / 45.2k | 6/10 / 7/10 | +1.4% / -2.8% | 39%  x1.19: 42.9k / -27.0k / -26.7k, L13 39.6k L26 42.9k |
+| b:veto lo2>=35.88 +cap1 | +3701k | 39.5k | -25.4k | -28.0k | 38.3k / 38.3k | 7/10 / 7/10 | -5.1% / -2.0% | 33%  x1.15: 43.0k / -27.9k / -29.4k, L13 40.4k L26 40.4k |
+| b:veto pos>=0.94 +cap1 | +3712k | 41.8k | -28.4k | -27.0k | 33.2k / 33.2k | 9/10 / 5/10 | -5.5% / -2.8% | 27%  x1.13: 43.0k / -28.6k / -27.6k, L13 34.4k L26 34.4k |
+| b:veto lo5<=3.06 +cap1 | +3710k | 41.8k | -28.9k | -27.0k | 34.3k / 34.3k | 7/10 / 5/10 | -1.9% / -2.4% | 25%  x1.13: 43.1k / -29.5k / -27.6k, L13 35.6k L26 35.6k |
+| b:veto (prevnet>=2763.64 OR lo2<=1.50) +cap1 | +3652k | 39.4k | -30.0k | -27.0k | 37.9k / 37.9k | 8/10 / 1/10 | -7.8% / -6.5% | 46%  x1.25: 42.2k / -31.6k / -28.2k, L13 41.4k L26 41.4k |
+| b:veto (prevnet>=2763.64 OR lo1<=1.25) +cap1 | +3653k | 40.6k | -28.3k | -27.0k | 31.0k / 33.5k | 6/10 / 7/10 | -9.4% / -5.7% | 48%  x1.25: 43.7k / -29.4k / -28.1k, L13 32.7k L26 34.6k |
+| b:veto (prevnet>=2763.64 OR lo2<=2.38) +cap1 | +3616k | 39.4k | -31.4k | -27.0k | 34.1k / 34.6k | 9/10 / 1/10 | -10.8% / -7.2% | 51%  x1.34: 43.2k / -32.9k / -28.6k, L13 37.6k L26 37.6k |
+| b:veto (prevnet>=2763.64 OR ret5>=53.05) +cap1 | +3616k | 52.6k | -25.4k | -34.1k | 37.2k / 52.6k | 6/10 / 8/10 | -0.6% / -5.9% | 45%  x1.34: 50.0k / -28.2k / -30.9k, L13 41.6k L26 50.0k |
+| b:veto (prevnet>=2763.64 OR lo2>=35.88) +cap1 | +3616k | 39.6k | -25.4k | -28.0k | 38.3k / 39.6k | 7/10 / 8/10 | -8.6% / -5.6% | 37%  x1.34: 43.2k / -28.3k / -31.2k, L13 43.2k L26 43.2k |
+| b:veto (prevnet>=2763.64 OR pos>=0.94) +cap1 | +3614k | 40.1k | -28.4k | -27.0k | 33.2k / 40.1k | 7/10 / 5/10 | -8.5% / -6.5% | 36%  x1.34: 40.3k / -28.9k / -28.6k, L13 36.3k L26 40.3k |
+| b:veto (prevnet>=2763.64 OR lo5<=3.06) +cap1 | +3620k | 39.4k | -28.9k | -27.0k | 34.3k / 34.6k | 9/10 / 5/10 | -9.4% / -6.0% | 36%  x1.33: 43.7k / -30.5k / -28.5k, L13 37.6k L26 37.6k |
+| b:veto (lo2<=1.50 OR lo1<=1.25) +cap1 | +3731k | 41.8k | -28.3k | -27.0k | 33.5k / 33.5k | 6/10 / 5/10 | -3.0% / -3.4% | 48%  x1.09: 42.7k / -28.7k / -27.4k, L13 34.3k L26 34.3k |
+| b:veto (lo2<=1.50 OR lo2<=2.38) +cap1 | +3729k | 41.8k | -31.4k | -27.0k | 34.1k / 34.1k | 9/10 / 1/10 | -4.4% / -3.1% | 49%  x1.10: 42.7k / -31.8k / -27.4k, L13 35.1k L26 35.1k |
+| b:veto (lo2<=1.50 OR ret5>=53.05) +cap1 | +3664k | 45.2k | -25.1k | -28.9k | 41.9k / 45.2k | 6/10 / 7/10 | -2.9% / -5.1% | 51%  x1.22: 45.9k / -27.4k / -26.9k, L13 45.9k L26 45.9k |
+| b:veto (lo2<=1.50 OR lo2>=35.88) +cap1 | +3692k | 43.0k | -25.2k | -28.0k | 43.0k / 43.0k | 6/10 / 7/10 | -1.8% / -4.0% | 52%  x1.16: 46.1k / -28.3k / -29.5k, L13 46.1k L26 46.1k |
+| b:veto (lo2<=1.50 OR pos>=0.94) +cap1 | +3680k | 41.8k | -29.3k | -27.0k | 37.9k / 37.9k | 8/10 / 3/10 | -3.9% / -5.0% | 45%  x1.19: 43.6k / -29.8k / -27.9k, L13 40.5k L26 40.5k |
+| b:veto (lo2<=1.50 OR lo5<=3.06) +cap1 | +3698k | 41.8k | -30.0k | -27.0k | 37.9k / 37.9k | 8/10 / 1/10 | -1.3% / -4.1% | 42%  x1.15: 43.3k / -31.0k / -27.7k, L13 40.0k L26 40.0k |
+| b:veto (lo1<=1.25 OR lo2<=2.38) +cap1 | +3678k | 41.8k | -31.4k | -27.0k | 29.7k / 30.6k | 7/10 / 6/10 | -4.9% / -4.4% | 49%  x1.19: 43.7k / -32.2k / -27.9k, L13 30.8k L26 32.5k |
+| b:veto (lo1<=1.25 OR ret5>=53.05) +cap1 | +3649k | 45.2k | -25.1k | -28.9k | 34.9k / 45.2k | 6/10 / 7/10 | -2.0% / -4.4% | 52%  x1.26: 42.0k / -25.3k / -27.2k, L13 37.7k L26 42.0k |
+| b:veto (lo1<=1.25 OR lo2>=35.88) +cap1 | +3663k | 40.5k | -24.6k | -28.0k | 36.1k / 36.1k | 7/10 / 7/10 | -5.9% / -3.7% | 48%  x1.23: 43.5k / -29.7k / -30.1k, L13 38.8k L26 38.8k |
+| b:veto (lo1<=1.25 OR pos>=0.94) +cap1 | +3664k | 41.8k | -29.5k | -27.0k | 31.0k / 32.9k | 10/10 / 5/10 | -5.7% / -4.4% | 48%  x1.22: 44.0k / -30.0k / -28.0k, L13 32.5k L26 35.6k |
+| b:veto (lo1<=1.25 OR lo5<=3.06) +cap1 | +3672k | 41.8k | -29.2k | -27.0k | 31.0k / 31.0k | 7/10 / 6/10 | -3.7% / -3.8% | 43%  x1.21: 43.8k / -29.7k / -27.9k, L13 32.4k L26 32.4k |
+| b:veto (lo2<=2.38 OR ret5>=53.05) +cap1 | +3636k | 46.3k | -25.1k | -28.9k | 38.1k / 46.3k | 6/10 / 7/10 | -2.8% / -5.5% | 58%  x1.29: 42.2k / -25.4k / -27.4k, L13 42.2k L26 42.2k |
+| b:veto (lo2<=2.38 OR lo2>=35.88) +cap1 | +3667k | 39.5k | -24.6k | -28.0k | 39.3k / 39.3k | 8/10 / 7/10 | -6.4% / -4.3% | 60%  x1.22: 42.5k / -29.5k / -30.0k, L13 42.5k L26 42.5k |
+| b:veto (lo2<=2.38 OR pos>=0.94) +cap1 | +3652k | 41.8k | -32.8k | -27.0k | 34.1k / 34.1k | 9/10 / 3/10 | -6.9% / -5.5% | 48%  x1.25: 44.2k / -34.3k / -28.2k, L13 36.7k L26 37.4k |
+| b:veto (lo2<=2.38 OR lo5<=3.06) +cap1 | +3690k | 41.8k | -31.4k | -27.0k | 34.1k / 34.1k | 9/10 / 1/10 | -4.4% / -4.0% | 51%  x1.17: 43.4k / -32.1k / -27.8k, L13 35.9k L26 35.9k |
+| b:veto (ret5>=53.05 OR lo2>=35.88) +cap1 | +3623k | 52.2k | -25.4k | -35.9k | 38.3k / 52.2k | 5/10 / 7/10 | +5.7% / -4.4% | 37%  x1.32: 50.5k / -28.1k / -33.5k, L13 42.9k L26 50.5k |
+| b:veto (ret5>=53.05 OR pos>=0.94) +cap1 | +3649k | 45.2k | -22.7k | -28.9k | 37.2k / 45.2k | 5/10 / 7/10 | -1.0% / -4.5% | 43%  x1.26: 44.3k / -22.4k / -27.2k, L13 40.6k L26 42.0k |
+| b:veto (ret5>=53.05 OR lo5<=3.06) +cap1 | +3623k | 49.6k | -25.1k | -28.9k | 38.2k / 49.6k | 5/10 / 8/10 | +4.3% / -4.6% | 45%  x1.32: 46.2k / -25.4k / -27.6k, L13 42.8k L26 46.2k |
+| b:veto (lo2>=35.88 OR pos>=0.94) +cap1 | +3699k | 44.7k | -24.6k | -28.0k | 38.3k / 38.3k | 6/10 / 7/10 | +0.4% / -2.7% | 39%  x1.15: 49.3k / -28.0k / -29.4k, L13 40.5k L26 40.5k |
+| b:veto (lo2>=35.88 OR lo5<=3.06) +cap1 | +3660k | 40.5k | -22.9k | -28.0k | 39.4k / 39.4k | 6/10 / 7/10 | -3.3% / -3.2% | 43%  x1.23: 46.6k / -25.4k / -30.2k, L13 42.9k L26 42.9k |
+| b:veto (pos>=0.94 OR lo5<=3.06) +cap1 | +3635k | 41.8k | -29.5k | -27.0k | 34.3k / 34.3k | 7/10 / 3/10 | -4.4% / -4.9% | 28%  x1.29: 44.8k / -30.3k / -28.4k, L13 37.2k L26 37.2k |
+Top single entry vetoes by DD at equal income (in-sample, thresholds from the whole sample, ~250 tested): prevnet >= $2.8k (skip the entry after a big winner) 41.8k, lo2 <= 1.5 42.1k, lo1 <= 1.25 42.6k, ret5 >= 53 pts 42.9k, lo2 >= 36 pts 43.0k, pos >= 0.94 43.0k, lo5 <= 3 43.1k vs 45.1k; walk-forward 25-49%, held-out DD 6-9 of 10: no confirmation condition holds up (OR-pairs: no better).
+### 13.2 EXACT rows (NY AM set replaced inside d1)
+| NY-FIB variant (whole book d1) | income | max DD | worst week | worst day | L13 / L26 DD | held-out DD<=base / ww>=base | mean DD / income | WF | at EQUAL income (NY-FIB part x f): DD / ww / wd, L13 / L26 DD |
+|---|---|---|---|---|---|---|---|---|---|
+| d1 as built (exact) | +3788k | 45.1k | -28.9k | -27.0k | 33.2k / 33.2k | 10/10 / 10/10 | +0.0% / +0.0% | 0%  x1.00: 45.1k / -28.9k / -27.0k, L13 33.2k L26 33.2k |
+| S0 split 2+2 half lots, both G 30/75 (identity of the split) | +3809k | 44.9k | -28.8k | -26.9k | 33.5k / 33.5k | 7/10 / 8/10 | -0.1% / +0.6% | 88%  x0.97: 44.8k / -28.7k / -26.8k, L13 33.2k L26 33.2k |
+| S1 split: second half later arm G 50/75 | +3789k | 46.5k | -31.1k | -26.9k | 25.8k / 26.9k | 4/10 / 4/10 | -3.2% / +1.4% | 51%  x1.00: 46.5k / -31.1k / -26.9k, L13 25.8k L26 26.9k |
+| S2 split: second half G 50/67 | +3639k | 39.4k | -33.6k | -26.9k | 30.4k / 30.4k | 8/10 / 1/10 | -10.6% / -3.1% | 60%  x1.28: 46.3k / -35.5k / -29.0k, L13 32.4k L26 32.4k |
+| S3 split: second half trail TR 50/1.0 | +3732k | 58.7k | -33.7k | -26.9k | 32.1k / 33.0k | 4/10 / 3/10 | +11.2% / -1.9% | 52%  x1.09: 61.4k / -34.3k / -27.5k, L13 32.9k L26 33.5k |
+| S4 split: second half tighter keep G 30/85 | +3814k | 45.6k | -28.0k | -26.9k | 33.7k / 33.7k | 5/10 / 7/10 | +0.1% / +0.2% | 81%  x0.96: 45.5k / -27.9k / -26.8k, L13 33.4k L26 33.4k |
+| P1 cap + part exit 1/3 of lots at -0.33R | +3672k | 46.0k | -31.2k | -25.5k | 32.6k / 32.6k | 6/10 / 4/10 | -3.0% / -3.2% | 70%  x1.20: 47.0k / -32.1k / -26.8k, L13 34.6k L26 34.6k |
+| P2 cap + cutat 45 min @ -0.25R | +3763k | 45.2k | -30.2k | -27.0k | 27.6k / 29.5k | 6/10 / 3/10 | +3.8% / -1.2% | 40%  x1.04: 45.9k / -30.5k / -27.1k, L13 27.8k L26 29.8k |
+| P3 cool-down 120 min instead of the day cap | +3783k | 44.0k | -28.9k | -25.4k | 33.2k / 33.2k | 10/10 / 5/10 | -1.0% / -0.1% | 19%  x1.01: 44.0k / -28.9k / -25.4k, L13 33.3k L26 33.3k |
+| P4 cap + part 1/3 at -0.33R + cutat 45/-0.25R | +3655k | 46.0k | -31.2k | -25.5k | 29.3k / 29.3k | 1/10 / 3/10 | +1.5% / -4.0% | 60%  x1.24: 47.2k / -32.2k / -26.3k, L13 30.8k L26 30.8k |
+### 13.3 Replace NY-FIB lots by other NY AM cells (item e; exact 1-lot bare series of 65 NY AM cells positive in all five periods, linear lots <= 4 per cell, <= 12 lots, two-phase greedy: reach 97% of d1 income, then add only while DD falls with income <= 105%; picked on 3 of 5 periods and read on 2)
+| NY-FIB weight | cells added (lots) | income | max DD | worst week | worst day | L13 / L26 DD | DD at equal income | held-out (3 of 5 pick, 2 read) DD<=base / ww>=base / mean DD / income | WF |
+|---|---|---|---|---|---|---|---|---|---|
+| 1.00 | NMA05 x1 | +3854k | 41.8k | -26.4k | -27.0k | 36.1k / 36.1k | 41.1k (-8.8%) | 6/10 / 3/10 / +0.9% / +3.0% | 51% |
+| 0.50 | NME03 x1 NME08 x1 | +3847k | 42.3k | -29.8k | -27.5k | 33.8k / 42.3k | 41.6k (-7.7%) | 4/10 / 4/10 / +4.3% / -1.5% | 51% |
+| 0.00 | NME03 x1 NMU04 x2 | +3741k | 57.5k | -36.5k | -43.5k | 40.3k / 57.5k | 58.2k (+29.2%) | 2/10 / 4/10 / +31.0% / -2.3% | 49% |
+### 13.4 VERDICT (engine numbers; d1 +3788k / 45.1k / -28.9k)
+Nothing replaces or splits NY-FIB with a held-out whole-book DD gain at equal income. (a) smaller stops with rescaled lots: worse (DD 59-107k). (b) confirmation vetoes: in-sample -5% to -7% DD at equal income, fail walk-forward. (c) split into two half-lot streams (exact): the identity split S0 reproduces d1 (+3809k / 44.9k); a later-arming second half (S1) leaves full-sample DD unchanged (46.5k) but cuts the RECENT drawdown: last 13 wks 25.8k and last 26 wks 26.9k vs 33.2k (-22% / -19%) at income -0.0%, held-out whole-sample 4 of 10; the looser keep G 50/67 (S2) gives DD 39.4k (-13%) at income -3.9% but worst week -33.6k (worse) and at equal income 46.3k (no gain), held-out DD 8 of 10 / worst week 1 of 10; the trail (S3) is worse (58.7k). (d) part exit with the cap on d1 (P1): DD 46.0k, worse; cap + cutat 45 min @ -0.25R (P2): DD 45.2k unchanged full-sample, recent windows L13 27.6k / L26 29.5k (-17% / -11%), held-out 6 of 10, WF 40%; both together (P4): worse. Cool-down 120 min instead of the day cap (P3): income -0.1%, DD 44.0k (-2.4%), worst day -25.4k vs -27.0k, held-out DD 10 of 10 (worst week 5 of 10), WF 19%: the only row with a clean DD held-out, but only 1.1k of drawdown. (e) replacing NY-FIB lots by other NY AM cells: held-out DD at or below d1 in 4-6 of 10 at weights 1.0 / 0.5 and 2 of 10 with no NY-FIB; full-sample greedy rows reach 41.8-42.3k at +0% income but do not hold out. RECENT-ONLY candidates (for the recents-first rule, not for the whole history): S1 (later arm G 50/75 on the second half) and P2 (cap + cutat 45 / -0.25R). The whole-book DD (45.1k, March 2026) is set by Asia / NY AM weeks together; NY-FIB's share cannot be removed by a different exit or entry on the same trigger without giving up as much income.
