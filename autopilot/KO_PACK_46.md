@@ -485,3 +485,14 @@ time ET (bar close) | bar | E | module side | trade side | ema200 (value) | vr10
 2026-11-10 01:26:51 | 39351 | E | -1 | -1 | BLOCK c28002.75 ema200 27961.78 | BLOCK vr1.356 | BLOCK state+1 | BLOCK | -
 ```
 
+
+
+## BAR SIZE TABLE for the Asia session, vsess_80 (added 03:34Z, order DIRECTIVE_20261202_0410Z item 5)
+Derivation (code in the builder section above: `thr = np.maximum(svol / P, 1.0)` with P = 80, `svol[print] = sc['sess_vol'][session code][ix]`, N_eff = `ceil(thr - 1e-9)` contracts via `need`): for the Asia session (code 0) of trading date td, sess_vol(td) = MEDIAN of the Asia-session volumes (contracts, all prints) of the 20 table rows BEFORE td (rows with value > 0, at least 5, rows = corrected stats table incl. the repaired 122 dates and the MBO-filled 2026-11-02..05), trailing, whole-date constant; threshold = sess_vol / 80 (a float, NOT rounded in the table); the exact-split rule closes each bar at ceil(threshold) contracts and splits the crossing print.
+```
+td | prior 20 table dates | median Asia volume of those 20 (= sess_vol) | threshold = sess_vol/80 | N_eff = ceil | observed contracts per full Asia bar (local exact-split xR rows)
+20261106 | 20261009 .. 20261105 | 81,574.0 | 1,019.675 | 1,020 | 1,020 on all 129 full bars
+20261110 | 20261013 .. 20261109 | 86,371.5 | 1,079.644 | 1,080 | 1,080 on all 59 full bars
+```
+Prior-20 Asia volumes used for 20261110 (oldest first): 85,212 57,292 111,514 65,325 76,729 77,936 86,630 88,843 88,022 86,113 66,450 54,773 104,646 117,552 74,429 67,753 184,771 103,784 131,618 109,651; for 20261106 (oldest first): 56,511 61,613 85,212 57,292 111,514 65,325 76,729 77,936 86,630 88,843 88,022 86,113 66,450 54,773 104,646 117,552 74,429 67,753 184,771 103,784. Even count: np.median = mean of the 10th and 11th sorted values.
+**Our N_eff EQUALS the relay's table: 1,020 for 20261106 and 1,080 for 20261110.** (The corrected table matters: the stored pre-fix table lacks the repaired days and the hole days 11-02..05.)
