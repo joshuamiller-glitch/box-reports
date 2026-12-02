@@ -178,3 +178,20 @@ MX03 x2: +3,804k (0.0%), DD 42.6k, WW -28.3k, WF 55%; MX48 x2: +3,878k (+2.0%), 
 Held-out over all Asia rows (incl. these): DD <= d1 5 of 10, worst week 4 of 10, mean DD +1.2%.
 ## 8c. Shadow-confirmation entries on NY-FIB / MX02 / V3A02 (replay on d1 trades, shadow = the book's own d1 trades closed before entry; CONF = take only if the shadow won its last N signals, BAN = skip if it lost its last N)
 At income >= 97%: best MX02 BAN N=2 f=0: income -0.6%, DD 41.9k, WW -26.9k, WF 25%; CONF MX02 N=2 half: -2.6%, 42.2k, WF 46%. Joint CONF on all three books N=2 half: income -7.8%, DD 39.3k, WW -26.0k, WF 57% (not equal income). HELD-OUT: floor 97% DD <= base 6/10, WW 4/10, mean DD -2.5%; floor 90% 10/10 DD (mean -8.9%) but at -8..-10% income. Verdict: does not pass at equal income.
+
+# ROUND 9 (order 2210Z): Asia leads in the new score = income per unit of max DD, on the v83 base (d1 + Asia entry delay 15 min); engine numbers, no slippage
+Status: the exact delayed sets (TL3_EXF_DLY_*; v83 rule coded as pre-filtered events: Asia events with ET clock in [18:00:00,18:15:00) dropped, incl. the added cells' own streams; MX16 loses 433 of 1,970 events, V3A02 28, V3B14 168 of 1,213, BOTH14 257 of 1,628, V3C18 56, MX22 27; MX02 and N0083 none) are queued (296 rows) and were still running when this was written; reader = code/ex_regime/read_dly.py. The table below is a REPLAY (closed-P&L: Asia trades with entry in [18:00,18:15) removed from each existing exact set, layers not re-run), to be replaced by the exact rows.
+Base (replay): v82 d1 +3,804k / 45.1k / -28.9k; v83 base +3,753k / DD 38.6k / WW -27.7k / WD -29.4k (income / DD 97.1; income / |WW| 136).
+| Asia row + delay (replay) | L13 net/DD | L26 net/DD | income | max DD | WW | income/DD | income/|WW| | income at DD = base (linear) / extra | window WF |
+|---|---|---|---|---|---|---|---|---|---|
+| base v83 | +363k/29.8k | +831k/29.8k | +3,753k | 38.6k | -27.7k | 97.1 | 136 | - | - |
+| V3B14 x1 | +368k/28.0k | +852k/29.4k | +3,838k (+2.3%) | 39.7k | -26.1k | 96.6 | 147 | -18k | 58% |
+| V3B14 x2 + MX16 2 | +360k/28.3k | +833k/28.3k | +3,790k (+1.0%) | 41.0k | -25.9k | 92.5 | 146 | -179k | 63% |
+| V3B14 x3 | +374k/25.6k | +880k/29.4k | +3,964k (+5.6%) | 42.6k | -25.7k | 93.0 | 154 | -161k | 57% |
+| BOTH14_cusum_28 x3 | +376k/33.7k | +857k/33.7k | +3,813k (+1.6%) | 38.3k | -23.9k | 99.5 | 160 | +91k | 78% |
+| V3C18 x4 | +364k/34.3k | +858k/34.3k | +3,924k (+4.6%) | 37.6k | -20.5k | 104.3 | 191 | +277k | 40% |
+| MX22 x4 | +368k/29.7k | +834k/30.6k | +3,756k (+0.1%) | 38.9k | -26.8k | 96.6 | 140 | -21k | 64% |
+| V3B14 x3 + BOTH14 x3 | +387k/34.6k | +906k/34.6k | +4,024k (+7.2%) | 41.1k | -25.0k | 98.0 | 161 | +32k | 55% |
+Reading: with the delay in the base, the V3B14 rows no longer improve income per DD (the delay already removes the early-open DD: base DD falls 45.1k to 38.6k), while BOTH14 x3 and V3C18 x4 still do (income/DD 99.5 and 104.3, extra income at equal DD +91k and +277k; worst week -23.9k and -20.5k vs -27.7k). The delay removes 14-16% of V3B14 / BOTH14 entries; BOTH14 keeps its edge (walk-forward 78%), V3C18 has better income/DD but walk-forward 40%.
+HELD-OUT on income/DD (pick on 3 periods the row with the highest income/DD, read on 2): the picked row beats the v83 base in 9 of 10 splits (mean income/DD 38.7 vs 35.3); picks were V3B14 x3, V3B14 x3 + BOTH14 x3, V3C18 x4. Per-period income/DD base: P0 25.6, P1 18.5, P2 15.3, P3 19.0, P4 18.3; BOTH14 x3: 23.3, 21.2, 18.1, 19.4, 18.7 (better in 4 of 5); V3C18: 23.1, 22.4, 18.1, 19.9, 18.6 (better in 4 of 5).
+Caveats: replay (not exact) until the DLY sets land; the equal-DD size is the linear scale-up of the series (the layers re-run at scaled lots and the DD-vs-lots non-linearity of item 3 belong to the scaling-ladder work, not done here).
