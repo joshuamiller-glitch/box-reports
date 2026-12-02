@@ -528,3 +528,20 @@ OOS method and tables are in the MORNING.md 04:20Z note. Exact rows (keys + SZW3
 | swap: MX02 4, MX16 2, N0083 6 + B14 x3 (18) | +1000k (-1%) | 39.5k | -29.6k | -13.2k | +190k / 30.7k | +61k / 30.7k |
 | + B14 x3 + B12 x2 (23) | +1470k (+45%) | 48.3k | -40.7k | -16.2k | +303k / 40.2k | +101k / 40.2k |
 | equal 18: MX02 4, MX16 2, N0122 2, N0083 5 + B14 x3 + B12 x2 | +1146k (+13%) | 43.6k | -23.8k | -12.5k | +242k / 32.9k | +84k / 32.9k |
+
+## 14. LONDON add-ons held-out (EX-LON2 non-L2 passers vs the live London row TL3_DX_LO_EXJ_V47: exact $283k / DD 119.3k / worst week -33.5k, 42m window; 05:50Z)
+Method: baseline = exact live London series (all books); add-on = exact 1-lot bare MF1 series of TL3_HF_<cell> x k lots (0..8; the London layers SZW3 / DLC / STK are NOT applied to the add-on: approximation, pessimistic on DD as in the Asia check); 10 splits: choose k on 3 of the 5 periods P0..P4 (max training income with training DD and worst week within 5% of the baseline), read on the other 2; held-out deltas in $k (income, worst week: negative = worse) and % (DD: negative = lower).
+
+| cell | in-sample +2 lots: net / DD / ww | held-out (tol 5%): picked | lots by split | income delta (\$k, mean) | DD delta (mean %) | worst wk delta (\$k) | splits DD<=base / ww>=base |
+|---|---|---|---|---|---|---|---|
+| LNB06 | +435k / 80.3k / -31.2k | 10/10 | 1577778888 | +219 | -13.2% | -5.0 | 7 / 4 |
+| LNB03 | +427k / 93.8k / -29.7k | 9/10 | 0233333333 | +71 | +6.7% | +0.1 | 6 / 6 |
+| LNB09 | +452k / 86.1k / -28.0k | 10/10 | 4386866868 | +199 | -2.5% | -0.1 | 6 / 6 |
+| LNB07 | +412k / 95.4k / -28.0k | 10/10 | 8358668666 | +166 | -0.4% | -0.3 | 7 / 5 |
+| LNC08 | +500k / 75.6k / -26.5k | 10/10 | 1678888888 | +305 | -3.9% | -1.4 | 7 / 6 |
+| LNC10 | +414k / 95.1k / -31.1k | 10/10 | 2165655855 | +127 | -6.0% | -3.3 | 5 / 4 |
+| LNC03 | +471k / 122.4k / -37.7k | 4/10 | 1102002000 | +17 | +5.5% | -1.3 | 6 / 6 |
+| LNA03 | +357k / 101.6k / -37.8k | 4/10 | 6105005000 | +26 | +5.0% | -3.7 | 7 / 6 |
+| LNA08 | +319k / 98.2k / -36.4k | 10/10 | 8218118111 | +30 | -3.9% | -3.5 | 7 / 4 |
+| LNB04 | +387k / 98.1k / -35.5k | 9/10 | 0181531531 | +56 | +2.0% | -6.5 | 7 / 5 |
+| LND02 | +366k / 116.9k / -31.4k | 7/10 | 1060230233 | +36 | +9.1% | -1.8 | 4 / 5 |

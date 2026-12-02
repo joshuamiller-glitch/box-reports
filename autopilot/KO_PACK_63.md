@@ -1,0 +1,652 @@
+# KO_PACK_63: LNC10 = LT181 (London, cusum_20, levels_fib60_false_break_native_51317, filters vwap+ema500+vr800_1+B_supertrend, bracket e_t120_s60_T0_cd5) - London non-L2 candidate (EX-PACKS, 2026-12-02; research only)
+
+**Tape (EX-LON2 gate sheet, tape 1 lot, $4.84, session 1, in-sample) and the exact numbers (line above) are both in-sample.** Gate sheet base P0..P4 +16,454 / +24,636 / +11,290 / +15,120 / +9,010; this page's own run on the locally rebuilt rows (2026-08..11 only, so only P0 is partial): see signal tables. Gate: status PASS, tierA True, tierAB True, tierFULL1 True; trigger perturbations failed 0 of 1, bracket 0 of 3, bar 0 of 2. Correlations: London +0.026, MF1 -0.047, MF2 +0.030, MF3 +0.167; max |corr| with a live book 0.167. NO L2 input in this cell.
+**EXACT ENGINE (LNC10 = TL3_HF_LNC10, 1 lot, book MF1, fee in, 42 months, in-sample; EX-LON2 London_ABCD_exact.csv):** P0..P4 +8,847 / +25,388 / +11,213 / +13,048 / +4,639; Aug-Oct 2023 +1,602, Jan-Mar 2025 +3,477; max DD 15,247; worst week 5,049; 42 months +65,173; 581 trades; long share 0.58; all five periods positive True.
+**Row type:** price-family event bars (cusum / range) scaled by the daily range; the edge depends on reproducing h = {N_} x s_rng ticks bar for bar.
+
+## Definitions
+Cell: row `cusum_20`, base `LAD_levels_fib60_false_break_native_51317_both_INV`, filter set `vwap+ema500+vr800_1+B_supertrend`, bracket `e_t120_s60_T0_cd5`. Session: London (sess_id % 10 == 1, 02:00-08:30 ET), part 0, flat at 08:30 ET.
+
+## Bar row: cusum_20 (CUSUM-filter event bars on print price changes; price-family scale row)
+```
+# th_bars/kernels.py k_cusum (verbatim)
+@njit(cache=True)
+def k_cusum(ts,px,sz,side,iid,key,hth,cap):
+    """CUSUM filter on print price changes (ticks); event when S+>h or S-<-h; bar = interval since previous event"""
+    nn=len(ts); out=np.zeros((cap,NC),np.int64); nb=0; opn=False; bidx=0
+    o=h=l=c=0; vol=0; n=0; dlt=0; t0=0; sp=0.0; sn=0.0
+    for i in range(nn):
+        if i>0 and (key[i]!=key[i-1] or iid[i]!=iid[i-1]):
+            if opn:
+                _emit(out,nb,key[i-1],bidx,o,h,l,c,vol,n,dlt,t0,ts[i-1],ts[i-1],iid[i-1],1); nb+=1
+            opn=False; bidx=0
+        p=px[i]
+        if not opn:
+            opn=True;o=p;h=p;l=p;vol=0;n=0;dlt=0;t0=ts[i];sp=0.0;sn=0.0
+        else:
+            d=p-px[i-1]; sp=max(0.0,sp+d); sn=min(0.0,sn+d)
+        if p>h: h=p
+        if p<l: l=p
+        c=p;vol+=sz[i];n+=1;dlt+=side[i]*sz[i]
+        if sp>hth[i] or sn<-hth[i]:
+            _emit(out,nb,key[i],bidx,o,h,l,c,vol,n,dlt,t0,ts[i],ts[i],iid[i],0); nb+=1; bidx+=1; opn=False
+    if opn:
+        _emit(out,nb,key[nn-1],bidx,o,h,l,c,vol,n,dlt,t0,ts[nn-1],ts[nn-1],iid[nn-1],1); nb+=1
+    return out[:nb]
+# th_bars/build_month.py: scales() and the cusum call (verbatim)
+def scales():
+    d=pd.read_parquet(BARS+'stats_day.parquet').sort_values('td').reset_index(drop=True)
+    s=pd.read_parquet(BARS+'stats_sess.parquet')
+    out={'td':d.td.values}
+    for c in ('vol','n','dol','rng','rv'):
+        x=d[c].values.astype(float); r0=np.median(x[:60]); tr=np.full(len(x),r0)
+        for i in range(len(x)):
+            w=x[max(0,i-20):i]; w=w[w>0]
+            if len(w)>=5: tr[i]=np.median(w)
+        out['abs_'+c]=tr; out['s_'+c]=tr/r0
+    sv={}
+    for code in range(6):
+        q=s[s.code==code].set_index('td').vol.reindex(d.td.values)
+        x=q.values.astype(float); tr=np.full(len(x),np.nan)
+        for i in range(len(x)):
+            w=x[max(0,i-20):i]; w=w[w>0]
+            if len(w)>=5: tr[i]=np.median(w)
+        f=pd.Series(tr).bfill().ffill().values; sv[code]=f
+    out['sess_vol']=sv
+    return out
+        ix=np.searchsorted(ts,out[:,11],side='right'); ixc=np.minimum(ix,len(ts)-1)
+    key=td*10+code; sc=scales(); ix=np.searchsorted(sc['td'],td); ix=np.minimum(ix,len(sc['td'])-1)
+    S={c:sc['s_'+c][ix] for c in ('vol','n','dol','rng')}
+    R8=[10,14,20,28,40,56,80,112]
+        for p in R8: save(f'cusum_{p}',k_cusum(ts,px,sz,side,iid,key,np.maximum(2.0,p*S['rng']),cap))
+```
+- h = max(2.0, 20 x s_rng(td)) TICKS (s_rng from the corrected stats table: median of the prior 20 larger-UTC-piece daily ranges / 191.5, per trading date). On every print the kernel adds the print-to-print price change (ticks) to S+ = max(0, S+ + dp) and S- = min(0, S- + dp); an event (bar close) when S+ > h or S- < -h, then both reset; the bar is the span between events (o/h/l/c of the prints inside); session or contract change closes a part-1 stub and restarts. Which prints count: MBO T records (the stored rule). The activity-family 'native' MACD below uses ref_spb of the FIRST 2000 bars of this row (2023-04), unchanged by the scale fix; the local rebuild of this page's vector uses stored 2023-04 plus rebuilt 2026-08..11 (junction affects only the first few thousand bars after it).
+
+## EX-PACKS CODE-LEVEL DEFINITIONS (code/hf/ko_pack2.py 300 with V3_* env and BARS_DIR, SESS=1, regenerates this)
+### EX-PACKS appendix generated by code/hf/ko_pack2.py (pack 300, row cusum_20, 111734 bars, row first bar 2026-08-02 18:00:00 ET, last bar 2026-11-13 16:59:59 ET; base LAD_levels_fib60_false_break_native_51317_both_INV; filter set vwap+ema500+vr800_1+B_supertrend; mask 8457)
+- last PASS signal bar of this run = 108859 (2026-11-12 08:07:35 ET); base signals in eligible Asia bars 1841, pass 160 (same counts as the pack above if equal to the Counts line)
+### GENERIC V3 PACK for cell LNC10: row cusum_20, trigger trig_levels_fib60 / false_break_native / {"M": 2, "k": 0.5}, filter set vwap+ema500+vr800_1+B_supertrend
+#### Trigger: trig_levels_fib60 variant false_break_native {"M": 2, "k": 0.5}; the cell is INVERSE (module side flipped, filters / entry / bracket on the flipped side)
+- trig_levels_fib60.py is a shim to triggers_d/lv_fib60.py. Level lines (1-minute line store, raw prices, each value known at the START of the minute, read for a bar at T0 = previous bar's t_close in whole seconds: last minute start <= T0, stale limit 120 s): ['FIB60_R236', 'FIB60_R382', 'FIB60_R500', 'FIB60_R618', 'FIB60_R650', 'FIB60_R786', 'FIB60_E1272', 'FIB60_E1618', 'FIB60_E2000']. Every line is tested; the first line in this order with an event is `fired`; a bar with long and short events on different lines is dropped. Code (verbatim):
+```
+# triggers_d module + lv_base.make + fd_common (verbatim)
+"""W-GRIDD levels: Fibonacci of the last confirmed 60-minute swing leg (see lv_fibleg)."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import lv_fibleg as F
+FAMILY='levels'; NAME='fib60'; OWNER='W-GRIDD'; DATA_NEED='none (swing legs from own chart bars, fractal pivots confirmed after 2 bars)'
+DEFAULTS=dict(variant='reject',tol=0.5,conf='close')
+GRID,signal_fn,state_fn=F.build('60'); GRID_AXES=('n|M|tol','k|conf')
+
+"""W-GRIDD levels: FIBONACCI of the last confirmed swing leg (zigzag of fractal pivots, size s in 5/15/60 minutes). Lines FIB<s>_R236..R786 (+R650 golden pocket 61.8-65) and extensions E1272 E1618 E2000 (see fd_levels2.py for the confirmation rule).
+Variants: break / reject / retest / false_break as lv_base (reject = touch-and-reject FADE at a fib level, break = break-and-hold FOLLOW) plus
+  pullback  = pullback-to-fib IN THE TREND DIRECTION: leg up -> long when a retracement level (R382 R500 R618 R650 R786) is touched from above and the bar closes back above it; leg down -> short mirrored (params tol, conf)."""
+import sys, os, numpy as np
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(os.path.dirname(HERE)))
+import lv_base as LB, fd_common as FC
+from th_swap import iface
+import pandas as pd
+RET=['R382','R500','R618','R650','R786']; ALL=['R236','R382','R500','R618','R650','R786','E1272','E1618','E2000']
+def build(tag):
+    base_sig,base_state=LB.make(['FIB%s_%s'%(tag,x) for x in ALL],leg_lines=('FIB%s_R236'%tag,'FIB%s_R500'%tag,0.264))
+    grid=LB.make_grid()
+    for nat in ('','_native'): grid['pullback'+nat]=[dict(tol=t,conf=c) for t in (0.0,0.5,1.0) for c in ('close','body')]
+    def _pb(bars,p):
+        b=iface.as_arrays(bars); nat=p['variant'].endswith('_native'); u=FC.unit(b) if nat else np.full(len(b['c']),LB.U0); n=len(b['c']); LG=np.zeros(n,bool); SH=np.zeros(n,bool)
+        d=FC.line_at(b,'FIB%s_DIR'%tag); FR=np.full(n,np.nan)
+        for x in RET:
+            L=FC.line_at(b,'FIB%s_%s'%(tag,x)); lg,sh=FC.level_events(b,L,u,'reject',dict(tol=p['tol'],conf=p['conf'])); m=((lg&(d>0))|(sh&(d<0)))&np.isnan(FR); FR[m]=L[m]; LG|=lg&(d>0); SH|=sh&(d<0)
+        b['_fired']=FR; b['_leg']=np.abs(FC.line_at(b,'FIB%s_R236'%tag)-FC.line_at(b,'FIB%s_R500'%tag))/0.264
+        return b,LG,SH
+    def signal_fn(bars,p):
+        if p['variant'].startswith('pullback'): b,LG,SH=_pb(bars,p); return FC.events_to_frame(b,LG,SH,fired=b['_fired'],leg=b['_leg'])
+        return base_sig(bars,p)
+    def state_fn(bars,p):
+        if p['variant'].startswith('pullback'):
+            b,LG,SH=_pb(bars,p); ev=np.where(LG&~SH,1,np.where(SH&~LG,-1,0)); return pd.Series(np.where(ev!=0,ev,np.nan)).ffill().fillna(0).values.astype(np.int8)
+        return base_state(bars,p)
+    return grid,signal_fn,state_fn
+
+def make(line_names, extra=None, leg_lines=None):
+    """line_names: list of line store names (raw-price minute arrays, see fd_levels / fd_zones / fd_profile) or callables f(b)->list of arrays."""
+    def levels(b):
+        out=[]
+        for nm in line_names:
+            if callable(nm): out+=nm(b)
+            elif FC.have(nm): out.append(FC.line_at(b,nm))
+        return out
+    def _ev(bars,params):
+        b=iface.as_arrays(bars)
+        var=params['variant']; nat=var.endswith('_native'); base=var.replace('_native','')
+        u=FC.unit(b) if nat else np.full(len(b['c']),U0)
+        n=len(b['c']); LG=np.zeros(n,bool); SH=np.zeros(n,bool); FIRED=np.full(n,np.nan)
+        for L in levels(b):
+            lg,sh=FC.level_events(b,L,u,base,params); m=(lg|sh)&np.isnan(FIRED); FIRED[m]=L[m]; LG|=lg; SH|=sh
+        b['_fired']=FIRED
+        if leg_lines:
+            A=FC.line_at(b,leg_lines[0]); Bv=FC.line_at(b,leg_lines[1]); b['_leg']=np.abs(A-Bv)/leg_lines[2]
+        return b,LG,SH
+    def signal_fn(bars,params):
+        b,LG,SH=_ev(bars,params); return FC.events_to_frame(b,LG,SH,fired=b.get('_fired'),leg=b.get('_leg'))
+    def state_fn(bars,params):
+        b,LG,SH=_ev(bars,params); s=np.zeros(len(LG),np.int8); ev=np.where(LG&~SH,1,np.where(SH&~LG,-1,0)); 
+        import pandas as pd
+        x=pd.Series(np.where(ev!=0,ev,np.nan)).ffill().fillna(0).values; return x.astype(np.int8)
+    return signal_fn,state_fn
+def decision_s(b):
+    """T0 per bar in whole seconds (int64); -1 for bar 0 without t_open."""
+    tc=np.asarray(b['t_close'],dtype=np.int64)//10**9
+    pc=np.r_[-1,tc[:-1]]
+    if 't_open' in b and b['t_open'] is not None:
+        to=np.asarray(b['t_open'],dtype=np.int64)//10**9; t0=np.maximum(pc,to)
+        t0=np.minimum(t0,tc)       # never later than the bar's own close
+    else: t0=pc
+    return t0
+def line_index(b,maxstale=120):
+    """minute-grid index i of the last minute START <= decision time T0 (the line entry at i uses minutes < i only), ok mask."""
+    t0=decision_s(b); ts=nq_ts()
+    i=np.searchsorted(ts,t0,'right')-1; ok=(i>=0)&(t0>=0)
+    i=np.clip(i,0,len(ts)-1); ok&=(t0-ts[i])<=maxstale; return i,ok
+def line_at(b,name,maxstale=120):
+    """raw-price line value at each bar's decision time (NaN when unavailable)."""
+    i,ok=line_index(b,maxstale); a=line(name)
+    return np.where(ok,np.asarray(a)[i],np.nan).astype(np.float64)
+def unit(b,n=100):
+    """bar-native measuring stick: trailing (past-only) median bar range in points, floor 0.5 pt"""
+    k=('U',n,len(b['h']),int(b['t_close'][0]),int(b['t_close'][-1]),float(np.sum(b['h'][:64]-b['l'][:64])))
+    def f():
+        import pandas as pd
+        r=pd.Series(b['h']-b['l']); u=r.rolling(n,min_periods=20).median().shift(1).values
+        return np.where(np.isfinite(u),np.maximum(u,0.5),np.nan)
+    return _load(k,f)
+def edge(m):
+    m=np.asarray(m,bool).copy(); e=m.copy(); e[1:]&=~m[:-1]; e[0]=False; return e
+def shift(x,k,fill=np.nan):
+    """x[j-k] aligned to j"""
+    y=np.full(len(x),fill,dtype=x.dtype if x.dtype!=bool else bool)
+    if k==0: return x.copy()
+    y[k:]=x[:-k]; return y
+def level_events(b,L,u,variant,p):
+    """L = float array (level at each bar's decision time, NaN none). Returns (long_mask,short_mask) of EVENT bars (edge)."""
+    o,h,l,c=b['o'],b['h'],b['l'],b['c']; ok=np.isfinite(L)&np.isfinite(u); Ls=np.where(ok,L,0.0)
+    pc=shift(c,1,np.nan)
+    if variant=='break':
+        k=p.get('k',0.0)*u; N=int(p.get('n',1))
+        up=(c>Ls+k)&ok; dn=(c<Ls-k)&ok
+        lu=up.copy(); ld=dn.copy()
+        for m in range(1,N):
+            lu&=shift(c,m,np.nan)>Ls+k; ld&=shift(c,m,np.nan)<Ls-k
+        fu=shift(c,N,np.nan)<=Ls+k; fd=shift(c,N,np.nan)>=Ls-k   # fresh: the bar before the hold sequence was not beyond
+        return edge(lu&fu&np.isfinite(shift(c,N,np.nan))),edge(ld&fd&np.isfinite(shift(c,N,np.nan)))
+    tol=p.get('tol',0.0)*u
+    if variant=='reject':
+        body=p.get('conf','close')=='body'
+        sh=(pc<Ls)&(h>=Ls-tol)&(c<Ls)&ok; lg=(pc>Ls)&(l<=Ls+tol)&(c>Ls)&ok
+        if body: sh&=c<o; lg&=c>o
+        return edge(lg),edge(sh)
+    M=int(p.get('M',3)); k=p.get('k',0.0)*u
+    up=(c>Ls+k)&ok; dn=(c<Ls-k)&ok
+    if variant=='retest':
+        ru=roll_any(edge(up),M); rd=roll_any(edge(dn),M)
+        lg=ru&(l<=Ls+tol)&(c>Ls)&(c>=o)&ok; sh=rd&(h>=Ls-tol)&(c<Ls)&(c<=o)&ok
+        return edge(lg),edge(sh)
+    if variant=='false_break':
+        ru=roll_any(up,M); rd=roll_any(dn,M)
+        sh=ru&(c<Ls)&ok; lg=rd&(c>Ls)&ok          # failed upside break -> short ; failed downside break -> long
+        return edge(lg),edge(sh)
+    raise ValueError(variant)
+U0=5.0
+```
+```
+# fd_levels2.py: the FIB line builder (verbatim)
+LN={}                                   # name -> adj-domain array
+def put(name,arr): LN[name]=np.asarray(arr,np.float64)
+def rawline(name): return np.load(SRCL+name+'.npy').astype(np.float64)+off      # stored raw -> adj
+def to_min(avail,vals,age=None):
+    j=np.searchsorted(avail,ts,'right')-1; out=np.full(n,np.nan); m=j>=0; out[m]=vals[j[m]]
+    if age is not None: out[m&((ts-avail[np.clip(j,0,None)])>age)]=np.nan
+    return out
+def agg(w):
+    k=ts//(60*w); i0=np.r_[0,np.flatnonzero(np.diff(k))+1]; i1=np.r_[i0[1:],n]
+    return o[i0],np.maximum.reduceat(h,i0),np.minimum.reduceat(l,i0),c[i1-1],(k[i0]+1)*60*w
+def atr14(ah,al,ac):
+    pc=np.r_[ac[0],ac[:-1]]; tr=np.maximum(ah-al,np.maximum(np.abs(ah-pc),np.abs(al-pc))); return pd.Series(tr).ewm(alpha=1/14,adjust=False).mean().values
+def pivots(ah,al,k):
+    m=len(ah); from numpy.lib.stride_tricks import sliding_window_view as sw
+    ph=np.zeros(m,bool); pl=np.zeros(m,bool)
+    if m>2*k+1:
+        wh=sw(ah,2*k+1); wl=sw(al,2*k+1); ch=ah[k:m-k]; cl=al[k:m-k]
+        ph[k:m-k]=(ch>=wh.max(1))&((wh==ch[:,None]).sum(1)==1); pl[k:m-k]=(cl<=wl.min(1))&((wl==cl[:,None]).sum(1)==1)
+    return np.flatnonzero(ph),np.flatnonzero(pl)
+@nb.njit(cache=True)
+def first_break(ac,start,price,up,maxlen):
+    m=len(ac)
+    for k in range(start,min(m,start+maxlen)):
+        if up==1 and ac[k]>price: return k
+        if up==0 and ac[k]<price: return k
+    return -1
+FIBR=[('R236',.236),('R382',.382),('R500',.5),('R618',.618),('R650',.65),('R786',.786)]; FIBE=[('E1272',1.272),('E1618',1.618),('E2000',2.0)]
+SIZES=[(5,'5',3*288*5),(15,'15',10*96*15),(60,'60',30*24*60)]
+for w,tag,agemin in SIZES:
+    ao,ah,al,ac,end=agg(w); atr=atr14(ah,al,ac); k=2
+    ih,il=pivots(ah,al,k); age=agemin*60
+    ev=sorted([(end[min(j+k,len(end)-1)],j,1,ah[j]) for j in ih]+[(end[min(j+k,len(end)-1)],j,-1,al[j]) for j in il])
+    av=np.array([e[0] for e in ev],np.int64)
+    # --- zigzag state at each event
+    seq=[]; st=[]
+    for a_,j,t,p in ev:
+        if not seq or seq[-1][0]!=t: seq.append((t,p,j,a_))
+        elif (t==1 and p>=seq[-1][1]) or (t==-1 and p<=seq[-1][1]): seq[-1]=(t,p,j,a_)
+        if len(seq)>=3: st.append((a_,seq[-3][1],seq[-2][1],seq[-1][1],seq[-1][0]))
+        elif len(seq)==2: st.append((a_,np.nan,seq[-2][1],seq[-1][1],seq[-1][0]))
+        else: st.append((a_,np.nan,np.nan,np.nan,0))
+    S=np.array(st,float); sav=S[:,0].astype(np.int64); Ap,Bp,Cp,Ct=S[:,1],S[:,2],S[:,3],S[:,4]
+    # leg = B -> C (start B, end C)
+    dirn=np.sign(Cp-Bp); rng=Cp-Bp
+    for nm_,r in FIBR: put('FIB%s_%s'%(tag,nm_),to_min(sav,Cp-r*rng,age))
+    for nm_,e in FIBE: put('FIB%s_%s'%(tag,nm_),to_min(sav,Bp+e*rng,age))
+    put('FIB%s_DIR'%tag,to_min(sav,dirn,age))
+```
+- Event `false_break` (M 2, k 0.5, u = median(h-l) of the previous 100 bars, floor 0.5, NaN first ~20 bars (bar-native)): up_j = close_j > L_j + k*u, dn_j = close_j < L_j - k*u (k*u = 0.5 u here); roll_any(m, M) = True at bar j if m was True at some bar j-M .. j-1; SHORT (failed upside break) = roll_any(up, M) & (close_j < L_j); LONG (failed downside break) = roll_any(dn, M) & (close_j > L_j); then edge() (first bar of a run). The trade is the FADE of the failed break (short after a failed up-break). The cell's side convention (WITH or INV) then applies: INV flips it again.
+#### Filters of this cell (every B state module verbatim, with its defaults)
+```
+# B state modules and the helpers they call (verbatim)
+# trig_trend_supertrend.py (verbatim)
+"""Supertrend flip (close crosses trailing band). variants: plain (Wilder ATR len x mult) / native (price: brick*tempo unit, len=bricks; activity: stdev unit, len=clock minutes). W-GRIDA."""
+import os, sys, numpy as np
+sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))); sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from th_swap import iface
+import ind, trend_common as tc
+FAMILY = "trend"; DATA_NEED = "none"; OWNER = "W-GRIDA"; NATIVE_SKIP_FAMILIES = ("time",)
+NAME = "supertrend"
+DEFAULTS = dict(variant="plain", len=10, width=3.0)
+GRID = {"plain": [dict(len=n, width=m) for n in (7, 10, 14, 20, 30) for m in (2.0, 3.0, 4.0)],
+        "native": [dict(len=n, width=m) for n in (7, 10, 14, 20, 30) for m in (2.0, 3.0, 4.5)]}
+GRID_AXES = ("len", "width")
+def state_fn(bars, params):
+    b = iface.as_arrays(bars); v = params["variant"]
+    a = tc.vol(bars, b, "st_native" if v == "native" else "plain", params["len"])
+    _, d = ind.supertrend(b["h"], b["l"], b["c"], a, float(params["width"])); return d.astype(np.int8)
+def signal_fn(bars, params): return tc.frame_flips(state_fn(bars, params), iface.as_arrays(bars)["t_close"])
+
+# ind.supertrend (verbatim)
+@nb.njit(cache=True)
+def supertrend(h, l, c, a, mult):
+    """returns (line, dir) dir +1 up-trend (line below price) / -1; a = ATR array. Flip when close crosses the line."""
+    n = len(c); line = np.full(n, np.nan); d = np.zeros(n, np.int8); fu = np.nan; fl = np.nan; dr = 1
+    for i in range(n):
+        if np.isnan(a[i]): continue
+        hl2 = (h[i] + l[i]) / 2; bu = hl2 + mult * a[i]; bl = hl2 - mult * a[i]
+        if np.isnan(fu):
+            fu = bu; fl = bl; dr = 1 if c[i] >= hl2 else -1
+        else:
+            fu = bu if (bu < fu or c[i - 1] > fu) else fu
+            fl = bl if (bl > fl or c[i - 1] < fl) else fl
+            if dr == 1 and c[i] < fl: dr = -1
+            elif dr == -1 and c[i] > fu: dr = 1
+        line[i] = fl if dr == 1 else fu; d[i] = dr
+    return line, d
+# trend_common.frame_flips (verbatim)
+def frame_flips(st, t_close):
+    """event = state changes sign from a nonzero opposite state (true flip)."""
+    p = np.r_[0, st[:-1]]; return ind.to_frame((st == 1) & (p == -1), (st == -1) & (p == 1), t_close)
+# trend_common.vol (verbatim)
+def vol(bars, b, variant, L=14):
+    """volatility unit array in points (NaN while warming)."""
+    h, l, c = b['h'], b['l'], b['c']
+    if not eff_native(bars, variant): return ind.atr(h, l, c, max(int(L), 2))
+    if fam(bars) == 'price':
+        B = ind.ema(ind.tr(h, l, c), 200); d = dts(b); L = max(int(L), 2)
+        f = np.sqrt(ind.ema(d, 8 * L) / ind.ema(d, L)); return B * np.clip(f, 0.5, 2.0)
+    dc = np.diff(c, prepend=c[0]); dc[0] = 0.0; Lb = leff(bars, b, L, variant)
+    s = ind.rolling_std(dc, max(Lb, 3), 0); return np.maximum(s, 1e-9)
+
+```
+#### Filters, seeds and session behaviour as coded (items 8, 9)
+```
+# hf_core.py ema() and row_features() (verbatim)
+def ema(x, n):
+    return pd.Series(x).ewm(span=n, adjust=False).mean().to_numpy()
+def row_features(ctx):
+    b = ctx.b; c = b.c.values; h = b.h.values; l = b.l.values; v = b.v.values.astype(float)
+    td = (ctx.sid // 10).astype(np.int64)
+    e200 = ema(c, 200)
+    # session (trading-day) VWAP of hlc3, volume weighted; bars with v==0 (multi-brick gaps) get weight 0
+    tp = (h + l + c) / 3.0
+    vw = np.empty(len(c)); cv = 0.0; cpv = 0.0
+    for i in range(len(c)):
+        if i == 0 or td[i] != td[i - 1]: cv = 0.0; cpv = 0.0
+        cv += v[i]; cpv += v[i] * tp[i]
+        vw[i] = cpv / cv if cv > 0 else tp[i]
+    pc = np.r_[c[0], c[:-1]]; tr = np.maximum(h - l, np.maximum(np.abs(h - pc), np.abs(l - pc)))
+    atr = pd.Series(tr).ewm(alpha=1 / 14, adjust=False).mean().to_numpy()
+    atr_s = pd.Series(tr).ewm(alpha=1 / 800, adjust=False).mean().to_numpy()
+    return dict(td=td, e200=e200, vw=vw, atr=atr, c=c, h=h, l=l, vr=(atr / np.maximum(atr_s, 1e-9)) <= 1.3)
+```
+```
+# hf_stack.py wilder() (verbatim) and the filter lines of build_words()
+def wilder(x, n): return pd.Series(x).ewm(alpha=1.0 / n, adjust=False).mean().to_numpy()
+        e = H.ema(c, L); setb(1 + i, c > e, c < e)
+    pc = np.r_[c[0], c[:-1]]; tr = np.maximum(h - l, np.maximum(np.abs(h - pc), np.abs(l - pc))); af = wilder(tr, 14)
+    for i, (sl, x) in enumerate(VRS):
+        ok = (af / np.maximum(wilder(tr, sl), 1e-9)) <= x; setb(6 + i, ok, ok)
+    for i, nm in enumerate(BMODS):
+            m = gjob.load_module(H.TG + f'/{nm}.py'); st = m.state_fn(b, dict(m.DEFAULTS)); setb(13 + i, st == 1, st == -1)
+```
+- EMA(span N) = pandas `ewm(span=N, adjust=False)`: alpha = 2/(N+1); first value = the FIRST CLOSE OF THE ROW (index 0, 2026-08-02 18:00:00 ET); recursion y_i = alpha*c_i + (1-alpha)*y_(i-1) from bar 0, one continuous series over ALL bars of the row across session, day and contract-roll boundaries (bars are NOT roll-adjusted, no reset, part bars included). Filter bit = close_i > EMA_i (long) / < (short), strict, at the signal bar close, bar i's own close is inside EMA_i.
+- ATR_n (filter, hf_stack.wilder): TR_i = max(h-l, |h-pc|, |l-pc|) with pc = previous bar close and pc_0 = c_0 (so TR_0 = h_0-l_0); ATR = pandas `ewm(alpha=1/n, adjust=False)` of TR: y_0 = TR_0 (SEED = FIRST TR, NO SMA seed, no NaN warm-up), y_i = (1/n)*TR_i + (1-1/n)*y_(i-1); continuous over the whole row. vr = ATR14_i / max(ATR_S_i, 1e-9); bit set when vr <= x (same for long and short). NOTE the Supertrend ATR is a DIFFERENT average: ind.atr = ind.rma = Wilder with SMA seed (mean of the first n TRs placed at index n-1, NaN before), see the supertrend section.
+- Cooldown / session rule (hf_stack.run_stack + block5, copied below): the signal list is first cut by `okb = ctx.part_ok & ctx.sess_ok & np.isin(ctx.sc, sessions)` with sessions = (1,): the signal bar must have part == 0 (not the unfinished last bar of a session) and sess_id % 10 == 1 (London, 02:00-08:30 ET). Then per cell, in time order, a signal is skipped when (i) XI < 0 (no valid entry/exit), (ii) a new `sess_id` instance resets everything (last_t = last_b = -1, count = 0: no position or cooldown carries across sessions), (iii) `ENT[u] <= last_t` (the new entry print is not after the previous exit print: position still open), (iv) `b < last_b + cool` (b = signal bar index in the row, last_b = XBR of the previous exit = searchsorted(bar t_close, exit print ts, 'right') = index of the first bar that closes AFTER the exit print, i.e. the bar in which the exit happened), (v) cap. cd1: cool = 1, so a new signal bar must have index >= last_b + 1, strictly later than the exit bar. cd5: cool = 5, index >= last_b + 5. Cooldown counts bars OF THE ROW (all bars, incl. non-Asia none inside the Asia instance), not minutes.
+```
+# hf_stack.py block5 (verbatim)
+@nb.njit(cache=True)
+def block5(upos, bidx, sess, tdv, ENT, XT, XBR, PT, XI, cell_k, cool, cap, sidx_of, ST):
+    nc = len(cell_k); n = len(upos)
+    last_t = np.full(nc, -1, np.int64); last_b = np.full(nc, -1, np.int64); cnt = np.zeros(nc, np.int64); inst = np.full(nc, -1, np.int64)
+    for q in range(n):
+        u = upos[q]; b = bidx[q]; si = sidx_of[sess[q] % 10]
+        if si < 0: continue
+        td = tdv[q]; bk = 0
+        if td >= 20251001: bk = 1
+        if td >= 20260101: bk = 2
+        if td >= 20260424: bk = 3
+        if td >= 20260724: bk = 4
+        for c in range(nc):
+            k = cell_k[c]
+            if XI[u, k] < 0: continue
+            if sess[q] != inst[c]:
+                inst[c] = sess[q]; cnt[c] = 0; last_t[c] = -1; last_b[c] = -1; ST[c, si, bk, 2] += 1.0
+            if ENT[u] <= last_t[c]: continue
+            if b < last_b[c] + cool[c]: continue
+            if cnt[c] >= cap[c]: continue
+            cnt[c] += 1; last_t[c] = XT[u, k]; last_b[c] = XBR[u, k]
+            p = PT[u, k]; ST[c, si, bk, 0] += 1.0; ST[c, si, bk, 1] += p; ST[c, si, bk, 3] += p * p
+```
+```
+# session end used for the 'flat at session end' exit (02:00 Asia, 08:30 London, 12:00 NY AM): gcore2.py sess_end_fast and _TH (verbatim) ; hf_core.py walk_multi time-exit branch
+_TH = np.array([120, 510, 570, 720, 960, 1080])
+def sess_end_fast(t_ns):
+    """exact copy of C.sess_end_ns evaluated on unique minutes (function depends on t only through floor-minute)"""
+    t_ns = np.asarray(t_ns, np.int64); NS = 10 ** 9; mn = t_ns // (60 * NS)
+    um, inv = np.unique(mn, return_inverse=True)
+    t = pd.to_datetime(um * (60 * NS), unit='ns', utc=True).tz_convert('America/New_York')
+    mod = (t.hour * 60 + t.minute).to_numpy()
+    nxt = np.where(mod[:, None] < _TH[None, :], _TH[None, :], 10 ** 6).min(axis=1)
+    nxt = np.where(nxt == 10 ** 6, 120 + 1440, nxt)
+    return ((um * (60 * NS)) + (nxt - mod).astype(np.int64) * 60 * NS)[inv]
+# walk_multi tail (verbatim):
+    for a in range(K):
+        if act[a]:
+            x = tj[a] if tj[a] < ie else ie - 1
+            if x <= i0: x = i0
+            xi[a] = x; xp[a] = px[x] - s * 1.0
+```
+- Flat at the session end (London: 08:30 ET): end instant of the trade's session = next boundary in ET minutes-of-day of (120, 510, 570, 720, 960, 1080) after the SIGNAL BAR's known_ts minute (Asia signal at 18:00-23:59 ET -> 02:00 ET next day; after midnight -> 02:00 same day; London signal 02:00-08:29 ET -> 08:30 ET same day). `ie = searchsorted(tape ts, end)`; a position still open when the walk reaches print ie-1 is closed there: exit = px[ie-1] - side*1 tick (xp = px[x] - s*1.0, unit = ticks). An entry whose first print >= known_ts+1 s is at/after the end is invalid (XI = -2, no trade).
+- Required bits of the mask (word & mask == mask; bit numbers as in hf_stack.build_words): 0, 3, 8, 13. vwap (bit 0) = close vs the trading-day bar VWAP of hlc3 (F['vw']); emaN (bits 1,2,3 = 100,200,500) = close vs ewm(span N, adjust False) seeded with the first close; vrS_x (bits 6.. = (100,1.2),(100,1.5),(800,1.0),(800,1.3),(800,1.5),(1000,1.3)) = ATR14/ATR_S <= x (Wilder ewm, first-TR seed); dlt (bit 12) = bar delta sign (exchange aggressor flag; NT8 bid/ask classification agrees in sign on about 94% of bars, exact value rarely); B_* (bits 13..20) = state of the module above == +1 long / -1 short (trade side); lb20 (bit 4) = close > max high of the previous 20 bars / < min low.
+#### Extended 60-bar vector (item 10): the 60 bars ending at the last PASS signal bar
+```
+bar | close ts ET | o | h | l | c | v | dlt | part | vw | ema500 | atr14 | atr100 | atr800 | vr100 | vr800 | state_supertrend | FIB60_R236 | FIB60_R382 | FIB60_R500 | FIB60_R618 | FIB60_R650 | FIB60_R786 | FIB60_E1272 | FIB60_E1618 | FIB60_E2000 | fired | LONG | SHORT | module side | trade side | bits (word & mask == mask) L,S
+108800 | 2026-11-12 06:39:23 | 28242.00 | 28250.25 | 28233.75 | 28233.75 | 405 | 21 | 0 | 28234.85 | 28256.39 | 16.724 | 16.769 | 16.849 | 0.997 | 0.993 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | . | 0 | 0 | 0 | 0 | L0S1
+108801 | 2026-11-12 06:41:55 | 28233.50 | 28248.00 | 28231.00 | 28248.00 | 356 | -30 | 0 | 28234.88 | 28256.35 | 16.744 | 16.772 | 16.849 | 0.998 | 0.994 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | . | 0 | 0 | 0 | 0 | L0S0
+108802 | 2026-11-12 06:46:34 | 28248.00 | 28255.50 | 28239.00 | 28239.00 | 440 | -76 | 0 | 28234.91 | 28256.28 | 16.726 | 16.769 | 16.849 | 0.997 | 0.993 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | . | 0 | 0 | 0 | 0 | L0S0
+108803 | 2026-11-12 06:47:35 | 28238.75 | 28252.50 | 28236.00 | 28252.50 | 76 | 4 | 0 | 28234.92 | 28256.27 | 16.710 | 16.766 | 16.848 | 0.997 | 0.992 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | FIB60_R500 | 1 | 0 | 1 | -1 | L0S0
+108804 | 2026-11-12 06:51:01 | 28252.50 | 28254.25 | 28237.50 | 28237.50 | 222 | -42 | 0 | 28234.94 | 28256.19 | 16.713 | 16.766 | 16.848 | 0.997 | 0.992 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | . | 0 | 0 | 0 | 0 | L0S0
+108805 | 2026-11-12 06:51:53 | 28237.50 | 28253.50 | 28236.75 | 28253.50 | 127 | 21 | 0 | 28234.95 | 28256.18 | 16.716 | 16.766 | 16.848 | 0.997 | 0.992 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | FIB60_R500 | 1 | 0 | 1 | -1 | L0S0
+108806 | 2026-11-12 06:52:39 | 28253.75 | 28254.25 | 28237.00 | 28237.00 | 37 | -11 | 0 | 28234.95 | 28256.11 | 16.754 | 16.771 | 16.848 | 0.999 | 0.994 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | . | 0 | 0 | 0 | 0 | L0S0
+108807 | 2026-11-12 06:54:05 | 28237.00 | 28241.00 | 28224.50 | 28224.50 | 263 | -111 | 0 | 28234.94 | 28255.98 | 16.736 | 16.768 | 16.848 | 0.998 | 0.993 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | . | 0 | 0 | 0 | 0 | L0S1
+108808 | 2026-11-12 07:00:01 | 28225.75 | 28230.00 | 28213.50 | 28213.50 | 486 | -100 | 0 | 28234.88 | 28255.81 | 16.719 | 16.765 | 16.847 | 0.997 | 0.992 | -1 | 28189.59 | 28223.83 | 28251.50 | 28279.17 | 28286.68 | 28318.57 | 28070.47 | 27989.33 | 27899.75 | FIB60_R382 | 0 | 1 | -1 | 1 | L0S1
+108809 | 2026-11-12 07:00:04 | 28213.25 | 28217.25 | 28200.50 | 28200.50 | 128 | -82 | 0 | 28234.84 | 28255.59 | 16.721 | 16.765 | 16.847 | 0.997 | 0.993 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R236 | 1 | 1 | 0 | 0 | L0S1
+108810 | 2026-11-12 07:00:33 | 28200.50 | 28213.00 | 28195.00 | 28213.00 | 235 | -13 | 0 | 28234.79 | 28255.42 | 16.812 | 16.777 | 16.849 | 1.002 | 0.998 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R618 | 1 | 0 | 1 | -1 | L0S1
+108811 | 2026-11-12 07:02:13 | 28213.25 | 28217.25 | 28200.75 | 28217.25 | 205 | 49 | 0 | 28234.75 | 28255.27 | 16.790 | 16.775 | 16.848 | 1.001 | 0.997 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108812 | 2026-11-12 07:02:47 | 28217.50 | 28229.75 | 28213.25 | 28229.75 | 74 | 42 | 0 | 28234.74 | 28255.17 | 16.769 | 16.772 | 16.848 | 1.000 | 0.995 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R500 | 1 | 0 | 1 | -1 | L0S1
+108813 | 2026-11-12 07:04:10 | 28230.00 | 28237.00 | 28220.25 | 28220.25 | 226 | -4 | 0 | 28234.73 | 28255.03 | 16.768 | 16.772 | 16.848 | 1.000 | 0.995 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108814 | 2026-11-12 07:05:22 | 28220.00 | 28224.50 | 28208.00 | 28208.00 | 303 | -51 | 0 | 28234.67 | 28254.84 | 16.749 | 16.769 | 16.847 | 0.999 | 0.994 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108815 | 2026-11-12 07:07:55 | 28208.00 | 28216.50 | 28200.00 | 28216.50 | 224 | 20 | 0 | 28234.63 | 28254.69 | 16.731 | 16.766 | 16.847 | 0.998 | 0.993 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108816 | 2026-11-12 07:10:48 | 28216.75 | 28224.25 | 28207.75 | 28224.25 | 230 | 48 | 0 | 28234.60 | 28254.56 | 16.715 | 16.764 | 16.846 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R500 | 1 | 0 | 1 | -1 | L0S1
+108817 | 2026-11-12 07:11:08 | 28224.50 | 28241.25 | 28224.00 | 28241.25 | 96 | 48 | 0 | 28234.60 | 28254.51 | 16.753 | 16.769 | 16.847 | 0.999 | 0.994 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S0
+108818 | 2026-11-12 07:11:21 | 28241.50 | 28257.25 | 28240.00 | 28257.25 | 165 | 65 | 0 | 28234.62 | 28254.52 | 16.788 | 16.773 | 16.847 | 1.001 | 0.996 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R382 | 1 | 0 | 1 | -1 | L1S0
+108819 | 2026-11-12 07:11:31 | 28257.50 | 28273.75 | 28257.00 | 28273.75 | 182 | 68 | 0 | 28234.67 | 28254.60 | 16.786 | 16.773 | 16.847 | 1.001 | 0.996 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R236 | 1 | 0 | 1 | -1 | L1S0
+108820 | 2026-11-12 07:12:31 | 28273.75 | 28288.75 | 28272.00 | 28288.75 | 488 | 4 | 0 | 28234.87 | 28254.74 | 16.783 | 16.773 | 16.847 | 1.001 | 0.996 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108821 | 2026-11-12 07:12:55 | 28287.00 | 28302.00 | 28285.50 | 28302.00 | 251 | 91 | 0 | 28235.00 | 28254.92 | 16.763 | 16.770 | 16.847 | 1.000 | 0.995 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108822 | 2026-11-12 07:13:24 | 28302.25 | 28308.75 | 28291.25 | 28291.25 | 294 | -18 | 0 | 28235.15 | 28255.07 | 16.815 | 16.777 | 16.848 | 1.002 | 0.998 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108823 | 2026-11-12 07:13:37 | 28291.25 | 28291.25 | 28274.25 | 28274.25 | 162 | -82 | 0 | 28235.21 | 28255.15 | 16.829 | 16.780 | 16.848 | 1.003 | 0.999 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108824 | 2026-11-12 07:13:52 | 28274.75 | 28287.25 | 28270.75 | 28287.25 | 124 | 34 | 0 | 28235.26 | 28255.27 | 16.805 | 16.777 | 16.847 | 1.002 | 0.997 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108825 | 2026-11-12 07:14:17 | 28287.50 | 28296.00 | 28278.75 | 28296.00 | 163 | 81 | 0 | 28235.33 | 28255.44 | 16.837 | 16.782 | 16.848 | 1.003 | 0.999 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108826 | 2026-11-12 07:14:58 | 28294.75 | 28300.00 | 28283.50 | 28283.50 | 272 | -10 | 0 | 28235.45 | 28255.55 | 16.813 | 16.779 | 16.847 | 1.002 | 0.998 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108827 | 2026-11-12 07:15:41 | 28284.50 | 28287.75 | 28270.25 | 28270.25 | 325 | 1 | 0 | 28235.56 | 28255.61 | 16.862 | 16.786 | 16.848 | 1.005 | 1.001 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R236 | 0 | 1 | -1 | 1 | L0S0
+108828 | 2026-11-12 07:17:36 | 28269.75 | 28284.25 | 28267.25 | 28284.25 | 311 | -65 | 0 | 28235.67 | 28255.72 | 16.872 | 16.788 | 16.848 | 1.005 | 1.001 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S0
+108829 | 2026-11-12 07:18:48 | 28284.25 | 28298.75 | 28282.00 | 28298.75 | 198 | 60 | 0 | 28235.76 | 28255.89 | 16.863 | 16.788 | 16.848 | 1.004 | 1.001 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S0
+108830 | 2026-11-12 07:19:24 | 28300.00 | 28302.25 | 28285.75 | 28285.75 | 65 | -9 | 0 | 28235.79 | 28256.01 | 16.837 | 16.785 | 16.848 | 1.003 | 0.999 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108831 | 2026-11-12 07:20:30 | 28285.50 | 28291.75 | 28275.25 | 28275.25 | 106 | 2 | 0 | 28235.83 | 28256.09 | 16.813 | 16.782 | 16.847 | 1.002 | 0.998 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L1S0
+108832 | 2026-11-12 07:21:18 | 28275.75 | 28277.00 | 28260.00 | 28260.00 | 152 | -40 | 0 | 28235.87 | 28256.10 | 16.826 | 16.784 | 16.848 | 1.003 | 0.999 | 1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R236 | 0 | 1 | -1 | 1 | L1S0
+108833 | 2026-11-12 07:22:31 | 28259.25 | 28263.00 | 28246.50 | 28246.50 | 248 | -74 | 0 | 28235.90 | 28256.07 | 16.803 | 16.781 | 16.847 | 1.001 | 0.997 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S0
+108834 | 2026-11-12 07:24:27 | 28246.75 | 28247.25 | 28230.75 | 28230.75 | 458 | -90 | 0 | 28235.90 | 28255.97 | 16.781 | 16.779 | 16.847 | 1.000 | 0.996 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R382 | 0 | 1 | -1 | 1 | L0S1
+108835 | 2026-11-12 07:27:03 | 28232.00 | 28233.75 | 28217.25 | 28233.75 | 393 | -5 | 0 | 28235.88 | 28255.88 | 16.761 | 16.776 | 16.846 | 0.999 | 0.995 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108836 | 2026-11-12 07:27:55 | 28232.75 | 28234.25 | 28217.75 | 28217.75 | 130 | -14 | 0 | 28235.87 | 28255.72 | 16.743 | 16.773 | 16.846 | 0.998 | 0.994 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R500 | 0 | 1 | -1 | 1 | L0S1
+108837 | 2026-11-12 07:28:15 | 28218.00 | 28218.75 | 28202.25 | 28202.25 | 105 | -57 | 0 | 28235.84 | 28255.51 | 16.725 | 16.770 | 16.845 | 0.997 | 0.993 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R618 | 0 | 1 | -1 | 1 | L0S1
+108838 | 2026-11-12 07:31:29 | 28203.25 | 28214.25 | 28197.75 | 28214.25 | 656 | 94 | 0 | 28235.70 | 28255.35 | 16.709 | 16.768 | 16.845 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108839 | 2026-11-12 07:34:16 | 28214.50 | 28218.50 | 28202.00 | 28202.00 | 398 | 90 | 0 | 28235.61 | 28255.13 | 16.694 | 16.765 | 16.845 | 0.996 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R618 | 0 | 1 | -1 | 1 | L0S1
+108840 | 2026-11-12 07:34:34 | 28202.00 | 28212.25 | 28195.75 | 28212.25 | 139 | -15 | 0 | 28235.58 | 28254.96 | 16.680 | 16.762 | 16.844 | 0.995 | 0.990 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108841 | 2026-11-12 07:35:26 | 28212.50 | 28219.25 | 28202.50 | 28202.50 | 252 | -12 | 0 | 28235.52 | 28254.75 | 16.685 | 16.762 | 16.844 | 0.995 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108842 | 2026-11-12 07:37:20 | 28202.75 | 28216.00 | 28199.25 | 28199.25 | 310 | -90 | 0 | 28235.45 | 28254.53 | 16.690 | 16.762 | 16.844 | 0.996 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R618 | 0 | 1 | -1 | 1 | L0S1
+108843 | 2026-11-12 07:38:19 | 28198.75 | 28209.75 | 28193.25 | 28209.75 | 253 | 69 | 0 | 28235.38 | 28254.35 | 16.676 | 16.759 | 16.844 | 0.995 | 0.990 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108844 | 2026-11-12 07:38:46 | 28209.75 | 28214.75 | 28198.00 | 28198.00 | 128 | -32 | 0 | 28235.35 | 28254.13 | 16.682 | 16.759 | 16.843 | 0.995 | 0.990 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108845 | 2026-11-12 07:39:04 | 28197.25 | 28200.00 | 28183.00 | 28183.00 | 207 | -127 | 0 | 28235.27 | 28253.84 | 16.704 | 16.762 | 16.844 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R650 | 0 | 1 | -1 | 1 | L0S1
+108846 | 2026-11-12 07:41:12 | 28182.75 | 28199.00 | 28182.25 | 28199.00 | 282 | 20 | 0 | 28235.18 | 28253.62 | 16.708 | 16.762 | 16.843 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R650 | 1 | 0 | 1 | -1 | L0S1
+108847 | 2026-11-12 07:46:35 | 28199.25 | 28214.25 | 28197.25 | 28197.25 | 553 | -27 | 0 | 28235.04 | 28253.40 | 16.729 | 16.764 | 16.844 | 0.998 | 0.993 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108848 | 2026-11-12 07:48:33 | 28197.00 | 28200.25 | 28183.75 | 28183.75 | 292 | -42 | 0 | 28234.93 | 28253.12 | 16.712 | 16.761 | 16.843 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108849 | 2026-11-12 07:50:18 | 28185.00 | 28196.00 | 28179.25 | 28196.00 | 277 | -9 | 0 | 28234.84 | 28252.89 | 16.715 | 16.761 | 16.843 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108850 | 2026-11-12 07:56:01 | 28194.00 | 28207.50 | 28191.00 | 28207.50 | 605 | 93 | 0 | 28234.68 | 28252.71 | 16.700 | 16.759 | 16.843 | 0.996 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R618 | 1 | 0 | 1 | -1 | L0S1
+108851 | 2026-11-12 07:57:38 | 28208.00 | 28213.50 | 28197.00 | 28197.00 | 204 | -60 | 0 | 28234.63 | 28252.49 | 16.685 | 16.756 | 16.842 | 0.996 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108852 | 2026-11-12 07:58:19 | 28196.75 | 28199.00 | 28182.00 | 28182.00 | 145 | -55 | 0 | 28234.58 | 28252.21 | 16.708 | 16.758 | 16.842 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R650 | 0 | 1 | -1 | 1 | L0S1
+108853 | 2026-11-12 08:00:34 | 28181.75 | 28184.00 | 28167.50 | 28167.50 | 557 | -197 | 0 | 28234.31 | 28251.87 | 16.693 | 16.756 | 16.842 | 0.996 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R786 | 0 | 1 | -1 | 1 | L0S1
+108854 | 2026-11-12 08:02:56 | 28167.25 | 28183.50 | 28167.00 | 28183.50 | 444 | 56 | 0 | 28234.12 | 28251.60 | 16.679 | 16.753 | 16.842 | 0.996 | 0.990 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108855 | 2026-11-12 08:04:39 | 28183.75 | 28186.00 | 28169.25 | 28169.25 | 273 | 9 | 0 | 28233.99 | 28251.27 | 16.684 | 16.753 | 16.842 | 0.996 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R786 | 0 | 1 | -1 | 1 | L0S1
+108856 | 2026-11-12 08:06:00 | 28169.75 | 28174.00 | 28157.00 | 28157.00 | 450 | -22 | 0 | 28233.75 | 28250.89 | 16.707 | 16.756 | 16.842 | 0.997 | 0.992 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108857 | 2026-11-12 08:06:54 | 28157.00 | 28162.00 | 28145.50 | 28145.50 | 400 | -142 | 0 | 28233.49 | 28250.47 | 16.692 | 16.753 | 16.841 | 0.996 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108858 | 2026-11-12 08:07:35 | 28145.00 | 28161.50 | 28145.00 | 28161.50 | 359 | 133 | 0 | 28233.28 | 28250.12 | 16.678 | 16.751 | 16.841 | 0.996 | 0.990 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | . | 0 | 0 | 0 | 0 | L0S1
+108859 | 2026-11-12 08:07:35 | 28161.75 | 28178.25 | 28161.75 | 28178.25 | 166 | 166 | 0 | 28233.20 | 28249.83 | 16.683 | 16.751 | 16.841 | 0.996 | 0.991 | -1 | 28270.62 | 28244.56 | 28223.50 | 28202.44 | 28196.72 | 28172.45 | 28361.30 | 28423.06 | 28491.25 | FIB60_R786 | 1 | 0 | 1 | -1 | L0S1
+```
+
+
+
+## SPEC 1732Z (LNC10; EX-PACKS, order DIRECTIVE_20261201_1732Z): the checklist for coding, test-vector dates 2026-11-10 and 2026-11-13
+Checklist cross-reference (where each item is in this page): bar row builder = 'Bar row' and the code-level Item on the row builder (times in this page are ET; time-bar boundaries / brick / box rules and the scale rule are stated there); trigger = code-level trigger Items (every parameter, formula, closed-bar reads, warm-up, seeds); filters = code-level filter section ('Filters, seeds and session behaviour as coded'); entry + bracket = the block right below; test vectors = the 'Extended 60-bar vector' (>= 40 consecutive bars with O/H/L/C-level inputs and every indicator value, ending on trading date 2026-11-13) and the two signal tables below (EVERY eligible signal of trading dates 2026-11-10 and 2026-11-13 with each filter PASS/BLOCK and the number behind it). Dates 2026-10-30, 2026-11-06, 2026-11-09 and 2026-11-10 (London session of each trading date); rows are local rebuilds from 2026-08 (stored rows for tm420).
+
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261030, 20261106, 20261109, 20261110] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `cusum_20`, known at its `t_close` (known_ts). Eligible = London (sess_id % 10 == 1) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is FLIPPED (INVERSE cell): trade side = - module side; filters, entry and bracket all use the trade side.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, London x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t120_s60_T0_cd5`: target 120 pt, stop 60 pt FIXED points from the entry fill, time exit 0; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (08:30 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261030: 17 eligible London signals listed (the date has 29 base signals in all sessions; the other 12 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema500 (value) | vr800<=1 (value) | B_supertrend (value) | ALL | TAKEN
+2026-10-30 02:28:45 | 86159 | E | +1 | -1 | BLOCK c29014.75<vw28970.73 | PASS c29014.75 ema500 29018.28 | PASS vr0.995 | BLOCK state+1 | BLOCK | -
+2026-10-30 02:29:16 | 86161 | E | -1 | +1 | PASS c29003.50>vw28970.83 | BLOCK c29003.50 ema500 29018.19 | PASS vr1.000 | PASS state+1 | BLOCK | -
+2026-10-30 02:46:33 | 86186 | E | -1 | +1 | PASS c29002.50>vw28972.79 | BLOCK c29002.50 ema500 29019.29 | BLOCK vr1.003 | BLOCK state-1 | BLOCK | -
+2026-10-30 02:49:12 | 86190 | E | +1 | -1 | BLOCK c29005.50<vw28972.89 | PASS c29005.50 ema500 29018.88 | BLOCK vr1.006 | PASS state-1 | BLOCK | -
+2026-10-30 03:03:18 | 86198 | E | +1 | -1 | BLOCK c29003.75<vw28973.19 | PASS c29003.75 ema500 29018.05 | PASS vr0.996 | PASS state-1 | BLOCK | -
+2026-10-30 05:02:06 | 86303 | E | +1 | -1 | BLOCK c29006.00<vw28968.15 | BLOCK c29006.00 ema500 28991.19 | BLOCK vr1.002 | BLOCK state+1 | BLOCK | -
+2026-10-30 05:07:00 | 86307 | E | -1 | +1 | BLOCK c28966.25>vw28968.22 | BLOCK c28966.25 ema500 28991.04 | PASS vr0.999 | PASS state+1 | BLOCK | -
+2026-10-30 05:19:17 | 86313 | E | -1 | +1 | BLOCK c28935.75>vw28968.03 | BLOCK c28935.75 ema500 28990.06 | PASS vr0.995 | BLOCK state-1 | BLOCK | -
+2026-10-30 05:29:07 | 86321 | E | -1 | +1 | BLOCK c28911.25>vw28967.22 | BLOCK c28911.25 ema500 28987.76 | PASS vr0.995 | BLOCK state-1 | BLOCK | -
+2026-10-30 05:33:00 | 86324 | E | -1 | +1 | BLOCK c28908.75>vw28966.96 | BLOCK c28908.75 ema500 28986.92 | PASS vr0.995 | BLOCK state-1 | BLOCK | -
+2026-10-30 05:45:02 | 86331 | E | -1 | +1 | BLOCK c28901.75>vw28966.27 | BLOCK c28901.75 ema500 28985.01 | PASS vr0.996 | BLOCK state-1 | BLOCK | -
+2026-10-30 06:00:59 | 86343 | E | -1 | +1 | BLOCK c28866.00>vw28964.41 | BLOCK c28866.00 ema500 28980.25 | PASS vr0.993 | BLOCK state-1 | BLOCK | -
+2026-10-30 06:05:02 | 86351 | E | +1 | -1 | PASS c28885.00<vw28963.24 | PASS c28885.00 ema500 28976.69 | PASS vr0.995 | PASS state-1 | PASS | TAKEN
+2026-10-30 06:06:02 | 86352 | E | -1 | +1 | BLOCK c28871.75>vw28963.05 | BLOCK c28871.75 ema500 28976.27 | PASS vr0.995 | BLOCK state-1 | BLOCK | -
+2026-10-30 06:09:08 | 86354 | E | -1 | +1 | BLOCK c28872.50>vw28962.78 | BLOCK c28872.50 ema500 28975.48 | PASS vr1.000 | BLOCK state-1 | BLOCK | -
+2026-10-30 06:31:55 | 86365 | E | +1 | -1 | PASS c28879.75<vw28959.70 | PASS c28879.75 ema500 28970.51 | PASS vr0.993 | PASS state-1 | PASS | -
+2026-10-30 06:38:07 | 86367 | E | -1 | +1 | BLOCK c28872.25>vw28959.26 | BLOCK c28872.25 ema500 28969.78 | PASS vr0.991 | PASS state+1 | BLOCK | -
+```
+##### trading date 20261106: 35 eligible London signals listed (the date has 200 base signals in all sessions; the other 165 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema500 (value) | vr800<=1 (value) | B_supertrend (value) | ALL | TAKEN
+2026-11-06 02:02:08 | 100569 | E | -1 | +1 | PASS c26963.00>vw26868.05 | BLOCK c26963.00 ema500 26970.92 | PASS vr0.969 | PASS state+1 | BLOCK | -
+2026-11-06 02:26:46 | 100605 | E | -1 | +1 | BLOCK c26847.50>vw26869.46 | BLOCK c26847.50 ema500 26963.06 | PASS vr0.989 | BLOCK state-1 | BLOCK | -
+2026-11-06 02:32:49 | 100615 | E | +1 | -1 | PASS c26857.00<vw26869.02 | PASS c26857.00 ema500 26958.10 | PASS vr0.987 | PASS state-1 | PASS | TAKEN
+2026-11-06 02:39:57 | 100625 | E | +1 | -1 | PASS c26867.25<vw26868.76 | PASS c26867.25 ema500 26953.55 | PASS vr0.995 | BLOCK state+1 | BLOCK | -
+2026-11-06 02:45:40 | 100642 | E | +1 | -1 | BLOCK c26977.00<vw26869.76 | BLOCK c26977.00 ema500 26952.52 | BLOCK vr1.005 | BLOCK state+1 | BLOCK | -
+2026-11-06 02:59:07 | 100670 | E | -1 | +1 | PASS c26971.75>vw26872.67 | PASS c26971.75 ema500 26957.09 | PASS vr0.988 | BLOCK state-1 | BLOCK | -
+2026-11-06 03:03:13 | 100681 | E | -1 | +1 | PASS c26971.00>vw26873.40 | PASS c26971.00 ema500 26958.23 | PASS vr0.986 | BLOCK state-1 | BLOCK | -
+2026-11-06 03:03:33 | 100683 | E | -1 | +1 | PASS c26967.00>vw26873.46 | PASS c26967.00 ema500 26958.37 | PASS vr0.989 | BLOCK state-1 | BLOCK | -
+2026-11-06 03:10:04 | 100697 | E | -1 | +1 | PASS c26960.75>vw26874.65 | PASS c26960.75 ema500 26960.15 | PASS vr0.990 | BLOCK state-1 | BLOCK | -
+2026-11-06 03:11:06 | 100699 | E | +1 | -1 | BLOCK c26976.25<vw26874.94 | BLOCK c26976.25 ema500 26960.24 | PASS vr0.989 | PASS state-1 | BLOCK | -
+2026-11-06 03:12:51 | 100704 | E | +1 | -1 | BLOCK c26985.50<vw26875.25 | BLOCK c26985.50 ema500 26960.31 | PASS vr0.999 | PASS state-1 | BLOCK | -
+2026-11-06 05:00:24 | 100859 | E | +1 | -1 | BLOCK c27119.00<vw26915.32 | BLOCK c27119.00 ema500 27031.76 | PASS vr0.997 | PASS state-1 | BLOCK | -
+2026-11-06 05:24:59 | 100889 | E | -1 | +1 | PASS c27075.00>vw26920.31 | PASS c27075.00 ema500 27040.26 | PASS vr0.990 | BLOCK state-1 | BLOCK | -
+2026-11-06 05:27:07 | 100893 | E | +1 | -1 | BLOCK c27086.00<vw26920.77 | BLOCK c27086.00 ema500 27040.84 | PASS vr0.986 | PASS state-1 | BLOCK | -
+2026-11-06 05:51:54 | 100925 | E | -1 | +1 | PASS c27083.00>vw26924.84 | PASS c27083.00 ema500 27049.82 | PASS vr0.996 | BLOCK state-1 | BLOCK | -
+2026-11-06 05:59:09 | 100933 | E | -1 | +1 | PASS c27071.00>vw26925.86 | PASS c27071.00 ema500 27051.16 | PASS vr0.994 | BLOCK state-1 | BLOCK | -
+2026-11-06 06:02:40 | 100939 | E | +1 | -1 | BLOCK c27090.50<vw26926.57 | BLOCK c27090.50 ema500 27051.62 | PASS vr0.997 | PASS state-1 | BLOCK | -
+2026-11-06 06:06:10 | 100944 | E | -1 | +1 | PASS c27070.00>vw26927.11 | PASS c27070.00 ema500 27052.37 | PASS vr0.996 | BLOCK state-1 | BLOCK | -
+2026-11-06 06:08:57 | 100947 | E | +1 | -1 | BLOCK c27088.00<vw26927.28 | BLOCK c27088.00 ema500 27052.69 | PASS vr0.998 | PASS state-1 | BLOCK | -
+2026-11-06 06:10:13 | 100950 | E | +1 | -1 | BLOCK c27086.00<vw26927.43 | BLOCK c27086.00 ema500 27053.03 | PASS vr0.995 | PASS state-1 | BLOCK | -
+2026-11-06 07:00:48 | 101010 | E | -1 | +1 | PASS c27143.50>vw26938.82 | PASS c27143.50 ema500 27075.83 | BLOCK vr1.013 | BLOCK state-1 | BLOCK | -
+2026-11-06 07:10:00 | 101034 | E | -1 | +1 | PASS c27146.00>vw26941.88 | PASS c27146.00 ema500 27084.41 | BLOCK vr1.012 | BLOCK state-1 | BLOCK | -
+2026-11-06 07:11:23 | 101040 | E | +1 | -1 | BLOCK c27149.75<vw26942.78 | BLOCK c27149.75 ema500 27085.50 | BLOCK vr1.000 | PASS state-1 | BLOCK | -
+2026-11-06 07:23:19 | 101057 | E | +1 | -1 | BLOCK c27151.75<vw26944.95 | BLOCK c27151.75 ema500 27087.97 | PASS vr0.990 | BLOCK state+1 | BLOCK | -
+2026-11-06 07:33:40 | 101078 | E | -1 | +1 | PASS c27135.00>vw26948.04 | PASS c27135.00 ema500 27095.07 | PASS vr0.983 | BLOCK state-1 | BLOCK | -
+2026-11-06 07:36:32 | 101081 | E | +1 | -1 | BLOCK c27155.75<vw26948.57 | BLOCK c27155.75 ema500 27095.59 | PASS vr0.993 | PASS state-1 | BLOCK | -
+2026-11-06 07:37:52 | 101085 | E | -1 | +1 | PASS c27141.75>vw26949.05 | PASS c27141.75 ema500 27096.54 | PASS vr0.989 | BLOCK state-1 | BLOCK | -
+2026-11-06 07:43:32 | 101097 | E | -1 | +1 | PASS c27132.75>vw26950.15 | PASS c27132.75 ema500 27099.50 | PASS vr0.993 | BLOCK state-1 | BLOCK | -
+2026-11-06 07:45:40 | 101099 | E | +1 | -1 | BLOCK c27154.75<vw26950.44 | BLOCK c27154.75 ema500 27099.90 | PASS vr0.991 | PASS state-1 | BLOCK | -
+2026-11-06 07:46:20 | 101100 | E | -1 | +1 | PASS c27138.25>vw26950.56 | PASS c27138.25 ema500 27100.05 | PASS vr0.997 | BLOCK state-1 | BLOCK | -
+2026-11-06 08:12:20 | 101133 | E | -1 | +1 | PASS c27080.25>vw26954.53 | BLOCK c27080.25 ema500 27100.71 | BLOCK vr1.005 | BLOCK state-1 | BLOCK | -
+2026-11-06 08:13:38 | 101148 | E | +1 | -1 | BLOCK c27087.00<vw26955.48 | PASS c27087.00 ema500 27098.51 | BLOCK vr1.008 | PASS state-1 | BLOCK | -
+2026-11-06 08:20:24 | 101163 | E | +1 | -1 | BLOCK c27150.75<vw26957.49 | BLOCK c27150.75 ema500 27099.53 | BLOCK vr1.009 | BLOCK state+1 | BLOCK | -
+2026-11-06 08:25:20 | 101170 | E | -1 | +1 | PASS c27137.00>vw26958.85 | PASS c27137.00 ema500 27100.98 | PASS vr0.999 | PASS state+1 | PASS | TAKEN
+2026-11-06 08:26:55 | 101171 | E | +1 | -1 | BLOCK c27153.50<vw26959.12 | BLOCK c27153.50 ema500 27101.19 | BLOCK vr1.004 | BLOCK state+1 | BLOCK | -
+```
+##### trading date 20261109: 36 eligible London signals listed (the date has 94 base signals in all sessions; the other 58 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema500 (value) | vr800<=1 (value) | B_supertrend (value) | ALL | TAKEN
+2026-11-09 02:04:01 | 104287 | E | +1 | -1 | PASS c27067.75<vw27101.58 | PASS c27067.75 ema500 27127.63 | PASS vr0.987 | PASS state-1 | PASS | TAKEN
+2026-11-09 02:17:22 | 104308 | E | -1 | +1 | BLOCK c26994.25>vw27100.12 | BLOCK c26994.25 ema500 27120.45 | PASS vr0.997 | BLOCK state-1 | BLOCK | -
+2026-11-09 02:17:55 | 104309 | E | +1 | -1 | PASS c27008.75<vw27100.00 | PASS c27008.75 ema500 27120.01 | BLOCK vr1.010 | PASS state-1 | BLOCK | -
+2026-11-09 02:21:58 | 104312 | E | -1 | +1 | BLOCK c27006.25>vw27099.42 | BLOCK c27006.25 ema500 27118.73 | BLOCK vr1.004 | BLOCK state-1 | BLOCK | -
+2026-11-09 02:24:57 | 104314 | E | -1 | +1 | BLOCK c26984.50>vw27099.15 | BLOCK c26984.50 ema500 27117.71 | BLOCK vr1.001 | BLOCK state-1 | BLOCK | -
+2026-11-09 02:32:15 | 104324 | E | +1 | -1 | PASS c26997.75<vw27097.44 | PASS c26997.75 ema500 27112.05 | PASS vr0.995 | PASS state-1 | PASS | -
+2026-11-09 02:36:16 | 104335 | E | -1 | +1 | BLOCK c26921.50>vw27095.43 | BLOCK c26921.50 ema500 27105.54 | PASS vr0.993 | BLOCK state-1 | BLOCK | -
+2026-11-09 02:39:29 | 104341 | E | +1 | -1 | PASS c26931.25<vw27093.96 | PASS c26931.25 ema500 27100.98 | PASS vr0.995 | PASS state-1 | PASS | TAKEN
+2026-11-09 02:42:27 | 104346 | E | -1 | +1 | BLOCK c26913.75>vw27093.24 | BLOCK c26913.75 ema500 27097.72 | BLOCK vr1.004 | PASS state+1 | BLOCK | -
+2026-11-09 03:05:38 | 104419 | E | +1 | -1 | PASS c26935.75<vw27071.53 | PASS c26935.75 ema500 27030.44 | BLOCK vr1.010 | BLOCK state+1 | BLOCK | -
+2026-11-09 03:06:43 | 104423 | E | -1 | +1 | BLOCK c26912.50>vw27070.84 | BLOCK c26912.50 ema500 27028.81 | BLOCK vr1.001 | PASS state+1 | BLOCK | -
+2026-11-09 03:09:30 | 104430 | E | +1 | -1 | PASS c26926.00<vw27069.85 | PASS c26926.00 ema500 27025.51 | PASS vr0.998 | BLOCK state+1 | BLOCK | -
+2026-11-09 03:21:03 | 104447 | E | +1 | -1 | PASS c26998.00<vw27067.34 | PASS c26998.00 ema500 27021.24 | BLOCK vr1.001 | BLOCK state+1 | BLOCK | -
+2026-11-09 03:23:20 | 104451 | E | +1 | -1 | PASS c26999.75<vw27067.05 | PASS c26999.75 ema500 27020.74 | PASS vr0.993 | BLOCK state+1 | BLOCK | -
+2026-11-09 03:23:20 | 104452 | E | +1 | -1 | PASS c27015.25<vw27067.02 | PASS c27015.25 ema500 27020.72 | PASS vr0.992 | BLOCK state+1 | BLOCK | -
+2026-11-09 03:30:15 | 104458 | E | -1 | +1 | BLOCK c26988.25>vw27066.25 | BLOCK c26988.25 ema500 27020.24 | PASS vr0.993 | PASS state+1 | BLOCK | -
+2026-11-09 03:30:59 | 104460 | E | +1 | -1 | PASS c27012.00<vw27066.12 | PASS c27012.00 ema500 27020.11 | PASS vr0.990 | BLOCK state+1 | BLOCK | -
+2026-11-09 03:32:37 | 104463 | E | -1 | +1 | BLOCK c27003.50>vw27065.89 | BLOCK c27003.50 ema500 27020.06 | PASS vr0.988 | PASS state+1 | BLOCK | -
+2026-11-09 03:38:37 | 104471 | E | +1 | -1 | BLOCK c27070.25<vw27065.57 | BLOCK c27070.25 ema500 27020.59 | PASS vr0.992 | BLOCK state+1 | BLOCK | -
+2026-11-09 03:43:12 | 104477 | E | +1 | -1 | BLOCK c27071.00<vw27065.48 | BLOCK c27071.00 ema500 27021.37 | PASS vr0.999 | BLOCK state+1 | BLOCK | -
+2026-11-09 04:02:35 | 104498 | E | +1 | -1 | BLOCK c27128.75<vw27066.39 | BLOCK c27128.75 ema500 27027.49 | PASS vr0.987 | BLOCK state+1 | BLOCK | -
+2026-11-09 04:10:30 | 104512 | E | -1 | +1 | BLOCK c27064.00>vw27066.91 | PASS c27064.00 ema500 27031.32 | PASS vr0.993 | BLOCK state-1 | BLOCK | -
+2026-11-09 04:15:11 | 104518 | E | +1 | -1 | BLOCK c27079.50<vw27066.84 | BLOCK c27079.50 ema500 27032.02 | PASS vr0.990 | PASS state-1 | BLOCK | -
+2026-11-09 04:20:41 | 104528 | E | -1 | +1 | BLOCK c27062.75>vw27067.07 | PASS c27062.75 ema500 27034.42 | PASS vr0.994 | BLOCK state-1 | BLOCK | -
+2026-11-09 04:30:11 | 104537 | E | +1 | -1 | BLOCK c27070.00<vw27066.81 | BLOCK c27070.00 ema500 27034.94 | PASS vr0.992 | PASS state-1 | BLOCK | -
+2026-11-09 04:38:56 | 104543 | E | -1 | +1 | BLOCK c27060.75>vw27066.92 | PASS c27060.75 ema500 27035.99 | PASS vr0.997 | PASS state+1 | BLOCK | -
+2026-11-09 04:41:29 | 104548 | E | +1 | -1 | BLOCK c27075.00<vw27066.89 | BLOCK c27075.00 ema500 27036.42 | PASS vr0.989 | PASS state-1 | BLOCK | -
+2026-11-09 04:53:07 | 104559 | E | +1 | -1 | BLOCK c27128.00<vw27067.09 | BLOCK c27128.00 ema500 27038.71 | PASS vr0.990 | BLOCK state+1 | BLOCK | -
+2026-11-09 04:56:30 | 104563 | E | -1 | +1 | PASS c27126.50>vw27067.40 | PASS c27126.50 ema500 27040.23 | PASS vr0.995 | PASS state+1 | PASS | TAKEN
+2026-11-09 05:05:19 | 104570 | E | -1 | +1 | PASS c27108.75>vw27068.04 | PASS c27108.75 ema500 27042.82 | PASS vr0.997 | PASS state+1 | PASS | -
+2026-11-09 05:05:38 | 104571 | E | +1 | -1 | BLOCK c27122.75<vw27068.08 | BLOCK c27122.75 ema500 27043.14 | PASS vr0.997 | BLOCK state+1 | BLOCK | -
+2026-11-09 05:26:18 | 104588 | E | +1 | -1 | BLOCK c27198.50<vw27069.76 | BLOCK c27198.50 ema500 27050.36 | PASS vr0.999 | BLOCK state+1 | BLOCK | -
+2026-11-09 06:17:18 | 104637 | E | +1 | -1 | BLOCK c27207.75<vw27074.29 | BLOCK c27207.75 ema500 27069.65 | PASS vr0.994 | BLOCK state+1 | BLOCK | -
+2026-11-09 06:23:38 | 104661 | E | -1 | +1 | PASS c27189.00>vw27076.96 | PASS c27189.00 ema500 27084.32 | BLOCK vr1.013 | BLOCK state-1 | BLOCK | -
+2026-11-09 06:28:10 | 104665 | E | +1 | -1 | BLOCK c27199.75<vw27077.41 | BLOCK c27199.75 ema500 27085.97 | BLOCK vr1.003 | PASS state-1 | BLOCK | -
+2026-11-09 06:52:25 | 104675 | E | -1 | +1 | PASS c27193.50>vw27079.45 | PASS c27193.50 ema500 27090.44 | PASS vr0.993 | BLOCK state-1 | BLOCK | -
+```
+##### trading date 20261110: 86 eligible London signals listed (the date has 231 base signals in all sessions; the other 145 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | ema500 (value) | vr800<=1 (value) | B_supertrend (value) | ALL | TAKEN
+2026-11-10 02:06:35 | 105873 | E | -1 | +1 | BLOCK c27962.75>vw27993.76 | BLOCK c27962.75 ema500 27967.06 | BLOCK vr1.028 | BLOCK state-1 | BLOCK | -
+2026-11-10 02:17:54 | 105877 | E | -1 | +1 | BLOCK c27930.25>vw27992.60 | BLOCK c27930.25 ema500 27966.69 | BLOCK vr1.034 | BLOCK state-1 | BLOCK | -
+2026-11-10 02:30:14 | 105882 | E | +1 | -1 | PASS c27972.75<vw27991.97 | BLOCK c27972.75 ema500 27966.52 | BLOCK vr1.037 | PASS state-1 | BLOCK | -
+2026-11-10 02:41:33 | 105887 | E | +1 | -1 | PASS c27981.50<vw27991.45 | BLOCK c27981.50 ema500 27966.50 | BLOCK vr1.047 | PASS state-1 | BLOCK | -
+2026-11-10 02:47:25 | 105891 | E | +1 | -1 | BLOCK c28007.75<vw27991.43 | BLOCK c28007.75 ema500 27966.89 | BLOCK vr1.046 | BLOCK state+1 | BLOCK | -
+2026-11-10 02:49:08 | 105892 | E | -1 | +1 | PASS c27995.50>vw27991.47 | PASS c27995.50 ema500 27967.01 | BLOCK vr1.045 | PASS state+1 | BLOCK | -
+2026-11-10 02:57:21 | 105896 | E | -1 | +1 | BLOCK c27967.25>vw27991.30 | PASS c27967.25 ema500 27967.12 | BLOCK vr1.048 | PASS state+1 | BLOCK | -
+2026-11-10 03:01:09 | 105900 | E | +1 | -1 | PASS c27989.50<vw27991.18 | BLOCK c27989.50 ema500 27967.25 | BLOCK vr1.067 | BLOCK state+1 | BLOCK | -
+2026-11-10 03:01:55 | 105902 | E | +1 | -1 | BLOCK c28018.50<vw27991.22 | BLOCK c28018.50 ema500 27967.60 | BLOCK vr1.064 | BLOCK state+1 | BLOCK | -
+2026-11-10 03:08:56 | 105907 | E | -1 | +1 | PASS c28006.25>vw27991.76 | PASS c28006.25 ema500 27968.64 | BLOCK vr1.057 | PASS state+1 | BLOCK | -
+2026-11-10 03:16:06 | 105914 | E | -1 | +1 | PASS c27997.75>vw27992.39 | PASS c27997.75 ema500 27970.08 | BLOCK vr1.053 | PASS state+1 | BLOCK | -
+2026-11-10 03:22:49 | 105917 | E | -1 | +1 | BLOCK c27979.25>vw27992.35 | PASS c27979.25 ema500 27970.27 | BLOCK vr1.054 | BLOCK state-1 | BLOCK | -
+2026-11-10 03:33:15 | 105921 | E | +1 | -1 | PASS c27990.25<vw27992.20 | BLOCK c27990.25 ema500 27970.45 | BLOCK vr1.055 | PASS state-1 | BLOCK | -
+2026-11-10 03:34:02 | 105922 | E | -1 | +1 | BLOCK c27975.75>vw27992.18 | PASS c27975.75 ema500 27970.47 | BLOCK vr1.061 | BLOCK state-1 | BLOCK | -
+2026-11-10 03:36:33 | 105924 | E | +1 | -1 | BLOCK c28008.75<vw27992.19 | BLOCK c28008.75 ema500 27970.71 | BLOCK vr1.059 | PASS state-1 | BLOCK | -
+2026-11-10 03:40:36 | 105927 | E | -1 | +1 | BLOCK c27972.75>vw27992.20 | PASS c27972.75 ema500 27970.90 | BLOCK vr1.062 | BLOCK state-1 | BLOCK | -
+2026-11-10 03:42:50 | 105928 | E | +1 | -1 | PASS c27988.50<vw27992.17 | BLOCK c27988.50 ema500 27970.97 | BLOCK vr1.060 | PASS state-1 | BLOCK | -
+2026-11-10 03:50:40 | 105932 | E | +1 | -1 | BLOCK c28014.75<vw27992.23 | BLOCK c28014.75 ema500 27971.44 | BLOCK vr1.059 | PASS state-1 | BLOCK | -
+2026-11-10 04:00:04 | 105936 | E | -1 | +1 | BLOCK c27992.25>vw27992.51 | PASS c27992.25 ema500 27972.05 | BLOCK vr1.058 | PASS state+1 | BLOCK | -
+2026-11-10 04:00:06 | 105937 | E | -1 | +1 | BLOCK c27975.00>vw27992.50 | PASS c27975.00 ema500 27972.06 | BLOCK vr1.060 | PASS state+1 | BLOCK | -
+2026-11-10 04:00:06 | 105938 | E | -1 | +1 | BLOCK c27957.50>vw27992.46 | BLOCK c27957.50 ema500 27972.00 | BLOCK vr1.063 | BLOCK state-1 | BLOCK | -
+2026-11-10 04:00:12 | 105940 | E | -1 | +1 | BLOCK c27952.25>vw27992.40 | BLOCK c27952.25 ema500 27971.92 | BLOCK vr1.081 | BLOCK state-1 | BLOCK | -
+2026-11-10 04:00:18 | 105941 | E | -1 | +1 | BLOCK c27935.00>vw27992.29 | BLOCK c27935.00 ema500 27971.77 | BLOCK vr1.081 | BLOCK state-1 | BLOCK | -
+2026-11-10 04:00:33 | 105944 | E | -1 | +1 | BLOCK c27931.25>vw27992.14 | BLOCK c27931.25 ema500 27971.39 | BLOCK vr1.081 | BLOCK state-1 | BLOCK | -
+2026-11-10 04:00:47 | 105947 | E | -1 | +1 | BLOCK c27919.25>vw27992.00 | BLOCK c27919.25 ema500 27970.97 | BLOCK vr1.099 | BLOCK state-1 | BLOCK | -
+2026-11-10 04:00:56 | 105950 | E | +1 | -1 | PASS c27938.75<vw27991.80 | PASS c27938.75 ema500 27970.41 | BLOCK vr1.097 | PASS state-1 | BLOCK | -
+2026-11-10 04:01:12 | 105953 | E | -1 | +1 | BLOCK c27894.50>vw27991.49 | BLOCK c27894.50 ema500 27969.68 | BLOCK vr1.086 | BLOCK state-1 | BLOCK | -
+2026-11-10 04:01:21 | 105955 | E | +1 | -1 | PASS c27918.75<vw27991.35 | PASS c27918.75 ema500 27969.20 | BLOCK vr1.094 | PASS state-1 | BLOCK | -
+2026-11-10 04:01:27 | 105956 | E | -1 | +1 | BLOCK c27901.00>vw27991.31 | BLOCK c27901.00 ema500 27968.93 | BLOCK vr1.105 | BLOCK state-1 | BLOCK | -
+2026-11-10 04:01:44 | 105959 | E | +1 | -1 | PASS c27909.00<vw27990.97 | PASS c27909.00 ema500 27968.05 | BLOCK vr1.115 | PASS state-1 | BLOCK | -
+2026-11-10 04:01:56 | 105961 | E | +1 | -1 | PASS c27912.25<vw27990.85 | PASS c27912.25 ema500 27967.54 | BLOCK vr1.109 | PASS state-1 | BLOCK | -
+2026-11-10 04:02:11 | 105963 | E | +1 | -1 | PASS c27938.00<vw27990.73 | PASS c27938.00 ema500 27967.24 | BLOCK vr1.106 | PASS state-1 | BLOCK | -
+2026-11-10 04:02:28 | 105964 | E | +1 | -1 | PASS c27948.00<vw27990.64 | PASS c27948.00 ema500 27967.16 | BLOCK vr1.112 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:02:34 | 105965 | E | -1 | +1 | BLOCK c27927.75>vw27990.62 | BLOCK c27927.75 ema500 27967.00 | BLOCK vr1.130 | PASS state+1 | BLOCK | -
+2026-11-10 04:02:42 | 105966 | E | +1 | -1 | PASS c27942.00<vw27990.60 | PASS c27942.00 ema500 27966.90 | BLOCK vr1.130 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:02:59 | 105968 | E | -1 | +1 | BLOCK c27916.00>vw27990.50 | BLOCK c27916.00 ema500 27966.57 | BLOCK vr1.124 | PASS state+1 | BLOCK | -
+2026-11-10 04:03:04 | 105969 | E | +1 | -1 | PASS c27935.00<vw27990.46 | PASS c27935.00 ema500 27966.44 | BLOCK vr1.131 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:03:20 | 105970 | E | +1 | -1 | PASS c27939.25<vw27990.39 | PASS c27939.25 ema500 27966.34 | BLOCK vr1.124 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:04:24 | 105973 | E | +1 | -1 | PASS c27941.00<vw27990.21 | PASS c27941.00 ema500 27965.91 | BLOCK vr1.114 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:09:20 | 105979 | E | -1 | +1 | BLOCK c27930.25>vw27989.71 | BLOCK c27930.25 ema500 27965.24 | BLOCK vr1.096 | PASS state+1 | BLOCK | -
+2026-11-10 04:10:08 | 105981 | E | -1 | +1 | BLOCK c27900.75>vw27989.44 | BLOCK c27900.75 ema500 27964.78 | BLOCK vr1.087 | PASS state+1 | BLOCK | -
+2026-11-10 04:12:43 | 105985 | E | +1 | -1 | PASS c27917.00<vw27988.36 | PASS c27917.00 ema500 27963.72 | BLOCK vr1.085 | PASS state-1 | BLOCK | -
+2026-11-10 04:21:23 | 105996 | E | +1 | -1 | PASS c27949.00<vw27987.40 | PASS c27949.00 ema500 27962.16 | BLOCK vr1.079 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:22:54 | 105999 | E | -1 | +1 | BLOCK c27936.75>vw27987.29 | BLOCK c27936.75 ema500 27961.97 | BLOCK vr1.078 | PASS state+1 | BLOCK | -
+2026-11-10 04:27:42 | 106002 | E | +1 | -1 | PASS c27973.50<vw27987.15 | BLOCK c27973.50 ema500 27961.96 | BLOCK vr1.075 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:35:32 | 106006 | E | -1 | +1 | BLOCK c27968.25>vw27987.11 | PASS c27968.25 ema500 27962.24 | BLOCK vr1.069 | PASS state+1 | BLOCK | -
+2026-11-10 04:43:47 | 106008 | E | +1 | -1 | PASS c27981.25<vw27987.01 | BLOCK c27981.25 ema500 27962.37 | BLOCK vr1.066 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:45:41 | 106010 | E | +1 | -1 | BLOCK c28010.25<vw27987.05 | BLOCK c28010.25 ema500 27962.70 | BLOCK vr1.064 | BLOCK state+1 | BLOCK | -
+2026-11-10 04:56:26 | 106013 | E | +1 | -1 | BLOCK c28008.00<vw27987.26 | BLOCK c28008.00 ema500 27963.16 | BLOCK vr1.057 | BLOCK state+1 | BLOCK | -
+2026-11-10 05:00:33 | 106015 | E | -1 | +1 | PASS c28005.25>vw27987.43 | PASS c28005.25 ema500 27963.54 | BLOCK vr1.054 | PASS state+1 | BLOCK | -
+2026-11-10 05:04:05 | 106018 | E | -1 | +1 | BLOCK c27967.25>vw27987.46 | PASS c27967.25 ema500 27963.78 | BLOCK vr1.055 | PASS state+1 | BLOCK | -
+2026-11-10 05:16:05 | 106021 | E | -1 | +1 | BLOCK c27948.75>vw27987.24 | BLOCK c27948.75 ema500 27963.76 | BLOCK vr1.055 | BLOCK state-1 | BLOCK | -
+2026-11-10 05:16:31 | 106022 | E | +1 | -1 | PASS c27962.00<vw27987.22 | PASS c27962.00 ema500 27963.76 | BLOCK vr1.054 | PASS state-1 | BLOCK | -
+2026-11-10 05:20:46 | 106028 | E | -1 | +1 | BLOCK c27933.75>vw27986.99 | BLOCK c27933.75 ema500 27963.49 | BLOCK vr1.053 | BLOCK state-1 | BLOCK | -
+2026-11-10 05:27:08 | 106031 | E | +1 | -1 | PASS c27964.25<vw27986.83 | BLOCK c27964.25 ema500 27963.39 | BLOCK vr1.050 | PASS state-1 | BLOCK | -
+2026-11-10 05:29:03 | 106033 | E | -1 | +1 | BLOCK c27932.50>vw27986.75 | BLOCK c27932.50 ema500 27963.20 | BLOCK vr1.048 | BLOCK state-1 | BLOCK | -
+2026-11-10 05:32:19 | 106035 | E | +1 | -1 | PASS c27941.50<vw27986.62 | PASS c27941.50 ema500 27962.97 | BLOCK vr1.050 | PASS state-1 | BLOCK | -
+2026-11-10 05:34:00 | 106036 | E | -1 | +1 | BLOCK c27930.00>vw27986.52 | BLOCK c27930.00 ema500 27962.84 | BLOCK vr1.051 | BLOCK state-1 | BLOCK | -
+2026-11-10 05:42:24 | 106041 | E | -1 | +1 | BLOCK c27896.00>vw27985.74 | BLOCK c27896.00 ema500 27961.95 | BLOCK vr1.051 | BLOCK state-1 | BLOCK | -
+2026-11-10 05:44:16 | 106043 | E | +1 | -1 | PASS c27920.75<vw27985.33 | PASS c27920.75 ema500 27961.56 | BLOCK vr1.051 | PASS state-1 | BLOCK | -
+2026-11-10 05:44:34 | 106044 | E | -1 | +1 | BLOCK c27904.75>vw27985.30 | BLOCK c27904.75 ema500 27961.33 | BLOCK vr1.052 | BLOCK state-1 | BLOCK | -
+2026-11-10 05:48:50 | 106047 | E | +1 | -1 | PASS c27909.00<vw27984.51 | PASS c27909.00 ema500 27960.59 | BLOCK vr1.055 | PASS state-1 | BLOCK | -
+2026-11-10 05:51:50 | 106049 | E | -1 | +1 | BLOCK c27906.00>vw27984.28 | BLOCK c27906.00 ema500 27960.22 | BLOCK vr1.052 | BLOCK state-1 | BLOCK | -
+2026-11-10 05:59:47 | 106052 | E | +1 | -1 | PASS c27942.00<vw27983.73 | PASS c27942.00 ema500 27959.84 | BLOCK vr1.050 | PASS state-1 | BLOCK | -
+2026-11-10 06:01:40 | 106054 | E | -1 | +1 | BLOCK c27920.00>vw27983.47 | BLOCK c27920.00 ema500 27959.58 | BLOCK vr1.054 | BLOCK state-1 | BLOCK | -
+2026-11-10 06:10:11 | 106060 | E | +1 | -1 | PASS c27941.75<vw27982.74 | PASS c27941.75 ema500 27958.69 | BLOCK vr1.058 | PASS state-1 | BLOCK | -
+2026-11-10 06:25:57 | 106065 | E | +1 | -1 | PASS c27966.00<vw27982.37 | BLOCK c27966.00 ema500 27958.60 | BLOCK vr1.051 | BLOCK state+1 | BLOCK | -
+2026-11-10 06:32:10 | 106068 | E | -1 | +1 | BLOCK c27931.00>vw27982.21 | BLOCK c27931.00 ema500 27958.41 | BLOCK vr1.047 | PASS state+1 | BLOCK | -
+2026-11-10 06:34:19 | 106070 | E | +1 | -1 | PASS c27962.50<vw27982.11 | BLOCK c27962.50 ema500 27958.37 | BLOCK vr1.050 | BLOCK state+1 | BLOCK | -
+2026-11-10 06:40:34 | 106073 | E | -1 | +1 | BLOCK c27930.50>vw27981.94 | BLOCK c27930.50 ema500 27958.21 | BLOCK vr1.051 | PASS state+1 | BLOCK | -
+2026-11-10 06:48:04 | 106078 | E | +1 | -1 | PASS c27933.00<vw27981.26 | PASS c27933.00 ema500 27957.54 | BLOCK vr1.044 | PASS state-1 | BLOCK | -
+2026-11-10 06:48:57 | 106079 | E | +1 | -1 | PASS c27948.50<vw27981.20 | PASS c27948.50 ema500 27957.50 | BLOCK vr1.042 | PASS state-1 | BLOCK | -
+2026-11-10 06:54:03 | 106080 | E | -1 | +1 | BLOCK c27932.50>vw27981.07 | BLOCK c27932.50 ema500 27957.40 | BLOCK vr1.041 | BLOCK state-1 | BLOCK | -
+2026-11-10 06:56:28 | 106082 | E | +1 | -1 | PASS c27932.75<vw27980.88 | PASS c27932.75 ema500 27957.17 | BLOCK vr1.039 | PASS state-1 | BLOCK | -
+2026-11-10 07:01:17 | 106087 | E | +1 | -1 | PASS c27940.25<vw27980.55 | PASS c27940.25 ema500 27956.74 | BLOCK vr1.036 | PASS state-1 | BLOCK | -
+2026-11-10 07:23:54 | 106099 | E | +1 | -1 | PASS c27952.00<vw27978.89 | PASS c27952.00 ema500 27955.30 | BLOCK vr1.046 | PASS state-1 | BLOCK | -
+2026-11-10 07:25:15 | 106100 | E | -1 | +1 | BLOCK c27936.00>vw27978.81 | BLOCK c27936.00 ema500 27955.22 | BLOCK vr1.048 | BLOCK state-1 | BLOCK | -
+2026-11-10 07:27:00 | 106102 | E | -1 | +1 | BLOCK c27934.25>vw27978.73 | BLOCK c27934.25 ema500 27955.12 | BLOCK vr1.053 | BLOCK state-1 | BLOCK | -
+2026-11-10 07:30:00 | 106105 | E | -1 | +1 | BLOCK c27908.75>vw27978.47 | BLOCK c27908.75 ema500 27954.67 | BLOCK vr1.052 | BLOCK state-1 | BLOCK | -
+2026-11-10 07:36:41 | 106113 | E | +1 | -1 | PASS c27915.00<vw27977.09 | PASS c27915.00 ema500 27952.88 | BLOCK vr1.047 | PASS state-1 | BLOCK | -
+2026-11-10 07:41:10 | 106116 | E | -1 | +1 | BLOCK c27912.00>vw27976.67 | BLOCK c27912.00 ema500 27952.46 | BLOCK vr1.050 | BLOCK state-1 | BLOCK | -
+2026-11-10 07:50:17 | 106124 | E | +1 | -1 | PASS c27918.50<vw27975.41 | PASS c27918.50 ema500 27950.69 | BLOCK vr1.044 | PASS state-1 | BLOCK | -
+2026-11-10 07:59:21 | 106130 | E | +1 | -1 | PASS c27926.50<vw27974.24 | PASS c27926.50 ema500 27949.51 | BLOCK vr1.044 | PASS state-1 | BLOCK | -
+2026-11-10 08:00:09 | 106131 | E | -1 | +1 | BLOCK c27911.50>vw27974.16 | BLOCK c27911.50 ema500 27949.36 | BLOCK vr1.043 | BLOCK state-1 | BLOCK | -
+2026-11-10 08:03:30 | 106134 | E | +1 | -1 | PASS c27915.25<vw27973.81 | PASS c27915.25 ema500 27948.90 | BLOCK vr1.045 | PASS state-1 | BLOCK | -
+2026-11-10 08:23:39 | 106151 | E | +1 | -1 | PASS c27916.75<vw27969.22 | PASS c27916.75 ema500 27944.89 | BLOCK vr1.036 | BLOCK state+1 | BLOCK | -
+```
+
+
+**SIDE NOTE (LNC10):** per the code, the module's `false_break` side is the trade AGAINST the failed break (a close back through the level after a recent close beyond it: back below -> short); this cell is `_INV`, so the traded side is the OPPOSITE of that module side. EX-LON2 calls it the fade; read the 'module side' and 'trade side' columns of the signal tables, which are authoritative, and decide the label there.
