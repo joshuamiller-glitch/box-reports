@@ -1116,3 +1116,55 @@ NPMF3 i:FLWflow_adv_30/60>=30&-30 FIXED rule read on the 10 two-period windows: 
 | hh | <= 12.0 | 214 | 18.2% | x1.45 | +431$ vs +371$ |
 
 READING: no entry-time feature isolates the full stops: the best bucket lifts the rate from about 13% to 22% (NY-FIB: chasing entries after a 5-min move in the trade direction of 76-100+ pts, or 5-min ATR / 1-min swing distance in the top 5-10%) and from 9% to 24% (LNC08: high volatility / wide day range); the veto rules built on these tails are in 2.h and mostly fail held-out / walk-forward.
+
+## 6. EXACT-ENGINE RERUNS of the day cap / cool-down (existing hook dx_algo_ir: algo[tag]['ir'] = {dcap: N full stops per trading day, cool: minutes after a full stop}; sets TL3_EXS_NYX_X0..X6 and TL3_EXS_LAF_L1/L2 written by code/ex_stop/exact_build.py on the as-built sets; 37 months, in-sample; X0 = module swap only = IDENTITY, trade-for-trade the same gross to the cent)
+Queue note: 259 rows (+74 for X5/X6) put in rows_c0000_top.txt (class -5, backup in my scratch before the append), reorder dry then live; all ran within about 20 minutes.
+| exact engine, whole session set | income | max DD | worst week | worst day | L6M net / DD | L3M net / DD | vs session as built: income / DD / worst week |
+|---|---|---|---|---|---|---|---|
+| NY AM as built (TL3_EXF_NYX_fib_J1G) | +1684k | 69.9k | -48.0k | -33.8k | +479k / 69.9k | +91k / 69.9k | +0.0% / +0.0% / +0.0k |
+| X0 identity (module swap, no keys) | +1684k | 69.9k | -48.0k | -33.8k | +479k / 69.9k | +91k / 69.9k | +0.0% / +0.0% / +0.0k |
+| X1 NY-FIB dcap 1 | +1660k | 65.8k | -48.0k | -21.9k | +417k / 52.9k | +116k / 52.9k | -1.4% / -5.9% / +0.0k |
+| X2 NY-FIB cool 120 min after a full stop | +1651k | 65.8k | -48.0k | -21.9k | +421k / 49.7k | +108k / 49.7k | -1.9% / -5.9% / +0.0k |
+| X3 NY-FIB dcap 1 + cutat 45 min @ -0.25R | +1617k | 72.9k | -42.1k | -20.4k | +397k / 48.0k | +112k / 48.0k | -4.0% / +4.3% / +5.9k |
+| X4 NY-FIB dcap 1 + NMC01 dcap 1 | (32 of 37 months done) | | | | | | |
+
+| exact engine, whole session set | income | max DD | worst week | worst day | L6M net / DD | L3M net / DD | vs session as built: income / DD / worst week |
+|---|---|---|---|---|---|---|---|
+| London as built (TL3_EXF_LAF_v4_F1) | +414k | 24.9k | -11.6k | -9.8k | +99k / 16.6k | +54k / 15.7k | +0.0% / +0.0% / +0.0k |
+| L1 LNC08 dcap 1 | +423k | 24.9k | -11.6k | -9.0k | +101k / 16.8k | +54k / 16.8k | +2.0% / +0.0% / +0.0k |
+| L2 LNC08 dcap 1 + LNB04 dcap 1 | +425k | 24.9k | -11.6k | -9.0k | +103k / 16.8k | +54k / 16.8k | +2.6% / +0.0% / +0.0k |
+
+| exact sessions summed (Asia and NY PM as built) | income | max DD | worst week | worst day | L6M net / DD | L3M net / DD | vs whole as built |
+|---|---|---|---|---|---|---|---|
+| WHOLE as built | +3958k | 80.8k | -66.7k | -42.9k | +961k / 38.7k | +355k / 33.0k | +0.0% / +0.0% / +0.0k |
+| NY-FIB dcap 1 (X1) | +3934k | 70.3k | -39.7k | -31.5k | +898k / 38.6k | +379k / 32.9k | -0.6% / -13.0% / +27.0k |
+| X1 + London L1 (LNC08 dcap 1) | +3942k | 70.3k | -39.7k | -31.5k | +900k / 38.6k | +379k / 32.9k | -0.4% / -13.0% / +27.0k |
+| X1 + London L2 (LNC08 + LNB04 dcap 1) | +3945k | 70.3k | -39.7k | -31.5k | +902k / 38.6k | +379k / 32.9k | -0.3% / -13.0% / +27.0k |
+| X2 NY-FIB cool 120 | +3926k | 68.6k | -41.8k | -31.5k | +903k / 33.8k | +372k / 32.9k | -0.8% / -15.1% / +24.8k |
+| X3 dcap 1 + cutat 45/-0.25R | +3891k | 70.3k | -40.2k | -29.2k | +878k / 38.6k | +376k / 24.6k | -1.7% / -13.0% / +26.5k |
+
+HELD-OUT / WALK-FORWARD of the exact rows (whole book = the four sessions summed, NY AM / London replaced by the exact set):
+```
+TL3_EXS_NYX_X1 WHOLE BOOK by period DD: P0 38.6 vs 38.7 (inc +841 vs +896 k) / P1 70.3 vs 80.8 (inc +733 vs +708 k) / P2 49.8 vs 46.2 (inc +534 vs +537 k) / P3 53.1 vs 35.4 (inc +836 vs +794 k) / P4 47.6 vs 43.8 (inc +494 vs +533 k)
+   10 windows: DD<=base 4/10, worst week>=base 10/10, mean DD +4.6%, income -0.9%, ww +13.0k; walk-forward better share 60%
+   NY AM session alone: DD<=base 10/10, mean DD -16.9%, income -2.0%, ww +3.1k
+TL3_EXS_NYX_X2 WHOLE BOOK by period DD: P0 33.8 vs 38.7 (inc +846 vs +896 k) / P1 68.6 vs 80.8 (inc +730 vs +708 k) / P2 49.8 vs 46.2 (inc +534 vs +537 k) / P3 53.1 vs 35.4 (inc +820 vs +794 k) / P4 47.6 vs 43.8 (inc +501 vs +533 k)
+   10 windows: DD<=base 4/10, worst week>=base 9/10, mean DD +3.7%, income -1.1%, ww +12.0k; walk-forward better share 60%
+   NY AM session alone: DD<=base 10/10, mean DD -18.0%, income -2.4%, ww +1.5k
+TL3_EXS_NYX_X3 WHOLE BOOK by period DD: P0 38.6 vs 38.7 (inc +812 vs +896 k) / P1 70.3 vs 80.8 (inc +721 vs +708 k) / P2 58.6 vs 46.2 (inc +527 vs +537 k) / P3 48.6 vs 35.4 (inc +794 vs +794 k) / P4 41.3 vs 43.8 (inc +514 vs +533 k)
+   10 windows: DD<=base 5/10, worst week>=base 5/10, mean DD +5.9%, income -2.7%, ww +6.1k; walk-forward better share 49%
+   NY AM session alone: DD<=base 8/10, mean DD -13.1%, income -5.8%, ww +1.0k
+```
+Replay candidates for NY-FIB read at WHOLE-BOOK level (replay series replacing NY-FIB in the whole book):
+```
+j:DAYCAP1              whole inc -1% DD 70.3k ww -39.7k | 10 windows DD<=base 4, ww>=base 10, mean DD +4.3% inc -1.1% | per-period DD P0:37/39 P1:70/81 P2:49/46 P3:53/35 P4:48/44 | WF 60%
+f:SIN0.5@+10           whole inc -4% DD 61.5k ww -52.3k | 10 windows DD<=base 6, ww>=base 10, mean DD -5.6% inc -3.8% | per-period DD P0:40/39 P1:61/81 P2:54/46 P3:39/35 P4:40/44 | WF 52%
+f:SIN0.5@+20           whole inc -7% DD 52.7k ww -42.8k | 10 windows DD<=base 5, ww>=base 9, mean DD -9.0% inc -7.2% | per-period DD P0:53/39 P1:49/81 P2:48/46 P3:35/35 P4:36/44 | WF 73%
+f:SIN0.34@+20          whole inc -9% DD 58.2k ww -35.2k | 10 windows DD<=base 5, ww>=base 8, mean DD -5.8% inc -9.5% | per-period DD P0:58/39 P1:40/81 P2:50/46 P3:35/35 P4:36/44 | WF 72%
+f:SOUT0.33@-40         whole inc -5% DD 79.8k ww -63.0k | 10 windows DD<=base 10, ww>=base 9, mean DD -5.4% inc -4.8% | per-period DD P0:36/39 P1:80/81 P2:45/46 P3:32/35 P4:36/44 | WF 78%
+f:SOUT0.5@-40          whole inc -8% DD 82.6k ww -61.1k | 10 windows DD<=base 6, ww>=base 9, mean DD -5.4% inc -7.2% | per-period DD P0:35/39 P1:83/81 P2:45/46 P3:33/35 P4:31/44 | WF 78%
+J:DAYCAP1+CUT45        whole inc -0% DD 70.3k ww -39.7k | 10 windows DD<=base 5, ww>=base 4, mean DD +3.2% inc -1.0% | per-period DD P0:37/39 P1:70/81 P2:54/46 P3:49/35 P4:41/44 | WF 57%
+J:DAYCAP1+SIN.5@10     whole inc -5% DD 57.9k ww -40.3k | 10 windows DD<=base 4, ww>=base 7, mean DD -0.8% inc -5.0% | per-period DD P0:29/39 P1:58/81 P2:55/46 P3:39/35 P4:54/44 | WF 63%
+b:CUT45@0.25           whole inc -1% DD 80.8k ww -66.7k | 10 windows DD<=base 5, ww>=base 5, mean DD +6.6% inc -1.5% | per-period DD P0:39/39 P1:81/81 P2:51/46 P3:48/35 P4:43/44 | WF 57%
+h:pos<=0.2[veto]       whole inc +2% DD 85.7k ww -71.6k | 10 windows DD<=base 1, ww>=base 6, mean DD +4.4% inc +0.9% | per-period DD P0:39/39 P1:86/81 P2:48/46 P3:34/35 P4:46/44 | WF 34%
+```
