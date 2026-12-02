@@ -2,7 +2,7 @@
 
 **Tape (EX-LON2 gate sheet, tape 1 lot, $4.84, session 1, in-sample) and the exact numbers (line above) are both in-sample.** Gate sheet base P0..P4 +15,575 / +25,457 / +11,721 / +15,935 / +17,182; this page's own run on the locally rebuilt rows (2026-08..11 only, so only P0 is partial): see signal tables. Gate: status PASS, tierA True, tierAB True, tierFULL1 True; trigger perturbations failed 0 of 0, bracket 0 of 4, bar 0 of 2. Correlations: London +0.032, MF1 -0.009, MF2 +0.016, MF3 +0.098; max |corr| with a live book 0.098. NO L2 input in this cell.
 **EXACT ENGINE (LNB06 = TL3_HF_LNB06, 1 lot, book MF1, fee in, 42 months, in-sample; EX-LON2 London_ABCD_exact.csv):** P0..P4 +11,350 / +29,056 / +11,216 / +16,203 / +14,540; Aug-Oct 2023 -981, Jan-Mar 2025 +3,681; max DD 14,841; worst week 5,964; 42 months +75,725; 595 trades; long share 0.58; all five periods positive True.
-**Row type:** price-family event bars (cusum / range) scaled by the daily range; the edge depends on reproducing h = {N_} x s_rng ticks bar for bar.
+**Row type:** price-family event bars (cusum / range) scaled by the daily range; the edge depends on reproducing h = 28 x s_rng ticks bar for bar.
 
 ## Definitions
 Cell: row `cusum_28`, base `LAD_trend_macd_hist_turn_native_1097_both_WITH`, filter set `ema500+vr800_1+dlt+B_heikin`, bracket `e_t60_s60_T0_cd5`. Session: London (sess_id % 10 == 1, 02:00-08:30 ET), part 0, flat at 08:30 ET.
