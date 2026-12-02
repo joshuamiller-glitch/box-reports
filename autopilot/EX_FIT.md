@@ -367,3 +367,68 @@ Free (income within 3%) and cutting DD: DLC2 (halt a book after 2 consecutive fu
 | 18 lots 3/2/7/6 + SZ + DLC2 + CAP5 + STK6 | +1299k | 74.4k | -50.4k | -25.0k | +263k / 74.4k | +97k / 48.6k | +35k / 31.6k | +145k / 37.7k |
 
 Reading: with the sizer ON, the whole-stack stop (6R) and the day profit cap (5R) are inert at 24 lots (identical rows) and almost inert at 18 lots; DLC2 (per-book halt after 2 consecutive full stops) is the layer that still works: at 24 lots DD 104.4k -> 94.4k (-10%), worst week -70.4k -> -56.5k (-20%), worst day -44.5k -> -29.0k (-35%), income +0.0%; at 18 lots worst week -50.3k -> -46.7k, worst day -26.6k -> -25.8k, DD flat (66.1k -> 66.6k), income -1%. CAP5 makes the 18-lot mix worse (DD 74.4k, income -2%). RECOMMENDED for tonight: SZW3 + DLC2 + STK -6R (STK costs nothing and is the stack backstop; at 18 lots it trims the worst week -50.3k -> -47.9k alone). BUILD KEY: SZW=3  DLC=2 (per-book, halt after 2 consecutive full-stop losses, rest of session, open trade runs)  STK=-6.0R with R = median stop x 20 x median lots per book (= \$7,200 at 6 lots; \$3,600 at 3/2/7/6)  CAP=off. Sizer costs income: 24 lots +2,394k -> +1,696k (-29%), DD 182.1k -> 104.4k (-43%), worst week -134.8k -> -70.4k (-48%), worst day -77.2k -> -44.5k (-42%); 18 lots +1,789k -> +1,336k (-25%), DD 108.6k -> 66.1k (-39%), worst week -84.9k -> -50.3k (-41%), worst day -41.5k -> -26.6k (-36%). WF label: single full-sample runs, no refit walk-forward yet (WEAK-unknown); DLC2 recents: L6M DD 74.3k vs 72.7k (flat), Jan-Mar 2025 DD worse (54.5k vs 44.2k).
+
+## 12. STAGE 1b: trail / give-back (profit) and loss-side re-fit AT the top brackets per book (exact 1-lot single-book, 42m, in-sample; 57 sets per book = base + 2 top brackets x (14 profit incl. NT forms + 5 loss); reference = the base bracket WITH the build key; ranked DD, worst week, L6M / L3M DD, give-back, then income; PASS = DD, worst week, give-back all better and income >= 80% of the reference).
+
+== MX16
+| bracket (stop x / tgt x), side, setting | rank | ALL net / DD / ww | L6M net / DD | L3M DD | give-back | PASS vs base-bracket build key | WF vs ref |
+|---|---|---|---|---|---|---|---|
+| REF base bracket + build key | | +139k / 11.8k / -6.2k | +33k / 11.8k | 4.5k | $910k | | |
+| 1.5x / 0.5, P, W_G75_30 | 37 | +50k / 9.1k / -3.9k | +8k / 5.2k | 4.9k | $486k | - | 52/9/39 |
+| 1.5x / 0.5, P, NT_W_G75_30 | 40 | +59k / 9.4k / -3.9k | +6k / 5.2k | 4.9k | $488k | - | 52/9/39 |
+| 1.5x / 0.5, P, W_G85_50 | 48 | +85k / 9.9k / -5.5k | +14k / 7.2k | 3.6k | $615k | - | 43/15/42 |
+| 1.5x / 0.5, P, NT_W_G85_50 | 49 | +91k / 9.9k / -5.5k | +14k / 7.2k | 3.6k | $612k | - | 45/13/42 |
+| 1.5x / 0.5, P, NT_W_G85_30 | 50 | +45k / 10.0k / -4.0k | +3k / 5.5k | 4.9k | $445k | - | 51/13/36 |
+| 1.5x / 0.5, L, CUT30_50 | 51 | +94k / 9.8k / -5.9k | +18k / 6.3k | 3.7k | $610k | - | 45/12/43 |
+| 1.5x / 0.5, P, W_G85_30 | 52 | +38k / 10.0k / -4.0k | +2k / 5.9k | 4.9k | $449k | - | 51/13/36 |
+| 1.5x / 0.75, P, W_G85_30 | 53 | +80k / 11.9k / -5.9k | +17k / 5.9k | 2.8k | $576k | - | 45/13/42 |
+(57 of 57 sets done)
+
+== MX43
+| bracket (stop x / tgt x), side, setting | rank | ALL net / DD / ww | L6M net / DD | L3M DD | give-back | PASS vs base-bracket build key | WF vs ref |
+|---|---|---|---|---|---|---|---|
+| REF base bracket + build key | | +138k / 14.7k / -5.7k | +39k / 8.4k | 6.0k | $917k | | |
+| 0.5x / 1.5, P, TR30_1 | 26 | +92k / 9.1k / -4.2k | +18k / 7.4k | 5.4k | $734k | - | 60/13/27 |
+| 0.5x / 1.5, P, NT_TR30_1 | 35 | +93k / 9.1k / -4.2k | +18k / 8.0k | 5.4k | $736k | - | 60/13/27 |
+| 0.5x / none, L, STK30_25 | 68 | +83k / 10.7k / -4.2k | +14k / 10.7k | 5.4k | $673k | - | 61/15/24 |
+| 0.5x / 1.5, P, W_G75_30 | 69 | +98k / 8.7k / -5.0k | +18k / 8.0k | 6.3k | $673k | - | 61/12/27 |
+| 0.5x / 1.5, P, NT_W_G75_30 | 74 | +95k / 8.7k / -5.0k | +18k / 8.0k | 6.3k | $675k | - | 61/12/27 |
+| 0.5x / none, L, CUT30_50 | 76 | +104k / 10.6k / -4.2k | +11k / 10.6k | 5.4k | $748k | - | 58/13/28 |
+| 0.5x / 1.5, P, TR50_1 | 83 | +106k / 10.7k / -4.4k | +17k / 10.7k | 5.4k | $809k | - | 58/9/33 |
+| 0.5x / none, P, TR50_1 | 90 | +101k / 11.1k / -4.2k | +12k / 11.1k | 5.4k | $748k | - | 60/15/25 |
+(57 of 57 sets done)
+
+== RDO6
+| bracket (stop x / tgt x), side, setting | rank | ALL net / DD / ww | L6M net / DD | L3M DD | give-back | PASS vs base-bracket build key | WF vs ref |
+|---|---|---|---|---|---|---|---|
+| REF base bracket + build key | | +126k / 12.8k / -8.0k | +50k / 7.2k | 6.7k | $930k | | |
+| 1.5x / 0.5, P, NT_W_G67_50 | 37 | +54k / 10.0k / -3.4k | +9k / 6.8k | 3.1k | $393k | - | 63/15/22 |
+| 1.5x / 0.5, P, NT_W_G75_50 | 37 | +49k / 10.1k / -3.5k | +8k / 6.4k | 3.4k | $355k | - | 63/13/24 |
+| 1.5x / 0.5, P, NT_W_G85_50 | 42 | +38k / 11.0k / -3.6k | +6k / 6.9k | 3.3k | $324k | - | 63/13/24 |
+| 1.5x / 0.5, P, TR50_1 | 43 | +113k / 9.7k / -3.3k | +36k / 6.2k | 3.9k | $585k | PASS | 46/22/31 |
+| 1.5x / 0.5, P, W_G75_50 | 45 | +44k / 12.8k / -3.2k | +7k / 6.3k | 3.4k | $350k | - | 64/12/24 |
+| 1.5x / 0.5, P, W_G67_50 | 48 | +46k / 12.7k / -3.4k | +9k / 6.7k | 3.1k | $376k | - | 61/18/21 |
+| 1.5x / 0.5, L, CUT30_50 | 49 | +113k / 9.7k / -3.3k | +36k / 6.2k | 3.9k | $585k | PASS | 46/22/31 |
+| 1.5x / 0.5, P, TR30_1 | 52 | +113k / 9.8k / -3.3k | +34k / 6.9k | 3.8k | $582k | PASS | 46/21/33 |
+(57 of 57 sets done)
+
+== MX02
+| bracket (stop x / tgt x), side, setting | rank | ALL net / DD / ww | L6M net / DD | L3M DD | give-back | PASS vs base-bracket build key | WF vs ref |
+|---|---|---|---|---|---|---|---|
+| REF base bracket + build key | | +100k / 7.5k / -4.8k | +8k / 7.5k | 6.9k | $523k | | |
+| 1x / 1.0, P, W_G75_30 | 52 | +29k / 8.4k / -2.2k | +1k / 8.4k | 3.9k | $246k | - | 55/16/28 |
+| 1x / 1.0, P, NT_W_G75_30 | 55 | +29k / 8.4k / -2.2k | +1k / 8.4k | 3.9k | $247k | - | 55/16/28 |
+| 1x / 1.0, P, W_G85_30 | 59 | +23k / 8.5k / -2.1k | -0k / 8.5k | 4.0k | $224k | - | 54/21/25 |
+| 0.5x / 0.75, L, CUT30_50 | 62 | +68k / 5.8k / -3.0k | +11k / 3.1k | 2.8k | $397k | - | 49/19/31 |
+| 1x / 1.0, P, NT_W_G85_30 | 64 | +23k / 8.5k / -2.1k | -0k / 8.5k | 4.0k | $224k | - | 54/21/25 |
+| 0.5x / 0.75, L, CUT30_75 | 71 | +72k / 6.4k / -3.4k | +10k / 3.1k | 3.0k | $400k | - | 52/15/33 |
+| 0.5x / 0.75, L, CUT15_75 | 75 | +70k / 6.4k / -3.4k | +8k / 3.4k | 3.4k | $400k | - | 51/16/33 |
+| 0.5x / 0.75, L, CUT15_50 | 75 | +65k / 7.0k / -3.4k | +9k / 3.6k | 3.4k | $397k | - | 49/22/28 |
+(57 of 57 sets done)
+
+VERDICTS per book (plain): 
+* MX16 (120/30): NO setting at any of the three brackets PASSES the 80%-income rule. Base bracket + G=85/50 + CUTAT 15/-0.50 (the build key) stays. The nearest: stop x1.5 / target x0.5 (45 / 60) with G=75/30: DD 9.1k (-23%), worst week -3.9k (-37%), give-back $486k (-47%), L6M DD 5.2k, but income +50k (-64%): a safety option, not a key. 
+* MX43 (120/60): base + TR=50/1.0 + CUTAT 15/-0.50 stays (nothing passes). The bracket stop 30 / target 180 (0.5x / 1.5x) with TR=30/1.0 gives DD 9.1k (-38%), worst week -4.2k (-26%), give-back $734k (-20%) at income +92k (-33%), WF 60/13/27 = passes the 58% WF gate but fails the income rule; shown as the safety alternative.
+* RDO6 (60/60): only stop x1.5 / target x0.5 (90 / 30) PASSES (TR=50/1.0 key unchanged: +113k, -10% income, DD 9.7k, worst week -3.3k, give-back $585k, WF 46/22/31 WEAK) = NOT CLEARED, needs EX-GATE's re-run at that bracket; the G keys at that bracket cut give-back to $350-390k but cost 57-61% of income. Base bracket stays tonight.
+* MX02 (40/60, CUTAT only): NO trail passes at the 40/60 bracket: G=75/30 halves give-back ($523k -> $246k) and worst week (-4.8k -> -2.2k) for -71% income and DD 8.4k (worse than 7.5k). At the tighter bracket stop x0.5 / target x0.75 (30 / 30) the loss side CUTAT 30/-0.50: DD 5.8k (-23%), worst week -3.0k (-38%), give-back $397k (-24%), income +68k (-32%), WF 49/19/31 WEAK: not a pass; base stays with CUTAT=30/-0.50 and no trail.
+Trailing stops that PASS: only at RDO6 (90/30 bracket, uncleared) and the earlier per-book sections 9-10 results (RDO4, MX05/43/16/14). The grid at the other brackets shows the ratchets trade 30-70% of income for DD: so the fixed-pick recommendation of section 10 stands.

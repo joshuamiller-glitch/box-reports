@@ -1,4 +1,4 @@
-# STALE_RESULTS 2026-12-02T00:34:13Z: 10589 of 248702 done leases (48 h) have inputs newer than their launch / signature changed
+# STALE_RESULTS 2026-12-02T01:04:14Z: 10589 of 248105 done leases (48 h) have inputs newer than their launch / signature changed
 by basis (sig = content hash differs, reliable; mtime = lease without signature, only a file newer than the launch): {'sig': 10589}
 by family: {'DX': 10589}
 full list: autopilot/stale_results.csv
