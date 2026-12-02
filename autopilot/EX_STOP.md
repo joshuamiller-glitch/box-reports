@@ -1584,3 +1584,50 @@ best at DD <= 1.25 x d1 (56.4k): x1/x1/x2/x1 income +5316k DD 56.1k (income per 
 best at DD <= 1.50 x d1 (67.6k): x1/x2/x2/x1.5 income +6029k DD 64.7k (income per DD 93)
 best at DD <= 2.00 x d1 (90.2k): x2/x3/x2/x2 income +7454k DD 89.5k (income per DD 83)
 Reading: at DD no larger than d1's 45.1k the only mix that beats d1 is London x1.5 (+4063k, DD 44.4k, income per DD 91 vs 84) and its held-out pick fails (3 of 10); with a looser DD limit the mixes help: DD <= 1.25 x d1: NY AM x2, others x1: +5316k / 56.1k (income per DD 95); DD <= 1.5 x d1: London x2, NY AM x2, NY PM x1.5: +6029k / 64.7k (93); DD <= 2 x d1: x2 / x3 / x2 / x2: +7454k / 89.5k (83 vs uniform x2 75). So more size belongs on NY AM (to x2) and London (to x2-x3), NOT on NY PM or Asia beyond x1-x2, on this decomposition (NY PM has the flattest curve but its x1 DD is the largest, 46.5k).
+
+## 16. SIZE-NEUTRAL FILLS (2311Z) AND THE DOLLAR-THRESHOLD AUDIT (2325Z) (EX-STOP; engine numbers)
+### 16.1 The switch
+Hook code/ex_stop/dx_sizeneutral.py (additive, default OFF = absent from the set JSON): overrides Replica.walk(t, sign, qty) with walk(t, sign, 1), so every market entry, market exit, resting-stop exit and StackCut fills at the price a 1-lot order gets at that moment (touch of the 10-level snapshot); P&L = per-lot result x lots; targets and limit entries are untouched; lot-dependent layers still see the real lots. In a builder: `sys.path.insert(0, 'code/ex_stop'); import sn; sn.add(d)` before `A.G.write`. Queue rows unchanged.
+IDENTITY (month 202405, d1 ladder sets x1 vs x2 / x3 / x5, Asia, London, NY AM, NY PM, matched trade for trade by book / signal time / side): entry price difference max 0.00 pts, exit price difference max 0.00 pts, per-lot gross difference max 0.0 on every matched trade at all three scales. Residuals: lot totals are not exactly k x (builders round half-up per stream: Asia 1.90 / 2.90 / 4.80, London 1.78 / 2.78 / 4.56, NY AM 1.90 / 2.90 / 4.79, NY PM 1.94 / 2.94 / 4.87 of x1) and NY PM day halts / profit cap change its trade set (54 / 49 / 54 / 53 trades); the other sessions have identical trade sets.
+### 16.2 SIZE-NEUTRAL LADDER (full history, exact, d1 sets + hook; sets TL3_EXS_SN{1,2,3,5}_{AS,LO,NY,NP})
+SIZE-NEUTRAL LADDER (d1 sets + dx_sizeneutral hook; exact; engine numbers)
+| scale | income | max DD | worst week | worst day | worst month | DD / (k x x1 DD) | income / (k x x1 income) | income / DD | L13 / L26 DD | test-window DD <= k x x1 / ww | walk-forward vs k x x1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| x1 | +3923k | 43.4k | -28.4k | -26.8k | -13.3k | 1.00 | 1.00 | 90.5 | 33.0k / 33.0k | 10/10 / 10/10 | 0% |
+| x2 | +7611k | 86.5k | -55.6k | -50.4k | -25.6k | 1.00 | 0.97 | 88.0 | 64.1k / 64.1k | 8/10 / 4/10 | 63% |
+| x3 | +11286k | 134.3k | -84.0k | -77.2k | -39.9k | 1.03 | 0.96 | 84.0 | 97.2k / 97.2k | 4/10 / 4/10 | 60% |
+| x5 | +18523k | 224.8k | -139.5k | -127.6k | -66.1k | 1.04 | 0.94 | 82.4 | 161.3k / 161.3k | 4/10 / 4/10 | 57% |
+per session DD x1 / x2 / x3 / x5 and ratio to k x x1:
+  AS 49.3k / 92.1k / 141.4k / 233.5k | ratios 1.00 / 0.93 / 0.96 / 0.95 | income +1007k / +1895k / +2847k / +4684k
+  LO 30.3k / 63.4k / 93.3k / 158.8k | ratios 1.00 / 1.05 / 1.03 / 1.05 | income +533k / +916k / +1456k / +2380k
+  NY 40.4k / 81.1k / 121.5k / 202.0k | ratios 1.00 / 1.00 / 1.00 / 1.00 | income +1707k / +3416k / +4988k / +8224k
+  NP 42.3k / 86.0k / 129.4k / 221.0k | ratios 1.00 / 1.02 / 1.02 / 1.05 | income +676k / +1385k / +1994k / +3235k
+
+Reading: with size-neutral fills the ladder is linear: whole-book DD / (k x x1 DD) = 1.00 / 1.03 / 1.04 at x2 / x3 / x5 (as-built engine ladder 1.04 / 1.35 / 1.50 at the same scales), income per DD 90.5 / 88.0 / 84.0 / 82.4 (as-built ladder 84 / 75 / 53 / 42), income / (k x x1 income) 0.97 / 0.96 / 0.94 (the residual is lot rounding and layer effects; the NY AM session is exactly linear in DD, 1.00 at every scale; London 1.03-1.05, NY PM 1.02-1.05, Asia 0.93-0.96). Held-out: test-window DD at or below k x x1 in 8 / 4 / 4 of 10 at x2 / x3 / x5 (DD sits 3-4% above the straight line at x3-x5), walk-forward 63% / 60% / 57%.
+### 16.3 DOLLAR-THRESHOLD AUDIT of the d1 sets (answers 2325Z; read from the set JSONs and the layer code)
+| session | constant | what it is in the code | scales with lots? | d1 value vs its live basis |
+|---|---|---|---|---|
+| NY AM | stack loss cap 28,800 | lay_hooks stack_caps loss: day loss halt on the SUM of the 5 books | NO (static dollars) | live NY AM set J1G: 28,800 at lots 6 / 2 / 2 / 4 / 4 = 18; d1 lots 4 / 4 / 1 / 5 / 8 = 22: LEFTOVER (proportional would be 35,200; 6 x median book R at d1 lots 6,000 = 36,000) |
+| NY AM | stream day caps [72000, 21600] | per-book [profit, loss] day halt (SIM.DAYCAP) | NO (same pair copied on every stream) | live lots 6 / 2 / 2 / 4 / 4; d1 4 / 4 / 1 / 5 / 8: LEFTOVER |
+| NY AM | sizer thr 0.3, x0.5 | ER sizer | no dollars (half-up min 1 lot) | - |
+| NY AM | BookLock [2.0, 0.67, -12.0] | R = base lots x size mult x stop x $20 per book | YES (R-based) | - |
+| NY AM | c_gov, dcap 1 | counts | n/a | - |
+| NY PM | stack profit cap 11,200 | lay_hooks stack_caps profit on the SUM of the 2 books | NO (static) | live NY PM TL3_DX_NP_SBK2_F2: NP-BOND lots 3 / 6 + NP-DOW 6 / 3 (peak 12) with 11,200; d1 NP-BOND 2 / 4 + NP-DOW 6 / 3 (peak 10): LEFTOVER (proportional 9,333) |
+| NY PM | stream day caps [84000, 25200] | per-book day halt | NO | same lots story |
+| NY PM | dl stack Y 6000 | $ per LOT per book: thr = -Y x the triggering book's base lots | YES (already per lot; an extra x k double counts) | - |
+| NY PM | dl book X 3, consec N, BookLock [3.0, 0.33, -12.0] | counts / R-based | YES / n/a | - |
+| Asia | stack loss cap 28,800 | day loss halt on the SUM | NO (static; builders recompute 6R) | R per stream at d1 lots: 4,800 / 1,800 / 4,800 / 4,800, median 4,800, 6R = 28,800: consistent with the 6R rule (28,800 x total lots / 19 at d1) |
+| Asia | stream caps 3e12 | off | - | - |
+| London | stack loss cap 21,600 | day loss halt | NO (static; builders recompute 6R) | R 4,800 / 2,400 / 1,800 / 9,600 / 4,800 / 1,200, median 3,600, 6R = 21,600: consistent |
+| London | stream caps 3e12, zone dist (points), dcap 1, DLC N 3 | off / points / counts | n/a | - |
+RULE for builders (every dollar threshold = tested value x lots / tested lots): NY AM session loss stop = 6 x median over the ON books of (stop x $20 x lots in force) (= 28,800 at the live lots, 36,000 at d1 lots); Asia / London the same 6R rule already used by their builders; NY PM profit stop = tested 11,200 x lots in force / tested lots (12 at live): 9,333 at d1; stream day caps = tested pair x the stream's lots / the stream's tested lots.
+### 16.4 EFFECT of the corrected thresholds on d1 (size-neutral; whole book vs SN x1 +3923k / DD 43.4k / worst week -28.4k / worst day -26.8k)
+V85 dollar-threshold variants on d1 (size-neutral), whole book vs SN x1
+  NYa NY AM stack loss cap 35,200 (28,800 x 22 / 18 live lots): income +3923k (+0k) DD 43.4k ww -28.4k wd -26.8k | held-out DD<=SN1 10/10
+  NYb NY AM stack loss cap off: income +3923k (+0k) DD 43.4k ww -28.4k wd -26.8k | held-out DD<=SN1 10/10
+  NYc NY AM stack 35,200 + stream day caps x stream lots / live lots: income +3923k (+0k) DD 43.4k ww -28.4k wd -26.8k | held-out DD<=SN1 10/10
+  NPa NY PM stack profit cap 9,333 (11,200 x 10 / 12): income +3942k (+19k) DD 43.4k ww -28.4k wd -26.8k | held-out DD<=SN1 10/10
+  NPb NY PM stack profit cap off: income +3951k (+28k) DD 43.4k ww -28.4k wd -26.8k | held-out DD<=SN1 10/10
+  NPc NY PM 9,333 + stream caps scaled: income +3942k (+19k) DD 43.4k ww -28.4k wd -26.8k | held-out DD<=SN1 10/10
+  SN x1 baseline: income +3923k DD 43.4k ww -28.4k wd -26.8k
+CONFIRMED: none of the leftovers is binding on d1: NY AM stack cap 35,200, OFF, or 35,200 + stream caps scaled to the d1 lots all give income +3923k, DD 43.4k, worst week -28.4k to the dollar; NY PM profit cap 9,333 (-2k) or OFF (+28k) or with scaled stream caps: DD and worst week unchanged. So v85's session dollar stops, written as k x R or x lots, do not change d1 and are free insurance at scale; a form 'k x median R' needs no further test at x2 / x3 / x5 because the cap does not bind at any scale (sec 14.4: x2-x5 identical with 28.8k x k and 4.89 x).
