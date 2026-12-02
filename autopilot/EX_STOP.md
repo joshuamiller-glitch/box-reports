@@ -1441,3 +1441,110 @@ Top single entry vetoes by DD at equal income (in-sample, thresholds from the wh
 | 0.00 | NME03 x1 NMU04 x2 | +3741k | 57.5k | -36.5k | -43.5k | 40.3k / 57.5k | 58.2k (+29.2%) | 2/10 / 4/10 / +31.0% / -2.3% | 49% |
 ### 13.4 VERDICT (engine numbers; d1 +3788k / 45.1k / -28.9k)
 Nothing replaces or splits NY-FIB with a held-out whole-book DD gain at equal income. (a) smaller stops with rescaled lots: worse (DD 59-107k). (b) confirmation vetoes: in-sample -5% to -7% DD at equal income, fail walk-forward. (c) split into two half-lot streams (exact): the identity split S0 reproduces d1 (+3809k / 44.9k); a later-arming second half (S1) leaves full-sample DD unchanged (46.5k) but cuts the RECENT drawdown: last 13 wks 25.8k and last 26 wks 26.9k vs 33.2k (-22% / -19%) at income -0.0%, held-out whole-sample 4 of 10; the looser keep G 50/67 (S2) gives DD 39.4k (-13%) at income -3.9% but worst week -33.6k (worse) and at equal income 46.3k (no gain), held-out DD 8 of 10 / worst week 1 of 10; the trail (S3) is worse (58.7k). (d) part exit with the cap on d1 (P1): DD 46.0k, worse; cap + cutat 45 min @ -0.25R (P2): DD 45.2k unchanged full-sample, recent windows L13 27.6k / L26 29.5k (-17% / -11%), held-out 6 of 10, WF 40%; both together (P4): worse. Cool-down 120 min instead of the day cap (P3): income -0.1%, DD 44.0k (-2.4%), worst day -25.4k vs -27.0k, held-out DD 10 of 10 (worst week 5 of 10), WF 19%: the only row with a clean DD held-out, but only 1.1k of drawdown. (e) replacing NY-FIB lots by other NY AM cells: held-out DD at or below d1 in 4-6 of 10 at weights 1.0 / 0.5 and 2 of 10 with no NY-FIB; full-sample greedy rows reach 41.8-42.3k at +0% income but do not hold out. RECENT-ONLY candidates (for the recents-first rule, not for the whole history): S1 (later arm G 50/75 on the second half) and P2 (cap + cutat 45 / -0.25R). The whole-book DD (45.1k, March 2026) is set by Asia / NY AM weeks together; NY-FIB's share cannot be removed by a different exit or entry on the same trigger without giving up as much income.
+
+## 14. SCALING ROOT CAUSE: why whole-book DD grows faster than lots (DIRECTIVE 2210Z; EX-STOP; ENGINE numbers; code/ex_stop/lad.py, lad2.py, lad3.py, exact_build3.py, read_fix.py)
+ANSWER FIRST: it is NOT a fixed-dollar layer. The engine charges market impact by SIZE: each order walks the book, so per-contract fill cost rises with lots per trade, total cost rises about with lots squared, and drawdown (a sum of losing trades, each worse per contract) grows faster than lots. Rescaling every dollar leftover changes nothing material (exact rows below). Only NY AM adds a second, smaller effect (path dependence of the NY-FIB chain). There is no layer to fix to restore linearity; the ladder's curvature is the engine's own price of size.
+### 14.1 Per-session ladder as built (exact; income / (k x x1 income) and DD / (k x x1 DD))
+| scale | session | set | months | trades | mean lots | income | max DD | DD ratio vs x1 | DD / (k x DD1) | income / (k x inc1) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| x1 | ASIA | TL3_EXF_R2_AS | 42 | 4151 | 2.77 | +966k | 50.0k | 1.00 | 1.00 | 1.00 |
+| x1 | LONDON | TL3_EXF_R2_LO_cap | 37 | 4854 | 1.54 | +516k | 30.8k | 1.00 | 1.00 | 1.00 |
+| x1 | NYAM | TL3_EXF_R2_NY_cap | 37 | 5406 | 2.62 | +1643k | 41.2k | 1.00 | 1.00 | 1.00 |
+| x1 | NYPM | TL3_EXF_R2_NPd | 37 | 1918 | 2.71 | +663k | 46.5k | 1.00 | 1.00 | 1.00 |
+| x1.5 | ASIA | TL3_EXF_R5_AS15 | 42 | 4149 | 4.18 | +1397k | 75.5k | 1.51 | 1.01 | 0.96 |
+| x1.5 | LONDON | TL3_EXF_R5_LO15 | 37 | 4883 | 2.43 | +791k | 51.5k | 1.67 | 1.12 | 1.02 |
+| x1.5 | NYAM | TL3_EXF_R5_NY15 | 37 | 5424 | 3.86 | +2480k | 63.9k | 1.55 | 1.03 | 1.01 |
+| x1.5 | NYPM | TL3_EXF_R5_NP15 | 37 | 1821 | 4.38 | +1060k | 70.3k | 1.51 | 1.01 | 1.07 |
+| x2 | ASIA | TL3_EXF_R5_AS20 | 42 | 4149 | 5.21 | +1684k | 94.4k | 1.89 | 0.95 | 0.87 |
+| x2 | LONDON | TL3_EXF_R5_LO20 | 37 | 4882 | 2.72 | +833k | 66.6k | 2.16 | 1.08 | 0.81 |
+| x2 | NYAM | TL3_EXF_R5_NY20 | 37 | 5422 | 4.99 | +3170k | 84.4k | 2.05 | 1.02 | 0.96 |
+| x2 | NYPM | TL3_EXF_R5_NP20 | 37 | 1738 | 5.42 | +1333k | 86.4k | 1.86 | 0.93 | 1.01 |
+| x3 | ASIA | TL3_EXF_R9_AS3 | 42 | 4147 | 7.97 | +2330k | 146.6k | 2.93 | 0.98 | 0.80 |
+| x3 | LONDON | TL3_EXF_R11_LO3 | 37 | 4853 | 4.27 | +1266k | 103.7k | 3.36 | 1.12 | 0.82 |
+| x3 | NYAM | TL3_EXF_R11_NY3 | 37 | 5375 | 7.60 | +4292k | 127.6k | 3.10 | 1.03 | 0.87 |
+| x3 | NYPM | TL3_EXF_R9_NP3 | 37 | 1854 | 8.05 | +1799k | 131.6k | 2.83 | 0.94 | 0.90 |
+| x4 | ASIA | TL3_EXF_R9_AS4 | 42 | 4143 | 10.41 | +2812k | 211.0k | 4.22 | 1.06 | 0.73 |
+| x4 | LONDON | TL3_EXF_R11_LO4 | 37 | 4850 | 5.45 | +1499k | 147.6k | 4.79 | 1.20 | 0.73 |
+| x4 | NYAM | TL3_EXF_R11_NY4 | 37 | 5326 | 9.94 | +5393k | 200.7k | 4.87 | 1.22 | 0.82 |
+| x4 | NYPM | TL3_EXF_R9_NP4 | 37 | 1825 | 10.68 | +2433k | 176.0k | 3.79 | 0.95 | 0.92 |
+| x5 | ASIA | TL3_EXF_R9_AS5 | 42 | 4143 | 13.17 | +3148k | 274.9k | 5.50 | 1.10 | 0.65 |
+| x5 | LONDON | TL3_EXF_R11_LO5 | 37 | 4849 | 6.99 | +1763k | 209.5k | 6.80 | 1.36 | 0.68 |
+| x5 | NYAM | TL3_EXF_R11_NY5 | 37 | 5287 | 12.51 | +6356k | 256.7k | 6.23 | 1.25 | 0.77 |
+| x5 | NYPM | TL3_EXF_R9_NP5 | 37 | 1813 | 13.44 | +2939k | 223.9k | 4.82 | 0.96 | 0.89 |
+| x6 | ASIA | TL3_EXF_R9_AS6 | 42 | 4138 | 15.62 | +3401k | 377.2k | 7.55 | 1.26 | 0.59 |
+| x6 | LONDON | TL3_EXF_R11_LO6 | 37 | 4849 | 8.18 | +1920k | 264.8k | 8.59 | 1.43 | 0.62 |
+| x6 | NYAM | TL3_EXF_R11_NY6 | 37 | 5231 | 14.81 | +7055k | 362.3k | 8.79 | 1.47 | 0.72 |
+| x6 | NYPM | TL3_EXF_R9_NP6 | 37 | 1753 | 15.97 | +3177k | 281.9k | 6.06 | 1.01 | 0.80 |
+| x8 | ASIA | TL3_EXF_R9_AS8 | 42 | 4135 | 20.81 | +3838k | 557.9k | 11.17 | 1.40 | 0.50 |
+| x8 | LONDON | TL3_EXF_R11_LO8 | 37 | 4847 | 10.90 | +2245k | 393.0k | 12.75 | 1.59 | 0.54 |
+| x8 | NYAM | TL3_EXF_R11_NY8 | 37 | 5115 | 19.62 | +8245k | 503.4k | 12.21 | 1.53 | 0.63 |
+| x8 | NYPM | TL3_EXF_R9_NP8 | 37 | 1643 | 21.53 | +4079k | 375.8k | 8.08 | 1.01 | 0.77 |
+### 14.2 Decomposition (identity / linearity test; same trades, three steps) per session and scale
+A = the x1 trade list with its x1 PRICES and the ACTUAL lots of the xk set (lot rounding, sizer rounding, mix); B = the matched trades with the xk set's ACTUAL FILLS (adds the engine's size impact); C = all trades of the xk set (adds the trade-set change: trades the layers or path dependence add or drop). Pure scaling would give DD = k x DD1 in the second column.
+| session | scale | DD x1 | k x DD1 (pure linear) | A: x1 prices x actual lots (lot mix / rounding) | B: matched trades, actual fills (adds engine size impact) | C: all trades actual (adds trade-set change) | income: k x inc1 / A / B / C |
+|---|---|---|---|---|---|---|---|
+| ASIA | x2 | 50.0k | 99.9k | 93.5k (1.87x) | 94.4k (1.89x) | 94.4k (1.89x) | 1932k / 1816k / 1684k / 1684k |
+| ASIA | x3 | 50.0k | 149.9k | 143.4k (2.87x) | 146.6k (2.93x) | 146.6k (2.93x) | 2898k / 2782k / 2335k / 2330k |
+| ASIA | x4 | 50.0k | 199.8k | 187.0k (3.74x) | 203.8k (4.08x) | 211.0k (4.22x) | 3863k / 3623k / 2818k / 2812k |
+| ASIA | x5 | 50.0k | 249.8k | 236.9k (4.74x) | 265.1k (5.31x) | 274.9k (5.50x) | 4829k / 4573k / 3147k / 3148k |
+| LONDON | x2 | 30.8k | 61.6k | 64.0k (2.08x) | 66.6k (2.16x) | 66.6k (2.16x) | 1033k / 924k / 862k / 833k |
+| LONDON | x3 | 30.8k | 92.4k | 94.8k (3.08x) | 103.7k (3.36x) | 103.7k (3.36x) | 1549k / 1442k / 1270k / 1266k |
+| LONDON | x4 | 30.8k | 123.3k | 128.0k (4.15x) | 147.6k (4.79x) | 147.6k (4.79x) | 2066k / 1842k / 1505k / 1499k |
+| LONDON | x5 | 30.8k | 154.1k | 154.0k (5.00x) | 209.5k (6.80x) | 209.5k (6.80x) | 2582k / 2362k / 1773k / 1763k |
+| NYAM | x2 | 41.2k | 82.4k | 82.7k (2.01x) | 84.4k (2.05x) | 84.4k (2.05x) | 3286k / 3239k / 3104k / 3170k |
+| NYAM | x3 | 41.2k | 123.7k | 114.7k (2.78x) | 127.6k (3.10x) | 127.6k (3.10x) | 4929k / 4905k / 4400k / 4292k |
+| NYAM | x4 | 41.2k | 164.9k | 153.7k (3.73x) | 173.3k (4.20x) | 200.7k (4.87x) | 6572k / 6582k / 5579k / 5393k |
+| NYAM | x5 | 41.2k | 206.1k | 185.0k (4.49x) | 222.3k (5.39x) | 256.7k (6.23x) | 8215k / 8175k / 6663k / 6356k |
+| NYPM | x2 | 46.5k | 93.0k | 86.1k (1.85x) | 86.4k (1.86x) | 86.4k (1.86x) | 1326k / 1359k / 1333k / 1333k |
+| NYPM | x3 | 46.5k | 139.5k | 129.6k (2.79x) | 131.6k (2.83x) | 131.6k (2.83x) | 1989k / 1916k / 1816k / 1799k |
+| NYPM | x4 | 46.5k | 186.0k | 171.9k (3.70x) | 176.0k (3.79x) | 176.0k (3.79x) | 2652k / 2625k / 2456k / 2433k |
+| NYPM | x5 | 46.5k | 232.5k | 221.2k (4.76x) | 223.9k (4.82x) | 223.9k (4.82x) | 3316k / 3214k / 2968k / 2939k |
+Reading: A stays within about +-7% of linear (lot mix / rounding is not the cause; at x4 it is even slightly BELOW linear: 3.7x in three sessions, 4.15x in London). B is the main cause: matched trades lose per-contract result as size rises (x4: NY AM 5.40 -> 4.68 pts, Asia 4.24 -> 3.39, London 4.15 -> 3.62, NY PM 6.02 -> 5.63) and income falls to 0.74-0.95 of linear before any layer acts (A -> B). C only matters in NY AM (+27k at x4, +34k at x5) and Asia (+7k at x4, +10k at x5): 32 NY-FIB trades appear at x4 that x1 did not take (23 full stops, -186k) and 112 disappear; the listed examples are chain effects (the trade before exits at a different time or price at 16 lots, so the next entry moves; at x1 it sat out), not a cap.
+### 14.3 The size impact itself (matched trades with the same exit reason; extra cost per contract of the x4 set vs the x1 set, entry + exit, points; $ = x $20)
+| session | scale | lots bucket (xk lots) | trades | extra entry cost pts/contract | extra exit cost pts/contract | round trip pts/contract | $ per contract per round trip | exit type split: stop / market |
+|---|---|---|---|---|---|---|---|---|
+| NYAM | x4 | (0, 4] | 204 other | +0.05 | +0.00 | +0.05 | $1.0 |
+| NYAM | x4 | (0, 4] | 1128 stop-exits | +0.07 | +0.05 | +0.12 | $2.3 |
+| NYAM | x4 | (4, 8] | 557 other | +0.20 | -0.01 | +0.20 | $3.9 |
+| NYAM | x4 | (4, 8] | 1368 stop-exits | +0.27 | +0.39 | +0.66 | $13.2 |
+| NYAM | x4 | (8, 16] | 623 other | +0.30 | -0.05 | +0.25 | $4.9 |
+| NYAM | x4 | (8, 16] | 994 stop-exits | +0.44 | +0.39 | +0.83 | $16.6 |
+| NYAM | x4 | (16, 32] | 242 other | +0.56 | -0.37 | +0.19 | $3.7 |
+| NYAM | x4 | (16, 32] | 139 stop-exits | +0.56 | +0.09 | +0.66 | $13.1 |
+| ASIA | x4 | (4, 8] | 1535 other | +0.27 | +0.09 | +0.36 | $7.2 |
+| ASIA | x4 | (4, 8] | 1157 stop-exits | +0.38 | +0.18 | +0.56 | $11.2 |
+| ASIA | x4 | (8, 16] | 887 other | +0.55 | -0.14 | +0.41 | $8.1 |
+| ASIA | x4 | (8, 16] | 385 stop-exits | +0.75 | +0.28 | +1.03 | $20.7 |
+| ASIA | x4 | (16, 32] | 97 other | +0.96 | -0.78 | +0.18 | $3.5 |
+| ASIA | x4 | (16, 32] | 30 stop-exits | +1.03 | +0.21 | +1.24 | $24.8 |
+| LONDON | x4 | (0, 4] | 1836 other | +0.13 | +0.11 | +0.24 | $4.8 |
+| LONDON | x4 | (0, 4] | 789 stop-exits | +0.18 | +0.00 | +0.18 | $3.7 |
+| LONDON | x4 | (4, 8] | 1297 other | +0.25 | +0.26 | +0.51 | $10.1 |
+| LONDON | x4 | (4, 8] | 572 stop-exits | +0.24 | +0.04 | +0.27 | $5.5 |
+| LONDON | x4 | (8, 16] | 198 other | +0.43 | +0.48 | +0.91 | $18.2 |
+| LONDON | x4 | (8, 16] | 109 stop-exits | +0.49 | -0.11 | +0.38 | $7.7 |
+Extra cost per contract per round trip rises with the lots in the trade: about $1-3 at 1-4 lots, $4-13 at 5-8, $5-17 at 9-16, $13-25 at 17-32 (stop exits cost more than limit / time exits); entries lose 0.05 pts at <= 4 lots to 0.56-1.0 pts at 17-32 lots.
+### 14.4 Dollar-denominated layer leftovers found in the sets, and what rescaling them does (exact reruns TL3_EXS_FIX_*: 407 rows in rows_c0000_top.txt, class -5, backup first, reorder dry then live)
+* NY AM stack-stop loss cap: x1 28,800; the R11 builder used 28,800 x total lots / 18: x4 140,800 (4.89x), x8 281,600 (9.8x): not proportional. Set to 28,800 x k exactly (FIX_NY{2,3,4,5}A): income, DD, worst week identical to the as-built set to the dollar at x2 / x3 / x4 / x5 (NY AM x4: +5393k / DD 200.7k both): the cap never binds.
+* NY AM per-stream caps [72000, 21600] (same dollars from x1 to x8; London streams carry 3e12 = inactive; Asia 3e12): set to x k (FIX_NY..B): NY AM income -0.0% to -0.9% (x4 +5343k vs +5393k, x5 +6310k vs +6356k), DD unchanged 200.7k / 256.7k: the stream cap binds on few days and is protective; rescaling it does not lower DD.
+* NY PM stream caps [84000, 25200] and the stack halt Y 6000 (not rescaled in R5 / R9): x k variants (FIX_NP2/3/5): x2 +1369k / DD 85.5k (as built +1333k / 86.4k); x3 +1835k / 134.8k (+1799k / 131.6k); x5 +3173k / 244.2k (+2939k / 223.9k) (x3 and x5: 36 of 37 months complete); more income, equal or higher DD: not a fix. NY PM profit cap 11,200 -> 44,800 at x4 is already proportional; London 21,600 -> 86,400 and Asia 28,800 -> 115,200 are exactly proportional (builder recomputes R).
+* Sizer (thr 0.3 NY AM / 0.4 others, x0.5 half-up, min 1): rounding keeps 1-lot books at 1 at x1 but halves them at x4, which makes the choppy-day exposure of small books relatively SMALLER at higher scale (acts against superlinearity). Counts (dcap 1, DLC N=3, c_gov skip after 2 same-side losses) do not scale and do not need to.
+### 14.5 CORRECTED LADDER x2 / x3 / x4 / x5 (exact whole book; after rescaling all lot-dependent layers the numbers equal the as-built ladder because the layers are not what bends it; DD / (k x d1 DD) is the curvature; L13 / L26 = last 13 / 26 weeks DD; 'test-window DD <= k x d1' = DD at or below the straight line k x d1 in x of the 10 two-period windows)
+| whole book (4 sessions, exact) | income | max DD | worst week | worst day | worst month | DD / (k x d1 DD) | income / DD | income / worst week | L13 / L26 DD | test-window DD <= k x d1 / ww | walk-forward vs k x d1 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| d1 x1 | +3788k | 45.1k | -28.9k | -27.0k | -14.0k | 1.00 | 84.0 | 131.2 | 33.2k / 33.2k | 10/10 / 10/10 | 0% |
+| x2 AS BUILT ladder (R5/R9/R11 sets) | +7021k | 93.8k | -58.5k | -51.3k | -28.3k | 1.04 | 74.9 | 120.0 | 65.2k / 65.2k | 1/10 / 0/10 | 58% |
+| x2 NY AM stack cap = 28.8k x 2 | +7021k | 93.8k | -58.5k | -51.3k | -28.3k | 1.04 | 74.9 | 120.0 | 65.2k / 65.2k | 1/10 / 0/10 | 58% |
+| x2 NY AM stack cap = 28.8k x 2 + stream caps x 2 | +7021k | 93.8k | -58.5k | -51.3k | -28.3k | 1.04 | 74.9 | 120.0 | 65.2k / 65.2k | 1/10 / 0/10 | 58% |
+| x3 AS BUILT ladder (R5/R9/R11 sets) | +9687k | 183.1k | -107.1k | -79.3k | -44.9k | 1.35 | 52.9 | 90.4 | 105.5k / 105.5k | 0/10 / 0/10 | 42% |
+| x3 NY AM stack cap = 28.8k x 3 | +9687k | 183.1k | -107.1k | -79.3k | -44.9k | 1.35 | 52.9 | 90.4 | 105.5k / 105.5k | 0/10 / 0/10 | 42% |
+| x3 NY AM stack cap = 28.8k x 3 + stream caps x 3 | +9703k | 183.1k | -107.1k | -79.3k | -44.9k | 1.35 | 53.0 | 90.6 | 105.5k / 105.5k | 0/10 / 0/10 | 42% |
+| x4 AS BUILT ladder (R5/R9/R11 sets) | +12136k | 255.6k | -149.7k | -104.4k | -61.0k | 1.42 | 47.5 | 81.1 | 156.0k / 156.0k | 0/10 / 0/10 | 40% |
+| x4 NY AM stack cap = 28.8k x 4 | +12136k | 255.6k | -149.7k | -104.4k | -61.0k | 1.42 | 47.5 | 81.1 | 156.0k / 156.0k | 0/10 / 0/10 | 40% |
+| x4 NY AM stack cap = 28.8k x 4 + stream caps x 4 | +12087k | 255.6k | -149.7k | -104.4k | -61.0k | 1.42 | 47.3 | 80.7 | 156.0k / 168.8k | 0/10 / 0/10 | 39% |
+| x5 AS BUILT ladder (R5/R9/R11 sets) | +14206k | 339.0k | -191.7k | -133.3k | -79.9k | 1.50 | 41.9 | 74.1 | 220.9k / 220.9k | 0/10 / 0/10 | 33% |
+| x5 NY AM stack cap = 28.8k x 5 | +14206k | 339.0k | -191.7k | -133.3k | -79.9k | 1.50 | 41.9 | 74.1 | 220.9k / 220.9k | 0/10 / 0/10 | 33% |
+| x5 NY AM stack cap = 28.8k x 5 + stream caps x 5 | +14160k | 339.0k | -191.7k | -133.3k | -79.9k | 1.50 | 41.8 | 73.9 | 220.9k / 234.4k | 0/10 / 0/10 | 33% |
+Income per unit of DD falls from 84 at x1 to 75 (x2), 53 (x3), 47.5 (x4), 42 (x5); worst-week efficiency 131 -> 120 -> 90 -> 81 -> 74. At the x1 DD of 45.1k the book earns +3788k; scaling to x1.5 (EX-NYPM: DD 75.2k) already costs 67% more DD for 51% more income. So: more lots do NOT buy the same income per drawdown; the lever for Josh's goal (scale higher at the same DD) is fewer contracts per order, not a layer fix.
+### 14.6 What follows (not run; stated so nothing is silently dropped)
+(1) Order slicing: the cost is per ORDER size: sending the same lots as several smaller orders spaced in time (or more cells at fewer lots each, entering at different times) should cut the per-contract cost; the engine can test it with a split stream (S0 / S1 style, like sec 13) at x3-x5 with a delay between halves: a joint design for EX-FIT / EX-NYPM, 100-200 rows. (2) Per-session scale: London pays the steepest curve (x4 DD 4.8x, x5 6.8x), NY PM the flattest (3.8x at x4): size should go where the curve is flattest (NY PM, NY AM to x3), London near x1-x1.5 (EX-NYPM's mixes agree). (3) The path-dependence part in NY AM x4+ (C) is NY-FIB chain timing: the NY-FIB day cap (sec 6-9) is the only layer that already limits it.
