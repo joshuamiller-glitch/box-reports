@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-02 15:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-02 15:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-02 15:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-02 15:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -12 s; ql_drivers alive before=30 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-02 15:15Z
+2026-12-02 15:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-02 15:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 174.8 GB; live reservations 80 (80 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 5.54, 6.17, 5.96
+Server 1 (this box): MemAvail 174.2 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.84, 5.05, 5.96
   by tag: 
   cell-months finished last hour (DONE markers): 
-  top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 98.00, 97.94, 95.87|/dev/md2         28T  2.9T   26T  11% /mnt/l2|83|
+  top running jobs: TL3_NYE_L06c82c2a_ALNCT63m (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 100.65, 98.22, 97.42|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -36,5 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 98.00, 97.94, 95.87|/dev/md
 
 ## INBOX (last 5 received)
 20261202_1340Z_Josh-nyam-fit-with-nyfib.md 20261202_1430Z_Josh-nyam-search-done-and-pack79-lines.md 20261202_1447Z_Josh-ny-layers-on-new-cells.md 20261202_1500Z_Josh-nyam-fib-plus-new-fitted-trails.md 20261202_1535Z_Josh-prior-close-rule-and-fit-eta.md
-- lead 15:11Z INBOX 20261202_1535Z_Josh-prior-close-rule-and-fit-eta.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-INBOX ack 15:11Z 1535Z prior-close-rule-and-fit-eta: Josh waiting on fully fitted NY AM row ('i want the fully fit version of this - i'll wait'): ETA + partial
