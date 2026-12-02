@@ -1279,3 +1279,18 @@ NULLS (1000 draws each; capped actual: DD 70.3k, worst week -39.7k, income +3934
   B the same per-day block counts moved to random other days: DD median 80.0k, share of draws with DD <= capped 21.6%; worst week median -63.3k, share with worst week >= capped 4.5%; income median +3874k
 ```
 VERDICT: T1 PASS (episode depth better in 37 of 52 episodes >= 15k, worse in 13; >= 25k: 24 of 29; sign test p < 0.01). T2 FAIL: delete Mar-Apr 2026 and the whole-book max DD is 49.6k base vs 53.1k capped, i.e. the headline max-DD gain IS the March 2026 episode (80.8k -> 51.7k at the same peak); other deep episodes are mixed (2024-05 49.6k -> 31.5k better, 2025-07 46.2k -> 49.8k worse, 2024-08 40.5k -> 47.6k worse). T3 DD FAIL (random same-count removal reaches DD <= 70.3k in 31.5% of draws, day-shifted 21.6%), worst week borderline PASS (6.8% / 4.5%); the random nulls lose 7.5% / 2.1% of income (median), the cap 0.6%, so the cap is a much cheaper way to remove trades, not a proven DD lever. T4 FAIL (4 of 10). T5: per period DD P0 38.6 vs 38.7, P1 70.3 vs 80.8, P2 49.8 vs 46.2, P3 53.1 vs 35.4, P4 47.6 vs 43.8: better in 2 of 5. So: PROVEN for shorter episode drawdowns and for the worst week (10 of 10 windows, 5 of the 10 worst weeks better, 2 worse, worst base week -66.7k -> -39.7k); NOT proven for the single whole-book max DD number.
+
+## 10. THE SAME DAY CAP (dx_algo_ir dcap 1) EXACT ON THE OTHER >= 100-PT-STOP BOOKS, WHOLE BOOK, alone and combined (exact, 37 months, in-sample; sets TL3_EXS_NYX_X1 / X4 / X7 and TL3_EXS_LAF_L1..L4; whole book = Asia v1 + London v4-F1 + NY AM fib_J1G + NY PM live, the capped session set replacing the as-built one)
+| day cap 1 (exact sets) on | whole income | max DD | worst week | worst day | L6M | L3M | vs whole as built | windows DD<=base / ww>=base | WF |
+|---|---|---|---|---|---|---|---|---|---|
+| as built | +3958k | 80.8k | -66.7k | -42.9k | +961k / 38.7k | +355k / 33.0k | +0.0% / +0.0% / +0.0k | 10/10 / 10/10 | 0% |
+| NY-FIB (NY AM set) | +3934k | 70.3k | -39.7k | -31.5k | +898k / 38.6k | +379k / 32.9k | -0.6% / -13.0% / +27.0k | 4/10 / 10/10 | 60% |
+| NMC01 (NY AM set) | +3934k | 80.8k | -66.7k | -42.9k | +952k / 38.7k | +355k / 33.0k | -0.6% / +0.0% / +0.0k | 8/10 / 9/10 | 6% |
+| NY-FIB+NMC01 (NY AM set) | +3911k | 70.3k | -39.7k | -31.5k | +890k / 38.6k | +379k / 32.9k | -1.2% / -13.0% / +27.0k | 4/10 / 10/10 | 58% |
+| LNC08 (London set) | +3966k | 80.8k | -66.7k | -42.9k | +962k / 38.7k | +354k / 33.0k | +0.2% / +0.0% / +0.0k | 10/10 / 10/10 | 18% |
+| LNC08+LNB04 (London set) | +3968k | 80.8k | -66.7k | -42.9k | +965k / 38.7k | +354k / 33.0k | +0.3% / +0.0% / +0.0k | 10/10 / 10/10 | 19% |
+| LNA03 (London set) | +3958k | 80.8k | -66.7k | -42.9k | +961k / 38.7k | +355k / 33.0k | +0.0% / +0.0% / +0.0k | 10/10 / 10/10 | 4% |
+| LNC08+LNB04+LNA03 (London set) | +3968k | 80.8k | -66.7k | -42.9k | +965k / 38.7k | +354k / 33.0k | +0.3% / +0.0% / +0.0k | 10/10 / 10/10 | 19% |
+| ALL FIVE: NY-FIB+NMC01 + LNC08+LNB04+LNA03 | +3921k | 70.3k | -39.7k | -31.5k | +893k / 38.6k | +379k / 32.9k | -0.9% / -13.0% / +27.0k | 4/10 / 10/10 | 58% |
+| NY-FIB alone + LNC08+LNB04 | +3945k | 70.3k | -39.7k | -31.5k | +902k / 38.6k | +379k / 32.9k | -0.3% / -13.0% / +27.0k | 4/10 / 10/10 | 60% |
+READING: NMC01 cap alone costs 0.6% of whole income (-24k) and changes no drawdown: do not switch on. LNC08 / LNB04 caps are free (+0.2% / +0.3% income, whole DD and worst week unchanged to the dollar because London never sets the whole-book drawdown): optional. LNA03 cap: inert (2 full stops). Combined five-book cap = NY-FIB result minus NMC01's cost; best combined row is NY-FIB + LNC08 + LNB04 (+3945k, DD 70.3k, worst week -39.7k).
