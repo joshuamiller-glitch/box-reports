@@ -1118,3 +1118,26 @@ READING 19.4: (1) NY-FIB's own key: the live G 75/30 (arm at 30% of target, keep
 | NME05 (vsess_50 trend, 120 target) | no key passes (0 of 38); best G=75/30: DD 7.4k -> 7.1k, ww -4.7k -> -2.9k, give-back \$423k -> \$277k (-35%) but income +106k -> +51k (-52%); G=75/50: DD 6.0k, income +65k (-39%) | | | | | 48/33/19 weak | give-back is cut, the income cost is half the book |
 | NME07 (vsess_50 bands_atrchan) | TR=30/2.0 no-target: PASS (1 of 38): DD 13.2k -> 12.2k, ww -4.1k -> -3.9k, give-back \$673k -> \$654k (-3%), income +96k -> +85k (-11%) | | | | | 40/40/19 weak | marginal |
 None of the three changes the recommended row (NMC01 x3 + NMA04 x1 + NMA06 x4 + NMD03 x2, keyless on the cells, NY-FIB's live key): NMD02, NME05 and NME07 are not in it.
+
+## 20. LONDON ALL NEW (live London books REMOVED; exact engine, stored rule, 37 months 2023-09..2026-10 (the months the London base set exists), in-sample unless the last column; the live London set TL3_DX_LO_EXJ_V47 with its dx_algo streams MF1..MF3 deleted and the pool cells as streams MF4..; adapter code/ex_fit/ln_all.py). Pool = non-L2 exact 5/5-period cells, at most 2 per trigger family: macd-turn family LNB06 / LNB09 / LNB03 / LNB07, fib60 false-break LNC08 / LNC10 (INV), stoch zone LNC03, profile va fade LNA03 / LNA08, fib5 reject native LNB04, fib5 reject INV fades LNH07 / LNG01 / LNI07, dwm drift fade LNI09, kagi trendline LNI06. Vectors v1..v3 come from the linear DD-first search at income >= 283k / 500k + fade / 800k + fade; v4..v6 from the second search (LNH07 / LNI07 fades). 'lay' = + SZW3 + DLC N=3 + STK -6R across the all-new stack. Held-out column = the fixed vector read on the 10 two-period windows of the 3-pick / 2-read splits, vs live London as built.
+
+| row (exact, 37 months, in-sample) | lots | ALL net | max DD | worst wk | worst day | L6M net / DD | L3M net / DD | give-back total \$k | peak open lots | held-out windows DD<=live as built / mean DD / income |
+|---|---|---|---|---|---|---|---|---|---|---|
+| live London AS BUILT (V47) |  | +283k | 119.3k | -33.5k | -26.6k | +178k / 33.8k | +80k / 33.8k | 7276 | 11 | 10/10, +0.0%, +0k |
+| live London BARE (BAREV47) |  | +921k | 224.3k | -107.3k | -81.8k | +528k / 39.8k | +234k / 39.8k | 12447 | 14 | 2/10, +82.4%, +179k |
+| live + LNB06 x2 + LNC08 x2, bare new books |  | +623k | 78.5k | -29.2k | -31.1k | +260k / 37.0k | +97k / 32.1k | 8905 | 15 | 9/10, -26.0%, +144k |
+| live + LNB06 x2 + LNC08 x2, keys + layers |  | +326k | 67.9k | -21.3k | -26.1k | +123k / 21.4k | +50k / 15.0k | 6637 | 15 | 10/10, -44.8%, +36k |
+| bare_v1 | 6 | +322k | 20.5k | -10.3k | -12.4k | +89k / 20.5k | +44k / 20.5k | 2716 | 6 | 10/10, -76.1%, +29k |
+| lay_v1 | 6 | +296k | 19.1k | -7.8k | -7.4k | +82k / 12.7k | +40k / 12.7k | 2325 | 6 | 10/10, -80.6%, +20k |
+| bare_v2 | 9 | +502k | 33.4k | -18.0k | -16.5k | +130k / 25.9k | +66k / 25.9k | 4220 | 9 | 10/10, -64.4%, +103k |
+| lay_v2 | 9 | +423k | 24.5k | -11.4k | -9.5k | +108k / 23.5k | +49k / 23.5k | 3255 | 8 | 10/10, -72.5%, +75k |
+| bare_v3 | 13 | +831k | 47.6k | -15.8k | -19.7k | +211k / 46.6k | +111k / 46.6k | 5905 | 13 | 9/10, -44.8%, +226k |
+| lay_v3 | 13 | +667k | 37.5k | -15.0k | -16.6k | +164k / 24.9k | +90k / 24.9k | 4496 | 12 | 10/10, -63.0%, +168k |
+| bare_v4 | not done |
+| lay_v4 | not done |
+| bare_v5 | not done |
+| lay_v5 | not done |
+| bare_v6 | not done |
+| lay_v6 | not done |
+
+FIRST READING (partial, keys not yet fitted): (1) ALL-NEW BEATS LIVE + NEW at every size: live as built +283k / DD 119.3k / worst wk -33.5k; live + LNB06 x2 + LNC08 x2 (bare new) +623k / DD 78.5k; all-new v1 (6 lots) +322k / DD 20.5k / ww -10.3k (DD -83% vs live at +14% income), v2 (9 lots, with a fade) +502k / DD 33.4k, v3 (13 lots, with a fade) +831k / DD 47.6k / ww -15.8k (income 2.9x live at DD -60%). (2) Layers on the all-new stack: v3 lay +667k / DD 37.5k (-21% DD for -20% income), v2 lay +423k / DD 24.5k, v1 lay +296k / DD 19.1k: modest DD cut, 15-20% of the income. (3) held-out windows: DD at or below live in 9-10 of 10 windows with mean -45% to -80%. (4) Peak open lots: 6 / 9 / 13 for the bare vectors (the live London peaks at 11 incl. its big books); well under any lot cap. v4-v6 (LNH07 / LNI07 fade variants), the key fits, the fade's effect on DD, and the recommended row follow.
