@@ -1141,3 +1141,73 @@ None of the three changes the recommended row (NMC01 x3 + NMA04 x1 + NMA06 x4 + 
 | lay_v6 | not done |
 
 FIRST READING (partial, keys not yet fitted): (1) ALL-NEW BEATS LIVE + NEW at every size: live as built +283k / DD 119.3k / worst wk -33.5k; live + LNB06 x2 + LNC08 x2 (bare new) +623k / DD 78.5k; all-new v1 (6 lots) +322k / DD 20.5k / ww -10.3k (DD -83% vs live at +14% income), v2 (9 lots, with a fade) +502k / DD 33.4k, v3 (13 lots, with a fade) +831k / DD 47.6k / ww -15.8k (income 2.9x live at DD -60%). (2) Layers on the all-new stack: v3 lay +667k / DD 37.5k (-21% DD for -20% income), v2 lay +423k / DD 24.5k, v1 lay +296k / DD 19.1k: modest DD cut, 15-20% of the income. (3) held-out windows: DD at or below live in 9-10 of 10 windows with mean -45% to -80%. (4) Peak open lots: 6 / 9 / 13 for the bare vectors (the live London peaks at 11 incl. its big books); well under any lot cap. v4-v6 (LNH07 / LNI07 fade variants), the key fits, the fade's effect on DD, and the recommended row follow.
+
+### 20.2 All-new vectors v4..v6 and the key fits per book (exact; the same basis as 20.1)
+| bare_v1 | 6 | +322k | 20.5k | -10.3k | -12.4k | +89k / 20.5k | +44k / 20.5k | 2716 | 6 | 10/10, -76.1%, +29k |
+| lay_v1 | 6 | +296k | 19.1k | -7.8k | -7.4k | +82k / 12.7k | +40k / 12.7k | 2325 | 6 | 10/10, -80.6%, +20k |
+| bare_v2 | 9 | +502k | 33.4k | -18.0k | -16.5k | +130k / 25.9k | +66k / 25.9k | 4220 | 9 | 10/10, -64.4%, +103k |
+| lay_v2 | 9 | +423k | 24.5k | -11.4k | -9.5k | +108k / 23.5k | +49k / 23.5k | 3255 | 8 | 10/10, -72.5%, +75k |
+| bare_v3 | 13 | +831k | 47.6k | -15.8k | -19.7k | +211k / 46.6k | +111k / 46.6k | 5905 | 13 | 9/10, -44.8%, +226k |
+| lay_v3 | 13 | +667k | 37.5k | -15.0k | -16.6k | +164k / 24.9k | +90k / 24.9k | 4496 | 12 | 10/10, -63.0%, +168k |
+| bare_v4 | 9 | +520k | 34.4k | -19.0k | -18.2k | +128k / 26.0k | +73k / 26.0k | 4382 | 9 | 10/10, -63.6%, +109k |
+| lay_v4 | 9 | +440k | 25.7k | -11.0k | -9.5k | +106k / 18.7k | +55k / 18.7k | 3417 | 8 | 10/10, -75.8%, +80k |
+| bare_v5 | 12 | +742k | 53.4k | -37.3k | -26.8k | +192k / 35.7k | +115k / 35.1k | 6360 | 12 | 10/10, -46.5%, +199k |
+| lay_v5 | 12 | +601k | 30.4k | -16.9k | -13.9k | +158k / 24.8k | +97k / 23.2k | 4956 | 11 | 10/10, -63.6%, +143k |
+| bare_v6 | 9 | +537k | 42.8k | -22.0k | -16.6k | +114k / 39.8k | +66k / 32.7k | 4762 | 9 | 9/10, -50.6%, +113k |
+| lay_v6 | 9 | +457k | 32.6k | -19.9k | -11.1k | +93k / 32.6k | +49k / 20.6k | 3797 | 9 | 10/10, -61.4%, +85k |
+
+Key fits (late-arming / partial grid, 24 settings, exact 1 lot, 42m, in-sample, all WEAK on walk-forward): ranking by give-back cut per dollar of income lost; the cheap ones (income cost <= 10%) are the keys used in the fitted rows F1; F2 adds the dearer ones:
+
+**LNB09** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +84k / DD 12.1k / ww -5.3k / give-back \$466k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G90_67 | -0k | 10.8k | -5.6k | -56k (-12%) | no income lost | 21/67/12 |
+| L_G90_30 | -1k | 11.7k | -5.3k | -24k (-5%) | 22.24 | 15/70/15 |
+| L_G90_85 | -7k | 10.3k | -4.7k | -106k (-23%) | 14.61 | 27/64/9 |
+| L_G60_85 | -45k | 8.6k | -3.5k | -208k (-45%) | 4.59 | 42/34/24 |
+| L_G80_85 | -33k | 8.9k | -4.8k | -139k (-30%) | 4.16 | 28/51/21 |
+
+**LNB07** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +50k / DD 15.0k / ww -4.4k / give-back \$720k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G90_30 | +0k | 15.0k | -3.7k | -19k (-3%) | no income lost | 10/85/4 |
+| L_TR70_025 | -15k | 11.1k | -4.2k | -239k (-33%) | 15.77 | 36/45/19 |
+| L_TR70_075 | -11k | 11.5k | -3.7k | -131k (-18%) | 12.03 | 39/37/24 |
+| L_G70_85 | -20k | 11.1k | -4.2k | -240k (-33%) | 11.88 | 40/45/15 |
+| L_BE50 | -11k | 14.8k | -3.7k | -107k (-15%) | 9.92 | 34/45/21 |
+
+**LNA03** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +40k / DD 7.6k / ww -3.6k / give-back \$401k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G70_50 | -2k | 9.0k | -3.2k | -10k (-2%) | 6.55 | 3/97/0 |
+| L_TR70_025 | -3k | 8.5k | -3.2k | -12k (-3%) | 4.05 | 4/94/1 |
+| L_BE70 | -1k | 7.6k | -3.6k | -4k (-1%) | 3.49 | 0/100/0 |
+| L_G90_67 | -1k | 7.6k | -3.6k | -5k (-1%) | 3.16 | 0/99/1 |
+| L_G90_85 | -2k | 7.6k | -3.6k | -5k (-1%) | 2.65 | 0/100/0 |
+
+**LNB04** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +70k / DD 12.2k / ww -5.7k / give-back \$414k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G90_30 | +0k | 11.0k | -5.7k | -1k (-0%) | no income lost | 7/84/9 |
+| L_G90_50 | -1k | 10.8k | -5.7k | -2k (-0%) | 2.60 | 7/85/7 |
+| L_G80_85 | -13k | 10.0k | -5.9k | -25k (-6%) | 1.93 | 18/66/16 |
+| L_G90_67 | -2k | 10.6k | -5.7k | -4k (-1%) | 1.93 | 7/88/4 |
+| L_G60_85 | -38k | 13.1k | -6.2k | -65k (-16%) | 1.71 | 22/37/40 |
+
+**LNG01** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +39k / DD 16.7k / ww -5.1k / give-back \$541k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G60_85 | -39k | 14.5k | -4.1k | -120k (-22%) | 3.12 | 36/34/30 |
+| L_G70_85 | -35k | 15.9k | -5.1k | -82k (-15%) | 2.35 | 27/52/21 |
+| L_G60_67 | -36k | 17.5k | -3.7k | -75k (-14%) | 2.07 | 36/30/34 |
+| L_TR50_025 | -47k | 24.6k | -3.7k | -93k (-17%) | 1.98 | 39/30/31 |
+| L_G80_85 | -29k | 16.6k | -5.1k | -53k (-10%) | 1.85 | 19/58/22 |
+
+**LNC03** (exact 1 lot, 42m, in-sample; reference bracket + time exit as tested: net +112k / DD 21.4k / ww -10.0k / give-back \$903k):
+| setting | income change | DD | worst wk | give-back change | give-back cut per \$1 of income lost | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| L_G70_50 | +0k | 19.6k | -11.2k | -26k (-3%) | no income lost | 24/64/12 |
+| L_G60_50 | +4k | 21.6k | -11.2k | -46k (-5%) | no income lost | 33/54/13 |
+| L_G60_85 | +10k | 18.1k | -11.0k | -172k (-19%) | no income lost | 31/48/21 |
+| L_G60_67 | +12k | 18.4k | -11.0k | -96k (-11%) | no income lost | 31/51/18 |
+| L_G70_67 | +13k | 17.9k | -11.0k | -61k (-7%) | no income lost | 24/60/16 |
