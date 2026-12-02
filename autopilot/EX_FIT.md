@@ -1035,3 +1035,39 @@ READING (19.1): the two passing trails barely move the lineup: keys ON vs keyles
 
 JOINT SEARCH (linear on the exact 1-lot keyed series, lots 0-4 per book x {none, best give-back-cut-per-income-lost, min-DD key} per book, <= 12 cell lots, DD first at income >= 97% of the keyless reference): the DD-first joint row is NMC01 2 / NMA04 2 / NMA06 4 / NMC09 0 / NMD03 4 with ONE key, NMA04 G=70/85; the other books' keys add nothing at equal DD (their rows appear with identical DD in the search).
 RECOMMENDED ROW (the one to code, trailing in the new books): NY-FIB (live key) + NMC01 x2 (bracket + time exit as tested, no key) + NMA04 x2 with G=70/85 (arm when open profit reaches 70% of its 40-pt target, the stop then keeps 85% of the peak open profit) + NMA06 x4 (bracket + 60-min exit) + NMD03 x4 (bracket + 60-min exit), NMC09 x0; NY layers as built applied to all. EXACT, in-sample, FIB alone: +1,677k / max DD 68.4k (-37% vs FIB alone 109.4k) / worst week -48.0k / worst day -33.8k / L6M +472k (DD 67.8k) / L3M +91k (DD 67.8k) / give-back \$11.77M total (cells \$2.31M); peak 16 open lots (3 days at 16). Held-out (fixed vector, 10 two-period windows): DD <= FIB in 10 of 10, mean -16.7%, worst week +4.2k better. On the 4-book base: +2,861k / DD 107.8k / ww -58.4k / worst day -42.7k / L6M DD 60.6k; peak 29 lots (322 days >= 16): the 4-book base is again not queue-safe. WHAT THE TRAIL BUYS (plain): keyed vs the same lots keyless: DD 78.6k -> 68.4k (-13%) and L6M DD 71.7k -> 67.8k, income -3% (+1,726k -> +1,677k), cell give-back \$2.41M -> \$2.31M (-4%): the G=70/85 ratchet on NMA04 cuts that one book's give-back by 35% but the whole lineup's by 1% because NMA04 is 2 of 14 lots and NY-FIB's own give-back (\$9.5M) dominates. COMPARISON (honest): the earlier keyless row NMC01 3 / NMA04 1 / NMA06 4 / NMD03 2 (section 18) earned MORE (+1,768k, +5%) with a better worst week (-43.0k vs -48.0k), peak 14 lots, held-out DD -23.9%, but a higher full-window DD (72.7k vs 68.4k) and no trail; the keyed row is the lowest-DD row at the same income and the only one with a give-back cut; the choice between them is a 6% DD against 5% income and 5k of worst week trade. J3 (NMC01 3 with G=90/30 + NMA06 2 + NMD03 4): +1,636k / 82.4k / -42.5k worst week, peak 13, lowest give-back (\$11.05M, -7% vs J1): the best worst-week and give-back, a worse DD.
+
+### 19.4 Give-back search ON NY-FIB's own key, and the last-third tighten (exact, 37 months FIB alone for FIB; exact 1 lot for the cells; in-sample)
+
+(a) FIB's profit-side key replaced by the late-arming / partial grid (live G 75/30 + tstop 120 -> grid setting + tstop 120); reference = FIB as built (+1,054k / DD 109.4k / ww -48.7k / give-back $9,460k); WF = 67 two-week periods better / equal / worse on DD and worst week:
+NY-FIB as built (G 75/30 + tstop 120, FIB alone, exact, 37 months): net +1054k DD 109.4k ww -48.7k give-back \$9460k
+done 25 of 25
+| FIB profit-side key (replaces G 75/30; tstop 120 kept) | income change | DD | worst wk | give-back change | cut per \$ of income lost | L6M net / DD | WF b/e/w |
+|---|---|---|---|---|---|---|---|
+| L_G60_85 | +54k (+5%) | 120.0k | -50.1k | -527k (-6%) | no income lost | +419k / 89.2k | 49/0/51 |
+| L_G70_85 | +264k (+25%) | 100.5k | -50.1k | -741k (-8%) | no income lost | +447k / 81.4k | 51/0/49 |
+| L_G80_85 | +187k (+18%) | 98.1k | -50.0k | -966k (-10%) | no income lost | +332k / 98.1k | 48/0/52 |
+| L_G90_85 | +61k (+6%) | 99.9k | -50.0k | -1221k (-13%) | no income lost | +313k / 94.8k | 45/1/54 |
+| L_NOKEY | -6k (-1%) | 102.7k | -51.9k | -1440k (-15%) | 232.74 | +386k / 81.1k | 51/0/49 |
+| L_G90_50 | -147k (-14%) | 124.9k | -63.3k | -1109k (-12%) | 7.53 | +287k / 75.7k | 46/0/54 |
+| L_G90_30 | -168k (-16%) | 103.8k | -65.2k | -1125k (-12%) | 6.69 | +246k / 77.2k | 45/0/55 |
+| L_G90_67 | -189k (-18%) | 127.1k | -62.6k | -1050k (-11%) | 5.55 | +316k / 74.7k | 48/1/51 |
+
+(b) 'Tighten in the last third of the time exit' (new research hook th_ls/ls_mgr_tt.py = LS + tt [start_min, keep]; identity without tt): exact 1 lot, 42m, in-sample:
+| book (time exit; tighten starts at the last third) | keep of the peak | income change | DD | worst wk | give-back change | WF b/e/w (DD, ww) |
+|---|---|---|---|---|---|---|
+| NMA06 (ref net +79k / DD 6.4k / give-back \$278k) | | | | | | |
+| | tighten at 40 min to keep 0 (break-even) | -6k (-8%) | 6.0k | -3.5k | +3k (+1%) | 3/90/7 |
+| | tighten at 40 min to keep 50% | -8k (-10%) | 6.4k | -3.5k | +2k (+1%) | 6/88/6 |
+| | tighten at 40 min to keep 75% | -7k (-8%) | 6.7k | -3.5k | -1k (-0%) | 6/90/4 |
+| NMD03 (ref net +57k / DD 3.2k / give-back \$160k) | | | | | | |
+| | tighten at 40 min to keep 0 (break-even) | -0k (-0%) | 3.2k | -1.8k | +0k (+0%) | 0/100/0 |
+| | tighten at 40 min to keep 50% | +0k (+0%) | 3.2k | -1.8k | -0k (-0%) | 0/100/0 |
+| | tighten at 40 min to keep 75% | +0k (+1%) | 3.2k | -1.8k | -1k (-0%) | 0/100/0 |
+| NMC09 (ref net +58k / DD 12.9k / give-back \$472k) | | | | | | |
+| | tighten at 7 min to keep 0 (break-even) | +1k (+2%) | 10.8k | -3.5k | -22k (-5%) | 7/91/1 |
+| | tighten at 7 min to keep 50% | -2k (-3%) | 11.0k | -3.8k | -21k (-5%) | 10/88/1 |
+| | tighten at 7 min to keep 75% | -5k (-8%) | 12.5k | -3.7k | -15k (-3%) | 9/90/1 |
+| NMA04 (ref net +114k / DD 18.0k / give-back \$765k) | | | | | | |
+| | tighten at 100 min to keep 0 (break-even) | +0k (+0%) | 18.0k | -7.1k | -0k (-0%) | 0/100/0 |
+| | tighten at 100 min to keep 50% | -0k (-0%) | 18.0k | -7.1k | +0k (+0%) | 0/99/1 |
+| | tighten at 100 min to keep 75% | -1k (-1%) | 18.0k | -7.1k | +0k (+0%) | 0/99/1 |
