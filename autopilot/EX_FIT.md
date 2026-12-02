@@ -722,3 +722,55 @@ loss side best CUT15_50 (CUTAT=15/-0.50): DD 12.9k / -3.5k / +58k vs fixed 12.9k
 KEY LINES (live key language): NMC01 (pasl_10, 60 / 120): TR=50/1.0 target kept, loss side none (PASS, WEAK WF 36/54/10: DD 13.2k -> 12.8k, ww -5.6k -> -5.0k, give-back \$452k -> \$450k, income -5%: a no-op); NMA04 (tm30 fade, 40 / 60): NO key (G=75/30 cuts DD 28% and ww 35% but income -98%; G=85/60 DD -42% / income -58%); NMA06: NO key (G=50/30 income -57%); NMA07: NO key (G=75/30 income -55%); NMC09 (INV): NO key (G=67/40 income -69%). No loss-side key helps (STK 30/0.25 costs 15-70% of income for 8% DD at best). Plain: on the NY cells the ratchets trade 55-98% of income for the DD; no cell passes except NMC01's near-no-op. RECOMMEND: NO keys (the cells run on their fixed brackets) inside the as-built NY layers.
 
 RECOMMENDATION (NY AM, exact, in-sample unless held-out; base NY-FIB alone +1,054k / DD 109.4k / ww -48.7k): add the cells KEYLESS inside the as-built NY layers (the extra DLC N=3 / STK -6R of 'lay' changes income by +1% and DD by -1..+10% and is not worth it): for LOW DD use NMC01 x3 + NMA06 x4 + NMC09 x1 (+1,640k / DD 74.7k / ww -42.9k: DD -32%, income +56%; held-out DD benefit about -8..-10%); for INCOME use NMC01 x3, NMA04 x3, NMA06 x3, NMA07 x3, NMC09 x3 (+1,955k / 87.2k / -47.1k; capacity 15 extra lots on top of FIB 4 lots: check against the NY AM lot cap); held-out income gain +\$307-341k per window. The NY-FIB worst week (-48.7k) is not diversified by any of these cells (best -42.9k).
+
+### 17.3 Searched lot weights, 4-book base, concurrency (exact unless marked; FIB-only base = TL3_EXF_NY_FIBonly +1,054k / DD 109.4k / ww -48.7k; 4-book stack as built +2,281k / DD 113.0k / ww -57.3k / worst day -42.5k)
+
+(a) SEARCHED weights (exhaustive grid 0-4 lots per cell = 3,124 vectors, linear on the exact 1-lot series + exact FIB-only series, no layers); chosen on 3 of the 5 periods by DD first, then worst week, then income, with training DD and worst week not worse than FIB alone; read on the 2 held-out periods:
+
+| training periods | vector chosen (DD first, then ww, then income; training DD and ww not worse than FIB) | held-out income vs FIB | DD vs FIB | worst week vs FIB | DD<=FIB | ww>=FIB |
+|---|---|---|---|---|---|---|
+| P0+P1+P2 | [4, 2, 4, 1, 0] | +243k | +29.3% | -5.2k | NO | NO |
+| P0+P1+P3 | [4, 2, 3, 0, 1] | +317k | +24.1% | +10.4k | NO | yes |
+| P0+P1+P4 | [3, 2, 3, 4, 3] | +375k | -5.1% | +4.4k | yes | yes |
+| P0+P2+P3 | [4, 2, 2, 4, 4] | +362k | -1.6% | -5.2k | yes | NO |
+| P0+P2+P4 | [3, 4, 0, 4, 0] | +264k | +14.8% | -0.3k | NO | NO |
+| P0+P3+P4 | [3, 3, 2, 4, 3] | +454k | +5.0% | +3.7k | NO | yes |
+| P1+P2+P3 | [3, 0, 3, 0, 0] | +192k | -16.9% | +11.8k | yes | yes |
+| P1+P2+P4 | [2, 0, 0, 4, 1] | +174k | -17.3% | +7.4k | yes | yes |
+| P1+P3+P4 | [1, 0, 2, 4, 0] | +191k | -17.5% | +2.6k | yes | yes |
+| P2+P3+P4 | [2, 1, 0, 4, 0] | +215k | -23.0% | +9.5k | yes | yes |
+HELD-OUT (10 splits): income +279k mean, DD -0.8% mean, ww +3.9k mean; DD<=FIB in 6/10, ww>=FIB in 7/10
+full-sample best (DD+ww rank):  [([3, 0, 4, 2, 0], 1799, np.float64(81.4), np.float64(-39.4)), ([3, 0, 4, 1, 0], 1758, np.float64(81.6), np.float64(-39.2)), ([3, 1, 4, 1, 0], 1868, np.float64(80.2), np.float64(-40.2)), ([3, 0, 4, 1, 1], 1808, np.float64(81.1), np.float64(-40.2)), ([3, 1, 3, 1, 0], 1
+FIXED vectors, held-out windows (the 2 periods left out of each of the 10 splits; DD<=FIB count of 10, mean DD change):
+  c31040 (3, 0, 4, 0, 1): DD<=FIB 7/10, mean held-out DD change -8.2%
+  c44423 (4, 4, 4, 2, 3): DD<=FIB 4/10, mean held-out DD change -6.4%
+  c44444 (4, 4, 4, 4, 4): DD<=FIB 4/10, mean held-out DD change -7.6%
+  c22222 (2, 2, 2, 2, 2): DD<=FIB 9/10, mean held-out DD change -13.1%
+  c33333 (3, 3, 3, 3, 3): DD<=FIB 6/10, mean held-out DD change -12.6%
+  c31400 (3, 1, 4, 0, 0): DD<=FIB 7/10, mean held-out DD change -9.2%
+
+(b) CONCURRENCY (exact trades.parquet of the FIB-only + 5-cell sets, lots counted entry to exit across all books):
+
+| set | peak simultaneous open lots (all books incl. FIB) | when | days with peak >= 16 lots | 99th pct of daily peak | max lots entered in one day (date) |
+|---|---|---|---|---|---|
+| FIBonly | 6 | 2023-09-06 11:04 | 0 | 6.0 | 102 (2026-06-09) |
+| bare_c22222 | 15 | 2025-09-24 09:43 | 0 | 14.0 | 111 (2026-06-09) |
+| bare_c33333 | 20 | 2025-09-24 09:43 | 21 | 18.0 | 118 (2026-06-09) |
+| bare_c44423 | 21 | 2025-05-02 10:10 | 40 | 19.0 | 120 (2026-06-09) |
+| bare_c44444 | 24 | 2025-09-24 09:43 | 73 | 22.0 | 120 (2026-06-09) |
+| bare_c31040 | 14 | 2024-11-20 09:50 | 0 | 13.0 | 105 (2026-06-09) |
+| bare_c31400 | 14 | 2023-09-19 09:56 | 0 | 13.0 | 109 (2026-06-09) |
+
+(c) The three vectors with the best held-out record re-run on the 4-BOOK stack base (exact, bare cells added to MF1 + MF2 + MF4 + MF5 as built):
+
+| NY AM 4-book stack as built (MF1 FIB + MF2 + MF4 + MF5), exact, 37 months | ALL net | max DD | worst week | worst day | L6M net / DD |
+|---|---|---|---|---|---|
+| 4-book as built | +2281k | 113.0k | -57.3k | -42.5k | +865k / 78.8k |
+| 4-book + cells 22222 | +2781k | 119.5k | -62.1k | -41.9k | +1001k / 68.3k |
+   held-out windows (all 10 splits, vector fixed): DD<=4-book 10/10, mean DD change -17.6%, income +191k, ww -2.9k
+| 4-book + cells 31400 | +2890k | 119.4k | -61.4k | -42.0k | +1033k / 58.1k |
+   held-out windows (all 10 splits, vector fixed): DD<=4-book 10/10, mean DD change -22.6%, income +224k, ww +0.3k
+| 4-book + cells 31040 | +2858k | 116.9k | -59.8k | -42.8k | +1016k / 59.3k |
+   held-out windows (all 10 splits, vector fixed): DD<=4-book 10/10, mean DD change -25.4%, income +215k, ww +2.8k
+
+PLAIN READING: (1) The searched weights are UNSTABLE: the vector chosen on each training window differs from split to split ([4,2,4,1,0], [3,2,3,4,3], [1,0,2,4,0] ...) and the held-out result is income +\$279k per window but DD only -0.8% on average, DD <= FIB in 6 of 10 splits and worst week >= FIB in 7 of 10; the lot vectors picked on P0-containing training windows fail on the held-out periods and the ones picked without P0 pass. No searched vector reliably lowers held-out DD. (2) Among the six FIXED vectors the one that holds out best is the SMALL one: (2,2,2,2,2): DD <= FIB in 9 of 10 held-out windows, mean DD -13.1%; (3,3,3,3,3) 6/10, -12.6%; (3,1,4,0,0) 7/10, -9.2%; (3,0,4,0,1) 7/10, -8.2%; (4,4,4,4,4) only 4/10, -7.6%; (4,4,4,2,3) 4/10, -6.4%. So in-sample -32% (3,0,4,0,1) shrinks to -8% held-out; lower lots hold the DD benefit better; income holds (+\$174-454k per window). (3) On the 4-book stack the cells (2,2,2,2,2) / (3,1,4,0,0) / (3,0,4,0,1) lift the whole-window income from +2,281k to +2,781k / +2,890k / +2,858k (+22% / +27% / +25%) but the whole-window max DD is slightly HIGHER (119.5k / 119.4k / 116.9k vs 113.0k, +3..+6%) and the worst week worse (-62.1k / -61.4k / -59.8k vs -57.3k); per held-out window the DD is lower (10/10 windows, -18% / -23% / -25%) because the stack's max DD sits across the period boundary (the full-window DD is a path property): the in-sample window and the held-out windows disagree on the 4-book base, so say it plainly: the cells add about +25% income and do NOT lower the 4-book stack's full-window drawdown. (4) CONCURRENCY (FIB alone has at most 6 lots open): FIB + (2,2,2,2,2) peaks at 15 simultaneous lots (never >= 16); (3,0,4,0,1) and (3,1,4,0,0): 14 (never >= 16); (3,3,3,3,3): 20 (>= 16 lots on 21 days); (4,4,4,2,3): 21 (40 days); (4,4,4,4,4): 24 (73 days); the top-5 queue (~16 contracts) fits only the three small vectors; (3,3,3,3,3) and above exceed it on 21-73 days. Peak-open times: 2025-09-24 09:43 ET (2,2,2,2,2 / 3,3,3,3,3 / 4,4,4,4,4), 2025-05-02 10:10 ET, 2024-11-20 09:50 ET, 2023-09-19 09:56 ET. RECOMMEND (NY AM): cells keyless at (3,1,4,0,0) or (3,0,4,0,1) [14 lots peak, fits the 16-lot queue; FIB-alone +56% income, held-out DD -8..-9% (7/10)] or (2,2,2,2,2) for the steadiest held-out DD (9/10, -13%, 15 lots peak); do NOT use the 3-per-cell or 4-per-cell vectors (queue). NMA04 fade packs: waiting for EX-LON2's results.
