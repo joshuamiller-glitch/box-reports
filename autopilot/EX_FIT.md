@@ -608,3 +608,56 @@ done sets 71 of 71
 | full (keys+layers) 0_4 | +344k | 69.5k | -24.6k | -24.5k | +128k / 26.5k | 25.5k | 1013 |
 
 Layer effect on the LIVE LADDER ALONE (L00 = V47 + SZW3 + DLC N=3 + STK -6R across MF1..MF3, no new books, exact, in-sample): +283k -> +156k (-45% income), max DD 119.3k -> 83.4k (-30%), worst week -33.5k -> -21.1k, worst day -26.6k -> -20.6k, L3M DD 33.8k -> 18.5k. With the new books inside the stack (exact, 3 + 3 lots, keys + layers): +496k / DD 69.1k / worst wk -24.6k / worst day -30.1k / L6M DD 24.2k: income +75% over live as built at DD -42% and worst week -27%; 2 + 2: +326k / 67.9k / -21.3k; 4 + 4: +471k / 74.1k / -42.5k (a single bad week); 6 + 6: +648k / 98.2k / -27.4k. Bare new books (no layers) added to the unlayered live: 2 + 2 +623k / 78.5k / -29.2k; 3 + 3 +784k / 95.6k / -31.5k; 4 + 4 +918k / 116.0k / -33.9k; 6 + 6 +1,196k / 158.1k / -38.7k (these are the section-15 sums, now confirmed by the inside-the-run bare rows: within 0.3% of the section-15 sums: the bare rows ARE the shared-stack run without layers). DD at EQUAL INCOME (best DD among grid combos with net >= k x live as built): bare: 1x +455k / 75.3k (0 + 2 lots), 2x +587k / 76.2k (4 + 0), 2.5x +728k / 80.0k (6 + 0); with keys + layers: 1x +319k / 55.9k (4 + 0), 1.5x +496k / 69.1k (3 + 3), 2x +566k / 82.1k (6 + 4), 2.5x +726k / 114.6k (6 + 8). HELD-OUT exact (choose the (a, b) combo on 3 of 5 periods, DD and worst week within 5% of live as built; read on the other 2; 10 splits; mean per window vs live): bare new books: income +\$276k, DD -2.3%, worst week 3.5k worse, DD <= live in 7/10, worst week >= live in 3/10; keys + layers: it picks the largest grid point 8 + 8 in all 10 splits (the layers keep training DD under the live DD even at 8 + 8): income +\$235k, DD -32.4%, worst week +1.4k better, DD <= live 9/10, worst week >= live 7/10. So the DD cut seen in-sample (-30% from the layers alone, -42% with 3 + 3 new books) holds out of sample (-32%), at a price of about 45% of the live income from the layers; the held-out income gain comes from the new books. Give-back of the new books (section 16.1 column, \$k per grid row, total over the 37 months: e.g. 3 + 3 keys + layers \$1,724k). Section 15 sums are SUPERSEDED for bare-vs-bare (identical) and for the layer effect (the sum overstated the layer cost on the new books and missed the layer effect on the live ladder).
+
+### 16.2 Third and fourth books (LNB09, LNC10) on top of LNB06 x3 + LNC08 x3, inside the live London run (exact, in-sample; stored larger-UTC-piece range rule = the NT8 rule; keys LNC08 G=67/60, LNC10 G=67/60 no-target, LNB06 / LNB09 none; layers SZW3 + DLC N=3 + STK -6R across the whole ladder)
+
+done 30 of 30
+
+bare: base = live + LNB06 x3 + LNC08 x3 (no keys no layers): net +784k DD 95.6k ww -31.5k worst day -34.2k L6M +300k / DD 38.9k
+| + LNB09 x c + LNC10 x d | ALL net | max DD | worst week | worst day | L6M net / DD | give-back of the 4 new books | vs 3+3 base: income / DD / ww |
+|---|---|---|---|---|---|---|---|
+| 3 / 0 | +1038k | 82.7k | -30.5k | -44.1k | +355k / 44.4k | \$3755k | +32% / -13% / +1.0k |
+| 4 / 0 | +1118k | 85.3k | -32.4k | -48.4k | +373k / 51.8k | \$4193k | +43% / -11% / -0.9k |
+| 2 / 0 | +957k | 85.8k | -28.8k | -39.7k | +337k / 36.9k | \$3317k | +22% / -10% / +2.7k |
+| 4 / 2 | +1253k | 90.0k | -35.2k | -52.8k | +405k / 48.4k | \$5124k | +60% / -6% / -3.7k |
+| 3 / 2 | +1173k | 90.6k | -33.0k | -48.4k | +387k / 43.8k | \$4686k | +50% / -5% / -1.5k |
+| 2 / 2 | +1092k | 93.6k | -30.8k | -44.1k | +370k / 40.6k | \$4248k | +39% / -2% / +0.7k |
+| 4 / 3 | +1317k | 94.4k | -36.6k | -55.0k | +421k / 50.4k | \$5592k | +68% / -1% / -5.1k |
+| 3 / 3 | +1238k | 95.8k | -34.3k | -50.6k | +403k / 47.1k | \$5154k | +58% / +0% / -2.9k |
+| 2 / 3 | +1156k | 99.3k | -32.2k | -46.3k | +386k / 43.8k | \$4716k | +47% / +4% / -0.7k |
+| 4 / 4 | +1378k | 100.4k | -38.0k | -57.2k | +436k / 53.7k | \$6062k | +76% / +5% / -6.5k |
+HELD-OUT exact (bare): extra books c / d chosen on 3 periods (DD, ww within 5% of the 3+3 base), read on 2: ['4_0', '-', '4_2', '-', '4_0', '-', '-', '4_0', '-', '-'] | income +37k | DD +6.1% | ww -0.5k | DD<=base 6/10 ww>=base 9/10
+
+full: base = live + LNB06 x3 + LNC08 x3 (keys + layers): net +496k DD 69.1k ww -24.6k worst day -30.1k L6M +163k / DD 24.2k
+| + LNB09 x c + LNC10 x d | ALL net | max DD | worst week | worst day | L6M net / DD | give-back of the 4 new books | vs 3+3 base: income / DD / ww |
+|---|---|---|---|---|---|---|---|
+| 3 / 0 | +702k | 65.7k | -26.2k | -30.1k | +201k / 24.2k | \$2611k | +42% / -5% / -1.6k |
+| 2 / 0 | +611k | 66.2k | -24.5k | -30.1k | +181k / 21.7k | \$2198k | +23% / -4% / +0.1k |
+| 4 / 0 | +712k | 66.4k | -27.4k | -30.1k | +198k / 25.5k | \$2694k | +44% / -4% / -2.8k |
+| 3 / 2 | +757k | 70.3k | -25.2k | -31.3k | +211k / 24.3k | \$3190k | +53% / +2% / -0.5k |
+| 4 / 2 | +772k | 72.2k | -26.4k | -31.3k | +209k / 24.3k | \$3262k | +56% / +4% / -1.7k |
+| 2 / 2 | +661k | 72.5k | -23.5k | -20.2k | +188k / 27.8k | \$2722k | +33% / +5% / +1.2k |
+| 3 / 3 | +811k | 73.3k | -26.1k | -32.5k | +224k / 27.8k | \$3657k | +63% / +6% / -1.5k |
+| 4 / 3 | +825k | 75.1k | -26.1k | -32.5k | +221k / 27.8k | \$3729k | +66% / +9% / -1.5k |
+| 2 / 3 | +719k | 75.6k | -26.7k | -32.5k | +203k / 26.6k | \$3243k | +45% / +9% / -2.1k |
+| 0 / 2 | +558k | 77.1k | -25.9k | -31.3k | +173k / 27.6k | \$2291k | +13% / +11% / -1.3k |
+HELD-OUT exact (full): extra books c / d chosen on 3 periods (DD, ww within 5% of the 3+3 base), read on 2: ['2_0', '4_2', '4_3', '3_2', '4_2', '3_2', '4_2', '4_2', '4_2', '4_2'] | income +95k | DD +5.0% | ww +1.0k | DD<=base 5/10 ww>=base 4/10
+
+### 16.3 Resize at equal drawdown, lots per book, both ways (grid = LNB06 a / LNC08 b in {0,2,3,4,6,8} and 3 / 3 + LNB09 c / LNC10 d in {0,2,3,4}; live as built = +283k / DD 119.3k / ww -33.5k / worst day -26.6k; live BARE = +921k / 224.3k / -107.3k)
+| DD cap | bare new books (no keys, no layers): best income, lots | keys + layers: best income, lots |
+|---|---|---|
+| <= 60k | none | LNB06 3 / LNC08 0: +327k / DD 57.5k / ww -23.8k / worst day -20.6k |
+| <= 70k | none | LNB06 3 / LNC08 3 / LNB09 4 / LNC10 0: +712k / DD 66.4k / ww -27.4k / worst day -30.1k |
+| <= 80k | LNB06 6 / LNC08 0: +728k / DD 80.0k / ww -32.5k / worst day -30.0k | LNB06 3 / LNC08 3 / LNB09 4 / LNC10 3: +825k / DD 75.1k / ww -26.1k / worst day -32.5k |
+| <= 100k | LNB06 3 / LNC08 3 / LNB09 4 / LNC10 3: +1317k / DD 94.4k / ww -36.6k / worst day -55.0k | LNB06 3 / LNC08 3 / LNB09 4 / LNC10 4: +826k / DD 80.1k / ww -26.1k / worst day -32.5k |
+| <= 119k | LNB06 3 / LNC08 3 / LNB09 4 / LNC10 4: +1378k / DD 100.4k / ww -38.0k / worst day -57.2k | LNB06 3 / LNC08 3 / LNB09 4 / LNC10 4: +826k / DD 80.1k / ww -26.1k / worst day -32.5k |
+
+### 16.4 Robustness: stored rule (main) vs full-date range rule (_fr), exact 1 lot, MF1, 37-42 months
+| cell | stored rule: ALL / DD / P0..P4 (k) | full-date rule: ALL / DD / P0..P4 (k) |
+|---|---|---|
+| LNB06 | +76k / 14.8k / +11 +29 +11 +16 +15 | +46k / 15.7k / +1 +18 +3 +13 +15 |
+| LNC08 | +108k / 17.2k / +23 +15 +21 +41 +11 | +99k / 17.3k / +35 +20 +9 +33 +4 |
+| LNB09 | +85k / 13.3k / +12 +35 +10 +6 +13 | +55k / 11.7k / +8 +17 -1 +11 +9 (P2 negative = fails) |
+| LNC10 | +65k / 15.2k / +9 +25 +11 +13 +5 | +49k / 15.0k / +11 +23 +6 +8 +0 |
+
+Reading and RECOMMENDATION (London, exact, stored rule): (1) the third / fourth books add income in-sample (LNB09 + LNC10 at 3 + 3 on top: +58% bare / +63% keyed + layered) at about +0% to +6% DD, but HELD-OUT (choose c, d on 3 periods, read on 2) the added books are worth only +\$37k (bare, DD +6.1%) and +\$95k (keys + layers, DD +5.0%) per window with DD at or below the 3 + 3 base in 5-6 of 10 splits: marginal, so LNB09 and LNC10 are OPTIONAL (LNB09 also fails P2 under the full-date rule, LNB06 is thin under it: +46k). (2) Bare vs keyed + layered at equal DD: up to DD 80k the keyed + layered book set earns more (<= 70k: +712k at 66.4k with 3 / 3 / 4 / 0 against none for bare; <= 80k: +825k at 75.1k with 3 / 3 / 4 / 3 against +728k at 80.0k bare with LNB06 6 lots only) with better worst weeks (-26.1k vs -32.5k) and worst days; above 80k the bare new books earn more (+1,317k at 94.4k) but with worst day -55k and worst week -36.6k, and no layers on the live ladder (live bare DD 224k). RECOMMEND: keyed + layered, LNB06 3 + LNC08 3 (+496k / DD 69.1k / ww -24.6k) as the London v1, LNB09 4 and LNC10 3 only if more income is wanted (+825k / 75.1k / -26.1k); give-back of the keyed set is $2.2-3.7M total over 37 months against $3.3-6.1M bare. Held-out for the two-book core: DD -32% vs live as built, income +\$235k per window, worst week +1.4k, DD <= live in 9 of 10 splits.
