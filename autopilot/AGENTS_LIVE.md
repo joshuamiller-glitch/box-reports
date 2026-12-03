@@ -36,3 +36,4 @@ W-SRVD (server D new Dallas 72.46.85.15 setup; started 18:58Z; id a855ef1f755bfd
 # update 15:06Z 2026-12-03: W-NYENG, W-SHORT, W-P2A finished/cron-owned (G ANSWER in MORNING.md).
 # update 17:20Z 2026-12-03: W-P2A finished/cron-owned (G ANSWER in MORNING.md).
 # update 20:42Z 2026-12-03: W-NYENG, W-SHORT, W-P2A finished/cron-owned (G ANSWER in MORNING.md).
+# update 23:39Z 2026-12-03: EX-LON LNJ18 pack corrections posted

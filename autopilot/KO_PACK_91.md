@@ -7,6 +7,8 @@
 ## Definitions
 Cell: row `time_m_7`, base `LAD_levels_fib5_reject_20990_both_INV`, filter set `B_hma_turn&B_ma_kama+vwap+ema200`, bracket `e_t60_s60_T0_cd5` = target 60 pt, stop 60 pt (rr 1.0), no time exit, market entry at t_close + 1 s, cooldown 5 bars. Code-level definitions: KO_PACK_85.
 
+**CORRECTION (EX-LON, 2352Z): the 'zone MF2 dist 50 Half' layer named below is INERT in the London set (zone is keyed by tag and MF2 is not a London tag): do not code it for London books.**
+
 ## BUILD KEYS (joint London set TL3_EXF_R21_LO_joint_SN, EX-FIT; exact engine, size-neutral, v84 base; MORNING.md 'BUILD KEYS of the joint London set')
 Stream MF15 LNG01 x2 lots, rr 1.0 (= target / stop of the bracket), session LO (London), manager ls_mgr, **NO profit-side key on this stream: no 'G keep=..% arm=..%' give-back, no lock, no take** (the exit is the bracket itself: target 60 pt / stop 60 pt, no time exit; for comparison the G keys in the same set are LNC08 'G keep=67% arm=60%' and LNB09 'G keep=85% arm=90%'; this stream carries none). Range forecast: uw_range_forecast (as for all ten London tags).
 Layers applied on the ten-tag London stack (MF5 LNC08 x2, MF7 LNB09 x2, MF9 LNB07 x3, MF11 LNA03 x4, MF13 LNB04 x2, MF14 LNH07 x1, MF6 LNC10 x1, MF15 LNG01 x2, MF20 LNF09 x3, MF21 LND07 x1): stack cap loss 14,400 over all ten tags (6R median rule), sizer thr 0.4 lo 0.5 on all, DLC consec N=3 on all ten tags, zone MF2 dist 50 Half, size-neutral fills on. (R22 joint, same layers: LNH02 x3 + LNF10 x1 + LND07 x1 + LNE09 x4; LND07 x1 is in both.)
