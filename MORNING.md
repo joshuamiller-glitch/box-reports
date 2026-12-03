@@ -70691,3 +70691,7 @@ LEAD TO JOSH 23:33Z FIRST SIZE-NEUTRAL v84 RESULTS (EX-FIT; engine, exact, size-
 - 18:25Z SUPERVISOR restarted 5 dead loop(s): box1: python3 s2_dispatch.py; box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 206.223.224.21 B; box1: START_DISPATCH 67.213.127.157 C; box1: START_DISPATCH 72.46.85.15 D
 - 18:26Z WATCHDOG fired: B/E/F/G
 - 18:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 208 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
+- 18:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 18:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-03T15  box1  11581  Dallas  1726  A  2043  B  2308  tot  17658 ;  12-03T16  box1  6333  Dallas  893  A  1131  B  1252  tot  9609 ;  12-03T17  box1  2002  Dallas  350  A  492  B  441  tot  3285 ; 
+- 18:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 18:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 18:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
