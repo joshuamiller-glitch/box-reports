@@ -95,3 +95,49 @@ V3B09 (vsess_120) is BOUNDARY-FRAGILE: +-1 contract halves its net (+65.5k -> +3
 
 ### 5f. READ
 AJ3 / AJ4 pass: perturbation, own brackets (plateaus), luck 'cell x k', plain held-out and WF(a). They FAIL / are unproven on: nested held-out (3 of 10) and, for V3B09, boundary sensitivity. Recommended form: V3C18 x2 + V3B16 x2 (+ RDO2 x2), without V3B09 (exact sets for that form are not built yet).
+
+## 6. FORM WITHOUT V3B09 (exact, v87) and SINGLE-CELL NESTED TEST (3 Dec)
+### 6a. Exact sets: AJ2 = Asia v84 + V3C18 x2 + V3B16 x2; AJ2R = AJ2 + RDO2 x2 (15-min delay; perturbation: lots +-1, V3C18 delay 45 / 75)
+| set | income k | max DD k | worst week k | score | L13 k | L13 DD k | L26 k | L26 DD k |
+|---|---|---|---|---|---|---|---|---|
+| base AS84 | 4587 | 33.9 | -24.3 | 135.5 | 494 | 29.1 | 1134 | 31.6 |
+| AJ3 | 4840 | 30.6 | -24.7 | 158.3 | 513 | 28.4 | 1169 | 28.4 |
+| AJ2 | 4756 | 31.7 | -25.1 | 149.9 | 507 | 28.8 | 1157 | 28.8 |
+| AJ2R | 4868 | 29.9 | -24.1 | 162.9 | 527 | 29.6 | 1197 | 29.6 |
+| AJ2Rp_R2m | 4839 | 29.6 | -24.5 | 163.6 | 522 | 29.0 | 1189 | 29.0 |
+| AJ2Rp_R2p | 4951 | 30.0 | -23.4 | 165.3 | 542 | 29.9 | 1229 | 29.9 |
+| AJ2p_B16m | 4731 | 31.7 | -24.8 | 149.0 | 502 | 30.6 | 1155 | 30.6 |
+| AJ2p_B16p | 4812 | 31.7 | -25.5 | 151.7 | 515 | 28.1 | 1163 | 28.1 |
+| AJ2p_C18d45 | 4752 | 31.7 | -25.1 | 149.7 | 508 | 28.5 | 1158 | 28.5 |
+| AJ2p_C18d75 | 4747 | 31.7 | -24.8 | 149.6 | 508 | 28.5 | 1159 | 28.5 |
+| AJ2p_C18m | 4732 | 31.4 | -25.5 | 150.6 | 505 | 28.2 | 1153 | 28.2 |
+| AJ2p_C18p | 4819 | 30.5 | -25.6 | 157.9 | 506 | 30.4 | 1168 | 30.4 |
+
+AJ2: +4,756k / DD 31.7k / ww -25.1k / score 149.9 (vs base 135.5; AJ3 with V3B09 158.3); held-out 10 / 10, WF(a) 75% (pick on all data: selection-biased, see 5a). AJ2R: +4,868k / DD 29.9k / ww -24.1k / score 162.9, held-out 10 / 10, WF(a) 72% (the best exact form without V3B09: DD -4.0k, worst week -0.2k better than base). Perturbation: AJ2 149.0-157.9, AJ2R 163.6-165.3: stable. LADDER of AJ2, all caps scaled: x2 DD 82.4k (base ladder 81.6k), x3 106.6k (106.3k), x5 178.1k (177.6k), income +3.6-3.7%: unlike AJ3 (which lowered the ladder DD 1.7-3.5%), AJ2 leaves the ladder DD unchanged and only adds income; the ladder of AJ2R is not built.
+Ladder table (AJ2):
+| row | income k | max DD k | worst week k | score | DD / (k x x1) |
+|---|---|---|---|---|---|
+| AS84 x2 (all caps scaled) | 9224 | 81.6 | -45.6 | 113.1 | 1.2 |
+| AS84 x3 (all caps scaled) | 13882 | 106.3 | -70.2 | 130.6 | 1.05 |
+| AS84 x5 (all caps scaled) | 22696 | 177.6 | -115.9 | 127.8 | 1.05 |
+| AJ2 x2 (all caps scaled) | 9562 | 82.4 | -47.3 | 116.1 | 1.3 |
+| AJ2 x3 (all caps scaled) | 14390 | 106.6 | -72.6 | 135.0 | 1.12 |
+| AJ2 x5 (all caps scaled) | 23508 | 178.1 | -119.9 | 132.0 | 1.12 |
+
+### 6b. SINGLE-CELL NESTED TEST (leave-blocks-out; 10 splits = 3 blocks train / 2 blocks test; lots 1..6 chosen on the training blocks only; read on the test blocks vs the base on the same blocks)
+| cell | series | test wins on score /10 | test wins on DD /10 | splits with no pick | lots picked per split |
+|---|---|---|---|---|---|
+| V3C18 | 1-lot exact, no delay | 7 | 5 | 0 | 6 6 6 6 3 3 3 3 3 1 |
+| V3B16 | 1-lot exact, no delay | 7 | 6 | 1 | 6 3 3 3 1 1 2 1 2 0 |
+| RDO2 | 1-lot exact, no delay | 9 | 8 | 0 | 2 2 2 2 2 2 3 2 2 1 |
+| V3B09 | 1-lot exact, no delay | 9 | 8 | 0 | 2 3 2 2 4 2 2 3 2 1 |
+| NPA04 | 1-lot exact, no delay | 7 | 6 | 1 | 6 6 6 6 4 4 3 4 3 0 |
+| NPC02 | 1-lot exact, no delay | 10 | 7 | 0 | 5 5 5 5 5 5 3 5 3 3 |
+| NPA02 | 1-lot exact, no delay | 5 | 5 | 1 | 6 4 4 4 2 2 2 2 2 0 |
+| V3C18d60 | 1-lot exact, with open delay | 7 | 5 | 0 | 5 6 6 5 3 3 3 3 3 1 |
+| V3C18d15 | 1-lot exact, with open delay | 7 | 5 | 0 | 6 6 6 6 3 3 3 3 3 1 |
+| V3B16d15 | 1-lot exact, with open delay | 7 | 6 | 1 | 6 3 3 3 1 1 2 1 2 0 |
+| RDO2d15 | 1-lot exact, with open delay | 9 | 9 | 0 | 2 2 2 2 2 2 3 2 2 2 |
+
+Context, all 170 managed no-dlt Asia candidates of the screen with the same test (undelayed series): wins on score >= 7 of 10 for 16 cells, >= 8 for 11, >= 9 for 7; wins on DD >= 7 for 4; the MEDIAN cell wins 0 of 10 (no pick or loses on the test blocks).
+READING: single Asia cells that generalise on this test: RDO2 (9 of 10 on score, 8-9 of 10 on DD, lots 2-3 stable in every split) and V3B09 (9 / 8, but boundary-fragile); V3C18 and V3B16 reach 7 of 10 on score (5-6 on DD) and need 3-6 lots in training (unstable lots). Only 7 of 170 candidates reach 9 of 10, so RDO2 and V3B09 are in the top 4%; but these names were picked on all data, so the test is optimistic; the benchmark above is the honest comparison. NY PM candidates (same test, exact 1-lot series TL3_HF_NPxx, base v87): NPC02 10 of 10 on score (7 on DD, lots 3-5), NPA04 7 / 6 (lots 3-6, one no-pick), NPA02 5 / 5 (one no-pick): NPC02 generalises, NPA04 marginally, NPA02 not.
