@@ -74,3 +74,16 @@ Result: NONE of the 20 raises the whole-book score with luck >= 27 of 30. Best a
 
 ## Exact joint rows queued (PRIMARY tier)
 Exact engine rows on v84 (one session set replaced, other three unchanged), queued class -4: TL3_EXG_SO_NFA_x2, _x3 (NY AM: TL3_EXS_SN1_NY + NFA events as new stream MF30, clone of the plain NY LS manager MF8, rr = target/stop; NY stack loss cap 28,800 x (22 + w)/22; dl_joint stack Y scaled the same), TL3_EXG_SO_NPC04_x3, _x5 and TL3_EXG_SO_NPB03_x3, _x6 (NY PM: TL3_EXS_SN1_NP + new stream MF30 with the NY LS template and sess NP, profit stack cap 11,200 and dl_joint stack Y scaled by (10 + w)/10). 222 rows (37 months each). Caveats: the NP set is a dynamic-exit (IR) session whose lots total is taken as 10 for the cap scale; the new stream uses a plain bracket manager, not the NP IR manager. To read when done: whole-book = AS84 + LO + NY' + NP' sessions, then held-out / nested / WF on the exact daily series.
+
+## Exact joint rows on v84 (PRIMARY tier), read 3 Dec 13:20Z
+Exact engine, whole book = AS84 + LO + NY + NP with one session set replaced (size-neutral, 37 months, in-sample). Luck = decided rule on the exact whole-book delta series (27 of 30). Held-out = 10 splits, score above / DD at or below base on the 2 test periods. CSV session_proc/EX_STEADY_OFFSET_exact.csv.
+| Row | Score | Income | DD | Worst week | Luck | Held-out score / DD |
+|---|---|---|---|---|---|---|
+| v84 base | 102.8 | +3,925k | 38.2k | -24.1k | - | - |
+| NFA x2 (NY AM) | 105.0 | +4,054k | 38.6k | -27.7k | 26 | 5 / 4 |
+| NFA x3 | 96.1 | +4,155k | 43.2k | -29.4k | 27 | 4 / 4 |
+| NPC04 x3 (NY PM) | 95.4 | +4,025k | 42.2k | -22.1k | 20 | 3 / 0 |
+| NPC04 x5 | 90.6 | +4,067k | 44.9k | -22.8k | 22 | 3 / 0 |
+| NPB03 x3 | 107.0 | +4,023k | 37.6k | -27.7k | 23 | 10 / 5 |
+| NPB03 x6 | 108.0 | +4,068k | 37.7k | -29.4k | 24 | 9 / 4 |
+Reading: the exact rows do not confirm the linear adds (NFA x2 110.3 linear vs 105.0 exact; NPC04 x3 worse than base). No row passes luck (27) with held-out >= 8 / 10 on both score and DD and a DD below 36k. NPB03 x3/x6 hold score held-out (10 / 9 of 10) but DD held-out 5 / 4 and luck 23-24; NFA x2 is the only row with a score gain and luck near the bar (26), held-out 5 / 4. Worst week is deeper for NFA and NPB03 (-27.7k to -29.4k vs -24.1k). Caveat: NP rows use a plain bracket manager for the new stream and an estimated lot total (10) for the cap scale. Nested held-out and WF on these exact series not run. Verdict: no steady-offset book found in the primary tier that passes the full gate; NFA x2 and NPB03 x3 are the nearest.
