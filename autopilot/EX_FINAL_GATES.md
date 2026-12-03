@@ -54,3 +54,22 @@ Asia part alone improves (income 1,106k vs 1,057k, Asia max DD 36.0k vs 42.0k) b
 
 ## 4. Caveats
 Tape numbers are 1-lot, in-sample; the date-shift copies keep the session window but change which days carry signals, so a copy can have fewer trades (it is a luck control, not an out-of-sample test); beats-on-net is the stated rule, the net-per-DD column is the stricter read. Files: autopilot/session_proc/EX_FINAL_GATES_luck.csv, EX_FINAL_GATES_bracket_grid.csv; code code/gate/luck_agg.py; raw outputs on server C under _gate/luck (out_<S>_ds<DS>, outg_<S>).
+
+## 5. BOTH14_cusum_28 managed-exit search (order 0458Z item 3; exact, size-neutral Asia v84 with the 15-min delay, x3 lots, swapped into the final row F = R21 LO + R22 NY + NP d1; 37 months, in-sample)
+Current BOTH14 (target 8 / stop 150, no key): row +4,899k / DD 37.6k / worst week -24.2k / score 130.4; the row WITHOUT BOTH14 scores 135.5 (EX-FIT). Searched: 10 tight-stop brackets from the 72-bracket tape grid (stop <= 60), then give-back (G), trail (TR), cut (CUT), stuck (STK) keys on the three best brackets and time exits 30 / 45 / 60 / 90 min on e_t40_s60: 37 exact sets. Top 12 by row score:
+| set (TL3_EXG_B14K_* / B14_*) | Asia part income k | Asia max DD k | row income k | row max DD k | row worst week k | row score | last 26 wk DD k | held-out of 10 | WF(a) % |
+|---|---|---|---|---|---|---|---|---|---|
+| B14K_et40s60_Tm90 | 1098 | 32.0 | 4940 | 36.2 | -23.0 | 136.5 | 34.7 | 9 | 41 |
+| B14K_et40s60_Tm45 | 1053 | 36.5 | 4895 | 35.9 | -23.9 | 136.2 | 35.6 | 9 | 25 |
+| B14K_ct8s60_TR50_1 | 1046 | 34.8 | 4888 | 36.1 | -24.2 | 135.2 | 36.1 | 8 | 38 |
+| B14K_ct8s60_CUT30_50 | 1046 | 34.8 | 4887 | 36.1 | -24.2 | 135.2 | 36.1 | 9 | 36 |
+| B14K_et40s60_T60_TR75_1 | 1061 | 31.0 | 4903 | 36.5 | -23.1 | 134.4 | 34.4 | 7 | 28 |
+| B14K_et40s60_T60_TR50_1 | 1054 | 30.4 | 4895 | 36.5 | -23.1 | 134.2 | 34.4 | 7 | 28 |
+| B14K_et40s60_T60_CUT30_50 | 1050 | 33.1 | 4892 | 36.5 | -23.1 | 134.1 | 35.6 | 7 | 28 |
+| et40s60_T60 | 1052 | 33.1 | 4894 | 36.5 | -23.1 | 134.1 | 35.6 | 7 | 28 |
+| et40s60_T60 | 1052 | 33.1 | 4894 | 36.5 | -23.1 | 134.1 | 35.6 | 7 | 28 |
+| ct8s60 | 1045 | 34.8 | 4887 | 36.5 | -24.2 | 133.8 | 36.1 | 7 | 35 |
+| B14K_ct8s60_TR75_1 | 1045 | 34.8 | 4887 | 36.5 | -24.2 | 133.8 | 36.1 | 7 | 36 |
+| ct8s60 | 1045 | 34.8 | 4887 | 36.5 | -24.2 | 133.8 | 36.1 | 7 | 35 |
+
+Reading: a 60-point stop (instead of 150) with a time exit or a trail keeps the row ahead of the 150-stop row: best e_t40_s60 with a 90-min time exit (stop 60, target 40, no key): row +4,940k / DD 36.2k / worst week -23.0k / score 136.5 (+4.7% vs 130.4; Asia part DD 32.0k vs 42.0k, income 1,098k vs 1,058k), held-out 9 of 10, WF(a) 41% (below the 58% rule); e_t40_s60 with a 45-min exit 136.2 (9/10); c_t8_s60 with the 30-min cut key (cutat 30 / 0.5) 135.2 (9/10, WF 36%), with trail 0.5/1.0 135.2 (8/10, 38%). Give-back keys (G75_30, G90_30, G67_50) all LOWER the score (126.7-130.7): they cut the winners of a target-40 book. Versus the row without BOTH14 (135.5) the best managed BOTH14 adds +1 score point (+~0.5k DD saved, +income): marginal. Date-shift luck (tape, 30 shifts +-3..31 days; the tape evaluator has T0 / T60 only, so the 90-min exit itself is exact-only): e_t40_s60_T0 beats 30 of 30 on net (28 of 30 on net/DD), e_t40_s60_T60 29 of 30, c_t8_s60 30 of 30 (c_t8_s150 30 of 30); real worst period -4.9k / -3.3k / -2.4k vs -11.2k for the 150-stop. Caveat: about 40 variants were scored in-sample on the same 37 months; held-out 9/10 is plain (3-of-5 splits), WF(a) is 41% at best, so the managed BOTH14 is a lead for the score, a firm gain only in DD per stop (stop 60 vs 150) and Asia part DD.

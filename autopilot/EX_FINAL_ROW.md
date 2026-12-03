@@ -60,3 +60,16 @@ READ: LND07 x1 adds income (+71k with, +72k without BOTH14 at the R28 weights) b
 | 3 | +13,300k / 130.0k / -74.6k / 102.3 / 3.84 | +13,447k / 135.8k / -72.7k / 99.0 / 4.04 |
 | 5 | +21,858k / 226.3k / -125.4k / 96.6 / 6.68 | +22,102k / 236.0k / -122.3k / 93.7 / 7.03 |
 DD is proportional to lots at x2 (2.07 / 1.93) and super-linear from x3 (3.8-4.0 for 3x) and x5 (6.7-7.0 for 5x); worst week stays roughly proportional (x5: 5.2x / 5.1x). The x3 and x5 DD is the last-26-week DD (the recent period sets the max), so the recent months scale worse than the full history. (d) managed-exit BOTH14 re-score: waiting for EX-GATE's sets.
+
+---
+## Update 4 Dec 3 05:40Z: ladder re-issued with the NY per-stream cap scaled (EX-GATE finding), stream caps in lots-scaled form
+Cause (EX-GATE): the NY AM per-stream cap [72,000, 21,600] was not scaled with lots in my R30 sets; with the caps x k (TL3_EXF_R30x_NY2 / NY3 / NY5_SN) the ladder is near-linear. This supersedes the 'super-linear from x3' reading in Update 3 (and the earlier note that EX-STOP found the stream cap harmless at x4/x5: it is not harmless at the final row's 29 NY lots x k).
+KEYS TO CARRY (lots-scaled): NY AM stream cap = [72,000 x L / 29, 21,600 x L / 29] where L = total NY AM lots of the row (29 for the final row: FIB 4 + NMC01 4 + NMA04 1 + NMA06 5 + NMD03 8 + NME03 2 + NMC10 2 + NYC27 3), i.e. [2,483 x L, 745 x L] per lot; stack cap 28,800 x L / 22 (37,964 at L = 29); day caps NY-FIB + NMC01 (count, not scaled). At x1 (L = 29) these are the as-built 72,000 / 21,600 / 37,964, so every x1 number in this file is UNCHANGED (score-first 138.1, without BOTH14 135.5, income-first 133.4).
+LADDER (exact, size-neutral; NY AM = R30x_NY k; London d1 x k = R5_LO20_SN / R11_LO3_SN / R11_LO5_SN; Asia SN k + BOTH14 delta x k linear, label; NY PM SN k; DD ratio to x1):
+| k | WITHOUT BOTH14: income / DD / ww / score / ratio | BOTH14 c_t8_s150 | MANAGED BOTH14 (TL3_EXG_B14K_et40s60_Tm90) |
+|---|---|---|---|
+| 1 | +4,587k / 33.9k / -24.3k / 135.5 / 1.00 | +4,635k / 33.6k / -24.0k / 138.1 / 1.00 | +4,676k / 33.4k / -22.7k / 140.2 / 1.00 |
+| 2 | +8,806k / 70.1k / -50.8k / 125.7 / 2.07 | +8,903k / 64.8k / -49.5k / 137.4 / 1.93 | +8,984k / 69.3k / -48.5k / 129.7 / 2.08 |
+| 3 | +13,228k / 104.6k / -74.6k / 126.4 / 3.09 | +13,374k / 103.5k / -72.7k / 129.2 / 3.08 | +13,496k / 103.1k / -71.1k / 130.9 / 3.09 |
+| 5 | +21,672k / 175.4k / -125.4k / 123.6 / 5.18 | +21,916k / 172.5k / -122.3k / 127.0 / 5.14 | +22,118k / 172.9k / -119.6k / 127.9 / 5.18 |
+DD is now about proportional to lots (3.09x at x3, 5.18x at x5; x2 2.07x), worst week about proportional (x5: 5.2x), and the score decays 7-9 % from x1 to x5 (135.5 -> 123.6 without BOTH14). The x2 DD (70.1k without BOTH14) is the x2 London R5_LO20_SN set, whose own caps were not re-derived. At x1 the managed BOTH14 row is +4,676k / DD 33.4k / ww -22.7k / wd -26.6k / L26 +1,174k (DD 31.2k) / L13 +522k (DD 31.2k) / score 140.2 (vs 138.1 for c_t8_s150): held-out and walk-forward on this exact managed row are EX-GATE's; I did not run them.
