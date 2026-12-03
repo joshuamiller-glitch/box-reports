@@ -7,7 +7,7 @@
 - Session: NY AM 09:30-12:00 ET (sess_id % 10 == 3, part 0), flat at 12:00 ET.
 - Signal bar: CLOSED time bar of row tm30 (30-second bars); signal read at bar close, MARKET entry stamped t_close + 1 s (first print at/after it).
 - Trigger / base: LAD_levels_prior_day_break_25839_both, WITH (trade side = module side). Filters (all must PASS): vwap side, ema200 side, vr100 <= 1.5 (ATR14 / ATR100 ratio), B_macd state in the trade direction.
-- Bracket (fixed points from the entry fill): target 60 pt, stop 120 pt, time exit 60 minutes, cooldown cd5 (cell e_t60_s120_T60_cd5; cooldown semantics: see the cooldown line in the code-level section). Exit keys: none in the set ("G keep=..% arm=..%" not applied; manager ls_mgr rr 0.5 = target / stop, plain bracket).
+- Bracket (fixed points from the entry fill): target 60 pt, stop 120 pt, time exit 60 minutes, cooldown cd5 (cell e_t60_s120_T60_cd5; cooldown semantics: see the cooldown line in the code-level section). Exit keys: G keep = none, arm = none ("no profit key"; manager ls_mgr rr 0.5 = target / stop, plain bracket).
 - Lots: 1 (lots-scaled: x k at the ladder; per-book day caps [72,000, 21,600] x k as on all NY AM streams).
 - Layers applied in the set: NY AM stack loss cap 28,800 (sum of the 6 NY AM books, x k), ER sizer thr 0.3 lo 0.5 (half-up, min 1 lot), c_gov dcap 1 (one full stop per day blocks new entries), NY-FIB / NMC01 day caps unchanged; size-neutral fills (1-lot touch price) in the engine; no DLC group on NY AM.
 - No-entry windows: none.

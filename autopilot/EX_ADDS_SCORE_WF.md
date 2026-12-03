@@ -236,3 +236,51 @@ Income at DD 38.2k = income x 38.2k / row max DD (DD is linear in lots when size
 | 2026-05-10 | +48.0 | +64.1 | +16.1 |
 
 Last 26 weeks: v84 +860k, J* +1033k; J* better in 18 of 26 weeks; worst of last 26: v84 -12.2k, J* -4.9k; last 13: v84 +391k, J* +480k.
+## FOLLOW-UP 2: FINAL ROW F = Asia v84 + BOTH14 (15 min) + London R21 + NY AM R22 joint (NME03 x2 + NMC10 x2 + NYC27 x3) + NY PM d1, size-neutral exact
+
+F: income +4899k / max DD 37.6k / worst week -24.2k / score 130.4 vs v84 base +3925k / 38.2k / -24.1k / 102.8.
+
+### Perturbation gate on F (one change at a time; the perturbed session set is swapped into F; the J* London / Asia perturbation sets are valid here because those sessions are identical; keys: BOTH14 target one step, the other new books carry no G keep / arm keys; each pass = score > base and DD <= base DD)
+
+| change | income | max DD | worst week | score | score vs F | passes |
+|---|---|---|---|---|---|---|
+| Asia BOTH14 delay 10 min | +4906k | 37.6k | -24.2k | 130.6 | +0.2 | YES |
+| Asia BOTH14 delay 20 min | +4896k | 37.6k | -24.2k | 130.3 | -0.1 | YES |
+| Asia BOTH14 target 6 pt (key one step down) | running | | | | | |
+| Asia BOTH14 target 10 pt (one step up) | running | | | | | |
+| Asia BOTH14 lots 2 | +4883k | 37.4k | -24.4k | 130.6 | +0.2 | YES |
+| Asia BOTH14 lots 4 | +4909k | 37.4k | -24.2k | 131.2 | +0.8 | YES |
+| London LNC10 lots 2 | +4897k | 38.1k | -23.6k | 128.6 | -1.8 | YES |
+| London LNG01 lots 1 | +4898k | 36.9k | -24.4k | 132.6 | +2.2 | YES |
+| London LNG01 lots 3 | +4918k | 38.0k | -27.1k | 129.5 | -0.9 | YES |
+| London LNF09 lots 2 | +4858k | 37.0k | -24.6k | 131.4 | +1.0 | YES |
+| London LNF09 lots 4 | +4916k | 37.6k | -24.2k | 130.9 | +0.5 | YES |
+| London LND07 lots 2 | +4922k | 36.8k | -23.9k | 133.6 | +3.2 | YES |
+| NY AM NME03 lots 1 | running | | | | | |
+| NY AM NME03 lots 3 | running | | | | | |
+| NY AM NMC10 lots 1 | running | | | | | |
+| NY AM NMC10 lots 3 | running | | | | | |
+| NY AM NYC27 lots 2 | running | | | | | |
+| NY AM NYC27 lots 4 | running | | | | | |
+
+Perturbation: 10 of 10 completed rows pass.
+
+### Ladder of F (sessions rebuilt at lots x k, caps x k; NY PM EX-STOP TL3_EXS_SN{k}_NP)
+
+| k | income | max DD | worst week | score | income at DD 38.2k | v84 base ladder income at DD 38.2k |
+|---|---|---|---|---|---|---|
+| 1 | +4899k | 37.6k | -24.2k | 130.4 | +4982k | +3925k |
+| 2 | running | | | | | |
+| 3 | running | | | | | |
+| 5 | running | | | | | |
+
+### Episode check: the gain is not only the Mar 2025 / Apr 2024 episodes
+
+Largest drawdown episodes of the v84 base (peak day -> trough day, depth): 2025-03-18 -> 2025-03-26 38.2k; 2024-03-17 -> 2024-04-01 36.6k; 2026-03-10 -> 2026-03-25 35.6k. Same for F: 2026-06-30 -> 2026-07-06 37.6k; 2024-06-05 -> 2024-06-27 36.6k; 2023-10-02 -> 2023-10-10 35.1k.
+
+| windows removed (P&L set to 0 on those days in the row AND the base) | base score | F score | F / base | base DD | F DD |
+|---|---|---|---|---|---|
+| none | 102.8 | 130.4 | +26.9% | 38.2k | 37.6k |
+| Mar 2025 (2025-03-10..2025-03-31) | 104.0 | 126.6 | +21.8% | 36.6k | 37.6k |
+| Apr 2024 (2024-04-01..2024-04-30) | 100.4 | 128.4 | +27.9% | 38.2k | 37.6k |
+| both Mar 2025 and Apr 2024 | 104.3 | 124.5 | +19.4% | 35.6k | 37.6k |

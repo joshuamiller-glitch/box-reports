@@ -7,7 +7,7 @@
 - Session: Asia 18:00-02:00 ET (sess_id % 10 == 0, part 0), flat at 02:00 ET.
 - Signal bar: CLOSED bar of row cusum_28 (bar construction and scale table: code-level section), MARKET entry stamped t_close + 1 s.
 - Trigger / base: LAD_momentum_mvote_v3of5_native_65625_both, WITH. Filters (all must PASS): vwap side, ema500 side, bar delta (dlt) sign in the trade direction, B_psar state in the trade direction.
-- Bracket (fixed points from the entry fill): target 8 pt, stop 150 pt, no time exit, cooldown cd1 (cell c_t8_s150_cd1; semantics: see the cooldown line in the code-level section); ls_mgr rr 0.0533 (= 8 / 150), no G keep / arm key.
+- Bracket (fixed points from the entry fill): target 8 pt, stop 150 pt, no time exit, cooldown cd1 (cell c_t8_s150_cd1; semantics: see the cooldown line in the code-level section); ls_mgr rr 0.0533 (= 8 / 150); Exit keys: G keep = none, arm = none ("no profit key").
 - ENTRY DELAY: signals whose entry falls in [18:00:00, 18:15:00) ET are DROPPED (v84 Asia rule, 15 min), not held and not re-fired.
 - Lots: 3 (lots-scaled x k; Asia per-stream day caps off).
 - Layers applied in the set: Asia stack loss cap 28,800 (6R, x k), sizer thr 0.4 lo 0.5, DLC consec N = 3 on all 5 Asia tags, stack-cap tag list includes MF5, size-neutral fills.
