@@ -91,3 +91,135 @@ Picks: JOINT London R21 + V3C18 (15) x27, R13_b + NMB02 x9, LNB02 x2 x9, JOINT L
 - Joint exact sums (independent sessions): R21 + NMB02 + BOTH14 (15): +4,339k / DD 33.8k / ww -19.1k / L26 +1,033k / L13 +480k / score 128.2 (+24.7% on 102.8), held-out score 10/10, DD<=base 8/10, (a) 92/85/73%. R21 + V3C18 (15): +4,365k / 34.4k / 126.8, ww -18.7k, 9/10 and 8/10. NMB02 + V3C18 does not stack (DD 35.8k, held-out DD 6/10).
 - Rolling pick over every row: 85% of 67 periods at equal DD budget (L13 11/13, L26 21/26); strict realised-DD version 18%.
 - Caveat: all rows in-sample on the same 37 months; held-out reads are not independent of the row choice; each add set has other layers (zone/day caps) as its builder gave them. Walk-forward 58% bar on (a) is passed by every row listed above except MX22, NMB02 alone, R13_b+NMB02 and Asia Friday half.
+
+<!-- JOINT_FOLLOWUP -->
+## FOLLOW-UP 1: joint J* = London R21 (LNC10 1 + LNG01 2 + LNF09 3 + LND07 1 on d1 London) + NY AM NMB02 + Asia BOTH14 (15 min), size-neutral v84
+
+J*: income +4339k / max DD 33.8k / score 128.2 vs base +3925k / 38.2k / 102.8 (exact sums of independent sessions: TL3_EXF_V84_BOTH14_15_SN + TL3_EXF_R21_LO_joint_SN + TL3_EXF_R16_NY_NMB02_SN + EXS_SN1_NP).
+
+### (1) Full build keys, lots-scaled (every dollar threshold = value at x1 lots x k, per-lot items stay per lot)
+
+**ASIA (v84 Asia + BOTH14 15 min)** = set `TL3_EXF_V84_BOTH14_15_SN` (size-neutral hook dx_sizeneutral on)
+
+| tag | events file | lots (x1) | signals | stop pts median | R = stop x $20 x lots | manager (rr / keys) |
+|---|---|---|---|---|---|---|
+| MF1 | V84_V84_BOTH14_15_MF1.parquet | 4 | 1256 | 60.0 | 4800 | {"rr": 0.6666666666666666, "cutat": [30, 0.5]} |
+| MF2 | V84_V84_BOTH14_15_MF2.parquet | 3 | 1537 | 30.0 | 1800 | {"rr": 4.0, "gb": [0.5, 0.85], "cutat": [15, 0.5]} |
+| MF3 | V84_V84_BOTH14_15_MF3.parquet | 4 | 503 | 60.0 | 4800 | {"rr": 2.0, "tr": [0.5, 1.0], "cutat": [15, 0.5]} |
+| MF4 | V84_V84_BOTH14_15_MF4.parquet | 8 | 824 | 30.0 | 4800 | {"rr": 0.6666666666666666} |
+| MF5 | V84_V84_BOTH14_15_MF5.parquet | 3 | 1371 | 150.0 | 9000 | {"rr": 0.05333333333333334} |
+
+stack loss cap 28800 (= tested, scales x k; 6 x median R = 28800); total lots 22 (cap per lot 1309); sizer thr 0.4 / lo 0.5; DLC {"N": 3, "pause": 0}; zone null; per-stream day caps [3000000000000.0, 3000000000000.0].
+
+**LONDON (R21)** = set `TL3_EXF_R21_LO_joint_SN` (size-neutral hook dx_sizeneutral on)
+
+| tag | events file | lots (x1) | signals | stop pts median | R = stop x $20 x lots | manager (rr / keys) |
+|---|---|---|---|---|---|---|
+| MF5 | HF_LNC08_x2.parquet | 2 | 562 | 120.0 | 4800 | {"rr": 1.0, "gb": [0.6, 0.67]} |
+| MF7 | HF_LNB09_x2.parquet | 2 | 1018 | 60.0 | 2400 | {"rr": 0.6666666666666666, "gb": [0.9, 0.85]} |
+| MF9 | HF_LNB07_x3.parquet | 3 | 1317 | 30.0 | 1800 | {"rr": 2.0} |
+| MF11 | HF_LNA03_x4.parquet | 4 | 893 | 120.0 | 9600 | {"rr": 1.0} |
+| MF13 | HF_LNB04_x2.parquet | 2 | 696 | 120.0 | 4800 | {"rr": 0.5} |
+| MF14 | HF_LNH07.parquet | 1 | 1155 | 60.0 | 1200 | {"rr": 1.0} |
+| MF6 | HF_LNC10.parquet | 1 | 640 | 60.0 | 1200 | {"rr": 2.0} |
+| MF15 | HF_LNG01_x2.parquet | 2 | 912 | 60.0 | 2400 | {"rr": 1.0} |
+| MF20 | HF_LNF09_x3.parquet | 3 | 727 | 30.0 | 1800 | {"rr": 2.0} |
+| MF21 | HF_LND07.parquet | 1 | 6218 | 120.0 | 2400 | {"rr": 1.0} |
+
+stack loss cap 14400 (= tested, scales x k; 6 x median R = 14400); total lots 21 (cap per lot 686); sizer thr 0.4 / lo 0.5; DLC {"N": 3, "pause": 0}; zone {"MF2": {"dist": 50.0, "act": "Half"}}; per-stream day caps [3000000000000.0, 3000000000000.0].
+
+**NY AM (v85 base + NMB02)** = set `TL3_EXF_R16_NY_NMB02_SN` (size-neutral hook dx_sizeneutral on)
+
+| tag | events file | lots (x1) | signals | stop pts median | R = stop x $20 x lots | manager (rr / keys) |
+|---|---|---|---|---|---|---|
+| MF1 | FIB_lots4.parquet | 4 | 25009 | 120.0 | 9600 | {"rr": 1.0, "lvf": "/mnt/l2/l2vast/_dynexit/ls/LS_NY_MF1_lv.parquet", "gb": [0.3, 0.75], "ir": {"tstop": [120]}} |
+| MF6 | HF_NMC01_x4.parquet | 4 | 676 | 120.0 | 9600 | {"rr": 0.5, "gb": [0.8, 0.3]} |
+| MF7 | HF_NMA04.parquet | 1 | 1540 | 60.0 | 1200 | {"rr": 0.6666666666666666, "gb": [0.7, 0.85]} |
+| MF8 | HF_NMA06_x5.parquet | 5 | 649 | 60.0 | 6000 | {"rr": 0.6666666666666666} |
+| MF11 | HF_NMD03_x8.parquet | 8 | 524 | 15.0 | 2400 | {"rr": 2.6666666666666665} |
+| MF22 | HF_NMB02.parquet | 1 | 883 | 120.0 | 2400 | {"rr": 0.5} |
+
+stack loss cap 28800 (= tested, scales x k; 6 x median R = 25200); total lots 23 (cap per lot 1252); sizer thr 0.3 / lo 0.5; DLC none; zone null; per-stream day caps [72000.0, 21600.0].
+
+Lots at ladder k: every stream lots x k (round half up, min 1); stack loss caps and stream day caps x k; NY PM taken unchanged (EX-STOP TL3_EXS_SN{k}_NP). No-entry windows: none. Asia BOTH14 entry delay: signals with entry in [18:00, 18:15) ET dropped (other Asia streams as v84: MX16 15 min, N0122 60 min, MX02 / V3A21 none after v83 rule as in R10 set); fills size-neutral (1-lot touch price).
+
+### (2a) Nested held-out: the pick is made INSIDE the 3 training periods only (per session, independently: the option whose whole-book training score is best and above the base; else the base), then read on the 2 other periods
+
+| training periods | pick (Asia / London / NY AM) | train score pick vs base | TEST score pick | TEST score base | test score above base | test DD <= base | test income - base |
+|---|---|---|---|---|---|---|---|
+| P012 | BOTH14 15 / R21 joint / NYB14_renko_10 | 71.1 vs 60.1 | 37.2 | 34.2 | YES | YES | +75k |
+| P013 | V3C18 15 / R21 joint / NYB14_renko_10 | 78.1 vs 60.7 | 34.1 | 35.4 | no | no | +123k |
+| P014 | BOTH14 15 / LND07 / NYB14_renko_10 | 65.5 vs 58.5 | 40.4 | 35.7 | YES | YES | +71k |
+| P023 | V3C18 15 / R21 joint / NMB02 | 69.1 vs 56.5 | 42.7 | 36.3 | YES | YES | +213k |
+| P024 | MX22 15 / LNF09 / base | 56.7 vs 60.3 | 44.0 | 40.0 | YES | YES | +46k |
+| P034 | V3C18 15 / R21 joint / NMB02 | 67.2 vs 55.0 | 53.2 | 37.9 | YES | YES | +222k |
+| P123 | V3C18 15 / R21 joint / NYB14_renko_10 | 70.0 vs 55.5 | 41.6 | 44.8 | no | no | +200k |
+| P124 | V3C18 15 / LND07 / NYB14_renko_10 | 60.2 vs 52.9 | 50.6 | 40.9 | YES | YES | +128k |
+| P134 | V3C18 15 / R21 joint / NYB14_renko_10 | 62.9 vs 54.0 | 50.9 | 43.5 | YES | no | +242k |
+| P234 | V3C18 15 / R21 joint / NMB02 | 60.6 vs 49.8 | 51.5 | 43.5 | YES | no | +299k |
+
+Nested held-out: test score above base in 8 / 10 splits, test DD <= base in 6 / 10. Pick frequencies: AS=BOTH14 15 x2, AS=MX22 15 x1, AS=V3C18 15 x7, LO=LND07 x2, LO=LNF09 x1, LO=R21 joint x7, NY=NMB02 x3, NY=NYB14_renko_10 x6, NY=base x1. (The fixed joint J* itself reads 10 / 10 and 8 / 10 non-nested.)
+
+### (2b) Perturbation gate on J* (one change at a time, exact SN sets; gate = score stays above the base 102.8 and DD <= base DD 38.2k, and the change in score is small versus J*)
+
+J* = 128.2; base = 102.8.
+
+| change | income | max DD | worst week | score | score vs J* | passes (score > base and DD <= base DD) |
+|---|---|---|---|---|---|---|
+| Asia BOTH14 delay 10 min | running | | | | | |
+| Asia BOTH14 delay 20 min | running | | | | | |
+| Asia BOTH14 lots 2 (was 3) | running | | | | | |
+| Asia BOTH14 lots 4 | running | | | | | |
+| London LNC10 lots 2 (was 1) | running | | | | | |
+| London LNG01 lots 1 (was 2) | running | | | | | |
+| London LNG01 lots 3 | running | | | | | |
+| London LNF09 lots 2 (was 3) | running | | | | | |
+| London LNF09 lots 4 | running | | | | | |
+| London LND07 lots 2 (was 1) | running | | | | | |
+| NY AM NMB02 lots 2 (was 1) | running | | | | | |
+
+Perturbation: 0 of 0 completed rows pass.
+
+### (3) Ladder of J* (size-neutral exact; all three sessions rebuilt at lots x k, caps x k; NY PM from EX-STOP TL3_EXS_SN{k}_NP)
+
+| k | income | max DD | worst week | score | income at DD 38.2k (linear in size) | v84 base ladder income (EX-STOP SN, same k) | base income at DD 38.2k |
+|---|---|---|---|---|---|---|---|
+| 1 | +4339k | 33.8k | -19.1k | 128.2 | +4897k | +3925k | +3925k |
+| 2 | running | | | | | | |
+| 3 | running | | | | | | |
+| 5 | running | | | | | | |
+
+Income at DD 38.2k = income x 38.2k / row max DD (DD is linear in lots when size-neutral, the ladder shows how close to linear it is): J* x1 gives +4897k at DD 38.2k against the base +3925k, i.e. +24.8%.
+
+### (4) Weekly P&L, last 26 weeks: J* vs v84 base (size-neutral exact, k)
+
+| week ending | v84 | J* | J* - v84 |
+|---|---|---|---|
+| 2026-11-01 | -7.0 | +8.2 | +15.1 |
+| 2026-10-25 | +48.2 | +42.4 | -5.8 |
+| 2026-10-18 | -5.5 | -0.9 | +4.6 |
+| 2026-10-11 | +38.4 | +35.4 | -3.1 |
+| 2026-10-04 | +30.2 | +41.8 | +11.5 |
+| 2026-09-27 | +61.0 | +83.1 | +22.1 |
+| 2026-09-20 | +38.8 | +60.7 | +21.9 |
+| 2026-09-13 | -11.1 | -4.9 | +6.2 |
+| 2026-09-06 | +47.4 | +41.7 | -5.6 |
+| 2026-08-30 | +38.7 | +38.3 | -0.4 |
+| 2026-08-23 | +35.9 | +40.8 | +4.9 |
+| 2026-08-16 | +31.3 | +35.7 | +4.4 |
+| 2026-08-09 | +44.2 | +57.7 | +13.5 |
+| 2026-08-02 | +63.3 | +75.0 | +11.6 |
+| 2026-07-26 | +33.9 | +42.1 | +8.3 |
+| 2026-07-19 | +21.3 | +34.4 | +13.1 |
+| 2026-07-12 | +57.7 | +56.9 | -0.8 |
+| 2026-07-05 | +12.0 | +0.2 | -11.8 |
+| 2026-06-28 | -12.2 | +4.6 | +16.8 |
+| 2026-06-21 | +30.9 | +38.8 | +8.0 |
+| 2026-06-14 | +18.6 | +13.6 | -5.0 |
+| 2026-06-07 | +37.2 | +46.0 | +8.8 |
+| 2026-05-31 | +45.9 | +52.7 | +6.8 |
+| 2026-05-24 | +54.6 | +69.6 | +15.0 |
+| 2026-05-17 | +58.0 | +55.4 | -2.6 |
+| 2026-05-10 | +48.0 | +64.1 | +16.1 |
+
+Last 26 weeks: v84 +860k, J* +1033k; J* better in 18 of 26 weeks; worst of last 26: v84 -12.2k, J* -4.9k; last 13: v84 +391k, J* +480k.
