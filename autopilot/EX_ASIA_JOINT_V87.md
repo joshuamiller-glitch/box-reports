@@ -41,3 +41,57 @@ Greedy joint without dlt filters: step 1 V3B09 x2 -> 4730 k / DD 31.2 k / 151.8 
 
 ## 4. Caveats
 Exact numbers are 1-lot-series sums and exact joint sets on the SAME 37 months used to pick (in-sample); 254 candidates were screened, so the top rows carry selection; walk-forward and held-out are the guard (10 of 10, 74%). V3A18 (same trigger family as V3C18, filter with dlt) is excluded for aggressor reproducibility. The books' own luck is on tape (shift-0 tape P0..P4 all positive for the three). Not done: exact luck (shifted exact sets), managed-key variants of V3B09 / V3B16, the same screen for London and NY PM (the order asks for them; other teams hold London).
+
+## 5. GATES on AJ3 / AJ4 (3 Dec; order: nested held-out, perturbation, own bracket grids + keys, luck 'cell x k', boundary sensitivity)
+### 5a. NESTED held-out (the pick is re-done inside the training blocks only; 254 candidates, greedy 3 books, 1-4 lots; exact 1-lot series added to the exact base; linear screen basis)
+| test blocks (0 = oldest) | pick made on the other 3 blocks | train score | train base | TEST score | test base | test DD k | test base DD k | win on score | win on DD |
+|---|---|---|---|---|---|---|---|---|---|
+| (0, 1) | V3B03 x3 + V3A23 x2 + V3A04 x2 | 133.6 | 101.3 | 33.6 | 36.6 | 35.5 | 31.6 | False | False |
+| (0, 2) | V3C18 x4 + V3C50 x2 + V3C66 x1 | 125.0 | 92.1 | 44.2 | 46.4 | 35.8 | 31.6 | False | False |
+| (0, 3) | V3A23 x3 + V3C22 x2 + V3B17 x1 | 112.9 | 88.4 | 46.8 | 49.1 | 37.5 | 33.9 | False | False |
+| (0, 4) | V3A05 x3 + V3A09 x2 + V3C76 x1 | 103.5 | 79.1 | 55.4 | 57.7 | 35.3 | 33.0 | False | False |
+| (1, 2) | V3C19 x4 + V3B11 x4 + V3C09 x1 | 116.3 | 89.6 | 44.7 | 55.5 | 38.6 | 28.0 | False | False |
+| (1, 3) | RDO2 x2 + V3B17 x2 + V3C18 x1 | 108.9 | 85.9 | 60.5 | 51.6 | 31.2 | 33.9 | True | True |
+| (1, 4) | V3B17 x4 + V3C112 x1 + MX50 x2 | 106.8 | 76.7 | 49.5 | 60.3 | 44.6 | 33.0 | False | False |
+| (2, 3) | V3B09 x3 + V3C146 x1 + V3B11 x2 | 92.1 | 76.5 | 64.8 | 60.8 | 33.7 | 33.9 | True | True |
+| (2, 4) | V3C19 x2 + V3B11 x1 + V3A24 x1 | 86.6 | 67.5 | 73.2 | 69.7 | 32.6 | 33.0 | True | True |
+| (3, 4) | V3C121 x2 + V3C07 x1 + V3A05 x1 | 80.7 | 66.0 | 68.9 | 73.8 | 38.6 | 33.9 | False | False |
+
+RESULT: nested held-out 3 of 10 on score and 3 of 10 on DD. The plain held-out of AJ3 (10 of 10) uses a pick made on all five blocks (selection bias): when the whole pick procedure (254 candidates, greedy joint) is repeated inside the training blocks, the picked joint beats the base on the test blocks in only 3 of 10 splits and the picks differ every time. So the procedure is NOT validated out of sample; AJ3 is an in-sample pick. (Caveat: the test blocks are 2 of 5 non-contiguous blocks, base on the same blocks.)
+
+### 5b. PERTURBATION on exact sets (lots +-1 per book, V3C18 delay 45 / 75; whole-book v87)
+| set | income k | max DD k | worst week k | score | L13 DD k | L26 DD k |
+|---|---|---|---|---|---|---|
+| AJ3p_B09m | 4818 | 30.1 | -24.9 | 159.8 | 28.6 | 28.6 |
+| AJ3p_B09p | 4897 | 31.0 | -24.5 | 158.0 | 28.2 | 28.2 |
+| AJ3p_B16m | 4814 | 31.1 | -24.4 | 154.7 | 30.2 | 30.2 |
+| AJ3p_B16p | 4896 | 31.3 | -25.0 | 156.3 | 27.7 | 27.7 |
+| AJ3p_C18d45 | 4835 | 30.6 | -24.7 | 158.2 | 28.1 | 28.1 |
+| AJ3p_C18d75 | 4830 | 31.1 | -24.4 | 155.2 | 28.1 | 28.1 |
+| AJ3p_C18m | 4815 | 30.7 | -25.1 | 156.6 | 27.9 | 27.9 |
+| AJ3p_C18p | 4903 | 30.0 | -25.2 | 163.2 | 30.0 | 30.0 |
+| AJ4p_R2m | 4923 | 29.8 | -24.1 | 165.1 | 28.7 | 28.7 |
+| AJ4p_R2p | 5034 | 30.1 | -24.7 | 167.1 | 29.5 | 29.5 |
+
+Reference AJ3 +4,840k / 30.6k / -24.7k / 158.3; AJ4 164.4. All perturbations stay at 154.7-163.2 (AJ3) and 165.1 / 167.1 (AJ4), DD 29.8-31.3k vs the base 33.9k: the joint is NOT fragile to lots +-1 or to the V3C18 delay.
+
+### 5c. Own 72-bracket grids (tape, 15-min delay) and exit keys
+V3B09 (vsess_120 tape_speed_follow, e_t40_s60_T0): rank 4 of 72 by net (+65.5k, 87% of the best e_t60_s30_T0 +75.8k), net / DD rank 8 (5.52 vs best 9.47 at e_t40_s30_T0), 39 brackets with >= 4 positive periods, 56 positive. V3B16 (vsess_30 bands_vwap_break, e_t60_s60_T0): rank 2 by net (+61.5k, 93% of best e_t120_s60_T0), net / DD rank 2 (11.09), 47 brackets with >= 4 positive periods. RDO2 (tm240 bollinger_walk, e_t120_s30_T0): rank 1 by net (+78.0k), net / DD rank 4 (4.46 vs best e_t60_s15 5.43), 29 brackets with >= 4 positive periods. V3C18: rank 6 / 2 (earlier note). EXACT KEYS (one book keyed at a time, G75_30 / TR50_1 / TR75_1 / CUT15_50, whole-book score vs AJ3 158.3 / AJ4 164.4): no key helps the score: give-back G75_30 lowers it (148.7 B09, 152.7 B16, 155.8 C18, 156.1 RDO2); trail and cut keys are neutral (157.2-158.4 / 163.5-164.5); only V3C18 with TR75_1 shows a lower last-13-week DD (24.8k vs 28.4k) at 158.4. Keys on these books are therefore not needed.
+
+### 5d. Luck 'cell x k on base v87' (tape series added to the exact base, 27 of 30)
+V3B09 x2 30 / 30 (score 151.6), V3C18 x2 30 / 30 (144.9), V3B16 x2 29 / 30 (142.6), RDO2 x2 30 / 30 (156.8, DD 30.4k), joint AJ3 30 / 30 (161.2), joint AJ4 30 / 30 (163.0); RDO2 plain tape luck 30 / 30.
+
+### 5e. Boundary sensitivity of the volume-clock rows (exact-split threshold +-1 contract, tape, 15-min delay)
+| book | bars | 5-period net $ | P0 | P1 | P2 | P3 | P4 | periods + | trades |
+|---|---|---|---|---|---|---|---|---|---|
+| V3B09 | as built | 65545 | 12809 | 17919 | 12147 | 10546 | 12124 | 5 | 675 |
+| V3B09 | threshold +1 contract | 30792 | -9328 | 21952 | 5431 | 6559 | 6178 | 4 | 675 |
+| V3B09 | threshold -1 contract | 38565 | 10632 | 5178 | 10246 | -3924 | 16433 | 4 | 658 |
+| V3B16 | as built | 61510 | 9584 | 20889 | 15234 | 8134 | 7669 | 5 | 428 |
+| V3B16 | threshold +1 contract | 60865 | 13620 | 18402 | 17266 | 5033 | 6544 | 5 | 417 |
+| V3B16 | threshold -1 contract | 62544 | 14214 | 18255 | 13221 | 8196 | 8658 | 5 | 425 |
+
+V3B09 (vsess_120) is BOUNDARY-FRAGILE: +-1 contract halves its net (+65.5k -> +30.8k / +38.6k) and makes one period negative each way (P0 -9.3k at +1, P3 -3.9k at -1); V3B16 (vsess_30) is robust (+60.9k / +62.5k, 5 of 5 periods). Because V3B09 is the largest contributor to AJ3, a form WITHOUT it was scored on the linear screen: V3C18 x2 + V3B16 x2: +4,812k / DD 30.6k / ww -26.1k / score 157.1, held-out 10 / 10, WF(a) 82%, L13 DD 28.1k; with RDO2 x2: +4,995k / 31.1k / -24.8k / 160.8, 10 / 10, WF(a) 72%. So the joint does not depend on V3B09.
+
+### 5f. READ
+AJ3 / AJ4 pass: perturbation, own brackets (plateaus), luck 'cell x k', plain held-out and WF(a). They FAIL / are unproven on: nested held-out (3 of 10) and, for V3B09, boundary sensitivity. Recommended form: V3C18 x2 + V3B16 x2 (+ RDO2 x2), without V3B09 (exact sets for that form are not built yet).

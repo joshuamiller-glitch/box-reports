@@ -27,3 +27,19 @@ NYC27 rank 3 of 72 (best e_t120_s120_T60 +76.7k; 14 brackets positive, 2 with >=
 
 ## 4. Caveats
 Tape not exact; NYC27's P3 / P4 (-43.4k, -9.5k) are the older half-years that were not in its pick, so the book is positive in only 3 of 5 tape periods before any neighbour is tried; len 8 not computable; the neighbours of the row (brick x0.8 / x1.2) use rebuilt bars, rounding of the brick size to whole ticks is as in the stored builder. A flat family would show similar sign and size; here only one of six neighbours keeps the sign in 4+ periods, so I call NYC27 an island on this evidence. The exact rows (NY AM 1-lot sets) of the neighbours are not run: none of them is positive enough to deserve a slot.
+
+## 5. DRIFT CHECK (3 Dec): how much of the P&L is NY AM time-of-day / long-bias drift? (NYC27 and the trio NME03, NMC10)
+Benchmarks on the same bars, bracket, session window, trade count and time of day (30-minute bucket) as the real signals, 100 draws each: (A) random trigger, side as the real signal, (B) random trigger and random side (real long share), (C) always long. Tape, 1 lot, 5-period net, in-sample.
+| book | benchmark | real net $ | signals | random median $ | p10 | p90 | max | median / real | real beats % of draws |
+|---|---|---|---|---|---|---|---|---|---|
+| NYC27 | random trigger (same hours, side as real) | 75937 | 1783 | -14569 | -71674 | 41866 | 81885 | -0.19 | 99.0 |
+| NYC27 | random trigger + random side | 75937 | 1783 | -21594 | -62038 | 35202 | 80473 | -0.28 | 98.0 |
+| NYC27 | always long, same bars | 75937 | 1783 | -10524 | -48838 | 30656 | 84521 | -0.14 | 99.0 |
+| NME03 | random trigger (same hours, side as real) | 227818 | 6335 | -22296 | -102960 | 37782 | 180056 | -0.1 | 100.0 |
+| NME03 | random trigger + random side | 227818 | 6335 | -10422 | -98808 | 65337 | 261883 | -0.05 | 99.0 |
+| NME03 | always long, same bars | 227818 | 6335 | 15411 | -29613 | 60913 | 118211 | 0.07 | 100.0 |
+| NMC10 | random trigger (same hours, side as real) | 99077 | 1445 | -16392 | -83549 | 31616 | 80037 | -0.17 | 100.0 |
+| NMC10 | random trigger + random side | 99077 | 1445 | -13642 | -66335 | 43441 | 96553 | -0.14 | 100.0 |
+| NMC10 | always long, same bars | 99077 | 1445 | 12278 | -25034 | 55787 | 80325 | 0.12 | 100.0 |
+
+READ: the median random draw LOSES money for all three books at their own brackets (NYC27 -14.6k / -21.6k / -10.5k; NME03 -22.3k / -10.4k, always-long +15.4k = 7% of its +227.8k; NMC10 -16.4k / -13.6k, always-long +12.3k = 12% of +99.1k), so drift explains none to at most 12% of the P&L. But the random distribution is wide: NYC27's +75.9k is at the 98th percentile of the random-side draws (one draw of 100 reaches +81.9k, p90 +41.9k): the evidence for a trigger edge is thin (p about 0.02-0.05); NME03 +227.8k is at the 99th percentile (random max +180k); NMC10 +99.1k beats all 100 draws (max +80k) = the strongest of the three. At NYC27's wider bracket e_t120_s120_T0 (+73.3k) the random draws have p90 +71.0k, max +166k, and the real net ranks only 90th percentile (always-long median +9.5k = 13% of it): there the NY AM drift plus the wide bracket explains most of the P&L, which matches its failed date-shift luck (17 of 30). So NYC27's +75.9k is NOT drift at its own bracket (e_t60_s120_T60), but it is the weakest of the trio; NMC10 is the clearest.
