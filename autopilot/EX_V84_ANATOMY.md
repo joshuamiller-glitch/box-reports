@@ -50,3 +50,17 @@ Lots form: MX02 4 -> 2, N0122 (V3A02) 4 -> 2, NY-FIB 4 -> 2, MX16 3 -> 6, NMD03 
 - (4) LADDER (weights applied to the per-book series of the exact scaled sets TL3_EXS_SN{k}_AS84 / _LO / _NY / _NP; every layer scaled by its own set): x2 weights-down +7,442k / DD 64.0k / ww -35.2k vs v84 +7,637k / 77.8k / -50.7k (DD ratio 0.82); x3 +11,068k / 94.9k / -73.6k vs +11,314k / 115.2k / -74.9k (0.82); x5 +18,158k / 159.6k / -124.0k vs +18,585k / 192.3k / -125.6k (0.83). The DD cut holds at every scale with 2.3-2.5% less income; the worst week cut is large at x2 (-35.2k vs -50.7k) and small at x3 / x5.
 - (5) STACKING (linear sum: the exact income of the added NY books on top of the weights-down series, NY-FIB 0.5 not re-run with them present): + NME03 x2 + NMC10 x2 (R41 e2c2): +4,333k / DD 42.8k / ww -36.2k: the two income books RAISE DD again (31.2k -> 42.8k) and make the worst week worse: they do NOT stack. + NME03 x2 + NMC10 x2 + NYC27 x3 (R22 cap): +4,539k / DD 36.2k / ww -22.4k / L13 DD 23.4k: income +16% over v84 but DD 36.2k, above the weights-down row alone (31.2k): NYC27 does not add to the weights-down DD either.
 READ: the weights-down row is the first route to a lower DD than v84 that adds no book: DD 31.2k (-18%) at 98.8% income, perturbation-stable, cut holds at x2 / x3 / x5, but nested over the book choice reads only 8/10 and -5.6% and the exact rows are not in yet (linear screen).
+
+---
+## v84 weights-down row: EXACT rows (13:15Z 2026-12-03; exact, size-neutral, caps lots-scaled; Asia sets from EX-NYPM, NY AM R50 sets mine; v84 = +3,925k / DD 38.2k / ww -24.1k / score 102.8; table autopilot/ex_fit_work/r53_wf.md)
+| row | income | DD | ww | wd | L26 (DD) | L13 (DD) | score | held-out score / DD | WF (a) L13 / L26 / all | WF (b) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| EXACT weights-down (Asia MX02 2 / N0122 2 / MX16 6 + NY-FIB 2 / NMD03 16) | +3,773k (96.1% of v84) | 30.9k | -22.8k | -28.3k | +826k (30.9k) | +420k (23.1k) | 122.2 | 9 / 9 | 62 / 54 / 70% | 46 / 50 / 52% |
+| Asia part only (F2) | +3,848k | 32.1k | -23.5k | -30.7k | +846k (31.1k) | +404k (27.9k) | 119.9 | 9 / 9 | 69 / 65 / 75% | 46 / 38 / 40% |
+| NY AM part only (NY-FIB 2 + NMD03 16) | +3,850k | 33.1k | -21.6k | -26.8k | +840k (30.3k) | +407k (24.9k) | 116.2 | 9 / 9 | 46 / 46 / 52% | 54 / 58 / 54% |
+| NY-FIB 2 alone | +3,562k | 33.7k | -22.4k | | | | 105.8 | 4 / 9 | 31 / 38 / 54% | |
+| NMD03 16 alone | +4,212k | 37.9k | -25.3k | | | | 111.2 | 10 / 4 | 62 / 62 / 67% | |
+| Asia perturbation: MX16 4 lots (instead of 6) + NY F2D16 | +3,552k | 29.9k | -22.4k | | | | 118.6 | 8 / 10 | 38 / 42 / 66% | |
+| Asia perturbation: MX16 8 lots + NY F2D16 | +3,689k | 32.4k | -23.2k | | | | 113.8 | 8 / 8 | 46 / 50 / 63% | |
+(Asia perturbations MX02 1 / 3 and N0122 1 / 3 not landed.)
+READ: the exact row cuts DD 19% (38.2k -> 30.9k) and the worst week 5% for 3.9% less income (96.1%, just under the 97% bar the linear screen met with 98.8%: the layers give back about 100k). Both halves contribute: Asia F2 alone 32.1k, NY alone 33.1k; the NY part is NY-FIB 2 plus NMD03 16 (NMD03 16 alone adds +287k income but a DD of 37.9k; it needs the NY-FIB cut). Held-out 9/10 on score and DD; equal-DD walk-forward 62 / 54 / 70% (last 26 weeks below the 58% bar: the DD cut is not clearly in the most recent half-year). The score gain (+19) is real but the income shortfall and the L26 walk-forward are the weak points.
