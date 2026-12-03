@@ -73,3 +73,25 @@ LADDER (exact, size-neutral; NY AM = R30x_NY k; London d1 x k = R5_LO20_SN / R11
 | 3 | +13,228k / 104.6k / -74.6k / 126.4 / 3.09 | +13,374k / 103.5k / -72.7k / 129.2 / 3.08 | +13,496k / 103.1k / -71.1k / 130.9 / 3.09 |
 | 5 | +21,672k / 175.4k / -125.4k / 123.6 / 5.18 | +21,916k / 172.5k / -122.3k / 127.0 / 5.14 | +22,118k / 172.9k / -119.6k / 127.9 / 5.18 |
 DD is now about proportional to lots (3.09x at x3, 5.18x at x5; x2 2.07x), worst week about proportional (x5: 5.2x), and the score decays 7-9 % from x1 to x5 (135.5 -> 123.6 without BOTH14). The x2 DD (70.1k without BOTH14) is the x2 London R5_LO20_SN set, whose own caps were not re-derived. At x1 the managed BOTH14 row is +4,676k / DD 33.4k / ww -22.7k / wd -26.6k / L26 +1,174k (DD 31.2k) / L13 +522k (DD 31.2k) / score 140.2 (vs 138.1 for c_t8_s150): held-out and walk-forward on this exact managed row are EX-GATE's; I did not run them.
+
+---
+## CANDIDATE TABLE (EX-FIT, 3 Dec 06:05Z; exact, size-neutral, v84, in-sample; base columns: v84 = +3,925k / 38.2k / score 102.8; v87 = the relay's held final row = d1 London + NY R22 cap + Asia v84 + NY PM, +4,587k / 33.9k / ww -24.3k / score 135.5)
+Held-out and equal-DD walk-forward are against v84 (EX-NYPM method; the v87-based reads for the London adds follow in the next update). nested = pick the row vs v84 on 3 blocks, read on 2. Lots rows: NY R22 = NME03 x2 + NMC10 x2 + NYC27 x3; stack caps lots-scaled.
+| row | income | max DD | ww | wd | worst month | L26 (DD) | L13 (DD) | score | vs v87 score | held-out plain score / DD | WF (a) L13 / L26 / all | WF (b) L13 / L26 / all |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v87 (no BOTH14, d1 London) | +4,587k | 33.9k | -24.3k | -25.4k | 0 | +1,134k (31.6k) | +494k (29.1k) | 135.5 | 0 | 10/10, 9/10 (nested 9/10, 9/10) | 100 / 81 / 72% | 69 / 58 / 52% |
+| score-first (v87 + BOTH14 c_t8_s150) | +4,635k | 33.6k | -24.0k | -28.4k | 0 | +1,161k (33.6k) | +507k (30.5k) | 138.1 | +2.6 | 10/10, 8/10 (nested 10/10, 9/10) | 100 / 88 / 76% | 69 / 58 / 54% |
+| v87 + managed BOTH14 (B14K et40s60 Tm90) | +4,676k | 33.4k | -22.7k | -26.6k | 0 | +1,174k (31.2k) | +522k (31.2k) | 140.2 | +4.7 | 10/10, 9/10 | 100 / 88 / 78% | 69 / 62 / 54% |
+| v87 + V3C18 60 (Asia) | +4,739k | 32.9k | -24.6k | -25.7k | 0 | +1,167k (32.9k) | +497k (32.9k) | 144.1 | +8.6 | 10/10, 8/10 | 100 / 88 / 79% | 62 / 58 / 57% |
+| v87 + V3C18 15 (Asia) | +4,763k | 33.5k | -24.6k | -25.7k | 0 | +1,164k (33.5k) | +495k (33.5k) | 142.3 | +6.8 | 10/10, 8/10 | 100 / 85 / 78% | 62 / 62 / 58% |
+| v87 + MX22 15 (Asia) | +4,591k | 35.0k | -25.8k | -25.4k | 0 | +1,138k (31.5k) | +499k (29.0k) | 131.3 | -4.2 | 10/10, 9/10 | 100 / 81 / 69% | 69 / 62 / 55% |
+| light London d (LNC10 1 + LNF09 1 + LND07 1) | +4,770k | 34.0k | -22.2k | -24.6k | 0 | +1,202k (34.0k) | +531k (24.5k) | 140.4 | +4.9 | 10/10, 7/10 | 92 / 85 / 75% | 69 / 69 / 65% |
+| light London nD (LNC10 1 + LNF09 1, NO LND07) | +4,696k | 33.6k | -23.6k | -25.4k | 0 | +1,164k (32.0k) | +509k (26.7k) | 139.8 | +4.3 | 10/10, 8/10 | 92 / 85 / 75% | 77 / 73 / 55% |
+| light London e (LNF09 1 + LND07 1) | +4,705k | 34.2k | -24.1k | -24.5k | 0 | +1,186k (34.2k) | +523k (27.4k) | 137.4 | +1.9 | 10/10, 8/10 | 92 / 85 / 72% | 62 / 62 / 52% |
+| income-first (R28 noG + BOTH14 c_t8_s150) | +4,872k | 36.5k | -21.6k | -27.5k | 0 | +1,246k (36.5k) | +553k (22.4k) | 133.4 | -2.1 | 10/10, 6/10 (nested 9/10, 7/10) | 92 / 85 / 72% | 69 / 65 / 55% |
+| light London d + V3C18 60 | +4,922k | 33.8k | -23.3k | -24.8k | 0 | +1,235k (29.2k) | +534k (28.3k) | 145.6 | +10.1 | 10/10, 8/10 | 100 / 88 / 79% | 62 / 62 / 57% |
+| light London d + managed BOTH14 | +4,859k | 33.1k | -20.6k | -26.1k | 0 | +1,242k (33.1k) | +559k (26.7k) | 147.0 | +11.5 | 10/10, 7/10 | 100 / 88 / 75% | 62 / 62 / 52% |
+Ladder (corrected-cap R30x, London d1 x k, Asia SN k + Asia delta x k linear, NY PM SN k; score at x1 / x2 / x3 / x5 and DD ratio): v87 135.5 / 125.7 / 126.4 / 123.6 (1.00 / 2.07 / 3.09 / 5.18); + BOTH14 c_t8_s150 138.1 / 137.4 / 129.2 / 127.0; + managed BOTH14 140.2 / 129.7 / 130.9 / 127.9. Ladders of the other rows not run.
+LIGHT LONDON PERTURBATION (lots +/-1 around LNC10 1 / LNF09 1 / LND07 1, no BOTH14, score): LNC10 2 134.3; LNF09 2 137.8; LND07 2 140.1; LNC10 0 (= e) 137.4; LNF09 0 141.7; LND07 0 (= nD) 139.8: range 134.3-141.7 on the v87 135.5; five of six at or above v87. Held-out 10/10 score in every variant, DD 5-8/10.
+Asia adds on the NY trio (v87 Asia + London d1): V3C18 60 is the best (score +8.6 over v87, held-out 10/10 and 8/10, WF (a) 79%); MX22 15 hurts (-4.2).
+Note on (b) (plain next-period income per DD above base): over all periods it is 52-58% for every row (v87 52%, V3C18 15 58%); only the equal-DD form (a) is clearly above the 58% bar (69-79%). The (b) cells for the Asia and London-add rows in this table were corrected 06:15Z from the full-column table (autopilot/ex_fit_work/r34_wf.md).
