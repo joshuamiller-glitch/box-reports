@@ -651,3 +651,1077 @@ bar | close ts ET | o | h | l | c | v | dlt | part | vw | atr14 | atr100 | atr80
 
 ## BAR SIZE IN TICKS (order 0325Z item 2; EX-LON, 2026-12-03)
 LND07: `tm10` is a TIME row (epoch 10-second buckets), so the bar size is 10 seconds on every date (not a tick or scale-dependent size: it does not change on 20261106, 20261109, 20261110). For orientation, the realised London bar range in ticks (0.25 pt) on the first-record bars: 20261106 median 26 / mean 28.5 (2,339 bars); 20261109 median 22 / mean 26.0 (2,340); 20261110 median 16 / mean 18.8 (2,314).
+
+## TRIGGER CODE VERBATIM (order 0458Z item 2; EX-LON, 2026-12-03): xmarket_rates with_ZN, w = 1 minute, thr = 1.0
+### What it computes, in words
+* Cell trigger: module xmarket_rates (th_grid/trig_xmarket_rates.py shim -> triggers_d/xm_rates.py -> xm_base.make_own), variant with_ZN, param w = 1, thr = 1.0, base tag LAD_xmarket_rates_with_ZN_30847_both_WITH. ZN = 10-year Treasury note futures (Databento ohlcv-1m, ZN.v.0 continuous front contract; instrument id carried so a roll invalidates the window).
+* Own-move z over w = 1 minute: zown1[k] = r1[k] / sigma[k] where r1[k] = close[k] / close[k-1] - 1 (closes of two consecutive 1-minute bars; NaN if either is missing or the instrument id changed inside the window) and sigma[k] = the TRAILING 4,320-MINUTE rolling std of r1 (3 trading days on the dense minute grid; NaN minutes are skipped; minimum 600 values; SHIFTED BY ONE MINUTE so minute k's own return is not in its own sigma). The grid is dense: minute k = t0 + 60 k seconds from 2023-04-02 22:00:00 UTC (the first NQ minute), closed-market minutes are NaN.
+* MINUTE TIMESTAMP RULE: the Databento ts_event is the minute START; a minute is KNOWN at start + 60 s. At an NQ bar closing at t_close (epoch seconds tc), the feature is that of the LAST COMPLETED minute: k = (tc - delay_s - t0) // 60 - 1, i.e. the minute whose start + 60 + delay <= t_close. FEED DELAY: delay_s = 0 in make_own (default) for the rates trigger: the minute is used the instant it completes (no extra delay in the tested trigger; a live feed that delivers the ZN minute later must be bar-aligned the same way or the signal comes later).
+* Trigger: up = edge(z >= 1.0), dn = edge(z <= -1.0) (NaN z counts as 0 = no signal); with_ZN: up -> NQ LONG, dn -> NQ SHORT (NQ follows the sign of the ZN move; 'against' would flip it). EDGE = only the first bar of a run of true conditions. The bars of this cell are 10-SECOND NQ bars (tm10), so the signal fires on the first 10 s bar whose close is at or after minute start + 60 s: i.e. at the minute boundary, or at most 10 s later.
+* DATA LIMIT OF OUR STORE: the ZN store ends at 2026-11-10 07:59:00 UTC = 02:59 ET: on 2026-11-10 there is NO ZN data after 02:59 ET (z NaN -> no signal), so our tape / gate numbers contain no LND07 signal after 03:00 ET on 11-10 (the 11-10 trade list in this page stops there for the trigger); a live port will fire there. Also ZN has no print in some minutes (z NaN) and the three days have 398 / 383 / 65 closes in the 01:55-08:35 ET window.
+
+### triggers_d/fd_xm.py (verbatim, whole file)
+```python
+"""fd_xm.py (W-GRIDD) - other-market feature store on a DENSE 1-minute calendar grid aligned to NQ (E family).
+Sources: /mnt/l2/l2vast/_alpha_breadth/<SYM>_1m.parquet (Databento ohlcv-1m, SYM.v.0 continuous, ts_event = minute START; a minute is KNOWN at ts+60), NQ from feat_d/nq1m.npz.
+Grid: minute k = ts0 + 60k (NQ first minute .. last NQ minute). Arrays are the value of the minute that STARTS at ts0+60k (known at ts0+60(k+1)).
+Per instrument X: c (close, NaN if no print), id (instrument_id); per window w in W: zrel[X][w] = (r_X,w - r_NQ,w)/sigma (sigma = trailing 3-trading-day std of the same difference, minute grid, shifted),
+zown[X][w] = r_X,w/sigma_own; r over w minutes uses closes at minute k and k-w and is NaN if either is missing or the contract id changed inside the window.
+nh[X][w], nl[X][w]: close at k is a new w-minute high / low (>= / <= max/min of the PRIOR w closes) -> int8. Same for NQ.
+out /mnt/l2/l2vast/_bars/feat_d/xm/<X>.npz (X in ES YM RTY ZN ZB 6E 6J GC CL NKD) + NQ.npz with ts0 and arrays."""
+import numpy as np, pandas as pd, os, sys
+D='/mnt/l2/l2vast/_bars/feat_d/'; os.makedirs(D+'xm',exist_ok=True)
+SYMS=['ES','YM','RTY','ZN','ZB','6E','6J','GC','CL','NKD']; W=(1,3,5,15,30,60); SIGN=4320
+B=np.load(D+'nq1m.npz'); t0=int(B['ts'][0]); t1=int(B['ts'][-1]); K=(t1-t0)//60+1
+def dense(ts,c,iid):
+    k=((ts-t0)//60).astype(np.int64); m=(k>=0)&(k<K)
+    cc=np.full(K,np.nan,np.float32); ii=np.full(K,-1,np.int64)
+    cc[k[m]]=c[m]; ii[k[m]]=iid[m]; return cc,ii
+def rets(c,ii,w):
+    r=np.full(K,np.nan,np.float32)
+    cur=c[w:]; prv=c[:-w]
+    # id constant inside the window: forward-fill id over missing minutes then compare k and k-w with run-length of changes
+    r[w:]=cur/prv-1.0
+    return r
+def idclean(ii,w):
+    # mask of minutes whose [k-w,k] window contains an id change (ids ffilled over gaps)
+    s=pd.Series(np.where(ii>=0,ii,np.nan)).ffill().values
+    ch=np.r_[0,(s[1:]!=s[:-1]).astype(np.int8)]; cs=np.cumsum(ch)
+    bad=np.zeros(K,bool); bad[w:]=(cs[w:]-cs[:-w])>0; bad[:w]=True; return bad
+def rollstd(x,n=SIGN,minp=600):
+    return pd.Series(x).rolling(n,min_periods=minp).std().shift(1).values.astype(np.float32)
+def newhl(c,w):
+    s=pd.Series(c); mx=s.shift(1).rolling(w,min_periods=min(w,max(2,w//2))).max().values; mn=s.shift(1).rolling(w,min_periods=min(w,max(2,w//2))).min().values
+    nh=(c>=mx)&np.isfinite(mx); nl=(c<=mn)&np.isfinite(mn); return nh.astype(np.int8),nl.astype(np.int8)
+nqc,nqi=dense(B['ts'],B['c'],B['iid'])
+NQr={w:np.where(idclean(nqi,w),np.nan,rets(nqc,nqi,w)) for w in W}
+def build(X,c,ii):
+    out=dict(t0=t0,c=c)
+    for w in W:
+        bad=idclean(ii,w); r=np.where(bad,np.nan,rets(c,ii,w)).astype(np.float32)
+        rel=(r-NQr[w]).astype(np.float32)
+        out['zown%d'%w]=(r/rollstd(r)).astype(np.float32); out['zrel%d'%w]=(rel/rollstd(rel)).astype(np.float32)
+        nh,nl=newhl(c,w); out['nh%d'%w]=nh; out['nl%d'%w]=nl
+    return out
+nh_={}
+o=dict(t0=t0,c=nqc)
+for w in W:
+    nh,nl=newhl(nqc,w); o['nh%d'%w]=nh; o['nl%d'%w]=nl; o['r%d'%w]=NQr[w].astype(np.float32)
+np.savez(D+'xm/NQ.npz',**o)
+for X in SYMS:
+    p='/mnt/l2/l2vast/_alpha_breadth/%s_1m.parquet'%X
+    if not os.path.exists(p): print('missing',X); continue
+    d=pd.read_parquet(p,columns=['ts_event','close','instrument_id']); ts=(d.ts_event.astype('int64').values//10**9) if str(d.ts_event.dtype).find('ns')>=0 else d.ts_event.astype('int64').values
+    d=d[(ts>=t0)&(ts<=t1)]; ts=ts[(ts>=t0)&(ts<=t1)]
+    c,ii=dense(ts,d.close.values,d.instrument_id.values.astype(np.int64))
+    np.savez(D+'xm/%s.npz'%X,**build(X,c,ii)); print(X,'last minute with data',pd.to_datetime(t0+60*np.flatnonzero(np.isfinite(c))[-1],unit='s'),flush=True)
+
+```
+### triggers_d/xm_base.py (verbatim, whole file: minute_idx, at, make_own, ...)
+```python
+"""xm_base.py (W-GRIDD) - factories for OTHER-MARKET triggers (family E, FAMILY='xmarket'). Features come from the dense 1-minute store fd_xm.py (feat_d/xm/<X>.npz).
+TIMESTAMP RULE: at bar j (closing at t_close[j]) every feature is the value of the LAST COMPLETED minute, i.e. minute start + 60 s (+ feed delay) <= t_close[j]; events are edges of the condition.
+Windows are clock minutes (bar-agnostic by design: the other market's minute data cannot be re-cut per bar type); thresholds in z units of the trailing 3-trading-day std (computed causally in fd_xm.py)."""
+import sys, os, numpy as np
+HERE=os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0,HERE); sys.path.insert(0,os.path.dirname(os.path.dirname(HERE)))
+import fd_common as FC
+from th_swap import iface
+FD=FC.FD
+_X={}
+class _Lazy(dict):
+    """per-key lazy mmap of feat_d/xm/<sym>/<key>.npy (keeps resident memory small in long-lived harness workers)"""
+    def __init__(s,sym): super().__init__(); s.sym=sym
+    def __missing__(s,k):
+        v=np.load(FD+'xm/%s/%s.npy'%(s.sym,k),mmap_mode='r') if k!='t0' else np.load(FD+'xm/%s/t0.npy'%s.sym); s[k]=v; return v
+    def keys(s): return [f[:-4] for f in os.listdir(FD+'xm/%s/'%s.sym)]
+    def items(s): return [(k,s[k]) for k in s.keys()]
+def store(sym):
+    if sym not in _X: _X[sym]=_Lazy(sym)
+    return _X[sym]
+def minute_idx(b,delay_s=0):
+    """index of the last completed minute (start+60+delay <= t_close) on the dense grid; ok mask"""
+    t0=int(store('NQ')['t0']); K=len(store('NQ')['c'])
+    tc=np.asarray(b['t_close'],dtype=np.int64)//10**9
+    k=(tc-delay_s-t0)//60-1; ok=(k>=0)&(k<K); return np.clip(k,0,K-1),ok
+def at(b,sym,key,delay_s=0,fill=np.nan):
+    k,ok=minute_idx(b,delay_s); a=store(sym)[key][k]
+    if np.issubdtype(a.dtype,np.floating): return np.where(ok,a,np.nan)
+    return np.where(ok,a,0)
+def cross(m,prev=None):
+    return FC.edge(m)
+def frame(b,lg,sh): return FC.events_to_frame(b,lg,sh)
+# ---- generic trigger logics on a (market) -------------------------------------------------------------------------------------------------------
+W=(1,3,5,15)
+def grid_rel():
+    g={}
+    g['follow']=[dict(w=w,thr=t) for w in W for t in (1.0,1.5,2.0)]
+    g['revert']=[dict(w=w,thr=t) for w in W for t in (1.0,1.5,2.0)]
+    g['diverge']=[dict(w=w) for w in (5,15,30,60)]
+    g['confirm']=[dict(w=w) for w in (5,15,30,60)]
+    return g
+def make_rel(sym,delay_s=0):
+    """index-type market (ES, YM, RTY, NKD): relative strength vs NQ and new-extreme divergence."""
+    def sf(bars,p):
+        b=iface.as_arrays(bars); n=len(b['c']); v=p['variant']; w=int(p['w']); lg=np.zeros(n,bool); sh=np.zeros(n,bool)
+        if v in ('follow','revert'):
+            z=at(b,sym,'zrel%d'%w,delay_s); thr=p['thr']
+            up=np.nan_to_num(z,nan=0)>=thr; dn=np.nan_to_num(z,nan=0)<=-thr
+            up=FC.edge(up); dn=FC.edge(dn)
+            lg,sh=(up,dn) if v=='follow' else (dn,up)
+        else:
+            nq_h=at(b,'NQ','nh%d'%w)>0; nq_l=at(b,'NQ','nl%d'%w)>0; x_h=at(b,sym,'nh%d'%w,delay_s)>0; x_l=at(b,sym,'nl%d'%w,delay_s)>0
+            if v=='diverge': sh=FC.edge(nq_h&~x_h); lg=FC.edge(nq_l&~x_l)       # NQ makes a new extreme alone -> fade it
+            else: lg=FC.edge(nq_h&x_h); sh=FC.edge(nq_l&x_l)                      # both make it -> follow
+        return frame(b,lg,sh)
+    return sf
+def grid_own(syms):
+    g={}
+    for s in syms:
+        for v in ('with','against'): g['%s_%s'%(v,s)]=[dict(w=w,thr=t) for w in W for t in (1.0,1.5,2.0)]
+    return g
+def make_own(delay_s=0):
+    """risk-gauge markets (rates, FX, metals, oil): the market's own move z over w minutes; 'with' = NQ follows the sign of the move, 'against' = opposite sign."""
+    def sf(bars,p):
+        b=iface.as_arrays(bars); n=len(b['c']); v,sym=p['variant'].split('_',1); w=int(p['w']); thr=p['thr']
+        z=np.nan_to_num(at(b,sym,'zown%d'%w,delay_s),nan=0)
+        up=FC.edge(z>=thr); dn=FC.edge(z<=-thr)
+        lg,sh=(up,dn) if v=='with' else (dn,up)
+        return frame(b,lg,sh)
+    return sf
+def state_from(sf):
+    import pandas as pd
+    def st(bars,p):
+        s=sf(bars,p); x=np.full(len(bars) if hasattr(bars,'__len__') else 0,np.nan)
+        if len(s): x[s.bar_idx.values]=s.side.values
+        return pd.Series(x).ffill().fillna(0).values.astype(np.int8)
+    return st
+
+def grid_etf(syms):
+    g={}
+    for s in syms:
+        for v in ('follow','revert'): g['%s_%s'%(v,s)]=[dict(w=w,thr=t) for w in W for t in (1.5,2.0)]
+    return g
+def make_etf(delay_s=5):
+    def sf(bars,p):
+        b=iface.as_arrays(bars); v,sym=p['variant'].split('_',1); w=int(p['w']); thr=p['thr']
+        z=np.nan_to_num(at(b,'UWX','zrel%d_%s'%(w,sym),delay_s),nan=0); up=FC.edge(z>=thr); dn=FC.edge(z<=-thr)
+        lg,sh=(up,dn) if v=='follow' else (dn,up); return frame(b,lg,sh)
+    return sf
+def make_breadth(delay_s=5):
+    """share of the 7 megacaps with a positive w-minute return: follow = long when >= share, short when <= 1-share; fade = opposite"""
+    def sf(bars,p):
+        b=iface.as_arrays(bars); v=p['variant']; w=int(p['w']); sh_=p['share']
+        a=at(b,'MEGA','brup%d'%w,delay_s); ok=np.isfinite(a); up=FC.edge(ok&(a>=sh_-1e-9)); dn=FC.edge(ok&(a<=1-sh_+1e-9))
+        lg,sh=(up,dn) if v=='breadth_follow' else (dn,up); return frame(b,lg,sh)
+    return sf
+def make_tide(delay_s=5):
+    def sf(bars,p):
+        b=iface.as_arrays(bars); v=p['variant']; w=int(p['w']); thr=p['thr']
+        z=np.nan_to_num(at(b,'TIDE','tz%d'%w,delay_s),nan=0); up=FC.edge(z>=thr); dn=FC.edge(z<=-thr)
+        lg,sh=(up,dn) if v=='follow' else (dn,up); return frame(b,lg,sh)
+    return sf
+
+def make_optflow(delay_s=5):
+    """options flow z (net delta of options ticks 'nd' or signed alert premium 'fa') of QQQ / SPY / IWM over w minutes; variant = <follow|revert>_<nd|fa>_<T>"""
+    def sf(bars,p):
+        b=iface.as_arrays(bars); v,kind,T=p['variant'].split('_'); w=int(p['w']); thr=p['thr']
+        z=np.nan_to_num(at(b,'UWFLOW','%sz%d_%s'%(kind,w,T),delay_s),nan=0); up=FC.edge(z>=thr); dn=FC.edge(z<=-thr)
+        lg,sh=(up,dn) if v=='follow' else (dn,up); return frame(b,lg,sh)
+    return sf
+
+def grid_leaders(syms):
+    g={}
+    for s in syms:
+        for v in ('follow','revert'): g['%s_%s'%(v,s)]=[dict(w=w,thr=t) for w in (5,15) for t in (1.5,2.0)]
+    return g
+
+```
+### triggers_d/xm_rates.py (verbatim)
+```python
+"""W-GRIDD family E trigger: rates. Treasury futures (ZN, ZB) own-move z over w minutes as an NQ trigger, both signs."""
+import sys, os
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+import xm_base as XB
+FAMILY='xmarket'; NAME='rates'; OWNER='W-GRIDD'; DATA_NEED='ZN / ZB 1-minute bars real time (CME feed); no L2'
+SYMS=['ZN','ZB']; DEFAULTS=dict(variant='against_ZN',w=5,thr=1.5); GRID=XB.grid_own(SYMS); GRID_AXES=('w','thr')
+signal_fn=XB.make_own()
+state_fn=XB.state_from(signal_fn)
+
+```
+### triggers_d/fd_common.py edge() and events_to_frame() (verbatim excerpts)
+```python
+def edge(m):
+    m=np.asarray(m,bool).copy(); e=m.copy(); e[1:]&=~m[:-1]; e[0]=False; return e
+# ...
+def events_to_frame(b,lg,sh,fired=None,leg=None):
+    """combine long / short masks into the iface frame; a bar with both is dropped."""
+    from th_swap import iface
+    both=lg&sh; lg=lg&~both; sh=sh&~both
+    idx=np.flatnonzero(lg|sh); side=np.where(lg[idx],1,-1)
+    out=iface.out_frame(side,idx,b['t_close'])
+    for k,v in exit_columns(b,idx,side,fired=fired,leg=leg).items(): out[k]=v
+    return out
+```
+### ZN 1-MINUTE CLOSES AND z (w = 1) FOR 01:55-08:35 ET, 2026-11-06 / 11-09 / 11-10 (so the port can be checked without ZN ticks; sigma is blank where r1 = 0 because r1/z cannot recover it)
+ZN store: dense 1-minute grid, t0 = 2023-04-02 22:00:00 UTC (2023-04-02 22:00:00), 1902240 minutes, last minute with a close 2026-11-10 07:59:00 UTC; z = zown1 = r1 / sigma, r1 = close[k] / close[k-1] - 1, sigma = trailing 4,320-minute (3 trading days on the dense grid; NaN minutes are skipped, min 600 values) rolling std of r1 shifted by one minute (fd_xm.py rollstd). Columns: minute START (ET), ZN close, r1 (basis points = r1 x 1e4), sigma (basis points, = r1/z), z, trigger condition at thr 1.0 (UP z>=1.0 / DN z<=-1.0; with_ZN: UP -> NQ long edge, DN -> NQ short edge; the signal fires on the first NQ bar whose close is at or after minute START + 60 s).
+
+#### ZN 1-minute table, 2026-11-06 01:55-08:35 ET (401 minutes in the window, 398 with a ZN close, 395 with a finite z, 13 UP, 16 DN)
+| minute start ET | ZN close | r1 bp | sigma bp | z | cond |
+|---|---|---|---|---|---|
+| 01:55 | 107.3750 | +0.00 |  | +0.000 |  |
+| 01:56 | 107.3750 | +0.00 |  | +0.000 |  |
+| 01:57 | 107.3594 | -1.45 | 1.46 | -0.996 |  |
+| 01:58 | 107.3438 | -1.46 | 1.46 | -0.997 |  |
+| 01:59 | 107.3438 | +0.00 |  | +0.000 |  |
+| 02:00 | 107.3438 | +0.00 |  | +0.000 |  |
+| 02:01 | 107.3594 | +1.46 | 1.46 | +0.997 |  |
+| 02:02 | 107.3594 | +0.00 |  | +0.000 |  |
+| 02:03 | 107.3750 | +1.46 | 1.46 | +0.997 |  |
+| 02:04 | 107.3750 | +0.00 |  | +0.000 |  |
+| 02:05 | 107.3594 | -1.45 | 1.46 | -0.997 |  |
+| 02:06 | 107.3906 | +2.91 | 1.46 | +1.994 | UP |
+| 02:07 | 107.4062 | +1.46 | 1.46 | +0.997 |  |
+| 02:08 | 107.4219 | +1.45 | 1.46 | +0.996 |  |
+| 02:09 | 107.4219 | +0.00 |  | +0.000 |  |
+| 02:10 | 107.4219 | +0.00 |  | +0.000 |  |
+| 02:11 | 107.4219 | +0.00 |  | +0.000 |  |
+| 02:12 | 107.4219 | +0.00 |  | +0.000 |  |
+| 02:13 | 107.4219 | +0.00 |  | +0.000 |  |
+| 02:14 | 107.4062 | -1.45 | 1.46 | -0.997 |  |
+| 02:15 | 107.3906 | -1.45 | 1.46 | -0.997 |  |
+| 02:16 | 107.3750 | -1.45 | 1.46 | -0.997 |  |
+| 02:17 | 107.3594 | -1.45 | 1.46 | -0.997 |  |
+| 02:18 | 107.3594 | +0.00 |  | +0.000 |  |
+| 02:19 | 107.3594 | +0.00 |  | +0.000 |  |
+| 02:20 | 107.3594 | +0.00 |  | +0.000 |  |
+| 02:21 | 107.3750 | +1.46 | 1.46 | +0.997 |  |
+| 02:22 | 107.3906 | +1.46 | 1.46 | +0.997 |  |
+| 02:23 | 107.4062 | +1.46 | 1.46 | +0.997 |  |
+| 02:24 | 107.3906 | -1.45 | 1.46 | -0.997 |  |
+| 02:25 | 107.3906 | +0.00 |  | +0.000 |  |
+| 02:26 | 107.3906 | +0.00 |  | +0.000 |  |
+| 02:27 | 107.4062 | +1.46 | 1.46 | +0.998 |  |
+| 02:28 | 107.3906 | -1.45 | 1.46 | -0.997 |  |
+| 02:29 | 107.3906 | +0.00 |  | +0.000 |  |
+| 02:30 | 107.4062 | +1.46 | 1.46 | +0.997 |  |
+| 02:31 | 107.4062 | +0.00 |  | +0.000 |  |
+| 02:32 | 107.4062 | +0.00 |  | +0.000 |  |
+| 02:33 | 107.4219 | +1.45 | 1.46 | +0.996 |  |
+| 02:34 | 107.4375 | +1.45 | 1.46 | +0.996 |  |
+| 02:35 | 107.4375 | +0.00 |  | +0.000 |  |
+| 02:36 | 107.4531 | +1.45 | 1.46 | +0.997 |  |
+| 02:37 | 107.4688 | +1.45 | 1.46 | +0.996 |  |
+| 02:38 | 107.4531 | -1.45 | 1.46 | -0.996 |  |
+| 02:39 | 107.4375 | -1.45 | 1.46 | -0.996 |  |
+| 02:40 | 107.3906 | -4.36 | 1.46 | -2.989 | DN |
+| 02:41 | 107.4062 | +1.46 | 1.46 | +0.996 |  |
+| 02:42 | 107.3906 | -1.45 | 1.46 | -0.996 |  |
+| 02:43 | 107.3906 | +0.00 |  | +0.000 |  |
+| 02:44 | 107.4062 | +1.46 | 1.46 | +0.996 |  |
+| 02:45 | 107.3750 | -2.91 | 1.46 | -1.991 | DN |
+| 02:46 | 107.3906 | +1.46 | 1.46 | +0.996 |  |
+| 02:47 | 107.3750 | -1.45 | 1.46 | -0.995 |  |
+| 02:48 | 107.3594 | -1.45 | 1.46 | -0.995 |  |
+| 02:49 | 107.3594 | +0.00 |  | +0.000 |  |
+| 02:50 | 107.3594 | +0.00 |  | +0.000 |  |
+| 02:51 | 107.3594 | +0.00 |  | +0.000 |  |
+| 02:52 | 107.3750 | +1.46 | 1.46 | +0.996 |  |
+| 02:53 | 107.3281 | -4.37 | 1.46 | -2.986 | DN |
+| 02:54 | 107.3438 | +1.46 | 1.46 | +0.995 |  |
+| 02:55 | 107.3750 | +2.91 | 1.46 | +1.989 | UP |
+| 02:56 | 107.3906 | +1.46 | 1.46 | +0.994 |  |
+| 02:57 | 107.3906 | +0.00 |  | +0.000 |  |
+| 02:58 | 107.3906 | +0.00 |  | +0.000 |  |
+| 02:59 | 107.4062 | +1.46 | 1.46 | +0.994 |  |
+| 03:00 | 107.4219 | +1.45 | 1.46 | +0.993 |  |
+| 03:01 | 107.4062 | -1.45 | 1.46 | -0.993 |  |
+| 03:02 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:03 | 107.4219 | +1.45 | 1.46 | +0.993 |  |
+| 03:04 | 107.4062 | -1.45 | 1.46 | -0.993 |  |
+| 03:05 | 107.3906 | -1.45 | 1.46 | -0.993 |  |
+| 03:06 | 107.3750 | -1.45 | 1.46 | -0.993 |  |
+| 03:07 | 107.3906 | +1.46 | 1.46 | +0.994 |  |
+| 03:08 | 107.4062 | +1.46 | 1.46 | +0.994 |  |
+| 03:09 | 107.4219 | +1.45 | 1.47 | +0.993 |  |
+| 03:10 | 107.3750 | -4.36 | 1.47 | -2.978 | DN |
+| 03:11 | 107.4062 | +2.91 | 1.47 | +1.984 | UP |
+| 03:12 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:13 | 107.3906 | -1.45 | 1.47 | -0.992 |  |
+| 03:14 | 107.4062 | +1.46 | 1.47 | +0.992 |  |
+| 03:15 | 107.3906 | -1.45 | 1.47 | -0.992 |  |
+| 03:16 | 107.3750 | -1.45 | 1.47 | -0.992 |  |
+| 03:17 | 107.3906 | +1.46 | 1.47 | +0.992 |  |
+| 03:18 | 107.3906 | +0.00 |  | +0.000 |  |
+| 03:19 | 107.3906 | +0.00 |  | +0.000 |  |
+| 03:20 | 107.3906 | +0.00 |  | +0.000 |  |
+| 03:21 | 107.3906 | +0.00 |  | +0.000 |  |
+| 03:22 | 107.3906 | +0.00 |  | +0.000 |  |
+| 03:23 | 107.4062 | +1.46 | 1.47 | +0.992 |  |
+| 03:24 | 107.3906 | -1.45 | 1.47 | -0.992 |  |
+| 03:25 | 107.3906 | +0.00 |  | +0.000 |  |
+| 03:26 | 107.3906 | +0.00 |  | +0.000 |  |
+| 03:27 | 107.3750 | -1.45 | 1.47 | -0.992 |  |
+| 03:28 | 107.3750 | +0.00 |  | +0.000 |  |
+| 03:29 | 107.3906 | +1.46 | 1.47 | +0.993 |  |
+| 03:30 | 107.4062 | +1.46 | 1.47 | +0.992 |  |
+| 03:31 | 107.3906 | -1.45 | 1.47 | -0.992 |  |
+| 03:32 | 107.4062 | +1.46 | 1.47 | +0.992 |  |
+| 03:33 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:34 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:35 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:36 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:37 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:38 | 107.4062 | +0.00 |  | +0.000 |  |
+| 03:39 | 107.3906 | -1.45 | 1.47 | -0.992 |  |
+| 03:40 | 107.4062 | +1.46 | 1.47 | +0.993 |  |
+| 03:41 | 107.3594 | -4.36 | 1.47 | -2.978 | DN |
+| 03:42 | 107.3594 | +0.00 |  | +0.000 |  |
+| 03:43 | 107.3750 | +1.46 | 1.47 | +0.992 |  |
+| 03:44 | 107.3594 | -1.45 | 1.47 | -0.992 |  |
+| 03:45 | 107.3750 | +1.46 | 1.47 | +0.992 |  |
+| 03:46 | 107.3594 | -1.45 | 1.47 | -0.992 |  |
+| 03:47 | 107.3594 | +0.00 |  | +0.000 |  |
+| 03:48 | 107.3594 | +0.00 |  | +0.000 |  |
+| 03:49 | 107.3438 | -1.46 | 1.47 | -0.992 |  |
+| 03:50 | 107.3438 | +0.00 |  | +0.000 |  |
+| 03:51 | 107.3438 | +0.00 |  | +0.000 |  |
+| 03:52 | 107.3281 | -1.46 | 1.47 | -0.992 |  |
+| 03:53 | 107.3281 | +0.00 |  | +0.000 |  |
+| 03:54 | 107.3281 | +0.00 |  | +0.000 |  |
+| 03:55 | 107.3281 | +0.00 |  | +0.000 |  |
+| 03:56 | 107.3281 | +0.00 |  | +0.000 |  |
+| 03:57 | 107.3438 | +1.46 | 1.47 | +0.993 |  |
+| 03:58 | 107.3438 | +0.00 |  | +0.000 |  |
+| 03:59 | 107.3438 | +0.00 |  | +0.000 |  |
+| 04:00 | 107.3594 | +1.46 | 1.47 | +0.993 |  |
+| 04:01 | 107.3594 | +0.00 |  | +0.000 |  |
+| 04:02 | 107.3594 | +0.00 |  | +0.000 |  |
+| 04:03 | 107.3594 | +0.00 |  | +0.000 |  |
+| 04:04 | 107.3594 | +0.00 |  | +0.000 |  |
+| 04:05 | 107.3438 | -1.46 | 1.46 | -0.994 |  |
+| 04:06 | 107.3438 | +0.00 |  | +0.000 |  |
+| 04:07 | 107.3438 | +0.00 |  | +0.000 |  |
+| 04:08 | 107.3281 | -1.46 | 1.46 | -0.995 |  |
+| 04:09 | 107.3438 | +1.46 | 1.46 | +0.995 |  |
+| 04:10 | 107.3438 | +0.00 |  | +0.000 |  |
+| 04:11 | 107.3281 | -1.46 | 1.46 | -0.995 |  |
+| 04:12 | 107.3281 | +0.00 |  | +0.000 |  |
+| 04:13 | 107.3125 | -1.46 | 1.46 | -0.995 |  |
+| 04:14 | 107.3281 | +1.46 | 1.46 | +0.995 |  |
+| 04:15 | 107.3125 | -1.46 | 1.46 | -0.995 |  |
+| 04:16 | 107.3281 | +1.46 | 1.46 | +0.995 |  |
+| 04:17 | 107.3281 | +0.00 |  | +0.000 |  |
+| 04:18 | 107.3125 | -1.46 | 1.46 | -0.995 |  |
+| 04:19 | 107.3281 | +1.46 | 1.46 | +0.995 |  |
+| 04:20 | 107.3281 | +0.00 |  | +0.000 |  |
+| 04:21 | 107.3438 | +1.46 | 1.46 | +0.995 |  |
+| 04:22 | 107.3281 | -1.46 | 1.46 | -0.995 |  |
+| 04:23 | 107.3438 | +1.46 | 1.46 | +0.995 |  |
+| 04:24 | 107.3438 | +0.00 |  | +0.000 |  |
+| 04:25 | 107.3594 | +1.46 | 1.46 | +0.995 |  |
+| 04:26 | 107.3594 | +0.00 |  | +0.000 |  |
+| 04:27 | 107.3594 | +0.00 |  | +0.000 |  |
+| 04:28 | 107.3750 | +1.46 | 1.46 | +0.995 |  |
+| 04:29 | 107.3750 | +0.00 |  | +0.000 |  |
+| 04:30 | 107.3125 | -5.82 | 1.46 | -3.981 | DN |
+| 04:31 | 107.3125 | +0.00 |  | +0.000 |  |
+| 04:32 | 107.3125 | +0.00 |  | +0.000 |  |
+| 04:33 | 107.3125 | +0.00 |  | +0.000 |  |
+| 04:34 | 107.2969 | -1.46 | 1.46 | -0.994 |  |
+| 04:35 | 107.2812 | -1.46 | 1.47 | -0.994 |  |
+| 04:36 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:37 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:38 | 107.2969 | +1.46 | 1.47 | +0.994 |  |
+| 04:39 | 107.3125 | +1.46 | 1.47 | +0.994 |  |
+| 04:40 | 107.2969 | -1.46 | 1.47 | -0.994 |  |
+| 04:41 | 107.2969 | +0.00 |  | +0.000 |  |
+| 04:42 | 107.2812 | -1.46 | 1.47 | -0.994 |  |
+| 04:43 | 107.2656 | -1.46 | 1.47 | -0.994 |  |
+| 04:44 | 107.2656 | +0.00 |  | +0.000 |  |
+| 04:45 | 107.2812 | +1.46 | 1.47 | +0.994 |  |
+| 04:46 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:47 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:48 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:49 | 107.2969 | +1.46 | 1.47 | +0.994 |  |
+| 04:50 | 107.2812 | -1.46 | 1.47 | -0.994 |  |
+| 04:51 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:52 | 107.2656 | -1.46 | 1.47 | -0.994 |  |
+| 04:53 | 107.2969 | +2.91 | 1.47 | +1.988 | UP |
+| 04:54 | 107.2812 | -1.46 | 1.47 | -0.993 |  |
+| 04:55 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:56 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:57 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:58 | 107.2812 | +0.00 |  | +0.000 |  |
+| 04:59 | 107.3125 | +2.91 | 1.47 | +1.988 | UP |
+| 05:00 | 107.2969 | -1.46 | 1.47 | -0.993 |  |
+| 05:01 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:02 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:04 | 107.2969 |  |  |  |  |
+| 05:05 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:06 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:07 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:08 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:09 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:10 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:11 | 107.3281 | +2.91 | 1.47 | +1.987 | UP |
+| 05:12 | 107.2969 | -2.91 | 1.47 | -1.986 | DN |
+| 05:13 | 107.2969 | +0.00 |  | +0.000 |  |
+| 05:14 | 107.2812 | -1.46 | 1.47 | -0.993 |  |
+| 05:15 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:16 | 107.2969 | +1.46 | 1.47 | +0.993 |  |
+| 05:17 | 107.2812 | -1.46 | 1.47 | -0.992 |  |
+| 05:18 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:19 | 107.2656 | -1.46 | 1.47 | -0.993 |  |
+| 05:20 | 107.2812 | +1.46 | 1.47 | +0.993 |  |
+| 05:21 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:22 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:23 | 107.2656 | -1.46 | 1.47 | -0.993 |  |
+| 05:24 | 107.2812 | +1.46 | 1.47 | +0.993 |  |
+| 05:25 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:27 | 107.2656 |  |  |  |  |
+| 05:28 | 107.2656 | +0.00 |  | +0.000 |  |
+| 05:29 | 107.2812 | +1.46 | 1.47 | +0.993 |  |
+| 05:30 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:31 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:32 | 107.2656 | -1.46 | 1.47 | -0.993 |  |
+| 05:33 | 107.2812 | +1.46 | 1.47 | +0.993 |  |
+| 05:34 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:35 | 107.2812 | +0.00 |  | +0.000 |  |
+| 05:36 | 107.2656 | -1.46 | 1.47 | -0.993 |  |
+| 05:37 | 107.2656 | +0.00 |  | +0.000 |  |
+| 05:38 | 107.2656 | +0.00 |  | +0.000 |  |
+| 05:39 | 107.2656 | +0.00 |  | +0.000 |  |
+| 05:40 | 107.2500 | -1.46 | 1.47 | -0.993 |  |
+| 05:41 | 107.2500 | +0.00 |  | +0.000 |  |
+| 05:42 | 107.2344 | -1.46 | 1.47 | -0.993 |  |
+| 05:43 | 107.2344 | +0.00 |  | +0.000 |  |
+| 05:44 | 107.2500 | +1.46 | 1.47 | +0.993 |  |
+| 05:45 | 107.2500 | +0.00 |  | +0.000 |  |
+| 05:46 | 107.2500 | +0.00 |  | +0.000 |  |
+| 05:47 | 107.2656 | +1.46 | 1.47 | +0.993 |  |
+| 05:48 | 107.2656 | +0.00 |  | +0.000 |  |
+| 05:49 | 107.2656 | +0.00 |  | +0.000 |  |
+| 05:50 | 107.2500 | -1.46 | 1.47 | -0.993 |  |
+| 05:51 | 107.2500 | +0.00 |  | +0.000 |  |
+| 05:52 | 107.2344 | -1.46 | 1.47 | -0.993 |  |
+| 05:53 | 107.2500 | +1.46 | 1.47 | +0.992 |  |
+| 05:54 | 107.2500 | +0.00 |  | +0.000 |  |
+| 05:55 | 107.2500 | +0.00 |  | +0.000 |  |
+| 05:56 | 107.2500 | +0.00 |  | +0.000 |  |
+| 05:57 | 107.2344 | -1.46 | 1.47 | -0.993 |  |
+| 05:58 | 107.2500 | +1.46 | 1.47 | +0.992 |  |
+| 05:59 | 107.2656 | +1.46 | 1.47 | +0.992 |  |
+| 06:00 | 107.2656 | +0.00 |  | +0.000 |  |
+| 06:01 | 107.2656 | +0.00 |  | +0.000 |  |
+| 06:02 | 107.2500 | -1.46 | 1.47 | -0.992 |  |
+| 06:03 | 107.2500 | +0.00 |  | +0.000 |  |
+| 06:04 | 107.2344 | -1.46 | 1.47 | -0.992 |  |
+| 06:05 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:06 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:07 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:08 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:09 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:10 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:11 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:12 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:13 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:14 | 107.2188 | -1.46 | 1.47 | -0.993 |  |
+| 06:15 | 107.2344 | +1.46 | 1.47 | +0.993 |  |
+| 06:16 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:17 | 107.2344 | +0.00 |  | +0.000 |  |
+| 06:18 | 107.2188 | -1.46 | 1.47 | -0.994 |  |
+| 06:19 | 107.2188 | +0.00 |  | +0.000 |  |
+| 06:20 | 107.2344 | +1.46 | 1.47 | +0.993 |  |
+| 06:21 | 107.2188 | -1.46 | 1.47 | -0.993 |  |
+| 06:22 | 107.2031 | -1.46 | 1.47 | -0.993 |  |
+| 06:23 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:25 | 107.2188 |  |  |  |  |
+| 06:26 | 107.2031 | -1.46 | 1.47 | -0.993 |  |
+| 06:27 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:28 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:29 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:30 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:31 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:32 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:33 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:34 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:35 | 107.1875 | -1.46 | 1.47 | -0.993 |  |
+| 06:36 | 107.1875 | +0.00 |  | +0.000 |  |
+| 06:37 | 107.2031 | +1.46 | 1.47 | +0.994 |  |
+| 06:38 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:39 | 107.2188 | +1.46 | 1.47 | +0.994 |  |
+| 06:40 | 107.1875 | -2.91 | 1.47 | -1.986 | DN |
+| 06:41 | 107.2031 | +1.46 | 1.47 | +0.993 |  |
+| 06:42 | 107.1875 | -1.46 | 1.47 | -0.993 |  |
+| 06:43 | 107.2031 | +1.46 | 1.47 | +0.993 |  |
+| 06:44 | 107.1875 | -1.46 | 1.47 | -0.992 |  |
+| 06:45 | 107.1719 | -1.46 | 1.47 | -0.993 |  |
+| 06:46 | 107.1719 | +0.00 |  | +0.000 |  |
+| 06:47 | 107.1875 | +1.46 | 1.47 | +0.993 |  |
+| 06:48 | 107.1875 | +0.00 |  | +0.000 |  |
+| 06:49 | 107.1719 | -1.46 | 1.47 | -0.993 |  |
+| 06:50 | 107.1719 | +0.00 |  | +0.000 |  |
+| 06:51 | 107.1719 | +0.00 |  | +0.000 |  |
+| 06:52 | 107.1875 | +1.46 | 1.47 | +0.993 |  |
+| 06:53 | 107.2031 | +1.46 | 1.47 | +0.993 |  |
+| 06:54 | 107.1875 | -1.46 | 1.47 | -0.992 |  |
+| 06:55 | 107.2031 | +1.46 | 1.47 | +0.993 |  |
+| 06:56 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:57 | 107.1875 | -1.46 | 1.47 | -0.993 |  |
+| 06:58 | 107.2031 | +1.46 | 1.47 | +0.993 |  |
+| 06:59 | 107.1875 | -1.46 | 1.47 | -0.993 |  |
+| 07:00 | 107.2031 | +1.46 | 1.47 | +0.993 |  |
+| 07:01 | 107.2031 | +0.00 |  | +0.000 |  |
+| 07:02 | 107.1875 | -1.46 | 1.47 | -0.993 |  |
+| 07:03 | 107.1875 | +0.00 |  | +0.000 |  |
+| 07:04 | 107.1875 | +0.00 |  | +0.000 |  |
+| 07:05 | 107.1719 | -1.46 | 1.47 | -0.993 |  |
+| 07:06 | 107.1562 | -1.46 | 1.47 | -0.993 |  |
+| 07:07 | 107.1562 | +0.00 |  | +0.000 |  |
+| 07:08 | 107.1719 | +1.46 | 1.47 | +0.993 |  |
+| 07:09 | 107.1562 | -1.46 | 1.47 | -0.993 |  |
+| 07:10 | 107.1562 | +0.00 |  | +0.000 |  |
+| 07:11 | 107.1562 | +0.00 |  | +0.000 |  |
+| 07:12 | 107.1719 | +1.46 | 1.47 | +0.993 |  |
+| 07:13 | 107.1719 | +0.00 |  | +0.000 |  |
+| 07:14 | 107.1719 | +0.00 |  | +0.000 |  |
+| 07:15 | 107.1875 | +1.46 | 1.47 | +0.993 |  |
+| 07:16 | 107.1719 | -1.46 | 1.47 | -0.993 |  |
+| 07:17 | 107.1719 | +0.00 |  | +0.000 |  |
+| 07:18 | 107.1562 | -1.46 | 1.47 | -0.993 |  |
+| 07:19 | 107.1719 | +1.46 | 1.47 | +0.993 |  |
+| 07:20 | 107.2031 | +2.92 | 1.47 | +1.986 | UP |
+| 07:21 | 107.1719 | -2.92 | 1.47 | -1.985 | DN |
+| 07:22 | 107.2031 | +2.92 | 1.47 | +1.985 | UP |
+| 07:23 | 107.1719 | -2.92 | 1.47 | -1.984 | DN |
+| 07:24 | 107.1719 | +0.00 |  | +0.000 |  |
+| 07:25 | 107.1719 | +0.00 |  | +0.000 |  |
+| 07:26 | 107.1719 | +0.00 |  | +0.000 |  |
+| 07:27 | 107.1562 | -1.46 | 1.47 | -0.991 |  |
+| 07:28 | 107.1562 | +0.00 |  | +0.000 |  |
+| 07:29 | 107.1406 | -1.46 | 1.47 | -0.992 |  |
+| 07:30 | 107.1562 | +1.46 | 1.47 | +0.992 |  |
+| 07:31 | 107.1406 | -1.46 | 1.47 | -0.991 |  |
+| 07:32 | 107.1406 | +0.00 |  | +0.000 |  |
+| 07:33 | 107.1406 | +0.00 |  | +0.000 |  |
+| 07:34 | 107.1250 | -1.46 | 1.47 | -0.992 |  |
+| 07:35 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:36 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:37 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:38 | 107.1406 | +1.46 | 1.47 | +0.992 |  |
+| 07:39 | 107.1562 | +1.46 | 1.47 | +0.991 |  |
+| 07:40 | 107.1406 | -1.46 | 1.47 | -0.991 |  |
+| 07:41 | 107.1562 | +1.46 | 1.47 | +0.991 |  |
+| 07:42 | 107.1250 | -2.92 | 1.47 | -1.983 | DN |
+| 07:43 | 107.1406 | +1.46 | 1.47 | +0.992 |  |
+| 07:44 | 107.1250 | -1.46 | 1.47 | -0.991 |  |
+| 07:45 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:46 | 107.1094 | -1.46 | 1.47 | -0.991 |  |
+| 07:47 | 107.0938 | -1.46 | 1.47 | -0.991 |  |
+| 07:48 | 107.1094 | +1.46 | 1.47 | +0.991 |  |
+| 07:49 | 107.1250 | +1.46 | 1.47 | +0.991 |  |
+| 07:50 | 107.1094 | -1.46 | 1.47 | -0.991 |  |
+| 07:51 | 107.1406 | +2.92 | 1.47 | +1.982 | UP |
+| 07:52 | 107.1250 | -1.46 | 1.47 | -0.990 |  |
+| 07:53 | 107.1406 | +1.46 | 1.47 | +0.991 |  |
+| 07:54 | 107.1250 | -1.46 | 1.47 | -0.990 |  |
+| 07:55 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:56 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:57 | 107.1406 | +1.46 | 1.47 | +0.991 |  |
+| 07:58 | 107.1250 | -1.46 | 1.47 | -0.990 |  |
+| 07:59 | 107.1250 | +0.00 |  | +0.000 |  |
+| 08:00 | 107.1094 | -1.46 | 1.47 | -0.990 |  |
+| 08:01 | 107.1250 | +1.46 | 1.47 | +0.991 |  |
+| 08:02 | 107.1094 | -1.46 | 1.47 | -0.991 |  |
+| 08:03 | 107.1250 | +1.46 | 1.47 | +0.991 |  |
+| 08:04 | 107.0938 | -2.92 | 1.47 | -1.981 | DN |
+| 08:05 | 107.0938 | +0.00 |  | +0.000 |  |
+| 08:06 | 107.1094 | +1.46 | 1.47 | +0.991 |  |
+| 08:07 | 107.1094 | +0.00 |  | +0.000 |  |
+| 08:08 | 107.1094 | +0.00 |  | +0.000 |  |
+| 08:09 | 107.1094 | +0.00 |  | +0.000 |  |
+| 08:10 | 107.1094 | +0.00 |  | +0.000 |  |
+| 08:11 | 107.1250 | +1.46 | 1.47 | +0.991 |  |
+| 08:12 | 107.1562 | +2.92 | 1.47 | +1.980 | UP |
+| 08:13 | 107.1406 | -1.46 | 1.47 | -0.989 |  |
+| 08:14 | 107.1250 | -1.46 | 1.47 | -0.990 |  |
+| 08:15 | 107.1406 | +1.46 | 1.47 | +0.991 |  |
+| 08:16 | 107.0938 | -4.37 | 1.47 | -2.971 | DN |
+| 08:17 | 107.1250 | +2.92 | 1.47 | +1.980 | UP |
+| 08:18 | 107.0938 | -2.92 | 1.47 | -1.978 | DN |
+| 08:19 | 107.0781 | -1.46 | 1.48 | -0.989 |  |
+| 08:20 | 107.0781 | +0.00 |  | +0.000 |  |
+| 08:21 | 107.0781 | +0.00 |  | +0.000 |  |
+| 08:22 | 107.0938 | +1.46 | 1.48 | +0.989 |  |
+| 08:23 | 107.1094 | +1.46 | 1.48 | +0.989 |  |
+| 08:24 | 107.0938 | -1.46 | 1.48 | -0.989 |  |
+| 08:25 | 107.0938 | +0.00 |  | +0.000 |  |
+| 08:26 | 107.1094 | +1.46 | 1.48 | +0.989 |  |
+| 08:27 | 107.0938 | -1.46 | 1.47 | -0.991 |  |
+| 08:28 | 107.1094 | +1.46 | 1.47 | +0.993 |  |
+| 08:29 | 107.1250 | +1.46 | 1.46 | +0.997 |  |
+| 08:30 | 106.9375 | -17.50 | 1.46 | -11.961 | DN |
+| 08:31 | 106.9062 | -2.92 | 1.49 | -1.966 | DN |
+| 08:32 | 106.9062 | +0.00 |  | +0.000 |  |
+| 08:33 | 106.9219 | +1.46 | 1.48 | +0.986 |  |
+| 08:34 | 107.0000 | +7.31 | 1.48 | +4.931 | UP |
+| 08:35 | 107.0312 | +2.92 | 1.48 | +1.967 | UP |
+(minutes with no ZN close, or no z, are omitted from the list; a missing close at minute k makes r1 NaN at k and k+1.)
+
+#### ZN 1-minute table, 2026-11-09 01:55-08:35 ET (401 minutes in the window, 383 with a ZN close, 368 with a finite z, 14 UP, 13 DN)
+| minute start ET | ZN close | r1 bp | sigma bp | z | cond |
+|---|---|---|---|---|---|
+| 01:55 | 107.1250 | -1.46 | 1.50 | -0.971 |  |
+| 01:56 | 107.1406 | +1.46 | 1.50 | +0.971 |  |
+| 01:57 | 107.1250 | -1.46 | 1.50 | -0.971 |  |
+| 01:58 | 107.1406 | +1.46 | 1.50 | +0.971 |  |
+| 01:59 | 107.1562 | +1.46 | 1.50 | +0.970 |  |
+| 02:00 | 107.1875 | +2.92 | 1.50 | +1.940 | UP |
+| 02:01 | 107.1719 | -1.46 | 1.51 | -0.968 |  |
+| 02:02 | 107.1719 | +0.00 |  | +0.000 |  |
+| 02:03 | 107.1719 | +0.00 |  | +0.000 |  |
+| 02:04 | 107.1562 | -1.46 | 1.50 | -0.969 |  |
+| 02:05 | 107.1562 | +0.00 |  | +0.000 |  |
+| 02:06 | 107.1562 | +0.00 |  | +0.000 |  |
+| 02:07 | 107.1562 | +0.00 |  | +0.000 |  |
+| 02:08 | 107.1719 | +1.46 | 1.50 | +0.971 |  |
+| 02:09 | 107.1719 | +0.00 |  | +0.000 |  |
+| 02:10 | 107.1562 | -1.46 | 1.50 | -0.971 |  |
+| 02:11 | 107.1719 | +1.46 | 1.50 | +0.970 |  |
+| 02:12 | 107.1875 | +1.46 | 1.50 | +0.970 |  |
+| 02:13 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:14 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:15 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:16 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:17 | 107.2031 | +1.46 | 1.50 | +0.971 |  |
+| 02:18 | 107.2188 | +1.46 | 1.50 | +0.971 |  |
+| 02:19 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:20 | 107.2031 | -1.46 | 1.50 | -0.970 |  |
+| 02:21 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:22 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:23 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:24 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:25 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:26 | 107.2188 | +1.46 | 1.50 | +0.971 |  |
+| 02:27 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:28 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:29 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:30 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:31 | 107.2031 | -1.46 | 1.50 | -0.972 |  |
+| 02:32 | 107.2188 | +1.46 | 1.50 | +0.972 |  |
+| 02:33 | 107.1875 | -2.91 | 1.50 | -1.942 | DN |
+| 02:34 | 107.2031 | +1.46 | 1.50 | +0.970 |  |
+| 02:35 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:36 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:37 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:38 | 107.2188 | +1.46 | 1.50 | +0.971 |  |
+| 02:39 | 107.2031 | -1.46 | 1.50 | -0.971 |  |
+| 02:40 | 107.1875 | -1.46 | 1.50 | -0.970 |  |
+| 02:41 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:42 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:43 | 107.2031 | +1.46 | 1.50 | +0.974 |  |
+| 02:44 | 107.2188 | +1.46 | 1.50 | +0.974 |  |
+| 02:45 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:46 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:47 | 107.2188 | +0.00 |  | +0.000 |  |
+| 02:48 | 107.2031 | -1.46 | 1.49 | -0.976 |  |
+| 02:49 | 107.1875 | -1.46 | 1.49 | -0.976 |  |
+| 02:50 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:51 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:52 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:53 | 107.2031 | +1.46 | 1.49 | +0.976 |  |
+| 02:54 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:55 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:56 | 107.2031 | +0.00 |  | +0.000 |  |
+| 02:57 | 107.1875 | -1.46 | 1.49 | -0.981 |  |
+| 02:58 | 107.1875 | +0.00 |  | +0.000 |  |
+| 02:59 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:00 | 107.2031 | +1.46 | 1.49 | +0.981 |  |
+| 03:01 | 107.2031 | +0.00 |  | +0.000 |  |
+| 03:02 | 107.2031 | +0.00 |  | +0.000 |  |
+| 03:04 | 107.1875 |  |  |  |  |
+| 03:05 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:06 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:07 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:08 | 107.2031 | +1.46 | 1.48 | +0.983 |  |
+| 03:09 | 107.1875 | -1.46 | 1.48 | -0.982 |  |
+| 03:10 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:11 | 107.1719 | -1.46 | 1.48 | -0.986 |  |
+| 03:12 | 107.2031 | +2.92 | 1.48 | +1.975 | UP |
+| 03:13 | 107.1875 | -1.46 | 1.48 | -0.985 |  |
+| 03:14 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:15 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:16 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:17 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:18 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:19 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:20 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:21 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:23 | 107.1875 |  |  |  |  |
+| 03:24 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:25 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:26 | 107.1875 | +0.00 |  | +0.000 |  |
+| 03:27 | 107.1719 | -1.46 | 1.48 | -0.987 |  |
+| 03:29 | 107.1562 |  |  |  |  |
+| 03:30 | 107.1719 | +1.46 | 1.48 | +0.987 |  |
+| 03:31 | 107.1719 | +0.00 |  | +0.000 |  |
+| 03:32 | 107.1562 | -1.46 | 1.48 | -0.987 |  |
+| 03:33 | 107.1719 | +1.46 | 1.48 | +0.987 |  |
+| 03:34 | 107.1719 | +0.00 |  | +0.000 |  |
+| 03:35 | 107.1719 | +0.00 |  | +0.000 |  |
+| 03:36 | 107.1562 | -1.46 | 1.48 | -0.987 |  |
+| 03:37 | 107.1406 | -1.46 | 1.48 | -0.987 |  |
+| 03:38 | 107.1406 | +0.00 |  | +0.000 |  |
+| 03:39 | 107.1562 | +1.46 | 1.48 | +0.986 |  |
+| 03:40 | 107.1406 | -1.46 | 1.48 | -0.986 |  |
+| 03:41 | 107.1406 | +0.00 |  | +0.000 |  |
+| 03:42 | 107.1406 | +0.00 |  | +0.000 |  |
+| 03:43 | 107.1250 | -1.46 | 1.47 | -0.990 |  |
+| 03:44 | 107.1250 | +0.00 |  | +0.000 |  |
+| 03:45 | 107.1094 | -1.46 | 1.47 | -0.990 |  |
+| 03:46 | 107.1250 | +1.46 | 1.47 | +0.991 |  |
+| 03:47 | 107.1250 | +0.00 |  | +0.000 |  |
+| 03:48 | 107.1094 | -1.46 | 1.47 | -0.990 |  |
+| 03:49 | 107.1094 | +0.00 |  | +0.000 |  |
+| 03:50 | 107.1094 | +0.00 |  | +0.000 |  |
+| 03:51 | 107.0938 | -1.46 | 1.47 | -0.990 |  |
+| 03:52 | 107.0938 | +0.00 |  | +0.000 |  |
+| 03:53 | 107.0781 | -1.46 | 1.47 | -0.991 |  |
+| 03:54 | 107.0781 | +0.00 |  | +0.000 |  |
+| 03:55 | 107.0781 | +0.00 |  | +0.000 |  |
+| 03:56 | 107.0625 | -1.46 | 1.47 | -0.990 |  |
+| 03:57 | 107.0625 | +0.00 |  | +0.000 |  |
+| 03:58 | 107.0625 | +0.00 |  | +0.000 |  |
+| 03:59 | 107.0469 | -1.46 | 1.47 | -0.991 |  |
+| 04:00 | 107.0469 | +0.00 |  | +0.000 |  |
+| 04:01 | 107.0469 | +0.00 |  | +0.000 |  |
+| 04:02 | 107.0469 | +0.00 |  | +0.000 |  |
+| 04:03 | 107.0469 | +0.00 |  | +0.000 |  |
+| 04:04 | 107.0469 | +0.00 |  | +0.000 |  |
+| 04:05 | 107.0625 | +1.46 | 1.47 | +0.990 |  |
+| 04:06 | 107.0625 | +0.00 |  | +0.000 |  |
+| 04:07 | 107.0781 | +1.46 | 1.47 | +0.990 |  |
+| 04:08 | 107.0781 | +0.00 |  | +0.000 |  |
+| 04:09 | 107.0938 | +1.46 | 1.47 | +0.990 |  |
+| 04:10 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:11 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:12 | 107.0781 | -1.46 | 1.47 | -0.991 |  |
+| 04:13 | 107.0938 | +1.46 | 1.47 | +0.990 |  |
+| 04:14 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:15 | 107.1094 | +1.46 | 1.47 | +0.991 |  |
+| 04:16 | 107.0938 | -1.46 | 1.47 | -0.990 |  |
+| 04:17 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:18 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:19 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:20 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:21 | 107.0781 | -1.46 | 1.47 | -0.991 |  |
+| 04:22 | 107.0938 | +1.46 | 1.47 | +0.991 |  |
+| 04:23 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:24 | 107.0781 | -1.46 | 1.47 | -0.992 |  |
+| 04:25 | 107.0938 | +1.46 | 1.47 | +0.991 |  |
+| 04:26 | 107.0781 | -1.46 | 1.47 | -0.991 |  |
+| 04:27 | 107.0938 | +1.46 | 1.47 | +0.991 |  |
+| 04:28 | 107.0781 | -1.46 | 1.47 | -0.991 |  |
+| 04:29 | 107.0938 | +1.46 | 1.47 | +0.991 |  |
+| 04:30 | 107.0781 | -1.46 | 1.47 | -0.990 |  |
+| 04:31 | 107.0781 | +0.00 |  | +0.000 |  |
+| 04:32 | 107.0938 | +1.46 | 1.46 | +0.996 |  |
+| 04:33 | 107.0781 | -1.46 | 1.47 | -0.996 |  |
+| 04:34 | 107.0938 | +1.46 | 1.47 | +0.995 |  |
+| 04:35 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:36 | 107.0781 | -1.46 | 1.47 | -0.996 |  |
+| 04:37 | 107.0781 | +0.00 |  | +0.000 |  |
+| 04:38 | 107.0625 | -1.46 | 1.47 | -0.995 |  |
+| 04:39 | 107.0625 | +0.00 |  | +0.000 |  |
+| 04:40 | 107.0625 | +0.00 |  | +0.000 |  |
+| 04:41 | 107.0625 | +0.00 |  | +0.000 |  |
+| 04:42 | 107.0781 | +1.46 | 1.46 | +0.996 |  |
+| 04:43 | 107.0781 | +0.00 |  | +0.000 |  |
+| 04:44 | 107.0625 | -1.46 | 1.46 | -0.996 |  |
+| 04:45 | 107.0781 | +1.46 | 1.46 | +0.996 |  |
+| 04:46 | 107.0938 | +1.46 | 1.46 | +0.996 |  |
+| 04:47 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:48 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:49 | 107.1094 | +1.46 | 1.47 | +0.996 |  |
+| 04:50 | 107.0938 | -1.46 | 1.47 | -0.995 |  |
+| 04:51 | 107.0938 | +0.00 |  | +0.000 |  |
+| 04:52 | 107.0781 | -1.46 | 1.47 | -0.996 |  |
+| 04:53 | 107.0781 | +0.00 |  | +0.000 |  |
+| 04:56 | 107.0781 |  |  |  |  |
+| 04:57 | 107.0781 | +0.00 |  | +0.000 |  |
+| 04:58 | 107.0781 | +0.00 |  | +0.000 |  |
+| 04:59 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:00 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:01 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:02 | 107.0625 | -1.46 | 1.46 | -0.998 |  |
+| 05:03 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:05 | 107.0781 |  |  |  |  |
+| 05:06 | 107.0625 | -1.46 | 1.46 | -0.998 |  |
+| 05:07 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:08 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:09 | 107.0469 | -1.46 | 1.46 | -0.998 |  |
+| 05:10 | 107.0469 | +0.00 |  | +0.000 |  |
+| 05:11 | 107.0625 | +1.46 | 1.46 | +0.997 |  |
+| 05:13 | 107.0625 |  |  |  |  |
+| 05:14 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:15 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:16 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:17 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:18 | 107.0469 | -1.46 | 1.46 | -1.001 | DN |
+| 05:19 | 107.0625 | +1.46 | 1.46 | +1.000 |  |
+| 05:20 | 107.0781 | +1.46 | 1.46 | +1.000 |  |
+| 05:21 | 107.0625 | -1.46 | 1.46 | -1.000 |  |
+| 05:22 | 107.0781 | +1.46 | 1.46 | +1.000 |  |
+| 05:24 | 107.0781 |  |  |  |  |
+| 05:25 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:27 | 107.0781 |  |  |  |  |
+| 05:28 | 107.0469 | -2.92 | 1.46 | -1.998 | DN |
+| 05:30 | 107.0625 |  |  |  |  |
+| 05:31 | 107.0469 | -1.46 | 1.46 | -0.998 |  |
+| 05:32 | 107.0469 | +0.00 |  | +0.000 |  |
+| 05:33 | 107.0625 | +1.46 | 1.46 | +0.997 |  |
+| 05:34 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:35 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:36 | 107.0469 | -1.46 | 1.46 | -0.998 |  |
+| 05:37 | 107.0625 | +1.46 | 1.46 | +0.997 |  |
+| 05:38 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:39 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:40 | 107.0625 | +0.00 |  | +0.000 |  |
+| 05:41 | 107.0781 | +1.46 | 1.46 | +0.997 |  |
+| 05:42 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:43 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:44 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:45 | 107.0781 | +0.00 |  | +0.000 |  |
+| 05:47 | 107.0938 |  |  |  |  |
+| 05:50 | 107.0938 |  |  |  |  |
+| 05:51 | 107.1094 | +1.46 | 1.46 | +0.996 |  |
+| 05:52 | 107.1094 | +0.00 |  | +0.000 |  |
+| 05:53 | 107.1094 | +0.00 |  | +0.000 |  |
+| 05:54 | 107.1094 | +0.00 |  | +0.000 |  |
+| 05:55 | 107.0938 | -1.46 | 1.46 | -0.996 |  |
+| 05:56 | 107.0938 | +0.00 |  | +0.000 |  |
+| 05:57 | 107.1094 | +1.46 | 1.46 | +0.996 |  |
+| 05:58 | 107.1094 | +0.00 |  | +0.000 |  |
+| 05:59 | 107.1094 | +0.00 |  | +0.000 |  |
+| 06:00 | 107.1094 | +0.00 |  | +0.000 |  |
+| 06:01 | 107.1094 | +0.00 |  | +0.000 |  |
+| 06:02 | 107.1094 | +0.00 |  | +0.000 |  |
+| 06:03 | 107.1094 | +0.00 |  | +0.000 |  |
+| 06:04 | 107.1094 | +0.00 |  | +0.000 |  |
+| 06:05 | 107.1250 | +1.46 | 1.46 | +0.998 |  |
+| 06:06 | 107.1094 | -1.46 | 1.46 | -0.997 |  |
+| 06:07 | 107.1250 | +1.46 | 1.46 | +0.997 |  |
+| 06:08 | 107.1250 | +0.00 |  | +0.000 |  |
+| 06:09 | 107.1094 | -1.46 | 1.46 | -0.996 |  |
+| 06:10 | 107.1250 | +1.46 | 1.46 | +0.996 |  |
+| 06:11 | 107.1562 | +2.92 | 1.47 | +1.991 | UP |
+| 06:12 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:13 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:14 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:15 | 107.1406 | -1.46 | 1.47 | -0.994 |  |
+| 06:16 | 107.1719 | +2.92 | 1.47 | +1.989 | UP |
+| 06:17 | 107.2031 | +2.92 | 1.47 | +1.985 | UP |
+| 06:18 | 107.2031 | +0.00 |  | +0.000 |  |
+| 06:19 | 107.1875 | -1.46 | 1.47 | -0.991 |  |
+| 06:20 | 107.1875 | +0.00 |  | +0.000 |  |
+| 06:21 | 107.2031 | +1.46 | 1.47 | +0.991 |  |
+| 06:22 | 107.1719 | -2.92 | 1.47 | -1.982 | DN |
+| 06:23 | 107.1719 | +0.00 |  | +0.000 |  |
+| 06:24 | 107.1719 | +0.00 |  | +0.000 |  |
+| 06:25 | 107.1562 | -1.46 | 1.47 | -0.990 |  |
+| 06:26 | 107.1719 | +1.46 | 1.47 | +0.990 |  |
+| 06:27 | 107.1562 | -1.46 | 1.47 | -0.990 |  |
+| 06:28 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:29 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:30 | 107.1406 | -1.46 | 1.47 | -0.990 |  |
+| 06:31 | 107.1250 | -1.46 | 1.47 | -0.990 |  |
+| 06:32 | 107.1250 | +0.00 |  | +0.000 |  |
+| 06:33 | 107.1250 | +0.00 |  | +0.000 |  |
+| 06:34 | 107.1250 | +0.00 |  | +0.000 |  |
+| 06:35 | 107.1406 | +1.46 | 1.47 | +0.990 |  |
+| 06:36 | 107.1406 | +0.00 |  | +0.000 |  |
+| 06:37 | 107.1250 | -1.46 | 1.47 | -0.990 |  |
+| 06:38 | 107.1406 | +1.46 | 1.47 | +0.990 |  |
+| 06:39 | 107.1406 | +0.00 |  | +0.000 |  |
+| 06:42 | 107.1562 |  |  |  |  |
+| 06:43 | 107.1406 | -1.46 | 1.47 | -0.990 |  |
+| 06:44 | 107.1562 | +1.46 | 1.47 | +0.990 |  |
+| 06:45 | 107.1719 | +1.46 | 1.47 | +0.990 |  |
+| 06:46 | 107.1562 | -1.46 | 1.47 | -0.990 |  |
+| 06:47 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:48 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:49 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:50 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:51 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:52 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:53 | 107.1562 | +0.00 |  | +0.000 |  |
+| 06:54 | 107.1406 | -1.46 | 1.47 | -0.992 |  |
+| 06:55 | 107.1406 | +0.00 |  | +0.000 |  |
+| 06:57 | 107.1406 |  |  |  |  |
+| 06:58 | 107.1406 | +0.00 |  | +0.000 |  |
+| 06:59 | 107.1094 | -2.92 | 1.47 | -1.984 | DN |
+| 07:00 | 107.0938 | -1.46 | 1.47 | -0.991 |  |
+| 07:01 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:03 | 107.1094 |  |  |  |  |
+| 07:04 | 107.1250 | +1.46 | 1.47 | +0.991 |  |
+| 07:05 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:06 | 107.1250 | +0.00 |  | +0.000 |  |
+| 07:07 | 107.1094 | -1.46 | 1.47 | -0.991 |  |
+| 07:08 | 107.0938 | -1.46 | 1.47 | -0.991 |  |
+| 07:09 | 107.1094 | +1.46 | 1.47 | +0.991 |  |
+| 07:10 | 107.0938 | -1.46 | 1.47 | -0.991 |  |
+| 07:11 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:12 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:13 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:14 | 107.1094 | +1.46 | 1.47 | +0.991 |  |
+| 07:15 | 107.0938 | -1.46 | 1.47 | -0.990 |  |
+| 07:16 | 107.0781 | -1.46 | 1.47 | -0.991 |  |
+| 07:17 | 107.0938 | +1.46 | 1.47 | +0.991 |  |
+| 07:18 | 107.1094 | +1.46 | 1.47 | +0.990 |  |
+| 07:19 | 107.0938 | -1.46 | 1.47 | -0.990 |  |
+| 07:20 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:22 | 107.0938 |  |  |  |  |
+| 07:23 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:24 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:25 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:26 | 107.1094 | +1.46 | 1.47 | +0.996 |  |
+| 07:27 | 107.1094 | +0.00 |  | +0.000 |  |
+| 07:28 | 107.0938 | -1.46 | 1.47 | -0.995 |  |
+| 07:29 | 107.1094 | +1.46 | 1.47 | +0.995 |  |
+| 07:30 | 107.0938 | -1.46 | 1.47 | -0.995 |  |
+| 07:31 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:32 | 107.0625 | -2.92 | 1.47 | -1.992 | DN |
+| 07:33 | 107.0469 | -1.46 | 1.47 | -0.995 |  |
+| 07:34 | 107.0312 | -1.46 | 1.47 | -0.994 |  |
+| 07:35 | 107.0156 | -1.46 | 1.47 | -0.994 |  |
+| 07:36 | 107.0156 | +0.00 |  | +0.000 |  |
+| 07:37 | 107.0312 | +1.46 | 1.47 | +0.994 |  |
+| 07:38 | 107.0312 | +0.00 |  | +0.000 |  |
+| 07:39 | 107.0469 | +1.46 | 1.47 | +0.994 |  |
+| 07:40 | 107.0156 | -2.92 | 1.47 | -1.988 | DN |
+| 07:41 | 107.0312 | +1.46 | 1.47 | +0.993 |  |
+| 07:42 | 107.0469 | +1.46 | 1.47 | +0.993 |  |
+| 07:43 | 107.0469 | +0.00 |  | +0.000 |  |
+| 07:44 | 107.0469 | +0.00 |  | +0.000 |  |
+| 07:45 | 107.0469 | +0.00 |  | +0.000 |  |
+| 07:46 | 107.0312 | -1.46 | 1.47 | -0.995 |  |
+| 07:47 | 107.0312 | +0.00 |  | +0.000 |  |
+| 07:48 | 107.0469 | +1.46 | 1.47 | +0.995 |  |
+| 07:49 | 107.0938 | +4.38 | 1.47 | +2.985 | UP |
+| 07:50 | 107.0938 | +0.00 |  | +0.000 |  |
+| 07:51 | 107.0625 | -2.92 | 1.47 | -1.984 | DN |
+| 07:52 | 107.0938 | +2.92 | 1.47 | +1.985 | UP |
+| 07:53 | 107.0625 | -2.92 | 1.47 | -1.981 | DN |
+| 07:54 | 107.0625 | +0.00 |  | +0.000 |  |
+| 07:55 | 107.0469 | -1.46 | 1.47 | -0.990 |  |
+| 07:56 | 107.0625 | +1.46 | 1.47 | +0.990 |  |
+| 07:57 | 107.0625 | +0.00 |  | +0.000 |  |
+| 07:58 | 107.1094 | +4.38 | 1.47 | +2.970 | UP |
+| 07:59 | 107.1094 | +0.00 |  | +0.000 |  |
+| 08:00 | 107.1562 | +4.38 | 1.48 | +2.959 | UP |
+| 08:01 | 107.1406 | -1.46 | 1.48 | -0.983 |  |
+| 08:02 | 107.1562 | +1.46 | 1.48 | +0.983 |  |
+| 08:03 | 107.1562 | +0.00 |  | +0.000 |  |
+| 08:04 | 107.1875 | +2.92 | 1.48 | +1.966 | UP |
+| 08:05 | 107.1719 | -1.46 | 1.48 | -0.983 |  |
+| 08:06 | 107.1719 | +0.00 |  | +0.000 |  |
+| 08:07 | 107.1562 | -1.46 | 1.48 | -0.983 |  |
+| 08:08 | 107.1406 | -1.46 | 1.48 | -0.983 |  |
+| 08:09 | 107.1250 | -1.46 | 1.48 | -0.983 |  |
+| 08:10 | 107.1406 | +1.46 | 1.48 | +0.983 |  |
+| 08:11 | 107.1406 | +0.00 |  | +0.000 |  |
+| 08:12 | 107.1875 | +4.37 | 1.48 | +2.946 | UP |
+| 08:13 | 107.1719 | -1.46 | 1.49 | -0.980 |  |
+| 08:14 | 107.1875 | +1.46 | 1.49 | +0.980 |  |
+| 08:15 | 107.2031 | +1.46 | 1.49 | +0.980 |  |
+| 08:16 | 107.2031 | +0.00 |  | +0.000 |  |
+| 08:17 | 107.2031 | +0.00 |  | +0.000 |  |
+| 08:18 | 107.2031 | +0.00 |  | +0.000 |  |
+| 08:19 | 107.2188 | +1.46 | 1.48 | +0.986 |  |
+| 08:20 | 107.2344 | +1.46 | 1.48 | +0.986 |  |
+| 08:21 | 107.1875 | -4.37 | 1.48 | -2.957 | DN |
+| 08:22 | 107.2188 | +2.92 | 1.48 | +1.965 | UP |
+| 08:23 | 107.2031 | -1.46 | 1.49 | -0.981 |  |
+| 08:24 | 107.2031 | +0.00 |  | +0.000 |  |
+| 08:25 | 107.1875 | -1.46 | 1.48 | -0.981 |  |
+| 08:26 | 107.1719 | -1.46 | 1.49 | -0.981 |  |
+| 08:27 | 107.1875 | +1.46 | 1.49 | +0.981 |  |
+| 08:28 | 107.1875 | +0.00 |  | +0.000 |  |
+| 08:29 | 107.1719 | -1.46 | 1.48 | -0.982 |  |
+| 08:30 | 107.1719 | +0.00 |  | +0.000 |  |
+| 08:31 | 107.2031 | +2.92 | 1.40 | +2.083 | UP |
+| 08:32 | 107.1875 | -1.46 | 1.40 | -1.041 | DN |
+| 08:33 | 107.2188 | +2.92 | 1.40 | +2.082 | UP |
+| 08:34 | 107.2031 | -1.46 | 1.40 | -1.039 | DN |
+| 08:35 | 107.1719 | -2.92 | 1.39 | -2.101 | DN |
+(minutes with no ZN close, or no z, are omitted from the list; a missing close at minute k makes r1 NaN at k and k+1.)
+
+#### ZN 1-minute table, 2026-11-10 01:55-08:35 ET (401 minutes in the window, 65 with a ZN close, 65 with a finite z, 12 UP, 12 DN)
+| minute start ET | ZN close | r1 bp | sigma bp | z | cond |
+|---|---|---|---|---|---|
+| 01:55 | 107.0312 | -1.46 | 1.19 | -1.228 | DN |
+| 01:56 | 107.0312 | +0.00 |  | +0.000 |  |
+| 01:57 | 107.0469 | +1.46 | 1.19 | +1.229 | UP |
+| 01:58 | 107.0469 | +0.00 |  | +0.000 |  |
+| 01:59 | 107.0312 | -1.46 | 1.19 | -1.229 | DN |
+| 02:00 | 107.0469 | +1.46 | 1.19 | +1.229 | UP |
+| 02:01 | 107.0625 | +1.46 | 1.19 | +1.228 | UP |
+| 02:02 | 107.0469 | -1.46 | 1.19 | -1.228 | DN |
+| 02:03 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:04 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:05 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:06 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:07 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:08 | 107.0312 | -1.46 | 1.19 | -1.230 | DN |
+| 02:09 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:10 | 107.0469 | +1.46 | 1.19 | +1.231 | UP |
+| 02:11 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:12 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:13 | 107.0312 | -1.46 | 1.19 | -1.231 | DN |
+| 02:14 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:15 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:16 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:17 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:18 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:19 | 107.0469 | +1.46 | 1.18 | +1.233 | UP |
+| 02:20 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:21 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:22 | 107.0312 | -1.46 | 1.18 | -1.233 | DN |
+| 02:23 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:24 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:25 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:26 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:27 | 107.0156 | -1.46 | 1.18 | -1.234 | DN |
+| 02:28 | 107.0312 | +1.46 | 1.18 | +1.235 | UP |
+| 02:29 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:30 | 107.0469 | +1.46 | 1.18 | +1.235 | UP |
+| 02:31 | 107.0312 | -1.46 | 1.18 | -1.234 | DN |
+| 02:32 | 107.0312 | +0.00 |  | +0.000 |  |
+| 02:33 | 107.0469 | +1.46 | 1.18 | +1.235 | UP |
+| 02:34 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:35 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:36 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:37 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:38 | 107.0469 | +0.00 |  | +0.000 |  |
+| 02:39 | 107.0625 | +1.46 | 1.18 | +1.235 | UP |
+| 02:40 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:41 | 107.0781 | +1.46 | 1.18 | +1.236 | UP |
+| 02:42 | 107.0625 | -1.46 | 1.18 | -1.235 | DN |
+| 02:43 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:44 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:45 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:46 | 107.0781 | +1.46 | 1.18 | +1.236 | UP |
+| 02:47 | 107.0781 | +0.00 |  | +0.000 |  |
+| 02:48 | 107.0625 | -1.46 | 1.18 | -1.236 | DN |
+| 02:49 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:50 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:51 | 107.0781 | +1.46 | 1.18 | +1.237 | UP |
+| 02:52 | 107.0781 | +0.00 |  | +0.000 |  |
+| 02:53 | 107.0625 | -1.46 | 1.18 | -1.237 | DN |
+| 02:54 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:55 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:56 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:57 | 107.0625 | +0.00 |  | +0.000 |  |
+| 02:58 | 107.0469 | -1.46 | 1.18 | -1.239 | DN |
+| 02:59 | 107.0469 | +0.00 |  | +0.000 |  |
+(minutes with no ZN close, or no z, are omitted from the list; a missing close at minute k makes r1 NaN at k and k+1.)

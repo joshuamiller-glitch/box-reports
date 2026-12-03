@@ -389,3 +389,439 @@ bar | close ts ET | o | h | l | c | v | dlt | part | vw | atr14 | atr100 | atr80
 
 ## BAR SIZE IN TICKS (order 0325Z item 2; EX-LON, 2026-12-03)
 LNF09: `time_m_2` is a TIME row, so the bar size is 120 seconds on every date (not a tick or scale-dependent size: it does not change on 20261106, 20261109, 20261110). For orientation, the realised London bar range in ticks (0.25 pt) on the first-record bars: 20261106 median 111 / mean 121 (194 bars); 20261109 median 89 / mean 111 (194); 20261110 median 75 / mean 84 (194).
+
+## TRIGGER CODE VERBATIM (order 0458Z item 1; EX-LON, 2026-12-03). The trigger section above held only the shim (th_grid/trig_tape_run.py -> triggers_c/defs.py spec tape_run); this is the real code.
+### What it computes, in words (units, windows, resets)
+* Cell trigger: module tape_run, variant runv_fade, param thr = 15, mode "abs", base tag LAD_tape_run_runv_fade_35511_both_WITH (WITH = the module's side is traded as emitted; the fade is inside the variant).
+* Feature t_run_vol (feat_c, per bar of the row): the bar's OWN prints are scanned in time order (prints with ts_event from the bar's first print t0 to its last print t1, INCLUSIVE of t1: t0i = searchsorted(left), t1i = searchsorted(right) on the print ts). Each print has an aggressor side: 66 ('B') = buy aggressor = +1, 65 ('A') = sell aggressor = -1, anything else = 0 (a side-0 print adds to total volume but does NOT extend, break or reset a run). The RUN is the consecutive same-aggressor prints counted back from the LAST print of the bar: a print of the same sign extends it (run += 1, runv += size in CONTRACTS), a print of the opposite sign restarts it (run = 1, runv = its size). At the bar end: t_run_end = run x lastside (number of prints, signed), t_run_vol = runv x lastside (contracts, signed: + = the bar ended on a buy-aggressor run), t_run_max = the longest run in prints (signed).
+* Window/reset: BAR-LOCAL. Nothing carries across bars or sessions (run = 0 at the first print of every bar). Bar = row time_m_2 bar (2-minute bucket anchored at the session's first trade); the prints are those the bar's own t0..t1 span.
+* Source of the prints: /mnt/l2/l2vast/_hist_replica/days/<Y>/NQ_<trading date>.npz (raw mbp-10 history; p_* = every trade print with ts_event, px, sz, side); stored in /mnt/l2/l2vast/_bars/feat_c/<row>/<YYYYMM>.parquet as float16 clipped to +-60,000 (exact for integers up to 2,048; above that the value is rounded to a multiple of 2 or 4: irrelevant for the threshold 15).
+* Alignment: a bar gets its feature only if the store row with the same (sess_id, bidx) has known_ts equal to the bar's t_close; otherwise NaN, which is treated as no signal (nan_to_num 0).
+* Trigger: x = t_run_vol; mode abs, no smoothing (no sm in the grid): long level = x >= 15, short level = x <= -15. Variant "runv_fade" has sign -1: emit() SWAPS the sides, so the trade is AGAINST the run: a bar that ends on a buy-aggressor run of >= 15 contracts gives a SHORT signal; a sell-aggressor run of >= 15 contracts gives a LONG signal. EDGE events only: a signal fires on the FIRST bar of a level (the previous bar's level must be false); a bar that is both is dropped; part-1 (truncated last bucket) bars are dropped; there is no warm-up for the non-native variants. The signal bar is known at its t_close; entry = market at t_close + 1 s (see the SPEC above).
+* Check against the lists above: every TAKEN or BLOCKed signal in the SIGNALS tables is a bar where the level flag below is set.
+
+### triggers_c/defs.py: spec machinery and the tape_run spec (verbatim)
+```python
+"""triggers_c/defs.py - specs of the W-GRIDC trigger modules (families 'book' = A order book, 'tape' = B tape/order flow). install(globals(), key) turns a spec into a harness module.
+Conventions: raw x is SIGNED, + = bullish by the 'natural' reading stated per module; variant tokens: 'follow' = trade in the direction of the reading, 'fade' = opposite; '*_native' = lookbacks in CLOCK SECONDS
+(converted with the median seconds-per-bar of the first 2000 bars; no signals before that). Every spec lists NEED = what D7 must have live to compute it as tested."""
+import numpy as np
+from triggers_c.core import *
+
+SPECS = {}
+def spec(key, family, need, mode, grid, axes, cols=None, doc=''):
+    def deco(fn):
+        SPECS[key] = dict(family=family, name=key.split('_', 1)[1], need=need, raw=fn, mode=mode, grid=grid, axes=axes, cols=cols, doc=doc or (fn.__doc__ or ''))
+        return fn
+    return deco
+def install(globs, key):
+    s = SPECS[key]; g = s['grid']
+    if s['mode'] == 'MIX': s = dict(s, mode=_mode_for_mix)
+    first = next(iter(g)); d = dict(g[first][0], variant=first)
+    make(globs, s['family'], s['name'], s['need'], s['raw'], s['mode'], g, d, s['axes'], s['cols'], s['doc'])
+# ...
+
+# ...
+def _g_run():
+    g = {}
+    for fd in ('follow', 'fade'):
+        g['run_' + fd] = [dict(thr=t) for t in (6, 10, 16, 25)]
+        g['runv_' + fd] = [dict(thr=t) for t in (15, 30, 60, 100)]
+    return g
+@spec('tape_run', 'tape', 'tape with aggressor side per print', 'abs', _g_run(), ('thr',),
+      doc='aggressor run length: signed count (run) / contracts (runv) of the consecutive same-aggressor prints at the end of the bar (bar-local)')
+def _run(c): return F_(c, 't_run_end') if c.p['variant'].startswith('run_') else F_(c, 't_run_vol')
+```
+### triggers_c/core.py (verbatim, whole file: feature-store alignment, Ctx, edge, emit, thr_signal, make)
+```python
+"""triggers_c/core.py - W-GRIDC shared machinery: feature-store alignment + signal pipeline (EDGE events only, long and short).
+TIMESTAMP RULE: book features at a bar close use only book records with ts_recv <= the bar's known_ts (featc.py); fills (harness) = first tape print after known_ts + 1 s.
+No look-ahead in this file either: every rolling statistic at bar i uses bars <= i; the harness causality test passes by construction (checked in test_core.py).
+D7 live need per trigger: NEED dict in each module: 'none' (bar columns only), 'L2' (10-level depth via the live feed), 'L1', 'MBO' (order-by-order), 'tape' (prints with aggressor side).
+"""
+import os, sys, glob, time
+import numpy as np, pandas as pd
+_C = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+if _C not in sys.path: sys.path.insert(0, _C)
+from th_swap import iface
+STORE = '/mnt/l2/l2vast/_bars/feat_c/'
+_cache = {}; _colcache = {}
+def _load_keys(row):
+    """sorted key arrays of a row's store (sess_id*100000+bidx), known_ts, and the file/order bookkeeping; the store must be COMPLETE (marker written by mark_complete.py)"""
+    if row in _cache: return _cache[row]
+    if not os.path.exists(STORE + row + '/COMPLETE'): raise FileNotFoundError('feature store for row %s is missing or incomplete (no COMPLETE marker)' % row)
+    fs = sorted(glob.glob(STORE + row + '/??????.parquet'))
+    d = pd.concat([pd.read_parquet(f, columns=['sess_id', 'bidx', 'known_ts']) for f in fs], ignore_index=True)
+    key = d['sess_id'].values.astype(np.int64) * 100000 + d['bidx'].values.astype(np.int64)
+    o = np.argsort(key, kind='stable')
+    if len(_cache) >= 3: _cache.pop(next(iter(_cache)))
+    _cache[row] = (key[o], d['known_ts'].values[o], o, fs); return _cache[row]
+def _col(row, c):
+    k = (row, c)
+    if k in _colcache: return _colcache[k]
+    key_s, kt, o, fs = _load_keys(row)
+    v = np.concatenate([pd.read_parquet(f, columns=[c])[c].to_numpy() for f in fs])[o]
+    if len(_colcache) >= 48: _colcache.pop(next(iter(_colcache)))
+    _colcache[k] = v; return v
+
+class Feat(dict):
+    """lazy column dict aligned positionally to the bars frame: F['b_imb5'] -> float64 array (NaN where the store has no matching row)"""
+    def __init__(s, row, pos, ok): super().__init__(); s.row = row; s.pos = pos; s.ok = ok; dict.__setitem__(s, '_ok', ok)
+    def __missing__(s, c):
+        v = _col(s.row, c)[s.pos].astype(np.float64); v[~s.ok] = np.nan; dict.__setitem__(s, c, v); return v
+
+def feats(bars, cols=None):
+    """lazy feature dict aligned positionally to `bars`. Alignment key = (sess_id, bidx); bidx = bars['bidx'] if present else position within sess_id.
+    Verified against known_ts: rows whose stored known_ts != bars t_close are NaN (never silently misaligned)."""
+    row = bars.attrs.get('row')
+    if row in ('time_5', 'renko_5') and not os.path.exists(STORE + row + '/COMPLETE'): return _synth(bars, cols)   # check_trigger.py synthetic bars only
+    key_s, kt, o, fs = _load_keys(row)
+    b = iface.as_arrays(bars); sid = np.asarray(b['sess_id'], np.int64)
+    if 'bidx' in b: bidx = np.asarray(b['bidx'], np.int64)
+    else:
+        chg = np.r_[True, sid[1:] != sid[:-1]]; start = np.maximum.accumulate(np.where(chg, np.arange(len(sid)), 0)); bidx = np.arange(len(sid)) - start
+    k = sid * 100000 + bidx; pos = np.minimum(np.searchsorted(key_s, k), len(key_s) - 1)
+    ok = (key_s[pos] == k) & (kt[pos] == b['t_close'])
+    return Feat(row, pos, ok)
+
+_SC = dict(b_imb=1.0, b_micro=1.0, b_pslope=0.3, b_dwm=2.0, b_spr=3.0, b_dep=60.0, b_deprel=1.0, b_w=4.0, b_add=2500., b_canc=2200., b_lc=1700., b_q=1.0, b_bs0=8., b_as0=8., b_ofi=300., b_ice=1.5, b_sw=4., b_t=1., t_blk=30., t_msz=1.3, t_p1=.8, t_big=.03, t_run=8., f_stk=3., f_hi=3., f_lo=3., t_poc=.5, t_w=1.)
+def _synth(bars, cols):
+    """deterministic pseudo-features that depend ONLY on the bar's own t_close (so causality tests are meaningful); used only for check_trigger synthetic rows"""
+    sys.path.insert(0, os.path.dirname(os.path.realpath(__file__))); import featc
+    tc = np.asarray(bars['t_close'], np.int64); out = {}
+    for j, c in enumerate(featc.FCOLS):
+        sc = next((v for k, v in _SC.items() if c.startswith(k)), 1.0)
+        u = (((tc // 1000 + 7919 * (j + 1)) * 2654435761) % 4294967296) / 4294967296.0
+        v = (u - 0.5) * 2 * sc; out[c] = np.abs(v) if c.startswith(('b_dep', 'b_add', 'b_canc', 'b_lc', 'b_bs0', 'b_as0', 'b_w', 'f_', 't_msz', 't_p1', 't_big', 't_poc', 't_blk10_n', 't_blk25_n')) else v
+    out['_ok'] = np.ones(len(tc), bool); return out
+
+# ------------------------------------------------------------------ small causal helpers
+def ema(x, n):
+    x = np.asarray(x, np.float64)
+    if n <= 1: return x.copy()
+    y = pd.Series(x).ewm(span=n, adjust=False, ignore_na=True).mean().to_numpy().copy()
+    y[~np.isfinite(x)] = np.nan; return y
+def rstd(x, L): return pd.Series(x).rolling(int(L), min_periods=max(5, int(L) // 3)).std().to_numpy()
+def rmean(x, L): return pd.Series(x).rolling(int(L), min_periods=max(5, int(L) // 3)).mean().to_numpy()
+def rmed(x, L): return pd.Series(x).rolling(int(L), min_periods=max(5, int(L) // 3)).median().to_numpy()
+def rsum(x, L): return pd.Series(x).rolling(int(L), min_periods=int(L)).sum().to_numpy()
+def rmax(x, L): return pd.Series(x).rolling(int(L), min_periods=int(L)).max().to_numpy()
+def rmin(x, L): return pd.Series(x).rolling(int(L), min_periods=int(L)).min().to_numpy()
+def prev(x, k=1): y = np.full(len(x), np.nan); y[k:] = x[:-k] if k else x; return y
+def edge(c):
+    c = np.asarray(c, bool); p = np.r_[False, c[:-1]]; return c & ~p
+
+def native_len(bars, sec, warm=2000):
+    """clock seconds -> bars using the median seconds-per-bar of the FIRST `warm` bars (causal after warm-up; signals suppressed before bar `warm`). Returns (L, start)."""
+    b = iface.as_arrays(bars); tc = b['t_close']; n = len(tc)
+    spb = np.asarray(bars['spb'], float) if 'spb' in getattr(bars, 'columns', []) else np.r_[np.nan, np.diff(tc) / 1e9]
+    m = min(n, warm); s = spb[:m]; s = s[np.isfinite(s) & (s > 1e-3)]; med = float(np.median(s)) if len(s) else 1.0
+    fam = (getattr(bars, 'attrs', None) or {}).get('family', 'time')
+    if fam == 'time': return max(1, int(round(sec / med))), 0
+    return max(1, int(round(sec / med))), m
+
+class Ctx:
+    """per-call context: arrays + features + native settings"""
+    def __init__(s, bars, p, need_feats=True, cols=None):
+        s.b = iface.as_arrays(bars); s.bars = bars; s.p = p; s.n = len(s.b['c']); s.native = 'native' in p['variant']
+        s.sign = -1.0 if 'fade' in p['variant'] else 1.0
+        s.F = feats(bars, cols) if need_feats else {}
+        s.start = 0
+        s.attrs = getattr(bars, 'attrs', None) or {}
+    def L(s, key):
+        """lookback in bars: p[key] (plain variants) or p[key] read as CLOCK SECONDS and converted with the median seconds-per-bar of the first 2000 bars (variants named *_native)"""
+        if s.native:
+            n, st = native_len(s.bars, s.p[key]); s.start = max(s.start, st); return n
+        return int(s.p[key])
+    def v(s): return np.asarray(s.b['v'], float)
+    def dlt(s): return np.asarray(s.b['dlt'], float)
+
+def emit(ctx, long_, short_):
+    """long_/short_ boolean arrays (level true) -> EDGE events -> iface frame; fade sign swaps; part==1 bars and warm-up dropped."""
+    if ctx.sign < 0: long_, short_ = short_, long_
+    L = edge(long_); S = edge(short_)
+    if ctx.start: L[:ctx.start] = False; S[:ctx.start] = False
+    if 'part' in ctx.bars.columns if hasattr(ctx.bars, 'columns') else False:
+        pt = np.asarray(ctx.bars['part']) == 1; L &= ~pt; S &= ~pt
+    iL = np.flatnonzero(L); iS = np.flatnonzero(S)
+    idx = np.r_[iL, iS]; side = np.r_[np.ones(len(iL), np.int8), -np.ones(len(iS), np.int8)]
+    o = np.argsort(idx, kind='stable'); idx = idx[o]; side = side[o]
+    # a bar cannot be both long and short
+    if len(idx) > 1:
+        dup = np.r_[False, idx[1:] == idx[:-1]]; both = dup | np.r_[dup[1:], False]; idx = idx[~both]; side = side[~both]
+    fr = iface.out_frame(side, idx, ctx.b['t_close'])
+    if ctx.F is not None and hasattr(ctx.F, 'row') and len(idx):     # per-signal wall_px (exit-family contract): nearest own-book wall behind the entry (>= 3 x median level size), absolute points; bar close used as the touch proxy
+        try:
+            c = np.asarray(ctx.b['c'], float)[idx]; wB = ctx.F['b_wB_r'][idx]; wA = ctx.F['b_wA_r'][idx]; dB = ctx.F['b_wB_d'][idx]; dA = ctx.F['b_wA_d'][idx]
+            with np.errstate(invalid='ignore'):
+                fr['wall_px'] = np.where(side > 0, np.where(wB >= 3, c - 0.25 * dB, np.nan), np.where(wA >= 3, c + 0.25 * dA, np.nan))
+        except Exception: pass
+    return fr
+
+def thr_signal(ctx, x, mode):
+    """x = signed per-bar value (+ bullish). mode 'abs': threshold p['thr'] on the (EMA-smoothed) value; 'z': value / rolling std (p['L'] bars (clock seconds in *_native variants)) >= p['z'].
+    smoothing: p['sm'] bars (seconds in *_native variants). Returns (long_, short_) level-true booleans BEFORE fade handling."""
+    p = ctx.p
+    sm = ctx.L('sm') if 'sm' in p else 1
+    xs = ema(x, sm) if sm > 1 else x
+    if mode == 'abs':
+        thr = p['thr']; y = xs
+    else:
+        L = ctx.L('L'); sd = rstd(xs, L); y = xs / np.where(sd > 0, sd, np.nan); thr = p['z']
+    with np.errstate(invalid='ignore'):
+        return y >= thr, y <= -thr
+
+def make(globs, family, name, need, raw, mode, grid, defaults, axes, cols=None, doc=''):
+    """installs FAMILY NAME DEFAULTS GRID GRID_AXES NEED signal_fn into the calling module's globals. raw(ctx) -> x (signed) for mode abs/z; or mode 'bool' where raw(ctx) -> (long_, short_)."""
+    def signal_fn(bars, params):
+        ctx = Ctx(bars, params, need_feats=(cols != []), cols=cols)
+        md = mode(ctx) if callable(mode) else mode
+        if md == 'bool': l, s = raw(ctx)
+        else: l, s = thr_signal(ctx, raw(ctx), md)
+        return emit(ctx, np.asarray(l, bool), np.asarray(s, bool))
+    globs.update(FAMILY=family, NAME=name, NEED=need, DEFAULTS=defaults, GRID=grid, GRID_AXES=axes, signal_fn=signal_fn, __doc__=doc)
+
+def G(variants, **axes):
+    """grid builder: variants = list of names; axes = param name -> list; Cartesian product in axis order (first axis slowest) -> {variant: [dict...]}"""
+    import itertools
+    keys = list(axes); out = {}
+    for v in variants: out[v] = [dict(zip(keys, c)) for c in itertools.product(*[axes[k] for k in keys])]
+    return out
+
+```
+### triggers_c/featc.py: header, tape kernel and the print-window computation (verbatim excerpts)
+```python
+"""W-GRIDC feature extractor: per-bar order-book (A) and tape/footprint (B) features for ANY bar row of the registry.
+Sources (all read-only): /mnt/l2/l2vast/_hist_replica/days/<Y>/NQ_<trading date>.npz  (raw mbp-10 history, 18:00-17:00 ET incl. Asia, 2023-02-01..2026-10-30):
+   g_*  = 10-level book snapshots at every 100-ms-final record (ts_recv); g1_* = L1 on a 1-ms grid; p_* = every trade print (ts_event, ts_recv, px, sz, side); L_* = live-replica per-print L2 state (iceberg / sweep / cancel).
+TIMESTAMP RULE (enforced): a bar's book feature uses ONLY grid records with ts_recv <= the bar's known_ts (searchsorted(g_ts, known_ts, 'right')-1); exchange event ts <= recv ts so this is conservative.
+   Window features (adds, cancels, OFI, sweeps, ice) cover (prev bar known_ts, known_ts]; first bar of a session: (t0, known_ts].
+   Tape features use the bar's own prints (ts_event in [t0, t1]), fills (harness) = first tape print after known_ts.
+Store: /mnt/l2/l2vast/_bars/feat_c/<row>/<YYYYMM>.parquet, keyed (sess_id, bidx) + known_ts; features float16 (clipped).
+"""
+import os, sys, glob, time, json
+import numpy as np, numba as nb, pandas as pd
+HERE = os.path.dirname(os.path.realpath(__file__))
+sys.path.insert(0, os.path.join(HERE, '..', '..', 'hist_pipe')); sys.path.insert(0, os.path.join(HERE, '..', '..', 'th_bars'))
+HP = '/mnt/l2/l2vast/_hist_replica/days/'; BARS = '/mnt/l2/l2vast/_bars/'; OUT = BARS + 'feat_c/'
+
+BOOK_COLS = ['b_imb1', 'b_imb3', 'b_imb5', 'b_imb10', 'b_imb5_s', 'b_micro', 'b_pslope', 'b_dwm_dev', 'b_dwm_d', 'b_spr', 'b_spr_s', 'b_dep', 'b_dep_s', 'b_deprel',
+             'b_wB_r', 'b_wB_d', 'b_wB_new', 'b_wB_pull', 'b_wA_r', 'b_wA_d', 'b_wA_new', 'b_wA_pull',
+             'b_addB', 'b_cancB', 'b_addA', 'b_cancA', 'b_lcb', 'b_lca', 'b_qB', 'b_qA', 'b_bs0', 'b_as0', 'b_ofi', 'b_iceB', 'b_iceA',
+             'b_swdn', 'b_swup', 'b_swmdn', 'b_swmup', 'b_swvdn', 'b_swvup', 'b_swrdn', 'b_swrup']
+TAPE_COLS = ['t_blk10_dlt', 't_blk10_n', 't_blk25_dlt', 't_blk25_n', 't_msz', 't_p1', 't_big', 't_run_end', 't_run_vol', 't_run_max',
+             'f_stkb3', 'f_stks3', 'f_stkb5', 'f_stks5', 'f_hi_bid', 'f_hi_ask', 'f_lo_bid', 'f_lo_ask', 't_poc', 't_wlo', 't_whi']
+FCOLS = BOOK_COLS + TAPE_COLS
+F16 = 60000.0
+
+# ------------------------------------------------------------------ day loading
+def day_path(ymd): return HP + '%d/NQ_%d.npz' % (ymd // 10000, ymd)
+def load_day(ymd):
+# ... (book kernel omitted: not read by tape_run) ...
+@nb.njit(cache=True)
+def _bar_kernel(gs, ge, ws_i, we_i, t0i, t1i, pt0, pt1, ppx, psz, pside, bpx, bsz, apx, asz, out_wall, out_tape):
+    """gs/ge: grid record index at window start/end (-1 = none). ws_i/we_i: print index range (ws_i, we_i] for window extremes; t0i..t1i: print index range [t0i, t1i) of the bar's own prints."""
+    n = gs.shape[0]
+    for i in range(n):
+        out_wall[i, :] = np.nan
+        if gs[i] >= 0 and ge[i] >= 0:
+            lo = 1 << 30; hi = -(1 << 30)
+            for k in range(ws_i[i], we_i[i]):
+                if ppx[k] < lo: lo = ppx[k]
+                if ppx[k] > hi: hi = ppx[k]
+            if we_i[i] <= ws_i[i]:
+                lo = bpx[ge[i], 0]; hi = apx[ge[i], 0]
+            nb_, pb_ = _wall_one(0, gs[i], ge[i], lo, hi, bpx, bsz, apx, asz); na_, pa_ = _wall_one(1, gs[i], ge[i], lo, hi, bpx, bsz, apx, asz)
+            out_wall[i, 0] = nb_; out_wall[i, 1] = pb_; out_wall[i, 2] = na_; out_wall[i, 3] = pa_
+            out_wall[i, 4] = lo; out_wall[i, 5] = hi
+            # sweep = prints sharing one exchange timestamp and one aggressor side (one aggressive order walking the book); span in ticks
+            cdn = 0.0; cup = 0.0; mdn = 0.0; mup = 0.0; vdn = 0.0; vup = 0.0
+            k = ws_i[i]; e = we_i[i]
+            while k < e:
+                j = k; gmin = ppx[k]; gmax = ppx[k]; gv = 0.0
+                while j < e and pt0[j] == pt0[k] and pside[j] == pside[k]:
+                    if ppx[j] < gmin: gmin = ppx[j]
+                    if ppx[j] > gmax: gmax = ppx[j]
+                    gv += psz[j]; j += 1
+                span = gmax - gmin
+                if pside[k] == 65:
+                    if span >= 3: cdn += 1
+                    if span > mdn: mdn = span; vdn = gv
+                elif pside[k] == 66:
+                    if span >= 3: cup += 1
+                    if span > mup: mup = span; vup = gv
+                k = j
+            out_wall[i, 6] = cdn; out_wall[i, 7] = cup; out_wall[i, 8] = mdn; out_wall[i, 9] = mup; out_wall[i, 10] = vdn; out_wall[i, 11] = vup
+        # tape
+        out_tape[i, :] = np.nan
+        a = t0i[i]; b = t1i[i]
+        if b <= a: continue
+        n10 = 0.0; d10 = 0.0; n25 = 0.0; d25 = 0.0; tot = 0.0; ones = 0.0; big = 0.0
+        run = 0; runv = 0.0; runmax = 0; lastside = 0; lo = 1 << 30; hi = -(1 << 30)
+        for k in range(a, b):
+            s = psz[k]; sd = pside[k]; sg = 1 if sd == 66 else (-1 if sd == 65 else 0)
+            tot += s
+            if s == 1: ones += 1
+            if s >= 10:
+                big += s; n10 += 1; d10 += sg * s
+            if s >= 25:
+                n25 += 1; d25 += sg * s
+            if sg != 0:
+                if sg == lastside: run += 1; runv += s
+                else: run = 1; runv = s; lastside = sg
+                if run > abs(runmax): runmax = run * sg
+            if ppx[k] < lo: lo = ppx[k]
+            if ppx[k] > hi: hi = ppx[k]
+        cnt = b - a
+        out_tape[i, 0] = d10; out_tape[i, 1] = n10; out_tape[i, 2] = d25; out_tape[i, 3] = n25
+        out_tape[i, 4] = tot / cnt; out_tape[i, 5] = ones / cnt; out_tape[i, 6] = big / max(tot, 1.0)
+        out_tape[i, 7] = run * lastside; out_tape[i, 8] = runv * lastside; out_tape[i, 9] = runmax
+        # footprint (range <= 400 ticks)
+        rng = hi - lo + 1
+        if rng > 400 or rng < 1: continue
+        bv = np.zeros(rng + 2); av = np.zeros(rng + 2)   # index = px-lo+1 ; bv = sell-aggressor volume (hits bid), av = buy-aggressor volume
+        for k in range(a, b):
+# ... (footprint block omitted) ...
+
+def _win(cum, idx_e, idx_s):
+    """cum[idx_e]-cum[idx_s] with idx -1 -> 0 (cum aligned so cum[i] = total through record i)"""
+    e = np.where(idx_e >= 0, cum[np.maximum(idx_e, 0)], 0); s = np.where(idx_s >= 0, cum[np.maximum(idx_s, 0)], 0); return e - s
+
+def day_features(U, Fg, B, shift_ns=0):
+    """U day dict, Fg = grid_feats(U), B = dict of numpy arrays for ONE bar row on this day (sess_id,bidx,t0,t1,known_ts) sorted by (sess_id,bidx).
+    shift_ns: TEST ONLY - shifts the book clock forward (book records appear shift_ns later): used by the no-look-ahead test."""
+    n = len(B['known_ts']); known = B['known_ts'].astype(np.int64); t0 = B['t0'].astype(np.int64); t1 = B['t1'].astype(np.int64); sess = B['sess_id']
+    first = np.ones(n, bool); first[1:] = sess[1:] != sess[:-1]
+    ws = np.where(first, t0 - 1, np.r_[known[:1], known[:-1]]); we = known
+    gts = Fg['ts'] + shift_ns if shift_ns else Fg['ts']
+    ge = np.searchsorted(gts, we, 'right') - 1; gs = np.searchsorted(gts, ws, 'right') - 1
+    okg = ge >= 0
+    lv = Fg['lv']
+    gev = np.where(ge >= 0, lv[np.maximum(ge, 0)], -1); gsv = np.where(gs >= 0, lv[np.maximum(gs, 0)], -1)   # last VALID (uncrossed, both sides non-empty) record at or before
+    pe = Fg['pe']; pr = Fg['pts_recv'] + shift_ns if shift_ns else Fg['pts_recv']
+    ws_i = np.searchsorted(pe, ws, 'right'); we_i = np.searchsorted(pe, we, 'right')
+    t0i = np.searchsorted(pe, t0, 'left'); t1i = np.searchsorted(pe, t1, 'right')
+    out_wall = np.zeros((n, 12)); out_tape = np.zeros((n, 21))
+    _bar_kernel(gsv.astype(np.int64), gev.astype(np.int64), ws_i.astype(np.int64), we_i.astype(np.int64), t0i.astype(np.int64), t1i.astype(np.int64), pe, pe, Fg['ppx'], Fg['psz'], Fg['pside'],
+                Fg['bpx'], Fg['bsz'], Fg['apx'], Fg['asz'], out_wall, out_tape)
+    def st(a, idx): return np.where(idx >= 0, a[np.maximum(idx, 0)], np.nan).astype(np.float64)
+    R = {}
+    R['b_imb1'] = st(Fg['imb1'], gev); R['b_imb3'] = st(Fg['imb3'], gev); R['b_imb5'] = st(Fg['imb5'], gev); R['b_imb10'] = st(Fg['imb10'], gev); R['b_imb5_s'] = st(Fg['imb5'], gsv)
+    R['b_micro'] = st(Fg['micro'], gev); R['b_pslope'] = st(Fg['pslope'], gev); R['b_dwm_dev'] = st(Fg['dwm_dev'], gev); R['b_dwm_d'] = st(Fg['dwm'], gev) - st(Fg['dwm'], gsv)
+    R['b_spr'] = st(Fg['spr'], gev); R['b_spr_s'] = st(Fg['spr'], gsv); R['b_dep'] = st(Fg['dep'], gev); R['b_dep_s'] = st(Fg['dep'], gsv); R['b_deprel'] = st(Fg['deprel'], gev)
+    R['b_wB_r'] = st(Fg['wB_r'], gev); R['b_wB_d'] = st(Fg['wB_d'], gev); R['b_wA_r'] = st(Fg['wA_r'], gev); R['b_wA_d'] = st(Fg['wA_d'], gev)
+    R['b_wB_new'] = out_wall[:, 0]; R['b_wB_pull'] = out_wall[:, 1]; R['b_wA_new'] = out_wall[:, 2]; R['b_wA_pull'] = out_wall[:, 3]
+    R['b_addB'] = _win(Fg['cAddB'], ge, gs); R['b_cancB'] = _win(Fg['cCancB'], ge, gs); R['b_addA'] = _win(Fg['cAddA'], ge, gs); R['b_cancA'] = _win(Fg['cCancA'], ge, gs)
+    ps_e = np.searchsorted(pr, we, 'right') - 1; ps_s = np.searchsorted(pr, ws, 'right') - 1
+    R['b_lcb'] = _win(Fg['cLcb'], ps_e, ps_s); R['b_lca'] = _win(Fg['cLca'], ps_e, ps_s)
+    bs0 = st(Fg['bsz'][:, 0], gev); bs1 = st(Fg['bsz'][:, 0], gsv); a0 = st(Fg['asz'][:, 0], gev); a1 = st(Fg['asz'][:, 0], gsv)
+    bp0 = st(Fg['bpx'][:, 0], gev); bp1 = st(Fg['bpx'][:, 0], gsv); ap0 = st(Fg['apx'][:, 0], gev); ap1 = st(Fg['apx'][:, 0], gsv)
+    R['b_qB'] = np.where(bp0 == bp1, (bs0 - bs1) / np.maximum(bs1, 1), np.nan)   # touch bid size change over the bar when the bid price is unchanged (queue depletion < 0), else NaN
+    R['b_qA'] = np.where(ap0 == ap1, (a0 - a1) / np.maximum(a1, 1), np.nan)
+    R['b_bs0'] = bs0; R['b_as0'] = a0                                              # touch sizes at close
+    g1t = Fg['g1ts'] + shift_ns if shift_ns else Fg['g1ts']
+    g1e = np.searchsorted(g1t, we, 'right') - 1; g1s = np.searchsorted(g1t, ws, 'right') - 1
+    R['b_ofi'] = _win(Fg['cOFI'], g1e, g1s)
+    R['b_iceB'] = _win(Fg['cIceB'], ps_e, ps_s); R['b_iceA'] = _win(Fg['cIceA'], ps_e, ps_s)
+    R['b_swdn'] = out_wall[:, 6]; R['b_swup'] = out_wall[:, 7]; R['b_swmdn'] = out_wall[:, 8]; R['b_swmup'] = out_wall[:, 9]; R['b_swvdn'] = out_wall[:, 10]; R['b_swvup'] = out_wall[:, 11]
+    R['b_swrdn'] = _win(Fg['cSwL'], ps_e, ps_s); R['b_swrup'] = _win(Fg['cSwH'], ps_e, ps_s)
+    for j, c in enumerate(TAPE_COLS): R[c] = out_tape[:, j]
+    for c in BOOK_COLS:
+        R[c] = np.where(okg, R[c], np.nan)
+    return R
+
+def pack_f16(R):
+    out = {}
+    for c in FCOLS:
+        v = np.asarray(R[c], dtype=np.float64); out[c] = np.clip(v, -F16, F16).astype(np.float16)
+    return out
+```
+### FEATURE VALUES (t_run_end, t_run_vol) AND TRIGGER DECISIONS: the 60-bar vector and every London bar with |t_run_vol| >= 15 on 2026-11-06 / 11-09 / 11-10 (computed with the code above on the EX-RM first-record bars joined to the feat_c store; bars whose store row does not match show NO-FEATURE)
+### 60-BAR VECTOR: the 60 bars of row time_m_2 ending at the last London LNF09 trigger signal bar, 2026-11-10 (bar index 636682); all bars are London unless the 60 reach back into the Asia session (the row is continuous)
+| bar close ET | O | H | L | C | volume | t_run_end (signed prints) | t_run_vol (signed contracts) | level (x>=15 L, x<=-15 S, BEFORE the fade swap) | trigger edge after the fade swap (x>=15 -> SHORT, x<=-15 -> LONG) | feature row |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-10 05:58:00 | 27918.50 | 27936.50 | 27917.25 | 27930.25 | 310 | -3 | -3 |  |  | ok |
+| 2026-11-10 06:00:00 | 27929.50 | 27949.00 | 27929.25 | 27947.25 | 202 | -1 | -1 |  |  | ok |
+| 2026-11-10 06:02:00 | 27947.00 | 27953.00 | 27907.25 | 27909.00 | 527 | -2 | -3 |  |  | ok |
+| 2026-11-10 06:04:00 | 27910.75 | 27929.00 | 27910.75 | 27920.00 | 124 | +1 | +1 |  |  | ok |
+| 2026-11-10 06:06:00 | 27925.50 | 27926.25 | 27908.00 | 27911.25 | 225 | -1 | -2 |  |  | ok |
+| 2026-11-10 06:08:00 | 27911.75 | 27930.75 | 27900.00 | 27913.25 | 352 | -2 | -2 |  |  | ok |
+| 2026-11-10 06:10:00 | 27914.75 | 27931.25 | 27907.50 | 27931.25 | 300 | +4 | +4 |  |  | ok |
+| 2026-11-10 06:12:00 | 27932.25 | 27943.25 | 27931.00 | 27941.00 | 141 | -7 | -8 |  |  | ok |
+| 2026-11-10 06:14:00 | 27939.00 | 27953.00 | 27937.50 | 27951.50 | 252 | +1 | +1 |  |  | ok |
+| 2026-11-10 06:16:00 | 27950.50 | 27958.25 | 27940.50 | 27956.75 | 218 | -2 | -2 |  |  | ok |
+| 2026-11-10 06:18:00 | 27955.50 | 27960.00 | 27937.75 | 27940.00 | 125 | +2 | +5 |  |  | ok |
+| 2026-11-10 06:20:00 | 27940.25 | 27950.50 | 27938.50 | 27947.00 | 63 | -4 | -4 |  |  | ok |
+| 2026-11-10 06:22:00 | 27944.75 | 27957.25 | 27941.25 | 27953.25 | 143 | +5 | +6 |  |  | ok |
+| 2026-11-10 06:24:00 | 27954.75 | 27961.25 | 27949.25 | 27952.25 | 109 | -2 | -2 |  |  | ok |
+| 2026-11-10 06:26:00 | 27954.75 | 27966.25 | 27952.50 | 27964.00 | 131 | -2 | -3 |  |  | ok |
+| 2026-11-10 06:28:00 | 27964.75 | 27964.75 | 27949.00 | 27953.75 | 108 | -3 | -4 |  |  | ok |
+| 2026-11-10 06:30:00 | 27955.00 | 27963.25 | 27950.75 | 27959.50 | 176 | -1 | -1 |  |  | ok |
+| 2026-11-10 06:32:00 | 27957.75 | 27959.00 | 27936.00 | 27936.00 | 153 | -2 | -3 |  |  | ok |
+| 2026-11-10 06:34:00 | 27937.50 | 27952.75 | 27928.25 | 27952.75 | 240 | +1 | +1 |  |  | ok |
+| 2026-11-10 06:36:00 | 27951.50 | 27974.75 | 27951.50 | 27963.00 | 350 | +1 | +1 |  |  | ok |
+| 2026-11-10 06:38:00 | 27966.25 | 27967.00 | 27955.25 | 27959.50 | 170 | +3 | +4 |  |  | ok |
+| 2026-11-10 06:40:00 | 27960.00 | 27960.00 | 27953.25 | 27958.00 | 75 | -2 | -2 |  |  | ok |
+| 2026-11-10 06:42:00 | 27956.00 | 27956.00 | 27911.75 | 27915.75 | 619 | +1 | +1 |  |  | ok |
+| 2026-11-10 06:44:00 | 27914.25 | 27927.25 | 27908.25 | 27917.50 | 251 | -2 | -3 |  |  | ok |
+| 2026-11-10 06:46:00 | 27919.00 | 27927.50 | 27909.50 | 27924.00 | 254 | +2 | +2 |  |  | ok |
+| 2026-11-10 06:48:00 | 27923.50 | 27929.00 | 27916.25 | 27926.75 | 178 | +3 | +4 |  |  | ok |
+| 2026-11-10 06:50:00 | 27929.75 | 27949.00 | 27929.75 | 27939.25 | 249 | -1 | -1 |  |  | ok |
+| 2026-11-10 06:52:00 | 27941.00 | 27945.25 | 27938.25 | 27941.75 | 145 | -5 | -5 |  |  | ok |
+| 2026-11-10 06:54:00 | 27940.50 | 27943.00 | 27933.25 | 27937.00 | 78 | +3 | +3 |  |  | ok |
+| 2026-11-10 06:56:00 | 27933.25 | 27940.00 | 27916.25 | 27921.25 | 350 | -3 | -4 |  |  | ok |
+| 2026-11-10 06:58:00 | 27924.25 | 27935.50 | 27918.25 | 27930.50 | 196 | -8 | -8 |  |  | ok |
+| 2026-11-10 07:00:00 | 27930.50 | 27943.50 | 27924.50 | 27940.00 | 155 | -2 | -2 |  |  | ok |
+| 2026-11-10 07:02:00 | 27939.00 | 27940.50 | 27908.75 | 27912.00 | 475 | +6 | +7 |  |  | ok |
+| 2026-11-10 07:04:00 | 27914.75 | 27940.50 | 27914.00 | 27936.00 | 199 | -2 | -2 |  |  | ok |
+| 2026-11-10 07:06:00 | 27935.50 | 27935.50 | 27925.25 | 27934.00 | 193 | +2 | +2 |  |  | ok |
+| 2026-11-10 07:08:00 | 27932.75 | 27935.00 | 27913.50 | 27919.50 | 263 | -2 | -2 |  |  | ok |
+| 2026-11-10 07:10:00 | 27920.50 | 27931.00 | 27909.00 | 27921.50 | 248 | +5 | +5 |  |  | ok |
+| 2026-11-10 07:12:00 | 27923.75 | 27924.25 | 27903.50 | 27914.50 | 234 | -1 | -1 |  |  | ok |
+| 2026-11-10 07:14:00 | 27914.50 | 27916.75 | 27904.75 | 27905.75 | 258 | -3 | -3 |  |  | ok |
+| 2026-11-10 07:16:00 | 27910.00 | 27930.00 | 27906.25 | 27930.00 | 228 | +5 | +11 |  |  | ok |
+| 2026-11-10 07:18:00 | 27932.00 | 27935.00 | 27927.50 | 27935.00 | 373 | +6 | +6 |  |  | ok |
+| 2026-11-10 07:20:00 | 27934.25 | 27935.00 | 27905.75 | 27917.00 | 454 | -1 | -2 |  |  | ok |
+| 2026-11-10 07:22:00 | 27917.00 | 27931.75 | 27915.50 | 27926.25 | 250 | -1 | -1 |  |  | ok |
+| 2026-11-10 07:24:00 | 27926.50 | 27953.50 | 27926.50 | 27952.00 | 361 | +2 | +2 |  |  | ok |
+| 2026-11-10 07:26:00 | 27952.25 | 27952.75 | 27933.50 | 27945.25 | 321 | -1 | -1 |  |  | ok |
+| 2026-11-10 07:28:00 | 27945.00 | 27952.25 | 27923.00 | 27931.50 | 316 | -2 | -2 |  |  | ok |
+| 2026-11-10 07:30:00 | 27931.25 | 27932.00 | 27906.75 | 27914.25 | 277 | +12 | +18 | L | SHORT | ok |
+| 2026-11-10 07:32:00 | 27911.00 | 27911.75 | 27890.25 | 27892.50 | 608 | +2 | +2 |  |  | ok |
+| 2026-11-10 07:34:00 | 27891.75 | 27907.00 | 27877.75 | 27891.25 | 723 | -1 | -1 |  |  | ok |
+| 2026-11-10 07:36:00 | 27892.00 | 27906.50 | 27889.50 | 27901.50 | 319 | -2 | -2 |  |  | ok |
+| 2026-11-10 07:38:00 | 27902.75 | 27934.00 | 27898.00 | 27923.00 | 469 | -4 | -6 |  |  | ok |
+| 2026-11-10 07:40:00 | 27924.00 | 27932.25 | 27913.50 | 27922.00 | 355 | +2 | +3 |  |  | ok |
+| 2026-11-10 07:42:00 | 27921.50 | 27929.75 | 27905.50 | 27907.00 | 344 | -4 | -6 |  |  | ok |
+| 2026-11-10 07:44:00 | 27907.75 | 27908.50 | 27884.75 | 27888.75 | 450 | +5 | +8 |  |  | ok |
+| 2026-11-10 07:46:00 | 27889.00 | 27899.00 | 27881.00 | 27886.75 | 405 | -7 | -10 |  |  | ok |
+| 2026-11-10 07:48:00 | 27889.75 | 27895.25 | 27875.25 | 27886.00 | 300 | +15 | +22 | L | SHORT | ok |
+| 2026-11-10 07:50:00 | 27886.00 | 27908.25 | 27883.25 | 27904.50 | 293 | +1 | +1 |  |  | ok |
+| 2026-11-10 07:52:00 | 27904.75 | 27920.25 | 27904.75 | 27913.25 | 382 | +2 | +3 |  |  | ok |
+| 2026-11-10 07:54:00 | 27911.75 | 27911.75 | 27885.00 | 27885.50 | 362 | +6 | +10 |  |  | ok |
+| 2026-11-10 07:56:00 | 27888.00 | 27888.25 | 27877.75 | 27885.50 | 328 | -14 | -19 | S | LONG | ok |
+
+#### 20261106: London bars 195, with feature row 195, bars with |t_run_vol| >= 15: 5, trigger edges (signals, all London bars): 5
+| bar close ET | O | H | L | C | volume | t_run_end (signed prints) | t_run_vol (signed contracts) | level (x>=15 L, x<=-15 S, BEFORE the fade swap) | trigger edge after the fade swap (x>=15 -> SHORT, x<=-15 -> LONG) | feature row |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-06 02:08:00 | 26939.25 | 26939.25 | 26890.75 | 26904.00 | 659 | +10 | +15 | L | SHORT | ok |
+| 2026-11-06 02:14:00 | 26922.50 | 26928.25 | 26896.75 | 26928.25 | 248 | +18 | +29 | L | SHORT | ok |
+| 2026-11-06 05:04:00 | 27136.75 | 27138.00 | 27111.25 | 27127.25 | 506 | +11 | +16 | L | SHORT | ok |
+| 2026-11-06 07:38:00 | 27134.50 | 27174.25 | 27127.75 | 27136.00 | 660 | -11 | -18 | S | LONG | ok |
+| 2026-11-06 08:26:00 | 27171.25 | 27173.00 | 27137.00 | 27138.50 | 440 | -12 | -20 | S | LONG | ok |
+
+#### 20261109: London bars 195, with feature row 195, bars with |t_run_vol| >= 15: 3, trigger edges (signals, all London bars): 2
+| bar close ET | O | H | L | C | volume | t_run_end (signed prints) | t_run_vol (signed contracts) | level (x>=15 L, x<=-15 S, BEFORE the fade swap) | trigger edge after the fade swap (x>=15 -> SHORT, x<=-15 -> LONG) | feature row |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-09 02:46:00 | 26886.00 | 26887.25 | 26802.25 | 26809.50 | 1198 | +18 | +20 | L | SHORT | ok |
+| 2026-11-09 02:48:00 | 26811.00 | 26815.75 | 26751.25 | 26787.75 | 1790 | +16 | +16 | L |  | ok |
+| 2026-11-09 07:54:00 | 27337.25 | 27341.25 | 27313.00 | 27328.00 | 1418 | +37 | +61 | L | SHORT | ok |
+
+#### 20261110: London bars 195, with feature row 195, bars with |t_run_vol| >= 15: 4, trigger edges (signals, all London bars): 4
+| bar close ET | O | H | L | C | volume | t_run_end (signed prints) | t_run_vol (signed contracts) | level (x>=15 L, x<=-15 S, BEFORE the fade swap) | trigger edge after the fade swap (x>=15 -> SHORT, x<=-15 -> LONG) | feature row |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 2026-11-10 02:26:00 | 27955.75 | 27963.75 | 27955.75 | 27959.25 | 121 | +10 | +36 | L | SHORT | ok |
+| 2026-11-10 07:30:00 | 27931.25 | 27932.00 | 27906.75 | 27914.25 | 277 | +12 | +18 | L | SHORT | ok |
+| 2026-11-10 07:48:00 | 27889.75 | 27895.25 | 27875.25 | 27886.00 | 300 | +15 | +22 | L | SHORT | ok |
+| 2026-11-10 07:56:00 | 27888.00 | 27888.25 | 27877.75 | 27885.50 | 328 | -14 | -19 | S | LONG | ok |
+
