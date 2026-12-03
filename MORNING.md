@@ -69700,3 +69700,11 @@ LEAD TO JOSH 23:33Z FIRST SIZE-NEUTRAL v84 RESULTS (EX-FIT; engine, exact, size-
 - 01:26Z WATCHDOG fired: B/E/F
 - 01:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 28 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 528210
 - 01:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 01:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 01:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-02T23  box1  10325  Dallas  1582  A  1877  B  2123  tot  15907 ;  12-03T00  box1  9803  Dallas  1500  A  1796  B  1997  tot  15096 ;  12-03T01  box1  866  Dallas  153  A  192  B  215  tot  1426 ; 
+- 01:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 01:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 803 vs baseline 404 (guard: cut if < 95% twice).
+- 01:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 01:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 01:32Z WATCHDOG L3: restart FAILED
+- 01:34Z LEAD TO JOSH hourly: v84 size-neutral score 102.8 (+3,925k / DD 38.2k). Best passing rows (exact, in-sample, new score-at-equal-DD walk-forward): R21 joint London 119.5 (WF 85/73/70%, held-out 8/10); R21 + NMB02 121.2 (WF 77/77/73%); R21 + NMB02 + Asia BOTH14 15 min 128.2 (WF 92/85/73%, held-out 10/10 plain but nested only 8/10 on score and 6/10 on DD). What changed since 00:29Z: add judging switched to the score-at-equal-DD walk-forward; London R21 passes. Running: perturbation gate (407 rows) and ladder x2/x3/x5 (333 rows) for the big row (EX-NYPM); London fade + worst-week books (EX-LONB); exit re-fits for NMA06 / NMD03 / Asia / NY PM keys (EX-GATE). Nothing adopted; nothing bought.
