@@ -95,3 +95,28 @@ Ladder (corrected-cap R30x, London d1 x k, Asia SN k + Asia delta x k linear, NY
 LIGHT LONDON PERTURBATION (lots +/-1 around LNC10 1 / LNF09 1 / LND07 1, no BOTH14, score): LNC10 2 134.3; LNF09 2 137.8; LND07 2 140.1; LNC10 0 (= e) 137.4; LNF09 0 141.7; LND07 0 (= nD) 139.8: range 134.3-141.7 on the v87 135.5; five of six at or above v87. Held-out 10/10 score in every variant, DD 5-8/10.
 Asia adds on the NY trio (v87 Asia + London d1): V3C18 60 is the best (score +8.6 over v87, held-out 10/10 and 8/10, WF (a) 79%); MX22 15 hurts (-4.2).
 Note on (b) (plain next-period income per DD above base): over all periods it is 52-58% for every row (v87 52%, V3C18 15 58%); only the equal-DD form (a) is clearly above the 58% bar (69-79%). The (b) cells for the Asia and London-add rows in this table were corrected 06:15Z from the full-column table (autopilot/ex_fit_work/r34_wf.md).
+
+---
+## Update 5 (3 Dec 06:55Z): NME03 lot cliff and EX-LONB's R37 London sets, on v87 (v87 = +4,587k / DD 33.9k / ww -24.3k / score 135.5; L26 +1,134k (31.6k); L13 +494k (29.1k))
+NME03 lots in the NY trio (exact, size-neutral, caps lots-scaled; whole book = Asia v84 + d1 London + NY variant + NY PM):
+| NY variant | income | DD | ww | wd | L26 (DD) | L13 (DD) | score |
+|---|---|---|---|---|---|---|---|
+| NME03 x1 | +4,538k | 33.0k | -24.4k | -25.4k | +1,114k (31.6k) | +489k (30.3k) | 137.3 |
+| NME03 x2 (= v87) | +4,587k | 33.9k | -24.3k | -25.4k | +1,134k (31.6k) | +494k (29.1k) | 135.5 |
+| NME03 x3 | +4,806k | 40.2k | -26.6k | -25.2k | +1,224k (40.2k) | +529k (31.9k) | 119.4 |
+| NME03 x4 | +4,863k | 41.4k | -29.2k | -25.5k | +1,248k (40.2k) | +534k (30.7k) | 117.4 |
+| x2 + day cap on NME03 | +4,541k | 35.6k | -24.3k | -25.4k | +1,129k (29.0k) | +498k (28.7k) | 127.5 |
+| x3 + day cap on NME03 | +4,722k | 42.5k | -27.8k | -25.2k | +1,216k (34.9k) | +536k (31.3k) | 111.0 |
+| x3, no entries 11:00-11:30 ET | +4,858k | 41.4k | -30.0k | -27.9k | +1,234k (40.2k) | +530k (28.4k) | 117.3 |
+| x3, entries only before 10:30 | +4,801k | 39.6k | -27.5k | -27.9k | +1,215k (37.8k) | +528k (27.8k) | 121.3 |
+| x3, entries only before 10:00 | +4,728k | 41.7k | -27.8k | -27.9k | +1,180k (41.7k) | +506k (27.8k) | 113.4 |
+THE CLIFF: at x2 the whole-book max DD is the 3-day episode 2026-02-16..02-19 (33.9k); at x3 the max DD moves to a 6-day episode 2026-06-30..07-06 (40.2k), which is where NME03's extra lot lands on top of the book's own loss. The weeks that cost the most when NME03 goes x2 -> x3 are 2024-12-30 week (-9.2k), 2023-10-09 (-8.9k), 2025-06-09 (-7.5k), 2026-05-18 (-7.3k), 2025-09-01 (these are also NME03's worst 1-lot weeks). NO FIX WORKS: a day cap on NME03 lowers x2 income 46k and raises its DD (35.6k), and at x3 it lowers income and raises DD (42.5k); time-of-day benches (no 11:00-11:30; before 10:30; before 10:00) leave x3 DD at 39.6-41.7k; the T0 bracket (see 05:10Z note) at x2 gave DD +1.5k. NME03 x1 has the best score (137.3) and the lowest DD (33.0k) for 49k less income: lots x1 or x2, never x3-x4.
+R37 London sets (EX-LONB), whole book on v87 (held-out and WF against v87; plain / equal-DD):
+| London | income | DD | ww | wd | L26 (DD) | L13 (DD) | score | held-out score / DD (of 10) | WF (a) L13 / L26 / all | WF (b) L13 / L26 / all |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R37 a = d1 London + LNA10 x2 + LNC10 x1 | +4,733k | 33.0k | -26.4k | -24.2k | +1,173k (29.9k) | +518k (21.1k) | 143.4 | 8 / 8 | 77 / 77 / 64% | 62 / 65 / 57% |
+| R37 b = a + LNH01 x3 + LNC06 x1 | +4,868k | 34.1k | -24.8k | -26.6k | +1,210k (29.7k) | +539k (20.9k) | 142.9 | 10 / 4 | 69 / 54 / 61% | 62 / 62 / 57% |
+| R37 c = d1 London + LNA10 x2 + LNB02 x2 + LNC07 x2 | +4,761k | 33.4k | -32.3k | -23.9k | +1,175k (32.7k) | +511k (22.5k) | 142.3 | 8 / 5 | 62 / 65 / 60% | 62 / 50 / 52% |
+| light d (LNC10 1 + LNF09 1 + LND07 1) | +4,770k | 34.0k | -22.2k | -24.6k | +1,202k (34.0k) | +531k (24.5k) | 140.4 | 5 / 3 | 69 / 73 / 66% | 54 / 54 / 57% |
+| light nD (LNC10 1 + LNF09 1) | +4,696k | 33.6k | -23.6k | -25.4k | +1,164k (32.0k) | +509k (26.7k) | 139.8 | 8 / 5 | 69 / 65 / 64% | 62 / 65 / 60% |
+READ: against v87 the best London add is R37 a (score 143.4, +146k income, DD -0.9k, last-13-week DD 21.1k vs 29.1k; held-out 8/10 and 8/10; equal-DD (a) 64% over all periods) but its worst week is 2.1k worse than v87; R37 b adds income at an equal score but its DD held-out is 4/10; R37 c has a -32.3k worst week. The light London rows lose their held-out strength once the NY trio is in the base (5/10 and 3/10 for light d; 8/10 and 5/10 for light nD). Ladder of R37 a: TL3_EXF_R40_LOa2 / LOa3 / LOa5_SN queued (111 rows); light d: R38 queued.
