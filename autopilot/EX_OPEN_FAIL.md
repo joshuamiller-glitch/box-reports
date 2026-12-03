@@ -23,3 +23,28 @@ Reading: only the stop-out reversals (S1, S2, S3) are negatively correlated with
 
 ## Exact rows (queued class -4, 427 rows)
 1-lot exact sets TL3_HF_OFS1, OFS2, OFS3, OFX90 (events from the tape trades of the picked bracket; for EX-FIT: these are the exact 1-lot sets) and exact joint rows on v84 NY: TL3_EXG_SO_OFS1_x1/x2, OFS2_x1/x2, OFS3_x2/x3, OFX90_x3 (SN1_NY + new stream MF30, NY stack loss cap x (22 + w)/22, dl_joint stack scaled). Caveat: events use v84's own stop times as given; the exact joint run will change a few of them. Results below after the rows finish.
+
+## EXACT results (rows finished 3 Dec ~15:00Z; exact engine, size-neutral, 37 months, in-sample)
+Whole book = AS84 + LO + NY' + NP; NY' = v84 NY set + the new stream (caps lots-scaled). Luck = decided rule on the exact whole-book delta series (27 of 30). Held-out = 10 splits. CSV session_proc/EX_OPEN_FAIL_exact.csv.
+| Row | Score | Income | DD | Worst week | Luck | Held-out score / DD |
+|---|---|---|---|---|---|---|
+| v84 base | 102.8 | +3,925k | 38.2k | -24.1k | - | - |
+| OFS1 x1 (reverse every first-hour stop-out) | 110.2 | +3,948k | 35.8k | -23.3k | 30 | 8 / 8 |
+| OFS1 x2 | 112.0 | +3,957k | 35.3k | -23.2k | 30 | 8 / 8 |
+| OFS2 x1 (first stop-out of day) | 107.8 | +3,944k | 36.6k | -23.6k | 28 | 8 / 8 |
+| OFS2 x2 | 111.1 | +3,950k | 35.5k | -23.6k | 30 | 8 / 8 |
+| OFS3 x2 / x3 (second or later) | 106.7 / 109.3 | +3,947k / +3,958k | 37.0k / 36.2k | -23.7k | 24 / 23 | 9 / 8 |
+| OFX90 x3 (failed extension) | 103.3 | +3,946k | 38.2k | -24.1k | 8 | 10 / 10 |
+Exact 1-lot sets (TL3_HF_OFS1/2/3, OFX90; 42 months each; 1-lot net over the 37-month window: OFS1 +14.2k, OFS2 +10.8k, OFS3 +3.8k, OFX90 +7.9k; OFS1 by period P0..P4 +1.6 / -0.0 / +6.5 / +4.3 / +6.2k).
+Nested held-out (lots 0 / 1 / 2 picked inside 3 training periods, read on the 2 test periods) and equal-DD walk-forward (exact deltas, lots 0-2, 183-day pick, 14-day step; base same span 90.3 / DD 38.2k): OFS1 7 / 7 of 10, WF 99.4 / DD 35.1k; OFS2 7 / 7 of 10, WF 97.5 / DD 35.5k. Exact delta of the x2 rows by period P4..P0: OFS1 +12.2, +12.0, -1.7, +4.0, +9.7k; OFS2 +14.6, +7.8, -0.5, +2.4, +5.3k; last 26 weeks +12.1k / +6.9k, last 13 weeks +1.8k / +2.1k.
+
+Verdict: OFS1 (x1 to x2) and OFS2 x2 are the first exact offset rows that pass the exact luck rule (30 of 30), cut whole-book DD (38.2k to 35.3-35.5k, i.e. below the 36k target), improve the worst week (-24.1k to -23.2k), keep income at +101% of v84 (+3,948k to +3,957k), and hold out 8 / 8 of 10 (nested 7 / 7). Weak points: the gain is small in dollars (+23k to +32k income, 6-7% score), the effect is thin in the last 13 weeks (+1.8k to +2.1k), P2 is slightly negative (-1.7k to -0.5k), plateau is narrow (9 of 72 brackets), and drift percentile is 95-97 (tape). OFS3 fails luck (23-24), OFX90 fails luck (8). The events are v84's own stop times as given; no re-timing in the joint run was applied beyond the engine's own blocking.
+
+## Build spec (draft; order 15:00Z item 5)
+Trigger events (exact, from the v84 NY AM set TL3_EXS_SN1_NY): every LOSING 'Stop' exit between 09:30 and 11:00 ET of the five NY AM books MF1 NY-FIB (FIB_lots4), MF6 NMC01, MF7 NMA04, MF8 NMA06, MF11 NMD03 (889 events on 511 days over 37 months; 258 NY-FIB, 54 NMC01, 253 NMA04, 100 NMA06, 213 NMD03 up to 11:00 ET, tape count). Not triggered by Target, UWTime, tstop or BookLock exits, nor by winners.
+Timing: the reversal signal is the first 5-minute bar close after the stop-out time; the entry is the first tape print one second after that bar close (events ts = bar close + 1 s); window 09:35-12:00 ET (bar-close filter 575-720 min).
+Side: opposite of the stopped-out position (a stopped long -> short, a stopped short -> long). No trend / regime filter. Dedup: one signal per bar and side; one position at a time (cooldown 5 min after exit).
+Bracket (own): target 20 pts, stop 60 pts, time exit 60 min after entry or session end (e_t20_s60_T60). Neighbouring plateau brackets (tape): e_t20_s60_T0 (+18.6k), e_t20_s30_T0 (+16.2k), e_t20_s30_T60 (+15.7k) all 5 of 5 periods positive; exact rows for these and for exit keys G75_30 / TR50_1 / TR75_1 / CUT15_50 are queued (TL3_EXG_SO2_*).
+Variants: OFS1 = every stop-out (S1), OFS2 = first stop-out of the day only (S2). Size: 1-2 lots; caps lots-scaled (NY AM stack cap 28,800 x (22 + w) / 22, dl_joint stack Y scaled, stream cap [72,000, 21,600] as built).
+Dependency on the trigger books (tape, bracket e_t20_s60_T60, 1 lot, net by period P0..P4, in-sample; CSV session_proc/EX_OPEN_FAIL_by_book.csv): all five books +19.1k (3.1 / 1.6 / 1.1 / 6.5 / 6.8k); NY-FIB alone +5.1k (0.3 / -2.0 / -1.8 / 2.0 / 6.6k, mixed); the four books WITHOUT NY-FIB +9.7k (0.6 / 2.2 / 1.3 / 3.6 / 2.1k, 5 of 5 periods positive); NMA06 alone +14.3k (4.3 / 2.3 / 0.8 / 3.9 / 3.0k, 5 of 5); NMC01 +4.5k; NMA04 -5.0k; NMD03 +5.1k. Reading: the reversal edge does not need NY-FIB; the stop-outs of NMA06 (and NMC01) carry most of it, and NMA04 stop-outs are not worth reversing (net negative). If NY-FIB is replaced or resized the trigger count drops by about 30% (258 of 878 stops) but the book keeps roughly half its tape net (+9.7k) with all five periods positive. If a trigger book is resized, stop exits happen at the same price and time (a stop does not depend on lots); only the entries that the stack caps / dl_joint / gov rules skip change, so the event list should be regenerated from the final NY AM row (events file from that row's trades.parquet, same filter); the reversal lots are independent of the stopped-out lots (fixed 1-2 lots, not proportional).
+Open: NMA04 / NMD03 exclusion test (reverse only MF1 / MF6 / MF8 / MF11 stop-outs) as an exact row; first-hour window cut at 10:30 instead of 11:00.
