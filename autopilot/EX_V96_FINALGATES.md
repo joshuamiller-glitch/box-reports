@@ -1,3 +1,5 @@
+## CORRECTION (3 Dec, after EX-LON): LNJ18 = cell LJ090, not LJ018. Definition verification against the event files the exact sets were built from is in the section 'Definition check' at the end.
+
 # EX-GATE: exact-series gates on EX-FIT's v96 rows (TL3_EXF_R170_*), knock-out, L2 / class / definitions, labels (order of 3 Dec)
 
 Labels: exact engine, TG size-neutral, 37 months, in-sample. Base v96 = TL3_EXF_R116_AS_A4_TG + TL3_EXS_SN1_LO_TG + TL3_EXF_R90_NY_f2d16n0_SN_TG + TL3_EXF_R99_NP_NPA02_x4_TG: +4,367k / DD 28.5k / ww -17.4k / score 153.2. Each row = base with one session set replaced by EX-FIT's R170 set; luck = decided rule (+-3..31 step 2, zero-fill, strict, bar 27) on the row's exact whole-book delta vs the base; held-out = 10 splits (score / DD); delta by half-year = the row's delta P&L (H0 2026-04-30..10-30, H1 2025-10-30..2026-04-29, H2 2025-04-30..10-29). Code code/exit_refit/v96_finalgates.py; CSV session_proc/EX_V96_FINALGATES_rows.csv.
@@ -30,7 +32,7 @@ OOS17 x2 alone has luck 24 (below 27, EX-FIT's 24 too) but joins the stack at lu
 |---|---|---|---|---|---|---|---|
 | LNC07 | YES: filter L2_ofi5 (L2 order-flow imbalance, needs the depth feed) | FADE (level reject) | time_m_7 (7-minute bars), London | LAD_levels_fib5_reject_20990 WITH (sibling of LNA10) | L2_ofi5 + ema200 + vr800_1.3 + B_macd | e_t120_s60_T60_cd5 (target 120 / stop 60, 60-min time exit) | plain LS bracket stream MF30 (EX-FIT) |
 | LND01 | YES: filter L2_ofi5 | FADE (cross-market against crude) | rng_28 (range bars), London | LAD_xmarket_commod_against_CL_78666 WITH | B_supertrend & B_ma_ema + L2_ofi5 | e_t120_s30_T60_cd5 | plain LS bracket stream |
-| LNJ18 | NO (dlt = bar aggressor delta only) | TREND (London-open range break, 'or_break') | vsess_200 (volume-session bars), London | LAD_manual_lonopen_or_break_372 WITH (cell LJ018 of London_LNJ_cells.csv, name-matched) | vwap + ema500 + lb20 + vr100_1.5 + dlt + B_heikin | e_t60_s120_T0_cd5 | plain LS bracket stream |
+| LNJ18 (CORRECTED: cell LJ090, verified by EX-LON 613 of 613 events; the earlier name-match to LJ018 was WRONG, 0 of 613 events) | NO L2 (K2of3 indicator filter + VWAP; no dlt) | lonopen_or_fade INV = trade the opposite side of the London-open-range poke fade (continuation / break side): class to be confirmed by EX-LON; shown as TREND-leaning | tm60 (60-minute time bars), London | lonopen_or_fade_27084 INV {orm 30, poke 0.1} | K2of3 [supertrend, macd, ma_ema] + vwap | e_t60_s60_T60_cd5 (events: stop 60, target 60, 60-min time exit) | plain LS bracket stream |
 | NPA10 | NO L2 depth: barnative = bar-native aggressor-delta features | FADE (absorption / exhaustion reversal) | pasl_56 (bars), NY PM | LAD_barnative_absorb_exhaust_96739 WITH | K3of5 [psar, adx_di, heikin, hma_turn, ma_kama] (3 of 5 must agree) | e_t60_s120_T60_cd5 | plain LS bracket stream MF31 on the NP set (stack profit cap 11,200 x (14 + lots) / 10) |
 | NMU10 | not on file | not on file | | | | | |
 | NYC12, NYB27_rng_40 | not on file | not on file | | | | | |
@@ -40,7 +42,21 @@ For the packs the NMU10 / NYC12 / NYB27 definitions are not in any gate table; t
 ## (4) Island / plateau labels (tape gates; neighbours are only a label now)
 - LNC07: PLATEAU by family (fib5-reject, time_m_7, same trigger as LNA10 whose gate gave grid rank 4 / 72, bracket neighbours 4 / 4, trigger / row 2 / 2, drift 99 / 100); LNC07's own tape gate not run; needs L2.
 - LND01: PLATEAU by family (xmarket against CL: LND03 tier FULL-1; bracket neighbours 1 failure in 2); weak recent half-years.
-- LNJ18: PLATEAU by family proxy (London-open break family), own tape gate not run; best no-L2 London add.
+- LNJ18 (= LJ090): own tape gate NOT run (the K2of3 deep filter is not supported by the gate tool; ko_eval supports the chain but not the neighbour tests); label = proxy only; exact 1-lot standalone is small (+10.3k, DD 13.5k per EX-LON), tape reads higher than exact (P0 +10.9k vs +3.9k).
 - NPA10: PLATEAU: NYPM gate tiers all PASS (tier A / AB / FULL-1 True; trigger, bracket and bar failures 0 / 0 / 0); the cell had no L2 and is a tape-delta fade.
 - NMU10, NYC12, NYB27: proxy plateau (11 / 16 / 19 passing sibling sets); no own tape gate (definitions not on file).
 - OOS17_tick_300: ISLAND by the proxy (few passing siblings), luck 24 alone.
+
+## Definition check against the event files of the exact sets (order of the LEAD correction)
+Method: re-run the tape chain of the matched definition and compare its entry timestamps (bar close + 1 s) with the events file the R170 add was built from (ADD_R170_*.parquet or HF_*.parquet); also compare the bracket (median stop / target) of the events with the cell's bracket. Code code/gate/v96_verify.py, v96_verify2.py.
+| Book | Matched definition | Tape trades / events | Events matched by timestamp | Bracket in the events vs the definition | Verdict |
+|---|---|---|---|---|---|
+| LNC07 | time_m_7, levels_fib5_reject_20990 WITH, L2_ofi5 + ema200 + vr800_1.3 + B_macd, e_t120_s60_T60 | 1,733 / 1,732 | 1,725 (100%) | stop 60 / target 120 = e_t120_s60 | CONFIRMED |
+| LND01 | rng_28, xmarket_commod_against_CL_78666 WITH, B_supertrend & B_ma_ema + L2_ofi5, e_t120_s30_T60 | 548 / 535 | 441 (82%) | stop 30 / target 120 = e_t120_s30 | MOSTLY CONFIRMED (82%: the bar row scale or the L2 data differs for 18% of events; the cell is the right one but not exact) |
+| NPA10 | pasl_56, barnative_absorb_exhaust_96739 WITH, K3of5 [psar, adx_di, heikin, hma_turn, ma_kama], e_t60_s120_T60 (ko_eval chain, session 4) | 629 / 614 | 564 (92%) | stop 120 / target 60 = e_t60_s120 | CONFIRMED (92%) |
+| LNJ18 | as LJ018 (vsess_200, or_break_372, e_t60_s120_T0): 0 of 613 events match, bracket stop 120 vs the events' stop 60 | 614 / 613 | 0 (0%) | events stop 60 / target 60 = e_t60_s60 | WRONG: replaced by LJ090 (tm60, lonopen_or_fade_27084 INV orm 30 poke 0.1, K2of3 [supertrend, macd, ma_ema] + vwap, e_t60_s60_T60; EX-LON 613 / 613) |
+| OOS17_tick_300 | tick_300, bands_vwap_break_native_86192 WITH, c_t12_s60_cd1 (from the OOS30 file name) | not re-run | n/a | events stop 60 / target 12 = c_t12_s60 (target 12 = the trail form) | bracket CONFIRMED; trigger from the file name only. NOTE: its event file is ALL-SESSION (entries at every hour 00:00-23:59 ET), but the exact add sits in the NY AM set: the engine run includes its out-of-session entries, so its row is not a pure NY AM add |
+| NMU10 | no definition on any gate table (never name-matched) | | | events stop 60 / target 120, entries 09:30-11:51 ET, 552 events | NOT VERIFIABLE: only the event file defines it (bracket e_t120_s60, NY AM) |
+| NYC12 | no definition on any gate table | | | events stop 150 / target 12 (cent / trail bracket c_t12_s150), entries 09:30-11:59 ET, 958 events | NOT VERIFIABLE |
+| NYB27_rng_40 | no definition on any gate table | | | events stop 100 / target 12 (c_t12_s100), entries 09:30-11:59 ET, 1,720 events | NOT VERIFIABLE |
+The only wrong match was LNJ18. The tape gates I ran earlier on 'LNJ18' were not tape gates: LNJ18 had only the exact-series luck / held-out / knock-out (all exact, so unaffected by the definition error) and the family-proxy label; no tape gate ran on the wrong cell. The exact-series knock-out row for LNJ18 (1-lot H0 / H1 / H2 3.6 / 4.4 / 9.5k; row delta 4.3 / 3.1 / 9.5k) is on the right set. LNJ18's class stays open: or_fade INV = continuation side of the open-range poke, so closer to a break than to a fade; EX-LON should confirm.
