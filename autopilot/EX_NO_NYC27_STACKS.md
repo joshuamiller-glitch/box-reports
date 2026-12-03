@@ -44,3 +44,15 @@ Nested over the same family on base B: score>base 6/10, DD<=base 4/10. No base-B
 - LNA10 is L2-dependent: replacing it by LNA10_noL2 (filters without L2_ofi5) takes R37 a on base A from 111.4 to 94.3 (DD 36.6k -> 42.6k, held-out 3 / 3) and on v87 from 143.4 to 116.4 (DD 33.0k -> 40.2k): R37 a needs L2 live; Josh decides on L2. NPA04, NPC02, NPA02 (NY PM) and V3C18, RDO2 (Asia) L2 needs are EX-NYPM / EX-GATE's to state.
 - London stack cap: lots-scaled at every k; the cap at d1's per-lot value gives 143.5 vs 143.4 (does not bind).
 - Luck 'cell x k', own bracket / exit search, neighbours, drift percentile and packs for the books of the best stack (R37 a, NPA04 x4, V3C18 60): EX-GATE / EX-LON / EX-NYPM tools (not mine): requested via the lead.
+
+---
+## Update 13:50Z: base A (v84) WITHOUT any NY PM book (NPA04 x4 and NPC02 x3 fail the date-shift luck test on v84: 19 of 30 each, EX-NYPM)
+Exact, size-neutral, all caps lots-scaled; v84 = +3,925k / DD 38.2k / ww -24.1k / L13 DD 29.7k / score 102.8.
+| row | income | DD | ww | L26 (DD) | L13 (DD) | score | held-out | nested | WF (a) | WF (b) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| R37 a | +4,072k | 36.6k | -25.7k | | L13 DD 21.7k | 111.4 | 9 / 8 | 10 / 9 | 77 / 65 / 69% | 62 / 65 / 52% |
+| V3C18 60 | +4,077k | 37.1k | -19.2k (stream alone) | | L13 DD 33.5k | 109.9 | 8 / 8 | 10 / 9 | 77 / 77 / 69% | 54 / 58 / 48% |
+| **R37 a + V3C18 60** | +4,224k | 35.5k | -20.1k | +930k (29.8k) | +417k (25.5k) | 119.0 | 10 / 9 | 10 / 9 | 100 / 88 / 79% | 46 / 54 / 52% |
+**Does the pair reach DD <= 33.9k? NO**: 35.5k (2.7k above v84's 38.2k cut, 1.6k above 33.9k), income +4,224k (>= v84). The DD <= 33.9k row needs the NY PM NPA04 x4 (32.9k) which fails the luck test on v84.
+Ladder (London R40 exact, NY AM / Asia / NY PM SN k exact; V3C18 60 part = its x1 delta x k, LINEAR approximation): v84 102.8 / 98.2 / 98.2 / 96.6 at x1 / x2 / x3 / x5; R37 a alone 111.4 / 107.1 / 104.5 / 101.1 (DD 36.6k / 73.7k / 111.9k / 189.6k, ratios 1.00 / 2.02 / 3.06 / 5.18); V3C18 60 alone 109.9 / 105.0 / 105.1 / 103.3 (DD 37.1k / 75.6k / 112.0k / 187.3k); the pair 119.0 / 115.1 / 113.3 / 109.6 (DD 35.5k / 71.3k / 107.2k / 181.8k, ratios 1.00 / 2.01 / 3.02 / 5.12; ww -20.1k / -37.2k / -57.3k / -94.5k; income +4,224k / +8,201k / +12,150k / +19,920k). The pair stays above v84 at every scale (x5 109.6 vs 96.6) and its worst week stays 25% shallower.
+Pending: EX-NYPM's exact NPA04 variants (777 rows) not landed; scoring them with the pair when they do.
