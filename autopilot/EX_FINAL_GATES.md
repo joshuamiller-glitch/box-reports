@@ -31,16 +31,26 @@ Reading: PASS NME03, NMC10 (29 of 30), LNF09, LND07, NMB02 and BOTH14_cusum_28 o
 
 FLAG = chosen bracket outside the top 5 by net or below 90% of the best bracket's net. Flagged: BOTH14_cusum_28 (c_t8_s150 is rank 10 of 72 and 59% of the best e_t60_s120_T60, but the Asia bracket was chosen for DD and survived the gate's neighbour test; best by net per DD is e_t40_s60_T0 at 2.96 vs 1.37), LNG01 (rank 4, 74% of e_t120_s120_T0), NME03 (rank 2, 85%: e_t120_s120_T0 without the 60-minute stop earns more). NMB02 and LNF09 are within 10% of the best, NYC27 within 1%, NMC10 and LND07 are the best on both measures. The give-back / trail / cut / stuck KEY search on these books is not covered here: it needs the book inside its session algo set (see the exit re-fit page for the existing books); I list which of the eight carry keys when EX-FIT names the final-row sets.
 
-## 3. (c) Score with Mar 2025 and Apr 2024 removed (exact, size-neutral, 2023-09..2026-10, in-sample)
-Row composition I scored (set names): Asia TL3_EXF_V84_BOTH14_15_SN (v84 Asia + BOTH14_cusum_28 15) + London TL3_EXF_R22_LO_joint_SN + NY AM TL3_EXF_R22_NY_joint_SN (NME03 x2 + NMC10 x2 + NYC27 x3) + NY PM TL3_EXS_SN1_NP; base = v84 TL3_EXS_SN1_AS84 + _LO + _NY + _NP. The two calendar months are zeroed in the row and in the base. NOTE: this is my reading of EX-FIT's / EX-NYPM's final row from the set names; it is NOT bit-identical to EX-NYPM's F (+4,899k / worst week -24.2k / score 130.4 in their note): my London part (R22_LO_joint_SN) gives a higher income and a worse worst week (-31.1k); rerun with the exact set names if they differ.
-| episodes zeroed (both rows) | row income k | row max DD k | row worst week k | row score | v84 base income k | base max DD k | base score | score gain | income gain |
+## 3. (c) Score with Mar 2025 and Apr 2024 removed (exact, size-neutral, 2023-09..2026-10, in-sample) - CORRECTED 3 Dec
+Final row F = Asia TL3_EXF_V84_BOTH14_15_SN + London TL3_EXF_R21_LO_joint_SN + NY AM TL3_EXF_R22_NY_joint_SN + NY PM TL3_EXS_SN1_NP (reproduces EX-NYPM's +4,899k / DD 37.6k / worst week -24.2k / score 130.4). The two calendar months are zeroed in the row and in the v84 base (TL3_EXS_SN1_AS84 + _LO + _NY + _NP). My first version of this table used London R22_LO_joint_SN, which is not the final row's London part; it is withdrawn.
+| episodes zeroed (row and base) | row income k | row max DD k | row worst week k | row score | base income k | base DD k | base score | score gain | income gain |
 |---|---|---|---|---|---|---|---|---|---|
-| none | 5055 | 37.6 | -31.1 | 134.4 | 3925 | 38.2 | 102.8 | +30.8% | +28.8% |
-| Mar 2025 | 4815 | 37.6 | -31.1 | 128.1 | 3762 | 36.6 | 102.8 | +24.5% | +28.0% |
-| Apr 2024 | 4982 | 37.6 | -31.1 | 132.5 | 3833 | 38.2 | 100.4 | +32.0% | +30.0% |
-| both | 4742 | 37.6 | -31.1 | 126.1 | 3670 | 35.6 | 103.1 | +22.3% | +29.2% |
+| none | 4899 | 37.6 | -24.2 | 130.4 | 3925 | 38.2 | 102.8 | +26.9% | +24.8% |
+| Mar 2025 | 4680 | 37.6 | -24.2 | 124.6 | 3762 | 36.6 | 102.8 | +21.2% | +24.4% |
+| Apr 2024 | 4823 | 37.6 | -24.2 | 128.4 | 3833 | 38.2 | 100.4 | +27.9% | +25.8% |
+| both | 4604 | 37.6 | -24.2 | 122.5 | 3670 | 35.6 | 103.1 | +18.8% | +25.4% |
 
-Reading: removing Mar 2025 and Apr 2024 lowers both rows, but the row keeps its lead: score gain +30.8% with everything, +22.3% with both episodes zeroed (126.1 vs 103.1); income gain +28.8% / +29.2%. The row's max DD (37.6k) is not in either episode. So the gain is not only the two episodes; the score lift shrinks by about 8 points of gain. Worst week of this composition (-31.1k) is worse than the base (-24.1k): the lift is income at about equal DD, not a lower worst week.
+Reading: with both episodes zeroed the final row keeps +18.8% on the score (122.5 vs 103.1) and +25.4% income; without removal +26.9%. So about 8 points of the score gain come from the two episodes, the rest does not. The row's max DD (37.6k, 2026-06-30..07-06) is in neither; worst week -24.2k equals the base's -24.1k: the lift is income at equal DD.
+
+### 3b. Same row with BOTH14 at e_t60_s120_T60 (swap, TL3_EXF_V84_BOTH14N_SN, 15-min delay, x3 lots)
+| episodes zeroed (row and base) | row income k | row max DD k | row worst week k | row score | base income k | base DD k | base score | score gain | income gain |
+|---|---|---|---|---|---|---|---|---|---|
+| none | 4948 | 45.4 | -22.8 | 109.1 | 3925 | 38.2 | 102.8 | +6.1% | +26.1% |
+| Mar 2025 | 4730 | 45.4 | -22.8 | 104.3 | 3762 | 36.6 | 102.8 | +1.4% | +25.7% |
+| Apr 2024 | 4865 | 45.4 | -22.8 | 107.2 | 3833 | 38.2 | 100.4 | +6.8% | +26.9% |
+| both | 4647 | 45.4 | -22.8 | 102.4 | 3670 | 35.6 | 103.1 | -0.6% | +26.6% |
+
+Asia part alone improves (income 1,106k vs 1,057k, Asia max DD 36.0k vs 42.0k) but the whole-book max DD rises from 37.6k to 45.4k (the new BOTH14 trades add to the 2026 DD episode of the other parts), so the row score falls to 109.1 and with both episodes removed it is -0.6% vs the base: the swap is NOT adopted on the whole-book score (worst week -22.8k vs -24.2k is its one gain).
 
 ## 4. Caveats
 Tape numbers are 1-lot, in-sample; the date-shift copies keep the session window but change which days carry signals, so a copy can have fewer trades (it is a luck control, not an out-of-sample test); beats-on-net is the stated rule, the net-per-DD column is the stricter read. Files: autopilot/session_proc/EX_FINAL_GATES_luck.csv, EX_FINAL_GATES_bracket_grid.csv; code code/gate/luck_agg.py; raw outputs on server C under _gate/luck (out_<S>_ds<DS>, outg_<S>).
