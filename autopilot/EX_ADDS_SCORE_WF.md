@@ -296,14 +296,14 @@ Largest drawdown episodes of the v84 base (peak day -> trough day, depth): 2025-
 | Asia BOTH14 target 10 pt (one step up) | +4626k | 35.9k | -24.7k | 128.7 | -9.4 | YES |
 | Asia BOTH14 lots 2 | +4619k | 32.5k | -24.1k | 142.0 | +3.9 | YES |
 | Asia BOTH14 lots 4 | +4644k | 33.4k | -24.0k | 139.0 | +0.9 | YES |
-| NY AM NME03 lots 1 | running | | | | | |
-| NY AM NME03 lots 3 | running | | | | | |
-| NY AM NMC10 lots 1 | running | | | | | |
-| NY AM NMC10 lots 3 | running | | | | | |
-| NY AM NYC27 lots 2 | running | | | | | |
-| NY AM NYC27 lots 4 | running | | | | | |
+| NY AM NME03 lots 1 | +4582k | 33.6k | -24.1k | 136.5 | -1.6 | YES |
+| NY AM NME03 lots 3 | +4854k | 42.2k | -28.5k | 115.1 | -23.0 | no |
+| NY AM NMC10 lots 1 | +4604k | 33.6k | -24.3k | 137.1 | -0.9 | YES |
+| NY AM NMC10 lots 3 | +4783k | 35.0k | -26.8k | 136.5 | -1.5 | YES |
+| NY AM NYC27 lots 2 | +4540k | 34.5k | -23.9k | 131.7 | -6.4 | YES |
+| NY AM NYC27 lots 4 | +4674k | 33.8k | -25.9k | 138.3 | +0.3 | YES |
 
-SCORE-FIRST (London d1): 6 of 6 completed perturbations pass.
+SCORE-FIRST (London d1): 11 of 12 completed perturbations pass.
 
 ### INCOME-FIRST (London R28 noG): income +4872k / DD 36.5k / worst week -21.6k / score 133.4
 
@@ -315,16 +315,16 @@ SCORE-FIRST (London d1): 6 of 6 completed perturbations pass.
 | Asia BOTH14 target 10 pt (one step up) | +4862k | 37.7k | -21.4k | 128.9 | -4.6 | YES |
 | Asia BOTH14 lots 2 | +4856k | 36.3k | -21.7k | 133.6 | +0.2 | YES |
 | Asia BOTH14 lots 4 | +4881k | 36.4k | -21.6k | 134.3 | +0.8 | YES |
-| NY AM NME03 lots 1 | running | | | | | |
-| NY AM NME03 lots 3 | running | | | | | |
-| NY AM NMC10 lots 1 | running | | | | | |
-| NY AM NMC10 lots 3 | running | | | | | |
-| NY AM NYC27 lots 2 | running | | | | | |
-| NY AM NYC27 lots 4 | running | | | | | |
-| London LNC10 lots 2 | running | | | | | |
-| London LNF09 lots 2 | running | | | | | |
-| London LNF09 lots 4 | running | | | | | |
-| London LND07 lots 2 | running | | | | | |
+| NY AM NME03 lots 1 | +4818k | 36.5k | -21.7k | 132.0 | -1.5 | YES |
+| NY AM NME03 lots 3 | +5091k | 45.1k | -26.0k | 112.8 | -20.6 | no |
+| NY AM NMC10 lots 1 | +4840k | 36.5k | -21.8k | 132.6 | -0.9 | YES |
+| NY AM NMC10 lots 3 | +5019k | 37.5k | -24.4k | 133.9 | +0.5 | YES |
+| NY AM NYC27 lots 2 | +4776k | 38.8k | -19.9k | 123.1 | -10.3 | no |
+| NY AM NYC27 lots 4 | +4910k | 36.8k | -23.4k | 133.3 | -0.1 | YES |
+| London LNC10 lots 2 | +4869k | 37.0k | -21.9k | 131.4 | -2.0 | YES |
+| London LNF09 lots 2 | +4836k | 35.9k | -21.9k | 134.7 | +1.2 | YES |
+| London LNF09 lots 4 | +4888k | 36.5k | -21.6k | 133.9 | +0.5 | YES |
+| London LND07 lots 2 | +4896k | 35.8k | -23.5k | 136.8 | +3.4 | YES |
 
-INCOME-FIRST (London R28 noG): 6 of 6 completed perturbations pass.
+INCOME-FIRST (London R28 noG): 14 of 16 completed perturbations pass.
 
