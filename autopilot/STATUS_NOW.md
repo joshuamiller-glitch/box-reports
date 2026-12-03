@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-03 13:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-03 13:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-03 13:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 3 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-03 13:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 5 s; ql_drivers alive before=30 restarted=[]; workers 1
 
 ## UTC TIME WRITTEN
-2026-12-03 13:30Z
+2026-12-03 13:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-03 13:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 174.4 GB; live reservations 80 (80 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.30, 4.47, 5.28
-  by tag: 
+Server 1 (this box): MemAvail 173.1 GB; live reservations 64 (64 GB); workers 1, of which TP-adopted 1 (RSS 2.4 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.88, 5.84, 5.89
+  by tag: NYE quota 16 running 1 hungry False RSS 2.4 GB PSS 2.4 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_B38b5b683_ALN (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 97.27, 95.97, 94.42|/dev/md2         28T  2.9T   26T  11% /mnt/l2|82|
+  top running jobs: 
+Server 2 (rs4 metal): load / disk / tp_launch procs: 100.44, 100.99, 98.79|/dev/md2         28T  2.9T   26T  11% /mnt/l2|78|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 97.27, 95.97, 94.42|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261203_0458Z_Josh-v87-built-and-missing-pack-code.md 20261203_0552Z_Josh-build-caps-scale-and-next-work.md 20261203_0722Z_Josh-nyc27-replacement-search.md 20261203_1126Z_Josh-stacks-without-nyc27.md 20261203_1300Z_Josh-drawdown-next-directions.md
+20261203_0552Z_Josh-build-caps-scale-and-next-work.md 20261203_0722Z_Josh-nyc27-replacement-search.md 20261203_1126Z_Josh-stacks-without-nyc27.md 20261203_1300Z_Josh-drawdown-next-directions.md 20261203_1336Z_Josh-replace-ny-fib.md
