@@ -686,3 +686,390 @@ idx | bidx | open | high | low | close | o ticks | c ticks | dir | prints in bri
 ```
 
 Part bars: part == 0 for all 279 bricks of the date (renko rows never emit a partial last bar).
+
+<!-- CORRECTED SCALE -->
+## CORRECTED SCALE (live rule, EX-LON2 confirmed 2026-12-03): NYC27 (mrenko_20 median-renko bricks)
+
+The sections above were built on the bar store, whose daily scale table is one stats row behind the corrected (live) table; they are kept unchanged for the record. Everything below uses the corrected table (s_rng 6 Nov 2.9295, 9 Nov 3.0483, 10 Nov 3.2657; bars for 2026-11 rebuilt from the trade store with code/th_bars/build_month.py and the corrected scales; earlier months are the stored rows). Corrected sizes: NYC27 mrenko_20 59 / 61 / 65 ticks (14.75 / 15.25 / 16.25 pt). The same data gap applies: no trades in the store for 2, 3, 4 Nov and only the 16:00 UTC onwards of 5 Nov, so those dates stay empty here.
+
+**Change check old (store scale) vs corrected scale, per trading date**
+
+| date | old signals | new signals | same signals (time+side) | old trades | new trades | same trades (signal time + side) |
+|---|---|---|---|---|---|---|
+| 20261030 | 22 | 22 | 22 | 2 | 2 | 2 |
+| 20261105 | 33 | 25 | 3 | 5 | 1 | 1 |
+| 20261106 | 49 | 43 | 9 | 3 | 5 | 2 |
+| 20261109 | 16 | 17 | 5 | 3 | 0 | 0 |
+| 20261110 | 31 | 32 | 4 | 2 | 3 | 0 |
+
+Reading: signals / trades on a date are the same only if the bar boundaries (and therefore the signal-bar closes) coincide; with a different bar size almost all bar closes move, so identical (time, side) pairs are expected to be few. The lists below are the corrected ones the port must reproduce.
+
+## CORRECTED SCALE: median-renko bricks of mrenko_20 under the corrected (live) scale table (EX-NYPM 2026-12-03; the builder code above is unchanged; only s_rng(td) changes: 6 Nov 2.9295, 9 Nov 3.0483, 10 Nov 3.2657); bricks rebuilt from the trade store for 2026-11
+
+**Plain description.** Row `mrenko_20` = median Renko with brick parameter p = 20. Prices are integer ticks (0.25 pt). Brick size B = max(2, round(20 x s_rng(td))) ticks, s_rng(td) = a day-scale factor (rule below), one value per trading date, the same for every session of that date. Median renko: a trend brick is one B-tick continuation of the last brick close (open = last close, close = last close +/- B); a reversal needs the print to move R = B + max(1, B//2) ticks AGAINST the last close (1.5 B) and then the new brick opens at last close -/+ O (O = max(1, B//2), half a brick back) and closes at last close -/+ R, so every brick has body exactly B ticks. wick = 0: high / low of a brick are its own open / close (no print extremes). A brick closes ON the breaching print: t_close = known_ts = that print timestamp (ns); if one print gaps several bricks the loop emits one brick per step, all with the SAME t_close, the first brick takes the volume / print count / delta accumulated since the previous brick and the later bricks get vol 0 / n 0. The first brick of a session starts at the first print of the session (bo = bc = first price, direction 0: first brick forms on a +/-B move from that price). The builder resets at every change of session key (key = trading date x 10 + session code, so NY AM 09:30-12:00 ET = code 3 starts a fresh renko chain with bidx 0 at 09:30; the chain does NOT carry over from London / pre-market) and at a change of contract id (iid). At the end of a session nothing is flushed: no partial bar is emitted (part is always 0 for renko rows; the unfinished brick is simply dropped). Session codes: 0 Asia 18:00-02:00, 1 London 02:00-08:30, 2 pre 08:30-09:30, 3 NY AM 09:30-12:00, 4 NY PM 12:00-16:00, 5 16:00-18:00; trading date = ET + 6 h.
+
+### Brick size B on the dates asked (computed with the builder code above from the corrected stats table; checked against the stored bricks: every brick of the date has |close - open| = B ticks)
+
+| trading date | abs_rng (points) | s_rng = abs_rng / R0 | B = max(2, round(20 x s_rng)) ticks | brick in points | R (reversal) ticks | O (reversal open offset) ticks | bricks all sessions | bricks NY AM |
+|---|---|---|---|---|---|---|---|---|
+| 20261106 | 561.00 | 2.9295 | 59 | 14.75 | 88 | 29 | 1492 | 417 |
+| 20261109 | 583.75 | 3.0483 | 61 | 15.25 | 91 | 30 | 878 | 161 |
+| 20261110 | 625.38 | 3.2657 | 65 | 16.25 | 97 | 32 | 652 | 250 |
+
+Rule for s_rng (th_bars/build_month.py scales(), verbatim below): R0 = median of the first 60 rows of stats_day `rng`; s_rng(row i) = median of the previous up-to-20 rows (rows > 0, at least 5; else R0) / R0. Note: the stats table is the one in the bar store; the corrected table used in KO_PACK_76 (EX_SCALEFIX_stats_day_fixed.csv) gives for 20261110 s_rng 3.2657 (which equals the next row; the store gives 3.0483 for 20261110 and 2.9295 for 20261109) so the brick of a date is one stats row earlier in the store than in the corrected table: the port must be told which table is live.
+
+### Source, verbatim
+
+```
+# th_bars/kernels.py k_renko
+@njit(cache=True)
+def k_renko(ts,px,sz,side,iid,key,B,R,O,wick,cap):
+    """generalised Renko from prints. Trend brick: p>=bc+B -> [bc,bc+B]. Reversal: p<=bc-R -> new brick opens at bc-O, closes at bc-R (mirror for down).
+    classic O=B,R=2B; median O=B/2,R=1.5B; UniRenko O=0,R=B; flex O=0,R=B/2. wick=1: high/low include raw print extremes since previous brick (BetterRenko style).
+    A brick closes ON the breaching print (that print's volume belongs to the first brick it completes)."""
+    nn=len(ts); out=np.zeros((cap,NC),np.int64); nb=0; bidx=0
+    started=False; bo=0; bc=0; d=0; vol=0;n=0;dlt=0;t0=0; rh=0; rl=0
+    for i in range(nn):
+        if i>0 and (key[i]!=key[i-1] or iid[i]!=iid[i-1]):
+            started=False; bidx=0; vol=0;n=0;dlt=0
+        p=px[i]
+        if not started:
+            started=True; bo=p; bc=p; d=0; vol=0;n=0;dlt=0;t0=ts[i]; rh=p; rl=p
+        if n==0: t0=ts[i]; rh=p; rl=p
+        if p>rh: rh=p
+        if p<rl: rl=p
+        vol+=sz[i]; n+=1; dlt+=side[i]*sz[i]
+        while True:
+            em=False; no=0; nc=0
+            if d==0:
+                if p>=bo+B[i]: no=bo; nc=bo+B[i]; d=1; em=True
+                elif p<=bo-B[i]: no=bo; nc=bo-B[i]; d=-1; em=True
+            elif d==1:
+                if p>=bc+B[i]: no=bc; nc=bc+B[i]; em=True
+                elif p<=bc-R[i]: no=bc-O[i]; nc=bc-R[i]; d=-1; em=True
+            else:
+                if p<=bc-B[i]: no=bc; nc=bc-B[i]; em=True
+                elif p>=bc+R[i]: no=bc+O[i]; nc=bc+R[i]; d=1; em=True
+            if not em: break
+            hh=no if no>nc else nc; ll=no if no<nc else nc
+            if wick==1:
+                if rh>hh: hh=rh
+                if rl<ll: ll=rl
+            _emit(out,nb,key[i],bidx,no,hh,ll,nc,vol,n,dlt,t0,ts[i],ts[i],iid[i],0); nb+=1; bidx+=1
+            bo=no; bc=nc; vol=0;n=0;dlt=0;t0=ts[i]; rh=p; rl=p
+            if nb>=cap-2: return out[:nb]
+    return out[:nb]
+
+
+# th_bars/kernels.py _emit (NC = 14 columns)
+NC=14
+@njit(cache=True)
+def _emit(out,nb,key,bidx,o,h,l,c,vol,n,dlt,t0,t1,kn,iid,part):
+    out[nb,0]=key;out[nb,1]=bidx;out[nb,2]=o;out[nb,3]=h;out[nb,4]=l;out[nb,5]=c;out[nb,6]=vol;out[nb,7]=n;out[nb,8]=dlt
+    out[nb,9]=t0;out[nb,10]=t1;out[nb,11]=kn;out[nb,12]=iid;out[nb,13]=part
+
+@njit(cache=True)
+
+# th_bars/build_month.py scales() (day scale factors)
+def scales():
+    d=pd.read_parquet(BARS+'stats_day.parquet').sort_values('td').reset_index(drop=True)
+    s=pd.read_parquet(BARS+'stats_sess.parquet')
+    out={'td':d.td.values}
+    for c in ('vol','n','dol','rng','rv'):
+        x=d[c].values.astype(float); r0=np.median(x[:60]); tr=np.full(len(x),r0)
+        for i in range(len(x)):
+            w=x[max(0,i-20):i]; w=w[w>0]
+            if len(w)>=5: tr[i]=np.median(w)
+        out['abs_'+c]=tr; out['s_'+c]=tr/r0
+    sv={}
+    for code in range(6):
+        q=s[s.code==code].set_index('td').vol.reindex(d.td.values)
+        x=q.values.astype(float); tr=np.full(len(x),np.nan)
+        for i in range(len(x)):
+            w=x[max(0,i-20):i]; w=w[w>0]
+            if len(w)>=5: tr[i]=np.median(w)
+        f=pd.Series(tr).bfill().ffill().values; sv[code]=f
+    out['sess_vol']=sv
+    return out
+
+# th_bars/common.py sessionize (session code and trading date)
+def sessionize(ts):
+    """ET session clock: returns tdate (int yyyymmdd, trading date = ET+6h), code 0 Asia 18-02, 1 London 02-08:30, 2 pre 08:30-09:30, 3 NYAM 09:30-12, 4 NYPM 12-16, 5 close 16-17 (17-18 = halt: code 5)"""
+    idx=pd.DatetimeIndex(ts.astype('datetime64[ns]')).tz_localize('UTC').tz_convert('America/New_York')
+    m=(idx.hour*60+idx.minute).values.astype(np.int32)
+    code=np.full(len(ts),0,np.int8)
+    code[(m>=120)]=1; code[m>=510]=2; code[m>=570]=3; code[m>=720]=4; code[m>=960]=5; code[m>=1080]=0
+    sh=(idx+pd.Timedelta(hours=6))
+    td=(sh.year*10000+sh.month*100+sh.day).values.astype(np.int64)
+    return td,code
+
+# th_bars/build_month.py: how the row is built (rs / B for the mrenko family, p = 20 for mrenko_20)
+    for nm,fn in (('renko',lambda B:(B+0,2*B,B,0)),('mrenko',lambda B:(B,B+np.maximum(1,B//2),np.maximum(1,B//2),0)),('urenko',lambda B:(B,B,0*B,0)),
+                  ('frenko',lambda B:(B,np.maximum(1,B//2),0*B,0)),('wrenko',lambda B:(B,2*B,B,1))):
+        if want(nm):
+            for p in GRID[nm]:
+                B=np.maximum(2,np.round(p*S['rng'])).astype(np.int64); b,R,O,w=fn(B)
+                save(f'{nm}_{p}',k_renko(ts,px,sz,side,iid,key,b,R,O,w,cap*2))
+    for nm,wm,run in (('tib',0,0),('vib',1,0),('dib',2,0),('trb',0,1),('vrb',1,1),('drb',2,1)):
+
+# th_bars/build_month.py finish() (columns of the stored bar)
+def finish(out,sym,ts=None,px=None,key=None,iid=None):
+    if len(out)==0: return None
+    df=pd.DataFrame({'sess_id':out[:,0],'bidx':out[:,1].astype(np.int32),'o':out[:,2].astype(np.int32),'h':out[:,3].astype(np.int32),'l':out[:,4].astype(np.int32),'c':out[:,5].astype(np.int32),
+      'vol':out[:,6].astype(np.int32),'n':out[:,7].astype(np.int32),'dlt':out[:,8].astype(np.int32),'t0':out[:,9],'t1':out[:,10],'known_ts':out[:,11],'iid':out[:,12].astype(np.int32),'part':out[:,13].astype(np.int8)})
+    if ts is not None:
+        ix=np.searchsorted(ts,out[:,11],side='right'); ixc=np.minimum(ix,len(ts)-1)
+        ok=(ix<len(ts))&(key[ixc]==out[:,0])&(iid[ixc]==out[:,12])
+        df['fpx']=np.where(ok,px[ixc],0).astype(np.int32); df['fts']=np.where(ok,ts[ixc],0).astype(np.int64)
+    prev=df.t1.shift(1).values; same=(df.sess_id.shift(1)==df.sess_id).values
+    df['spb']=np.where(same,df.t1.values-prev,df.t1.values-df.t0.values)/1e9; df['spb']=df.spb.astype(np.float32)
+    return df
+
+```
+
+### First 30 NY AM bricks (session 09:30-12:00 ET) on 20261110 from the store (B = 65 ticks = 16.25 pt; prices in points, ticks = x4; t_close = ET of the breaching print, known_ts)
+
+```
+idx | bidx | open | high | low | close | o ticks | c ticks | dir | prints in brick | t_close ET
+525985 | 0 | 27743.00 | 27759.25 | 27743.00 | 27759.25 | 110972 | 111037 | up | 130 | 2026-11-10 09:30:00.219
+525986 | 1 | 27759.25 | 27775.50 | 27759.25 | 27775.50 | 111037 | 111102 | up | 311 | 2026-11-10 09:30:01.100
+525987 | 2 | 27767.50 | 27767.50 | 27751.25 | 27751.25 | 111070 | 111005 | down | 762 | 2026-11-10 09:30:06.397
+525988 | 3 | 27751.25 | 27751.25 | 27735.00 | 27735.00 | 111005 | 110940 | down | 697 | 2026-11-10 09:30:16.057
+525989 | 4 | 27735.00 | 27735.00 | 27718.75 | 27718.75 | 110940 | 110875 | down | 1048 | 2026-11-10 09:30:33.543
+525990 | 5 | 27718.75 | 27718.75 | 27702.50 | 27702.50 | 110875 | 110810 | down | 667 | 2026-11-10 09:30:42.193
+525991 | 6 | 27702.50 | 27702.50 | 27686.25 | 27686.25 | 110810 | 110745 | down | 305 | 2026-11-10 09:30:43.764
+525992 | 7 | 27686.25 | 27686.25 | 27670.00 | 27670.00 | 110745 | 110680 | down | 2490 | 2026-11-10 09:31:25.542
+525993 | 8 | 27678.00 | 27694.25 | 27678.00 | 27694.25 | 110712 | 110777 | up | 1004 | 2026-11-10 09:31:48.444
+525994 | 9 | 27686.25 | 27686.25 | 27670.00 | 27670.00 | 110745 | 110680 | down | 785 | 2026-11-10 09:32:02.344
+525995 | 10 | 27670.00 | 27670.00 | 27653.75 | 27653.75 | 110680 | 110615 | down | 451 | 2026-11-10 09:32:07.897
+525996 | 11 | 27653.75 | 27653.75 | 27637.50 | 27637.50 | 110615 | 110550 | down | 879 | 2026-11-10 09:32:24.134
+525997 | 12 | 27645.50 | 27661.75 | 27645.50 | 27661.75 | 110582 | 110647 | up | 588 | 2026-11-10 09:32:33.919
+525998 | 13 | 27661.75 | 27678.00 | 27661.75 | 27678.00 | 110647 | 110712 | up | 379 | 2026-11-10 09:32:38.301
+525999 | 14 | 27678.00 | 27694.25 | 27678.00 | 27694.25 | 110712 | 110777 | up | 286 | 2026-11-10 09:32:43.479
+526000 | 15 | 27686.25 | 27686.25 | 27670.00 | 27670.00 | 110745 | 110680 | down | 660 | 2026-11-10 09:32:55.543
+526001 | 16 | 27678.00 | 27694.25 | 27678.00 | 27694.25 | 110712 | 110777 | up | 1793 | 2026-11-10 09:33:36.924
+526002 | 17 | 27686.25 | 27686.25 | 27670.00 | 27670.00 | 110745 | 110680 | down | 399 | 2026-11-10 09:33:47.326
+526003 | 18 | 27678.00 | 27694.25 | 27678.00 | 27694.25 | 110712 | 110777 | up | 175 | 2026-11-10 09:33:52.286
+526004 | 19 | 27694.25 | 27710.50 | 27694.25 | 27710.50 | 110777 | 110842 | up | 97 | 2026-11-10 09:33:54.456
+526005 | 20 | 27710.50 | 27726.75 | 27710.50 | 27726.75 | 110842 | 110907 | up | 383 | 2026-11-10 09:34:02.222
+526006 | 21 | 27726.75 | 27743.00 | 27726.75 | 27743.00 | 110907 | 110972 | up | 792 | 2026-11-10 09:34:19.446
+526007 | 22 | 27743.00 | 27759.25 | 27743.00 | 27759.25 | 110972 | 111037 | up | 162 | 2026-11-10 09:34:21.173
+526008 | 23 | 27751.25 | 27751.25 | 27735.00 | 27735.00 | 111005 | 110940 | down | 671 | 2026-11-10 09:34:32.892
+526009 | 24 | 27743.00 | 27759.25 | 27743.00 | 27759.25 | 110972 | 111037 | up | 349 | 2026-11-10 09:34:41.236
+526010 | 25 | 27759.25 | 27775.50 | 27759.25 | 27775.50 | 111037 | 111102 | up | 155 | 2026-11-10 09:34:44.393
+526011 | 26 | 27767.50 | 27767.50 | 27751.25 | 27751.25 | 111070 | 111005 | down | 1110 | 2026-11-10 09:35:03.006
+526012 | 27 | 27751.25 | 27751.25 | 27735.00 | 27735.00 | 111005 | 110940 | down | 1805 | 2026-11-10 09:35:36.266
+526013 | 28 | 27743.00 | 27759.25 | 27743.00 | 27759.25 | 110972 | 111037 | up | 246 | 2026-11-10 09:35:41.887
+526014 | 29 | 27759.25 | 27775.50 | 27759.25 | 27775.50 | 111037 | 111102 | up | 313 | 2026-11-10 09:35:46.892
+```
+
+Part bars: part == 0 for all 250 bricks of the date (renko rows never emit a partial last bar).
+## CORRECTED SPEC: every eligible signal (code/hf/ko_spec.py with the corrected bars)
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261030, 20261102, 20261103, 20261104, 20261105, 20261106, 20261109, 20261110] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `mrenko_20`, known at its `t_close` (known_ts). Eligible = NY AM (sess_id % 10 == 3) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is FLIPPED (INVERSE cell): trade side = - module side; filters, entry and bracket all use the trade side.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, NY AM x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t60_s120_T60_cd5`: target 60 pt, stop 120 pt FIXED points from the entry fill, time exit 60; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (12:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261030: 22 eligible NY AM signals listed (the date has 79 base signals in all sessions; the other 57 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+2026-10-30 09:31:11 | 522020 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 09:38:33 | 522033 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-10-30 09:41:11 | 522041 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-10-30 09:42:20 | 522045 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 09:43:33 | 522047 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 09:45:52 | 522051 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 09:51:32 | 522065 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-10-30 09:58:39 | 522077 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-10-30 09:59:21 | 522080 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-10-30 10:01:32 | 522086 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-10-30 10:05:43 | 522092 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 10:07:29 | 522096 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 10:10:35 | 522101 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 10:11:53 | 522104 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 10:21:29 | 522112 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 10:28:18 | 522118 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 10:33:22 | 522125 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-10-30 10:35:45 | 522129 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-10-30 10:40:30 | 522140 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-10-30 11:00:46 | 522163 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 11:12:31 | 522171 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-10-30 11:35:51 | 522186 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+```
+##### trading date 20261102: 0 eligible NY AM signals listed (the date has 0 base signals in all sessions; the other 0 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+```
+##### trading date 20261103: 0 eligible NY AM signals listed (the date has 0 base signals in all sessions; the other 0 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+```
+##### trading date 20261104: 0 eligible NY AM signals listed (the date has 0 base signals in all sessions; the other 0 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+```
+##### trading date 20261105: 25 eligible NY AM signals listed (the date has 86 base signals in all sessions; the other 61 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+2026-11-05 11:00:00 | 522390 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:08:38 | 522454 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:09:06 | 522462 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:09:56 | 522466 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:10:26 | 522472 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:11:56 | 522477 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:14:05 | 522486 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:15:02 | 522489 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:15:59 | 522497 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:17:50 | 522512 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:20:58 | 522528 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:22:20 | 522532 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:26:04 | 522549 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:32:15 | 522568 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:32:59 | 522573 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:35:05 | 522583 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:36:46 | 522600 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:37:11 | 522602 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:40:02 | 522615 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:43:31 | 522627 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:44:07 | 522631 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:47:26 | 522644 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-05 11:48:21 | 522649 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-11-05 11:50:23 | 522653 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:56:08 | 522675 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+```
+##### trading date 20261106: 43 eligible NY AM signals listed (the date has 151 base signals in all sessions; the other 108 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+2026-11-06 09:32:41 | 524223 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 09:34:36 | 524235 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 09:36:40 | 524250 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 09:37:29 | 524255 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 09:37:56 | 524264 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 09:40:32 | 524278 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 09:41:50 | 524285 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 09:43:04 | 524291 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 09:45:24 | 524299 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 09:47:26 | 524308 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-11-06 09:50:30 | 524315 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 09:53:08 | 524323 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 09:55:08 | 524330 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 09:55:59 | 524332 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:00:52 | 524343 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 10:02:05 | 524349 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:03:52 | 524355 | E | -1 | +1 | PASS state+1 | PASS | TAKEN
+2026-11-06 10:06:28 | 524360 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:08:12 | 524368 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:13:02 | 524388 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 10:15:52 | 524394 | E | +1 | -1 | PASS state-1 | PASS | -
+2026-11-06 10:16:51 | 524401 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:17:19 | 524404 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:21:10 | 524414 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 10:25:03 | 524424 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:26:48 | 524430 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:27:55 | 524437 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:35:55 | 524456 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 10:36:49 | 524460 | E | -1 | +1 | PASS state+1 | PASS | TAKEN
+2026-11-06 10:39:36 | 524466 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 10:46:01 | 524482 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 10:48:47 | 524490 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-11-06 10:55:09 | 524507 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 11:01:54 | 524518 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 11:05:02 | 524523 | E | -1 | +1 | PASS state+1 | PASS | -
+2026-11-06 11:12:38 | 524539 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 11:17:55 | 524546 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 11:23:09 | 524556 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 11:31:17 | 524574 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-06 11:33:08 | 524579 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-11-06 11:43:11 | 524595 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 11:48:20 | 524601 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-06 11:53:54 | 524607 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+```
+##### trading date 20261109: 17 eligible NY AM signals listed (the date has 75 base signals in all sessions; the other 58 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+2026-11-09 09:32:22 | 525458 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 09:33:08 | 525463 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 09:40:12 | 525480 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 09:40:43 | 525483 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 09:50:27 | 525498 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 09:51:35 | 525501 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 09:54:25 | 525505 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 09:56:51 | 525510 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 10:06:08 | 525522 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-09 10:08:17 | 525529 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-09 10:10:06 | 525533 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 10:22:05 | 525544 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 10:50:18 | 525566 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 11:09:21 | 525581 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-09 11:34:31 | 525592 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-09 11:48:09 | 525598 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-09 11:59:03 | 525602 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+```
+##### trading date 20261110: 32 eligible NY AM signals listed (the date has 69 base signals in all sessions; the other 37 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | B_hma_turn (value) | ALL | TAKEN
+2026-11-10 09:32:02 | 525994 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 09:34:02 | 526005 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:34:41 | 526009 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:35:36 | 526012 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:36:25 | 526018 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:44:50 | 526043 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:47:27 | 526050 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 09:48:44 | 526052 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 09:53:05 | 526062 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:54:33 | 526066 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:55:15 | 526068 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 10:02:35 | 526087 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-11-10 10:08:02 | 526100 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 10:15:16 | 526110 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 10:17:50 | 526114 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 10:24:03 | 526123 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 10:27:54 | 526129 | E | -1 | +1 | PASS state+1 | PASS | TAKEN
+2026-11-10 10:38:00 | 526144 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 10:46:41 | 526154 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 10:50:00 | 526158 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 10:50:42 | 526163 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 10:53:23 | 526167 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 11:00:38 | 526179 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 11:03:27 | 526182 | E | +1 | -1 | BLOCK state+1 | BLOCK | -
+2026-11-10 11:06:57 | 526186 | E | +1 | -1 | PASS state-1 | PASS | TAKEN
+2026-11-10 11:27:03 | 526208 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 11:39:38 | 526220 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 11:43:01 | 526222 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 11:45:31 | 526224 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 11:50:29 | 526229 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 11:55:26 | 526231 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+2026-11-10 11:56:05 | 526233 | E | -1 | +1 | BLOCK state-1 | BLOCK | -
+```
+
+
+## CORRECTED #### TRADE LIST and BAR COUNTS (code/hf/pack_trades_nypm.py; cell e_t60_s120_T60_cd5, row mrenko_20; tape chain, 1 lot, IN-SAMPLE dates; entry / exit prices = first tape print at / after the engine fill time, points = engine gross points (entry to exit, trade direction), session 3)
+
+| trading date | bars (all sessions) | bars in book session | base signals (all) | base signals in session | trades taken | note |
+|---|---|---|---|---|---|---|
+| 20261030 | 663 | 185 | 79 | 22 | 2 |  |
+| 20261102 | 0 | 0 | 0 | 0 | 0 | NO BARS in the tape bar store for this date |
+| 20261103 | 0 | 0 | 0 | 0 | 0 | NO BARS in the tape bar store for this date |
+| 20261104 | 0 | 0 | 0 | 0 | 0 | NO BARS in the tape bar store for this date |
+| 20261105 | 938 | 294 | 86 | 25 | 1 |  |
+| 20261106 | 1492 | 417 | 151 | 43 | 5 |  |
+| 20261109 | 878 | 161 | 75 | 17 | 0 |  |
+| 20261110 | 652 | 250 | 69 | 32 | 3 |  |
+
+```
+trading date | signal bar close ET | side | entry fill ET | entry px | exit fill ET | exit px | points | bar
+```
+trading date | signal bar close ET | side | entry fill ET | entry px | exit fill ET | exit px | points | bar
+20261030 | 2026-10-30 09:41:11 | -1 | 2026-10-30 09:41:12.026 | 28792.50 | 2026-10-30 09:42:20.421 | 28732.00 | +60.00 | 522041
+20261030 | 2026-10-30 10:40:30 | -1 | 2026-10-30 10:40:31.494 | 28780.75 | 2026-10-30 11:13:06.143 | 28720.25 | +60.00 | 522140
+20261105 | 2026-11-05 11:48:21 | -1 | 2026-11-05 11:48:22.676 | 27209.50 | 2026-11-05 11:50:21.023 | 27149.75 | +60.00 | 522649
+20261106 | 2026-11-06 09:47:26 | -1 | 2026-11-06 09:47:27.526 | 27363.00 | 2026-11-06 09:56:20.994 | 27302.50 | +60.00 | 524308
+20261106 | 2026-11-06 10:03:52 | +1 | 2026-11-06 10:03:53.969 | 27277.50 | 2026-11-06 10:29:37.412 | 27158.75 | -120.29 | 524355
+20261106 | 2026-11-06 10:36:49 | +1 | 2026-11-06 10:36:50.280 | 27088.25 | 2026-11-06 10:40:06.194 | 27148.75 | +60.00 | 524460
+20261106 | 2026-11-06 10:48:47 | -1 | 2026-11-06 10:48:49.025 | 27218.00 | 2026-11-06 11:05:51.807 | 27157.75 | +60.00 | 524490
+20261106 | 2026-11-06 11:33:08 | -1 | 2026-11-06 11:33:09.236 | 27290.00 | 2026-11-06 11:45:43.022 | 27228.75 | +60.00 | 524579
+20261110 | 2026-11-10 10:02:35 | -1 | 2026-11-10 10:02:36.196 | 28051.25 | 2026-11-10 10:15:20.474 | 27991.00 | +60.00 | 526087
+20261110 | 2026-11-10 10:27:54 | +1 | 2026-11-10 10:27:55.243 | 27916.00 | 2026-11-10 10:32:49.817 | 27977.00 | +60.00 | 526129
+20261110 | 2026-11-10 11:06:57 | -1 | 2026-11-10 11:06:58.190 | 27805.50 | 2026-11-10 11:26:49.407 | 27744.00 | +60.00 | 526186
+```
+

@@ -444,3 +444,7 @@ trading date | signal bar close ET | side | entry fill ET | entry px | exit fill
 20261106 | 2026-11-06 09:48:30 | +1 | 2026-11-06 09:48:31.090 | 27373.25 | 2026-11-06 10:05:19.619 | 27252.50 | -120.48 | 2535193
 20261110 | 2026-11-10 09:59:30 | +1 | 2026-11-10 09:59:31.031 | 28010.25 | 2026-11-10 10:01:01.595 | 28071.50 | +60.00 | 2540735
 ```
+
+
+<!-- CORRECTED SCALE -->
+## CORRECTED SCALE note (EX-LON2 2026-12-03): NMB02 uses row tm30 = 30-second TIME bars; the scale table does not enter, so every bar, signal and trade list above is unchanged under the corrected table (bar counts per day 2760 on 6 / 9 / 10 Nov). The Nov data gap (2-4 Nov, 5 Nov before 16:00 UTC) is unchanged.

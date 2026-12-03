@@ -468,3 +468,150 @@ trading date | signal bar close ET | side | entry fill ET | entry px | exit fill
 20261110 | 2026-11-10 10:40:23 | -1 | 2026-11-10 10:40:24.879 | 27860.00 | 2026-11-10 10:50:02.391 | 27738.00 | +120.00 | 196959
 20261110 | 2026-11-10 11:47:34 | -1 | 2026-11-10 11:47:35.549 | 27669.00 | 2026-11-10 11:59:59.904 | 27631.75 | +36.96 | 196996
 ```
+
+<!-- CORRECTED SCALE -->
+## CORRECTED SCALE (live rule, EX-LON2 confirmed 2026-12-03): NME03 (rng_56 true-range bars)
+
+The sections above were built on the bar store, whose daily scale table is one stats row behind the corrected (live) table; they are kept unchanged for the record. Everything below uses the corrected table (s_rng 6 Nov 2.9295, 9 Nov 3.0483, 10 Nov 3.2657; bars for 2026-11 rebuilt from the trade store with code/th_bars/build_month.py and the corrected scales; earlier months are the stored rows). Corrected sizes: NME03 rng_56 164 / 171 / 183 ticks (41.00 / 42.75 / 45.75 pt) on 6 / 9 / 10 Nov. The same data gap applies: no trades in the store for 2, 3, 4 Nov and only the 16:00 UTC onwards of 5 Nov, so those dates stay empty here.
+
+**Change check old (store scale) vs corrected scale, per trading date**
+
+| date | old signals | new signals | same signals (time+side) | old trades | new trades | same trades (signal time + side) |
+|---|---|---|---|---|---|---|
+| 20261030 | 9 | 9 | 9 | 1 | 1 | 1 |
+| 20261105 | 8 | 7 | 1 | 1 | 1 | 0 |
+| 20261106 | 20 | 15 | 1 | 6 | 5 | 0 |
+| 20261109 | 0 | 0 | 0 | 0 | 0 | 0 |
+| 20261110 | 14 | 16 | 4 | 4 | 4 | 0 |
+
+Reading: signals / trades on a date are the same only if the bar boundaries (and therefore the signal-bar closes) coincide; with a different bar size almost all bar closes move, so identical (time, side) pairs are expected to be few. The lists below are the corrected ones the port must reproduce.
+
+
+## CORRECTED SPEC: every eligible signal (code/hf/ko_spec.py with the corrected bars)
+#### SPEC 1732Z: entry / bracket block and every base signal on trading dates [20261030, 20261102, 20261103, 20261104, 20261105, 20261106, 20261109, 20261110] (code/hf/ko_spec.py; same tape chain as the exact-table tape numbers)
+- Signal bar: a CLOSED bar of row `rng_56`, known at its `t_close` (known_ts). Eligible = NY AM (sess_id % 10 == 3) and part == 0; trading date = ET + 6 h, so td D covers 18:00 ET D-1 to 17:00 ET D.
+- Side rule: the module's signal side is traded as emitted (WITH): +1 buy, -1 sell.
+- Entry: MARKET order stamped t_close + 1 s, filled at the first print at/after it plus the measured adverse slip (BAR_SLIPPAGE_TABLE, 2 lots, NY AM x row family); NOT a stop/limit order. One position at a time per book; a signal is ignored while a trade is open (entry print must be after the previous exit print) and until the cooldown has passed: `cdN` = the signal bar index must be >= (index of the first bar that closes after the exit print) + N, counted in BARS OF THE ROW; every counter resets at the start of each session instance (nothing carries across sessions).
+- Bracket: cell `e_t120_s120_T60_cd5`: target 120 pt, stop 120 pt FIXED points from the entry fill, time exit 60; stop = first print at/through the stop level, exit that print -/+ 1 tick; target = first print one tick THROUGH the target level, exit at the target level; session end (12:00 ET) = flat at the last print before it -/+ 1 tick; fee $4.84 per lot per round trip; 1 lot.
+##### trading date 20261030: 9 eligible NY AM signals listed (the date has 15 base signals in all sessions; the other 6 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+2026-10-30 09:49:56 | 195205 | E | +1 | +1 | BLOCK c28752.75>vw28871.40 | PASS vr1.000 | BLOCK state-1 | BLOCK | -
+2026-10-30 10:02:01 | 195213 | E | +1 | +1 | BLOCK c28824.25>vw28864.90 | PASS vr1.003 | PASS state+1 | BLOCK | -
+2026-10-30 10:11:53 | 195220 | E | -1 | -1 | PASS c28721.50<vw28859.83 | PASS vr1.001 | PASS state-1 | PASS | TAKEN
+2026-10-30 10:14:36 | 195221 | E | -1 | -1 | PASS c28688.50<vw28856.88 | PASS vr1.001 | PASS state-1 | PASS | -
+2026-10-30 10:40:51 | 195231 | E | +1 | +1 | BLOCK c28795.25>vw28832.26 | PASS vr1.003 | PASS state+1 | BLOCK | -
+2026-10-30 10:42:52 | 195233 | E | +1 | +1 | BLOCK c28797.75>vw28831.99 | PASS vr1.003 | PASS state+1 | BLOCK | -
+2026-10-30 10:46:32 | 195235 | E | -1 | -1 | PASS c28780.75<vw28831.36 | PASS vr1.003 | BLOCK state+1 | BLOCK | -
+2026-10-30 11:06:39 | 195243 | E | -1 | -1 | PASS c28756.75<vw28827.19 | PASS vr1.003 | PASS state-1 | PASS | -
+2026-10-30 11:20:37 | 195247 | E | -1 | -1 | PASS c28698.00<vw28823.93 | PASS vr1.003 | PASS state-1 | PASS | -
+```
+##### trading date 20261102: 0 eligible NY AM signals listed (the date has 0 base signals in all sessions; the other 0 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+```
+##### trading date 20261103: 0 eligible NY AM signals listed (the date has 0 base signals in all sessions; the other 0 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+```
+##### trading date 20261104: 0 eligible NY AM signals listed (the date has 0 base signals in all sessions; the other 0 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+```
+##### trading date 20261105: 7 eligible NY AM signals listed (the date has 11 base signals in all sessions; the other 4 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+2026-11-05 11:00:54 | 195338 | E | -1 | -1 | PASS c26927.00<vw26964.28 | BLOCK vr2.559 | PASS state-1 | BLOCK | -
+2026-11-05 11:01:39 | 195340 | E | -1 | -1 | PASS c26924.00<vw26941.58 | BLOCK vr2.325 | PASS state-1 | BLOCK | -
+2026-11-05 11:05:09 | 195348 | E | -1 | -1 | PASS c26875.00<vw26932.62 | BLOCK vr1.669 | PASS state-1 | BLOCK | -
+2026-11-05 11:07:36 | 195355 | E | -1 | -1 | PASS c26887.00<vw26912.81 | BLOCK vr1.338 | PASS state-1 | BLOCK | -
+2026-11-05 11:08:56 | 195358 | E | +1 | +1 | PASS c26957.75>vw26914.29 | BLOCK vr1.241 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:47:17 | 195427 | E | +1 | +1 | PASS c27214.50>vw27144.86 | PASS vr0.909 | BLOCK state-1 | BLOCK | -
+2026-11-05 11:52:55 | 195434 | E | +1 | +1 | PASS c27152.25>vw27146.94 | PASS vr0.914 | PASS state+1 | PASS | TAKEN
+```
+##### trading date 20261106: 15 eligible NY AM signals listed (the date has 87 base signals in all sessions; the other 72 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+2026-11-06 09:35:02 | 196035 | E | -1 | -1 | BLOCK c27061.50<vw27006.40 | PASS vr1.006 | PASS state-1 | BLOCK | -
+2026-11-06 09:37:30 | 196041 | E | +1 | +1 | PASS c27171.75>vw27009.89 | PASS vr1.005 | PASS state+1 | PASS | TAKEN
+2026-11-06 10:10:01 | 196088 | E | -1 | -1 | BLOCK c27248.25<vw27081.29 | PASS vr1.007 | PASS state-1 | BLOCK | -
+2026-11-06 10:14:17 | 196095 | E | +1 | +1 | PASS c27313.75>vw27087.30 | PASS vr1.008 | PASS state+1 | PASS | TAKEN
+2026-11-06 10:21:32 | 196103 | E | +1 | +1 | PASS c27274.25>vw27094.43 | PASS vr1.006 | PASS state+1 | PASS | -
+2026-11-06 10:28:43 | 196112 | E | -1 | -1 | BLOCK c27168.25<vw27099.19 | PASS vr1.006 | PASS state-1 | BLOCK | -
+2026-11-06 10:31:30 | 196114 | E | -1 | -1 | BLOCK c27105.75<vw27099.78 | PASS vr1.007 | PASS state-1 | BLOCK | -
+2026-11-06 10:41:10 | 196126 | E | +1 | +1 | PASS c27128.75>vw27100.14 | PASS vr1.005 | PASS state+1 | PASS | TAKEN
+2026-11-06 10:48:48 | 196133 | E | +1 | +1 | PASS c27215.50>vw27102.06 | PASS vr1.005 | PASS state+1 | PASS | -
+2026-11-06 10:51:56 | 196136 | E | +1 | +1 | PASS c27297.25>vw27104.03 | PASS vr1.004 | PASS state+1 | PASS | -
+2026-11-06 11:04:29 | 196144 | E | -1 | -1 | BLOCK c27214.00<vw27109.42 | PASS vr1.005 | PASS state-1 | BLOCK | -
+2026-11-06 11:12:12 | 196150 | E | -1 | -1 | BLOCK c27147.75<vw27110.73 | PASS vr1.005 | PASS state-1 | BLOCK | -
+2026-11-06 11:22:38 | 196157 | E | +1 | +1 | PASS c27152.25>vw27111.43 | PASS vr1.003 | PASS state+1 | PASS | TAKEN
+2026-11-06 11:26:17 | 196161 | E | +1 | +1 | PASS c27240.00>vw27112.77 | PASS vr1.004 | PASS state+1 | PASS | -
+2026-11-06 11:57:26 | 196179 | E | +1 | +1 | PASS c27254.00>vw27121.34 | PASS vr1.002 | PASS state+1 | PASS | TAKEN
+```
+##### trading date 20261109: 0 eligible NY AM signals listed (the date has 33 base signals in all sessions; the other 33 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+```
+##### trading date 20261110: 16 eligible NY AM signals listed (the date has 47 base signals in all sessions; the other 31 are London / NY / part-1 bars and are not traded by this Asia book). PASS/BLOCK per filter = the bit the stacked run evaluates; ALL PASS with '-' in TAKEN = skipped because a position was open or the cooldown had not passed
+```
+time ET (bar close) | bar | E | module side | trade side | vwap side (value) | vr100<=1.2 (value) | B_psar (value) | ALL | TAKEN
+2026-11-10 09:33:00 | 196709 | E | -1 | -1 | PASS c27663.50<vw27876.56 | PASS vr1.005 | PASS state-1 | PASS | TAKEN
+2026-11-10 09:35:20 | 196713 | E | +1 | +1 | BLOCK c27739.00>vw27870.48 | PASS vr1.011 | PASS state+1 | BLOCK | -
+2026-11-10 09:43:04 | 196723 | E | -1 | -1 | PASS c27791.75<vw27861.19 | PASS vr1.015 | BLOCK state+1 | BLOCK | -
+2026-11-10 09:45:29 | 196726 | E | +1 | +1 | BLOCK c27817.75>vw27860.27 | PASS vr1.017 | PASS state+1 | BLOCK | -
+2026-11-10 09:48:46 | 196729 | E | -1 | -1 | PASS c27758.75<vw27857.81 | PASS vr1.018 | PASS state-1 | PASS | TAKEN
+2026-11-10 09:51:35 | 196732 | E | +1 | +1 | BLOCK c27829.75>vw27856.07 | PASS vr1.018 | BLOCK state-1 | BLOCK | -
+2026-11-10 09:54:57 | 196736 | E | +1 | +1 | PASS c27883.75>vw27855.77 | PASS vr1.016 | PASS state+1 | PASS | -
+2026-11-10 09:55:23 | 196737 | E | +1 | +1 | PASS c27914.00>vw27856.02 | PASS vr1.016 | PASS state+1 | PASS | -
+2026-11-10 09:56:55 | 196738 | E | +1 | +1 | PASS c27955.75>vw27857.61 | PASS vr1.016 | PASS state+1 | PASS | -
+2026-11-10 09:58:54 | 196739 | E | +1 | +1 | PASS c27991.25>vw27860.13 | PASS vr1.016 | PASS state+1 | PASS | -
+2026-11-10 10:34:35 | 196763 | E | +1 | +1 | PASS c27934.00>vw27891.54 | PASS vr1.014 | PASS state+1 | PASS | TAKEN
+2026-11-10 10:41:22 | 196766 | E | -1 | -1 | PASS c27855.75<vw27891.39 | PASS vr1.014 | PASS state-1 | PASS | -
+2026-11-10 10:44:42 | 196767 | E | -1 | -1 | PASS c27819.75<vw27890.42 | PASS vr1.014 | PASS state-1 | PASS | -
+2026-11-10 10:47:01 | 196768 | E | -1 | -1 | PASS c27783.50<vw27889.16 | PASS vr1.014 | PASS state-1 | PASS | -
+2026-11-10 10:59:05 | 196777 | E | +1 | +1 | BLOCK c27738.75>vw27880.57 | PASS vr1.012 | PASS state+1 | BLOCK | -
+2026-11-10 11:53:28 | 196796 | E | -1 | -1 | PASS c27688.25<vw27864.09 | PASS vr1.011 | PASS state-1 | PASS | TAKEN
+```
+
+
+## CORRECTED #### TRADE LIST and BAR COUNTS (code/hf/pack_trades_nypm.py; cell e_t120_s120_T60_cd5, row rng_56; tape chain, 1 lot, IN-SAMPLE dates; entry / exit prices = first tape print at / after the engine fill time, points = engine gross points (entry to exit, trade direction), session 3)
+
+| trading date | bars (all sessions) | bars in book session | base signals (all) | base signals in session | trades taken | note |
+|---|---|---|---|---|---|---|
+| 20261030 | 259 | 70 | 15 | 9 | 1 |  |
+| 20261102 | 0 | 0 | 0 | 0 | 0 | NO BARS in the tape bar store for this date |
+| 20261103 | 0 | 0 | 0 | 0 | 0 | NO BARS in the tape bar store for this date |
+| 20261104 | 0 | 0 | 0 | 0 | 0 | NO BARS in the tape bar store for this date |
+| 20261105 | 342 | 105 | 11 | 7 | 1 |  |
+| 20261106 | 594 | 161 | 87 | 15 | 5 |  |
+| 20261109 | 327 | 59 | 33 | 0 | 0 |  |
+| 20261110 | 251 | 93 | 47 | 16 | 4 |  |
+
+```
+trading date | signal bar close ET | side | entry fill ET | entry px | exit fill ET | exit px | points | bar
+```
+trading date | signal bar close ET | side | entry fill ET | entry px | exit fill ET | exit px | points | bar
+20261030 | 2026-10-30 10:11:53 | -1 | 2026-10-30 10:11:54.243 | 28721.00 | 2026-10-30 11:11:54.269 | 28737.00 | -16.04 | 195220
+20261105 | 2026-11-05 11:52:55 | +1 | 2026-11-05 11:52:56.793 | 27148.00 | 2026-11-05 11:59:59.999 | 27149.50 | +3.21 | 195434
+20261106 | 2026-11-06 09:37:30 | +1 | 2026-11-06 09:37:31.893 | 27174.75 | 2026-11-06 09:42:05.373 | 27296.50 | +120.00 | 196041
+20261106 | 2026-11-06 10:14:17 | +1 | 2026-11-06 10:14:18.168 | 27318.75 | 2026-11-06 10:28:08.004 | 27200.00 | -120.29 | 196095
+20261106 | 2026-11-06 10:41:10 | +1 | 2026-11-06 10:41:11.727 | 27122.00 | 2026-11-06 10:49:38.219 | 27242.50 | +120.00 | 196126
+20261106 | 2026-11-06 11:22:38 | +1 | 2026-11-06 11:22:39.825 | 27151.50 | 2026-11-06 11:24:38.710 | 27272.75 | +120.00 | 196157
+20261106 | 2026-11-06 11:57:26 | +1 | 2026-11-06 11:57:27.827 | 27250.25 | 2026-11-06 11:59:59.926 | 27267.00 | +14.21 | 196179
+20261110 | 2026-11-10 09:33:00 | -1 | 2026-11-10 09:33:01.853 | 27664.50 | 2026-11-10 09:34:58.715 | 27784.25 | -120.29 | 196709
+20261110 | 2026-11-10 09:48:46 | -1 | 2026-11-10 09:48:47.892 | 27759.00 | 2026-11-10 09:54:08.592 | 27878.25 | -120.29 | 196729
+20261110 | 2026-11-10 10:34:35 | +1 | 2026-11-10 10:34:36.849 | 27927.25 | 2026-11-10 10:45:00.269 | 27807.00 | -120.29 | 196763
+20261110 | 2026-11-10 11:53:28 | -1 | 2026-11-10 11:53:29.179 | 27692.00 | 2026-11-10 11:59:59.904 | 27631.75 | +59.96 | 196796
+```
+
+
+### CORRECTED SCALE: NME03 VWAP-family line lookups on 20261110 (rng_56 = 183 ticks = 45.75 pt, 251 bars all sessions, 93 in NY AM)
+The five bars of the old list no longer exist as such (bar boundaries moved). Same lookup rule (trig_levels_vwap break n=3 k=0.5, u = 5 pt, first line in order VWAP0, RVWAP0, LVWAP0, YVWAP, AVPDH, AVPDL, WVWAP, MVWAP with an event = fired). Old bar -> corrected bar:
+| old signal (171-tick bars) | old line | corrected-bar equivalent (183-tick bars) | line fired | line value |
+|---|---|---|---|---|
+| 09:32:38 -1 | WVWAP 27,701.03 | 09:33:00 -1 | WVWAP | 27,701.03 |
+| 09:35:20 +1 | WVWAP 27,700.89 | 09:35:20 +1 (same time) | WVWAP | 27,700.89 |
+| 10:59:03 +1 | WVWAP 27,732.99 | 10:59:05 +1 | WVWAP | 27,732.99 |
+| 11:35:31 +1 | WVWAP 27,735.28 | NO signal at this time (no bar closes there; no +1 signal between 10:59:05 and 11:53:28) | | |
+| 11:47:34 -1 | WVWAP 27,735.39 | 11:53:28 -1 | WVWAP | 27,735.34 |
+All NY AM signals of 20261110 under the corrected bars (side, close, line fired, value): 09:33:00 -1 WVWAP 27,701.03; 09:35:20 +1 WVWAP 27,700.89; 09:43:04 -1 LVWAP0 27,809.55; 09:45:29 +1 LVWAP0 27,808.56; 09:48:46 -1 LVWAP0 27,809.54; 09:51:35 +1 RVWAP0 27,767.08; 09:54:57 +1 LVWAP0 27,809.21; 09:55:23 +1 VWAP0 27,856.41; 09:56:55 +1 YVWAP 27,873.28 (AVPDL 27,875.47 also had an event); 09:58:54 +1 AVPDH 27,900.43; 10:34:35 +1 VWAP0 27,891.28 (RVWAP0, AVPDH, AVPDL also); 10:41:22 -1 AVPDH 27,919.75; 10:44:42 -1 VWAP0 27,892.19 (RVWAP0 also); 10:47:01 -1 LVWAP0 27,869.59 (YVWAP, AVPDL also); 10:59:05 +1 WVWAP 27,732.99; 11:53:28 -1 WVWAP 27,735.34. Trades taken (all pass filters, one at a time): 09:33:00 -1, 09:48:46 -1, 10:34:35 +1, 11:53:28 -1 (the old list took 4 as well, but on different bars).
