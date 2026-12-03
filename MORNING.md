@@ -70622,3 +70622,11 @@ LEAD TO JOSH 23:33Z FIRST SIZE-NEUTRAL v84 RESULTS (EX-FIT; engine, exact, size-
 - 17:29Z LEAD NOTE (EX-FIT final report; same table as the 17:28Z line plus): LABEL: the NME03 and NMC10 lines in the NY-FIB-by-period table come from the v88 trio set with STOCK target fills, not the size-neutral target (TG) switch; all other lines are TG at v90 lots. The NMD03 / NMA06 brake rows (R74 / R75, 814 rows) have not landed yet; v90 TG x1 unchanged at +4,034k / DD 29.9k / 135.1.
 - 17:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 148 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 17:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 17:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 17:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-03T14  box1  11314  Dallas  1696  A  2005  B  2315  tot  17330 ;  12-03T15  box1  11581  Dallas  1726  A  2043  B  2308  tot  17658 ;  12-03T16  box1  6333  Dallas  893  A  1131  B  1252  tot  9609 ; 
+- 17:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 17:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 17:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 218 vs baseline 404 (guard: cut if < 95% twice).
+- 17:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 17:32Z WATCHDOG fired: B/E/F
+- 17:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 17:32Z WATCHDOG L3: restart FAILED
