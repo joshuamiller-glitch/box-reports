@@ -22,8 +22,8 @@ Walk-forward = 14-day periods 2024-04..2026-10. (a) = income at equal DD budget 
 | LO joint R21 cap 21.6k + NMB02 | +4297k | 35.4k | 121.4 | 8/10 | 7/10 | 77% | 77% | 73% | 31% | 46% | 50% | 52% | 67 |
 | LO joint J3 (mine, cap 14.4k) | +4189k | 35.1k | 119.5 | 8/10 | 7/10 | 85% | 73% | 70% | 25% | 62% | 62% | 54% | 67 |
 | LO joint J3 (mine, cap 14.4k) + NMB02 | +4290k | 35.4k | 121.2 | 8/10 | 7/10 | 77% | 77% | 73% | 31% | 46% | 50% | 51% | 67 |
-| LO joint J3 cap 21.6k | +4172k | 35.1k | 119.0 | 8/10 | 7/10 | 85% | 73% | 70% | 25% | 62% | 62% | 54% | 67 |
-| LO joint J3 cap 21.6k + NMB02 | +4273k | 35.4k | 120.7 | 8/10 | 7/10 | 77% | 77% | 73% | 31% | 46% | 50% | 52% | 67 |
+| LO joint J3 cap 21.6k | +4196k | 35.1k | 119.7 | 8/10 | 7/10 | 85% | 73% | 70% | 25% | 62% | 62% | 54% | 67 |
+| LO joint J3 cap 21.6k + NMB02 | +4297k | 35.4k | 121.4 | 8/10 | 7/10 | 77% | 77% | 73% | 31% | 46% | 50% | 52% | 67 |
 | CONTROL: d1 London, cap 14.4k, no add | +3925k | 38.2k | 102.8 | 0/10 | 10/10 | 0% | 4% | 13% | 13% | 8% | 4% | 10% | 67 |
 | CONTROL: d1 London, cap 14.4k, no add + NMB02 | +4026k | 39.1k | 103.0 | 4/10 | 4/10 | 8% | 38% | 58% | 19% | 62% | 62% | 60% | 67 |
 | JOINT London R21 + BOTH14 (15) | +4238k | 33.8k | 125.3 | 9/10 | 7/10 | 85% | 85% | 75% | 25% | 69% | 65% | 58% | 67 |
@@ -37,6 +37,8 @@ Walk-forward = 14-day periods 2024-04..2026-10. (a) = income at equal DD budget 
 | V3C18 (15) | +4101k | 37.1k | 110.5 | 8/10 | 8/10 | 77% | 77% | 67% | 21% | 54% | 58% | 48% | 67 |
 | V3C18 (60) | +4077k | 37.1k | 109.9 | 8/10 | 8/10 | 77% | 77% | 69% | 21% | 54% | 58% | 48% | 67 |
 | Asia Friday half (linear replay, charged-fill trades) | +3860k | 35.7k | 108.2 | 4/10 | 8/10 | 38% | 31% | 45% | 24% | 38% | 38% | 40% | 67 |
+
+Rows not ready (SN exact rows still running): Asia add V3C69 x4, Asia add V3C89 x2, Asia add OOS7_kagi_20 x3, Asia add OOS16_tick_300 x4
 
 V3B14: no v84 SN row exists (only the older M7 set TL3_EXF_M7_A_V3B14_3 on the pre-v84 Asia base); needs a rebuild on v84. Asia Friday half is a linear replay of closed trades (charged fills), label only.
 
@@ -68,8 +70,8 @@ Picks: JOINT London R21 + V3C18 (15) x27, R13_b + NMB02 x9, LNB02 x2 x9, JOINT L
 | LO joint R21 cap 21.6k + NMB02 | +4297k | 35.4k | -22.9k | -31.3k | +1007k | 33.6k | +467k | 29.7k | 121.4 |
 | LO joint J3 (mine, cap 14.4k) | +4189k | 35.1k | -26.1k | -31.3k | +971k | 30.7k | +451k | 25.6k | 119.5 |
 | LO joint J3 (mine, cap 14.4k) + NMB02 | +4290k | 35.4k | -22.9k | -31.3k | +1007k | 33.6k | +467k | 29.7k | 121.2 |
-| LO joint J3 cap 21.6k | +4172k | 35.1k | -26.1k | -31.3k | +971k | 30.7k | +451k | 25.6k | 119.0 |
-| LO joint J3 cap 21.6k + NMB02 | +4273k | 35.4k | -22.9k | -31.3k | +1007k | 33.6k | +467k | 29.7k | 120.7 |
+| LO joint J3 cap 21.6k | +4196k | 35.1k | -26.1k | -31.3k | +971k | 30.7k | +451k | 25.6k | 119.7 |
+| LO joint J3 cap 21.6k + NMB02 | +4297k | 35.4k | -22.9k | -31.3k | +1007k | 33.6k | +467k | 29.7k | 121.4 |
 | CONTROL: d1 London, cap 14.4k, no add | +3925k | 38.2k | -24.1k | -29.2k | +860k | 29.7k | +391k | 29.7k | 102.8 |
 | CONTROL: d1 London, cap 14.4k, no add + NMB02 | +4026k | 39.1k | -24.2k | -29.2k | +895k | 35.4k | +407k | 33.8k | 103.0 |
 | JOINT London R21 + BOTH14 (15) | +4238k | 33.8k | -22.3k | -31.5k | +998k | 32.6k | +463k | 23.2k | 125.3 |
@@ -83,14 +85,19 @@ Picks: JOINT London R21 + V3C18 (15) x27, R13_b + NMB02 x9, LNB02 x2 x9, JOINT L
 | V3C18 (15) | +4101k | 37.1k | -19.7k | -29.2k | +890k | 34.1k | +392k | 34.1k | 110.5 |
 | V3C18 (60) | +4077k | 37.1k | -19.2k | -29.2k | +892k | 33.5k | +393k | 33.5k | 109.9 |
 | Asia Friday half (linear replay, charged-fill trades) | +3860k | 35.7k | -25.8k | -27.4k | +837k | 29.7k | +381k | 29.7k | 108.2 |
-## Read of the landed rows (added after the SN Asia / LNB02 / joint London rows finished)
+## Build keys, single adds (exact set parameters; the London adds change the London stack cap)
 
-- CONFOUND CLOSED: TL3_EXF_J3_LO_ctrl144_SN (d1 London, stack cap 14,400, no add) = exactly the base (+3,925k / DD 38.2k / ww -24.1k): the tighter London stack cap never binds; the London gains come from the books. EX-FIT's R21 joint at 14,400 and at 21,600 differ by 7k income only.
-- Joint London R21 (LNC10 1 + LNG01 2 + LNF09 3 + LND07 1 on the d1 London lots): +4,189k / DD 35.1k / score 119.5, worst week -26.1k, L26 +971k, L13 +451k; (a) 85% / 73% / 70% (L13 / L26 / all), held-out score 8/10, DD<=base 7/10. With NMB02: +4,290k / 35.4k / 121.2 (a 77/77/73%, 8/10).
-- Asia: BOTH14 (15 min) +3,974k / 37.9k / 104.9, held-out 10/10 and 10/10, (a) 92/85/76%, (b) 85/73/76%: small but the cleanest pass; BOTH14 (60) 9/10; V3C18 (15) +4,101k / 37.1k / 110.5, ww -19.7k, 8/10, (a) 77/77/67%; MX22 does not pass (52%, DD held-out 6/10); LNB02 x2 106.4, 8/10, 61% (marginal).
-- Joint exact sums (independent sessions): R21 + NMB02 + BOTH14 (15): +4,339k / DD 33.8k / ww -19.1k / L26 +1,033k / L13 +480k / score 128.2 (+24.7% on 102.8), held-out score 10/10, DD<=base 8/10, (a) 92/85/73%. R21 + V3C18 (15): +4,365k / 34.4k / 126.8, ww -18.7k, 9/10 and 8/10. NMB02 + V3C18 does not stack (DD 35.8k, held-out DD 6/10).
-- Rolling pick over every row: 85% of 67 periods at equal DD budget (L13 11/13, L26 21/26); strict realised-DD version 18%.
-- Caveat: all rows in-sample on the same 37 months; held-out reads are not independent of the row choice; each add set has other layers (zone/day caps) as its builder gave them. Walk-forward 58% bar on (a) is passed by every row listed above except MX22, NMB02 alone, R13_b+NMB02 and Asia Friday half.
+- LND07 x1 (London, tag MF21, events HF_LND07, 1 lot, 6,218 signals): ls_mgr rr 1.0, sess LO; joins the London stack-cap tags and the DLC consec N=3 group. The add sets carry the London stack loss cap 14,400 (6R median rule falls from 21,600 once small books are added): CONFOUND CHECKED, see below.
+- NMB02 (NY AM, tag MF22, events HF_NMB02, 1 lot, 883 signals): ls_mgr rr 0.5, sess NY; NY AM stack loss cap 28,800 (v85 form: 6R = 36,000 at d1 lots).
+- No-entry windows: none (daypart benching not adopted).
+
+## Read of the landed rows (SN Asia / LNB02 / joint London rows finished)
+
+- CONFOUND CLOSED: TL3_EXF_J3_LO_ctrl144_SN (d1 London, stack cap 14,400, no add) = exactly the base (+3,925k / DD 38.2k / ww -24.1k): the tighter London stack cap never binds; London gains come from the books. R21 at 14,400 and at 21,600 differ by 7k income only.
+- Joint London R21 (LNC10 1 + LNG01 2 + LNF09 3 + LND07 1): +4,189k / DD 35.1k / score 119.5, ww -26.1k, L26 +971k, L13 +451k; (a) 85 / 73 / 70% (L13 / L26 / all), held-out score 8/10, DD<=base 7/10. With NMB02: +4,290k / 35.4k / 121.2.
+- Asia: BOTH14 (15 min) +3,974k / 37.9k / 104.9, held-out 10/10 and 10/10, (a) 92 / 85 / 76%; BOTH14 (60) 9/10; V3C18 (15) +4,101k / 37.1k / 110.5, ww -19.7k, 8/10, (a) 77 / 77 / 67%; MX22 does not pass; LNB02 x2 106.4, 8/10, 61% (marginal).
+- Exact joint sums (independent sessions): R21 + NMB02 + BOTH14 (15): +4,339k / DD 33.8k / ww -19.1k / L26 +1,033k / L13 +480k / score 128.2, held-out score 10/10, DD<=base 8/10, (a) 92 / 85 / 73%. R21 + V3C18 (15): +4,365k / 34.4k / 126.8, 9/10 and 8/10. NMB02 + V3C18 does not stack.
+- Caveat: all rows in-sample on the same 37 months; the base max DD is one 8-day episode (Mar 2025), part of every lift is an episode effect.
 
 <!-- JOINT_FOLLOWUP -->
 ## FOLLOW-UP 1: joint J* = London R21 (LNC10 1 + LNG01 2 + LNF09 3 + LND07 1 on d1 London) + NY AM NMB02 + Asia BOTH14 (15 min), size-neutral v84
@@ -166,28 +173,28 @@ J* = 128.2; base = 102.8.
 
 | change | income | max DD | worst week | score | score vs J* | passes (score > base and DD <= base DD) |
 |---|---|---|---|---|---|---|
-| Asia BOTH14 delay 10 min | running | | | | | |
-| Asia BOTH14 delay 20 min | running | | | | | |
-| Asia BOTH14 lots 2 (was 3) | running | | | | | |
-| Asia BOTH14 lots 4 | running | | | | | |
-| London LNC10 lots 2 (was 1) | running | | | | | |
-| London LNG01 lots 1 (was 2) | running | | | | | |
-| London LNG01 lots 3 | running | | | | | |
-| London LNF09 lots 2 (was 3) | running | | | | | |
-| London LNF09 lots 4 | running | | | | | |
-| London LND07 lots 2 (was 1) | running | | | | | |
-| NY AM NMB02 lots 2 (was 1) | running | | | | | |
+| Asia BOTH14 delay 10 min | +4345k | 33.7k | -18.6k | 129.1 | +0.9 | YES |
+| Asia BOTH14 delay 20 min | +4336k | 33.8k | -19.1k | 128.1 | -0.1 | YES |
+| Asia BOTH14 lots 2 (was 3) | +4323k | 34.6k | -20.9k | 124.9 | -3.3 | YES |
+| Asia BOTH14 lots 4 | +4348k | 33.8k | -18.8k | 128.5 | +0.3 | YES |
+| London LNC10 lots 2 (was 1) | +4336k | 35.3k | -19.1k | 122.8 | -5.4 | YES |
+| London LNG01 lots 1 (was 2) | +4337k | 34.2k | -18.1k | 126.9 | -1.3 | YES |
+| London LNG01 lots 3 | +4357k | 35.2k | -19.8k | 123.8 | -4.4 | YES |
+| London LNF09 lots 2 (was 3) | +4297k | 33.2k | -19.3k | 129.4 | +1.2 | YES |
+| London LNF09 lots 4 | +4356k | 34.6k | -19.1k | 125.8 | -2.4 | YES |
+| London LND07 lots 2 (was 1) | +4361k | 34.8k | -18.8k | 125.3 | -2.9 | YES |
+| NY AM NMB02 lots 2 (was 1) | +4354k | 38.8k | -19.0k | 112.1 | -16.1 | no |
 
-Perturbation: 0 of 0 completed rows pass.
+Perturbation: 10 of 11 completed rows pass.
 
 ### (3) Ladder of J* (size-neutral exact; all three sessions rebuilt at lots x k, caps x k; NY PM from EX-STOP TL3_EXS_SN{k}_NP)
 
 | k | income | max DD | worst week | score | income at DD 38.2k (linear in size) | v84 base ladder income (EX-STOP SN, same k) | base income at DD 38.2k |
 |---|---|---|---|---|---|---|---|
 | 1 | +4339k | 33.8k | -19.1k | 128.2 | +4897k | +3925k | +3925k |
-| 2 | running | | | | | | |
-| 3 | running | | | | | | |
-| 5 | running | | | | | | |
+| 2 | +8154k | 73.7k | -38.6k | 110.6 | +4225k | +7637k (DD 77.8k) | +3752k |
+| 3 | +12305k | 98.0k | -57.7k | 125.5 | +4795k | +11314k (DD 115.2k) | +3750k |
+| 5 | +20008k | 185.2k | -96.4k | 108.0 | +4127k | +18585k (DD 192.3k) | +3692k |
 
 Income at DD 38.2k = income x 38.2k / row max DD (DD is linear in lots when size-neutral, the ladder shows how close to linear it is): J* x1 gives +4897k at DD 38.2k against the base +3925k, i.e. +24.8%.
 

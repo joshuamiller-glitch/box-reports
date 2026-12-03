@@ -54,5 +54,48 @@ Reading (plainly):
 * worst week: no key lowers the -24.1k week; NMA06 trails and cuts make it -26k to -32k.
 * So on size-neutral v84 the exit keys on NMA06 / NMD03 are already at the whole-book optimum: the existing no-key setting stays; the earlier lot / key grids of EX-FIT agree. Label: exact, size-neutral, in-sample, 37 months (2023-09..2026-10).
 
-## 3. Asia and NY PM keys (queued, class -3, 3,482 rows)
-Asia: 60 sets TL3_EXG_AS_<MF1|MF2|MF3|MF4>_<key> on TL3_EXS_SN1_AS84 (15 keys per stream; MF1 has cutat 30/0.5, MF2 gb 0.5/0.85 + cutat 15/0.5, MF3 tr 0.5/1.0 + cutat 15/0.5, MF4 no key; profit-side keys replace gb / tr / xi, loss-side replace cutat / stuck), 2,520 rows. NY PM: 26 sets TL3_EXG_NP_<MF2|MF3>_<key> on TL3_EXS_SN1_NP (gb / tr top-level, cutat in the ir dict; no stuck), 962 rows. Scoring: python code/exit_refit/score_keys.py NAMES.json OUT.csv AS|NP (same table as section 2). Expected landing ~2-5 h after queue (3 Dec ~03:00Z).
+## 3. Asia keys (60 exact sets on TL3_EXS_SN1_AS84, 42 months, DONE): top 12 by score (all rows: autopilot/session_proc/EX_EXIT_REFIT_AS_score.csv)
+| set | income k | max DD k | score | worst week k | L26 DD k | L13 DD k | held-out of 10 | WF(a) % | WF(b) % | OLD % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AS_MF3_STK30_25 | 3903 | 35.9 | 108.7 | -25.5 | 30.6 | 30.6 | 9 | 62 | 30 | 19 |
+| AS_MF3_STK60_25 | 3894 | 36.1 | 107.8 | -22.3 | 29.6 | 29.6 | 9 | 59 | 35 | 12 |
+| AS_MF4_CUT30_50 | 3901 | 37.3 | 104.7 | -24.1 | 29.7 | 29.7 | 6 | 46 | 19 | 7 |
+| AS_MF1_STK30_25 | 3833 | 37.0 | 103.6 | -22.3 | 29.9 | 29.9 | 8 | 52 | 48 | 38 |
+| AS_MF4_STK30_25 | 3846 | 37.3 | 103.2 | -24.1 | 32.3 | 32.3 | 8 | 54 | 33 | 22 |
+| AS_MF1_CUT15_75 | 3934 | 38.2 | 103.0 | -24.8 | 30.5 | 27.7 | 6 | 7 | 23 | 3 |
+| AS_MF3_CUT15_75 | 3932 | 38.2 | 103.0 | -24.1 | 30.8 | 30.8 | 7 | 7 | 12 | 1 |
+| AS_MF3_CUT30_75 | 3932 | 38.2 | 103.0 | -24.1 | 30.8 | 30.8 | 9 | 9 | 13 | 1 |
+| AS_MF1_CUT30_75 | 3932 | 38.2 | 103.0 | -24.8 | 30.5 | 27.7 | 6 | 7 | 19 | 3 |
+| AS_MF2_G75_50 | 3935 | 38.3 | 102.9 | -24.1 | 30.0 | 30.0 | 2 | 26 | 32 | 7 |
+| AS_MF2_CUT15_50 | 3925 | 38.2 | 102.8 | -24.1 | 29.7 | 29.7 | 0 | 3 | 7 | 0 |
+| AS_MF1_TR50_2 | 3925 | 38.2 | 102.8 | -24.1 | 29.7 | 29.7 | 0 | 3 | 7 | 0 |
+
+## 4. NY PM keys (26 exact sets on TL3_EXS_SN1_NP, 37 months, DONE): top 10 by score (all rows: EX_EXIT_REFIT_NP_score.csv)
+| set | income k | max DD k | score | worst week k | L26 DD k | L13 DD k | held-out of 10 | WF(a) % | WF(b) % | OLD % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| NP_MF2_TR75_1 | 3909 | 35.5 | 110.2 | -22.4 | 30.1 | 30.1 | 8 | 49 | 42 | 19 |
+| NP_MF2_TR50_2 | 3886 | 35.5 | 109.6 | -22.4 | 30.1 | 30.1 | 8 | 46 | 39 | 19 |
+| NP_MF2_TR50_1 | 3869 | 35.5 | 109.1 | -22.4 | 30.1 | 30.1 | 7 | 48 | 38 | 20 |
+| NP_MF2_TR30_1 | 3842 | 35.5 | 108.3 | -22.4 | 30.1 | 30.1 | 7 | 54 | 39 | 23 |
+| NP_MF2_CUT15_50 | 3933 | 38.2 | 103.0 | -24.1 | 29.7 | 29.7 | 8 | 29 | 19 | 7 |
+| NP_MF2_G75_50 | 3925 | 38.2 | 102.8 | -24.1 | 29.7 | 29.7 | 0 | 0 | 0 | 0 |
+| NP_MF2_CUT30_75 | 3925 | 38.2 | 102.8 | -24.1 | 29.7 | 29.7 | 0 | 0 | 0 | 0 |
+| NP_MF2_CUT15_75 | 3925 | 38.2 | 102.8 | -24.1 | 29.7 | 29.7 | 0 | 0 | 0 | 0 |
+| NP_MF3_CUT15_75 | 3918 | 38.2 | 102.6 | -24.1 | 29.7 | 29.7 | 3 | 12 | 9 | 1 |
+| NP_MF2_CUT30_50 | 3919 | 38.2 | 102.6 | -24.1 | 29.7 | 29.7 | 4 | 33 | 16 | 3 |
+
+## 5. JOINT (Asia key + NY PM key, whole book = sum of the exact session parts; base LO and NY AM unchanged)
+| set | income k | max DD k | score | worst week k | L26 DD k | L13 DD k | held-out of 10 | WF(a) % | WF(b) % | OLD % |
+|---|---|---|---|---|---|---|---|---|---|---|
+| JOINT AS_MF3_STK30_25 + NP_MF2_TR75_1 | 3888 | 35.5 | 109.6 | -22.3 | 31.0 | 31.0 | 9 | 61 | 42 | 28 |
+| JOINT AS_MF3_STK60_25 + NP_MF2_TR75_1 | 3878 | 35.5 | 109.3 | -21.6 | 30.0 | 30.0 | 9 | 57 | 45 | 25 |
+| JOINT AS_MF3_STK30_25 + NP_MF2_TR50_2 | 3864 | 35.5 | 109.0 | -22.3 | 31.0 | 31.0 | 9 | 58 | 39 | 29 |
+
+Base v84 SN: +3,925k / DD 38.2k / worst week -24.1k / 102.8 / L26 DD 29.7k / L13 DD 29.7k.
+
+## 6. Reading (plainly) and what passes
+* PASSES the rule (walk-forward on the score at equal DD (a) >= 58% AND held-out >= 8 of 10): Asia MF3 STK30_25 (+3,903k, DD 35.9k, score 108.7 = +5.7%, held-out 9 of 10, WF(a) 62%, worst week -25.5k slightly worse than the base -24.1k); Asia MF3 STK60_25 (+3,894k, DD 36.1k, 107.8, held-out 9, WF(a) 59%, worst week -22.3k = better); JOINT Asia MF3 STK30_25 + NY PM MF2 TR75_1: +3,888k / DD 35.5k / 109.6 (+6.6%), worst week -22.3k, held-out 9 of 10, WF(a) 61%, WF(b) 42% (JOINT with STK60_25: 109.3, worst week -21.6k, WF(a) 57%: just below).
+* DOES NOT PASS WF(a) but holds out: NY PM MF2 TR75_1 alone +3,909k / 35.5k / 110.2 (+7.2%), worst week -22.4k, held-out 8 of 10, WF(a) 49%, WF(b) 42%; MF2 TR50_2 and TR30_1 similar (46-54%). Asia MF1 STK30_25 (103.6, WF(a) 52%).
+* CAUTION: the keys cut DD in the full period but not in the last 13 weeks (L13 DD 31.0k joint vs 29.7k base; L13 income 357k vs 391k): the gain is in the older window; the recent-window income is lower. In-sample, 37-42 months, one pass per key (no key-grid multiplicity correction; 99 sets scored).
+* NY AM NMA06 / NMD03 keys (section 2): none beats the base.
+* Next (per order item 2): a joint exact row on v84 with build keys for the passing setting: the build key is the stream (Asia MF3 = the stream with trail 0.5/1.0 and cutat 15/0.5 in TL3_EXS_SN1_AS84) with the stuck key stuck=[30, 0.25] (STK30_25), and NY PM MF2 with gb replaced by tr=[0.75, 1.0]. Because the session sets are independent exact runs the whole-book number above is already exact; EX-FIT / EX-NYPM should apply the two keys in the live-keys table and re-run their combined size-neutral build.
