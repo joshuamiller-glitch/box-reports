@@ -158,36 +158,36 @@ Hourly measured rates (appended by W-PLAN each hour; format: HHZ box1 / Dallas /
 - 18:40Z box 1 ~320/h (partial hour, 11 workers), Dallas ~196/h (partial, 24 workers), A 0, B 0.
 
 <!-- ENGINE_PLAN_LIVE -->
-## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-03 10:05Z; sections 1-9 above are the written plan, this block is the measurement)
+## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-03 11:05Z; sections 1-9 above are the written plan, this block is the measurement)
 
 Measured engine set-months per clock hour (DONE marks; UTC hour; the current hour is partial):
 
 | hour (Z) | box 1 London | Dallas (server 2) | A Frankfurt | B Singapore | total |
 |---|---|---|---|---|---|
-| 12-03T04 | 11699 | 1751 | 2094 | 2352 | 17896 |
 | 12-03T05 | 11361 | 1686 | 2032 | 2271 | 17350 |
 | 12-03T06 | 8133 | 1199 | 1458 | 1659 | 12449 |
 | 12-03T07 | 10373 | 1472 | 1855 | 2095 | 15795 |
 | 12-03T08 | 11187 | 1629 | 1957 | 2273 | 17046 |
 | 12-03T09 | 11709 | 1748 | 2069 | 2334 | 17860 |
-| 12-03T10 | 1014 | 169 | 222 | 252 | 1657 |
-| workers now | 0 | 80 | 192 | 200 | 472 |
-| mean of last 3 full hours | 11090 | 1616 | 1960 | 2234 | 16900 |
+| 12-03T10 | 11796 | 1743 | 2099 | 2341 | 17979 |
+| 12-03T11 | 997 | 172 | 215 | 255 | 1639 |
+| workers now | 0 | 80 | 199 | 191 | 470 |
+| mean of last 3 full hours | 11564 | 1707 | 2042 | 2316 | 17628 |
 
-Hyper-thread factor for A/B: MEASURED 0.51 per worker vs Dallas (A Frankfurt, 192 workers; note: workers share cores with the grid, so a lower bound).
+Hyper-thread factor for A/B: MEASURED 0.48 per worker vs Dallas (A Frankfurt, 199 workers; note: workers share cores with the grid, so a lower bound).
 Engine-ready status: box 1 London engine runs seen, Dallas (server 2) engine runs seen, A Frankfurt engine runs seen, B Singapore engine runs seen.
 
-Hours for the engine workload (section 2 totals, no screen / with validated fast replay) at the CURRENT measured fleet rate of 16900 set-months/h; and at the rate if A and B reach Dallas-equivalent per-thread speed x 0.51:
+Hours for the engine workload (section 2 totals, no screen / with validated fast replay) at the CURRENT measured fleet rate of 17628 set-months/h; and at the rate if A and B reach Dallas-equivalent per-thread speed x 0.48:
 
 | N per session | set-months (no screen / screen) | hours at current fleet | hours with A and B engine-ready (projected) |
 |---|---|---|---|
 | 3 | 16700 / 13700 | 1 / 1 h | 1.1 / 0.9 h |
-| 6 | 30400 / 24500 | 2 / 1 h | 2.0 / 1.6 h |
-| 10 | 48700 / 38800 | 3 / 2 h | 3.2 / 2.6 h |
-| 20 | 94300 / 74600 | 6 / 4 h | 6.3 / 5.0 h |
-| 50 | 231400 / 182100 | 14 / 11 h | 15.4 / 12.1 h |
+| 6 | 30400 / 24500 | 2 / 1 h | 1.9 / 1.6 h |
+| 10 | 48700 / 38800 | 3 / 2 h | 3.1 / 2.5 h |
+| 20 | 94300 / 74600 | 5 / 4 h | 6.0 / 4.8 h |
+| 50 | 231400 / 182100 | 13 / 10 h | 14.8 / 11.6 h |
 
-Projected engine rate with A and B engine-ready: 15058 set-months/h (box 1 + Dallas measured + 2 x 128 threads x 20 per Dallas thread x factor x 90% busy).
+Projected engine rate with A and B engine-ready: 15634 set-months/h (box 1 + Dallas measured + 2 x 128 threads x 21 per Dallas thread x factor x 90% busy).
 
 Queue inventory (set-months waiting; nothing deleted; decision list for Josh):
 
@@ -250,7 +250,7 @@ Per session if EVERY family-best went through R5 (upper bound, not the plan; the
 | NYPM | 1638 / 1168 | 280-456 | 631 | 3889 | 9110 | 13631 | 52 | 142 |
 
 HONEST LINE (> 48 h of the fleet): no screen rung (R1-R4) needs more than 48 h on the pool (R4: 38 h at 25% of A+B). The ENGINE for the BH passers needs more than 48 h of the pool when the number of passers P exceeds ~187 (more than ~277 on the pool with the validated fast replay); on the current fleet (box 1 + Dallas) above P ~ 68. Counts of BH passers per session are not known until stage B/C finish; if they exceed the break-even, Josh decides between more machines and waiting. Nothing is trimmed to fit.
-Measured engine rate on A / B (first 30 min, includes cache builds, NOT steady state): A 2086 (last 30 min x2), B 2360 (last 30 min x2) set-months/h; per-set-month cost 0.045 core-h on Dallas/box 1 (160-180 s) versus 0.30 on A when the engine was starved (1,072 s at nice 10). The order text quotes 0.3 per set-month; 7.8 core-h per cell for 30 controls implies 0.043: both are shown, the measured non-starved value is used for the totals.
+Measured engine rate on A / B (first 30 min, includes cache builds, NOT steady state): A 2110 (last 30 min x2), B 2370 (last 30 min x2) set-months/h; per-set-month cost 0.045 core-h on Dallas/box 1 (160-180 s) versus 0.30 on A when the engine was starved (1,072 s at nice 10). The order text quotes 0.3 per set-month; 7.8 core-h per cell for 30 controls implies 0.043: both are shown, the measured non-starved value is used for the totals.
 
 
 **DATED ESTIMATES (W-PLAN, written 2026-11-19 00:10Z; inputs: W-GRIDOPS 22:25Z / 23:05Z, W-SHORT R3 state at 23:32Z, engine queue report 00:00Z; rates change, the script re-prints this block as written until W-PLAN edits it):**
