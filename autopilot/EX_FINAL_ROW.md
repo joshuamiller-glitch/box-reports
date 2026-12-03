@@ -37,3 +37,26 @@ Walk-forward = 67 fourteen-day periods 2024-04..2026-10 (EX-NYPM method code/nyp
 
 ## Not done
 Perturbation gate (handed to EX-NYPM), BOTH14 at the better-net bracket (needs the grid's event generator), nested held-out over the weight grid itself (only over the listed candidate rows), ladder read.
+
+---
+## Update 3 Dec 05:10Z (order 0458Z): without BOTH14, LND07 test, corrected-cap ladder
+Same method and base as above (exact, size-neutral, v84; income / DD / worst week / worst day / L26 / L13 / score).
+(a) FINAL ROW WITHOUT BOTH14 = d1 London + NY AM R22 cap (TL3_EXF_R22_NY_joint_cap_SN) + Asia v84 + NY PM SN1: +4,587k / DD 33.9k / ww -24.3k / wd -25.4k / L26 +1,134k (DD 31.6k) / L13 +494k (DD 29.1k) / score 135.5; held-out plain score>base 10/10, DD<=base 9/10; NESTED (pick row vs base on 3 blocks, read on 2) 9/10 and 9/10; equal-DD WF (a) 100% / 81% / 72%, (b) 69% / 58% / 52%; strict 24%. BOTH14 adds +48k income, -0.3k DD, score +2.6 (138.1): small.
+(b) LND07: London variants on R22 NY cap, with and without BOTH14 (score; held-out score>base / DD<=base):
+| London | no BOTH14 | + BOTH14 |
+|---|---|---|
+| d1 London, no adds | +4,587k / 33.9k / ww -24.3k: 135.5; 9/10, 9/10 | +4,635k / 33.6k / -24.0k: 138.1; 10/10, 9/10 |
+| LNC10 1 + LNF09 3 + LND07 1 (R28 noG) | +4,823k / 37.1k / -21.9k: 129.9; 9/10, 7/10 | +4,872k / 36.5k / -21.6k: 133.4; 9/10, 7/10 |
+| LNC10 1 + LNF09 3 (NO LND07, TL3_EXF_R32_LO_nGnD_SN) | +4,752k / 38.2k / -23.3k: 124.4; 9/10, 6/10 | +4,800k / 34.6k / -23.0k: 138.7; 9/10, 9/10 |
+| LNF09 3 only (R32_LO_F09only) | +4,688k / 36.9k / -23.7k: 127.2; 9/10, 7/10 | +4,737k / 34.8k / -23.4k: 136.2; 10/10, 9/10 |
+| LNC10 1 + LNF09 1 + LND07 1 (R31_LO_d, light weights) | +4,770k / 34.0k / -22.2k: 140.4; 9/10, 9/10 | +4,818k / 35.9k / -21.9k: 134.2; 10/10, 7/10 |
+| LNF09 1 + LND07 1 (R31_LO_e) | +4,705k / 34.2k / -24.1k: 137.4; 10/10, 9/10 | +4,753k / 36.2k / -22.3k: 131.4; 10/10, 7/10 |
+READ: LND07 x1 adds income (+71k with, +72k without BOTH14 at the R28 weights) but its effect on DD flips sign with BOTH14 (without B14 it lowers DD 38.2k -> 37.1k; with B14 it raises 34.6k -> 36.5k): it is inside the 2-3k noise of the base's DD episodes, so no evidence LND07 earns its place; the score-best forms are d1 London + BOTH14 (138.1) and LNC10 1 + LNF09 3 + BOTH14 (138.7, +165k income, DD +1.0k, held-out 9/10 and 9/10), or without BOTH14 the light-weight R31_LO_d (140.4). London adds raise income at an equal score; they do not lower DD.
+(c) CORRECTED-CAP LADDER of the final row (NY AM R30 sets with cap 28,800 x 29 x k / 22; London d1 x k = R5_LO20_SN / R11_LO3_SN / R11_LO5_SN; Asia and NY PM SN k; BOTH14 delta scaled linearly x k, label), DD ratio to x1:
+| k | without BOTH14: income / DD / ww / score / DD ratio | with BOTH14: income / DD / ww / score / DD ratio |
+|---|---|---|
+| 1 | +4,587k / 33.9k / -24.3k / 135.5 / 1.00 | +4,635k / 33.6k / -24.0k / 138.1 / 1.00 |
+| 2 | +8,830k / 70.1k / -50.8k / 126.0 / 2.07 | +8,927k / 64.8k / -49.5k / 137.8 / 1.93 |
+| 3 | +13,300k / 130.0k / -74.6k / 102.3 / 3.84 | +13,447k / 135.8k / -72.7k / 99.0 / 4.04 |
+| 5 | +21,858k / 226.3k / -125.4k / 96.6 / 6.68 | +22,102k / 236.0k / -122.3k / 93.7 / 7.03 |
+DD is proportional to lots at x2 (2.07 / 1.93) and super-linear from x3 (3.8-4.0 for 3x) and x5 (6.7-7.0 for 5x); worst week stays roughly proportional (x5: 5.2x / 5.1x). The x3 and x5 DD is the last-26-week DD (the recent period sets the max), so the recent months scale worse than the full history. (d) managed-exit BOTH14 re-score: waiting for EX-GATE's sets.
