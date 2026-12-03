@@ -30,6 +30,10 @@ Walk-forward = 14-day periods 2024-04..2026-10. (a) = income at equal DD budget 
 | JOINT London R21 + NMB02 + BOTH14 (15) | +4339k | 33.8k | 128.2 | 10/10 | 8/10 | 92% | 85% | 73% | 33% | 77% | 65% | 58% | 67 |
 | JOINT London R21 + V3C18 (15) | +4365k | 34.4k | 126.8 | 9/10 | 8/10 | 92% | 85% | 76% | 27% | 69% | 69% | 61% | 67 |
 | JOINT London R21 + NMB02 + V3C18 (15) | +4466k | 35.8k | 124.6 | 9/10 | 6/10 | 77% | 77% | 73% | 34% | 69% | 65% | 58% | 67 |
+| Asia add V3C69 x4 | +4290k | 39.5k | 108.6 | 10/10 | 5/10 | 69% | 73% | 69% | 36% | 31% | 54% | 58% | 67 |
+| Asia add V3C89 x2 | +4078k | 37.5k | 108.7 | 8/10 | 6/10 | 92% | 69% | 61% | 28% | 46% | 54% | 58% | 67 |
+| Asia add OOS7_kagi_20 x3 | +3991k | 37.9k | 105.3 | 9/10 | 7/10 | 69% | 69% | 64% | 34% | 62% | 54% | 55% | 67 |
+| Asia add OOS16_tick_300 x4 | +4002k | 36.0k | 111.2 | 10/10 | 9/10 | 92% | 81% | 73% | 33% | 77% | 73% | 66% | 67 |
 | NYB14_renko_10 | +3986k | 38.1k | 104.7 | 6/10 | 7/10 | 92% | 81% | 63% | 31% | 62% | 65% | 54% | 67 |
 | BOTH14 (15) | +3974k | 37.9k | 104.9 | 10/10 | 10/10 | 92% | 85% | 76% | 39% | 85% | 73% | 76% | 67 |
 | BOTH14 (60) | +3939k | 37.9k | 104.0 | 9/10 | 9/10 | 92% | 85% | 75% | 36% | 85% | 69% | 73% | 67 |
@@ -38,18 +42,16 @@ Walk-forward = 14-day periods 2024-04..2026-10. (a) = income at equal DD budget 
 | V3C18 (60) | +4077k | 37.1k | 109.9 | 8/10 | 8/10 | 77% | 77% | 69% | 21% | 54% | 58% | 48% | 67 |
 | Asia Friday half (linear replay, charged-fill trades) | +3860k | 35.7k | 108.2 | 4/10 | 8/10 | 38% | 31% | 45% | 24% | 38% | 38% | 40% | 67 |
 
-Rows not ready (SN exact rows still running): Asia add V3C69 x4, Asia add V3C89 x2, Asia add OOS7_kagi_20 x3, Asia add OOS16_tick_300 x4
-
 V3B14: no v84 SN row exists (only the older M7 set TL3_EXF_M7_A_V3B14_3 on the pre-v84 Asia base); needs a rebuild on v84. Asia Friday half is a linear replay of closed trades (charged fills), label only.
 
 ## Rolling pick across all rows (a): trailing pick, scaled to the base trailing DD
 
-periods 67, a row beat the base trailing score in 67; of those, wins at equal DD budget (income) 57 = 85% (HEADLINE (a)); strict (income and realised period DD) 12 = 18%. Over all periods (no pick counts as no win): 85%.
+periods 67, a row beat the base trailing score in 67; of those, wins at equal DD budget (income) 58 = 87% (HEADLINE (a)); strict (income and realised period DD) 12 = 18%. Over all periods (no pick counts as no win): 87%.
 
 Last 13 periods: picked 13, wins at equal DD budget 12, strict 4.
 Last 26 periods: picked 26, wins at equal DD budget 23, strict 10.
 
-Picks: JOINT London R21 + V3C18 (15) x27, R13_b + NMB02 x9, LNB02 x2 x9, JOINT London R21 + NMB02 + V3C18 (15) x8, JOINT London R21 + NMB02 + BOTH14 (15) x8, LND07 x1 x2, LNF09 + NMB02 x2, LND07 + NMB02 x1, LO joint R21 cap 21.6k + NMB02 x1
+Picks: JOINT London R21 + V3C18 (15) x24, R13_b + NMB02 x9, LNB02 x2 x9, JOINT London R21 + NMB02 + V3C18 (15) x8, JOINT London R21 + NMB02 + BOTH14 (15) x8, Asia add V3C69 x4 x6, LNF09 + NMB02 x2, LO joint R21 cap 21.6k + NMB02 x1
 
 ## Weekly / L13 / L26 numbers (size-neutral, exact)
 
@@ -78,6 +80,10 @@ Picks: JOINT London R21 + V3C18 (15) x27, R13_b + NMB02 x9, LNB02 x2 x9, JOINT L
 | JOINT London R21 + NMB02 + BOTH14 (15) | +4339k | 33.8k | -19.1k | -31.6k | +1033k | 31.7k | +480k | 27.3k | 128.2 |
 | JOINT London R21 + V3C18 (15) | +4365k | 34.4k | -18.7k | -31.8k | +1001k | 30.0k | +452k | 30.0k | 126.8 |
 | JOINT London R21 + NMB02 + V3C18 (15) | +4466k | 35.8k | -20.3k | -31.9k | +1037k | 35.8k | +468k | 34.0k | 124.6 |
+| Asia add V3C69 x4 | +4290k | 39.5k | -25.8k | -25.4k | +966k | 26.8k | +426k | 26.8k | 108.6 |
+| Asia add V3C89 x2 | +4078k | 37.5k | -23.4k | -30.4k | +909k | 30.5k | +416k | 28.4k | 108.7 |
+| Asia add OOS7_kagi_20 x3 | +3991k | 37.9k | -24.5k | -25.8k | +911k | 27.3k | +394k | 26.5k | 105.3 |
+| Asia add OOS16_tick_300 x4 | +4002k | 36.0k | -25.8k | -28.3k | +881k | 29.9k | +401k | 29.9k | 111.2 |
 | NYB14_renko_10 | +3986k | 38.1k | -25.0k | -28.4k | +901k | 31.2k | +407k | 31.2k | 104.7 |
 | BOTH14 (15) | +3974k | 37.9k | -23.5k | -27.7k | +886k | 28.6k | +403k | 28.5k | 104.9 |
 | BOTH14 (60) | +3939k | 37.9k | -23.5k | -27.7k | +877k | 29.6k | +400k | 29.6k | 104.0 |
