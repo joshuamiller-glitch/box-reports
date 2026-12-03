@@ -112,3 +112,65 @@ Nested: test score above base in 2 / 10 splits, test DD <= base in 1 / 10.
 | lots 3 | +4719k | 32.3k | -24.9k | 146.1 | +1161k | +494k | 9 / 5 | 69% |
 | lots 5 | +4795k | 34.2k | -25.1k | 140.3 | +1178k | +496k | 6 / 4 | 66% |
 | V3C18 15 | +4763k | 33.5k | -24.6k | 142.3 | +1164k | +495k | 7 / 5 | 64% |
+## EXIT KEYS AND BRACKET FORMS for NPA04 x4 and NPC02 x3 (exact whole-book, size-neutral, layers re-run, lots-scaled caps; managed exits only; keys G keep = 75% arm = 50% is gb [0.5, 0.75] etc.)
+
+### On v84: base +3925k / DD 38.2k / worst week -24.1k / score 102.8 (episode-removed 104.3)
+
+| set | form | income | max DD | worst week | score | L26 | L13 | held-out score / DD | WF | episode-removed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| NPA04x4 | gate d_x25_T35 | +4021k | 37.7k | -26.0k | 106.5 | +887k | +403k | 10 / 10 | 78% | 107.1 |
+| NPA04e0 | d_x20_T20 | +3995k | 38.2k | -23.1k | 104.6 | +881k | +398k | 7 / 6 | 63% | 99.0 |
+| NPA04e1 | d_x15_T20 | +3969k | 39.1k | -23.5k | 101.6 | +874k | +395k | 5 / 5 | 57% | 105.7 |
+| NPA04e2 | d_x25_T20 | running | | | | | | | | |
+| NPA04e3 | d_x20_T10 | +3981k | 37.7k | -24.3k | 105.5 | +875k | +392k | 5 / 4 | 63% | 99.8 |
+| NPA04e4 | d_x20_T35 | +4000k | 36.8k | -23.1k | 108.8 | +881k | +397k | 10 / 7 | 73% | 104.3 |
+| NPA04b1k_G75_50 | d_x20_T20 + key G75_50 | +3972k | 36.1k | -24.1k | 109.9 | +871k | +398k | 10 / 5 | 66% | 105.2 |
+| NPA04b1k_G75_30 | d_x20_T20 + key G75_30 | +3929k | 36.4k | -23.9k | 107.8 | +864k | +396k | 10 / 7 | 63% | 103.9 |
+| NPA04b1k_G67_50 | d_x20_T20 + key G67_50 | +3977k | 36.1k | -24.1k | 110.2 | +873k | +399k | 9 / 5 | 66% | 104.8 |
+| NPA04b1k_TR50_1 | d_x20_T20 + key TR50_1 | +3978k | 35.9k | -22.7k | 110.8 | +870k | +395k | 10 / 9 | 72% | 106.3 |
+| NPA04b1k_G75_30_TR50 | d_x20_T20 + key G75_30_TR50 | +3929k | 36.4k | -23.9k | 107.8 | +864k | +396k | 10 / 7 | 63% | 103.9 |
+| NPA04b1k_CUT15_50 | d_x20_T20 + key CUT15_50 | +3998k | 38.2k | -23.0k | 104.7 | +882k | +399k | 7 / 6 | 66% | 99.0 |
+| NPA04b1k_CUT30_50 | d_x20_T20 + key CUT30_50 | +3995k | 38.2k | -23.1k | 104.6 | +881k | +398k | 7 / 6 | 63% | 99.0 |
+| nested pick inside the training periods among the 12 forms of this cell | | | | | | | | 10 / 10 | | |
+| NPC02x3 | gate e_t40_s60_T60 | +4016k | 39.1k | -21.9k | 102.7 | +890k | +401k | 6 / 5 | 66% | 123.7 |
+| NPC02e1 | e_t20_s60_T0 | running | | | | | | | | |
+| NPC02e2 | e_t40_s120_T0 | running | | | | | | | | |
+| NPC02k_G75_50 | gate bracket + key G75_50 | +4010k | 36.1k | -21.8k | 111.2 | +887k | +402k | 10 / 10 | 82% | 113.2 |
+| NPC02k_G75_30 | gate bracket + key G75_30 | +3973k | 35.5k | -22.3k | 111.8 | +870k | +404k | 10 / 10 | 81% | 112.4 |
+| NPC02k_G67_50 | gate bracket + key G67_50 | +4009k | 36.3k | -21.8k | 110.5 | +884k | +401k | 10 / 10 | 82% | 112.6 |
+| NPC02k_TR50_1 | gate bracket + key TR50_1 | +4021k | 39.1k | -21.9k | 102.8 | +889k | +403k | 6 / 5 | 67% | 123.8 |
+| NPC02k_G75_30_TR50 | gate bracket + key G75_30_TR50 | +3973k | 35.5k | -22.3k | 111.8 | +870k | +404k | 10 / 10 | 81% | 112.4 |
+| NPC02k_CUT15_50 | gate bracket + key CUT15_50 | +4014k | 39.1k | -21.9k | 102.6 | +890k | +401k | 6 / 5 | 66% | 117.6 |
+| NPC02k_CUT30_50 | gate bracket + key CUT30_50 | +4001k | 39.6k | -21.9k | 101.0 | +882k | +398k | 6 / 5 | 64% | 123.3 |
+| nested pick inside the training periods among the 8 forms of this cell | | | | | | | | 7 / 7 | | |
+
+### On v87: base +4587k / DD 33.9k / worst week -24.3k / score 135.5 (episode-removed 128.5)
+
+| set | form | income | max DD | worst week | score | L26 | L13 | held-out score / DD | WF | episode-removed |
+|---|---|---|---|---|---|---|---|---|---|---|
+| NPA04x4 | gate d_x25_T35 | +4682k | 33.1k | -25.9k | 141.6 | +1162k | +506k | 10 / 10 | 70% | 134.1 |
+| NPA04e0 | d_x20_T20 | +4657k | 32.9k | -23.3k | 141.5 | +1156k | +502k | 10 / 10 | 75% | 134.2 |
+| NPA04e1 | d_x15_T20 | +4631k | 33.0k | -23.2k | 140.2 | +1149k | +498k | 10 / 10 | 84% | 133.0 |
+| NPA04e2 | d_x25_T20 | running | | | | | | | | |
+| NPA04e3 | d_x20_T10 | +4642k | 32.9k | -23.2k | 141.1 | +1150k | +496k | 10 / 10 | 84% | 133.8 |
+| NPA04e4 | d_x20_T35 | +4662k | 32.9k | -22.8k | 141.7 | +1156k | +501k | 10 / 10 | 84% | 134.4 |
+| NPA04b1k_G75_50 | d_x20_T20 + key G75_50 | +4634k | 33.3k | -23.8k | 139.0 | +1146k | +502k | 10 / 10 | 78% | 131.8 |
+| NPA04b1k_G75_30 | d_x20_T20 + key G75_30 | +4591k | 34.0k | -24.1k | 135.1 | +1139k | +500k | 10 / 6 | 69% | 128.1 |
+| NPA04b1k_G67_50 | d_x20_T20 + key G67_50 | +4639k | 33.5k | -24.0k | 138.6 | +1148k | +503k | 10 / 10 | 76% | 131.4 |
+| NPA04b1k_TR50_1 | d_x20_T20 + key TR50_1 | +4640k | 32.9k | -23.6k | 141.0 | +1144k | +499k | 10 / 10 | 75% | 133.8 |
+| NPA04b1k_G75_30_TR50 | d_x20_T20 + key G75_30_TR50 | +4591k | 34.0k | -24.1k | 135.1 | +1139k | +500k | 10 / 6 | 69% | 128.1 |
+| NPA04b1k_CUT15_50 | d_x20_T20 + key CUT15_50 | +4660k | 32.9k | -22.9k | 141.6 | +1157k | +503k | 10 / 10 | 76% | 134.3 |
+| NPA04b1k_CUT30_50 | d_x20_T20 + key CUT30_50 | +4657k | 32.9k | -23.3k | 141.5 | +1156k | +502k | 10 / 10 | 75% | 134.2 |
+| nested pick inside the training periods among the 12 forms of this cell | | | | | | | | 10 / 10 | | |
+| NPC02x3 | gate e_t40_s60_T60 | +4678k | 31.7k | -21.9k | 147.4 | +1165k | +505k | 8 / 8 | 64% | 140.3 |
+| NPC02e1 | e_t20_s60_T0 | running | | | | | | | | |
+| NPC02e2 | e_t40_s120_T0 | running | | | | | | | | |
+| NPC02k_G75_50 | gate bracket + key G75_50 | +4672k | 31.8k | -22.5k | 146.8 | +1161k | +506k | 8 / 4 | 66% | 139.4 |
+| NPC02k_G75_30 | gate bracket + key G75_30 | +4634k | 33.0k | -22.0k | 140.5 | +1144k | +507k | 5 / 4 | 63% | 133.4 |
+| NPC02k_G67_50 | gate bracket + key G67_50 | +4670k | 32.0k | -22.7k | 146.1 | +1159k | +505k | 8 / 4 | 64% | 138.8 |
+| NPC02k_TR50_1 | gate bracket + key TR50_1 | +4682k | 31.7k | -21.9k | 147.6 | +1163k | +507k | 8 / 8 | 64% | 140.3 |
+| NPC02k_G75_30_TR50 | gate bracket + key G75_30_TR50 | +4634k | 33.0k | -22.0k | 140.5 | +1144k | +507k | 5 / 4 | 63% | 133.4 |
+| NPC02k_CUT15_50 | gate bracket + key CUT15_50 | +4676k | 31.7k | -21.9k | 147.4 | +1165k | +504k | 8 / 7 | 60% | 140.2 |
+| NPC02k_CUT30_50 | gate bracket + key CUT30_50 | +4663k | 31.7k | -21.9k | 147.0 | +1157k | +501k | 8 / 8 | 66% | 139.9 |
+| nested pick inside the training periods among the 8 forms of this cell | | | | | | | | 8 / 5 | | |
+
