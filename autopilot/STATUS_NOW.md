@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-03 20:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-03 20:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-03 20:00Z | AUTO-FILL step run: dispatcher alive pid 568435/568436
+LATEST CORES.md LINE: 2026-12-03 20:15Z | AUTO-FILL step run: dispatcher alive pid 568435/568436
 
 ## UTC TIME WRITTEN
-2026-12-03 20:00Z
+2026-12-03 20:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-03 20:00Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 175.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.09, 4.27, 5.00
+Server 1 (this box): MemAvail 174.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.63, 6.18, 6.19
   by tag: 
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_B649a387a_ALNCT28p (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 42.91, 50.54, 56.26|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
+  top running jobs: 
+Server 2 (rs4 metal): load / disk / tp_launch procs: 84.50, 61.47, 56.37|/dev/md2         28T  2.9T   26T  11% /mnt/l2|85|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 42.91, 50.54, 56.26|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261203_1405Z_Josh-v88-reweighted-plus-ny-am-trio.md 20261203_1448Z_Josh-v90-is-the-base-drawdown-only.md 20261203_1705Z_Josh-nmd03-brake-and-v91-fact.md 20261203_1730Z_Josh-ny-fib-by-period.md 20261203_1940Z_Josh-nyc27-off-and-new-books.md
+20261203_1448Z_Josh-v90-is-the-base-drawdown-only.md 20261203_1705Z_Josh-nmd03-brake-and-v91-fact.md 20261203_1730Z_Josh-ny-fib-by-period.md 20261203_1940Z_Josh-nyc27-off-and-new-books.md 20261203_2015Z_Josh-fade-stack-packs.md
