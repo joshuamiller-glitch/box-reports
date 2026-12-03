@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-03 11:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-03 11:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-03 11:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-03 11:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 4 s; ql_drivers alive before=30 restarted=[]; workers 1
 
 ## UTC TIME WRITTEN
-2026-12-03 11:30Z
+2026-12-03 11:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-03 11:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 174.6 GB; live reservations 80 (80 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.69, 4.37, 5.17
-  by tag: 
+Server 1 (this box): MemAvail 173.2 GB; live reservations 64 (64 GB); workers 1, of which TP-adopted 1 (RSS 2.1 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.07, 5.23, 5.53
+  by tag: NYE quota 16 running 1 hungry False RSS 2.1 GB PSS 2.0 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NYE_B5b8bd4db_ALN (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 94.85, 94.79, 95.65|/dev/md2         28T  2.9T   26T  11% /mnt/l2|84|
+  top running jobs: 
+Server 2 (rs4 metal): load / disk / tp_launch procs: 92.60, 93.75, 95.16|/dev/md2         28T  2.9T   26T  11% /mnt/l2|84|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
