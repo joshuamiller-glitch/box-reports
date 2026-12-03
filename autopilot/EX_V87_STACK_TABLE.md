@@ -28,3 +28,14 @@ READ: the best stack by score, held-out and equal-DD walk-forward is R37 a + RDO
 | R37 a + NPA04 x4 | +4,829k / 33.0k / ww -23.8k / 146.2 | +9,257k / 68.9k / -45.8k / 134.3 (DD ratio 2.09) | +13,894k / 101.9k / -67.1k / 136.3 (3.09) | +22,727k / 170.8k / -113.6k / 133.0 (5.17) |
 | R37 a + RDO2 x2 + NPA04 x4 | +4,941k / 30.3k / -22.7k / 162.9 | +9,480k / 65.1k / -44.7k / 145.7 (2.15) | +14,229k / 93.8k / -65.4k / 151.6 (3.09) | +23,284k / 157.4k / -110.1k / 148.0 (5.19) |
 DD is proportional to lots (3.09x at x3, 5.17-5.19x at x5); score holds within 7-12% of x1 at x5 (146.2 -> 133.0; 162.9 -> 148.0), above v87's own x5 ladder (123.6). Recent windows at x5: L13 DD 110.4k / 106.5k.
+
+## R37 a perturbation and lot-pick nested held-out (11:20Z; exact, size-neutral, on v87; London swapped, caps by builder = 847 per lot)
+| London variant (LNA10 / LNC10 lots) | income | DD | ww | L26 DD | L13 DD | score |
+|---|---|---|---|---|---|---|
+| a = 2 / 1 | +4,733k | 33.0k | -26.4k | 29.9k | 21.1k | 143.4 |
+| A1 = 1 / 1 | +4,724k | 34.5k | -26.4k | 29.9k | 22.5k | 136.9 |
+| A3 = 3 / 1 | +4,810k | 32.5k | -28.9k | 28.5k | 23.7k | 147.9 |
+| C0 = 2 / 0 | +4,669k | 35.1k | -26.8k | 30.2k | 24.0k | 133.2 |
+| C2 = 2 / 2 | +4,724k | 37.0k | -25.8k | 29.9k | 21.0k | 127.8 |
+| v87 (no add) | +4,587k | 33.9k | -24.3k | 31.6k | 29.1k | 135.5 |
+Perturbation: LNA10 lots +/-1 holds (136.9 and 147.9 vs a 143.4; both above v87), but LNC10 +/-1 does NOT: LNC10 0 scores 133.2 (below v87) and LNC10 2 scores 127.8: the 143.4 depends on LNC10 being exactly 1 lot. NESTED with the lots chosen inside the training blocks (candidates: the five lot variants plus v87): score>v87 9/10, DD<=v87 8/10; picks A3 (3 / 1) in 7 splits and a (2 / 1) in 3. So the LNA10 weight is not pinned (2 or 3 lots), the LNC10 weight is (1 lot).
