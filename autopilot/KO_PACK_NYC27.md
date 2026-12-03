@@ -524,3 +524,165 @@ trading date | signal bar close ET | side | entry fill ET | entry px | exit fill
 20261110 | 2026-11-10 10:27:36 | +1 | 2026-11-10 10:27:37.660 | 27924.75 | 2026-11-10 10:45:02.230 | 27804.75 | -120.29 | 526698
 20261110 | 2026-11-10 11:06:35 | -1 | 2026-11-10 11:06:36.169 | 27801.00 | 2026-11-10 11:26:54.206 | 27740.00 | +60.00 | 526760
 ```
+
+<!-- RENKO_BUILDER -->
+## MEDIAN-RENKO BAR BUILDER for row mrenko_20 (EX-NYPM 2026-12-03, answers order 0325Z item 1; code verbatim from code/th_bars/, bars read from the research-box bar store)
+
+**Plain description.** Row `mrenko_20` = median Renko with brick parameter p = 20. Prices are integer ticks (0.25 pt). Brick size B = max(2, round(20 x s_rng(td))) ticks, s_rng(td) = a day-scale factor (rule below), one value per trading date, the same for every session of that date. Median renko: a trend brick is one B-tick continuation of the last brick close (open = last close, close = last close +/- B); a reversal needs the print to move R = B + max(1, B//2) ticks AGAINST the last close (1.5 B) and then the new brick opens at last close -/+ O (O = max(1, B//2), half a brick back) and closes at last close -/+ R, so every brick has body exactly B ticks. wick = 0: high / low of a brick are its own open / close (no print extremes). A brick closes ON the breaching print: t_close = known_ts = that print timestamp (ns); if one print gaps several bricks the loop emits one brick per step, all with the SAME t_close, the first brick takes the volume / print count / delta accumulated since the previous brick and the later bricks get vol 0 / n 0. The first brick of a session starts at the first print of the session (bo = bc = first price, direction 0: first brick forms on a +/-B move from that price). The builder resets at every change of session key (key = trading date x 10 + session code, so NY AM 09:30-12:00 ET = code 3 starts a fresh renko chain with bidx 0 at 09:30; the chain does NOT carry over from London / pre-market) and at a change of contract id (iid). At the end of a session nothing is flushed: no partial bar is emitted (part is always 0 for renko rows; the unfinished brick is simply dropped). Session codes: 0 Asia 18:00-02:00, 1 London 02:00-08:30, 2 pre 08:30-09:30, 3 NY AM 09:30-12:00, 4 NY PM 12:00-16:00, 5 16:00-18:00; trading date = ET + 6 h.
+
+### Brick size B on the dates asked (computed with the builder code below from the bar-store stats table; checked against the stored bricks: every brick of the date has |close - open| = B ticks)
+
+| trading date | abs_rng (points) | s_rng = abs_rng / R0 | B = max(2, round(20 x s_rng)) ticks | brick in points | R (reversal) ticks | O (reversal open offset) ticks | bricks all sessions | bricks NY AM |
+|---|---|---|---|---|---|---|---|---|
+| 20261106 | 529.75 | 2.7663 | 55 | 13.75 | 82 | 27 | 1768 | 483 |
+| 20261109 | 561.00 | 2.9295 | 59 | 14.75 | 88 | 29 | 930 | 186 |
+| 20261110 | 583.75 | 3.0483 | 61 | 15.25 | 91 | 30 | 733 | 279 |
+
+Rule for s_rng (th_bars/build_month.py scales(), verbatim below): R0 = median of the first 60 rows of stats_day `rng`; s_rng(row i) = median of the previous up-to-20 rows (rows > 0, at least 5; else R0) / R0. Note: the stats table is the one in the bar store; the corrected table used in KO_PACK_76 (EX_SCALEFIX_stats_day_fixed.csv) gives for 20261110 s_rng 3.2657 (which equals the next row; the store gives 3.0483 for 20261110 and 2.9295 for 20261109) so the brick of a date is one stats row earlier in the store than in the corrected table: the port must be told which table is live.
+
+### Source, verbatim
+
+```
+# th_bars/kernels.py k_renko
+@njit(cache=True)
+def k_renko(ts,px,sz,side,iid,key,B,R,O,wick,cap):
+    """generalised Renko from prints. Trend brick: p>=bc+B -> [bc,bc+B]. Reversal: p<=bc-R -> new brick opens at bc-O, closes at bc-R (mirror for down).
+    classic O=B,R=2B; median O=B/2,R=1.5B; UniRenko O=0,R=B; flex O=0,R=B/2. wick=1: high/low include raw print extremes since previous brick (BetterRenko style).
+    A brick closes ON the breaching print (that print's volume belongs to the first brick it completes)."""
+    nn=len(ts); out=np.zeros((cap,NC),np.int64); nb=0; bidx=0
+    started=False; bo=0; bc=0; d=0; vol=0;n=0;dlt=0;t0=0; rh=0; rl=0
+    for i in range(nn):
+        if i>0 and (key[i]!=key[i-1] or iid[i]!=iid[i-1]):
+            started=False; bidx=0; vol=0;n=0;dlt=0
+        p=px[i]
+        if not started:
+            started=True; bo=p; bc=p; d=0; vol=0;n=0;dlt=0;t0=ts[i]; rh=p; rl=p
+        if n==0: t0=ts[i]; rh=p; rl=p
+        if p>rh: rh=p
+        if p<rl: rl=p
+        vol+=sz[i]; n+=1; dlt+=side[i]*sz[i]
+        while True:
+            em=False; no=0; nc=0
+            if d==0:
+                if p>=bo+B[i]: no=bo; nc=bo+B[i]; d=1; em=True
+                elif p<=bo-B[i]: no=bo; nc=bo-B[i]; d=-1; em=True
+            elif d==1:
+                if p>=bc+B[i]: no=bc; nc=bc+B[i]; em=True
+                elif p<=bc-R[i]: no=bc-O[i]; nc=bc-R[i]; d=-1; em=True
+            else:
+                if p<=bc-B[i]: no=bc; nc=bc-B[i]; em=True
+                elif p>=bc+R[i]: no=bc+O[i]; nc=bc+R[i]; d=1; em=True
+            if not em: break
+            hh=no if no>nc else nc; ll=no if no<nc else nc
+            if wick==1:
+                if rh>hh: hh=rh
+                if rl<ll: ll=rl
+            _emit(out,nb,key[i],bidx,no,hh,ll,nc,vol,n,dlt,t0,ts[i],ts[i],iid[i],0); nb+=1; bidx+=1
+            bo=no; bc=nc; vol=0;n=0;dlt=0;t0=ts[i]; rh=p; rl=p
+            if nb>=cap-2: return out[:nb]
+    return out[:nb]
+
+
+# th_bars/kernels.py _emit (NC = 14 columns)
+NC=14
+@njit(cache=True)
+def _emit(out,nb,key,bidx,o,h,l,c,vol,n,dlt,t0,t1,kn,iid,part):
+    out[nb,0]=key;out[nb,1]=bidx;out[nb,2]=o;out[nb,3]=h;out[nb,4]=l;out[nb,5]=c;out[nb,6]=vol;out[nb,7]=n;out[nb,8]=dlt
+    out[nb,9]=t0;out[nb,10]=t1;out[nb,11]=kn;out[nb,12]=iid;out[nb,13]=part
+
+@njit(cache=True)
+
+# th_bars/build_month.py scales() (day scale factors)
+def scales():
+    d=pd.read_parquet(BARS+'stats_day.parquet').sort_values('td').reset_index(drop=True)
+    s=pd.read_parquet(BARS+'stats_sess.parquet')
+    out={'td':d.td.values}
+    for c in ('vol','n','dol','rng','rv'):
+        x=d[c].values.astype(float); r0=np.median(x[:60]); tr=np.full(len(x),r0)
+        for i in range(len(x)):
+            w=x[max(0,i-20):i]; w=w[w>0]
+            if len(w)>=5: tr[i]=np.median(w)
+        out['abs_'+c]=tr; out['s_'+c]=tr/r0
+    sv={}
+    for code in range(6):
+        q=s[s.code==code].set_index('td').vol.reindex(d.td.values)
+        x=q.values.astype(float); tr=np.full(len(x),np.nan)
+        for i in range(len(x)):
+            w=x[max(0,i-20):i]; w=w[w>0]
+            if len(w)>=5: tr[i]=np.median(w)
+        f=pd.Series(tr).bfill().ffill().values; sv[code]=f
+    out['sess_vol']=sv
+    return out
+
+# th_bars/common.py sessionize (session code and trading date)
+def sessionize(ts):
+    """ET session clock: returns tdate (int yyyymmdd, trading date = ET+6h), code 0 Asia 18-02, 1 London 02-08:30, 2 pre 08:30-09:30, 3 NYAM 09:30-12, 4 NYPM 12-16, 5 close 16-17 (17-18 = halt: code 5)"""
+    idx=pd.DatetimeIndex(ts.astype('datetime64[ns]')).tz_localize('UTC').tz_convert('America/New_York')
+    m=(idx.hour*60+idx.minute).values.astype(np.int32)
+    code=np.full(len(ts),0,np.int8)
+    code[(m>=120)]=1; code[m>=510]=2; code[m>=570]=3; code[m>=720]=4; code[m>=960]=5; code[m>=1080]=0
+    sh=(idx+pd.Timedelta(hours=6))
+    td=(sh.year*10000+sh.month*100+sh.day).values.astype(np.int64)
+    return td,code
+
+# th_bars/build_month.py: how the row is built (rs / B for the mrenko family, p = 20 for mrenko_20)
+    for nm,fn in (('renko',lambda B:(B+0,2*B,B,0)),('mrenko',lambda B:(B,B+np.maximum(1,B//2),np.maximum(1,B//2),0)),('urenko',lambda B:(B,B,0*B,0)),
+                  ('frenko',lambda B:(B,np.maximum(1,B//2),0*B,0)),('wrenko',lambda B:(B,2*B,B,1))):
+        if want(nm):
+            for p in GRID[nm]:
+                B=np.maximum(2,np.round(p*S['rng'])).astype(np.int64); b,R,O,w=fn(B)
+                save(f'{nm}_{p}',k_renko(ts,px,sz,side,iid,key,b,R,O,w,cap*2))
+    for nm,wm,run in (('tib',0,0),('vib',1,0),('dib',2,0),('trb',0,1),('vrb',1,1),('drb',2,1)):
+
+# th_bars/build_month.py finish() (columns of the stored bar)
+def finish(out,sym,ts=None,px=None,key=None,iid=None):
+    if len(out)==0: return None
+    df=pd.DataFrame({'sess_id':out[:,0],'bidx':out[:,1].astype(np.int32),'o':out[:,2].astype(np.int32),'h':out[:,3].astype(np.int32),'l':out[:,4].astype(np.int32),'c':out[:,5].astype(np.int32),
+      'vol':out[:,6].astype(np.int32),'n':out[:,7].astype(np.int32),'dlt':out[:,8].astype(np.int32),'t0':out[:,9],'t1':out[:,10],'known_ts':out[:,11],'iid':out[:,12].astype(np.int32),'part':out[:,13].astype(np.int8)})
+    if ts is not None:
+        ix=np.searchsorted(ts,out[:,11],side='right'); ixc=np.minimum(ix,len(ts)-1)
+        ok=(ix<len(ts))&(key[ixc]==out[:,0])&(iid[ixc]==out[:,12])
+        df['fpx']=np.where(ok,px[ixc],0).astype(np.int32); df['fts']=np.where(ok,ts[ixc],0).astype(np.int64)
+    prev=df.t1.shift(1).values; same=(df.sess_id.shift(1)==df.sess_id).values
+    df['spb']=np.where(same,df.t1.values-prev,df.t1.values-df.t0.values)/1e9; df['spb']=df.spb.astype(np.float32)
+    return df
+
+```
+
+### First 30 NY AM bricks (session 09:30-12:00 ET) on 20261110 from the store (B = 61 ticks = 15.25 pt; prices in points, ticks = x4; t_close = ET of the breaching print, known_ts)
+
+```
+idx | bidx | open | high | low | close | o ticks | c ticks | dir | prints in brick | t_close ET
+526533 | 0 | 27743.00 | 27758.25 | 27743.00 | 27758.25 | 110972 | 111033 | up | 121 | 2026-11-10 09:30:00.206
+526534 | 1 | 27758.25 | 27773.50 | 27758.25 | 27773.50 | 111033 | 111094 | up | 304 | 2026-11-10 09:30:01.078
+526535 | 2 | 27766.00 | 27766.00 | 27750.75 | 27750.75 | 111064 | 111003 | down | 778 | 2026-11-10 09:30:06.397
+526536 | 3 | 27750.75 | 27750.75 | 27735.50 | 27735.50 | 111003 | 110942 | down | 695 | 2026-11-10 09:30:16.057
+526537 | 4 | 27735.50 | 27735.50 | 27720.25 | 27720.25 | 110942 | 110881 | down | 924 | 2026-11-10 09:30:31.317
+526538 | 5 | 27720.25 | 27720.25 | 27705.00 | 27705.00 | 110881 | 110820 | down | 779 | 2026-11-10 09:30:42.178
+526539 | 6 | 27705.00 | 27705.00 | 27689.75 | 27689.75 | 110820 | 110759 | down | 205 | 2026-11-10 09:30:43.233
+526540 | 7 | 27689.75 | 27689.75 | 27674.50 | 27674.50 | 110759 | 110698 | down | 282 | 2026-11-10 09:30:44.609
+526541 | 8 | 27682.00 | 27697.25 | 27682.00 | 27697.25 | 110728 | 110789 | up | 1652 | 2026-11-10 09:31:10.422
+526542 | 9 | 27689.75 | 27689.75 | 27674.50 | 27674.50 | 110759 | 110698 | down | 547 | 2026-11-10 09:31:23.402
+526543 | 10 | 27682.00 | 27697.25 | 27682.00 | 27697.25 | 110728 | 110789 | up | 1137 | 2026-11-10 09:31:48.492
+526544 | 11 | 27689.75 | 27689.75 | 27674.50 | 27674.50 | 110759 | 110698 | down | 754 | 2026-11-10 09:32:02.187
+526545 | 12 | 27674.50 | 27674.50 | 27659.25 | 27659.25 | 110698 | 110637 | down | 434 | 2026-11-10 09:32:07.489
+526546 | 13 | 27659.25 | 27659.25 | 27644.00 | 27644.00 | 110637 | 110576 | down | 866 | 2026-11-10 09:32:23.383
+526547 | 14 | 27651.50 | 27666.75 | 27651.50 | 27666.75 | 110606 | 110667 | up | 792 | 2026-11-10 09:32:36.069
+526548 | 15 | 27666.75 | 27682.00 | 27666.75 | 27682.00 | 110667 | 110728 | up | 265 | 2026-11-10 09:32:39.023
+526549 | 16 | 27682.00 | 27697.25 | 27682.00 | 27697.25 | 110728 | 110789 | up | 263 | 2026-11-10 09:32:43.594
+526550 | 17 | 27689.75 | 27689.75 | 27674.50 | 27674.50 | 110759 | 110698 | down | 599 | 2026-11-10 09:32:54.846
+526551 | 18 | 27674.50 | 27674.50 | 27659.25 | 27659.25 | 110698 | 110637 | down | 308 | 2026-11-10 09:33:01.668
+526552 | 19 | 27666.75 | 27682.00 | 27666.75 | 27682.00 | 110667 | 110728 | up | 416 | 2026-11-10 09:33:10.782
+526553 | 20 | 27682.00 | 27697.25 | 27682.00 | 27697.25 | 110728 | 110789 | up | 1165 | 2026-11-10 09:33:38.125
+526554 | 21 | 27689.75 | 27689.75 | 27674.50 | 27674.50 | 110759 | 110698 | down | 289 | 2026-11-10 09:33:46.228
+526555 | 22 | 27682.00 | 27697.25 | 27682.00 | 27697.25 | 110728 | 110789 | up | 259 | 2026-11-10 09:33:53.383
+526556 | 23 | 27697.25 | 27712.50 | 27697.25 | 27712.50 | 110789 | 110850 | up | 103 | 2026-11-10 09:33:54.938
+526557 | 24 | 27712.50 | 27727.75 | 27712.50 | 27727.75 | 110850 | 110911 | up | 353 | 2026-11-10 09:34:02.222
+526558 | 25 | 27727.75 | 27743.00 | 27727.75 | 27743.00 | 110911 | 110972 | up | 791 | 2026-11-10 09:34:19.446
+526559 | 26 | 27743.00 | 27758.25 | 27743.00 | 27758.25 | 110972 | 111033 | up | 160 | 2026-11-10 09:34:21.167
+526560 | 27 | 27750.75 | 27750.75 | 27735.50 | 27735.50 | 111003 | 110942 | down | 671 | 2026-11-10 09:34:32.885
+526561 | 28 | 27743.00 | 27758.25 | 27743.00 | 27758.25 | 110972 | 111033 | up | 323 | 2026-11-10 09:34:40.316
+526562 | 29 | 27758.25 | 27773.50 | 27758.25 | 27773.50 | 111033 | 111094 | up | 169 | 2026-11-10 09:34:44.129
+```
+
+Part bars: part == 0 for all 279 bricks of the date (renko rows never emit a partial last bar).

@@ -1,0 +1,39 @@
+# EX_FINAL_ROW: the two final rows (EX-FIT, 2026-12-03; research only)
+
+Exact engine, SIZE-NEUTRAL fills (EX-STOP sn.add), v84, 37 months 2023-09..2026-10 minus 2025-11, IN-SAMPLE row definitions; corrected NY stack caps (28,800 x lots / 22). Sessions are independent exact sets; the whole book is their daily sum. Score = income per unit of whole-book max DD. v84 base (TL3_EXS_SN1_AS84 + _LO + _NY + _NP): +3,925k / DD 38.2k / worst week -24.1k / worst day -29.2k / L26 +860k (DD 29.7k) / L13 +391k (DD 29.7k) / score 102.8. No month is negative in any row (worst month 0).
+
+## Rows (set names)
+- SCORE-FIRST: Asia TL3_EXF_V84_BOTH14_15_SN (v84 Asia + BOTH14_cusum_28, 15 min) + London d1 TL3_EXS_SN1_LO + NY AM TL3_EXF_R22_NY_joint_cap_SN + NY PM TL3_EXS_SN1_NP. NY AM = d1 NY lots (NY-FIB 4 / NMC01 4 / NMA04 1 / NMA06 5 / NMD03 8) + NME03 x2 (e_t120_s120_T60_cd5) + NMC10 x2 + NYC27 x3; stack cap 37,964; day caps NY-FIB + NMC01; stream caps [72,000, 21,600] as built.
+- INCOME-AND-RECENT-DD-FIRST: same, but London = TL3_EXF_R28_LO_noG_SN (d1 London LNC08 2 / LNB09 2 / LNB07 3 / LNA03 4 / LNB04 2 / LNH07 1 + LNC10 1 + LNF09 3 + LND07 1, no LNG01; keys as v4-F1; layers SZW3 / DLC N=3 / builder stack cap; day caps LNC08 / LNA03 / LNB04).
+
+## Table
+| | v84 base | SCORE-FIRST | INCOME-FIRST |
+|---|---|---|---|
+| income | +3,925k | +4,635k | +4,872k |
+| max DD | 38.2k | 33.6k | 36.5k |
+| worst week / day | -24.1k / -29.2k | -24.0k / -28.4k | -21.6k / -27.5k |
+| worst month | 0 | 0 | 0 |
+| score | 102.8 | 138.1 | 133.4 |
+| last 26 weeks | +860k (DD 29.7k) | +1,161k (DD 33.6k) | +1,246k (DD 36.5k) |
+| last 13 weeks | +391k (DD 29.7k) | +507k (DD 30.5k) | +553k (DD 22.4k) |
+| score with Mar 2025 + Apr 2024 episodes removed | 104.3 | 131.3 | about 126 (not recomputed on this exact pair) |
+| held-out PLAIN (3 of 5 blocks picked, read on 2; fixed rows), score>base / DD<=base | | 10/10 / 8/10 | 10/10 / 6/10 |
+| held-out NESTED (pick by score on 3 blocks between the row and base, read on 2), score>base / DD<=base | | 10/10 / 9/10 | 9/10 / 7/10 |
+| NESTED over a 14-row candidate family (final rows, R22, R21, R26 a/b/c with and without BOTH14, BOTH14 alone), picked row read on test blocks | | 9/10 score>base, 7/10 DD<=base (family-level, picks vary: R26b x3, noG+R22 x2, R26b+B14 x2, NY R22+B14 x1, R26c x1, R26c+B14 x1) | |
+| equal-DD walk-forward (a) L13 / L26 / all | | 100% / 88% / 76% | 92% / 85% / 72% |
+| plain next-period (b) L13 / L26 / all | | 69% / 58% / 54% | 69% / 65% / 55% |
+| old strict (period DD <= base and income) as label | | 25% | 33% |
+
+Walk-forward = 67 fourteen-day periods 2024-04..2026-10 (EX-NYPM method code/nypm/adds_score_wf.py, table autopilot/ex_fit_work/r29_wf.md); (a) = row scaled so its trailing-183-day max DD equals the base's, win if it earns more next period; bar 58%.
+
+## Gates and variants (all exact, size-neutral)
+- Without LNG01 (fails the 27-of-30 date-shift test): improves the row (London R21 + R22 NY 127.1 -> 129.9; ww -24.6k -> -21.9k). Without NYC27: DD 33.9k -> 45.2k, score 102.9: keep it. NME03 at T0 bracket: income +54k but DD +1.5k, score 123.4 vs 127.1: keep T60. Corrected stack cap: R22 unchanged.
+- Asia exit key (EX-GATE TL3_EXG_AS_MF3_STK30_25 swapped for the v84 Asia part with the BOTH14 delta added back): score-first +4,614k / DD 33.6k / score 137.4 (key lowers income 21k, DD unchanged); income-first +4,850k / 36.5k / 132.8; STK60_25 worse (126.3 on score-first): NO key on this row. (Approximation: BOTH14 delta added linearly to the keyed Asia set.)
+- R26 lighter weights (NME03 1 / NMC10 2 / NYC27 3 or 1 / 1 / 2 with London LNC10 1 / LNG01 1 / LNF09 1 / LND07 1 or LNG01 1 + LND07 1) score 134.5 to 138.9 but carry LNG01; the forms without LNG01 (R31 d = LNC10 1 + LNF09 1 + LND07 1, e = LNF09 1 + LND07 1) are queued, not read.
+
+## Ladder
+- EARLIER (R21 + R22 NY, with LNG01, no BOTH14, Asia and NY PM SN k, caps 28,800 x k): x1 score 127.1 / DD 38.2k; x2 113.4 / 81.6k; x3 101.3 / 137.7k; x5 96.2 / 237.8k: DD super-linear (+7% / +20% / +25% above linear).
+- SCORE-FIRST ladder with corrected caps: NY AM sets TL3_EXF_R30_NY2_SN / NY3_SN / NY5_SN (caps 28,800 x 29 x k / 22) queued (111 rows); London d1 at x k = R5_LO20_SN / R11_LO3_SN / R11_LO5_SN; Asia = SN k Asia + the BOTH14 delta scaled linearly (label), NY PM SN k. NOT READ YET: pending rows.
+
+## Not done
+Perturbation gate (handed to EX-NYPM), BOTH14 at the better-net bracket (needs the grid's event generator), nested held-out over the weight grid itself (only over the listed candidate rows), ladder read.

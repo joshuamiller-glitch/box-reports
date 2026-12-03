@@ -386,3 +386,6 @@ bar | close ts ET | o | h | l | c | v | dlt | part | vw | atr14 | atr100 | atr80
 638746 | 2026-11-13 07:54:00 | 28369.75 | 28372.00 | 28358.50 | 28363.00 | 244 | -50 | 0 | 28409.31 | 15.756 | 16.478 | 22.173 | 0.956 | 0.711 | -1 | -1 | 0 | 0 | L0S1
 638747 | 2026-11-13 07:56:00 | 28364.50 | 28370.75 | 28363.00 | 28366.00 | 231 | 69 | 0 | 28409.23 | 15.184 | 16.390 | 22.155 | 0.926 | 0.685 | -1 | -1 | -1 | -1 | L0S1
 ```
+
+## BAR SIZE IN TICKS (order 0325Z item 2; EX-LON, 2026-12-03)
+LNF09: `time_m_2` is a TIME row, so the bar size is 120 seconds on every date (not a tick or scale-dependent size: it does not change on 20261106, 20261109, 20261110). For orientation, the realised London bar range in ticks (0.25 pt) on the first-record bars: 20261106 median 111 / mean 121 (194 bars); 20261109 median 89 / mean 111 (194); 20261110 median 75 / mean 84 (194).

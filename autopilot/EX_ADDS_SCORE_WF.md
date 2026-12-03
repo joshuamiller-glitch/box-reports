@@ -246,8 +246,8 @@ F: income +4899k / max DD 37.6k / worst week -24.2k / score 130.4 vs v84 base +3
 |---|---|---|---|---|---|---|
 | Asia BOTH14 delay 10 min | +4906k | 37.6k | -24.2k | 130.6 | +0.2 | YES |
 | Asia BOTH14 delay 20 min | +4896k | 37.6k | -24.2k | 130.3 | -0.1 | YES |
-| Asia BOTH14 target 6 pt (key one step down) | running | | | | | |
-| Asia BOTH14 target 10 pt (one step up) | running | | | | | |
+| Asia BOTH14 target 6 pt (key one step down) | +4882k | 38.1k | -24.4k | 128.2 | -2.2 | YES |
+| Asia BOTH14 target 10 pt (one step up) | +4890k | 38.8k | -24.1k | 126.1 | -4.3 | no |
 | Asia BOTH14 lots 2 | +4883k | 37.4k | -24.4k | 130.6 | +0.2 | YES |
 | Asia BOTH14 lots 4 | +4909k | 37.4k | -24.2k | 131.2 | +0.8 | YES |
 | London LNC10 lots 2 | +4897k | 38.1k | -23.6k | 128.6 | -1.8 | YES |
@@ -256,23 +256,23 @@ F: income +4899k / max DD 37.6k / worst week -24.2k / score 130.4 vs v84 base +3
 | London LNF09 lots 2 | +4858k | 37.0k | -24.6k | 131.4 | +1.0 | YES |
 | London LNF09 lots 4 | +4916k | 37.6k | -24.2k | 130.9 | +0.5 | YES |
 | London LND07 lots 2 | +4922k | 36.8k | -23.9k | 133.6 | +3.2 | YES |
-| NY AM NME03 lots 1 | running | | | | | |
-| NY AM NME03 lots 3 | running | | | | | |
-| NY AM NMC10 lots 1 | running | | | | | |
-| NY AM NMC10 lots 3 | running | | | | | |
-| NY AM NYC27 lots 2 | running | | | | | |
-| NY AM NYC27 lots 4 | running | | | | | |
+| NY AM NME03 lots 1 | +4846k | 37.6k | -24.3k | 129.0 | -1.4 | YES |
+| NY AM NME03 lots 3 | +5118k | 46.2k | -29.3k | 110.9 | -19.6 | no |
+| NY AM NMC10 lots 1 | +4868k | 37.6k | -25.1k | 129.6 | -0.8 | YES |
+| NY AM NMC10 lots 3 | +5047k | 38.5k | -27.1k | 131.0 | +0.6 | no |
+| NY AM NYC27 lots 2 | +4804k | 39.8k | -22.5k | 120.6 | -9.8 | no |
+| NY AM NYC27 lots 4 | +4938k | 40.8k | -26.7k | 120.9 | -9.5 | no |
 
-Perturbation: 10 of 10 completed rows pass.
+Perturbation: 13 of 18 completed rows pass.
 
 ### Ladder of F (sessions rebuilt at lots x k, caps x k; NY PM EX-STOP TL3_EXS_SN{k}_NP)
 
 | k | income | max DD | worst week | score | income at DD 38.2k | v84 base ladder income at DD 38.2k |
 |---|---|---|---|---|---|---|
 | 1 | +4899k | 37.6k | -24.2k | 130.4 | +4982k | +3925k |
-| 2 | running | | | | | |
-| 3 | running | | | | | |
-| 5 | running | | | | | |
+| 2 | +9300k | 79.3k | -46.4k | 117.3 | +4483k | +3752k |
+| 3 | +14003k | 110.2k | -69.6k | 127.1 | +4855k | +3750k |
+| 5 | +22720k | 183.9k | -116.0k | 123.6 | +4721k | +3692k |
 
 ### Episode check: the gain is not only the Mar 2025 / Apr 2024 episodes
 
@@ -284,3 +284,47 @@ Largest drawdown episodes of the v84 base (peak day -> trough day, depth): 2025-
 | Mar 2025 (2025-03-10..2025-03-31) | 104.0 | 126.6 | +21.8% | 36.6k | 37.6k |
 | Apr 2024 (2024-04-01..2024-04-30) | 100.4 | 128.4 | +27.9% | 38.2k | 37.6k |
 | both Mar 2025 and Apr 2024 | 104.3 | 124.5 | +19.4% | 35.6k | 37.6k |
+## FOLLOW-UP 3: perturbation gate on EX-FIT final rows (size-neutral exact; one change at a time; pass = score above base 102.8, DD <= base 38.2k, and score within 10% of the row; London adds carry no G keys on the INCOME-FIRST row; keys one step = BOTH14 target 6 / 10 pt, the other new books have no keep / arm key)
+
+### SCORE-FIRST (London d1): income +4635k / DD 33.6k / worst week -24.0k / score 138.1
+
+| change | income | max DD | worst week | score | vs row | passes |
+|---|---|---|---|---|---|---|
+| Asia BOTH14 delay 10 min | +4642k | 33.6k | -24.0k | 138.2 | +0.2 | YES |
+| Asia BOTH14 delay 20 min | +4632k | 33.6k | -24.0k | 138.0 | -0.1 | YES |
+| Asia BOTH14 target 6 pt (key one step down) | +4618k | 34.1k | -24.1k | 135.4 | -2.6 | YES |
+| Asia BOTH14 target 10 pt (one step up) | +4626k | 35.9k | -24.7k | 128.7 | -9.4 | YES |
+| Asia BOTH14 lots 2 | +4619k | 32.5k | -24.1k | 142.0 | +3.9 | YES |
+| Asia BOTH14 lots 4 | +4644k | 33.4k | -24.0k | 139.0 | +0.9 | YES |
+| NY AM NME03 lots 1 | running | | | | | |
+| NY AM NME03 lots 3 | running | | | | | |
+| NY AM NMC10 lots 1 | running | | | | | |
+| NY AM NMC10 lots 3 | running | | | | | |
+| NY AM NYC27 lots 2 | running | | | | | |
+| NY AM NYC27 lots 4 | running | | | | | |
+
+SCORE-FIRST (London d1): 6 of 6 completed perturbations pass.
+
+### INCOME-FIRST (London R28 noG): income +4872k / DD 36.5k / worst week -21.6k / score 133.4
+
+| change | income | max DD | worst week | score | vs row | passes |
+|---|---|---|---|---|---|---|
+| Asia BOTH14 delay 10 min | +4878k | 36.5k | -21.6k | 133.6 | +0.2 | YES |
+| Asia BOTH14 delay 20 min | +4869k | 36.5k | -21.6k | 133.4 | -0.1 | YES |
+| Asia BOTH14 target 6 pt (key one step down) | +4854k | 37.0k | -22.8k | 131.1 | -2.3 | YES |
+| Asia BOTH14 target 10 pt (one step up) | +4862k | 37.7k | -21.4k | 128.9 | -4.6 | YES |
+| Asia BOTH14 lots 2 | +4856k | 36.3k | -21.7k | 133.6 | +0.2 | YES |
+| Asia BOTH14 lots 4 | +4881k | 36.4k | -21.6k | 134.3 | +0.8 | YES |
+| NY AM NME03 lots 1 | running | | | | | |
+| NY AM NME03 lots 3 | running | | | | | |
+| NY AM NMC10 lots 1 | running | | | | | |
+| NY AM NMC10 lots 3 | running | | | | | |
+| NY AM NYC27 lots 2 | running | | | | | |
+| NY AM NYC27 lots 4 | running | | | | | |
+| London LNC10 lots 2 | running | | | | | |
+| London LNF09 lots 2 | running | | | | | |
+| London LNF09 lots 4 | running | | | | | |
+| London LND07 lots 2 | running | | | | | |
+
+INCOME-FIRST (London R28 noG): 6 of 6 completed perturbations pass.
+
