@@ -75,3 +75,58 @@ NOT BUILDABLE until a definition is found: NMU22, NMU08, NFA, OOS8_mrenko_14, NY
 
 ## EX-FIT new-trigger cells (replay series, NOT exact engine; EX_FIT_newfam_replay_daily.csv.gz, entry-day dates)
 225 of the 243 families x brackets have >= 100 trading days; 10 pass the prefilter; best window score +6.3k per lot (NEWFAM_AS_PD_e0_a0.2_r1, net +32.8k), +5.3k, +4.6k, +3.8k; the top-29 exact-add cut-off is +12.0k, so none enters the top 30. The ten TL3_EXF_R367_ADD_NEW* cells exist as exact rows and are read separately.
+
+## Exact add results on v102 (EX-GATE, 06:03 UTC; 46 rows landed, 29 cells; x1 = R396 sets, x2 = R395 sets; plain bracket, own-session stream)
+
+Gate columns: gain = DD or ww better by >= 0.5k at income >= 97%; KO = knock-out (H0 > 0, H1 / H2 > 0 and >= 60% of H0) on own 1-lot series and on the delta (add set minus v102 session set), H0 from 04-30 and from 05-01 (all four must hold); luck on v102 / v96 / v93 of 30 (bar 27); held-out score / DD of 10; WF vs v102 base 155.4.
+
+| cell | sess | lots | buildable | income % | DD k (change) | ww k (change) | gain | KO own/delta 04-30,05-01 | luck v102/v96/v93 | held-out s/d | WF | pass |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| NPA06 | NP | 1 | yes | 101.4 | 25.4 (+0.9) | -14.2 (+1.7) | Y | YYYY | 29/26/6 | 3/3 | 152.8 | no |
+| NPA06 | NP | 2 | yes | 103.5 | 25.6 (+1.1) | -16.1 (-0.2) | n | YYYY | 29/28/22 | 6/6 | 160.1 | no |
+| NMU22 | NY | 1 | no | 102.9 | 35.7 (+11.3) | -17.8 (-1.9) | n | nnnn | 1/13/11 | 3/2 | 122.9 | no |
+| NMU22 | NY | 2 | no | 103.7 | 38.1 (+13.7) | -20.9 (-5.0) | n | nnnn | 0/7/11 | 1/0 | 117.6 | no |
+| NMU08 | NY | 1 | no | 102.9 | 27.9 (+3.5) | -15.9 (+0.1) | n | YYYY | 9/5/13 | 1/0 | 139.9 | no |
+| NMU08 | NY | 2 | no | 103.5 | 31.0 (+6.6) | -17.1 (-1.2) | n | YYYY | 9/16/13 | 0/0 | 129.6 | no |
+| NFA | NY | 1 | no | 102.5 | 24.6 (+0.2) | -17.2 (-1.3) | n | nnnn | 30/30/19 | 7/6 | 157.0 | no |
+| NFA | NY | 2 | no | 103.2 | 25.7 (+1.3) | -19.4 (-3.5) | n | nnnn | 30/30/24 | 6/4 | 157.9 | no |
+| OOS8_mrenko_14 | AS | 1 | no | 101.4 | 25.9 (+1.5) | -15.8 (+0.1) | n | nnnn | 13/10/9 | 6/5 | 162.3 | no |
+| OOS8_mrenko_14 | AS | 2 | no | 101.7 | 27.1 (+2.6) | -15.8 (+0.1) | n | nYnY | 13/11/8 | 6/5 | 156.1 | no |
+| NPA09 | NP | 1 | yes | 100.7 | 31.0 (+6.6) | -17.6 (-1.7) | n | nnnn | 16/25/29 | 3/3 | 148.1 | no |
+| NPA09 | NP | 2 | yes | 102.5 | 26.8 (+2.4) | -17.6 (-1.7) | n | nnnn | 22/10/20 | 2/2 | 148.8 | no |
+| NME02 | NY | 1 | yes | 100.9 | 25.9 (+1.5) | -16.2 (-0.3) | n | YYYY | 21/0/6 | 3/3 | 155.5 | no |
+| NME02 | NY | 2 | yes | 101.2 | 27.0 (+2.6) | -16.2 (-0.3) | n | nnnn | 15/4/15 | 1/2 | 155.5 | no |
+| NME01 | NY | 1 | yes | 101.2 | 27.7 (+3.2) | -16.9 (-1.0) | n | YYYY | 13/1/9 | 0/0 | 145.7 | no |
+| NME01 | NY | 2 | yes | 101.1 | 27.4 (+3.0) | -16.9 (-1.0) | n | nYnY | 22/5/20 | 0/0 | 149.6 | no |
+| LNH03 | LO | 1 | yes | 100.7 | 25.5 (+1.1) | -15.0 (+0.9) | Y | nYnY | 3/21/9 | 5/2 | 149.3 | no |
+| LNH03 | LO | 2 | yes | 101.1 | 26.7 (+2.3) | -15.1 (+0.8) | Y | YYYY | 0/25/6 | 5/2 | 143.2 | no |
+| NYT6_L4_renko_14 | NY | 1 | no | 104.5 | 34.4 (+10.0) | -24.5 (-8.6) | n | YYYY | 0/21/1 | 3/0 | 132.2 | no |
+| NYT6_L4_renko_14 | NY | 2 | no | 105.8 | 38.8 (+14.3) | -30.5 (-14.6) | n | nnnn | 2/18/1 | 2/0 | 144.1 | no |
+| LNH02 | LO | 1 | yes | 101.6 | 25.3 (+0.9) | -15.1 (+0.8) | Y | YYYY | 12/12/7 | 6/6 | 151.6 | no |
+| LNH02 | LO | 2 | yes | 102.3 | 26.5 (+2.0) | -15.2 (+0.7) | Y | YYYY | 10/16/7 | 6/6 | 161.8 | no |
+| LNE07 | LO | 1 | yes | 102.2 | 27.9 (+3.4) | -18.6 (-2.6) | n | nnnn | 13/26/13 | 6/6 | 138.2 | no |
+| LNE07 | LO | 2 | yes | 102.7 | 30.2 (+5.8) | -17.7 (-1.8) | n | YYYY | 16/23/3 | 6/5 | 151.3 | no |
+| NPD01 | NP | 1 | yes | 99.8 | 30.7 (+6.2) | -16.4 (-0.5) | n | nnnn | 19/23/18 | 1/1 | 130.4 | no |
+| LND10 | LO | 1 | yes | 102.2 | 25.8 (+1.4) | -18.4 (-2.5) | n | YYYY | 14/29/23 | 3/3 | 147.7 | no |
+| LND10 | LO | 2 | yes | 102.5 | 26.1 (+1.7) | -18.4 (-2.5) | n | YYYY | 15/30/13 | 2/2 | 147.0 | no |
+| V3C48 | AS | 1 | yes | 102.7 | 24.9 (+0.5) | -16.4 (-0.5) | n | YYYY | 13/23/1 | 5/3 | 154.3 | no |
+| V3C48 | AS | 2 | yes | 103.1 | 27.4 (+2.9) | -16.4 (-0.5) | n | YYYY | 2/24/2 | 4/2 | 154.3 | no |
+| LNF10 | LO | 1 | yes | 100.6 | 25.3 (+0.9) | -15.9 (+0.0) | n | nYnY | 23/29/16 | 3/2 | 155.1 | no |
+| LNF10 | LO | 2 | yes | 100.7 | 26.7 (+2.3) | -15.9 (+0.0) | n | YYYY | 19/29/19 | 2/1 | 155.1 | no |
+| OOS7_kagi_20 | AS | 1 | no | 100.2 | 25.4 (+1.0) | -16.6 (-0.7) | n | nnnn | 30/30/30 | 3/3 | 149.9 | no |
+| OOS7_kagi_20 | AS | 2 | no | 100.3 | 25.4 (+1.0) | -16.5 (-0.6) | n | nnnn | 30/30/29 | 3/3 | 150.3 | no |
+| LNB02 | LO | 1 | yes | 101.2 | 25.3 (+0.9) | -19.6 (-3.7) | n | nnnn | 12/25/7 | 3/3 | 150.9 | no |
+| LNB02 | LO | 2 | yes | 100.6 | 26.2 (+1.7) | -19.6 (-3.7) | n | nnnn | 10/16/7 | 3/3 | 145.9 | no |
+| LAD3_pnf_14_3 | NY | 1 | no | 102.4 | 24.7 (+0.3) | -15.0 (+0.9) | Y | nnnn | 27/25/13 | 3/1 | 154.4 | no |
+| LNI07 | LO | 1 | yes | 101.4 | 27.3 (+2.9) | -20.2 (-4.3) | n | nYnY | 17/28/1 | 0/0 | 148.7 | no |
+| NK2 | NY | 1 | no | 101.5 | 24.6 (+0.2) | -18.8 (-2.9) | n | YYYY | 23/2/3 | 6/6 | 162.8 | no |
+| LNG04 | LO | 1 | yes | 103.0 | 26.0 (+1.6) | -16.2 (-0.3) | n | nnnn | 30/30/25 | 6/5 | 147.2 | no |
+| NPD12 | NP | 1 | yes | 99.7 | 24.5 (+0.1) | -17.4 (-1.5) | n | nnnn | 30/30/22 | 6/6 | 162.0 | no |
+| LNJ05 | LO | 1 | yes | 101.8 | 24.4 (+0.0) | -18.1 (-2.2) | n | YYYY | 28/29/26 | 8/8 | 157.4 | no |
+| LNC05 | LO | 1 | yes | 102.7 | 29.4 (+5.0) | -18.1 (-2.2) | n | nnnn | 13/21/11 | 5/4 | 155.7 | no |
+| MX48 | AS | 1 | yes | 101.8 | 24.7 (+0.3) | -18.4 (-2.4) | n | YYYY | 23/12/22 | 4/3 | 154.8 | no |
+| LNE02 | LO | 1 | yes | 101.4 | 25.7 (+1.3) | -17.8 (-1.9) | n | YYYY | 16/26/12 | 3/3 | 147.7 | no |
+| NYB17_pnf_10 | NY | 1 | no | 102.8 | 29.1 (+4.6) | -20.2 (-4.3) | n | YnYn | 18/22/7 | 2/1 | 141.4 | no |
+| MX26 | AS | 1 | yes | 101.0 | 26.7 (+2.3) | -14.9 (+1.0) | Y | YYYY | 2/5/3 | 3/3 | 155.7 | no |
+
+Verdict: no cell lowers whole-book DD below v102 (best change +0.0k); 7 rows reach a ww gain >= 0.5k but each fails luck on v102 or held-out. Buildable passes: 0; not-buildable passes: 0.
