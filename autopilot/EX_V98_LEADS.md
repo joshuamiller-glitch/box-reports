@@ -15,7 +15,18 @@ Plain: income 102.0% / DD 25.7k (EX-FIT linear 24.9k) / ww -17.9k (0.3k worse) /
 Nested pick over the 17 forms (inside training): score 9 / DD 9 of 10. Forward test (fit on the older half, judge the newer): picks be50 -> judge-window DD 24.3k vs 25.8k plain, but ww -12.9k vs -10.5k (worse), income 101.0%, score 101.3 vs 94.2; reverse (fit P1+P0, judge P4+P3+P2) picks target x1.5 + trail: judge DD 27.1k vs 26.0k (worse), ww -15.9k vs -17.0k (better).
 VERDICT MX17: a real but small DD lead (-0.3k to -0.8k exact, not the -1.1k of the linear screen), holds out 9 / 9 and luck 29-30, but the knock-out fails on plain because H2 (2025-04..10) earns only 37% of H0 (its recent half-year is the strong one: +22k), and the best profit-side forms flip H0 to zero or negative. Best form that passes the knock-out: give-back arm 90 keep 50 (income 101.7%, DD 25.7k, ww -17.0k +0.6k vs v98, luck 29, held-out 9 / 9). Walk-forward mixed: NOT a pass. Weak lead.
 
-## NT8_PL_BAR_rv_10_7 x2 (7 of 17 forms landed)
-Plain: income 99.8% / DD 25.2k (-0.8k) / ww -18.3k (0.7k worse) / wd -25.2k / luck 30 / held-out 9 / 9; delta H0 / H1 / H2 = -10.0 / -2.5 / +6.4k: knock-out FAIL, and the recent half-years LOSE. The give-back forms landed so far (arm 50 / 70 x keep 50 / 70 / 90) are all worse (DD 25.6-25.8k, income 95.6-99.2%, held-out 3-8 / 9). The linear screen's DD gain (24.9k at 98.9%) is half real (25.2k) but the add loses money in the last two half-years: not a candidate. More forms landing.
+## NT8_PL_BAR_rv_10_7 x2 (all 17 forms landed)
+Plain: income 99.8% / DD 25.2k (-0.8k) / ww -18.3k (0.7k worse) / wd -25.2k / luck 30 / held-out 9 / 9; delta H0 / H1 / H2 = -10.0 / -2.5 / +6.4k: knock-out FAIL, and the add LOSES money in the last two half-years. No form fixes it: best forms by DD all sit at 25.2k with income 99.4-99.7% and negative H0 / H1 deltas (-5.1 to -19.0k / -2.3 to -7.3k). Nested 6 / 6 of 10; forward test: older-half pick (tr50k75) judge DD 25.2k vs 25.8k but ww -11.9k vs -10.5k. VERDICT: not a candidate (the DD gain exists only because the add loses on the recent days that matter least to the whole-book DD windows; the knock-out fails).
+## NT8_PL_SW_L5R10 x2 (all 17 forms landed)
+Plain: income 100.6% / DD 25.4k (-0.6k) / ww -18.2k (0.6k worse) / wd -25.4k / luck 30 / held-out 9 / 9; delta H0 / H1 / H2 = +10.7 / +8.5 / +3.3k: knock-out FAIL (H2 = 31% of H0). Best forms: trail armed 50% trailing 75%: 100.6% / 25.4k / ww -17.9k / luck 29 / held-out 9 / 9 (H2 = 58% of H0: fails by 2 points); cut 15 min R 0.50: 100.4% / 25.4k / -17.9k / luck 30 / held-out 10 / 10 (H2 = 19%: fails). Nested 5 / 4 of 10; forward test: older-half pick (gA90K70) judge DD 25.5k vs 25.8k, ww -10.4k vs -10.5k, income 100.6% (small pass); reverse pick DD 26.8k vs 26.0k (worse). VERDICT: weak lead, DD gain 0.6k, worst week 0.2k to 0.6k worse or flat, knock-out fails.
+## OOS17_tick_300 x2 (Asia rebuild, 16 of 17 forms landed)
+Plain: income 101.2% / DD 26.0k (no DD gain) / ww -17.5k (0.1k better) / wd -25.4k / luck 22 (FAIL, bar 27) / held-out 9 / 9; delta H0 / H1 / H2 = +8.2 / +4.7 / +17.4k: knock-out FAIL (H1 = 57% of H0); gA90K70 and tr50k75 pass the knock-out but luck stays 22-23. VERDICT: no DD gain once built in its own (Asia) session: the earlier NY-set row (R170_NY_OOS17 DD 27.8k, luck 24) was mis-sessioned; as an Asia add it does not lower the DD at all.
 
-## NT8_PL_SW_L5R10 x2 and OOS17 x2 (Asia rebuild): not yet landed.
+## SUMMARY OF THE FOUR LEADS (exact, v98 = v97F base DD 26.0k / ww -17.6k)
+| Lead | Plain income / DD / ww | Luck | Held-out | Knock-out (plain) | Best form | Verdict |
+|---|---|---|---|---|---|---|
+| MX17 x1 | 102.0% / 25.7k / -17.9k | 29 | 9 / 9 | FAIL (H2 37%) | give-back arm 90 keep 50 passes KO: 101.7% / 25.7k / -17.0k | weak lead |
+| NT8_PL_BAR x2 | 99.8% / 25.2k / -18.3k | 30 | 9 / 9 | FAIL (H0 -10.0k) | none helps | not a candidate |
+| NT8_PL_SW x2 | 100.6% / 25.4k / -18.2k | 30 | 9 / 9 | FAIL (H2 31%) | trail 50 / 75: 25.4k / -17.9k | weak lead |
+| OOS17 x2 (Asia) | 101.2% / 26.0k / -17.5k | 22 | 9 / 9 | FAIL (H1 57%) | none | no DD gain, luck fails |
+None passes Josh's gates together (knock-out, luck 27, held-out, forward walk-forward) with a DD gain above 0.8k.
