@@ -2167,3 +2167,4 @@
 2026-12-04 11:55Z WATCHDOG L3: start command did not hold; fallback `claude`
 2026-12-04 11:56Z WATCHDOG L3: FAILED to start Claude Code in b5
 2026-12-04 11:56Z WATCHDOG L3: restart FAILED
+2026-12-04 12:06Z WATCHDOG L1 fired: B/E/F
