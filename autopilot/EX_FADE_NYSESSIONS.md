@@ -43,3 +43,20 @@ fade-family candidates screened (not live, not L2): 39 {'NY': 27, 'NP': 12}
 
 ## NOTE (follow-up, 4 Dec): NFA rows
 The NFA rows on this page are the PLAIN form (no key) on v102c (fails the knock-out, H0 delta -17.3k). EX-FIT's NFA x1 gA50K90 on v105 (give-back arm 50% keep 90%, exact set TL3_EXG_KG6_NFAx1_gA50K90_TG family) is a SEPARATE row: it passes both knock-out boundaries (held-out 8/8, luck 30 per EX-FIT) and NFA is verified (1,056 of 1,056 events reproduced on the corrected-scale bars, KO_PACK_NFAx1.md). Read the NFA verdict from the gA50K90 row, not from the plain row here. NK2 x1 with the give-back keys gA50K90 / cut15r25 / tr50k50 on the v102c NY AM set (TL3_EXN_FADE_NK2_<key>_TG) is queued; the widened NFA-family generation is with EX-GATE (the chain owner).
+
+## FOLLOW-UP (18:32Z): NK2 x1 with give-back keys on v102c (exact, TL3_EXN_FADE_NK2_<key>_TG, 37 of 37 months; v105 differs from v102c only outside NY AM)
+| NY AM add (1 lot) | income | DD | ww | wd | held-out score, DD | luck | WF all / L26 / L13 | KO 05-01 | KO 05-13 | delta H0 / H1 / H2 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| v102c as built | +4308k | 27.8k | -19.2k | -23.6k | - | - | - | - | - | - |
+| NK2 plain | +4367k | 26.8k | -18.8k | -22.8k | 7/10, 6/10 | 21/30 | 60 / 73 / 77% | PASS | PASS | +5.5 / +20.6 / +8.8 |
+| NK2 gA50K90 (give-back arm 50% keep 90%) | +4321k | 25.9k | -19.2k | -23.3k | 9/10, 9/10 | 30/30 | 69 / 85 / 85% | FAIL | FAIL | -7.1 / +10.2 / -4.3 |
+| NK2 cut15r25 (cut 15 min R0.25) | +4351k | 29.1k | -18.1k | -22.8k | 3/10, 3/10 | 7/30 | 48 / 50 / 23% | FAIL | PASS | +8.2 / +17.2 / +2.6 |
+| NK2 tr50k50 (trail arm 50% dist 0.5 R) | +4357k | 26.3k | -18.8k | -22.8k | 9/10, 8/10 | 23/30 | 66 / 77 / 85% | PASS | PASS | +2.9 / +25.3 / +6.2 |
+
+Reading: tr50k50 is the best NK2 form: +4,357k, DD 26.3k (-1.5k), held-out 9/10 and 8/10, luck 23/30, WF 66 / 77 / 85%, knock-out PASS at both boundaries (+2.9 / +25.3 / +6.2); it misses the luck bar of 27. gA50K90 has the lowest DD (25.9k, -1.9k), held-out 9/10 and 9/10, luck 30/30, WF 69 / 85 / 85%, but its knock-out fails at both boundaries (H0 delta -7.1k, H2 -4.3k): the same pattern as the plain NFA, whose give-back form EX-FIT reports as passing (a different row; see the note above). cut15r25 does not hold (DD 29.1k, luck 7/30).
+
+## WIDENED NFA FAMILY (EX-GATE chain, 2,566 cells: bricks 14 / 20 / 28 / 40 / 56 / 80, mvote v3of5 / v4of5 / v5of5 plain and native, scale 0.25..2, thr 0.25..1, WITH and INV, filters B_hma_turn / bare / dlt, bracket e_t120_s120_T0, entries 09:30-10:30 ET; summaries /mnt/l2/l2vast/_fwd1116/ev_NFW/summary_*.csv; my screen autopilot/session_proc/NFW_family_summary_screen.csv)
+- 1,270 inverted (fade) cells: 22 pass the P0..P2 knock-out on the chain's net, none of them also keeps P3 and P4 >= 60% of P0, 4 are positive in all five periods (3 with fewer than 200 events). The best inverted cells by score: f56 v5of5 s2 t0.25 INV bare (n 508, P0..P4 +11.2k / +16.3k / +10.3k / +1.7k / +7.8k), f28 v3of5 s1 t1 INV hma_turn (n 636), f80 v4of5 s0.5 t1 INV bare (n 325).
+- NFA itself on this chain (f28 v3of5 s1 t0.25 INV hma_turn, n 1,079): P0..P4 net +33.3k / -9.9k / +15.0k / +44.5k / +12.0k: P1 is negative on the chain estimator while the exact engine shows NFA positive in H1: the chain net is a screen, not the exact-engine net (EX-GATE asked why).
+- The non-fade WITH momentum votes carry the grid (f14 v4of5N s0.25 t0.5 WITH bare: all five periods positive and above 60% of P0, n 1,669): not a fade, listed as a control.
+- Exact sets for 9 cells requested from EX-GATE; the full gates (held-out, luck, WF, both knock-out boundaries on exact) follow when they land.
