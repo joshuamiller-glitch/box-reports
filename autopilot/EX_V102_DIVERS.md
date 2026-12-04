@@ -130,3 +130,52 @@ Gate columns: gain = DD or ww better by >= 0.5k at income >= 97%; KO = knock-out
 | MX26 | AS | 1 | yes | 101.0 | 26.7 (+2.3) | -14.9 (+1.0) | Y | YYYY | 2/5/3 | 3/3 | 155.7 | no |
 
 Verdict: no cell lowers whole-book DD below v102 (best change +0.0k); 7 rows reach a ww gain >= 0.5k but each fails luck on v102 or held-out. Buildable passes: 0; not-buildable passes: 0.
+
+## ADDENDUM: swap at equal risk (add a cell AND take lots off the books; EX-GATE, in-sample, exact session sets)
+
+Method: v102 + (exact add set minus v102 session set) + (exact reduction set minus v102 session set). Reduction sets TL3_EXF_R397_RED_* (23 sets: the stream lots lowered by 1 or 2, or the book removed, event file lots rewritten, stack caps rescaled for the remaining lots; MX16 / N0122 / V2_pnf_7_1 / NY-FIB / NMC01 / NMA04 / NMA06 / NMD03 / NP-BOND / NP-DOW / LNC08 / LNA03 / LNH07). The add sets are the R396 (x1) / R395 (x2) exact adds. Cross-session pairs are exact because the sessions are separate sets; in-session pairs would need a combined build (shared caps, chop hook), none of the top five is in-session.
+1334 combinations scored (58 adds x 23 reductions) plus the reductions alone; selection: income >= 97%, DD down >= 0.5k, ww and wd not worse by > 0.5k: 5 swaps (the pick is from ~1,300 pairs, so the gates below matter more than the rank).
+
+### Lots down alone (exact, income >= 97%)
+
+| reduction | income % | DD k | ww k | wd k | DD change | ww change | wd change |
+|---|---|---|---|---|---|---|---|
+| NMA06 -2 | 97.2 | 23.2 | -17.1 | -22.4 | -1.20 | -1.24 | +1.19 |
+| NMA06 -1 | 98.3 | 23.2 | -17.1 | -22.4 | -1.20 | -1.24 | +1.19 |
+| MX16 -2 | 97.0 | 23.6 | -16.8 | -23.6 | -0.78 | -0.87 | +0.00 |
+| LNC08 -1 | 99.7 | 23.6 | -15.9 | -23.6 | -0.78 | +0.04 | +0.00 |
+| NP-DOW -1 | 99.3 | 23.9 | -15.9 | -22.2 | -0.49 | +0.00 | +1.47 |
+| N0122 off | 97.8 | 24.2 | -15.4 | -23.6 | -0.23 | +0.49 | +0.00 |
+| NMC01 -1 | 98.9 | 24.2 | -15.9 | -23.6 | -0.19 | +0.00 | +0.00 |
+| MX16 -1 | 99.5 | 24.4 | -15.9 | -23.6 | +0.00 | +0.00 | +0.00 |
+| NMD03 -2 | 98.3 | 24.4 | -15.6 | -23.6 | +0.00 | +0.30 | +0.00 |
+| NMD03 -1 | 99.6 | 24.4 | -15.9 | -23.6 | +0.00 | +0.00 | +0.00 |
+| V2_pnf_7_1 -1 | 98.9 | 24.4 | -15.8 | -23.6 | +0.00 | +0.10 | +0.00 |
+| N0122 -1 | 99.5 | 24.4 | -15.9 | -23.6 | +0.00 | +0.00 | +0.00 |
+| LNA03 -1 | 99.8 | 24.4 | -16.9 | -23.6 | +0.00 | -0.99 | +0.00 |
+| V2_pnf_7_1 -2 | 98.5 | 24.5 | -15.8 | -23.6 | +0.04 | +0.10 | +0.00 |
+| NP-BOND -1 | 99.1 | 24.5 | -15.8 | -23.6 | +0.06 | +0.15 | +0.00 |
+| NY-FIB -1 | 97.2 | 24.8 | -17.2 | -23.6 | +0.35 | -1.31 | +0.00 |
+| NMA04 off | 98.5 | 25.2 | -14.6 | -23.7 | +0.80 | +1.26 | -0.06 |
+| LNA03 -2 | 98.7 | 25.9 | -16.3 | -23.8 | +1.45 | -0.39 | -0.17 |
+| LNC08 off | 97.6 | 26.3 | -19.6 | -24.6 | +1.91 | -3.69 | -0.98 |
+| LNH07 off | 99.0 | 27.4 | -16.5 | -23.6 | +2.96 | -0.57 | +0.00 |
+
+### Best five swaps and their gates
+
+| add + reduction | buildable | income % | DD k (chg) | ww k (chg) | wd k (chg) | luck v102 | held-out s/d | nested s/d | WF (base 155.4) | KO delta 04-30 / 05-01 | KO add own 04-30 / 05-01 |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| LNH02 x1 + NP-DOW -1 | yes | 100.9 | 23.1 (-1.28) | -14.9 (+1.03) | -21.4 (+2.27) | 30 | 8/8 | 7/7 | 165.1 | Y / Y | Y / Y |
+| NPD12 x1 + NMA04 off | yes | 98.2 | 23.3 (-1.12) | -16.2 (-0.25) | -21.2 (+2.42) | 30 | 8/8 | 7/7 | 158.3 | n / n | n / n |
+| NFA x1 + MX16 -2 | no | 99.5 | 23.6 (-0.82) | -15.5 (+0.40) | -23.6 (+0.04) | 30 | 5/8 | 1/4 | 153.9 | n / n | n / n |
+| LNJ05 x2 + LNH07 off | yes | 101.3 | 23.8 (-0.63) | -13.9 (+1.99) | -23.6 (+0.00) | 30 | 7/6 | 6/5 | 157.3 | n / n | Y / Y |
+| LNH02 x1 + NY-FIB -1 | yes | 98.8 | 23.8 (-0.60) | -15.9 (-0.03) | -22.8 (+0.80) | 30 | 6/7 | 2/3 | 155.2 | n / n | Y / Y |
+
+### The one swap that passes every gate: LNH02 x1 (London) + NP-DOW lots -1 (NP)
+- LNH02 = London cell, row from London_LNH_sel.csv, filter vr1000_1.3+B_adx_di, no L2 token (buildable); 1-lot own net +70.1k. NP-DOW from 6 to 5 lots (halved rows 3 -> 2).
+- Whole book: income 100.9%, DD 23.1k (-1.3k), worst week -14.9k (+1.0k), worst day -21.4k (+2.3k).
+- Luck of the pair on v102 / v93 / v96: 30 / 28 / 29. Held-out 8 / 8, nested 7 / 7, WF 165.1 vs 155.4. Knock-out passes on the delta and on the add own series from both 04-30 and 05-01.
+- Ladder: LNH02 x1 + NP-DOW -2: income 98.6%, DD 24.2k, ww -15.9k, luck 30 (DD gain mostly gone); LNH02 x2 + NP-DOW -1: DD 25.6k, luck 25; LNH02 x2 + NP-DOW -2: DD 25.3k. So x1 with -1 is the point.
+- Caution: the DD gain is shared: NP-DOW -1 alone is DD -0.5k, wd +1.5k, ww 0.0; LNH02 x1 alone is DD +0.9k, ww +0.8k. The pair was found among ~1,300 combinations, so a held-out check on later data (the next weeks) is the real test.
+
+Other top swaps: NPD12 x1 + NMA04 off: DD -1.1k, wd +2.4k, income 98.2%, luck 30 (v93 / v96 29 / 30), held-out 8/8, WF 158.3, but KO fails (the delta and the add own series: NPD12 own 1-lot net -14.3k); LNJ05 x2 + LNH07 off: DD -0.6k, ww +2.0k, income 101.3%, held-out 7/6, luck 30 / 29 / 30, KO delta fails; NFA + MX16 -2 not buildable (NFA); LNH02 x1 + NY-FIB -1: DD -0.6k, held-out 6/7.

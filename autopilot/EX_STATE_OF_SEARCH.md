@@ -1,4 +1,48 @@
-# EX_STATE_OF_SEARCH (EX-FIT, 4 Dec 2026): what the exact-engine search has found since v84, what is validated, what is a lead, what failed and why
+# EX_STATE_OF_SEARCH (EX-FIT, refreshed to v103 on 4 Dec 2026): what the exact-engine search has found, what is validated, what is thin, what is noise
+(The v102 text below the line 'PART 2' is kept unchanged. PART 1 is the v103 refresh: one-screen summary, the three decisions, a glossary of the gates, and the new sections since v102. Every number is exact-engine, size-neutral fills + target, caps lots-scaled, 2023-09-01..2026-10-31, in-sample unless stated; items from other agents are marked with their page.)
+
+## PART 1A. One screen (my read)
+Base: v102 = +4,357k / DD 24.4k / ww -15.9k / wd -23.6k (score 178). Planning figures (EX_V102_BOOTSTRAP.md): historical DD 24.4k, but the 12-month block-bootstrap DD median is 30.9k (stationary 24.4k), p90 40.9k, p99 51k; the 24.4k itself rests on ONE next-day recovery (2024-09-30 -22.0k, 2024-10-01 +35.7k; without it 31.7k), so plan on 30-32k at x1. A full tick of extra market-exit slip costs 6% of income, DD 24.9k (EX_V102_SLIP.md).
+WHAT I WOULD SHIP (validated on several independent gates, base-independent):
+- the v102 stack as built: layers and weights, Asia adds V2_pnf_7_1 / V3C18d15 (DD gain outside the two deepest windows +2.85k / +1.8k) and V3B16 (earns income, but its DD gain exists only inside the windows), NPA02 x4, NP-DOW 0.75 prior-day-range dial (lowers DD on every base, EX-GATE: -0.9..-1.1k, luck 30), chop (a) cap 3 (lowers DD on every base -0.4..-1.6k; held-out 10/10, luck 30/30, WF 67/69/92), NPA10 x2 (its exact delta knock-out passes on EX-NYPM's base, its own series fails at H1 47%; DD gain 1.4k outside the two windows and none inside; thin as a DD lever).
+- REVERT the NP-BOND 15:00 skip (EX-GATE exact leave-one-out: DD unchanged 24.4k, ww -15.5k, income +6k; knock-out FAIL; placebo p 0.96; EX-NYPM row b): it earns nothing.
+WHAT IS THIN (a small, base- or window-dependent gain; Josh's call):
+- NPA04 x2 key pair (EX-NYPM): +1.3% income, DD -0.4k, knock-out passes at 64% (H2), luck 26-30/30 only on the newest bases, WF 60/42/8; paired-bootstrap DD benefit 59-69% of resamples (block) / 45-62% (stationary): an income add with an indistinguishable DD benefit.
+- NPA02 lots 4 -> 2 with key G75_90C30 (EX-NYPM row d): ww -13.8k in-sample, but second-half ww is worse (-13.8k vs -11.2k).
+- Worst-day lever: NY AM lost >= 2k -> halve NP (ww +2.0k, wd +4.3k, DD flat, income -2.3%, DD higher at x2-x5): only as a worst-day insurance, p 0.06-0.10, loses its gain outside the two windows.
+- MX25 gA70K70 / PLSW cut5r25 adds (DD -0.7..-1.2k), V3C14 x2 (knock-out flips on one day).
+WHAT IS NOISE (do not build): NYC17 (L2; fails on the live-style construction), the 243 new-trigger-family cells, carry rules London -> NY AM / Asia -> London, tdec, vol-state and every equity-curve / prior-day whole-book overlay, daily loss lockout, whole-book net-exposure caps, NMC01 swaps, lots changes on the recurring seven, V3B16's DD gain (only inside the windows), PVA03_vlm1 (a twin of LNA03: = LNA03 +1 lot, correlation 0.917, passes luck on v102 only, EX-GATE), generated fade batches G3 / G4, NP-DOW day-type rules.
+THE THREE DECISIONS FOR JOSH: (1) NPA04 x2 key pair ON or OFF (coded OFF in v103); (2) NP-BOND 15:00 skip: revert (recommended by the exact leave-one-out and the knock-out) or keep; (3) MX16 'pause after 3 own full stops' insurance (+9..15k income, no DD change; protects against a Jan-2025-type run). CLOSED: L2 / NYC17 (not validated).
+
+## PART 1B. The gates in plain words
+- Knock-out (by half-year): the rule's own P&L must be positive in each of the last three half-years (H0 = 2026-05-01..10-30, H1, H2) and H1 and H2 must be at least 60% of H0: a rule that only earns recently, or only a long time ago, fails.
+- Held-out (10 splits): the 37 months are cut into five 6-month blocks; choose on 3, test on the other 2, every combination (10): how often does the rule still beat the base on the unseen blocks (score; DD).
+- Nested: the whole selection (pick the best of a family) is repeated inside each training part and judged on the unseen part, so the pick itself is tested, not just the winner.
+- Walk-forward (equal-DD, 58% bar): every 14 days, scale the rule to the base's trailing DD and ask if it earned more than the base in the next period; 'all / L26 / L13' = all periods / last 26 / last 13 periods; below 58% = fails.
+- Luck (shift test, 27 of 30): shift the rule's gain by 3..31 days either way; if the rule's score beats the shifted versions in at least 27 of 30 cases the timing matters, if not the gain is a level effect.
+- Exact shift luck on other bases: the same test on older bases (v93, v96...) to see if the rule depends on the rest of the stack (base dependence).
+- Income >= 97%: the rule may not give up more than 3% of the base income to buy its DD.
+- First-half fit: pick the rule on 2023-09..2025-04 only, read the second half untouched.
+- Placebo: shuffle the state labels within half-year blocks 1,000 times, repeat the same search; the p-value is how often noise does as well.
+- Bootstrap / jackknife: resample weeks (or remove a month / half-year) to see how much the DD figure depends on the path.
+
+## PART 1C. New sections since v102 (page, verdict, key numbers)
+| area | page | verdict |
+|---|---|---|
+| v103 decision sheet rows a-f (EX-NYPM) | EX_V103_DECISION.md | a v102 4,357k / 24.4k / -15.9k / -23.6k; b minus BOND skip 4,364k / 24.4k / -15.5k / -24.0k; c b + NPA04 pair 4,417k / 24.0k / -16.2k / -24.0k (luck 26/30, WF 60/42/8); d b + NPA02 lots 2 4,311k / 23.8k / -13.8k / -23.8k; e b + pair + lots 2 4,370k / 23.9k / -15.0k / -23.8k (luck 30/30, WF 54/54/46); f minimal 4,310k / 24.5k / -16.2k / -24.0k. No row b..f beats a on the second-half DD / ww; the first-half fit picks d; knock-out: BOND skip FAIL, NPA10 PASS, NPA04 pair PASS (H2 64%), NPA02 lots 2 not testable |
+| base dependence and exact leave-one-out (EX-GATE) | EX_V102_BASEDEP.md | chop cap 3 lowers DD on all five bases (-0.9 / -0.4 / -1.3 / -1.6 / -1.6k on v93..v102); NP-DOW 0.75 lowers DD on every base; BOND skip interaction-dependent (+0.2k worse on v100 / v102); NPA10 weak (-0.2k on v100 / v102). Leave-one-out on v102: without DOW75 DD +1.1k (keep); without NPA02 +0.5k, ww -1.3k, income -104k; without NPA10 DD +0.2k, income -54k; without V3B16 / V2 DD +1.0k each (both off 25.4k); without V3C18d15 DD +0.0k, ww -2.6k, income -171k |
+| bootstrap, jackknife, paired path | EX_V102_BOOTSTRAP.md (+ addendum NPA04 pair) | v84 -> v102 DD reduction distinguishable from luck (90-97% of paired resamples); v102 -> pair indistinguishable (59-69% / 45-62%); Oct 2024 effect is one recovery day |
+| slippage / cost | EX_V102_SLIP.md | +1 tick market-exit slip: income 94.1%, DD 24.9k; no book loses > 25% at +1 tick (NMA04 -18.8% worst); down-weighting the cost-sensitive books does not lower DD |
+| exposure | EX_V102_EXPOSURE.md | sessions never overlap; deep windows were not large-exposure events; net-exposure caps fail; NY AM -> NP state is a worst-day lead |
+| carry states | EX_V103_CARRY.md | NY AM lost >= 2k -> NP half: ww +2.0k, wd +4.3k, DD flat, income 97.7%; others fail; asymmetric |
+| placebo / multiple testing | EX_V103_PLACEBO.md (+ windows-excluded addendum) | no rule reaches 5% family-wise on in-sample DD; thin leads lose their gain outside Jan 2025 / 2025-05-30; books V2, V3C18d15, NPA02, NPA10, NP-DOW, NP-BOND real outside the windows; V3B16's DD gain lives in the windows |
+| NYC17 final | EX_V102_NYC17.md (addendum 8-11) | NOT validated: on the live-style construction knock-out FAIL under both H0 boundaries (H1 19-20%), WF 61/31/15, luck 28, DD 24.0k; the earlier pass was a stale event file; exact bar-builder and 1-second quote-table algorithms are written there for any future live build |
+| diversifier verdicts | EX_V102_KO.md, EX_V102_NEW.md, EX_V102_DIVERS.md (EX-GATE) | rows 21-60 of the KO-first ranking: none lowers DD by 0.2k; new trigger families (243 cells): none; EX-GATE scored 1,037 cells by P&L inside the five deepest windows (29 de-duplicated cells, exact adds x1 / x2 queued; read their page for the results) |
+| PVA03_vlm1 twin (EX-GATE) | MORNING.md 4 Dec notes | PVA03_vlm1 = LNA03 events 70.8% same-side within 10 s, daily correlation 0.917: a lots increase of LNA03, passes luck on v102 only (v93 8-10, v96 9-24): not a diversifier |
+| collision audits | MORNING.md 4 Dec notes | mine: only two R353 swap rows ran at the wrong lots (rebuilt R353B: both fail at true lots, 'no no-L2 swap passes' stands); EX-GATE reports a collision in its own R376 / R377 / R395 add rows (effective lots x5 / x2; only the matching sets are valid): see their correction note |
+| tdec, vol-state, equity-curve overlays, prior-day book dials | EX_V102_EQUITY.md | tdec NP-DOW n5 f75 holds on both halves in DD (-0.7k) but WF 38/31 and placebo p 0.13; every overlay fails (vol state -2k DD only at 86% income); lockout raises DD |
+
+## PART 2. v102 text (as published earlier on 4 Dec; the numbers in it are unchanged)
 All numbers are the exact engine (size-neutral fills + target, caps lots-scaled), whole book = sum of four independent session sets, 2023-09-01..2026-10-31 (Nov 2025 zeroed), IN-SAMPLE unless stated. Score = income / whole-book max drawdown. Gates: held-out (10 splits of five 6-month blocks), nested, equal-DD walk-forward (58% bar), exact shift luck (27 of 30), income >= 97%, half-year knock-out (H0 = 2026-05-01..10-30; H1, H2 >= 60% of H0; all > 0). Details are on the linked pages; this page is the map.
 
 ## 1. The base: v102 and how it got there

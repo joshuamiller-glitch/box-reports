@@ -1,0 +1,60 @@
+# EX_V103_PLACEBO (EX-FIT, 4 Dec 2026): permutation placebo / multiple-testing test of the rules that carry the v102 stack and of the thin leads
+Question: how much DD / worst-week / worst-day reduction does the SAME search reach when the state labels carry no information? Method (code code/ex_fit/r395_placebo.py, r396_volplacebo.py; replay on the exact trade lists, lot rounding included, replay with no rule reproduces the exact series to 1e-11): for each family keep the rule structure (trigger frequency, action size, lots rounding, grid size) and shuffle the STATE across days (carry states, equity / dial flags) or the TRADE FEATURES across trades of the same session (chop and entry-side families) or the day vector of the DELTA series (tdec forms), always within the same half-year block (2023-09..2024-04, 2024-05..10, 2024-11..2025-04, 2025-05..10, 2025-11..2026-04, 2026-05..10); 1,000 draws; apply the SAME best-of-grid selection (the cell with the largest gain among cells with income >= 97% of the base, separately for DD, worst week, worst day) and record the gain. p = (1 + number of placebo draws with best gain >= the real best gain) / 1001, per metric. The real best gain is the best-of-grid of the real labels (same code). Families tested in this round: 6 (A1, A2, B, C, D1, D2): family-wise 5% needs p < 0.0083 (Bonferroni over families); counting the 9 named rules below, p < 0.0056.
+Base per family: A1 = v97F trade lists (DD 26.0k), A2 = v97 trade lists (DD 27.9k), B / C / D = v102 (DD 24.4k).
+
+## 1. By family (best-of-grid, income >= 97%)
+| family (cells) | real best gain DD / ww / wd | placebo best-of-grid DD gain: median / p95 / p99 | p (DD) | p (ww) | p (wd) |
+|---|---|---|---|---|---|
+| A1 chop / intraday-state dials on NY AM and NP books (174 variants, replay on v97F) | +1.21k / +2.26k / +4.23k | 0.31k / 1.36k / 1.85k | 0.105 | 0.293 | 0.299 |
+| A2 entry-side rules: BOND time cut, NP-DOW range dial, MX16 (132 variants, replay on v97) | +1.88k / +0.24k / +0.70k | 1.63k / 2.39k / 2.63k | 0.268 | 0.581 | 1.000 |
+| B carry states NY AM -> NP, London -> NY AM, Asia -> London, lost and won (72 cells) | +1.43k / +1.98k / +4.32k | 0.78k / 1.85k / 1.87k | 0.091 | 0.095 | 0.059 |
+| C tdec forms MX16 / N0083 / NP-DOW (72 cells, exact delta series) | +0.78k / +1.20k / +1.60k | 0.00k / 0.78k / 0.97k | 0.109 | 0.386 | 0.150 |
+| D1 equity-curve overlays (30 rules, x0.5) | 0 / +1.05k / 0 | 0.00k / 0.78k / 0.78k | 1.000 | 0.284 | 1.000 |
+| D2 prior-day whole-book dials + asymmetric vol state (39 cells; day-level scaling) | 0 / +0.56k / +3.55k | 0.78k / 1.85k / 1.89k | 1.000 | 0.498 | 0.110 |
+## 2. The named rules (gain of the named cell; p = share of placebo best-of-grid results in the SAME family at least as large)
+| rule | real gain: DD / ww / wd (income) | placebo (family best-of-grid) DD median / p95 / p99 | p (DD) | p (ww) | p (wd) | verdict |
+|---|---|---|---|---|---|---|
+| chop (a): halve all NY AM books after >= 1 opposite-side full stop in the session (replay row; exact v98 26.0k -> 24.7k, held-out 10/10, luck 30/30, WF 67/69/92) | +1.21k / +0.75k / +2.07k (97.8%) | 0.31k / 1.36k / 1.85k | 0.105 | 0.93 | 0.995 | in-sample DD gain NOT distinguishable from the best of 174 placebo variants at 5% (p 0.105); the other gates (held-out, luck, WF) are separate evidence the placebo does not test |
+| NP-DOW prior-day-range dial (range quantile <= 0.25, half; the 0.75-ratio dial) | +1.88k / 0 / 0 (99.2%) | 1.63k / 2.39k / 2.63k | 0.268 | 1.0 | 1.0 | NOT distinguishable from noise: random feature labels reach +1.63k at the median |
+| NP-BOND no entries from 15:00 (skip) | +0.83k / -0.39k / +0.70k (99.9%) | 1.63k / 2.39k / 2.63k | 0.957 | 1.0 | 1.0 | NOT distinguishable (the placebo best-of-132 beats it in 96% of draws) |
+| carry NY AM lost >= 2k -> NP x0.5 | -0.13k / +1.98k / +4.32k (97.7%) | 0.78k / 1.85k / 1.87k | 1.000 | 0.095 | 0.059 | worst-day / worst-week effect borderline (p 0.06-0.10), no DD effect; not significant after family correction |
+| carry Asia won >= 1k -> London x0.5 | +1.43k / -0.10k / +1.58k (97.9%) | 0.78k / 1.85k / 1.87k | 0.091 | 1.0 | 0.691 | NOT distinguishable (p 0.09) |
+| tdec NP-DOW n5 p25 f75 | +0.68k / 0 / +1.22k (99.9%) | 0.00k / 0.78k / 0.97k | 0.129 | 0.982 | 0.215 | NOT distinguishable (best-of-72 placebo reaches +0.78k at the 95th percentile) |
+| vol-state overlay (20-day vol > q0.8, size x0.5 / x0.75 / x0.85), SAME-INCOME placebo (same flag frequency 32%, shuffled in blocks; no best-of-grid) | +1.87k DD at income 86.2% / 93.1% / 95.9% | median -0.07k / 0.78k / 0.77k; p95 1.85k / 1.87k / 1.85k | 0.048 / 0.060 / 0.050 | | | borderline: the gain equals the placebo p95-p99 but costs 4-14% of income; it is the Jan 2025 days being in the flagged set that creates the gain |
+| equity-curve overlays (drawdown-from-peak, trailing P&L, streak) | no DD gain | | 1.0 | 0.284 | 1.0 | nothing to test |
+| prior-day book P&L / DD-from-peak dials | no DD gain; wd +3.55k | | 1.0 | 0.498 | 0.110 | NOT distinguishable |
+## 3. Reading
+- No rule reaches p < 0.05 on its in-sample DD gain against the best-of-grid placebo, and none reaches the family-wise bar (0.0083 per family, 0.0056 per named rule). The smallest p values are 0.059 (carry worst day), 0.091 (carry DD, Asia-won London), 0.095 (carry worst week), 0.105 (chop (a) DD), 0.109 (tdec DD) and 0.048-0.060 (vol state, same-income, an income-costing size cut).
+- The DD gain is a weak statistic for these tests: random labels that happen to land on the days of the one deepest episode (Jan 2025, 17-21 Jan) reach +1.85-1.9k almost every time the grid is large (placebo p95-p99 of 1.4-2.6k in every family), so a DD gain below about 1.9k at a grid of 70-170 cells cannot be told from the placebo; a gain of 1.9-2.6k needs p95-p99.
+- What the placebo does not test: the exact held-out / nested / walk-forward / luck gates, which are independent evidence. chop (a) is the only stack rule with DD gain 1.2k (exact 1.3k) AND held-out 10/10, luck 30/30, WF 67/69/92 on the exact rows; the carry rules and tdec fail those gates as well, so their leads carry no independent support. The v102 stack rules NP-DOW dial and NP-BOND time cut have p 0.27 / 0.96 on the in-sample DD alone: they lean entirely on the other gates (and on the exact-row evidence in EX_V96..V98).
+- Placebo weaknesses: the within-block shuffle keeps frequency but breaks serial structure (clusters of flagged days): for state rules that depend on clustering (a loss follows a loss) this is conservative against the rule; the replay for D2 uses day-level scaling (no lot rounding); family sizes are those I tested (the search that found the rules also included untracked earlier trials, so the true selection is larger than the counted grids).
+
+---
+# ADDENDUM (4 Dec 2026): the same placebo with the two deepest windows EXCLUDED from the evaluation
+Excluded days: 2025-01-17..21 (Jan 2025, 5 days) and 2025-05-30 (the worst day). DD, worst week, worst day and the 97%-income eligibility are evaluated on the REMAINING 1,150 days (the equity path simply skips the excluded days), for the real rule and for every placebo draw (same 1,000 within-block shuffles, same grids, same best-of-grid selection). Code code/ex_fit/r398_placebo2.py (argument 'ex'). Books (family E): 'gain of keeping the book' = DD(v102 without the book) - DD(v102), placebo = the book's own daily series shuffled across days within the half-year block (same marginal P&L, random timing); p = share of placebo gains >= real.
+## 1. Rules: gain with and without the windows
+| rule (family) | full sample: gain DD / ww / wd, p(DD) | windows excluded: gain DD / ww / wd | p(DD) / p(ww) / p(wd) | reading |
+|---|---|---|---|---|
+| chop (a) opposite-stop halve, NY AM (A1, 174 variants) | +1.21k / +0.75k / +2.07k, 0.089 | +1.04k / +0.75k / +0.83k | 0.561 / 0.929 / 0.983 | outside the windows the gain is the same size as random labels reach (placebo best-of-174 median 1.09k, p95 1.77k): NOT distinguishable; in the family best-of-grid 1.56k, p 0.21 |
+| NP-DOW prior-day-range dial (A2, 132 variants) | +1.88k / 0 / 0, 0.271 | +2.39k / 0 / 0 | 0.269 / 1.0 / 1.0 | same size with and without the windows (it is not a window rule), but NOT distinguishable from the best of 132 placebo rules (median 1.89k) |
+| NP-BOND no entries from 15:00 (A2) | +0.83k / -0.39k / +0.70k, 0.969 | +0.96k / -0.39k / +2.68k | 0.957 / 1.0 / 0.975 | noise (EX-GATE's exact leave-one-out says the same: revert is safe) |
+| carry NY AM lost >= 2k -> NP half (B, 72 cells) | -0.13k / +1.98k / +4.32k, ww 0.091, wd 0.057 | -1.97k / +1.98k / +2.72k | 1.0 / 0.125 / 0.192 | the DD gain turns NEGATIVE outside the windows (-2.0k); the worst-day gain halves (the 30 May 2025 day carries it); not distinguishable |
+| carry Asia won >= 1k -> London half (B) | +1.43k / -0.10k / +1.58k, 0.091 | 0.00 / -0.10k / 0 | 0.994 / 1.0 / 1.0 | the whole DD gain lives in the Jan 2025 window: weakest kind |
+| tdec NP-DOW n5 p25 f75 (C, 72 cells) | +0.68k / 0 / +1.22k, 0.130 | -0.38k / 0 / 0 | 0.500 / 0.988 / 1.0 | gain lives in the windows (negative outside); the family's best form reaches wd +3.77k outside (p 0.001 on wd): a different form, not the n5 f75 |
+| vol-state overlay x0.5 (D1) | +1.87k (income 86%), same-income p 0.048 | +0.02k | 0.286 / 0.180 / 1.0 | the gain is the windows only |
+| prior-day book dials (D2) | wd +3.55k, 0.111 | +0.02k / +0.75k / +1.99k | 0.867 / 0.475 / 0.580 | noise |
+## 2. Books (family E): does keeping the book lower DD OUTSIDE the two windows? (placebo = random timing of the same P&L)
+| book | full sample: DD gain / ww / wd, p(DD) | windows excluded: DD gain / ww / wd | p(DD) / p(ww) / p(wd) | reading |
+|---|---|---|---|---|
+| NPA10 x2 | 0.00 / +0.45k / 0, 0.074 | +1.41k / +0.45k / +0.82k | 0.001 / 0.248 / 0.137 | no DD gain inside the sample as a whole (the windows are where it hurts or is neutral); a real gain outside them (p 0.001) |
+| V3B16 x3 | +1.02k / +0.18k / 0, 0.049 | -0.13k / +0.18k / +0.40k | 0.063 / 0.441 / 0.221 | the whole DD gain is in the windows; outside them zero: WEAKEST (fitted-on-the-window kind) |
+| V2_pnf_7_1 x3 | +1.00k / +0.76k / 0, 0.041 | +2.85k / +0.76k / 0 | 0.001 / 0.239 / 0.884 | gain outside the windows is larger: real |
+| V3C18d15 x4 | 0.00 / +2.59k / -0.57k, 0.042 | +1.77k / +2.59k / +0.75k | 0.001 / 0.087 / 0.158 | real outside the windows (p 0.001 DD, ww p 0.087) |
+| NPA02 x4 | +0.51k / +1.27k / 0, 0.040 | +2.35k / +1.27k / +1.32k | 0.001 / 0.312 / 0.141 | real outside the windows |
+| NP-DOW (book) | +15.2k / +6.35k / -1.60k, 0.001 | +17.05k / +6.35k / 0 | 0.001 / 0.045 / 0.378 | real (its removal costs 15-17k of DD) |
+| NP-BOND (book) | +1.90k / +5.78k / 0, 0.001 | +3.74k / +5.78k / -2.92k | 0.001 / 0.041 / 0.662 | real as a book (the 15:00 skip inside it is noise) |
+## 3. Verdict
+- Which rules still show a gain out of the two deepest windows: the BOOKS V2_pnf_7_1, V3C18d15, NPA02, NPA10, NP-DOW, NP-BOND (p 0.001 on DD outside the windows); the rules chop (a) and the NP-DOW dial keep a same-size gain but it is not distinguishable from the best of 174 / 132 random variants; the thin leads (carry, tdec, vol state, Asia-won London) LOSE their gain outside the windows (DD gain 0 or negative): they are fitted to the windows they were found in.
+- The weakest kind of rule (helps only in the window it was fitted on): V3B16 (gain +1.02k -> -0.13k outside), tdec NP-DOW n5 f75, carry Asia-won London, the vol-state overlay, and the DD side of the carry NY AM -> NP.
+- chop (a): in-sample replay gain 1.2k, outside the two windows 1.0k; the placebo says a random 174-variant search reaches the same: the case for chop (a) rests on the exact held-out 10/10, luck 30/30, WF 67/69/92, base dependence (EX-GATE: lowers DD on every base by 0.4-1.6k), not on the DD gain itself.
+- Caveats: excluding the two windows lowers the baseline DD itself (the deepest remaining episode is smaller), so all gains are relative to that; the book placebo shuffles the book's days only (the other books stay), so it tests timing, not value; p = 0.001 is the resolution floor of 1,000 draws.
