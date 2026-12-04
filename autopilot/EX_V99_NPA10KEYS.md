@@ -110,3 +110,14 @@ Nested over the 72 landed forms (pick = lowest training DD at training income >=
 - LOSS SIDE, best forms: cut-at 15 min x R 0.38 (cut15r38): income +4k (+0.09%), DD / ww / wd unchanged: a FREE loss-side rule; cut15r50 +2k, cut30r63 +2k, cut10r38 -1k. (NPA02's chosen cut is 15 min x 0.75.)
 - DELIVERED PAIR (Josh: every book carries a profit-side and a loss-side rule): profit gb arm 70% keep 70% + loss cut-at 15 min R 0.38, cost vs plain ~ -4k income (-0.1%), DD 0, ww +0.2k; the joint is queued as TL3_EXN_K10J_gA70K70_cut15r38_TG (also be30 + cut15r38: TL3_EXN_K10J_be30_cut15r38_TG), 74 rows class -5; nothing in the grid reduces DD, so the pair is protection at no cost, not a DD gain.
 - Nested over the 72 forms: test DD <= plain 10 / 10 (trivially: DD identical), test income >= 97% 10 / 10; picks be30 in 8 of 10 splits.
+
+
+## EXACT JOINT ROWS (landed; whole book v97F others + NY PM set with NPA10 x2)
+
+| form | L13 | L26 | income | % of plain | max DD | worst week | worst day | score |
+|---|---|---|---|---|---|---|---|---|
+| plain | +465k | +930k | +4401k | 100.00% | 25.97k | -17.62k | -24.83k | 169.4 |
+| gb[0.7,0.7] + cutat[15,0.38] | +471k | +933k | +4398k | 99.93% | 25.97k | -17.41k | -24.83k | 169.3 |
+| BE lock arm 30 + cutat[15,0.38] | +468k | +929k | +4364k | 99.17% | 25.97k | -17.29k | -24.83k | 168.0 |
+| gb[0.7,0.7] alone | +470k | +933k | +4393k | 99.82% | 25.97k | -17.41k | -24.83k | 169.1 |
+| cutat[15,0.38] alone | +466k | +930k | +4405k | 100.09% | 25.97k | -17.62k | -24.83k | 169.6 |
