@@ -92,3 +92,55 @@ NY PM v98 -21.9k vs v98+NPA10 -23.1k; NPA10 trades in the week:
 ```
 Reading: the difference is the halving of WINNING NY AM trades after an opposite-side stop on 2025-05-29 (NMD03 short 8 -> 4 lots: -3.2k of a +6.4k target; NY-FIB -1.0k, NMA06 -0.8k, NY-FIB 05-27 -0.6k), partly offset by +1.2k on the 05-30 NMA06 loser, plus NPA10 -1.2k that week (two NPA10 trades); the rule cost the week 4.3k + 1.2k = 5.5k. A cap on the number of halved entries cannot help here: the lost 3.2k is the FIRST entry after the stop (NMD03 16 -> 8, then 8 -> 4 after the ER sizer).
 ## EXACT rows (queued, see below / addendum when landed): London per-book key grid for LNB07 and LNB09 (G50_75, G75_90, TR50_10, C15_50, C30_50, C60_50), per-book day caps (dcap 1 / 2), lots (LNB07 3 -> 2, LNB09 2 -> 1), the same-book stop-run halve (>= 1 / >= 2 own stops), NP-BOND EarlyCut distance 64 / 80 / 112 / 128 / 160 points, chop (a) caps (first 2 / 3 halved entries, books that did not stop). Sets TL3_EXF_R300_{LO_LNB07_*, LO_LNB09_*, LO_LNB07x2, LO_LNB09x1, LO_samebook{1,2}, NP_BONDec{64,80,112,128,160}, NY_chop_{max2,max3,exclstop}}_TG (1,036 rows queued at the front).
+
+## ADDENDUM: exact rows (London per-book grid, chop (a) caps; the NP-BOND EarlyCut rows had not landed at this point)
+```
+v100 +4353k DD 24.4k ww -15.9k wd -23.6k L13 DD 20.7k
+| row | income | % v93 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+--- London (LO set replaced) ---
+| London LNB07 G50_75 | +4290k | 98.5% | 24.4k | -18.5k | -23.6k | 21.6k / 21.6k | 175.7 | 0/10, 5/10 | 29/30 |
+| London LNB07 G75_90 | +4317k | 99.2% | 24.4k | -16.6k | -23.6k | 22.2k / 22.2k | 176.8 | 0/10, 6/10 | 26/30 |
+| London LNB07 TR50_10 | +4322k | 99.3% | 24.4k | -18.6k | -23.6k | 19.1k / 20.1k | 177.0 | 0/10, 5/10 | 28/30 |
+| London LNB07 C15_50 | +4347k | 99.9% | 26.5k | -15.9k | -23.5k | 20.7k / 20.7k | 164.1 | 1/10, 5/10 | 4/30 |
+| London LNB07 C30_50 | +4357k | 100.1% | 24.4k | -15.9k | -23.6k | 20.3k / 20.3k | 178.4 | 7/10, 9/10 | 21/30 |
+| London LNB07 C60_50 | +4357k | 100.1% | 24.4k | -19.0k | -23.6k | 20.7k / 20.7k | 178.4 | 9/10, 10/10 | 9/30 |
+| London LNB07 dcap1 | +4275k | 98.2% | 32.6k | -22.8k | -22.0k | 26.2k / 26.2k | 131.0 | 0/10, 3/10 | 1/30 |
+| London LNB07 dcap2 | +4343k | 99.8% | 26.1k | -15.9k | -22.4k | 26.1k / 26.1k | 166.1 | 3/10, 6/10 | 13/30 |
+| London LNB09 G50_75 | +4296k | 98.7% | 24.4k | -15.2k | -23.6k | 22.2k / 22.2k | 175.9 | 0/10, 5/10 | 21/30 |
+| London LNB09 G75_90 | +4324k | 99.3% | 24.4k | -15.4k | -23.6k | 21.0k / 21.0k | 177.1 | 0/10, 5/10 | 12/30 |
+| London LNB09 TR50_10 | +4357k | 100.1% | 24.4k | -15.7k | -23.6k | 21.4k / 21.4k | 178.4 | 5/10, 6/10 | 15/30 |
+| London LNB09 C15_50 | +4337k | 99.6% | 24.4k | -15.9k | -23.1k | 20.7k / 20.7k | 177.6 | 2/10, 9/10 | 5/30 |
+| London LNB09 C30_50 | +4344k | 99.8% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 177.9 | 1/10, 10/10 | 15/30 |
+| London LNB09 C60_50 | +4355k | 100.1% | 24.4k | -15.9k | -23.6k | 20.4k / 20.4k | 178.3 | 6/10, 10/10 | 14/30 |
+| London LNB09 dcap1 | +4353k | 100.0% | 24.4k | -14.1k | -22.4k | 23.4k / 23.4k | 178.3 | 7/10, 6/10 | 15/30 |
+| London LNB09 dcap2 | +4349k | 99.9% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 178.1 | 3/10, 9/10 | 2/30 |
+| London LNB07 3 -> 2 lots | +4295k | 98.7% | 25.7k | -15.1k | -22.0k | 22.5k / 22.5k | 166.8 | 1/10, 3/10 | 14/30 |
+| London LNB09 2 -> 1 lot | +4338k | 99.7% | 24.4k | -14.7k | -23.6k | 21.2k / 21.2k | 177.6 | 2/10, 7/10 | 17/30 |
+| London same-book stop-run halve after >= 1 full stop of the book | +4315k | 99.1% | 26.9k | -16.2k | -22.5k | 24.2k / 24.2k | 160.2 | 0/10, 3/10 | 3/30 |
+| London same-book stop-run halve after >= 2 | +4341k | 99.7% | 24.4k | -15.9k | -23.0k | 23.7k / 23.7k | 177.8 | 0/10, 5/10 | 12/30 |
+--- NP-BOND EarlyCut distance (base 96 pts) ---
+| NP-BOND EarlyCut at 64 pts | not landed |
+| NP-BOND EarlyCut at 80 pts | not landed |
+| NP-BOND EarlyCut at 112 pts | not landed |
+| NP-BOND EarlyCut at 128 pts | not landed |
+| NP-BOND EarlyCut at 160 pts | not landed |
+--- chop (a) caps (NY AM) ---
+| chop (a): halve only the first 2 entries after the stop | +4375k | 100.5% | 24.4k | -17.7k | -23.6k | 21.6k / 21.6k | 179.1 | 7/10, 7/10 | 20/30 |
+| chop (a): first 3 entries | +4357k | 100.1% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 178.4 | 6/10, 7/10 | 17/30 |
+| chop (a): books that did NOT stop themselves | +4391k | 100.9% | 24.4k | -15.9k | -23.6k | 21.9k / 21.9k | 179.8 | 9/10, 9/10 | 8/30 |
+
+```
+Reading London: NOTHING lowers DD below v100's 24.4k: every London key / cap row is 24.4k or higher (same-book stop-run halve after >= 1 own stop 26.9k at 99.1%; after >= 2 24.4k flat; LNB07 day cap 1 32.6k, day cap 2 26.1k; LNB07 3 -> 2 lots 25.7k). Four rows only improve the worst week at income >= 97%, all failing WF: LNB09 day cap 1 (ww -14.1k, income 100.0%, held-out 7/10 and 6/10, WF 40%), LNB09 2 -> 1 lot (-14.7k, 99.7%, WF 31%), LNB09 give-back 50 / 75 (-15.2k at 98.7%, WF 25%), LNB07 3 -> 2 lots (-15.1k but DD 25.7k): no London lever passes the gates; the LNB07 stop-run days (135 days with >= 2 own stops, -146k) are the loss but a halve after the first own stop also removes the winners that follow (26.9k).
+## chop (a) CAPS (exact; the worst-week caveat of the second half)
+```
+| row | full: income / DD / ww / wd | first half DD / ww | second half income / DD / ww |
+|---|---|---|---|
+| v98 (no chop) | +4347k / 26.0k / -17.6k / -25.8k | 26.0k / -17.6k | +2472k / 25.8k / -10.5k |
+| v100 chop (a) | +4353k / 24.4k / -15.9k / -23.6k | 24.4k / -15.9k | +2451k / 23.6k / -14.3k |
+| chop: first 2 halved entries | +4375k / 24.4k / -17.7k / -23.6k | 24.4k / -17.7k | +2467k / 23.6k / -11.0k |
+| chop: first 3 | +4357k / 24.4k / -15.9k / -23.6k | 24.4k / -15.9k | +2459k / 23.6k / -11.2k |
+| chop: books that did not stop themselves | +4391k / 24.4k / -15.9k / -23.6k | 24.4k / -15.9k | +2483k / 23.6k / -14.3k |
+
+```
+* Capping chop (a) to the FIRST 3 halved entries per session keeps the full-history row (+4,357k / DD 24.4k / ww -15.9k / wd -23.6k, income +0.1% vs v100) and cuts the second-half worst week from -14.3k to -11.2k (v98 -10.5k): it removes most of the caveat at equal DD. The cap at 2 entries: second-half ww -11.0k but the full-history ww worsens to -17.7k (v98 -17.6k): the rule then fails in the first half. 'Books that did not stop themselves': +4,391k (+0.9%), DD 24.4k, second-half ww unchanged -14.3k (it adds income, not the worst week). Recommendation: max_halved = 3 per session (hook parameter 'max_halved'; the relay's code: count the halved entries of the session and stop halving after the third).
