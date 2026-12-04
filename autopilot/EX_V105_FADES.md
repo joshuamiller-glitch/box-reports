@@ -61,3 +61,23 @@ LNG03 on v105 (exact; London session replaced; NPA04 off / plain):
 | ext15tr50 x2 | plain | +102k | 24.98k | -16.37k | -23.11k | 9 / 9 | 29 | 69 / 85 / 77 |
 | (v105 + NPA04 plain alone) | plain | +49k | 25.89k | -17.02k | -22.65k | 9 / 9 | 24 | 67 / 85 / 92 |
 ext15tr50 x1 and x3 (R501) are queued. Reading: the joint row v105 + LNG03 x2 (ext15tr50) + NPA04 plain is the best row so far on income and ww: +102k, DD 24.98k, ww -16.37k (+1.7k better than v105), held-out 9 / 9, luck 29, WF 69 / 85 / 77; LNG03 plain x3 is the largest income (+75k alone, +124k with NPA04) but its held-out falls to 8 / 5 (alone) and WF to 57%; x1 and x2 are the validated sizes.
+
+## UPDATE 18:12Z: V2 x2 gA50K90 and the ladders; LNG03 ext15tr50 x1 / x3 (R510 and R501 all landed, 37 / 37 months; code r511_v2nfa.py)
+In-sample on v105 (exact, sessions replaced; v105 +4,296k / DD 26.03k / ww -18.03k / wd -23.64k):
+| row | income vs v105 | DD | ww | wd | episodes b / w / s | P(DD lower) | held-out | luck | WF | knock-out delta (H0..H4; both boundaries) | first-half fit |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| + V2_pnf_7_1 x2 gA50K90 (extra book, Asia) | +66k (101.5%) | 25.94k | -16.01k | -23.64k | 3 / 1 / 6 | 49% | 9 / 8 | 28 | 57 / 81 / 85 | 14 / 27 / 8 / 17 / 1: PASS / PASS | no |
+| + NFA x1 gA50K90 (NY AM) | +9k (100.2%) | 24.44k | -18.19k | -22.51k | 7 / 3 / 0 | 59% | 8 / 8 | 30 | 63 / 73 / 77 | PASS / PASS | picked |
+| + both | +75k (101.7%) | 26.17k | -16.67k | -22.51k | 7 / 3 / 0 | 61% | 6 / 6 | 26 | 60 / 81 / 85 | PASS / PASS | no |
+| + LNG03 ext15tr50 x1 | +40k (100.9%) | 25.12k | -17.48k | -23.19k | 6 / 3 / 1 | 51% | 9 / 8 | 29 | 69 / 85 / 77 | PASS / PASS | no |
+| + LNG03 ext15tr50 x1 + NPA04 plain | +89k (102.1%) | 24.98k | -16.46k | -23.11k | 6 / 4 / 0 | 66% | 9 / 9 | 29 | 70 / 88 / 85 | (NPA04 delta: FAIL) | picked |
+| + LNG03 ext15tr50 x3 | +92k (102.1%) | 24.87k | -16.83k | -23.27k | 5 / 4 / 1 | 42% | 7 / 5 | 29 | 61 / 81 / 69 | PASS / PASS | no |
+| + LNG03 ext15tr50 x3 + NPA04 plain | +142k (103.3%) | 25.04k | -15.82k | -23.72k | 6 / 4 / 0 | 52% | 9 / 6 | 29 | 61 / 81 / 69 | PASS / PASS | no |
+Reading: V2 x2 gA50K90 is an INCOME and worst-week add, not a DD cut: +66k and ww +2.0k at DD -0.1k; it passes held-out (9 / 8), luck (28), WF (57%: just under the 58% bar on the all-period number, 81 / 85 on the recent windows) and the knock-out; it does not combine with NFA (both: DD 26.17k, held-out 6 / 6, luck 26): the two adds are NOT additive in DD. LNG03 ext15tr50 x1 passes everything except the first-half fit and it is the smallest size; x3 falls to held-out 7 / 5.
+Ladders (exact; AS ladder R510 with V2 x2 gA50K90; NY ladder R510 with NFA x1 gA50K90; others v105 ladders): DD / ww:
+| ladder | v105 | + V2 x2 gA50K90 | + NFA x1 gA50K90 | + both |
+|---|---|---|---|---|
+| x2 | 50.1k / -39.3k (+8,271k) | 48.0k / -34.3k (+8,402k) | 46.8k / -34.5k (+8,291k) | 46.6k / -30.0k (+8,423k) |
+| x3 | 75.6k / -58.3k (+12,588k) | 75.3k / -50.8k (+12,786k) | 72.4k / -51.3k (+12,618k) | 72.2k / -46.0k (+12,815k) |
+| x5 | 123.8k / -97.6k (+20,830k) | 123.3k / -85.1k (+21,159k) | 119.0k / -85.8k (+20,880k) | 118.6k / -76.1k (+21,209k) |
+On the ladder the two adds do combine (the 36 months of exact ladder rows): at x2 the worst week goes from -39.3k to -30.0k and DD from 50.1k to 46.6k; at x5 DD -5.2k and ww +21.5k. Forward (EX-GATE, 11-16..12-02, partial composition): v105 Asia +17,004 (DD 16.6k); with V2 x2 gA50K90 +17,890 (DD 15.5k; the 7 V2 trades are modelled / approximate: +886); whole book (v105 composition) -4.4k with V2 x2 gA50K90 -3.5k, DD 20.7k unchanged; with NFA x1 gA50K90 as well +10.1k, DD 14.8k, worst day -14.5k.
