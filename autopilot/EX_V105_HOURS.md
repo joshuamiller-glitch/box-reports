@@ -154,3 +154,33 @@ NESTED over the 16 cells x 4 lots (pick the lowest-DD add at income >= 97% insid
 Not landed yet: 
 
 BEST THREE PER WINDOW on this base: PRE-OPEN 08:30-09:30: HRT2_07 vol_750 avwap0830_break INV vr100_1.5 e_t60_s60 (KO FAIL: exact P2 big, P1 +1.7k < 60% of P0; five-of-five yes; DD 23.7k (-0.5k), ww -17.8k, luck 30 / 24, held-out 8 / 5, WF 54%); HRT2_04 vol_500 avwap0830_break INV e_t60_s60 (KO PASS, five-of-five; DD 24.0k, ww -17.9k, luck 28 / 19, held-out 4 / 4, WF 54%); HRT2_02 dlt_100 bollinger_break INV B_adx_di e_t20_s15 (KO PASS; DD 24.0k, ww -17.1k (+1.1k), luck 25 / 28, held-out 4 / 4, WF 42%). CLOSE 16:00-17:00: HRT5_05 rng_20 stoch_zone_break INV (KO FAIL: P0 -2.5k; DD 23.9k (-0.3k), luck 30 / 4, held-out 6 / 7, WF 46%); HRT5_03 rng_20 libpattern INV (KO fail; DD +0.3k); HRT5_02 (KO PASS but DD +1.5k). Nothing passes Josh's gates (KO, luck >= 27, held-out >= 8 / 8, WF above 58%): the best DD gain is 0.5k and held-out stays at 4-8 of 10. Nested over 16 cells x 4 lots: DD <= base 3/10, mean test +2.2%.
+
+
+## 7. READ ON THE REAL v108 (relay 21:30Z; +4,403k / DD 23.7k / ww -16.8k)
+
+LABELS: exact engine 1 lot (book MF1, fee in), 2023-09..2026-10 (2025-11 zeroed), IN-SAMPLE; added LINEARLY (k lots) to the exact v108 whole book (REAL v108 = Asia R454_AS_B16k_G50_75_cut15_TG + London R490_LO_LNG03_ext15tr50_x2_TG + NY AM R542_NFA_haltedNotCounting_gov_TG + NP R620_NP_NPA04x2_TG; reproduces EX-FIT +4,402k / DD 23.75k / ww -16.80k; layers not re-run): v108 = +4403k / DD 23.7k / ww -16.8k. HRT2 = pre-open 08:30-09:30 ET, HRT5 = close 16:00-17:00 ET. Knock-out = P0, P1, P2 > 0 and P1, P2 >= 60% of P0 on the exact series.
+
+| cell | exact P0..P4 $k | KO | five-of-five | corr with the whole book on its 60 worst days | best k | income % | DD | ww | luck DD / ww of 30 | held-out score / DD | WF(a) all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HRT2_01 | +6.0 / +8.4 / +10.2 / +4.0 / -0.4 | PASS | no | +0.11 | 1 | 100.7% | 24.2k (base 23.7k) | -16.7k (base -16.8k) | 18 / 15 | 4/10, 3/10 | 54% |
+| HRT2_02 | +3.8 / +4.5 / +3.0 / +7.5 / -0.2 | PASS | no | -0.07 | 1 | 100.3% | 23.7k (base 23.7k) | -15.7k (base -16.8k) | 20 / 28 | 4/10, 4/10 | 42% |
+| HRT2_03 | +8.5 / +2.6 / +4.7 / -1.4 / -1.0 | fail | no | +0.27 | 1 | 100.0% | 25.1k (base 23.7k) | -19.1k (base -16.8k) | 9 / 2 | 0/10, 0/10 | 39% |
+| HRT2_04 | +1.1 / +5.1 / +12.3 / +6.1 / +1.0 | PASS | yes | -0.00 | 1 | 100.2% | 27.5k (base 23.7k) | -16.6k (base -16.8k) | 1 / 19 | 3/10, 2/10 | 52% |
+| HRT2_05 | +5.3 / +3.7 / +13.6 / +2.6 / +3.7 | PASS | yes | +0.26 | 1 | 100.2% | 28.2k (base 23.7k) | -16.2k (base -16.8k) | 0 / 25 | 3/10, 2/10 | 40% |
+| HRT2_06 | +2.5 / -3.6 / +12.2 / +5.2 / +0.7 | fail | no | +0.06 | 1 | 100.1% | 25.2k (base 23.7k) | -17.3k (base -16.8k) | 6 / 11 | 3/10, 2/10 | 40% |
+| HRT2_07 | +7.2 / +1.7 / +19.2 / +2.8 / +3.2 | fail | yes | +0.12 | 1 | 100.5% | 23.7k (base 23.7k) | -16.4k (base -16.8k) | 30 / 24 | 5/10, 4/10 | 49% |
+| HRT2_08 | +8.9 / +7.0 / +2.7 / +8.3 / +9.6 | fail | yes | +0.09 | 1 | 100.8% | 24.6k (base 23.7k) | -15.2k (base -16.8k) | 4 / 30 | 6/10, 6/10 | 54% |
+| HRT5_01 | -0.7 / -2.5 / +11.8 / -4.1 / -7.2 | fail | no | -0.20 | 1 | 99.8% | 23.7k (base 23.7k) | -16.9k (base -16.8k) | 29 / 13 | 4/10, 5/10 | 55% |
+| HRT5_02 | +1.3 / +3.3 / +3.9 / -5.5 / -4.0 | PASS | no | +0.09 | 1 | 99.6% | 24.4k (base 23.7k) | -17.2k (base -16.8k) | 11 / 19 | 3/10, 3/10 | 36% |
+| HRT5_03 | -9.6 / -5.2 / +11.8 / -14.1 / -1.8 | fail | no | -0.05 | 1 | 99.6% | 24.4k (base 23.7k) | -17.0k (base -16.8k) | 18 / 15 | 1/10, 3/10 | 37% |
+| HRT5_04 | -1.3 / +4.8 / -2.9 / -0.8 / +4.7 | fail | no | -0.04 | 1 | 100.1% | 24.4k (base 23.7k) | -17.9k (base -16.8k) | 7 / 3 | 2/10, 4/10 | 37% |
+| HRT5_05 | -2.5 / +3.1 / +0.8 / -3.2 / -1.1 | fail | no | -0.26 | 1 | 99.9% | 23.4k (base 23.7k) | -17.5k (base -16.8k) | 29 / 4 | 7/10, 7/10 | 43% |
+| HRT5_06 | -12.5 / -9.5 / +2.8 / -12.0 / -9.9 | fail | no | -0.20 | 1 | 98.9% | 24.2k (base 23.7k) | -17.0k (base -16.8k) | 16 / 15 | 1/10, 1/10 | 28% |
+| HRT5_07 | +5.6 / -3.0 / -0.8 / -4.7 / -10.6 | fail | no | -0.17 | 1 | 99.1% | 23.9k (base 23.7k) | -17.6k (base -16.8k) | 26 / 7 | 5/10, 6/10 | 42% |
+| HRT5_08 | -14.4 / -6.7 / +3.6 / -12.4 / -11.9 | fail | no | -0.19 | 1 | 99.0% | 24.0k (base 23.7k) | -17.0k (base -16.8k) | 25 / 19 | 3/10, 6/10 | 42% |
+
+NESTED over the 16 cells x 4 lots (pick the lowest-DD add at income >= 97% inside 3 blocks, read on 2): DD <= base 2/10, income >= 97% 10/10, mean test DD change +3.2%; picks HRT2_08 x1, HRT2_07 x1, HRT2_08 x1, HRT2_07 x1, HRT2_08 x1, HRT5_01 x1, HRT2_07 x1, HRT2_08 x1, HRT5_04 x1, HRT5_01 x1
+
+Not landed yet: 
+
+On the real v108 none of the three requested cells helps: HRT2_04 (KO pass, five-of-five): DD 27.5k (+3.8k), luck 1 / 19, held-out 3 / 2; HRT2_07 (KO fail): DD 23.7k (flat), ww -16.4k (+0.4k), luck 30 / 24, held-out 5 / 4, WF 49%; HRT5_05 (KO fail, exact P0 -2.5k): DD 23.4k (-0.3k), luck 29 / 4, held-out 7 / 7, WF 43%. Nested over 16 x 4 lots DD <= base 2/10. v108 ENTRY-TIME TABLE (910 days, 21,173 entries, 15-minute ET blocks): ZERO-ENTRY blocks = 18:00-18:15 (the Asia 15-minute open delay), 08:30-09:30, 16:00-17:00 (17:00-18:00 = CME halt); thin: 18:45-19:00 (54 entries); every other 15-minute block has >= 90 entries; negative-net blocks (covered but losing): 01:45, 06:15, 07:15, 14:15, 14:30, 14:45. So the only NEW empty window beyond pre-open / close is 18:00-18:15 ET: searched now (session code 0 with an entry-time window 18:00-18:15, same no-L2 ladP population, fades included).
