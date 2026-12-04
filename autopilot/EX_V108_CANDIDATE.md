@@ -71,3 +71,25 @@ Corrected top rows (lots change, v108 base DD 23.75k): LNB07 -2: DD 22.50k, inco
 **(4) Is the LNB07 -2 gain one episode?** The deepest 10 v108 episodes (DD, v108 -> LNB07 -2): 2025-01-29..31 23.7 -> 22.5; 2025-12-08..10 23.4 -> 20.5; 2024-06-20..25 23.1 -> 22.5; 2026-06-25..26 22.5 -> 22.5; the other six are unchanged except the tenth 21.1 -> 21.0. So three episodes carry the whole DD change (4 of 10 lower, 0 higher), and the new DD 22.50k is the worst single day (wd -22.50k, 2026-06-25/26), which no lot change in London can lower; the floor of this book at these lots is that day. The week measure improves too (ww -16.80k -> -14.79k) and the 60 worst v105 days gain +76.4k (+18k more than v108's +58.1k), so it is not only one date, but the DD gain is three episodes.
 **(2) Combined rows (one change per session; changes in the same session are not additive):** greedy adds ONE change (LNB07 -2) and then stops: no second change in another session lowers DD below 22.50k with the knock-out passing (the best, MX16 -2, gives 22.24k but fails the knock-out at 96.0% income; AS V3A21 -1 22.50k also fails the knock-out). The relay pair LNB07 -2 + NPA02 +1: DD 23.13k (worse than either alone: 22.50k and 22.90k), income 100.0% of v108, ww -15.84k, wd -22.29k, 9 / 1 episodes, held-out 9 / 9, luck 30, WF 72 / 81 / 69, KO PASS both, 60-worst +78.6k. Pairs that keep 22.50k: LNB07 -2 + NPA04 +1 (income 99.8%, ww -14.95k, held-out 10 / 10, WF 75 / 81 / 69, KO pass, 60-worst +83.7k) and + MX16 -1 (98.4%). So: LNB07 -2 alone, or with NPA04 +1 (the same DD, +0.9% income), no stacking gain beyond the 22.50k floor.
 Ladders (x2 / x3 / x5) for LNB07 -2, NPA02 +1 and the pair: R653 sets queued (9 sets; the London and NY PM ones are what the rows need); forward for LNB07 -2 and NPA02 +1 requested from EX-GATE.
+
+## Ladders for the lot changes (exact, R653 sets landed; appended 20:26Z; code r655_lad.py)
+Other sessions as v108 ladders; London / NY PM replaced by the lot change scaled x k (events x k, stack cap x k).
+| scale | v108 income / DD / ww / wd | LNB07 -2 | NPA02 +1 | pair LNB07 -2 + NPA02 +1 |
+|---|---|---|---|---|
+| x1 | +4,402k / 23.75k / -16.80k / -22.50k | 22.50k / -14.79k / -22.50k (98.9%) | 22.90k / -16.35k / -22.29k (101.1%) | 23.13k / -15.84k / -22.29k (100.0%) |
+| x2 | +8,530k / 48.3k / -32.9k / -48.3k | +8,437k / 48.3k / -32.4k / -48.3k | +8,578k / 48.1k / -29.9k / -48.1k | +8,484k / 48.1k / -32.6k / -48.1k |
+| x3 | +12,963k / 70.5k / -46.9k / -70.5k | +12,823k / 70.5k / -48.1k / -70.5k | +13,036k / 70.6k / -45.4k / -70.1k | +12,896k / 70.6k / -48.5k / -70.1k |
+| x5 | +21,427k / 118.8k / -79.9k / -118.8k | +21,193k / 118.8k / -80.6k / -118.8k | +21,546k / 118.1k / -75.3k / -118.1k | +21,313k / 118.1k / -81.2k / -118.1k |
+**The LNB07 -2 DD gain exists only at x1: at x2, x3, x5 the DD equals v108's (48.3k, 70.5k, 118.8k) and the worst week is slightly worse (-32.4 vs -32.9 better at x2; -48.1 vs -46.9 and -80.6 vs -79.9 worse at x3 / x5).** At scale the DD is set by the worst day and episodes in other books, and London lots do not touch them. NPA02 +1 is the only change with a ladder benefit (x2 ww -29.9k vs -32.9k, x5 ww -75.3k vs -79.9k, DD -0.2k to -0.7k) and it earns more at every scale (+48k, +73k, +119k); it is the safer pick on the ladder; LNB07 -2 is the better x1 DD pick.
+
+## Forward 11-16..12-02 for the lot changes (EX-GATE exact forward runs, v108 four-session composition, only that book's lots changed; 13 days, one regime; appended 20:29Z)
+| change (lots) | net | DD | worst day | vs base |
+|---|---|---|---|---|
+| v108 base | +9,004 | 15,585 | -15,105 | |
+| London LNB07 -2 (x3 -> x1) | +7,922 | 18,352 | -16,301 | -1,082 |
+| NY PM NPA02 +1 (4 -> 5) | +6,385 | 16,525 | -15,095 | -2,618 |
+| Asia MX16 -1 (6 -> 5) | +8,448 | 15,416 | -13,896 | -556 |
+| NY PM NPA04 +1 (2 -> 3) | +7,631 | 15,585 | -15,105 | -1,373 |
+| London LNG03 +1 (2 -> 3) | +8,391 | 16,780 | -15,700 | -613 |
+| London LNB09 +1 (2 -> 3) | +8,760 | 16,885 | -14,470 | -244 |
+Net and DD without the +1,139 live NP-DOW / NP-BOND / V2 actuals. **No lot change improves the forward net; the two best in-sample changes make the forward worse: LNB07 -2 raises the forward DD from 15.6k to 18.4k, NPA02 +1 lowers net by 2.6k and raises DD to 16.5k.** Only MX16 -1 lowers the forward DD (15.4k, worst day -13.9k) at -0.6k net. Verdict: the lots surface is an in-sample DD gain of 1.0 to 1.25k (2.3% out of sample in the nested test) that the 13 forward days do not confirm; keep v108 lots as built. (Note: suffix signs as corrected above; the EX-GATE table labels "d1 (6 to 5 lots)" etc. are the same removed-lots convention.)
