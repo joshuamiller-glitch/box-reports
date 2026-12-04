@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-04 23:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-04 23:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-04 23:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 44628 s; ql_drivers alive before=32 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-04 23:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 45529 s; ql_drivers alive before=32 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-04 23:30Z
+2026-12-04 23:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,11 +22,11 @@ LATEST CORES.md LINE: 2026-12-04 23:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 174.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.44, 3.89, 5.31
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.16, 4.98, 5.46
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 62.13, 82.10, 78.96|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 96.77, 95.44, 86.59|/dev/md2         28T  2.9T   26T  11% /mnt/l2|84|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES

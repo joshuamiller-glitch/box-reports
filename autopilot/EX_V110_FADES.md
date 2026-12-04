@@ -52,3 +52,27 @@ SAME CELL, SAME SERIES: TL3_HF_FAM_04 = absorb len50 dz2.0 prog0.5, WITH, bare, 
 | FAM24 x1 | 7 | +15,463 | 14,771 | -1,109 |
 | FAM10 x3 | 2 | +16,733 | 17,086 | +161 |
 On the 13 forward days FAM04 and FAM24 LOSE against v110, and FAM10 x3 is flat on net and raises DD by 2.2k (2 events at 3 lots). Daily series /mnt/l2/l2vast/_fwd1116/fwd_v110_V110_<...>_daily.csv. 13 days is a short window; the in-sample gains (DD -0.05k to -0.25k) were marginal, and the forward does not support any of the three: label, not a gate.
+
+## FULL STACK ON THE EXACT NY AM GRAFTS (23:47Z; TL3_EXN_V110_FAM04_x1 / FAM24_x1 / FAM10_x3, 37 of 37 months; layer spec as coded: outside lots / governor / chop-count lists, inside the stack stop; code/nypm/v110_stack.py; ladders partly landed)
+| graft | months | income | DD | ww | wd | held-out | luck | WF | 60 worst days delta | KO 05-01 / 05-13 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| FAM_04 x1 absorb m30 09:30-12:00 | 37 | +4683k | 22.97k | -16.79k | -21.9k | 7/10, 7/10 | 30/30 | 79 / 73 / 54% | +7.0k | PASS / PASS |
+| FAM_24 x1 failed-breakout n20 INV m2 09:30-10:30 | 37 | +4644k | 22.97k | -16.08k | -22.2k | 10/10, 10/10 | 30/30 | 64 / 54 / 46% | +4.9k | FAIL / PASS |
+| FAM_10 x3 absorb m30 hma t60 09:30-12:00 | 37 | +4714k | 23.18k | -15.70k | -21.7k | 7/10, 7/10 | 29/30 | 75 / 81 / 77% | +8.2k | PASS / PASS |
+
+## single-day / episode breadth (with = graft, without = v110)
+| rule (with vs without) | DD gain (+ = rule lowers DD) | ww change | income change | gain left after the 1 most important day | after the 3 most important days | the 3 days carrying the gain | episodes (10 deepest of the without book) changed by >= 0.2k | top-episode share of the gain |
+|---|---|---|---|---|---|---|---|---|
+| FAM_04 x1 absorb m30 09:30-12:00 | +0.28k | -0.58k | +2.0% | +0.28k | +0.28k | 2023-09-07 (-0.2k); 2023-09-15 (-0.1k); 2023-09-21 (+0.3k) | 6 of 10 (5 better, 1 worse) | 33% |
+| FAM_24 x1 failed-breakout n20 INV m2 09:30-10:30 | +0.28k | +0.13k | +1.1% | +0.00k | +0.00k | 2025-12-09 (+0.7k); 2023-09-05 (+0.0k); 2023-09-06 (+0.9k) | 5 of 10 (5 better, 0 worse) | 53% |
+| FAM_10 x3 absorb m30 hma t60 09:30-12:00 | +0.07k | +0.51k | +2.6% | +0.00k | +0.00k | 2025-12-10 (+2.4k); 2023-09-07 (-2.4k); 2023-09-14 (-2.4k) | 5 of 10 (4 better, 1 worse) | 35% |
+
+NESTED among the grafts vs v110: picked 8/10; test DD <= v110 3; income >= 97% 8; mean test DD +1.6%; picks ['FAM_04', 'FAM_10', 'FAM_24']
+
+## LADDER (v110 sessions at x k: Asia R490_AS_v105_L, London R490_LO_LNG03ext_L, NP R520_NP_NPA04_L; NY AM = R800L ladder for v110 and V110L ladders for the grafts)
+  v110                                             x2 DD 47.5k ww -31.9k wd -47.5k | x3 DD 69.0k ww -48.3k wd -68.9k | x5 DD 116.4k ww -80.2k wd -116.4k
+  FAM_04 x1 absorb m30 09:30-12:00                 x2 DD 47.5k ww -32.5k wd -47.5k | x3 not landed | x5 not landed
+  FAM_24 x1 failed-breakout n20 INV m2 09:30-10:30 x2 not landed | x3 not landed | x5 not landed
+  FAM_10 x3 absorb m30 hma t60 09:30-12:00         x2 not landed | x3 not landed | x5 not landed
+
+Reading (exact grafts, v110 +4,592k / DD 23.25k / ww -16.21k / wd -22.2k): the linear screen holds closely (FAM_04 +4,683k / DD 22.97k; FAM_24 +4,644k / 22.97k; FAM_10 x3 +4,714k / 23.18k). The DD gain is +0.28k / +0.28k / +0.07k: marginal. Breadth: FAM_04's gain survives removing its three most important days (+0.28k left, 6 of the 10 deepest episodes changed, 5 better, 1 worse, top episode 33%) but its worst week gets 0.58k WORSE; FAM_24's and FAM_10's DD gains are single-day (0.00k left after the top day: 2025-12-09 +0.7k / 2025-12-10 +2.4k). Worst day: FAM_04 -21.9k (+0.3k), FAM_10 x3 -21.7k (+0.5k, the best), FAM_24 unchanged -22.2k; on v110's 60 worst days all three are positive (+7.0k / +4.9k / +8.2k). Held-out 7/7, 10/10, 7/7; luck 30 / 30 / 29; WF 79 / 73 / 54, 64 / 54 / 46, 75 / 81 / 77. Nested over the three grafts: picked in 8 of 10 splits, test DD <= v110 in only 3. Forward (EX-GATE, 13 days): -4.5k / -1.1k / +0.2k (DD +2.3k to +2.2k for FAM_04 / FAM_10). FAM_04 x2 ladder: DD 47.5k (v110 47.5k), ww -32.5k (v110 -31.9k): no change. x3 / x5 ladders and the NY PM exact grafts still landing.
