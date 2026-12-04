@@ -93,3 +93,43 @@ state for 11-25 (first day after the last row above if counted) ...; last counte
 
 ```
 Notes: print R (mbp-10 trades, front instrument, 09:30-16:00 ET): 11-16 481.50, 11-17 692.50, 11-18 403.75, 11-19 1,278.75, 11-20 1,527.75, 11-23 686.75, 11-24 511.75, 11-30 346.75, 12-01 472.75. NOT counted: 11-25 (the DBN chunk is truncated: only 251 distinct RTH minutes; a full tape would add a 983+ pt range and change the 11-30 ratio slightly), 11-26 Thanksgiving (210 minutes), 11-27 early close (225), 12-02 (the tape ends 13:00Z: 150 RTH minutes), 12-03 (no tape). The state of 12-02, 12-03 and 12-04 (last counted day = 12-01) is 0.871: NP-DOW full size; the state of 12-01 itself was 0.639 (half).
+
+## ADDENDUM: LNJ18 London-stack variants and the session stop-run halve for the OTHER sessions (exact, v98 base; hook sess_stop.py with shift_h 6 for Asia = the Asia trading day 18:00-02:00 ET)
+```
+v98 +4347k DD 26.0k ww -17.6k
+| row | income | % v93 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+| Asia stop-run halve: >= 1 opposite-side full stop | +4184k | 96.2% | 27.7k | -18.4k | -25.8k | 24.1k / 26.5k | 151.0 | 0/10, 3/10 | 26/30 |
+| Asia: >= 2 total | +4221k | 97.1% | 27.7k | -18.3k | -25.8k | 26.8k / 26.8k | 152.3 | 0/10, 3/10 | 26/30 |
+| London: >= 1 opposite | +4296k | 98.8% | 26.7k | -17.3k | -25.0k | 26.0k / 26.0k | 160.7 | 2/10, 3/10 | 21/30 |
+| London: >= 2 total | +4306k | 99.0% | 26.0k | -18.3k | -25.9k | 23.9k / 23.9k | 165.8 | 1/10, 6/10 | 28/30 |
+| NY PM: >= 1 opposite | +4346k | 100.0% | 27.1k | -18.8k | -25.3k | 21.9k / 21.9k | 160.5 | 5/10, 6/10 | 11/30 |
+| NY PM: >= 2 total | +4348k | 100.0% | 26.0k | -19.1k | -25.8k | 21.9k / 21.9k | 167.4 | 9/10, 10/10 | 25/30 |
+| LNJ18 x1 (ref) | +4355k | 100.2% | 26.9k | -17.0k | -25.8k | 21.9k / 21.9k | 161.7 | 6/10, 6/10 | 24/30 |
+| LNJ18 time exit 30 min | +4336k | 99.8% | 26.5k | -17.0k | -25.8k | 21.9k / 21.9k | 163.7 | 5/10, 6/10 | 21/30 |
+| LNJ18 time exit 45 min | +4353k | 100.1% | 26.3k | -17.0k | -25.8k | 21.9k / 21.9k | 165.2 | 6/10, 6/10 | 25/30 |
+| LNJ18 time exit 90 min | +4355k | 100.2% | 26.9k | -17.0k | -25.8k | 21.9k / 21.9k | 161.7 | 6/10, 6/10 | 24/30 |
+| LNJ18, London stack cap 21,600 | +4355k | 100.2% | 26.9k | -17.0k | -25.8k | 21.9k / 21.9k | 161.7 | 6/10, 6/10 | 24/30 |
+| LNJ18, stack cap 28,800 | +4355k | 100.2% | 26.9k | -17.0k | -25.8k | 21.9k / 21.9k | 161.7 | 6/10, 6/10 | 24/30 |
+| LNJ18, stack cap 36,000 | +4355k | 100.2% | 26.9k | -17.0k | -25.8k | 21.9k / 21.9k | 161.7 | 6/10, 6/10 | 24/30 |
+| LNJ18, London halt N 4 | +4346k | 100.0% | 26.9k | -17.0k | -26.3k | 21.9k / 21.9k | 161.4 | 3/10, 3/10 | 25/30 |
+WF equal-DD all / L26 / L13
+  Asia stop-run halve: >= 1 opposite-side full stop    33% / 19% / 8%
+  Asia: >= 2 total                                     33% / 19% / 0%
+  London: >= 1 opposite                                46% / 42% / 31%
+  London: >= 2 total                                   42% / 50% / 31%
+  NY PM: >= 1 opposite                                 42% / 62% / 69%
+  NY PM: >= 2 total                                    46% / 65% / 92%
+  LNJ18 x1 (ref)                                       49% / 69% / 92%
+  LNJ18 time exit 30 min                               45% / 69% / 85%
+  LNJ18 time exit 45 min                               57% / 65% / 85%
+  LNJ18 time exit 90 min                               49% / 69% / 92%
+  LNJ18, London stack cap 21,600                       49% / 69% / 92%
+  LNJ18, stack cap 28,800                              49% / 69% / 92%
+  LNJ18, stack cap 36,000                              49% / 69% / 92%
+  LNJ18, London halt N 4                               48% / 69% / 92%
+NESTED over the 14 exact rows: picked 5/10; test DD<=v98 0, income>=97% 4, mean test DD +5.1%
+
+```
+* (3) The stop-run halve is NY AM specific: Asia (>= 1 opposite / >= 2 total) RAISES DD to 27.7k and loses 2.9-3.8% income (held-out 0/10, 3/10); London >= 1 opposite 26.7k, >= 2 total 26.0k (nothing, held-out 1-2/10); NY PM >= 1 opposite 27.1k, >= 2 total 26.0k (nothing, 25/30 luck, held-out 9/10 and 10/10 but DD unchanged): no exact row passes outside NY AM.
+* (2) LNJ18 variants: the London stack cap (21,600 / 28,800 / 36,000) gives IDENTICAL rows (the cap never binds); halt N 4 is no better (worst day -26.3k); time exits 30 / 45 / 90 minutes: 26.5k / 26.3k / 26.9k (45 minutes best: DD 26.3k at 100.1%, held-out 6/10 and 6/10, WF 57%): none returns LNJ18 to the 26.0k of v98. LNJ18 stays a flat book (+7k) and is not worth building on top of v100.
