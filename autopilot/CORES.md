@@ -1,12 +1,3 @@
-2026-12-04 06:45Z | WARNING serverB below 85% busy for 7 readings in a row with jobs pending
-2026-12-04 06:45Z | WARNING serverD below 85% busy for 7 readings in a row with jobs pending
-2026-12-04 06:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 3241 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-04 06:50Z | box1: busy 13%, load1 3.04, workers 0, MemAvail 175 GB | server2: busy 84%, load1 52.06, workers 0, MemAvail 595 GB | pending box1-eligible 56 / server2-eligible 209 (shared queues count in both; unleased, not DONE) | serverA: busy 92%, load1 105.78, workers 105 (grid) + 2 (engine), 128 threads, MemAvail 1020 GB | serverB: busy 82%, load1 81.04, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 966 GB | serverC: busy 88%, load1 119.63, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1434 GB | serverD: busy 57%, load1 10.69, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-04 06:50Z | WARNING box1 below 85% busy for 26 readings in a row with jobs pending
-2026-12-04 06:50Z | WARNING serverB below 85% busy for 8 readings in a row with jobs pending
-2026-12-04 06:50Z | WARNING serverD below 85% busy for 8 readings in a row with jobs pending
-2026-12-04 06:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 3541 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-04 06:55Z | box1: busy 15%, load1 3.56, workers 0, MemAvail 175 GB | server2: busy 67%, load1 44.09, workers 0, MemAvail 859 GB | pending box1-eligible 56 / server2-eligible 203 (shared queues count in both; unleased, not DONE) | serverA: busy 61%, load1 79.34, workers 105 (grid) + 1 (engine), 128 threads, MemAvail 1021 GB | serverB: busy 62%, load1 88.77, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 955 GB | serverC: busy 64%, load1 99.84, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1431 GB | serverD: busy 0%, load1 0.11, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
 2026-12-04 06:55Z | WARNING box1 below 85% busy for 27 readings in a row with jobs pending
 2026-12-04 06:55Z | WARNING serverB below 85% busy for 9 readings in a row with jobs pending
 2026-12-04 06:55Z | WARNING serverD below 85% busy for 9 readings in a row with jobs pending
@@ -298,3 +289,12 @@
 2026-12-04 09:55Z | WARNING server2 below 85% busy for 11 readings in a row with jobs pending
 2026-12-04 09:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 14641 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-04 09:55Z | AUTO-FILL step run: dispatcher alive pid 3414907/3414908
+2026-12-04 10:00Z | box1: busy 12%, load1 3.33, workers 0, MemAvail 175 GB | server2: busy 60%, load1 39.77, workers 0, MemAvail 998 GB | pending box1-eligible 56 / server2-eligible 231 (shared queues count in both; unleased, not DONE) | serverA: busy 50%, load1 54.86, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1022 GB | serverB: busy 69%, load1 90.14, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 938 GB | serverC: busy 64%, load1 83.03, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1435 GB | serverD: busy 0%, load1 0.05, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-04 10:00Z | WARNING box1 below 85% busy for 64 readings in a row with jobs pending
+2026-12-04 10:00Z | WARNING serverA below 85% busy for 12 readings in a row with jobs pending
+2026-12-04 10:00Z | WARNING serverB below 85% busy for 12 readings in a row with jobs pending
+2026-12-04 10:00Z | WARNING serverC below 85% busy for 4 readings in a row with jobs pending
+2026-12-04 10:00Z | WARNING serverD below 85% busy for 12 readings in a row with jobs pending
+2026-12-04 10:00Z | WARNING server2 below 85% busy for 12 readings in a row with jobs pending
+2026-12-04 10:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 14940 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-04 10:00Z | AUTO-FILL step run: dispatcher alive pid 3414907/3414908
