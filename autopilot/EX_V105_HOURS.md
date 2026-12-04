@@ -184,3 +184,15 @@ NESTED over the 16 cells x 4 lots (pick the lowest-DD add at income >= 97% insid
 Not landed yet: 
 
 On the real v108 none of the three requested cells helps: HRT2_04 (KO pass, five-of-five): DD 27.5k (+3.8k), luck 1 / 19, held-out 3 / 2; HRT2_07 (KO fail): DD 23.7k (flat), ww -16.4k (+0.4k), luck 30 / 24, held-out 5 / 4, WF 49%; HRT5_05 (KO fail, exact P0 -2.5k): DD 23.4k (-0.3k), luck 29 / 4, held-out 7 / 7, WF 43%. Nested over 16 x 4 lots DD <= base 2/10. v108 ENTRY-TIME TABLE (910 days, 21,173 entries, 15-minute ET blocks): ZERO-ENTRY blocks = 18:00-18:15 (the Asia 15-minute open delay), 08:30-09:30, 16:00-17:00 (17:00-18:00 = CME halt); thin: 18:45-19:00 (54 entries); every other 15-minute block has >= 90 entries; negative-net blocks (covered but losing): 01:45, 06:15, 07:15, 14:15, 14:30, 14:45. So the only NEW empty window beyond pre-open / close is 18:00-18:15 ET: searched now (session code 0 with an entry-time window 18:00-18:15, same no-L2 ladP population, fades included).
+
+## 8. Window 18:00-18:15 ET (Asia 15-minute open delay), exact read on the real v108
+
+Base: v108 (+4,403k / DD 23.7k / ww -16.8k). All 126 rows landed. Exact 1-lot series added linearly, in-sample, layers not re-run.
+
+| cell | exact P0..P4 $k | KO | five-of-five | best k | DD | ww | luck DD / ww of 30 | held-out score / DD | WF |
+|---|---|---|---|---|---|---|---|---|---|
+| HRW_01 | -0.6 / +7.7 / -1.2 / +10.4 / +7.2 | fail | no | 1 | 24.9k | -15.6k | 6 / 25 | 3/10, 3/10 | 45% |
+| HRW_02 | -6.7 / +6.2 / -3.0 / +10.4 / -1.1 | fail | no | 1 | 24.0k | -17.4k | 24 / 7 | 3/10, 3/10 | 43% |
+| HRW_03 | +2.6 / +4.1 / -3.5 / -1.2 / +4.0 | fail | no | 1 | 23.7k | -15.4k | 26 / 26 | 5/10, 7/10 | 42% |
+
+Nested over 3 cells x 4 lots: DD <= base in 2/10 splits, mean test DD change +2.1%. No cell passes the gates. Tape P0 for HRW_01 was +13.7k; exact P0 is -0.6k.
