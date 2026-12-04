@@ -111,3 +111,96 @@ Reading: the headline 24.4k is the Jan 2025 episode (17-21 Jan plus the days bef
 - The seven recurring books (MX16, NMC01, NP-DOW, NP-BOND, NMA06, NMD03, NY-FIB: 61% of income) lose together in the deep windows; the bootstrap resamples weeks (all books together), so the correlation is kept, but the selection of the books and every dial (v84 -> v102) was made on these same weeks: forward DD is likely worse than the resampled median by the in-sample selection effect (the held-out blocks / WF in EX_STATE_OF_SEARCH.md are the out-of-sample evidence; the size of the selection effect is not measured here).
 - v84 uses non-TG fills (size-neutral stock fills), so the v84 -> v102 comparison mixes a fill convention with the strategy changes; v93 onward are TG.
 - Nov 2025 is missing in the sets (excluded); lots-scaled ladders are exact sets, caps scaled by lots; no financing, margin or fill-capacity effect at x3 / x5 (the NQ contracts at 16-lot entries on NMD03 x5 would be 80 lots: slippage not modelled beyond the size-neutral fills).
+
+---
+# ADDENDUM (4 Dec 2026, order 0535Z item C): p90 / p99 DD at x2 / x3 / x5 for v102 and v102 + NPA04 x2 key pair; paired comparison
+Same method (week blocks, 2,000 resamples per horizon, seed 11; stationary variant mean block 4 weeks). v102 + NPA04 key pair = Asia R182 + London + NY AM cap-3 + EX-NYPM TL3_EXN_KA4J_ext15tr50_cut15r38 (x1) and its exact ladder sets _L2 / _L3 / _L5 (key pair: target 37.5 / stop 25, trail 1.0R armed at 50%, cut 15 min R 0.38, 35-min exit). Code code/ex_fit/r385_boot2.py.
+
+### block
+
+| horizon | book | DD median | DD p90 | DD p99 | worst-week p1 | P(DD > own historical max) | income median |
+|---|---|---|---|---|---|---|---|
+| 6m | v102 x1 | 26.2k | 37.0k | 47.2k | -31.2k | 61% | +699k |
+| 6m | v102 + NPA04 pair x1 | 25.8k | 36.5k | 46.5k | -31.1k | 61% | +707k |
+| 6m | v102 x2 | 51.2k | 73.1k | 94.6k | -61.3k | 64% | +1346k |
+| 6m | v102 + NPA04 pair x2 | 50.6k | 71.1k | 90.3k | -61.9k | 60% | +1358k |
+| 6m | v102 x3 | 77.1k | 109.1k | 139.7k | -93.9k | 62% | +2047k |
+| 6m | v102 + NPA04 pair x3 | 76.2k | 108.1k | 136.9k | -94.8k | 60% | +2068k |
+| 6m | v102 x5 | 128.3k | 181.2k | 234.1k | -155.2k | 66% | +3393k |
+| 6m | v102 + NPA04 pair x5 | 126.0k | 178.0k | 226.6k | -156.7k | 60% | +3421k |
+| 12m | v102 x1 | 30.9k | 40.9k | 51.2k | -35.8k | 85% | +1392k |
+| 12m | v102 + NPA04 pair x1 | 30.3k | 39.9k | 49.6k | -36.5k | 86% | +1408k |
+| 12m | v102 x2 | 60.1k | 79.4k | 100.9k | -67.6k | 87% | +2676k |
+| 12m | v102 + NPA04 pair x2 | 59.0k | 78.7k | 98.9k | -69.0k | 85% | +2705k |
+| 12m | v102 x3 | 90.5k | 120.2k | 151.6k | -102.5k | 85% | +4074k |
+| 12m | v102 + NPA04 pair x3 | 89.4k | 118.2k | 148.1k | -104.7k | 85% | +4119k |
+| 12m | v102 x5 | 149.9k | 199.3k | 252.0k | -170.1k | 87% | +6735k |
+| 12m | v102 + NPA04 pair x5 | 147.6k | 195.0k | 244.3k | -173.7k | 85% | +6816k |
+| 24m | v102 x1 | 34.8k | 44.0k | 54.6k | -40.9k | 98% | +2796k |
+| 24m | v102 + NPA04 pair x1 | 34.2k | 42.7k | 52.9k | -40.7k | 98% | +2830k |
+| 24m | v102 x2 | 68.5k | 85.1k | 105.9k | -77.3k | 99% | +5388k |
+| 24m | v102 + NPA04 pair x2 | 67.0k | 83.6k | 105.9k | -75.8k | 98% | +5444k |
+| 24m | v102 x3 | 102.4k | 128.9k | 160.8k | -118.0k | 98% | +8195k |
+| 24m | v102 + NPA04 pair x3 | 100.8k | 125.2k | 156.4k | -115.8k | 98% | +8293k |
+| 24m | v102 x5 | 170.5k | 214.8k | 264.7k | -195.3k | 99% | +13561k |
+| 24m | v102 + NPA04 pair x5 | 166.8k | 207.6k | 258.3k | -191.6k | 98% | +13716k |
+
+### stationary
+
+| horizon | book | DD median | DD p90 | DD p99 | worst-week p1 | P(DD > own historical max) | income median |
+|---|---|---|---|---|---|---|---|
+| 6m | v102 x1 | 22.6k | 29.7k | 41.1k | -25.4k | 26% | +700k |
+| 6m | v102 + NPA04 pair x1 | 22.8k | 29.2k | 39.6k | -24.8k | 23% | +710k |
+| 6m | v102 x2 | 44.7k | 57.5k | 79.1k | -51.2k | 24% | +1350k |
+| 6m | v102 + NPA04 pair x2 | 44.4k | 57.3k | 79.7k | -50.8k | 25% | +1362k |
+| 6m | v102 x3 | 66.3k | 86.4k | 118.8k | -77.4k | 22% | +2049k |
+| 6m | v102 + NPA04 pair x3 | 67.0k | 85.7k | 118.1k | -72.8k | 26% | +2074k |
+| 6m | v102 x5 | 110.7k | 143.5k | 197.3k | -129.0k | 33% | +3388k |
+| 6m | v102 + NPA04 pair x5 | 111.0k | 142.0k | 193.4k | -123.7k | 26% | +3426k |
+| 12m | v102 x1 | 24.4k | 33.8k | 42.4k | -29.2k | 44% | +1401k |
+| 12m | v102 + NPA04 pair x1 | 23.7k | 33.3k | 41.6k | -28.3k | 43% | +1417k |
+| 12m | v102 x2 | 46.0k | 65.9k | 82.5k | -56.8k | 45% | +2697k |
+| 12m | v102 + NPA04 pair x2 | 46.6k | 65.2k | 81.1k | -57.0k | 48% | +2724k |
+| 12m | v102 x3 | 70.8k | 99.2k | 122.3k | -86.7k | 43% | +4103k |
+| 12m | v102 + NPA04 pair x3 | 70.4k | 98.2k | 122.1k | -87.0k | 48% | +4147k |
+| 12m | v102 x5 | 116.7k | 164.7k | 204.9k | -143.5k | 52% | +6778k |
+| 12m | v102 + NPA04 pair x5 | 116.5k | 162.6k | 201.0k | -144.0k | 48% | +6857k |
+| 24m | v102 x1 | 26.5k | 36.3k | 44.2k | -34.3k | 68% | +2802k |
+| 24m | v102 + NPA04 pair x1 | 26.1k | 35.9k | 43.3k | -33.0k | 63% | +2837k |
+| 24m | v102 x2 | 51.8k | 71.0k | 88.0k | -67.7k | 66% | +5394k |
+| 24m | v102 + NPA04 pair x2 | 51.0k | 69.8k | 85.9k | -65.8k | 71% | +5457k |
+| 24m | v102 x3 | 78.1k | 107.3k | 132.2k | -102.4k | 63% | +8205k |
+| 24m | v102 + NPA04 pair x3 | 76.9k | 105.3k | 130.1k | -100.1k | 71% | +8311k |
+| 24m | v102 x5 | 129.0k | 178.0k | 219.4k | -170.1k | 75% | +13590k |
+| 24m | v102 + NPA04 pair x5 | 126.8k | 174.6k | 215.5k | -165.9k | 70% | +13741k |
+
+### Paired by block: v102 + NPA04 key pair vs v102 (same resampled weeks)
+
+| mode | horizon | scale | P(pair DD < v102 DD) | median DD ratio | DD difference p10 / p90 | median income gain |
+|---|---|---|---|---|---|---|
+| block | 6m | x1 | 64% | 0.98 | -1.7k / +0.7k | +8k |
+| block | 6m | x2 | 59% | 0.99 | -3.2k / +1.6k | +13k |
+| block | 6m | x3 | 60% | 0.99 | -4.8k / +2.3k | +23k |
+| block | 6m | x5 | 64% | 0.98 | -8.6k / +3.7k | +35k |
+| block | 12m | x1 | 67% | 0.98 | -2.0k / +0.8k | +17k |
+| block | 12m | x2 | 60% | 0.99 | -3.8k / +1.8k | +28k |
+| block | 12m | x3 | 62% | 0.99 | -5.7k / +2.6k | +48k |
+| block | 12m | x5 | 67% | 0.98 | -10.5k / +3.8k | +74k |
+| block | 24m | x1 | 69% | 0.98 | -2.2k / +0.8k | +34k |
+| block | 24m | x2 | 63% | 0.99 | -4.3k / +1.9k | +57k |
+| block | 24m | x3 | 65% | 0.99 | -6.4k / +2.7k | +97k |
+| block | 24m | x5 | 69% | 0.98 | -11.2k / +3.8k | +150k |
+| stationary | 6m | x1 | 58% | 0.98 | -1.5k / +0.6k | +9k |
+| stationary | 6m | x2 | 48% | 1.00 | -2.6k / +1.6k | +14k |
+| stationary | 6m | x3 | 51% | 1.00 | -3.8k / +1.7k | +24k |
+| stationary | 6m | x5 | 56% | 0.99 | -7.5k / +2.5k | +38k |
+| stationary | 12m | x1 | 62% | 0.98 | -1.5k / +0.7k | +17k |
+| stationary | 12m | x2 | 45% | 1.00 | -2.8k / +1.9k | +29k |
+| stationary | 12m | x3 | 52% | 1.00 | -4.0k / +1.9k | +49k |
+| stationary | 12m | x5 | 56% | 1.00 | -7.5k / +3.2k | +74k |
+| stationary | 24m | x1 | 70% | 0.98 | -1.7k / +0.6k | +34k |
+| stationary | 24m | x2 | 47% | 1.00 | -2.9k / +1.9k | +57k |
+| stationary | 24m | x3 | 57% | 0.99 | -4.5k / +2.1k | +98k |
+| stationary | 24m | x5 | 60% | 1.00 | -8.1k / +3.1k | +148k |
+
+Reading: the key pair lowers the median 12-month DD by 0.6k at x1 (block 30.9k -> 30.3k, stationary 24.4k -> 23.7k), p90 by 1.0k (40.9k -> 39.9k) and p99 by 1.6k (51.2k -> 49.6k); at x5 the p90 falls 4.3k (199.3k -> 195.0k) and p99 7.7k (252.0k -> 244.3k). In the paired resamples the pair has the lower DD in 59-69% (block) and 45-70% (stationary) of the draws: the median DD ratio is 0.98-1.00 and the 10-90% range of the DD difference straddles zero (x1 12 months: -2.0k to +0.8k). Income gain: +17k per 12 months at x1 (+75k at x5). Verdict: the NPA04 key pair is an income add (+1.2% in every scenario) with a small, not clearly distinguishable DD benefit; the DD evidence (paired 59-69% block, 45-62% stationary at 12 months) is far weaker than the v84 -> v102 chain (90-97%). Its historical max DD at x2 (46.8k) is slightly above v102's (46.0k), x3 70.4k vs 70.8k, x5 about equal to v102's 116.7k. Same weaknesses as above.

@@ -53,3 +53,28 @@ NP-DOW 0.75 and NP-BOND skip leave-one-out on v102 is read in the swap table (v1
 
 ## Summary
 - Robust on every base: NY AM chop cap 3, NP-DOW 0.75, the Asia adds V3C18d15 and NPA02 (large: 4k of DD each). Interaction dependent / near zero on v102: NP-BOND skip (+0.2k DD, ww -0.2k) and NPA10 x2 (-0.2k DD). V3B16 and V2_pnf_7_1 are each worth about 1k DD (linear).
+
+## ADDENDUM (4 Dec): EXACT leave-one-out on v102 (sets TL3_EXF_R390_LOO_*, caps / layers re-run; 37 months, in-sample)
+
+v102 = +4,357k / DD 24.4k / ww -15.9k / wd -23.6k / score 178.4. Each row = v102 with ONE component removed from its session set (NP profit cap and AS loss cap rebuilt for the remaining lots). Columns "v102 minus without" = v102 value minus the without value (negative DD = v102 lower DD, i.e. the component earns its place). Luck / held-out / nested / WF test the component as the series (v102 - without) added to the without book (bar 27 of 30; held-out and nested out of 10; WF = equal-period switch walk-forward score of with vs without 155.4-style).
+
+| without | income k | DD k | ww k | wd k | score | DD (v102 - w/o) | ww (v102 - w/o) | income (v102 - w/o) k | luck | held-out score / DD | nested score / DD | WF with / without |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| minus BOND skip (keep NPA10, DOW75) | 4364 | 24.4 | -15.5 | -24.0 | 178.7 | +0.0 | -0.4 | -6 | 26 | 6 / 10 | 1 / 5 | 155.2 / 155.5 |
+| minus DOW75 (keep BOND skip, NPA10) | 4353 | 25.5 | -15.9 | -23.6 | 170.5 | -1.1 | +0.0 | +4 | 30 | 9 / 10 | 9 / 10 | 148.9 / 148.0 |
+| minus NPA02 x4 (NP profit cap re-run) | 4253 | 24.9 | -17.2 | -23.6 | 170.6 | -0.5 | +1.3 | +104 | 29 | 9 / 7 | 9 / 7 | 151.1 / 148.6 |
+| minus NPA10 x2 (existing R220 set) | 4304 | 24.7 | -16.4 | -24.7 | 174.5 | -0.2 | +0.4 | +54 | 29 | 10 / 10 | 10 / 10 | 155.4 / 151.9 |
+| minus V3B16 x3 (AS cap 25k) | 4226 | 25.4 | -16.1 | -23.6 | 166.1 | -1.0 | +0.2 | +132 | 28 | 9 / 6 | 9 / 7 | 146.6 / 144.7 |
+| minus V2_pnf_7_1 x3 (AS cap 25k) | 4246 | 25.4 | -16.7 | -23.6 | 167.0 | -1.0 | +0.8 | +112 | 27 | 9 / 8 | 9 / 8 | 154.5 / 144.9 |
+| minus V3C18d15 x4 (AS cap 24k) | 4186 | 24.4 | -18.5 | -23.1 | 171.4 | +0.0 | +2.6 | +171 | 29 | 10 / 9 | 10 / 9 | 153.4 / 149.2 |
+| minus V3B16 + V2_pnf (AS cap 22k) | 4114 | 25.4 | -18.7 | -23.6 | 161.7 | -1.0 | +2.8 | +243 | 30 | 10 / 9 | 10 / 10 | 146.2 / 140.3 |
+| minimal v102: minus BOND skip AND NPA10 (R220_NP_DOW75_TG) | 4310 | 24.5 | -16.2 | -24.0 | 176.3 | -0.0 | +0.3 | +47 | 30 | 10 / 9 | 10 / 9 | 154.5 / 153.3 |
+| minus NY chop (R90 no chop, exact set) | 4401 | 26.0 | -17.6 | -24.8 | 169.4 | -1.6 | +1.7 | -44 | 30 | 10 / 10 | 10 / 10 | 146.2 / 148.4 |
+
+## Reading
+- BOND skip from 15:00 (row 1): REMOVING it leaves DD 24.4k unchanged, worst week -15.5k (0.4k BETTER without), worst day -24.0k (0.4k worse), income +6k, score 178.7 vs 178.4. As a rule on v102 it fails luck (26 of 30 < 27) and held-out score (6 of 10), nested 1 of 5; walk-forward equal (155.2 vs 155.5). The relay can revert it: no DD cost, and it has no gate pass.
+- NP-DOW 0.75: keep. Removing it costs 1.1k DD (25.5k), luck 30, held-out 9 / 10, nested 9 / 10, WF 148.9 vs 148.0.
+- NPA02 x4 (exact, NP profit cap re-run): removing costs only 0.5k DD and 1.3k ww but 104k income (the linear estimate of 3.9k DD was wrong); keep for income.
+- NPA10 x2: removing costs 0.2k DD, 0.4k ww, 1.1k wd, 54k income; luck 29, held-out 10 / 10.
+- V3B16 x3 and V2_pnf_7_1 x3: each worth 1.0k DD (25.4k without) and 132k / 112k income; BOTH off together 25.4k (not additive: still 1.0k), ww -18.7k, income -243k; luck 28 / 27 / 30. V3C18d15 x4 is worth 0.0k DD but 2.6k ww, 0.5k wd and 171k income (the linear estimate of 4.0k DD was wrong: the Asia stack cap with the remaining lots absorbs it).
+- Minimal v102 (minus BOND skip AND NPA10 = R220_NP_DOW75_TG): DD 24.5k (+0.1k), ww -16.2k (-0.3k), wd -24.0k (-0.4k), income 4,310k (-47k, -1.1%), score 176.3 vs 178.4, luck 30, held-out 10 / 9, WF 154.5 vs 153.3. The two together buy 0.1k DD for 47k of income: not worth removing for DD; remove BOND skip only if a simpler rule set is preferred. The v93 / v96 luck of the whole minimal stack was not re-run.
