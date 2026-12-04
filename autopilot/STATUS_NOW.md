@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-04 05:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-04 05:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-04 05:30Z | AUTO-FILL step run: dispatcher alive pid 2618917/2618921
+LATEST CORES.md LINE: 2026-12-04 05:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 222 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-04 05:30Z
+2026-12-04 05:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-04 05:30Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 175.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.05, 4.89, 11.39
+Server 1 (this box): MemAvail 174.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.92, 7.70, 9.44
   by tag: 
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_HF_G332 (x2);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 88.42, 71.47, 73.63|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
+  top running jobs: 
+Server 2 (rs4 metal): load / disk / tp_launch procs: 101.20, 101.39, 90.51|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -36,5 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 88.42, 71.47, 73.63|/dev/md
 
 ## INBOX (last 5 received)
 20261204_0130Z_Josh-v99-LNJ18-NPA10-coded-checks.md 20261204_0205Z_Josh-v100-chop-rule-coded-next.md 20261204_0320Z_Josh-NPA04-NPC04-packs-missing-trigger-source.md 20261204_0435Z_Josh-v103-NPA04-coded-off-next-work.md 20261204_0535Z_Josh-keep-searching-new-families.md
-- lead 05:30Z INBOX 20261204_0535Z_Josh-keep-searching-new-families.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-- 05:30Z INBOX ack 05:35Z order (no build change; base stays v102). WORK: A. the seven recurring books lose TOGETHER: score every candidate cell (all sessions,
