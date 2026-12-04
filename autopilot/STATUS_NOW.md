@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-04 04:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-04 05:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-04 04:45Z | box1: busy 83%, load1 27.60, workers 17, MemAvail 138 GB | server2: busy 100%, load1 98.76, workers 40, MemAvail 841 GB | pending box1-eligible 3806 / server2-eligible 4582 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 180.08, workers 105 (grid) + 102 (engine), 128 threads, MemAvail 928 GB | serverB: busy 100%, load1 196.51, workers 105 (grid) + 100 (engine), 128 threads, MemAvail 874 GB | serverC: busy 100%, load1 264.71, workers 1 (grid) + 139 (engine), 128 threads, MemAvail 1306 GB | serverD: busy 100%, load1 149.00, workers 1 (grid) + 149 (engine), 64 threads, MemAvail 1347 GB
+LATEST CORES.md LINE: 2026-12-04 05:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 6 s; ql_drivers alive before=31 restarted=[]; workers 11
 
 ## UTC TIME WRITTEN
-2026-12-04 04:45Z
+2026-12-04 05:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-04 04:45Z | box1: busy 83%, load1 27.60, workers 1
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 136.2 GB; live reservations 10 (10 GB); workers 17, of which TP-adopted 17 (RSS 27.4 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 27.60, 28.54, 27.62
-  by tag: TOOLS quota 0 running 17 hungry False RSS 27.4 GB PSS 25.0 G
+Server 1 (this box): MemAvail 161.9 GB; live reservations 17 (17 GB); workers 11, of which TP-adopted 11 (RSS 11.6 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 21.49, 22.59, 24.72
+  by tag: SURVIVORS quota 0 running 11 hungry False RSS 11.6 GB PSS 10
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_HF_G342 (x14);TL3_EXG_TD_NY_MF11_n10p50f75_TG (x12);TL3_HF_G331 (x4);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 104.29, 98.37, 95.96|/dev/md2         28T  2.9T   26T  11% /mnt/l2|86|
+  top running jobs: TL3_EXG_TD_NP98_MF3_n10p00f75_TG (x18);TL3_EXG_TD_NP98_MF3_n10p25f50_TG (x8);TL3_EXG_TD_NP98_MF3_n5p25f75_TG (x7);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 93.50, 92.69, 93.71|/dev/md2         28T  2.9T   26T  11% /mnt/l2|84|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
