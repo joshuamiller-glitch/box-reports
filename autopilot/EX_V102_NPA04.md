@@ -190,3 +190,61 @@ READING. No variant lowers DD or worst week at income >= 97% on either base: eve
 | off_NPB04x3 | +4261k | 97.8% | 49.7k | -28.0k | -24.8k | 29.2k / 29.2k | 85.7 | 0/10, 0/10 | 12/30 | 27% / 23% / 15% | -25.9 / +33.2 / +51.1 / -17.4 / -77.5 | -128% / -197% | FAIL |
 
 READING. NO swap works: none of the 19 rows has income >= 97% and a lower DD or ww than v102 (24.4k / -15.9k). NP-DOW is worth +398k of the 4,357k and anchors the book: dropping it costs 8.9% income and raises DD to 39.6k (worst week -22.3k, worst day -22.0k); halving it costs 3.5% income and DD 27.6k. Every candidate replacement at lots that restore income >= 97% (NPB04 x3: 97.8%, DD 49.7k, ww -28.0k) carries a larger DD than DOW's own: the candidates are lower-R books whose lots have to be scaled 3-5x and their losses cluster with BOND / the other books (held-out DD 0/10 to 4/10). The only knock-out PASS (halve DOW + NPB04 x2: delta +2.1 / +14.3 / +32.8k) has DD 34.1k, held-out DD 0/10 and luck 8/30. NP-DOW stays; its recency (own H0 +66.7k, H1 +34.2k, H2 +13.1k; H2 = 20% of H0 fails the rule) is a feature of the book as the strongest recent book, not of the older half-years. A replacement search with L2 cells or other sessions' cells moved into NY PM is not covered here.
+
+## NPA02 LOTS 2 FULL DOSSIER on v102 and FINAL halt rows (EX-NYPM 05:35Z; code/nypm/rm_table3.py; all sets landed)
+### base B = v102 NY PM set as built (NPA10 + NPA02, no NPA04)
+| row | income | % base | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---| WF | delta H0..H4 | KO |
+| as built | +4357k | 100.0% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 178.4 | 0/10, 10/10 | 0/30 | 0% / 0% / 0% | +0.0 / +0.0 / +0.0 / +0.0 / +0.0 | 0% / 0% | FAIL |
+| stack tags BOND+DOW only (small books outside Y), Y 6000 | +4378k | 100.5% | 24.7k | -15.9k | -24.7k | 20.7k / 20.7k | 177.5 | 5/10, 5/10 | 0/30 | 15% / 12% / 15% | +13.3 / -3.0 / +4.0 / +6.8 / -0.4 | -23% / 30% | FAIL |
+| stack tags BOND+DOW only, Y 8000 | +4385k | 100.6% | 24.7k | -15.9k | -24.7k | 20.7k / 20.7k | 177.8 | 6/10, 5/10 | 0/30 | 13% / 8% / 15% | +13.3 / -3.0 / +7.1 / +9.9 / +0.8 | -23% / 53% | FAIL |
+| no stack hook (own halts only) | +4379k | 100.5% | 24.7k | -15.9k | -24.7k | 20.7k / 20.7k | 177.6 | 5/10, 5/10 | 3/30 | 13% / 8% / 15% | +13.3 / -2.2 / -2.4 / +9.9 / +2.7 | -17% / -18% | FAIL |
+| stack mode close (flat), all books | +4298k | 98.6% | 24.4k | -15.9k | -22.2k | 20.7k / 20.7k | 176.0 | 3/10, 8/10 | 29/30 | 25% / 19% / 15% | -3.5 / +0.8 / -5.5 / -41.1 / -10.4 | -23% / 155% | FAIL |
+| stack BOND+DOW only, mode close | +4373k | 100.4% | 24.7k | -15.9k | -24.7k | 20.7k / 20.7k | 177.3 | 5/10, 5/10 | 22/30 | 19% / 15% / 23% | +14.0 / -2.2 / +9.7 / +6.8 / -12.5 | -16% / 69% | FAIL |
+| stack Y 8000 all books | +4383k | 100.6% | 24.7k | -15.9k | -24.7k | 20.7k / 20.7k | 177.7 | 5/10, 5/10 | 3/30 | 15% / 12% / 15% | +13.3 / +0.0 / +4.6 / +9.2 / -1.6 | 0% / 34% | FAIL |
+| stack Y 10000 all books | +4377k | 100.4% | 24.7k | -15.9k | -24.7k | 20.7k / 20.7k | 177.5 | 6/10, 5/10 | 3/30 | 12% / 8% / 15% | +13.3 / +0.0 / -4.8 / +9.9 / +1.0 | 0% / -36% | FAIL |
+### base A = v102 NY PM set + NPA04 x2 (A)
+| row | income | % base | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---| WF | delta H0..H4 | KO |
+| as built | +4407k | 100.0% | 23.9k | -15.0k | -22.6k | 19.6k / 20.1k | 184.2 | 0/10, 10/10 | 0/30 | 0% / 0% / 0% | +0.0 / +0.0 / +0.0 / +0.0 / +0.0 | 0% / 0% | FAIL |
+| stack tags BOND+DOW only (small books outside Y), Y 6000 | +4418k | 100.2% | 23.9k | -15.0k | -23.7k | 19.6k / 20.1k | 184.6 | 6/10, 7/10 | 8/30 | 16% / 15% / 15% | +13.3 / -12.1 / +3.6 / +5.9 / +0.1 | -91% / 27% | FAIL |
+| stack tags BOND+DOW only, Y 8000 | +4425k | 100.4% | 23.9k | -15.0k | -23.7k | 19.6k / 20.1k | 184.9 | 6/10, 7/10 | 9/30 | 16% / 12% / 15% | +13.3 / -12.1 / +6.8 / +8.9 / +1.3 | -91% / 51% | FAIL |
+| no stack hook (own halts only) | +4418k | 100.3% | 23.9k | -15.0k | -23.7k | 19.6k / 20.1k | 184.7 | 6/10, 7/10 | 5/30 | 16% / 12% / 15% | +13.3 / -11.3 / -2.8 / +8.9 / +3.1 | -85% / -21% | FAIL |
+| stack mode close (flat), all books | +4341k | 98.5% | 23.9k | -15.0k | -22.5k | 19.6k / 20.1k | 181.5 | 1/10, 10/10 | 29/30 | 27% / 19% / 15% | -3.3 / -7.2 / -7.5 / -39.6 / -8.3 | 223% / 229% | FAIL |
+| stack BOND+DOW only, mode close | +4413k | 100.1% | 23.9k | -15.0k | -23.7k | 19.6k / 20.1k | 184.4 | 5/10, 7/10 | 25/30 | 21% / 19% / 23% | +14.0 / -11.3 / +9.3 / +5.9 / -12.0 | -81% / 67% | FAIL |
+| stack Y 8000 all books | +4426k | 100.4% | 23.9k | -15.0k | -23.7k | 19.6k / 20.1k | 185.0 | 6/10, 7/10 | 3/30 | 15% / 12% / 15% | +13.3 / -9.6 / +4.7 / +12.4 / -1.6 | -72% / 35% | FAIL |
+| stack Y 10000 all books | +4416k | 100.2% | 23.9k | -15.0k | -23.7k | 19.6k / 20.1k | 184.6 | 6/10, 7/10 | 7/30 | 15% / 12% / 15% | +13.3 / -9.6 / -5.1 / +8.9 / +2.0 | -72% / -38% | FAIL |
+
+### NPA02 LOTS 2 DOSSIER (base v102 as built = NPA02 x4)
+own series NPA02 x4 H0..H4 +7.4 / +21.0 / +24.6 / +18.5 / +7.5 | 285% / 333% KO PASS ; NPA02 x2 +3.4 / +10.5 / +12.3 / +9.2 / +3.7 | 307% / 359% KO PASS
+delta lots2 - lots4 H0..H4 -5.0 / -11.9 / -13.2 / -9.2 / -3.7 | 235% / 262%
+lots 2 vs NO NPA02 (value of the 2 lots) H0..H4 -10.2 / +9.3 / +17.2 / +25.1 / +3.7 | -92% / -169% KO FAIL
+| row | income | % v102 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+| v102 x4 | +4357k | 100.0% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 178.4 | 0/10, 10/10 | 0/30 |
+| lots 2 | +4307k | 98.8% | 23.7k | -14.1k | -23.6k | 20.5k / 20.5k | 181.5 | 5/10, 8/10 | 30/30 | WF 48% / 65% / 92% |
+| lots 3 | +4354k | 99.9% | 24.4k | -15.4k | -23.6k | 20.7k / 20.7k | 178.3 | 3/10, 10/10 | 8/30 | WF 10% / 12% / 15% |
+| lots 5 | +4403k | 101.0% | 25.4k | -17.4k | -23.6k | 20.9k / 20.9k | 173.6 | 4/10, 2/10 | 9/30 | WF 48% / 31% / 8% |
+| minus NPA02 | +4253k | 97.6% | 24.9k | -17.2k | -23.6k | 20.2k / 20.5k | 170.6 | 1/10, 4/10 | 28/30 | WF 31% / 35% / 38% |
+| lots2 key C15_50 | +4312k | 99.0% | 23.6k | -14.6k | -23.6k | 19.9k / 21.9k | 182.4 | 5/10, 7/10 | 30/30 | WF 48% / 54% / 69% |
+| lots2 key G75_90C30 | +4309k | 98.9% | 23.6k | -14.3k | -23.6k | 20.0k / 20.0k | 182.3 | 5/10, 8/10 | 30/30 | WF 55% / 77% / 100% |
+| lots2 key G50_75C15 | +4303k | 98.7% | 24.2k | -14.8k | -23.6k | 20.4k / 20.4k | 178.1 | 4/10, 7/10 | 29/30 | WF 55% / 73% / 92% |
+| lots2 key trcut_C30 | +4305k | 98.8% | 23.7k | -14.2k | -23.6k | 20.5k / 20.5k | 181.4 | 5/10, 8/10 | 30/30 | WF 48% / 65% / 92% |
+NESTED over 8 stacks (pick on 3 of 5 periods, test on 2): picked 8/10; test DD <= base 5; income >= 97% 8; mean test DD -0.0%; picks ['lots 2', 'lots2 key C15_50']
+FIRST-HALF FIT (2023-09..2025-04-29): lots choice on first half = lots2 key C15_50
+  second half v102 x4                +2459k DD 23.6k ww -11.2k wd -23.6k
+  second half lots 2                 +2429k DD 23.6k ww -14.1k wd -23.6k
+  second half lots 3                 +2457k DD 23.6k ww -11.2k wd -23.6k
+  second half lots 5                 +2485k DD 23.6k ww -9.6k wd -23.6k
+  second half minus NPA02            +2413k DD 24.2k ww -17.2k wd -23.6k
+  second half lots2 key C15_50       +2430k DD 23.6k ww -14.6k wd -23.6k
+  second half lots2 key G75_90C30    +2437k DD 23.6k ww -14.3k wd -23.6k
+  second half lots2 key G50_75C15    +2432k DD 23.6k ww -13.7k wd -23.6k
+  second half lots2 key trcut_C30    +2429k DD 23.6k ww -14.1k wd -23.6k
+LUCK of the lots-2 delta (transplanted, NOT re-run through those bases layers): v102 30/30, v93 23/30, v96 22/30 (v93 / v96 NY AM partner as in r340_ko)
+
+LADDER (partners Asia R190 K_L<k>, London SN<k>_LO, NY AM R262 opp1 L<k>):
+  lots 2 set: x2 +8249k DD 44.7k ww -32.2k wd -44.7k | x3 +12541k DD 68.0k ww -48.8k wd -66.3k | x5 +20741k DD 112.0k ww -81.1k wd -110.8k
+  v102 as built: x2 +8344k DD 45.9k ww -29.0k wd -44.4k | x3 +12691k DD 70.8k ww -44.8k wd -66.3k | x5 +21005k DD 116.7k ww -73.7k wd -110.7k
+
+READING. (a) Halt lever, final (both bases): no variant lowers DD or worst week; best income variants +0.3 to +0.4% (stack Y 8000: +4,426k on base A) with worst day -22.6k -> -23.7k and luck 3-9 of 30; stack mode close gives wd -22.5k (+0.1k on base A) at income 98.5%, held-out 1/10 and 10/10 DD, luck 29/30, WF 27 / 19 / 15%: neutral. (b) NPA02 lots 2 on v102: +4,307k (98.8%) / DD 23.7k / ww -14.1k / wd -23.6k / held-out 5/10 and 8/10 / luck 30 (v93 23, v96 22 transplanted, label) / WF 48 / 65 / 92%; nested picks lots 2 or its C15_50 key in 8 of 10 splits, test DD <= base in 5 of 8, income >= 97% in 8; own series KO PASS (307% / 359%); delta lots2 - lots4 is a stake reduction, not a book. Key pair at 2 lots: G75_90C30 = +4,309k (98.9%) / DD 23.6k / ww -14.3k / wd -23.6k / 5/10, 8/10 / luck 30 / WF 55 / 77 / 100%; C15_50 +4,312k / 23.6k / -14.6k; (the two best). FORWARD CHECK FAILS: with the lots choice fitted on the first half (2023-09..2025-04-29, which picks lots 2 key C15_50) the second half shows DD unchanged (23.6k) and worst week WORSE (-14.6k vs -11.2k for lots 4); the worst-week gain of lots 2 lives in the first half. LADDER: lots 2 set x2 / x3 / x5 DD 44.7k / 68.0k / 112.0k (v102 as built 45.9k / 70.8k / 116.7k, -2.6% to -4%) but worst week -32.2k / -48.8k / -81.1k vs -29.0k / -44.8k / -73.7k as built: DD ladder better, ww ladder worse. VERDICT: lots 2 (with key G75_90C30) is a modest stake reduction that lowers DD 0.7-0.8k and ww 1.6-1.8k at 1.1% income with 30/30 luck; it does not carry forward on worst week in the second half and has a worse ww ladder; relay can code lots, Josh's choice, not a pass of every gate.
