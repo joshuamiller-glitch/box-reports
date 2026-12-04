@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-04 01:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-04 02:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-04 01:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 33318 s; ql_drivers alive before=30 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-04 02:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 34218 s; ql_drivers alive before=30 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-04 01:45Z
+2026-12-04 02:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,11 +22,11 @@ LATEST CORES.md LINE: 2026-12-04 01:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 175.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.13, 5.37, 5.48
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.67, 4.06, 4.67
   by tag: 
   cell-months finished last hour (DONE markers): 
-  top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 100.00, 98.45, 96.64|/dev/md2         28T  2.9T   26T  11% /mnt/l2|84|
+  top running jobs: TL3_NYE_B029c1536_ALNCT63m (x1);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 92.75, 92.37, 94.03|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 100.00, 98.45, 96.64|/dev/m
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261203_2235Z_Josh-neighbours-is-a-label-and-v96.md 20261203_2243Z_Josh-profit-protection-on-every-new-book.md 20261203_2352Z_Josh-v97-keys-in-next-survivors-and-sizer-scope.md 20261204_0055Z_Josh-v98-two-NYPM-rules-coded-checks.md 20261204_0130Z_Josh-v99-LNJ18-NPA10-coded-checks.md
+20261203_2243Z_Josh-profit-protection-on-every-new-book.md 20261203_2352Z_Josh-v97-keys-in-next-survivors-and-sizer-scope.md 20261204_0055Z_Josh-v98-two-NYPM-rules-coded-checks.md 20261204_0130Z_Josh-v99-LNJ18-NPA10-coded-checks.md 20261204_0205Z_Josh-v100-chop-rule-coded-next.md
