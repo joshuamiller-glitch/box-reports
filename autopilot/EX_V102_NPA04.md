@@ -132,3 +132,19 @@ NY PM NEW BOOKS exact on v102 (adds as MF33)
 | NPB04x1 | not landed |
 
 READING (snapshot). NPA02: lots 2 = +4,307k (98.8%) / DD 23.7k (-0.7k) / ww -14.1k (+1.8k) / wd unchanged, held-out 5/10 and 8/10, luck 30/30: a lower-DD and lower-worst-week version at 1.2% income cost, the own series is half the x4 (own KO unchanged: PASS). Lots 3 and 5 and the key variants do not beat x4 on DD and ww (key C15_50: ww -15.3k, +0.4k income, luck 19; G75_90C30: L13 DD 19.8k, KO fail by H1/H2 ratio). The delta KO of the lots / key rows is not a book test (variant minus base). v102 minus NPA02: income -104k, DD +0.5k, ww -1.3k, held-out 1/10 and 4/10: removal costs; the H0 negative is the 2026-06-09 halt interaction (-13.6k). NY AM removals: NMD03 x16 passes both (delta 122% / 71%), NMC01 delta passes (61% / 153%) though own fails, FIB fails on delta (H2 59%), NMA06 fails both (53% / 35%), NMA04 fails (H1 -9%). Whole-book effect of removing any NY AM book raises DD by 4-5k except NMA04 (+0.8k, ww +1.3k better without it: NMA04 off is the candidate). NY PM new books (exact): NPD20 / NPD13 / NPD22 all fail the delta KO (H0 negative) despite the linear screen: exact layer interplay differs from linear. 
+
+## NY PM NEW BOOKS, exact on v102 (final of this round; EX-NYPM 04:05Z)
+|---|---|---|---|---|---|---|---|
+| row | income | % v102 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+| NPD20x1 | +4366k | 100.2% | 24.7k | -15.8k | -24.0k | 20.3k / 20.3k | 176.7 | 2/10, 2/10 | 22/30 | delta -18.8 / +25.3 / +7.6 / -22.3 / +5.0 | -134% / -40% KO FAIL |
+| NPD13x1 | +4396k | 100.9% | 24.3k | -16.7k | -24.0k | 20.3k / 20.3k | 180.8 | 5/10, 6/10 | 27/30 | delta -6.0 / +28.2 / +11.0 / -12.8 / +5.9 | -471% / -183% KO FAIL |
+| NPD22x1 | +4325k | 99.3% | 25.5k | -17.0k | -20.4k | 21.3k / 21.3k | 169.5 | 2/10, 2/10 | 18/30 | delta -21.4 / +10.9 / +4.2 / -22.4 / +3.9 | -51% / -20% KO FAIL |
+| NPD23x1 | +4326k | 99.3% | 25.5k | -14.9k | -23.5k | 19.9k / 20.8k | 169.6 | 2/10, 2/10 | 17/30 | delta -23.9 / +12.8 / -0.4 / -31.0 / +6.2 | -54% / 2% KO FAIL |
+| NPD27x2 | +4347k | 99.8% | 24.4k | -15.5k | -23.6k | 20.1k / 20.3k | 178.0 | 9/10, 7/10 | 15/30 | delta +2.5 / +5.9 / -0.2 / -0.2 / +2.8 | 238% / -6% KO FAIL |
+| NPD25x1 | +4332k | 99.4% | 25.5k | -15.3k | -22.9k | 21.0k / 21.0k | 169.7 | 3/10, 2/10 | 17/30 | delta -21.7 / +13.4 / -1.1 / -16.9 / -2.7 | -62% / 5% KO FAIL |
+| NPD10x1 | +4395k | 100.9% | 26.9k | -16.7k | -25.0k | 21.0k / 21.0k | 163.3 | 2/10, 1/10 | 10/30 | delta -5.9 / +31.9 / +10.7 / -17.4 / +8.6 | -543% / -183% KO FAIL |
+| NPD26x1 | +4327k | 99.3% | 25.5k | -15.6k | -22.9k | 21.0k / 21.0k | 169.5 | 3/10, 2/10 | 17/30 | delta -23.0 / +14.2 / -0.2 / -19.7 / -2.0 | -62% / 1% KO FAIL |
+| NPC05x1 | +4309k | 98.9% | 26.9k | -20.5k | -20.7k | 20.7k / 20.7k | 160.5 | 2/10, 2/10 | 24/30 | delta -28.7 / +1.4 / +12.7 / -33.6 / +3.6 | -5% / -44% KO FAIL |
+| NPB04x1 | +4451k | 102.2% | 30.4k | -15.7k | -24.7k | 23.1k / 24.7k | 146.3 | 1/10, 1/10 | 8/30 | delta +8.6 / +45.1 / +14.9 / -12.5 / +11.9 | 525% / 174% KO PASS |
+
+READING: of 10 exact adds only NPB04 x1 passes the knock-out on its delta (H0 +8.6k, H1 +45.1k, H2 +14.9k) and it is a DD book in the wrong direction (DD 30.4k, luck 8/30, held-out 1/10). NPD27 x2 is neutral (DD 24.4k, ww -15.5k, held-out 9/10 and 7/10, luck 15/30, KO fail by H2 -6%). No no-L2 NY PM book clears KO + DD on v102; the linear screen overstates (exact layer interplay). Asia / London removal rows (TL3_EXN_RM_AS_*, _LO_*) are still queued: rerun code/nypm/rm_table2.py.
