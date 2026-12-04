@@ -1,11 +1,3 @@
-2026-12-04 18:25Z | box1: busy 21%, load1 5.65, workers 0, MemAvail 174 GB | server2: busy 80%, load1 49.71, workers 0, MemAvail 807 GB | pending box1-eligible 56 / server2-eligible 232 (shared queues count in both; unleased, not DONE) | serverA: busy 94%, load1 128.92, workers 105 (grid) + 41 (engine), 128 threads, MemAvail 984 GB | serverB: busy 51%, load1 72.04, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 962 GB | serverC: busy 86%, load1 113.65, workers 1 (grid) + 8 (engine), 128 threads, MemAvail 1416 GB | serverD: busy 29%, load1 3.36, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-04 18:25Z | WARNING box1 below 85% busy for 165 readings in a row with jobs pending
-2026-12-04 18:25Z | WARNING serverB below 85% busy for 13 readings in a row with jobs pending
-2026-12-04 18:25Z | WARNING serverD below 85% busy for 13 readings in a row with jobs pending
-2026-12-04 18:25Z | WARNING server2 below 85% busy for 13 readings in a row with jobs pending
-2026-12-04 18:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 26329 s; ql_drivers alive before=32 restarted=[]; workers 0
-2026-12-04 18:25Z | AUTO-FILL step run: dispatcher alive pid 656574/656580
-2026-12-04 18:30Z | box1: busy 25%, load1 15.48, workers 0, MemAvail 164 GB | server2: busy 68%, load1 46.71, workers 0, MemAvail 789 GB | pending box1-eligible 56 / server2-eligible 238 (shared queues count in both; unleased, not DONE) | serverA: busy 81%, load1 89.76, workers 105 (grid) + 3 (engine), 128 threads, MemAvail 1020 GB | serverB: busy 69%, load1 89.95, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 949 GB | serverC: busy 24%, load1 9.01, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1430 GB | serverD: busy 50%, load1 101.01, workers 1 (grid) + 109 (engine), 64 threads, MemAvail 1375 GB
 2026-12-04 18:30Z | WARNING box1 below 85% busy for 166 readings in a row with jobs pending
 2026-12-04 18:30Z | WARNING serverB below 85% busy for 14 readings in a row with jobs pending
 2026-12-04 18:30Z | WARNING serverD below 85% busy for 14 readings in a row with jobs pending
@@ -298,3 +290,12 @@
 2026-12-04 22:25Z | WARNING server2 below 85% busy for 2 readings in a row with jobs pending
 2026-12-04 22:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 40729 s; ql_drivers alive before=32 restarted=[]; workers 0
 2026-12-04 22:25Z | AUTO-FILL step run: dispatcher alive pid 1385170/1385174
+2026-12-04 22:30Z | box1: busy 13%, load1 3.67, workers 0, MemAvail 175 GB | server2: busy 81%, load1 52.72, workers 0, MemAvail 670 GB | pending box1-eligible 56 / server2-eligible 238 (shared queues count in both; unleased, not DONE) | serverA: busy 99%, load1 145.97, workers 105 (grid) + 24 (engine), 128 threads, MemAvail 998 GB | serverB: busy 67%, load1 90.30, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 945 GB | serverC: busy 81%, load1 131.53, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1399 GB | serverD: busy 1%, load1 0.10, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-04 22:30Z | WARNING box1 below 85% busy for 214 readings in a row with jobs pending
+2026-12-04 22:30Z | WARNING serverB below 85% busy for 3 readings in a row with jobs pending
+2026-12-04 22:30Z | WARNING serverC below 85% busy for 12 readings in a row with jobs pending
+2026-12-04 22:30Z | WARNING serverD below 85% busy for 12 readings in a row with jobs pending
+2026-12-04 22:30Z | WARNING server2 below 85% busy for 3 readings in a row with jobs pending
+2026-12-04 22:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 41028 s; ql_drivers alive before=32 restarted=[]; workers 0
+2026-12-04 22:30Z | AUTO-FILL step run: dispatcher DEAD -> restarted
+2026-12-04 22:30Z | HOST SLOT_HEAL PRODUCING NOTHING (22:30Z W-GRIDOPS SELF-HEAL: server2 engine slots 0 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1385174, supervisor restarts it (once per 30 min per hos)
