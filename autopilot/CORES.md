@@ -1,11 +1,3 @@
-2026-12-04 05:25Z | WARNING serverB below 85% busy for 2 readings in a row with jobs pending
-2026-12-04 05:25Z | WARNING serverD below 85% busy for 2 readings in a row with jobs pending
-2026-12-04 05:25Z | WARNING server2 below 85% busy for 2 readings in a row with jobs pending
-2026-12-04 05:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 765 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-04 05:25Z | AUTO-FILL step run: dispatcher alive pid 2618917/2618921
-2026-12-04 05:30Z | box1: busy 13%, load1 4.05, workers 0, MemAvail 175 GB | server2: busy 85%, load1 78.95, workers 44, MemAvail 541 GB | pending box1-eligible 56 / server2-eligible 288 (shared queues count in both; unleased, not DONE) | serverA: busy 87%, load1 147.43, workers 105 (grid) + 99 (engine), 128 threads, MemAvail 980 GB | serverB: busy 87%, load1 181.61, workers 105 (grid) + 98 (engine), 128 threads, MemAvail 875 GB | serverC: busy 98%, load1 234.10, workers 1 (grid) + 138 (engine), 128 threads, MemAvail 1346 GB | serverD: busy 59%, load1 140.71, workers 1 (grid) + 150 (engine), 64 threads, MemAvail 1355 GB
-2026-12-04 05:30Z | WARNING box1 below 85% busy for 10 readings in a row with jobs pending
-2026-12-04 05:30Z | WARNING serverD below 85% busy for 3 readings in a row with jobs pending
 2026-12-04 05:30Z | WARNING server2 below 85% busy for 3 readings in a row with jobs pending
 2026-12-04 05:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1065 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-04 05:30Z | AUTO-FILL step run: dispatcher alive pid 2618917/2618921
@@ -298,3 +290,12 @@
 2026-12-04 09:05Z | box1: busy 21%, load1 4.88, workers 0, MemAvail 175 GB | server2: busy 68%, load1 43.61, workers 0, MemAvail 898 GB | pending box1-eligible 56 / server2-eligible 231 (shared queues count in both; unleased, not DONE) | serverA: busy 79%, load1 82.69, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1022 GB | serverB: busy 78%, load1 89.86, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 954 GB | serverC: busy 82%, load1 124.52, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1422 GB | serverD: busy 12%, load1 1.36, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
 2026-12-04 09:05Z | WARNING box1 below 85% busy for 53 readings in a row with jobs pending
 2026-12-04 09:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 11641 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-04 09:10Z | box1: busy 21%, load1 4.76, workers 0, MemAvail 175 GB | server2: busy 77%, load1 48.16, workers 0, MemAvail 752 GB | pending box1-eligible 56 / server2-eligible 237 (shared queues count in both; unleased, not DONE) | serverA: busy 84%, load1 152.69, workers 105 (grid) + 88 (engine), 128 threads, MemAvail 935 GB | serverB: busy 84%, load1 113.82, workers 105 (grid) + 1 (engine), 128 threads, MemAvail 965 GB | serverC: busy 88%, load1 159.61, workers 1 (grid) + 30 (engine), 128 threads, MemAvail 1392 GB | serverD: busy 10%, load1 2.26, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-04 09:10Z | WARNING box1 below 85% busy for 54 readings in a row with jobs pending
+2026-12-04 09:10Z | WARNING serverA below 85% busy for 2 readings in a row with jobs pending
+2026-12-04 09:10Z | WARNING serverB below 85% busy for 2 readings in a row with jobs pending
+2026-12-04 09:10Z | WARNING serverD below 85% busy for 2 readings in a row with jobs pending
+2026-12-04 09:10Z | WARNING server2 below 85% busy for 2 readings in a row with jobs pending
+2026-12-04 09:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 11941 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-04 09:10Z | AUTO-FILL step run: dispatcher DEAD -> restarted
+2026-12-04 09:10Z | HOST SLOT_HEAL PRODUCING NOTHING (09:10Z W-GRIDOPS SELF-HEAL: server2 engine slots 0 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3102988, supervisor restarts it (once per 30 min per hos)
