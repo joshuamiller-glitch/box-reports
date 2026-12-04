@@ -101,3 +101,5 @@ CONVENTION AND CORRECTION: every forward number in this page is net = gross - $4
 
 ## NMU10 / NMU13 (EX-FIT, 22:13Z): UNREPRODUCIBLE, NOT FOR A BUILD
 NMU10 (HF_NMU10.parquet, 552 events) and NMU13 (HF_NMU13.parquet, 512 events) are NY AM variants (vname) from EX-LON2's NY AM ladder table (/mnt/l2/l2vast/_hf/ladnyam_in.csv on the servers that ran code/nyam2); no trigger / filter / bracket definition is on this server and EX-GATE could not rebuild them. Their exact rows (+133.8k / +130.8k, DD 23.35k / 23.57k, NOT counted by chop (a)) come from the stored events only. Do not build either until EX-PACKS or EX-LON2 supplies the cell strings and the events are rebuilt and matched.
+
+### CORRECTION (22:20Z): NMU10 / NMU13 definitions recovered by EX-GATE (NMU13 VERIFIED 512/512, row time_m_13 cell NT8; NMU10 VERIFIED 546/552, row vsess_30 NG99); the 'unreproducible, not for a build' label above is withdrawn. Forward sets running; KO packs to follow.
