@@ -124,3 +124,33 @@ NESTED over the 16 cells x 4 lots (pick the lowest-DD add at income >= 97% insid
 Not landed yet: 
 
 ANSWER: no cell of either empty hour passes Josh's gates on v105 (knock-out, luck >= 27, held-out >= 8 / 8, WF above base). On the v105 base the pre-open cells RAISE whole-book DD (26.3k to 28.7k vs 26.03k) and worsen the worst week; only the close hour has cells that lower DD (HRT5_02 x1 -0.6k, HRT5_07 -0.3k, HRT5_08 x2 -0.6k with ww +0.6k) and those fail the knock-out on the exact series (P0 negative). Best three per window, ranked by how close they come: PRE-OPEN HRT2_02 (KO pass, income 100.4%, DD +0.3k, luck 2, held-out 5/5, WF 60%), HRT2_04 (KO pass, five-of-five, DD +0.4k, ww -2.3k worse), HRT2_05 (KO pass, five-of-five, DD +2.7k); CLOSE HRT5_02 (KO pass, DD 25.4k, ww -18.1k, luck 25 / 16, held-out 5/6, WF 39%), HRT5_08 x2 (DD 25.4k, ww -17.4k, luck 30 / 26, held-out 7/7, WF 37%, KO FAIL: exact P0 -14.4k), HRT5_07 (DD 25.7k, luck 29, KO fail). Nested over the 16 cells x 4 lots: DD <= base 2/10, mean test DD +3.1%. The tape edge found in 16:00-17:00 does not survive the exact fills (P0 negative for 11 of 16 cells at the exact engine); the pre-open cells keep their sign but add DD on v105.
+
+
+## 6. READ ON THE v108-MINUS-NPA04 BASE (relay order 20:05Z; base +4,358k / DD 24.2k / ww -18.2k, exact 1-lot series added linearly)
+
+LABELS: exact engine 1 lot (book MF1, fee in), 2023-09..2026-10 (2025-11 zeroed), IN-SAMPLE; added LINEARLY (k lots) to the exact v108-MINUS-NPA04 proxy whole book (Asia R454_AS_B16k_G50_75_cut15_TG + London TL3_EXG_KG3_LNG03_ext15tr50_TG (LNG03 x2 ext15tr50) + NY TL3_EXG_KG6_NFAx1_gA50K90_TG (NFA x1 gA50K90) + NP R263_NP97F_NPA10_TG; the NPA04 x2 plain NP set of v108 was not found by name, so NPA04 is NOT in this base; layers not re-run): base = +4358k / DD 24.2k / ww -18.2k. HRT2 = pre-open 08:30-09:30 ET, HRT5 = close 16:00-17:00 ET. Knock-out = P0, P1, P2 > 0 and P1, P2 >= 60% of P0 on the exact series.
+
+| cell | exact P0..P4 $k | KO | five-of-five | corr with the whole book on its 60 worst days | best k | income % | DD | ww | luck DD / ww of 30 | held-out score / DD | WF(a) all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HRT2_01 | +6.0 / +8.4 / +10.2 / +4.0 / -0.4 | PASS | no | +0.11 | 1 | 100.7% | 24.3k (base 24.2k) | -18.1k (base -18.2k) | 26 / 15 | 6/10, 4/10 | 54% |
+| HRT2_02 | +3.8 / +4.5 / +3.0 / +7.5 / -0.2 | PASS | no | -0.06 | 1 | 100.3% | 24.0k (base 24.2k) | -17.1k (base -18.2k) | 25 / 28 | 4/10, 4/10 | 42% |
+| HRT2_03 | +8.5 / +2.6 / +4.7 / -1.4 / -1.0 | fail | no | +0.31 | 1 | 100.0% | 25.1k (base 24.2k) | -20.5k (base -18.2k) | 21 / 2 | 0/10, 0/10 | 40% |
+| HRT2_04 | +1.1 / +5.1 / +12.3 / +6.1 / +1.0 | PASS | yes | -0.00 | 1 | 100.2% | 24.0k (base 24.2k) | -17.9k (base -18.2k) | 28 / 19 | 4/10, 4/10 | 54% |
+| HRT2_05 | +5.3 / +3.7 / +13.6 / +2.6 / +3.7 | PASS | yes | +0.26 | 1 | 100.2% | 24.8k (base 24.2k) | -17.5k (base -18.2k) | 22 / 25 | 3/10, 2/10 | 37% |
+| HRT2_06 | +2.5 / -3.6 / +12.2 / +5.2 / +0.7 | fail | no | +0.06 | 1 | 100.1% | 23.9k (base 24.2k) | -18.7k (base -18.2k) | 30 / 11 | 4/10, 6/10 | 51% |
+| HRT2_07 | +7.2 / +1.7 / +19.2 / +2.8 / +3.2 | fail | yes | +0.12 | 1 | 100.5% | 23.7k (base 24.2k) | -17.8k (base -18.2k) | 30 / 24 | 8/10, 5/10 | 54% |
+| HRT2_08 | +8.9 / +7.0 / +2.7 / +8.3 / +9.6 | fail | yes | +0.07 | 1 | 100.8% | 24.7k (base 24.2k) | -16.2k (base -18.2k) | 12 / 30 | 6/10, 6/10 | 54% |
+| HRT5_01 | -0.7 / -2.5 / +11.8 / -4.1 / -7.2 | fail | no | -0.32 | 1 | 99.8% | 24.7k (base 24.2k) | -18.3k (base -18.2k) | 9 / 13 | 4/10, 4/10 | 54% |
+| HRT5_02 | +1.3 / +3.3 / +3.9 / -5.5 / -4.0 | PASS | no | +0.07 | 1 | 99.6% | 25.7k (base 24.2k) | -18.6k (base -18.2k) | 5 / 19 | 3/10, 3/10 | 37% |
+| HRT5_03 | -9.6 / -5.2 / +11.8 / -14.1 / -1.8 | fail | no | -0.12 | 1 | 99.6% | 24.5k (base 24.2k) | -18.4k (base -18.2k) | 25 / 15 | 1/10, 3/10 | 39% |
+| HRT5_04 | -1.3 / +4.8 / -2.9 / -0.8 / +4.7 | fail | no | -0.07 | 1 | 100.1% | 24.9k (base 24.2k) | -19.3k (base -18.2k) | 7 / 3 | 2/10, 3/10 | 40% |
+| HRT5_05 | -2.5 / +3.1 / +0.8 / -3.2 / -1.1 | fail | no | -0.22 | 1 | 99.9% | 23.9k (base 24.2k) | -18.9k (base -18.2k) | 30 / 4 | 6/10, 7/10 | 46% |
+| HRT5_06 | -12.5 / -9.5 / +2.8 / -12.0 / -9.9 | fail | no | -0.32 | 1 | 98.9% | 24.3k (base 24.2k) | -18.4k (base -18.2k) | 27 / 15 | 1/10, 3/10 | 31% |
+| HRT5_07 | +5.6 / -3.0 / -0.8 / -4.7 / -10.6 | fail | no | -0.14 | 1 | 99.1% | 24.4k (base 24.2k) | -19.0k (base -18.2k) | 26 / 6 | 5/10, 4/10 | 40% |
+| HRT5_08 | -14.4 / -6.7 / +3.6 / -12.4 / -11.9 | fail | no | -0.24 | 1 | 99.0% | 24.5k (base 24.2k) | -18.4k (base -18.2k) | 25 / 19 | 3/10, 6/10 | 39% |
+
+NESTED over the 16 cells x 4 lots (pick the lowest-DD add at income >= 97% inside 3 blocks, read on 2): DD <= base 3/10, income >= 97% 10/10, mean test DD change +2.2%; picks HRT2_07 x1, HRT2_07 x1, HRT2_08 x2, HRT2_07 x1, HRT2_08 x1, HRT5_01 x1, HRT2_07 x1, HRT2_08 x2, HRT2_07 x1, HRT2_07 x1
+
+Not landed yet: 
+
+BEST THREE PER WINDOW on this base: PRE-OPEN 08:30-09:30: HRT2_07 vol_750 avwap0830_break INV vr100_1.5 e_t60_s60 (KO FAIL: exact P2 big, P1 +1.7k < 60% of P0; five-of-five yes; DD 23.7k (-0.5k), ww -17.8k, luck 30 / 24, held-out 8 / 5, WF 54%); HRT2_04 vol_500 avwap0830_break INV e_t60_s60 (KO PASS, five-of-five; DD 24.0k, ww -17.9k, luck 28 / 19, held-out 4 / 4, WF 54%); HRT2_02 dlt_100 bollinger_break INV B_adx_di e_t20_s15 (KO PASS; DD 24.0k, ww -17.1k (+1.1k), luck 25 / 28, held-out 4 / 4, WF 42%). CLOSE 16:00-17:00: HRT5_05 rng_20 stoch_zone_break INV (KO FAIL: P0 -2.5k; DD 23.9k (-0.3k), luck 30 / 4, held-out 6 / 7, WF 46%); HRT5_03 rng_20 libpattern INV (KO fail; DD +0.3k); HRT5_02 (KO PASS but DD +1.5k). Nothing passes Josh's gates (KO, luck >= 27, held-out >= 8 / 8, WF above 58%): the best DD gain is 0.5k and held-out stays at 4-8 of 10. Nested over 16 cells x 4 lots: DD <= base 3/10, mean test +2.2%.
