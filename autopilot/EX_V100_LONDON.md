@@ -144,3 +144,12 @@ Reading London: NOTHING lowers DD below v100's 24.4k: every London key / cap row
 
 ```
 * Capping chop (a) to the FIRST 3 halved entries per session keeps the full-history row (+4,357k / DD 24.4k / ww -15.9k / wd -23.6k, income +0.1% vs v100) and cuts the second-half worst week from -14.3k to -11.2k (v98 -10.5k): it removes most of the caveat at equal DD. The cap at 2 entries: second-half ww -11.0k but the full-history ww worsens to -17.7k (v98 -17.6k): the rule then fails in the first half. 'Books that did not stop themselves': +4,391k (+0.9%), DD 24.4k, second-half ww unchanged -14.3k (it adds income, not the worst week). Recommendation: max_halved = 3 per session (hook parameter 'max_halved'; the relay's code: count the halved entries of the session and stop halving after the third).
+
+## NP-BOND EarlyCut distance (exact, v100 NP set; base 96 points): all five settings leave DD at 24.4k
+| distance | income | DD | ww | held-out s/d | luck | WF all / L26 / L13 |
+|---|---|---|---|---|---|---|
+| 64 | +4,254k (97.7%) | 24.4k | -16.8k | 0/10, 5/10 | 30 | 48% / 58% / 54% |
+| 80 | +4,320k (99.2%) | 24.4k | -15.9k | 4/10, 8/10 | 29 | 64% / 58% / 69% |
+| 112 | +4,339k (99.7%) | 24.4k | -15.9k | 4/10, 7/10 | 25 | 31% / 38% / 15% |
+| 128 / 160 | +4,328k (99.4%) | 24.4k | -15.9k | 2/10, 5/10 | 30 | 46% / 35% / 8% |
+The 96-point distance keeps the highest income (100%): the EarlyCut distance is not a DD lever on v100 (the 2025-08 episode is two cuts of -3.9k at -97 / -96 points: an earlier cut would also fire on the winners).
