@@ -25,3 +25,18 @@ Rows exact, NY AM session replaced on v105 (+4,296k / DD 26.03k / ww -18.03k / w
 | threshold 2 stops (cap 3) | +50k (+1.2%) | 26.43k | -18.65k | -23.64k | 3 / 0 | 12 | 31 / 42 / 54 | FAIL / FAIL |
 | chop (a) OFF | +53k (+1.2%) | 26.43k | -18.65k | -24.83k | 4 / 0 | 13 | 33 / 46 / 46 | FAIL / FAIL |
 Reading. (1) On the v105 composition the chop rule is worth very little DD: every list change leaves the DD at 26.03k except NMA06 out of the halved list (25.23k, -0.8k; the NMA06 stops are the days that trigger the worst weeks) and NMD03 (+0.4k to +1.2k worse); it is an income rule: chop OFF is +53k and threshold 2 is +50k at +0.4k DD and ww -0.6k. (2) The NFA lesson does not repeat: no existing book carries an 80k list effect. NY-FIB counted-but-not-halved is the most informative row: not counting NY-FIB's stops gives +57k (more NY AM entries are kept at full size on the 2,455 NY-FIB-triggered days) with no DD cost, so NY-FIB's own stops over-halve the other books by about 57k (1.3% of the book); held-out 10 / 8 is the best of the table but luck 23 and WF 42 / 35 / 38 fail. (3) The DD move at income >= 97%: NMA06 counted-not-halved or exempt: DD -0.8k (25.23k), wd 1.2k worse (-24.83k), held-out 5 / 7 and 4 / 6, luck 29 / 28, WF 43 / 62 / 54 and 36 / 62 / 54: FAILS held-out and WF. No relay one-line change qualifies on the gates; if one is wanted for income, NY-FIB out of the count list (+57k) is the largest and has no DD cost, with the caveats above. Forward rows (EX-GATE, 17 sets TL3_FW2_R550_*) are running; the forward column is appended when they land. Combination of the best single changes not queued: the single changes do not clear the gates, so a combination would be a fit on the same 38 months.
+
+## 19:11Z: forward column (EX-GATE, 11-16..12-02, R450 NY forward base 88 trades, net -12,863, DD 24.9k, worst day -8.2k; sets TL3_FW2_R550_<book>_<form>_TG; one regime, 13 days)
+| book / form | forward net | DD | worst day | delta vs base |
+|---|---|---|---|---|
+| NY-FIB exempt from both (c0l0) | -8,443 | 21.3k | -6.2k | +4.4k |
+| NY-FIB counted, not halved (c1l0) | -9,238 | 21.3k | -6.2k | +3.6k |
+| NY-FIB not counted, halved (c0l1) | -12,068 | 24.9k | -8.2k | +0.8k |
+| NMD03 c0l0 / c0l1 | -11,548 | 23.6k | -6.9k | +1.3k |
+| NMD03 c1l0 | -12,863 | 24.9k | -8.2k | 0 |
+| NMA06 c0l0 / c1l0 | -11,273 | 24.1k | -8.2k | +1.6k |
+| NMA06 c0l1 | -12,863 | 24.9k | -8.2k | 0 |
+| threshold 2 stops | -10,752 | 23.6k | -6.9k | +2.1k |
+NMA04 and NMC01 are unchanged for every form. Reading: forward, the gain comes from NY-FIB not being halved (c0l0 / c1l0: +4.4k / +3.6k, DD -3.6k) and from the 2-stop threshold (+2.1k), the opposite of the in-sample NY-FIB result (not counted, halved: +57k, no DD change) and of the threshold-2 row (+50k income, DD +0.4k): in-sample none of these passes the gates and forward they help by a few thousand over 13 days: not enough to change the verdict that chop (a) lists stay as built.
+
+Correction of the reading by form (19:11Z): NY-FIB and NMA06 gain from NOT HALVING their own lots (c0l0 / c1l0), NMD03 from NOT COUNTING it (c0l0 / c0l1); NMA04 and NMC01 unchanged.
