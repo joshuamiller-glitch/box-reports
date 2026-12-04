@@ -1,6 +1,3 @@
-2026-12-04 11:50Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
-2026-12-04 11:50Z | WARNING serverD below 85% busy for 9 readings in a row with jobs pending
-2026-12-04 11:50Z | WARNING server2 below 85% busy for 3 readings in a row with jobs pending
 2026-12-04 11:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 2628 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-04 11:50Z | AUTO-FILL step run: dispatcher DEAD -> restarted
 2026-12-04 11:50Z | HOST SLOT_HEAL PRODUCING NOTHING (11:50Z W-GRIDOPS SELF-HEAL: server2 engine slots 43 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3674970, supervisor restarts it (once per 30 min per ho)
@@ -298,3 +295,6 @@
 2026-12-04 15:30Z | WARNING serverA below 85% busy for 2 readings in a row with jobs pending
 2026-12-04 15:30Z | WARNING serverD below 85% busy for 3 readings in a row with jobs pending
 2026-12-04 15:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 15828 s; ql_drivers alive before=32 restarted=[]; workers 0
+2026-12-04 15:35Z | box1: busy 16%, load1 3.94, workers 0, MemAvail 175 GB | server2: busy 99%, load1 97.78, workers 43, MemAvail 968 GB | pending box1-eligible 56 / server2-eligible 1276 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 162.40, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 938 GB | serverB: busy 100%, load1 199.28, workers 105 (grid) + 101 (engine), 128 threads, MemAvail 862 GB | serverC: busy 100%, load1 202.56, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 1294 GB | serverD: busy 100%, load1 149.67, workers 1 (grid) + 150 (engine), 64 threads, MemAvail 1359 GB
+2026-12-04 15:35Z | WARNING box1 below 85% busy for 131 readings in a row with jobs pending
+2026-12-04 15:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 16128 s; ql_drivers alive before=32 restarted=[]; workers 0
