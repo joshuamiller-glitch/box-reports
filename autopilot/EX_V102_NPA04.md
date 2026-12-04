@@ -44,3 +44,33 @@ Own streams inside the NPA04 x2 set (x lots, with layers): MF33 NPA04 x2 +12.7 /
 | NMA06 x5 (NY AM MF8) | +89.0 / +43.2 / +28.1 / +66.2 / +41.2 | 49% / 32% | FAIL | removal run not made | | - |
 | NMC01 x4 (NY AM MF6) | +75.1 / +40.8 / +119.5 / +55.4 / +30.9 | 54% / 159% | FAIL | removal run not made | | - |
 | LNA03 x4 (LO MF11) | +28.3 / +11.1 / +21.4 / +29.4 / +16.4 | 39% / 76% | FAIL | removal run not made | | - |
+
+## REMOVAL RUNS AND v102 ROWS (EX-NYPM, 03:39Z; code/nypm/rm_table.py; Asia removal rows still queued, rerun the script to fill the three Asia delta cells)
+| book (set tag) | OWN series H0 / H1 / H2 / H3 / H4 ($k) | H1/H0, H2/H0 | own KO | v102 REMOVAL delta H0..H4 (base - base without the book) | H1/H0, H2/H0 | delta KO |
+|---|---|---|---|---|---|---|
+| NPA02 x4 (NP MF30) | +7.4 / +21.0 / +24.6 / +18.5 / +7.5 | 285% / 333% | PASS | -5.1 / +21.2 / +30.4 / +34.3 / +7.5 | -413% / -593% | FAIL |
+| NPA10 x2 (NP MF31) | +15.1 / +7.1 / +10.0 / +18.0 / +16.3 | 47% / 66% | FAIL | +1.2 / +9.2 / +11.9 / +13.2 / +15.4 | 768% / 1000% | PASS |
+| NPA04 x2 (NP MF33) | +12.7 / +4.9 / +7.4 / +13.1 / +4.4 | 39% / 58% | FAIL | +12.7 / +17.1 / +5.5 / +13.1 / +4.4 | 135% / 43% | FAIL (NPA04 added on v102 = A - NP set) |
+
+V102 ROWS (held-out vs v102 as built; ladder; luck vs v102)
+| row | income | % v102 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+| v102 as built (chop cap 3 + NPA10 x2) | +4357k | 100.0% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 178.4 | 0/10, 10/10 | 0/30 |
+| v102 minus NPA10 x2 | +4304k | 98.8% | 24.7k | -16.4k | -24.7k | 19.8k / 20.1k | 174.5 | 0/10, 2/10 | 29/30 |
+| v102 + NPA04 x2 plain | +4407k | 101.1% | 23.9k | -15.0k | -22.6k | 19.6k / 20.1k | 184.2 | 8/10, 7/10 | 30/30 |
+| v102 + NPA04 x2 key pair | +4411k | 101.2% | 23.7k | -15.3k | -22.1k | 20.1k / 20.1k | 186.3 | 8/10, 7/10 | 30/30 |
+
+WF equal-DD vs v102 (all / L26 / L13)
+  v102 as built (chop cap 3 + NPA10 x2)        0% / 0% / 0%
+  v102 minus NPA10 x2                          25% / 35% / 23%
+  v102 + NPA04 x2 plain                        64% / 77% / 77%
+  v102 + NPA04 x2 key pair                     67% / 73% / 62%
+
+LADDER x1 / x2 / x3 / x5 (DD ratio to x1)
+  v102 minus NPA10 x2: x2 +8266k DD 48.4k ww -30.6k wd -46.4k | x3 +12588k DD 72.7k ww -46.2k wd -69.3k | x5 +20916k DD 120.3k ww -76.8k wd -115.8k
+  v102 + NPA04 x2 key pair: x2 +8433k DD 46.6k ww -30.7k wd -43.5k | x3 +12842k DD 68.6k ww -46.2k wd -64.3k | x5 +21238k DD 113.0k ww -76.9k wd -107.8k
+  v102 + NPA04 x2 + NPD09 x2 (A+D): x2 +8609k DD 47.4k ww -36.2k wd -46.6k | x3 +13075k DD 71.3k ww -54.5k wd -68.9k | x5 +21657k DD 118.0k ww -90.8k wd -115.6k
+
+READING. Removal delta = whole-book exact series of v102 minus the same book set without the stream. NPA10 x2: delta +1.2 / +9.2 / +11.9 / +13.2 / +15.4k: passes the ratio rule only because H0 is near zero (the ratios 768% / 1000% are meaningless); its value is oldest-heavy and almost nothing in the last 6 months: whole-book, NPA10 is worth +53k income and -0.3k DD / -0.5k worst week / -1.1k worst day, held-out DD 10/10 on the base, but v102 minus NPA10 has luck 29/30, WF 25%. NPA02 x4: own passes; its REMOVAL delta is -5.1k in H0 (whole-book net negative in the last 6 months, positive earlier): FAIL on the delta. 
+OPTIONS for Josh (exact, v102 base): (a) v102 as built: +4,357k / DD 24.4k / ww -15.9k / wd -23.6k / score 178.4. (b) v102 minus NPA10 x2 (chop cap 3 alone): +4,304k (98.8%) / DD 24.7k / ww -16.4k / wd -24.7k / 174.5; held-out DD 2/10, WF 25%, luck 29/30; ladder x2 DD 48.4k, x3 72.7k, x5 120.3k. (c) v102 + NPA04 x2 plain: +4,407k / 23.9k / -15.0k / -22.6k / 184.2, knock-out FAIL (H2 43%), held-out 8/10 and 7/10, luck 30, WF 64 / 77 / 77. (d) v102 + NPA04 x2 key pair: +4,411k / 23.7k / -15.3k / -22.1k / 186.3, knock-out PASS (H2 61%, thin), held-out 8/10, 7/10, luck 30, WF 67 / 73 / 62; ladder x2 DD 46.6k, x3 68.6k, x5 113.0k. (e) v102 + NPA04 + NPD09 x2: x2 / x3 / x5 DD 47.4k / 71.3k / 118.0k, ww -36.2k at x2.
+WHICH ROW THE RULE SUPPORTS: only (d) passes the knock-out on its delta; NPA10 is neither supported nor contradicted (its own series fails on H1, 47%, its removal delta passes only by a near-zero H0); removing it costs 53k income and worsens DD, ww, wd, so (b) is not supported by the numbers. The lead's DD 24.66k for the minus-NPA10 row reproduces as 24.7k.
