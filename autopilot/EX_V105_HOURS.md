@@ -70,3 +70,28 @@ STATUS: luck / held-out / equal-DD WF / nested are NOT yet run: they need the ex
 
 ## 3b. CORRECTION (EX-LON, 4 Dec): the first exact rows TL3_HF_HRS2_xx / HRS5_xx are VOID
 They ran with a bug in MY event files: exit_ts was written as seconds-of-1970 (about 1.68 million) instead of the epoch time, so every trade was exited immediately by the time exit (all 952 / 717 exits 'UWTime') and only costs remained: every cell read negative in all five periods. The tape numbers were NOT contradicted by the exact engine; the exact rows tested nothing. Rebuilt events with exit_ts = session end (09:30 / 17:00 ET) or signal + T minutes, asserted > the entry time, as new sets TL3_HF_HRT2_01..08 (pre-open) and TL3_HF_HRT5_01..08 (close), same cells, 672 rows, queued at the head. The tape P0..P4 of all 16 reproduce the ladP screen to the dollar. The exact reads (luck, held-out, nested, WF) follow when the HRT rows land.
+
+
+## 4. EXACT READS of the corrected HRT rows (PARTIAL: 13 of 16 cells landed at the time of writing; base here = v102c +4,308k / DD 27.8k / ww -19.2k; the v105 base +4,296k / DD 26.03k / ww -18.03k differs only by the v105 key changes: a v105 re-read follows)
+
+LABELS: exact engine 1 lot (book MF1, fee in), 2023-09..2026-10 (2025-11 zeroed), IN-SAMPLE; added LINEARLY (k lots) to the exact v102c whole book (layers not re-run): v102c = +4308k / DD 27.8k / ww -19.2k. HRT2 = pre-open 08:30-09:30 ET, HRT5 = close 16:00-17:00 ET. Knock-out = P0, P1, P2 > 0 and P1, P2 >= 60% of P0 on the exact series.
+
+| cell | exact P0..P4 $k | KO | five-of-five | corr with the whole book on its 60 worst days | best k | income % | DD | ww | luck DD / ww of 30 | held-out score / DD | WF(a) all |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| HRT2_01 | +6.0 / +8.4 / +10.2 / +4.0 / -0.4 | PASS | no | +0.05 | 1 | 100.7% | 27.3k (base 27.8k) | -20.5k (base -19.2k) | 17 / 7 | 4/10, 4/10 | 48% |
+| HRT2_02 | +3.8 / +4.5 / +3.0 / +7.5 / -0.2 | PASS | no | -0.11 | 1 | 100.4% | 26.5k (base 27.8k) | -20.1k (base -19.2k) | 28 / 5 | 6/10, 6/10 | 63% |
+| HRT2_03 | +8.5 / +2.6 / +4.7 / -1.4 / -1.0 | fail | no | +0.22 | 1 | 100.0% | 27.3k (base 27.8k) | -20.6k (base -19.2k) | 17 / 7 | 4/10, 4/10 | 48% |
+| HRT2_04 | +1.1 / +5.1 / +12.3 / +6.1 / +1.0 | PASS | yes | +0.00 | 1 | 100.2% | 28.1k (base 27.8k) | -21.4k (base -19.2k) | 15 / 2 | 0/10, 0/10 | 36% |
+| HRT2_05 | +5.3 / +3.7 / +13.6 / +2.6 / +3.7 | PASS | yes | +0.21 | 1 | 100.2% | 28.9k (base 27.8k) | -21.3k (base -19.2k) | 6 / 1 | 2/10, 2/10 | 25% |
+| HRT2_06 | +2.5 / -3.6 / +12.2 / +5.2 / +0.7 | fail | no | +0.04 | 1 | 100.0% | 27.8k (base 27.8k) | -19.7k (base -19.2k) | 19 / 11 | 3/10, 5/10 | 42% |
+| HRT2_07 | +7.2 / +1.7 / +19.2 / +2.8 / +3.2 | fail | yes | +0.08 | 1 | 100.5% | 27.7k (base 27.8k) | -20.2k (base -19.2k) | 18 / 9 | 5/10, 4/10 | 43% |
+| HRT2_08 | +8.9 / +7.0 / +2.7 / +8.3 / +9.6 | fail | yes | +0.17 | 1 | 100.8% | 27.4k (base 27.8k) | -20.3k (base -19.2k) | 22 / 1 | 4/10, 4/10 | 45% |
+| HRT5_01 | -0.7 / -2.5 / +11.8 / -4.1 / -7.2 | fail | no | -0.38 | 2 | 99.6% | 26.3k (base 27.8k) | -19.5k (base -19.2k) | 30 / 17 | 4/10, 4/10 | 43% |
+| HRT5_02 | +1.3 / +3.3 / +3.9 / -5.5 / -4.0 | PASS | no | +0.02 | 4 | 98.6% | 27.6k (base 27.8k) | -19.3k (base -19.2k) | 30 / 22 | 3/10, 4/10 | 25% |
+| HRT5_03 | -9.6 / -5.2 / +11.8 / -14.1 / -2.7 | fail | no | -0.18 | 1 | 99.5% | 27.0k (base 27.8k) | -19.0k (base -19.2k) | 27 / 23 | 6/10, 6/10 | 61% |
+| HRT5_04 | -1.3 / +4.8 / -2.9 / -0.8 / +4.7 | fail | no | -0.06 | 2 | 100.2% | 26.2k (base 27.8k) | -20.1k (base -19.2k) | 30 / 8 | 6/10, 8/10 | 51% |
+| HRT5_06 | -12.5 / -9.5 / -0.9 / -12.0 / -9.9 | fail | no | -0.22 | 1 | 98.8% | 27.5k (base 27.8k) | -20.1k (base -19.2k) | 26 / 8 | 1/10, 6/10 | 27% |
+
+NESTED over the 13 cells x 4 lots (pick the lowest-DD add at income >= 97% inside 3 blocks, read on 2): DD <= base 4/10, income >= 97% 10/10, mean test DD change +2.2%; picks HRT2_02 x2, HRT5_04 x1, HRT2_02 x2, HRT2_06 x1, HRT2_02 x2, HRT2_02 x1, HRT5_04 x2, HRT2_02 x2, HRT5_04 x2, HRT5_04 x2
+
+Not landed yet: HRT5_05, HRT5_07, HRT5_08

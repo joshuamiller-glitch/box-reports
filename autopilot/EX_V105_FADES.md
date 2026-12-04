@@ -37,3 +37,27 @@ The 116 TL3_EXG_KG6_* sets exist (EX-GATE's key grids for NFA x1 and neighbours)
 | cut45r25 (not a survivor: KO fails) | 102.8% | 23.70k | -18.18k | -23.60k | 9 / 1 / 0 | 69% | 8 / 7 | 30 | 75 / 92 / 100 | FAIL / FAIL (30 / 12 / 21 / 24 / 16) | picked: 2nd half 23.7k vs 26.0k | 30.2 / 40.0 / 50.6k |
 Nested over the five rows plus none (10 splits): picks plain 2, cut15r25 3, gA50K90 4, none 1; mean test DD ratio 1.005 (no out-of-sample DD gain from selecting among them). Placebo and forward not run: the NFA event file ends 11-13 (no forward NFA events), so the forward weeks cover only 11-05..11-13 for these cells.
 Reading by Josh's gates: gA50K90 is the only row with held-out 8 / 8, luck 30 and knock-out PASS on both boundaries and the first-half fit: DD -1.6k (24.44k), income +0.2%, wd +1.1k better; cut15r25 passes the knock-out and gives the best ww (+1.6k) at +2.3% income but held-out 7 / 6; tr50k50 passes every gate except held-out 7 / 7. Caveats: the knock-out passes because H1 and H2 are at least 60% of H0 while the delta is NEGATIVE in the oldest half-years for tr50k50 (-6, -14k) and gA50K90 (-3, -25k): these keys add value only in the recent two years (in-sample, one regime), the nested pick does not carry them out of sample (ratio 1.005), and the key forms are neighbours of a family where several forms hit the same DD level (24.2-24.8k). A fade candidate for NY AM with a half-way pass: nothing passes held-out >= 8 / 8 and knock-out and the nested test together.
+
+## UPDATE 17:10Z: NFA x1 gA50K90 on v105 with the forward weeks; LNG03 x1 / x3 and the joint row with NPA04 plain
+NFA x1 forward (EX-GATE, exact engine on the extended store, 11-16..12-02, 23 NFA events, one regime; NY AM forward base R450 = 88 trades, -12,863, DD 24.9k): plain +10.8k better, cut15r25 +11.4k, tr50k50 +12.3k, gA50K90 +13.6k (net +731, DD 15.0k). Whole-book forward with the v105 composition (Asia key G50 / 75 + cut15, London, NY PM partial; $4.84 per lot; trading day = exit date + 6 h):
+| composition | window 11-05..12-02 | weeks (11-02 / 11-09 / 11-16 / 11-23 / 11-30) | 11-16..12-02 | DD | worst day |
+|---|---|---|---|---|---|
+| v105 | +65.2k | +15.3 / +54.3 / +2.9 / +13.1 / -20.4k | -4.4k | 20.7k | -16.9k |
+| + NFA x1 plain | +79.1k | +22.5 / +50.2 / +3.2 / +11.6 / -8.4k | +6.4k | 17.0k | -12.1k |
+| + NFA x1 gA50K90 | +74.1k | +19.0 / +45.9 / +7.6 / +16.0 / -14.4k | +9.2k | 14.7k | -14.5k |
+| + NFA x1 cut15r25 | +80.6k | +22.5 / +51.2 / +3.2 / +12.2 / -8.4k | +6.9k | 17.0k | -12.1k |
+| + NFA x1 tr50k50 | +72.8k | +18.5 / +46.3 / +7.0 / +12.5 / -11.6k | +7.9k | 15.8k | -12.1k |
+In-sample full stack on v105 for NFA x1 gA50K90 (table above): income +0.2%, DD 24.44k (-1.6k), ww -18.19k, wd -22.51k (+1.1k), held-out 8 / 8, luck 30, WF 63 / 73 / 77%, knock-out PASS both boundaries, first-half fit picks it, nested ratio 1.005 over the family; forward: the 12-01 spike day (-16.9k) becomes -14.5k and the 11-16..12-02 result goes from -4.4k to +9.2k with DD 14.7k against 20.7k. Caveats: 13 days, 23 NFA events, one regime; the NFA history of 2025-11..2026-10 cannot be re-verified (the corrected-scale renko bar directory is gone from the box: EX-GATE), the key is negative in the oldest half-years in-sample. Ladder rows (R510 NFAg ladder x2 / x3 / x5, exact) queued.
+LNG03 on v105 (exact; London session replaced; NPA04 off / plain): 
+| LNG03 form | NPA04 | income vs v105 | DD | ww | wd | held-out | luck | WF |
+|---|---|---|---|---|---|---|---|---|
+| plain x1 | off | +31k | 25.00k | -18.11k | -22.84k | 9 / 8 | 29 | 67 / 73 / 77 |
+| plain x2 | off | +44k | 25.00k | -18.71k | -22.84k | 9 / 8 | 29 | 64 / 73 / 69 |
+| plain x3 | off | +75k | 24.58k | -18.79k | -23.27k | 8 / 5 | 30 | 57 / 65 / 62 (below 58%) |
+| ext15tr50 x2 | off | +53k | 25.12k | -17.39k | -23.19k | 9 / 8 | 28 | 66 / 85 / 77 |
+| plain x1 | plain | +81k | 24.87k | -17.09k | -23.11k | 9 / 9 | 29 | 70 / 85 / 77 |
+| plain x2 | plain | +93k | 24.87k | -17.70k | -23.11k | 9 / 9 | 29 | 70 / 85 / 77 |
+| plain x3 | plain | +124k | 24.75k | -17.77k | -23.72k | 9 / 6 | 29 | 67 / 81 / 69 |
+| ext15tr50 x2 | plain | +102k | 24.98k | -16.37k | -23.11k | 9 / 9 | 29 | 69 / 85 / 77 |
+| (v105 + NPA04 plain alone) | plain | +49k | 25.89k | -17.02k | -22.65k | 9 / 9 | 24 | 67 / 85 / 92 |
+ext15tr50 x1 and x3 (R501) are queued. Reading: the joint row v105 + LNG03 x2 (ext15tr50) + NPA04 plain is the best row so far on income and ww: +102k, DD 24.98k, ww -16.37k (+1.7k better than v105), held-out 9 / 9, luck 29, WF 69 / 85 / 77; LNG03 plain x3 is the largest income (+75k alone, +124k with NPA04) but its held-out falls to 8 / 5 (alone) and WF to 57%; x1 and x2 are the validated sizes.
