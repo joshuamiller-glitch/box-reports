@@ -1,5 +1,63 @@
 # EX_V108_CANDIDATE - v108 = v105 + NFA x1 gA50K90 + LNG03 x2 ext15tr50 + NPA04 x2 plain (exact rows; EX-FIT, written 19:39Z; research only)
 
+# LEAVE-ONE-OUT ON v110 AND THE WORST DAY AT SCALE (EX-FIT, 23:33Z; exact; code r810_build.py, r811_loo.py; sets TL3_EXF_R810_*, R810L_*)
+**Books added since v105:** NFA (NY AM), LNG03 x2 ext15tr50 (London), NPA04 x2 plain (NY PM), NK2 x1 tr50k50 (NY AM), NMU10 x1 plain (NY AM) (the safety net is n/a: it is not a trade stream); removing a book reverts that session to its v105 form (London to TL3_EXS_SN1_LO, NY PM to the NPA10 set, NY AM books removed from the v110 set with the stack cap rescaled per lot; the reconstruction of v105 from the pieces equals the exact v105 series to 1e-11, and all 32 rows are exact session sums with exact ladder sets at x2 / x3 / x5; NK2 and NMU10 are in the v110 form, inside the stack stop only). v110 = +4,592k, DD 23.25k / 47.5k / 69.0k / 116.4k.
+**All 32 combinations (rows = books ON; income vs v110; x1 = history; held-out / luck / WF / knock-out at x1):**
+| combination (books on) | income vs v110 | DD x1 / x2 / x3 / x5 | ww x1 / x2 / x3 / x5 | worst day x1 / x2 / x3 / x5 | held-out | luck | WF | KO |
+|---|---|---|---|---|---|---|---|---|
+| NFA+NK2+NMU10+LNG03+NPA04 | +0k | 23.25 / 47.5 / 69.0 / 116.4 | -16.21 / -31.9 / -48.3 / -80.2 | -22.24 / -47.5 / -68.9 / -116.4 | 10 / 10 | 30 | 82/92/92 | pass / pass |
+| NK2+NMU10+LNG03+NPA04 | -4k | 24.83 / 47.3 / 72.0 / 117.8 | -17.26 / -32.9 / -50.5 / -83.4 | -23.49 / -46.3 / -70.3 / -116.6 | 10 / 9 | 28 | 82/92/92 | pass / pass |
+| NFA+NK2+NMU10+LNG03 | -49k | 23.39 / 47.5 / 69.2 / 116.4 | -17.36 / -30.4 / -45.5 / -75.6 | -22.46 / -47.5 / -68.9 / -116.4 | 10 / 9 | 30 | 76/88/85 | pass / pass |
+| NFA+NK2+NMU10+NPA04 | -53k | 24.16 / 50.3 / 71.6 / 119.2 | -16.63 / -32.7 / -49.6 / -82.3 | -21.92 / -45.1 / -65.2 / -110.3 | 10 / 10 | 30 | 82/88/92 | pass / pass |
+| NK2+NMU10+LNG03 | -54k | 24.97 / 46.1 / 72.4 / 118.5 | -16.33 / -33.4 / -47.7 / -79.6 | -23.59 / -45.3 / -68.9 / -114.3 | 10 / 9 | 29 | 84/88/85 | pass / pass |
+| NFA+NMU10+LNG03+NPA04 | -56k | 23.35 / 48.3 / 71.9 / 118.8 | -15.63 / -31.7 / -46.8 / -78.0 | -23.03 / -48.3 / -70.5 / -118.8 | 10 / 9 | 30 | 78/85/77 | pass / pass |
+| NK2+NMU10+NPA04 | -57k | 25.74 / 48.2 / 74.7 / 122.3 | -17.68 / -33.8 / -51.7 / -85.5 | -23.05 / -45.1 / -68.5 / -113.6 | 10 / 9 | 24 | 79/88/92 | pass / pass |
+| NMU10+LNG03+NPA04 | -60k | 24.93 / 48.0 / 76.3 / 123.6 | -16.69 / -34.8 / -49.7 / -84.5 | -24.28 / -47.9 / -72.7 / -120.6 | 9 / 8 | 29 | 67/77/77 | pass / pass |
+| NFA+NK2+NMU10 | -102k | 24.29 / 48.9 / 72.0 / 118.3 | -17.36 / -31.7 / -46.8 / -77.7 | -22.91 / -45.1 / -65.2 / -110.3 | 10 / 10 | 30 | 79/88/92 | pass / pass |
+| NFA+NMU10+LNG03 | -105k | 23.58 / 48.3 / 71.2 / 118.8 | -16.50 / -33.7 / -46.3 / -80.1 | -23.26 / -48.3 / -70.5 / -118.8 | 10 / 10 | 30 | 75/85/77 | pass / pass |
+| NK2+NMU10 | -106k | 25.87 / 49.9 / 75.1 / 123.0 | -16.75 / -34.7 / -48.9 / -82.8 | -24.04 / -44.8 / -67.1 / -111.9 | 10 / 8 | 24 | 75/73/69 | pass / pass |
+| NFA+NMU10+NPA04 | -109k | 24.45 / 50.8 / 73.2 / 121.3 | -16.05 / -33.0 / -47.8 / -79.3 | -22.71 / -45.9 / -67.1 / -112.7 | 10 / 9 | 30 | 67/77/69 | pass / pass |
+| NMU10+LNG03 | -110k | 25.07 / 50.0 / 74.1 / 124.1 | -15.75 / -36.8 / -52.8 / -89.5 | -24.39 / -46.9 / -71.3 / -118.2 | 8 / 7 | 28 | 67/54/38 | pass / pass |
+| NMU10+NPA04 | -113k | 26.31 / 52.7 / 78.2 / 130.9 | -17.11 / -36.1 / -51.7 / -87.7 | -23.84 / -46.7 / -70.9 / -117.6 | 9 / 4 | 17 | 58/50/38 | pass / pass |
+| NFA+NK2+LNG03+NPA04 | -134k | 24.12 / 47.5 / 69.0 / 116.4 | -17.67 / -30.1 / -46.3 / -76.4 | -21.70 / -47.5 / -68.9 / -116.4 | 9 / 8 | 30 | 70/81/77 | pass / pass |
+| NK2+LNG03+NPA04 | -138k | 24.88 / 46.2 / 72.1 / 118.0 | -16.29 / -32.6 / -46.8 / -79.4 | -22.32 / -43.9 / -66.8 / -110.8 | 10 / 9 | 29 | 75/92/92 | FAIL / FAIL |
+| NFA+NMU10 | -158k | 24.39 / 50.0 / 72.3 / 121.9 | -16.49 / -35.0 / -48.3 / -83.3 | -23.70 / -45.9 / -66.8 / -112.7 | 10 / 9 | 30 | 69/77/69 | pass / pass |
+| NMU10 | -162k | 27.34 / 54.8 / 81.3 / 136.1 | -16.18 / -38.1 / -54.7 / -92.8 | -24.83 / -45.7 / -69.5 / -115.2 | 5 / 2 | 2 | 48/31/8 | pass / pass |
+| NFA+NK2+LNG03 | -183k | 26.57 / 47.5 / 70.4 / 117.0 | -19.06 / -32.7 / -50.5 / -83.0 | -21.70 / -47.5 / -68.9 / -116.4 | 5 / 5 | 26 | 58/77/77 | pass / pass |
+| NFA+NK2+NPA04 | -187k | 24.21 / 47.7 / 71.7 / 117.8 | -17.66 / -32.5 / -50.0 / -82.5 | -20.72 / -45.1 / -65.2 / -110.3 | 9 / 9 | 30 | 72/85/85 | pass / pass |
+| NK2+LNG03 | -188k | 25.02 / 46.2 / 72.6 / 118.7 | -17.61 / -34.7 / -49.8 / -84.5 | -22.40 / -43.0 / -65.4 / -108.4 | 9 / 8 | 29 | 69/88/85 | FAIL / FAIL |
+| NFA+LNG03+NPA04 | -190k | 23.75 / 48.3 / 70.5 / 118.8 | -16.80 / -32.9 / -46.9 / -79.9 | -22.50 / -48.3 / -70.5 / -118.8 | 9 / 9 | 30 | 66/77/77 | pass / pass |
+| NK2+NPA04 | -191k | 25.79 / 47.7 / 74.9 / 122.6 | -17.50 / -33.9 / -49.1 / -82.6 | -21.99 / -42.7 / -65.0 / -107.7 | 10 / 10 | 24 | 75/88/92 | FAIL / FAIL |
+| LNG03+NPA04 | -194k | 24.98 / 46.9 / 72.4 / 118.5 | -16.37 / -36.0 / -53.4 / -89.3 | -23.11 / -45.5 / -69.2 / -114.7 | 9 / 9 | 29 | 69/85/77 | FAIL / FAIL |
+| NFA+NK2 | -236k | 24.79 / 46.4 / 72.1 / 118.5 | -19.06 / -35.1 / -53.9 / -89.0 | -21.71 / -45.1 / -65.2 / -110.3 | 6 / 6 | 30 | 63/81/85 | pass / pass |
+| NFA+LNG03 | -239k | 24.24 / 48.3 / 72.0 / 119.4 | -18.20 / -35.0 / -50.0 / -84.9 | -22.50 / -48.3 / -70.5 / -118.8 | 7 / 8 | 30 | 61/77/77 | pass / pass |
+| NK2 | -240k | 25.93 / 48.0 / 75.3 / 123.2 | -18.82 / -36.0 / -53.0 / -87.7 | -22.84 / -43.6 / -64.7 / -108.3 | 9 / 9 | 25 | 63/81/85 | FAIL / FAIL |
+| NFA+NPA04 | -242k | 24.31 / 48.2 / 72.0 / 118.3 | -16.80 / -34.2 / -48.9 / -83.1 | -21.52 / -45.9 / -66.8 / -112.7 | 9 / 9 | 30 | 67/73/77 | pass / pass |
+| LNG03 | -243k | 25.12 / 46.4 / 72.9 / 119.2 | -17.39 / -38.0 / -56.4 / -94.4 | -23.19 / -44.6 / -67.8 / -112.4 | 9 / 8 | 28 | 66/85/77 | pass / pass |
+| NPA04 | -247k | 25.89 / 48.1 / 75.2 / 123.1 | -17.02 / -37.3 / -55.3 / -92.6 | -22.65 / -44.3 / -67.4 / -111.7 | 9 / 9 | 24 | 67/85/92 | FAIL / FAIL |
+| NFA | -292k | 24.44 / 46.8 / 72.4 / 119.0 | -18.19 / -36.3 / -51.9 / -88.2 | -22.51 / -45.9 / -66.8 / -112.7 | 8 / 8 | 30 | 63/73/77 | pass / pass |
+| v105 | -296k | 26.03 / 50.1 / 75.6 / 123.8 | -18.03 / -39.3 / -58.3 / -97.6 | -23.64 / -44.4 / -66.3 / -110.7 | 0 / 7 | 0 | 15/27/15 | FAIL / FAIL |
+
+**Day P&L on the three named days (k; x1 / x3 / x5):**
+| combination | x1: 06-26, 05-30, 09-30 (k) | x3 | x5 |
+|---|---|---|---|
+| v105 | -21.5, -23.6, -22.0 | -62.4, -66.3, -66.0 | -103.7, -110.7, -109.4 |
+| NFA+LNG03+NPA04 | -22.5, -21.1, -21.9 | -70.5, -59.7, -65.4 | -118.8, -100.1, -108.5 |
+| NFA+NK2+NMU10+LNG03+NPA04 | -21.7, -21.5, -22.2 | -68.9, -60.5, -66.6 | -116.4, -101.3, -110.4 |
+| NK2+NMU10+LNG03+NPA04 | -21.9, -22.6, -23.5 | -64.5, -62.8, -70.3 | -107.4, -104.7, -116.6 |
+| NFA+NMU10+LNG03+NPA04 | -22.5, -22.3, -23.0 | -70.5, -62.1, -69.0 | -118.8, -103.7, -114.3 |
+| NFA+NK2+LNG03+NPA04 | -21.7, -20.3, -21.1 | -68.9, -58.1, -63.1 | -116.4, -97.7, -104.5 |
+| NFA+NK2+NMU10+NPA04 | -20.5, -21.9, -21.6 | -65.2, -61.8, -64.8 | -110.3, -103.5, -107.3 |
+| NFA+NK2+NMU10+LNG03 | -21.7, -22.5, -21.8 | -68.9, -63.5, -65.2 | -116.4, -106.2, -108.0 |
+| NFA+NK2+NMU10 | -20.5, -22.9, -21.2 | -65.2, -64.8, -63.3 | -110.3, -108.5, -105.0 |
+| NK2+NPA04 | -20.7, -21.9, -21.7 | -60.8, -61.7, -65.0 | -101.3, -103.3, -107.7 |
+| NK2 | -20.7, -22.8, -21.2 | -60.8, -64.7, -63.6 | -101.3, -108.3, -105.4 |
+
+**What each book costs on the worst day (single removals from v110; worst day x2 / x3 / x5 against v110 -47.5 / -68.9 / -116.4k and v105 -44.4 / -66.3 / -110.7k):** remove LNG03: -45.1 / -65.2 / -110.3k (income -53k, DD x1 24.16k, DD x3 71.6k, x5 119.2k; LNG03 costs 2.4k / 3.6k / 6.1k of worst day and buys 2.6k / 2.9k of DD at x3 / x5); remove NFA: -46.3 / -70.3 / -116.6k (no help; DD x1 24.83k, held-out 10 / 9, luck 28); remove NK2 (v108 + NMU10): -48.3 / -70.5 / -118.8k (NK2 helps the worst day by 0.8 to 2.4k); remove NMU10: -47.5 / -68.9 / -116.4k (unchanged; income -134k); remove NPA04: -47.5 / -68.9 / -116.4k (unchanged; income -49k, DD x1 23.39k, held-out 10 / 9).
+**Best worst day at income >= 97% of v110 (>= 4,454k) that passes Josh's gates at x1:** NFA + NK2 + NMU10 + NPA04 (v110 without LNG03): worst day -45.1k (x2), **-65.2k (x3), -110.3k (x5)**, income -53k (-1.2%), DD x1 24.16k, held-out 10 / 10, luck 30, WF 82 / 88 / 92, knock-out pass / pass; the same worst day also with NFA + NK2 + NMU10 alone (also without NPA04: income -102k, DD x1 24.29k, held-out 10 / 10, WF 79 / 88 / 92, pass / pass). It beats v105's worst day at x3 (-65.2k against -66.3k) and x5 (-110.3k against -110.7k) but not at x2 (-45.1k against -44.4k, 0.7k worse). Its DD is worse than v110 at every scale (x1 24.16k against 23.25k; x2 50.3k; x3 71.6k against 69.0k; x5 119.2k against 116.4k) and than v108 at x2 / x3 / x5 (48.3 / 70.5 / 118.8k). Every combination with a still better worst day (NK2 alone -43.6 / -64.7 / -108.3k, NK2 + NPA04 -42.7 / -65.0 / -107.7k, NK2 + NMU10 -44.8 / -67.1 / -111.9k) either costs 106k to 240k of income (below the 97% line) or fails luck (24 / 25) and the knock-out.
+**Plain statement:** v110 does NOT have a worst day as good as v105's at x2, x3 or x5: it is worse by 3.1k at x2 (-47.5k against -44.4k), 2.6k at x3 (-68.9k against -66.3k) and 5.7k at x5 (-116.4k against -110.7k); the cost comes from London LNG03 (2.4 / 3.6 / 6.1k) and the NFA fade losing on 2026-06-26 (NFA's effect: it helps on 2024-09-30, hurts on 06-26: with NFA removed 06-26 is -64.5k at x3 but 09-30 -70.3k). The only way to equal or beat v105's worst day at x3 and x5 inside the income and gate limits is to drop LNG03, which raises the DD at every scale (+0.9k at x1, +2.6k x3, +2.9k x5): the worst-day gain and the DD gain are the same trade-off, one book (LNG03) is on the DD side of it. Worst-day at x2 is not recoverable inside the limits (best -45.1k, v105 -44.4k). On the three named days v110 against v105: 06-26 x3 -68.9k against -62.4k (worse 6.5k), 05-30 x3 -60.5k against -66.3k (better 5.8k), 09-30 x3 -66.6k against -66.0k (equal).
+
+
 ## NMU10 plain: least-cost profit / loss key on v110 (exact, 20 forms on MF60, NY AM set replaced; base v110 +0 / DD 23.25k; appended $N; code r800_build.py, r802_v110.py)
 | key form | d income | d DD | ww | held-out | luck | WF | KO |
 |---|---|---|---|---|---|---|---|
