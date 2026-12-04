@@ -49,3 +49,10 @@ v102 = AS R182 + LO_TG + NY R300_NY_chop_max3_TG + NP R263_NP97F_NPA10_TG (no NP
 First-half / second-half (DD, row vs base): V3C14 P4P3 23.7k vs 24.4k, P2P1P0 23.0k vs 23.6k; NT8_PL_SW 22.7k vs 24.4k and 23.2k vs 23.6k; BOTH28 23.1k vs 24.4k and 23.8k vs 23.6k (worse); MX25 24.2k vs 24.4k and 23.3k vs 23.6k.
 Ladder x2 / x3 / x5: not run (no ladder rows exist for these adds). Joint (Asia adds interact on the Asia stack cap): no candidate passes the full gate (the two with the largest DD gain, V3C14 and NT8_PL_SW, both fail the knock-out), so an exact joint was not built. LINEAR sums of the Asia deltas for reference only: V3C14 + MX25: DD 23.4k, ww -15.8k, income 102.1%; V3C14 + NT8_PL_SW: DD 23.2k, ww -16.6k; all four: DD 24.9k (adds do not stack).
 Cross-check result: on v102 EX-FIT's passes of V3C14, MX25 and PLSW hold as DD adds (DD 23.7k / 24.2k / 23.2k vs 24.4k, same as on v101 within 0.1k) but only MX25 meets Josh's knock-out, and its DD gain is 0.2k. V3C14 and PLSW fail the knock-out because their older half-years (H2 to H4) are weak or negative.
+
+## CORRECTION (2026-12-04): V3C14 x2 knock-out is boundary-sensitive
+Earlier v102 cross-check used the 1-lot no-delay series TL3_HF_V3C14 with half-years Apr30..Oct30 (H2 48% FAIL). Exact own series (TL3_EXF_R331_AS_V3C14_x2_TG, MF13, 15-min delay, sizer, caps), k$ H0..H4:
+- my boundaries (Apr30..Oct30): 41.1 / 28.9 / 21.9 / -12.1 / 2.7 (H2/H0 53% FAIL)
+- EX-FIT boundaries (May1..Oct30): 33.0 / 34.3 / 24.4 / -12.6 / 3.7 (H1 104%, H2 74% PASS)
+- 1-lot HF: mine 34.8/28.6/16.8/-11.7/-0.1 ; EX-FIT 28.3/35.1/16.6/-11.9/0.3
+One day (2026-04-30) is worth +6.4k (1-lot) / +8.1k (exact own). V3C14 fails the whole-book delta test either way.

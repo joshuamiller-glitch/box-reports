@@ -74,3 +74,61 @@ LADDER x1 / x2 / x3 / x5 (DD ratio to x1)
 READING. Removal delta = whole-book exact series of v102 minus the same book set without the stream. NPA10 x2: delta +1.2 / +9.2 / +11.9 / +13.2 / +15.4k: passes the ratio rule only because H0 is near zero (the ratios 768% / 1000% are meaningless); its value is oldest-heavy and almost nothing in the last 6 months: whole-book, NPA10 is worth +53k income and -0.3k DD / -0.5k worst week / -1.1k worst day, held-out DD 10/10 on the base, but v102 minus NPA10 has luck 29/30, WF 25%. NPA02 x4: own passes; its REMOVAL delta is -5.1k in H0 (whole-book net negative in the last 6 months, positive earlier): FAIL on the delta. 
 OPTIONS for Josh (exact, v102 base): (a) v102 as built: +4,357k / DD 24.4k / ww -15.9k / wd -23.6k / score 178.4. (b) v102 minus NPA10 x2 (chop cap 3 alone): +4,304k (98.8%) / DD 24.7k / ww -16.4k / wd -24.7k / 174.5; held-out DD 2/10, WF 25%, luck 29/30; ladder x2 DD 48.4k, x3 72.7k, x5 120.3k. (c) v102 + NPA04 x2 plain: +4,407k / 23.9k / -15.0k / -22.6k / 184.2, knock-out FAIL (H2 43%), held-out 8/10 and 7/10, luck 30, WF 64 / 77 / 77. (d) v102 + NPA04 x2 key pair: +4,411k / 23.7k / -15.3k / -22.1k / 186.3, knock-out PASS (H2 61%, thin), held-out 8/10, 7/10, luck 30, WF 67 / 73 / 62; ladder x2 DD 46.6k, x3 68.6k, x5 113.0k. (e) v102 + NPA04 + NPD09 x2: x2 / x3 / x5 DD 47.4k / 71.3k / 118.0k, ww -36.2k at x2.
 WHICH ROW THE RULE SUPPORTS: only (d) passes the knock-out on its delta; NPA10 is neither supported nor contradicted (its own series fails on H1, 47%, its removal delta passes only by a near-zero H0); removing it costs 53k income and worsens DD, ww, wd, so (b) is not supported by the numbers. The lead's DD 24.66k for the minus-NPA10 row reproduces as 24.7k.
+
+## ALL-BOOK REMOVAL TABLE, NPA02 VARIANTS, NY PM NEW BOOKS (EX-NYPM, 03:55Z snapshot; regenerate with code/nypm/rm_table2.py; NMA04 / LNH07 / NPA10 off also in EX-FIT's TL3_EXF_R344_* rows via code/ex_fit/r346_read.py; London, Asia and several NPD rows still landing)
+ALL-BOOK TABLE (own series in-set; removal delta = v102 minus v102 without the book)
+| book | own H0 / H1 / H2 / H3 / H4 | own ratios | own KO | removal delta H0..H4 | ratios | delta KO | whole-book effect of removing: income / DD / ww |
+|---|---|---|---|---|---|---|---|
+| AS MF1 (ASL_F2_MF1) | +14.1 / +38.2 / +32.0 / +19.2 / +15.0 | 271% / 227% | PASS | not landed | | | | |
+| AS MF2 (ASL_F2_MF2) | +89.6 / +60.0 / +81.9 / +59.5 / +55.2 | 67% / 91% | PASS | not landed | | | | |
+| AS MF3 (ASL_F2_MF3) | +31.7 / +30.5 / +6.6 / +15.1 / +8.8 | 96% / 21% | FAIL | not landed | | | | |
+| AS MF4 (V3A21 x8) | +50.6 / +34.5 / +61.6 / +60.0 / +40.0 | 68% / 122% | PASS | not landed | | | | |
+| AS MF10 (V2_pnf_7_1 x3) | +28.4 / +37.9 / +12.3 / +24.8 / +7.1 | 133% / 43% | FAIL | not landed | | | | |
+| AS MF11 (V3B16 x3) | +13.0 / +43.8 / +22.9 / +22.3 / +12.8 | 337% / 176% | PASS | not landed | | | | |
+| AS MF12 (V3C18d15 x4) | +31.4 / +56.2 / +25.6 / +6.8 / +30.6 | 179% / 82% | PASS | not landed | | | | |
+| LO MF5 (LNC08 x2) | +19.9 / +10.8 / +36.0 / +29.7 / +16.8 | 54% / 181% | FAIL | not landed | | | | |
+| LO MF7 (LNB09 x2) | +13.6 / +34.7 / +15.7 / +1.3 / +18.1 | 256% / 116% | PASS | not landed | | | | |
+| LO MF9 (LNB07 x3) | +17.4 / +25.3 / +22.4 / +28.5 / +12.4 | 145% / 128% | PASS | not landed | | | | |
+| LO MF11 (LNA03 x4) | +28.3 / +11.1 / +21.4 / +29.4 / +16.4 | 39% / 76% | FAIL | not landed | | | | |
+| LO MF13 (LNB04 x2) | +18.9 / +14.7 / +13.9 / +14.8 / +6.8 | 78% / 73% | PASS | not landed | | | | |
+| LO MF14 (LNH07) | +18.8 / +13.4 / +3.6 / +2.8 / +3.8 | 71% / 19% | FAIL | not landed | | | | |
+| NY MF1 (FIB lots2) | +78.6 / +82.2 / +49.8 / +134.7 / +9.4 | 105% / 63% | PASS | +59.7 / +100.7 / +35.1 / +128.5 / -10.6 | 169% / 59% | FAIL | -331k / +4.5k / -1.9k |
+| NY MF6 (NMC01 x4) | +75.1 / +40.8 / +119.5 / +55.4 / +30.9 | 54% / 159% | FAIL | +76.5 / +47.0 / +117.4 / +56.8 / +32.3 | 61% / 153% | PASS | -347k / +4.4k / -4.6k |
+| NY MF7 (NMA04) | +15.2 / +1.2 / +9.6 / -1.9 / +21.9 | 8% / 64% | FAIL | +22.1 / -2.0 / +12.8 / +10.8 / +19.3 | -9% / 58% | FAIL | -66k / +0.8k / +1.3k |
+| NY MF8 (NMA06 x5) | +89.0 / +43.2 / +28.1 / +66.2 / +41.2 | 49% / 32% | FAIL | +89.6 / +47.5 / +31.0 / +61.7 / +41.2 | 53% / 35% | FAIL | -318k / +5.7k / -3.7k |
+| NY MF11 (NMD03 x16) | +116.0 / +138.4 / +79.9 / +59.0 / +83.5 | 119% / 69% | PASS | +111.5 / +135.5 / +79.4 / +58.3 / +82.6 | 122% / 71% | PASS | -572k / +5.1k / -8.0k |
+| NP MF2 (NP-BOND) | +77.4 / +21.7 / +44.3 / +33.8 / +33.3 | 28% / 57% | FAIL | not landed | | | | |
+| NP MF3 (NP-DOW) | +66.7 / +34.2 / +13.1 / +48.0 / +117.6 | 51% / 20% | FAIL | not landed | | | | |
+| NP MF30 (NPA02 x4) | +7.4 / +21.0 / +24.6 / +18.5 / +7.5 | 285% / 333% | PASS | -5.1 / +21.2 / +30.4 / +34.3 / +7.5 | -413% / -593% | FAIL | -104k / +0.5k / -1.3k |
+| NP MF31 (NPA10 x2) | +15.1 / +7.1 / +10.0 / +18.0 / +16.3 | 47% / 66% | FAIL | +1.2 / +9.2 / +11.9 / +13.2 / +15.4 | 768% / 1000% | PASS | -54k / +0.2k / -0.4k |
+
+NPA02 VARIANTS on v102 (exact; delta = variant NP set minus v102 NP set, H0..H4)
+| row | income | % v102 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+| v102 as built (NPA02 x4, tr + cut keys) | +4357k | 100.0% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 178.4 | 0/10, 10/10 | 0/30 | delta +0.0 / +0.0 / +0.0 / +0.0 / +0.0 | 0% / 0% KO FAIL |
+| NPA02 lots 2 | +4307k | 98.8% | 23.7k | -14.1k | -23.6k | 20.5k / 20.5k | 181.5 | 5/10, 8/10 | 30/30 | delta -5.0 / -11.9 / -13.2 / -9.2 / -3.7 | 235% / 262% KO FAIL |
+| NPA02 lots 3 | +4354k | 99.9% | 24.4k | -15.4k | -23.6k | 20.7k / 20.7k | 178.3 | 3/10, 10/10 | 8/30 | delta +0.5 / -0.3 / -2.0 / -0.4 / -0.3 | -63% / -414% KO FAIL |
+| NPA02 lots 5 | +4403k | 101.0% | 25.4k | -17.4k | -23.6k | 20.9k / 20.9k | 173.6 | 4/10, 2/10 | 9/30 | delta +4.2 / +12.0 / +9.3 / +9.4 / +3.4 | 287% / 222% KO PASS |
+| NPA02 x4 key C15_50 | +4369k | 100.3% | 24.4k | -15.3k | -23.6k | 19.6k / 23.4k | 178.9 | 6/10, 6/10 | 19/30 | delta +1.1 / +0.6 / +2.4 / +0.6 / +7.6 | 50% / 212% KO FAIL |
+| NPA02 x4 key G50_75C15 | +4349k | 99.8% | 24.4k | -16.4k | -23.6k | 20.5k / 20.5k | 178.1 | 3/10, 8/10 | 28/30 | delta +8.7 / +0.3 / -3.8 / -3.2 / +4.0 | 3% / -44% KO FAIL |
+| NPA02 x4 key G50_75 | +4350k | 99.8% | 24.4k | -16.2k | -23.6k | 20.5k / 20.5k | 178.1 | 3/10, 8/10 | 28/30 | delta +10.0 / +0.1 / -4.4 / -3.2 / +3.5 | 1% / -44% KO FAIL |
+| NPA02 x4 key TR50_10 | +4356k | 100.0% | 24.4k | -15.9k | -23.6k | 20.7k / 20.7k | 178.4 | 0/10, 10/10 | 0/30 | delta -0.1 / +0.0 / -0.1 / -0.2 / -0.1 | -0% / 67% KO FAIL |
+| NPA02 x4 key G75_90C30 | +4363k | 100.1% | 24.4k | -15.8k | -23.6k | 19.8k / 19.8k | 178.7 | 3/10, 6/10 | 26/30 | delta +21.5 / -3.5 / -2.8 / +1.1 / -0.2 | -16% / -13% KO FAIL |
+| NPA02 x4 key G50_50 | +4351k | 99.9% | 24.4k | -16.4k | -23.6k | 20.7k / 20.7k | 178.2 | 4/10, 7/10 | 28/30 | delta +8.6 / -6.8 / -7.8 / -0.7 / +3.4 | -80% / -91% KO FAIL |
+| v102 minus NPA02 x4 | +4253k | 97.6% | 24.9k | -17.2k | -23.6k | 20.2k / 20.5k | 170.6 | 1/10, 4/10 | 28/30 | delta +5.1 / -21.2 / -30.4 / -34.3 / -7.5 | -413% / -593% KO FAIL |
+
+NY PM NEW BOOKS exact on v102 (adds as MF33)
+| row | income | % v102 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+| NPD20x1 | +4366k | 100.2% | 24.7k | -15.8k | -24.0k | 20.3k / 20.3k | 176.7 | 2/10, 2/10 | 22/30 | delta -18.8 / +25.3 / +7.6 / -22.3 / +5.0 | -134% / -40% KO FAIL |
+| NPD13x1 | +4396k | 100.9% | 24.3k | -16.7k | -24.0k | 20.3k / 20.3k | 180.8 | 5/10, 6/10 | 27/30 | delta -6.0 / +28.2 / +11.0 / -12.8 / +5.9 | -471% / -183% KO FAIL |
+| NPD22x1 | +4294k | 98.5% | 26.4k | -17.0k | -20.4k | 21.3k / 21.3k | 162.6 | 2/10, 2/10 | 18/30 | delta -21.4 / -20.1 / +4.2 / -22.4 / +3.9 | 94% / -20% KO FAIL |
+| NPD23x1 | not landed |
+| NPD27x2 | not landed |
+| NPD25x1 | not landed |
+| NPD10x1 | not landed |
+| NPD26x1 | not landed |
+| NPC05x1 | not landed |
+| NPB04x1 | not landed |
+
+READING (snapshot). NPA02: lots 2 = +4,307k (98.8%) / DD 23.7k (-0.7k) / ww -14.1k (+1.8k) / wd unchanged, held-out 5/10 and 8/10, luck 30/30: a lower-DD and lower-worst-week version at 1.2% income cost, the own series is half the x4 (own KO unchanged: PASS). Lots 3 and 5 and the key variants do not beat x4 on DD and ww (key C15_50: ww -15.3k, +0.4k income, luck 19; G75_90C30: L13 DD 19.8k, KO fail by H1/H2 ratio). The delta KO of the lots / key rows is not a book test (variant minus base). v102 minus NPA02: income -104k, DD +0.5k, ww -1.3k, held-out 1/10 and 4/10: removal costs; the H0 negative is the 2026-06-09 halt interaction (-13.6k). NY AM removals: NMD03 x16 passes both (delta 122% / 71%), NMC01 delta passes (61% / 153%) though own fails, FIB fails on delta (H2 59%), NMA06 fails both (53% / 35%), NMA04 fails (H1 -9%). Whole-book effect of removing any NY AM book raises DD by 4-5k except NMA04 (+0.8k, ww +1.3k better without it: NMA04 off is the candidate). NY PM new books (exact): NPD20 / NPD13 / NPD22 all fail the delta KO (H0 negative) despite the linear screen: exact layer interplay differs from linear. 
