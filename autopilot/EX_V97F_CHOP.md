@@ -101,3 +101,53 @@ v97F base +4347k DD 26.0k ww -17.6k wd -25.8k L13 DD 21.9k L26 DD 21.9k
 RESULT: NOTHING passes in the exact rows at income >= 97%: DD stays 26.0k in 21 of the 36 rows; the one row that lowers DD, NY-FIB cut 30 min / 0.5R (25.8k, -0.2k), worsens the worst week to -18.6k and has held-out 3/10 (WF 66%); every give-back with arm 0.5 on NMC01 / NMA06 / NY-FIB RAISES DD (27.7k-31.8k) and loses 3.7-4.5% income below 97%; trail forms raise DD to 34-37k on NMA06 / NY-FIB; NMA06 plain is already near its best (G75 forms -1.4% income, ww -18.6k / -19.2k, DD 26.0k). The per-book governor (book losers >= k) is a no-op for 'half' (the action is not honoured by these books: identical rows) and 'skip' at k = 1 costs 2.9% income and raises DD to 26.5k; k = 2 / 3 identical.
 ## Conclusion
 The Jan 2025 chop episode is the one the SESSION-level stop-run halve rule (replay: DD 24.8k, ww -16.8k / -15.8k, held-out 9-10/10, WF 60-67%) can touch; no exit-side key per book and no per-book governor moves it exactly. The next step is the engine hook for a cross-book session stop-run halve (spec above) and its exact row; until then it is a replay result only (selected from 174 variants).
+
+# ADDENDUM (EX-FIT, 4 Dec 2026): EXACT rows of the cross-book session stop-run halve (research hook code/ex_fit/sess_stop.py, no live edit)
+Hook: per ET session day, full stops of the counted books = closed positions with exit name 'Stop' and negative P&L; opposite-side form counts stops of the opposite side to the entry being sized, total form any side; when the count reaches n the new entry of the listed books is sized at max(1, floor(lots x 0.5 + 0.5)) (half-up, a 1-lot trade stays 1 lot); it acts in ntz_check, i.e. BEFORE the ER sizer sees the lots (both multiply: 4 -> 2 -> 1 on a weak-sizer entry); counts reset at the ET date change; the count window is the NY AM set only (the Asia / London sets are separate engine runs and cannot be seen: the 'NY AM + Asia / London same ET day' window cannot be run exactly, label). 'Half' IS honoured (lots are cut in the trade list, e.g. 335 vs 332 lots in 2023-09). Sets TL3_EXF_R260_NY_{all,three}_{opp,tot}{n}_TG, ladder TL3_EXF_R262_NY_all_opp1_L{2,3,5}_TG. Code r260_sets.py, r261_read.py.
+```
+v97F base +4347k DD 26.0k ww -17.6k wd -25.8k L13 DD 21.9k
+| row | income | % v93 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+| (a) all NY AM books, >= 1 OPPOSITE-side full stop | +4299k | 98.9% | 24.7k | -16.4k | -24.7k | 19.8k / 20.1k | 174.3 | 10/10, 10/10 | 30/30 |
+|    all NY AM books, >= 2 opposite | +4341k | 99.9% | 26.0k | -17.0k | -24.7k | 20.8k / 21.6k | 167.1 | 7/10, 9/10 | 19/30 |
+|    all NY AM books, >= 1 total | +4213k | 96.9% | 29.7k | -16.4k | -24.7k | 20.2k / 20.2k | 142.0 | 5/10, 6/10 | 21/30 |
+|    all NY AM books, >= 2 total | +4297k | 98.9% | 24.7k | -15.8k | -24.7k | 20.8k / 20.8k | 174.3 | 9/10, 10/10 | 30/30 |
+|    all NY AM books, >= 3 total | +4326k | 99.5% | 25.8k | -17.6k | -25.8k | 20.8k / 21.6k | 167.4 | 6/10, 10/10 | 30/30 |
+|    NMC01+NMA06+NY-FIB, >= 1 total | +4303k | 99.0% | 32.0k | -16.4k | -24.7k | 20.3k / 20.3k | 134.7 | 3/10, 6/10 | 0/30 |
+| (b) NMC01+NMA06+NY-FIB, >= 2 total | +4328k | 99.6% | 25.0k | -15.8k | -24.7k | 21.9k / 21.9k | 173.4 | 9/10, 10/10 | 30/30 |
+|    NMC01+NMA06+NY-FIB, >= 3 total | +4341k | 99.9% | 25.8k | -17.6k | -25.8k | 21.9k / 21.9k | 168.0 | 6/10, 10/10 | 29/30 |
+WF(a) equal-DD all / L26 / L13:
+  (a) all NY AM books, >= 1 OPPOSITE-side full stop    67% / 69% / 92%
+     all NY AM books, >= 2 opposite                    48% / 35% / 54%
+     all NY AM books, >= 1 total                       45% / 62% / 85%
+     all NY AM books, >= 2 total                       55% / 54% / 77%
+     all NY AM books, >= 3 total                       54% / 54% / 92%
+     NMC01+NMA06+NY-FIB, >= 1 total                    43% / 58% / 54%
+  (b) NMC01+NMA06+NY-FIB, >= 2 total                   55% / 46% / 62%
+     NMC01+NMA06+NY-FIB, >= 3 total                    48% / 38% / 69%
+NESTED over the 8 exact rows: picked 10/10; test DD<=v97F 10, income>=97% 10, mean test DD -5.4%; picks ['(a) all NY AM books, >= 1 OP', '(a) all NY AM books, >= 1 OP', '(a) all NY AM books, >= 1 OP', '(a) all NY AM books, >= 1 OP', '(a) all NY AM books, >= 1 OP', 'all NY AM books, >= 2 total', '(a) all NY AM books, >= 1 OP', '(a) all NY AM books, >= 1 OP', '(a) all NY AM books, >= 1 OP', '(a) all NY AM books, >= 1 OP']
+KNOCK-OUT view (delta of the rule row vs v97F by half-year newest first (k$), DD v97F -> rule per period):
+  (a) all NY AM books, >= 1 OPPOSITE-side full stop [np.float64(-21.0), np.float64(-21.1), np.float64(-3.9), np.float64(-3.0), np.float64(-10.9)] ['21.9->20.1', '25.4->23.7', '25.8->24.7', '26.0->24.4', '24.2->23.1']
+  (b) NMC01+NMA06+NY-FIB, >= 2 total [np.float64(-11.3), np.float64(-5.4), np.float64(-8.9), np.float64(5.9), np.float64(-3.5)] ['21.9->21.9', '25.4->25.0', '25.8->24.7', '26.0->24.6', '24.2->24.2']
+
+```
+## Ladder of rule (a) on v97F (all sessions x k; NP ladder = DOW-rule ladder R221)
+```
+LADDER of chop rule (a) [all NY AM books halve after >= 1 opposite-side full stop] on v97F (NP DOW75 + BOND half = DOW ladder sets R221)
+x1 +4299k DD 24.7k (x1.00) ww -16.4k wd -24.7k score 174.3
+x2 +8268k DD 49.9k (x2.02) ww -32.4k wd -47.0k score 165.8
+x3 +12587k DD 75.0k (x3.04) ww -48.9k wd -70.7k score 167.9
+x5 +20890k DD 124.1k (x5.03) ww -81.3k wd -117.7k score 168.3
+
+```
+## Reading (exact)
+* (a) ALL NY AM books, halve after >= 1 OPPOSITE-side full stop: +4,299k (98.9% of v97F: better than the replay 97.8%, the hook runs before the sizer) / DD 24.7k (-1.3k, -5.0%) / ww -16.4k (+1.2k) / wd -24.7k / L13 DD 19.8k / L26 DD 20.1k / score 174.3; held-out 10/10 and 10/10; luck 30/30; WF 67% / 69% / 92%; nested over the 8 exact rows: picked 10/10, test DD <= v97F 10/10, income >= 97% 10/10, mean test DD -5.4%; ladder DD x2.02 / x3.04 / x5.03, scores 166-168. Knock-out view (rule row minus v97F by half-year, newest first): income delta -21.0k / -21.1k / -3.9k / -3.0k / -10.9k (a cost in every period, -60k in total) while the DD in each of the five periods falls: 21.9 -> 20.1k, 25.4 -> 23.7k, 25.8 -> 24.7k, 26.0 -> 24.4k, 24.2 -> 23.1k: the cut is consistent, the cost is income.
+* (a-neighbours): >= 2 opposite: DD 26.0k, held-out 7/10, 9/10, luck 19 (nothing); >= 1 total: 29.7k at 96.9% (hurts); >= 2 total (all NY AM books): +4,297k (98.9%) / DD 24.7k / ww -15.8k / held-out 9/10, 10/10 / luck 30 / WF 55% / 54% / 77% (WF below 58%); >= 3 total: 25.8k.
+* (b) NMC01 + NMA06 + NY-FIB halved after >= 2 total full stops (counted over all five NY AM books): +4,328k (99.6%) / DD 25.0k (-1.0k) / ww -15.8k / held-out 9/10, 10/10 / luck 30 / WF 55% / 46% / 62% (below 58%: fails the WF gate); >= 1 total: 32.0k (hurts); >= 3 total: 25.8k.
+* Only (a) passes every gate exactly. Its cost is -1.1% income (98.9% of v97F) and income falls in all five half-years; its benefit is DD -1.3k and ww -1.2k in all five periods.
+## LIVE SPEC (rule a)
+* Full stop = a position closed by its stop with a negative P&L (exit name 'Stop' and net < 0; trailing / give-back stops that close positive and cuts / time exits do not count).
+* Counted books: all five NY AM books (NY-FIB, NMC01, NMA04, NMA06, NMD03); halved books: the same five.
+* Opposite-side: a counted full stop whose position side is opposite to the side of the new entry (a stop of a long counts against a new SHORT entry and vice versa).
+* Session and reset: the ET calendar day (the NY AM set 09:30-12:00 ET); the count resets at the ET date change; stops from the Asia / London sessions of the same ET day are NOT counted (separate runs).
+* Action: when the count of opposite-side full stops already booked in the session is >= 1, every new entry of the five books is sized at half: lots' = max(1, floor(lots x 0.5 + 0.5)) (half-up; 1-lot trades stay 1 lot; 2 -> 1, 3 -> 2, 4 -> 2, 5 -> 3, 16 -> 8); applied BEFORE the ER sizer (which may then halve again: 4 -> 2 -> 1). No skip. Until the end of the session, no recovery inside the day.
