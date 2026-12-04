@@ -120,3 +120,47 @@ Nested (pick = lowest training DD at training income >= 97% of v100): test DD <=
 - (a) THRESHOLDS: book X = 2 / 3 / 4 R gives IDENTICAL rows (X never binds: the per-book halt never fires before the other rules). Stack Y: 6,000 (live) is the DD optimum (24.4k); Y 4,000: DD 24.8k, income -0.6%, worst day -22.0k (better by 1.6k), luck 21; Y 8,000: income +0.6%, DD 24.7k, worst day -24.7k (worse). No threshold beats the live X3 Y6000 on DD; Y 4,000 trades 0.4k of DD for 1.6k of worst day: not a pick.
 - (b) HIGH-RANGE DIALS: no dial lowers DD below 24.4k; DOW state >= 1.4 half keeps DD 24.4k at 98.2% income and improves the worst day -23.6k -> -22.0k but costs -80k income, held-out 2 / 6, WF 36%: fails. DOW >= 1.25 skip raises DD to 30.3k; BOND dials cost 1.3-3.2% income for no DD gain. Nested: v100 as is is picked in 8 of 10 splits.
 - (c) ADDS: NPA04 x2 PASSES: +4,402k (101.1%) / DD 23.9k (-0.5k) / ww -15.0k (+0.9k) / wd -22.6k (+1.0k) / score 184.0 / held-out 10 / 7 / WF 75% / luck 30. NPC04 x1 (a FADE of the tape-divergence family): +4,359k / DD 24.3k / ww -16.4k / wd -21.1k (+2.5k) / held-out 7 / 10 / WF 67% / luck 30: near-pass, worst-day protection. NPD13 x1 score 180.6, luck 27, held-out 5 / 6; NPA04 x1, NPD20 x1 and NPD11 x1 fail. Nested over the adds: NPC04 x1 and NPA04 x2 are the picks (test DD <= v100 7 / 10, income >= 97% 10 / 10).
+
+
+## JOINT NY PM ROWS on v100 (exact TG): A = NPA04 x2, C = NPC04 x1 (fade), D = NPD09 x2
+| row | L13 | L26 | income | % of v100 | max DD | worst week | worst day | score |
+|---|---|---|---|---|---|---|---|---|
+| v100 | +453k | +913k | +4353k | 100.00% | 24.42k | -15.91k | -23.64k | 178.2 |
+| v100 + A | +458k | +925k | +4402k | 101.14% | 23.93k | -15.02k | -22.65k | 184.0 |
+| v100 + C | +447k | +930k | +4359k | 100.13% | 24.32k | -16.42k | -21.10k | 179.2 |
+| v100 + D (NPD09 x2, my build) | +462k | +929k | +4449k | 102.21% | 23.23k | -17.15k | -23.19k | 191.6 |
+| v100 + A + C | +452k | +941k | +4397k | 101.01% | 23.82k | -15.11k | -22.39k | 184.6 |
+| v100 + A + D | +468k | +940k | +4472k | 102.73% | 23.66k | -18.08k | -23.66k | 189.0 |
+| v100 + C + D | +456k | +957k | +4470k | 102.69% | 23.12k | -16.76k | -23.07k | 193.3 |
+| v100 + A + C + D | +462k | +968k | +4490k | 103.15% | 30.88k | -18.71k | -23.54k | 145.4 |
+
+## NPA04 x2 KEY PAIRS (exact; base v100 + NPA04 x2 plain)
+| row | L13 | L26 | income | % of v100 | max DD | worst week | worst day | score |
+|---|---|---|---|---|---|---|---|---|
+| v100 + A plain | +458k | +925k | +4402k | 101.14% | 23.93k | -15.02k | -22.65k | 184.0 |
+| A + cut15 R0.38 only | +459k | +926k | +4404k | 101.19% | 23.93k | -14.73k | -22.65k | 184.1 |
+| A + BE lock arm 50% + cut15 R0.38 | +457k | +920k | +4403k | 101.15% | 23.93k | -14.12k | -22.65k | 184.0 |
+| A + BE lock arm 70% + cut15 R0.38 | +459k | +925k | +4405k | 101.19% | 23.93k | -14.35k | -22.65k | 184.1 |
+| A + target x1.5 + trail 50% + cut15 R0.38 | +458k | +926k | +4406k | 101.22% | 23.68k | -15.30k | -22.15k | 186.1 |
+
+## GATES of the NY PM adds and joint rows on v100 (exact deltas of the NY PM set vs R263; held-out vs v100; WF vs v100; knock-out = half-year deltas P0 / P1 / P2 of the add set minus v100 NP set: net > 0 and P1, P2 >= 60% of P0)
+
+| row | held-out score / DD | equal-DD WF | luck (exact delta, zero-fill +-3..31) | half-year deltas P0 / P1 / P2 / P3 / P4 | knock-out |
+|---|---|---|---|---|---|
+| A = NPA04 x2 plain | 10 / 7 | 75% | 30 / 30 | +12k / +9k / +14k / +13k / +6k | PASS |
+| A + target x1.5 + trail 50% + cut15 R0.38 (pair) | 9 / 8 | 72% | 30 / 30 | +14k / +9k / +14k / +11k / +6k | PASS |
+| C = NPC04 x1 plain | 7 / 10 | 67% | 30 / 30 | +12k / +1k / +10k / -18k / -1k | no |
+| C + target x1.5 + trail 75% | 8 / 8 | 70% | 30 / 30 | -6k / +0k / +12k / -27k / +4k | no |
+| D = NPD09 x2 | 8 / 8 | 69% | 30 / 30 | +16k / +22k / +35k / +15k / +13k | PASS |
+| A + C | 10 / 9 | 69% | 30 / 30 | +23k / +12k / +15k / -5k / +1k | no |
+| A + D | 8 / 8 | 64% | 30 / 30 | +28k / +31k / +40k / +31k / +19k | PASS |
+| C + D | 8 / 7 | 67% | 30 / 30 | +39k / +24k / +43k / +2k / +8k | PASS |
+| A + C + D | 8 / 7 | 63% | 17 / 30 | +50k / +32k / +53k / +21k / +12k | PASS |
+## NPC04 x1 KEY GRID (72 of 76 forms landed; base v100 + NPC04 x1 plain = +4,359k / DD 24.32k / ww -16.42k / wd -21.10k)
+Only 2 of 72 forms lower DD (0.96k): target x1.5 + trail armed 75% (ext15tr75: DD 23.36k, income -0.29%, worst day -21.69k, ww unchanged) and ext15tr50 (DD 23.36k, income -0.47%, wd -21.10k); the best worst-week form is give-back arm 50% keep 60% (ww -15.46k, income -1.1%); the loss side is free: cut-at 15 min R 0.50 +3k (+0.09%), all else unchanged. NPC04's half-year deltas fail the knock-out in P3 / P4 (-18k / -1k) and the plain row is held-out 7 / 10: a worst-day book, not a DD book.
+
+## READING (EX-NYPM)
+- NPA04 x2 pair (profit + loss): target x1.5 + trail armed 50% + cut-at 15 min R 0.38 = +4,406k / DD 23.68k / ww -15.30k / wd -22.15k / score 186.1 vs plain A +4,402k / 23.93k / -15.02k / -22.65k: cost ~0 income, DD -0.25k, worst day +0.5k, worst week -0.3k; alternatives: BE lock arm 50% + cut: ww -14.12k (+0.9k), DD unchanged. Gates of the pair: held-out 9 / 8, WF 72%, luck 30, knock-out PASS (half-year deltas +14k / +9k / +14k / +11k / +6k).
+- JOINT NY PM: D = NPD09 x2 (my build) +4,449k / DD 23.23k (-1.2k) / ww -17.15k (worse by 1.2k) / wd -23.19k / score 191.6; A + D +4,472k / 23.66k / ww -18.08k; C + D +4,470k / 23.12k / -16.76k / -23.07k / 193.3 (best DD, worst week 0.9k worse than v100); A + C +4,397k / 23.82k / -15.11k / -22.39k (keeps the worst week); A + C + D = DD 30.9k: a layer-interplay row (one window 2024-01-28..02-07: NP-BOND -7.6k with a -6.8k day difference vs A + D; stack Y per-lot sum / halt interplay with seven NY PM streams): DO NOT stack all three. TRADE-OFF: NPD09 x2 buys DD (-1.2k) at the price of worst week (-1.2k): A + C keeps ww and lowers DD by 0.6k; A alone is the safest (every metric improves).
+- TIME-EXIT forms (15 / 25 / 50 / 70 min) of both grids and the ladder sets (A pair and A + D at x2 / x3 / x5: TL3_EXN_KA4J_ext15tr50_cut15r38_L<k>_TG, TL3_EXN_NP100_J_AD_L<k>_TG, 222 rows) are still running.
+- ROBUSTNESS LABEL: NPA04 date-shift luck on the v84 base 19 / 30 (fail), 28-30 on v87 / v93 / v100.
