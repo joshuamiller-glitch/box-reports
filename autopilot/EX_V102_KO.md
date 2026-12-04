@@ -49,3 +49,29 @@ Rules: trades-per-day (>= 1..5 earlier entries), first trade of the day lost / w
 ## 4. V3C14 x2 / BOTH28 x2 (skipped by LEAD order; one fact for the record)
 On the exact R331 rows, delta on R182 Asia: V3C14 x2 H0..H4 = +33.0 / +34.3 / +24.4 / -12.4 / +3.5 (H1 104%, H2 74%: PASS on my exact series); EX-GATE reports +34.8 / +28.6 / +16.8 / ... (H2 48%). Different series (their cell series vs the exact run with stack caps and sizer): the knock-out is series-dependent for V3C14; BOTH28 fails on mine too (H2 45%). Luck: V3C14 on v102 28/30, v93 14/30, v96 22/30; BOTH28 29 / 21 / 25 (base dependent).
 Duplicate rows: EX-NYPM and I both queued 'NMA04 off', 'LNH07 off', 'NPA10 off'; mine are TL3_EXF_R344_*.
+
+---
+# UPDATE 4 Dec (orders 0345Z / 0435Z)
+
+## L2 correction
+NYC17 contains `L2_micmid` (registry NYC_cells.csv k = 17): it is an L2 CANDIDATE, not a no-L2 pass. Section 2 above must be read with that label. EX-GATE's L2 flags for my 92 KO-first cells: autopilot/EX_FIT_KO92_cells_L2.csv (Y 1 = NYC17, N 57, ? 34 = not confirmed no-L2: V2K*, NMU*, PVA*, LNJ*, LNI07, XS12/18, V2_pnf_7_1, V2L2_vol_2600_13, NYB3_dol_350, NYT*, FD_*_L6, V3B16d15). Session split of the 92: Asia 52, NY AM 20, London 12, NY PM 8.
+
+## Rows 21-60 (exact adds on v102, 40 cells, TL3_EXF_R349_*)
+None lowers DD by 0.2k. Only MX01 x1 (DD 27.6k, luck 0), NMB06 x1 (DD 25.4k, luck 8), NMU20 x1 (DD 25.6k) improve ww by >= 0.5k and each raises DD and fails luck / held-out. No no-L2 cell beyond the top 20 passes.
+
+## V3C14 verdict (one, agreed with EX-GATE)
+The set the relay would code: TL3_EXF_R331_AS_V3C14_x2_TG stream MF13 = HF_V3C14 events (2,007) minus the Asia 15-minute open delay (1,788), 2 lots, plain bracket 120 / 120 (ls_mgr rr 1.0), stack loss cap 1000 x 30, sizer thr 0.4 / lo 0.5 (1,307 of 1,554 exact entries end at 1 lot). The no-delay 1-lot TL3_HF_V3C14 (MF1, no caps / sizer) is NOT that set. Agreed exact own series, $k: with H0 = 2026-05-01..10-30: +33.0 / +34.3 / +24.4 / -12.5 / +3.6 (H1 104%, H2 74%: PASS); with H0 = 2026-04-30..10-30 (EX-GATE's edge): +41.1 / +28.9 / +21.9 / -12.1 / +2.7 (H2 53%: FAIL). One day (2026-04-30) is worth +8.1k and flips the rule: boundary-sensitive, so NOT VALIDATED. Whole-book on v102: DD 24.4k -> 23.7k, luck 28/30 (v93 14/30, v96 22/30); EX-GATE: it still fails the whole-book delta test.
+
+## NMC01 swap (order 0435Z item A): exact rows TL3_EXF_R353_SWAP_NMC01_* (14 sets, 518 rows)
+NMC01 passes the knock-out on removal but is protective: NMC01 off alone = income 92.0%, DD 28.9k, ww -20.5k. Swaps judged on whole-book (v102 +4,357k / DD 24.4k / ww -15.9k / wd -23.6k):
+| swap | income | DD | ww | wd | held-out | luck | WF | candidate own KO |
+|---|---|---|---|---|---|---|---|---|
+| NMC01 3 lots + NYC17 x1 (L2 CANDIDATE) | 99.7% | 23.5k | -16.1k | -23.4k | 9/9 | 30 | 63/62/85 | PASS |
+| NMC01 3 + NMU32 x2 (? L2) | 100.6% | 24.5k | -17.7k | -23.6k | 3/1 | 26 | 25/23/15 | FAIL |
+| NMC01 3 + NMB06 x1 (N) | 100.3% | 25.2k | -15.4k | -23.6k | 1/0 | 18 | 30/46/54 | PASS |
+| NMC01 3 + NMU10 x1 (?) | 101.6% | 25.3k | -16.2k | -24.8k | 3/2 | 21 | 40/35/23 | PASS |
+| NMC01 3 + NMU20 / NMB03 / NME07 x1 | 100.0-100.4% | 25.4-26.1k | -15.1..-16.1k | -23.5..-24.2k | 1-2 | 14-23 | 31-58 | FAIL / FAIL / PASS |
+| NMC01 off + {NMU23b x1, NMU20 x4, NYB3 x1, NMB06 x3, NMB10 x3, NMB05 x2, NMU32 x2} | 92.5-95.9% | 26.9-30.7k | -20.0..-26.3k | -22.0..-25.9k | 0-4 | 26-30 | 4-23 | mixed |
+NO NO-L2 SWAP PASSES: every swap that holds income >= 97% has DD above v102 (24.5k at best, NMC01 3 lots + NMU32 x2) and fails held-out and WF; NMC01 off cannot be replaced by any candidate at weights 1-4 (best DD 26.9k at income 94%). The only swap that lowers DD is the L2 one (NMC01 4 -> 3 lots + NYC17 x1: DD 23.5k, vs NYC17 alone as an add 23.7k; the chop hook counts NYC17 in this row). On v102 + the NPA04 key pair (EX-NYPM, +4,411k / DD 23.7k / ww -15.3k): NYC17 x1 add: +4,439k, DD 23.0k, ww -14.7k, wd -22.1k, luck 30, held-out 10/10 and 10/10, WF 79/88/92; the swap row NMC01 3 + NYC17: income 99.7%, DD 22.8k, ww -14.7k, WF 73 / 81 (third value not read)
+NP-DOW swap: not run exactly. Linear read: NP-DOW earns +382k over the sample; no NP candidate row (NPD16/20/10/26, NPB01/04, NPD19 x1) is within an order of magnitude of that, and the NP adds as run lower DD by at most 0.0-0.1k; EX-NYPM holds the NP-DOW swap rows.
+Build pack: KO_PACK_NYC17x1.md (L2 inputs listed exactly: level-1 bid / ask price and size from the mbp-10 1-second table, sign of microprice - mid, no MBO). November trade list open (vrb_400 bar rebuild).
