@@ -44,3 +44,11 @@ Chain screen (autopilot/session_proc/FAMP_family_summary_screen.csv): per window
 
 ## RECONCILIATION: FAM_04 on v102c (DD 29.6k) vs v110 (DD 23.0k) (4 Dec, EX-NYPM)
 SAME CELL, SAME SERIES: TL3_HF_FAM_04 = absorb len50 dz2.0 prog0.5, WITH, bare, e_t120_s120_T0, time_m_30, window 09:30-12:00 (one exact 1-lot series, +81.7k income and its own DD 11.7k in both pages; the v102c page added +82k, the v110 page +82k). Same lots (1), same linear add, no layer difference (a linear add of the exact series has none; the exact graft is separate and queued). What changes is the BASE: v102c's deepest episode is 2026-03-23..03-30 (DD 27.82k) and FAM_04 lost 1.8k inside it, so the add made it 29.58k; v110's deepest episode is 2025-12-08..12-10 (DD 23.25k, v110 has NFA / NK2 / NMU10 / LNG03 / NPA04 so the March 2026 episode is no longer the worst) and FAM_04 made +1.6k inside it; with FAM_04 the book's worst drawdown becomes 2024-04-11..15 at 22.97k. Both numbers are right for their bases. The lesson: the DD effect of a 1-lot add of FAM_04 is -0.25k to +1.8k depending on which episode is the base's deepest one; it is not a stable DD book (the +82k income is). The held-out / luck columns also moved (5/4, luck 0 on v102c vs 10/10, luck 28 on v110) for the same reason (the base series differ: the date-shifted placebo and the half-year pick compare against a different drawdown profile).
+
+## FORWARD 11-16..12-02 of the three NY AM grafts (EX-GATE, 23:42Z; exact forward sets TL3_FW2_V110_<FAM04_x1|FAM24_x1|FAM10_x3>_TG = v108 composition with NY AM = R800 v110 forward set + the new stream MF70; 13 days, one regime, net after fees)
+| set | forward MF70 events | net | DD | delta vs v110 (+16,572 / DD 14,856 / worst day -11,915) |
+|---|---|---|---|---|
+| FAM04 x1 | 4 | +12,023 | 17,141 | -4,549 |
+| FAM24 x1 | 7 | +15,463 | 14,771 | -1,109 |
+| FAM10 x3 | 2 | +16,733 | 17,086 | +161 |
+On the 13 forward days FAM04 and FAM24 LOSE against v110, and FAM10 x3 is flat on net and raises DD by 2.2k (2 events at 3 lots). Daily series /mnt/l2/l2vast/_fwd1116/fwd_v110_V110_<...>_daily.csv. 13 days is a short window; the in-sample gains (DD -0.05k to -0.25k) were marginal, and the forward does not support any of the three: label, not a gate.
