@@ -99,3 +99,56 @@ DOW prng_lo + allday_neg + BOND late     +4292k (98.3%) DD 26.0k ww -18.2k wd -2
 * BOTH (DOW low-range half + BOND late half): +4,329k (99.2%) / DD 26.0k / ww -17.4k / wd -24.8k / L13 DD 21.9k / L26 DD 23.6k / score 166.2; held-out 10/10, 10/10; luck 30/30; WF 76% / 73% / 92%.
 * Fail: every MX16 rule (gap, prior-day range, with / against gap, after-a-stop) fails held-out or WF (with-gap half 27.7k at 97.3% income, held-out 7/10, WF 51%); NP-DOW and NP-BOND skip-after-a-stop rules lower nothing; NP-BOND early-entry skips raise the worst week to -21.4k.
 * CAVEATS: replay (not exact); selected from 132 variants (21 lower DD at income >= 97%); NESTED over all 132 variants: picked 10/10 splits, test DD <= v97 in 6, mean test DD +0.7% (the pick inside training scatters across rules: the family does not validate as a selection procedure; the two rules above are the ones that hold individually on every gate). The prior-day-range rule needs a day-state input (prior-day high-low vs the 20-day median of the day range) the live build would have to compute; the BOND rule is a time-of-day rule (no entries / half size from 15:00 ET). Next step if wanted: exact engine re-run of the two rules as set-level entry filters (the entry events can be thinned / halved in the event file: DOW lots 6 -> 3 on the low-range days, BOND lots 4 -> 2 from 15:00).
+
+
+# EXACT set-level re-runs of the NP-DOW and NP-BOND entry filters (EX-FIT, 4 Dec 2026, order follow-up)
+Research copies of the v97 NP set (TL3_EXF_R182_NP_NPA02_EXG_TG) with the event files thinned (no live edit): NP-DOW (MF3) lots 6 -> 3 on entry days whose prior-day state <= threshold; NP-BOND (MF2) 4 -> 2 lots (half) or no entry (skip) from 15:00 ET. Sets TL3_EXF_R220_NP_DOW{50,60,75,90,100}_TG, TL3_EXF_R220_NP_BOND{half,skip}_TG, TL3_EXF_R220_NP_DOW75_BOND{half,skip}_TG, ladder TL3_EXF_R221_NP_DB_L{2,3,5}_TG (DOW .75 + BOND half; whole book = v97 Asia / London / NY AM + these). Exact TG, caps lots-scaled (ladder), income >= 97% of v97. Code code/ex_fit/r220_sets.py, r221_sets.py, r222_read.py. The prior-day state is built in a research copy from the 1-minute NQ bars (/mnt/l2/l2vast/_bars/time_m_1) and saved as scratchpad prange_state.csv.
+```
+v97 base +4365k DD 27.9k ww -17.2k wd -25.5k L13 DD 21.9k L26 DD 25.5k score 156.3
+| row | income | % v93 | DD | worst week | worst day | L13 DD / L26 DD | score | held-out score / DD | luck |
+|---|---|---|---|---|---|---|---|---|---|
+| NP-DOW half, low-range <= 0.50 | +4380k | 100.3% | 27.7k | -17.2k | -25.5k | 21.9k / 25.5k | 158.2 | 10/10, 10/10 | 30/30 |
+| NP-DOW half, <= 0.60 | +4373k | 100.2% | 27.7k | -17.2k | -25.5k | 21.9k / 25.5k | 158.0 | 10/10, 10/10 | 28/30 |
+| NP-DOW half, <= 0.75 | +4354k | 99.7% | 26.1k | -17.2k | -25.5k | 21.9k / 25.5k | 166.9 | 10/10, 10/10 | 30/30 |
+| NP-DOW half, <= 0.90 | +4324k | 99.1% | 26.1k | -18.6k | -25.5k | 21.9k / 25.5k | 165.7 | 9/10, 10/10 | 30/30 |
+| NP-DOW half, <= 1.00 | +4334k | 99.3% | 26.1k | -18.6k | -25.5k | 22.6k / 25.5k | 166.1 | 9/10, 10/10 | 30/30 |
+| NP-BOND half from 15:00 ET | +4365k | 100.0% | 27.9k | -17.2k | -25.5k | 21.9k / 25.5k | 156.3 | 0/10, 10/10 | 0/30 |
+| NP-BOND skip from 15:00 ET | +4358k | 99.8% | 27.1k | -17.6k | -25.8k | 21.9k / 21.9k | 160.9 | 8/10, 10/10 | 30/30 |
+| BOTH: DOW .75 + BOND half | +4354k | 99.7% | 26.1k | -17.2k | -25.5k | 21.9k / 25.5k | 166.9 | 10/10, 10/10 | 30/30 |
+| BOTH: DOW .75 + BOND skip | +4347k | 99.6% | 26.0k | -17.6k | -25.8k | 21.9k / 21.9k | 167.4 | 10/10, 10/10 | 30/30 |
+WF(a) equal-DD all / L26 / L13:
+  NP-DOW half, low-range <= 0.50     51% / 15% / 8%
+  NP-DOW half, <= 0.60               63% / 31% / 31%
+  NP-DOW half, <= 0.75               76% / 65% / 85%
+  NP-DOW half, <= 0.90               76% / 69% / 92%
+  NP-DOW half, <= 1.00               76% / 65% / 92%
+  NP-BOND half from 15:00 ET         0% / 0% / 0%
+  NP-BOND skip from 15:00 ET         66% / 77% / 100%
+  BOTH: DOW .75 + BOND half          76% / 65% / 85%
+  BOTH: DOW .75 + BOND skip          70% / 69% / 100%
+NESTED over the 9 exact rows: picked 10/10; test DD<=v97 10, income>=97% 10, mean test DD -5.9%; picks ['BOTH: DOW .75 + BOND skip', 'BOTH: DOW .75 + BOND skip', 'BOTH: DOW .75 + BOND skip', 'NP-DOW half, <= 0.75', 'NP-DOW half, <= 0.75', 'NP-DOW half, <= 0.75', 'BOTH: DOW .75 + BOND skip', 'BOTH: DOW .75 + BOND skip', 'BOTH: DOW .75 + BOND skip', 'NP-DOW half, <= 0.75']
+
+KNOCK-OUT of the rule effect (net of the filtered trades: delta series = rule row minus v97) by half-year and quarter
+NP-DOW half, <= 0.75 delta by half-year (k$): [1.1), -6.8), -7.7), 8.3), 6.4)] | DD per period v97 -> rule: ['25.5->25.5', '27.7->26.1', '27.9->24.8', '27.1->26.0', '24.0->24.0'] | quarters with delta>=0: 36% of 14
+NP-BOND half from 15:00 ET delta by half-year (k$): [0.0), 0.0), 0.0), 0.0), 0.0)] | DD per period v97 -> rule: ['25.5->25.5', '27.7->27.7', '27.9->27.9', '27.1->27.1', '24.0->24.0'] | quarters with delta>=0: 100% of 14
+BOTH: DOW .75 + BOND half delta by half-year (k$): [1.1), -6.8), -7.7), 8.3), 6.4)] | DD per period v97 -> rule: ['25.5->25.5', '27.7->26.1', '27.9->24.8', '27.1->26.0', '24.0->24.0'] | quarters with delta>=0: 36% of 14
+
+LADDER of BOTH (DOW .75 + BOND half), all four sessions x k
+x1 +4354k DD 26.1k (x1.00) ww -17.2k wd -25.5k score 166.9
+x2 +8413k DD 50.3k (x1.93) ww -32.9k wd -50.2k score 167.2
+x3 +12793k DD 76.4k (x2.93) ww -49.4k wd -75.7k score 167.4
+x5 +21240k DD 126.7k (x4.86) ww -82.3k wd -125.9k score 167.6
+v97 ladder for comparison: K x1 +4365k DD 27.9k; x2 DD 56.4k (x2.02), x3 84.3k (x3.02), x5 140.7k (x5.04) (EX_V96_PACKAGES.md)
+
+```
+## Reading (exact)
+* NP-DOW half-size when the prior-day range state <= 0.75: +4,354k (99.7% of v97) / DD 26.1k (-1.8k, -6.5%) / ww -17.2k (unchanged) / wd -25.5k / score 166.9; held-out 10/10 and 10/10; luck 30/30; WF 76% / 65% / 85%. Neighbours (labels): <= 0.90 and <= 1.00 give the same DD 26.1k but the worst week worsens to -18.6k and income 99.1-99.3%; <= 0.60 and <= 0.50 do nothing (27.7k, WF 63% / 51%): the benefit starts between 0.6 and 0.75 and plateaus above (a one-sided plateau, not an island).
+* NP-BOND from 15:00 ET: SKIP: DD 27.1k at 99.8% income, held-out 8/10 and 10/10, luck 30, WF 66% / 77% / 100%; HALVE: no effect at all (row identical to v97): the half-lot entries are not honoured by this stream in the engine (halving DOW worked, halving BOND did not): use skip; a half-size BOND rule is untested.
+* BOTH (DOW .75 + BOND skip): +4,347k (99.6%) / DD 26.0k (-1.9k) / ww -17.6k / wd -25.8k / L13 DD 21.9k / L26 DD 21.9k / score 167.4; held-out 10/10 and 10/10; luck 30/30; WF 70% / 69% / 100%. Nested over the 9 exact rows: picked 10/10, test DD <= v97 10/10, income >= 97% 10/10, mean test DD -5.9%.
+* LADDER (DOW .75 [+ BOND half = DOW only], all sessions x k): x2 DD 50.3k (x1.93), x3 76.4k (x2.93), x5 126.7k (x4.86), scores 167 at every k (v97: x2.02 / x3.02 / x5.04, scores 150-152): the rule cut grows with size.
+* KNOCK-OUT view of the rule effect (delta series, rule row minus v97, per half-year newest first): income delta +1.1k / -6.8k / -7.7k / +8.3k / +6.4k (the filter costs income in the two most recent half-years before the last) while the DD inside those periods falls 27.7 -> 26.1k and 27.9 -> 24.8k: the benefit is the DD and not the income; the two periods with higher DD in v97 (P1, P2) are where it helps.
+## LIVE SPEC of the prior-day-range state (for the relay if it passes)
+* Series: the RTH daily range of NQ (front contract by traded volume) = highest high minus lowest low over 1-minute bars with bar start 09:30 <= t < 16:00 ET, in index points (ticks / 4), trading days with at least 300 RTH minute bars only. Not the full session, not ATR.
+* State for trading day d: ratio(d) = R(d-1) / median(R(d-20), ..., R(d-1)) = the previous RTH day's range divided by the median of the 20 RTH daily ranges ending at (and including) that previous day (minimum 10 days). The scale source is the same series (no external feed). 21% of trading days have ratio <= 0.75 (897 days, median ratio 1.00).
+* Rule: if ratio(d) <= 0.75 then NP-DOW trades at half size (6 -> 3 lots) for the whole of day d (all entries 12:00-16:00 ET). Neighbours 0.9 / 1.0 give the same DD with a worse worst week; do not go below 0.75 (0.6 / 0.5 do nothing).
+* NP-BOND: no entries from 15:00 ET (skip form; the half form is not supported by the stream).
