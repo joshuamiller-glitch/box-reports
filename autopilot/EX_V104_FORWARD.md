@@ -54,3 +54,48 @@ Landed in the tree so far: London halt off (identical to halt on: the halt never
 - The 13-day net (-5.2k / -7.5k by entry) is in the worst 4% of in-sample 13-day windows of the same books (about 4 of 100 non-overlapping blocks), but in-sample windows reached -33.9k: 13 forward days of a book that made +31.9k per median window can look like this about one block in 25 by chance. It is below the in-sample p5 (-3.1k), which an out-of-sample result of a selected book should be (selection bias lowers forward results relative to in-sample).
 - The DD is not extreme (84th percentile of in-sample 13-day DD, 19.0k against p95 23.6k).
 - What would be a warning: concentration: NMD03 (-11.3k on 3 trades, one trade type) and Asia MX02 / N0083 / V3B16 (-31k) lost far more than their in-sample means, while MX16 / N0122 (+41k) carried the Asia net: the book has become dependent on two Asia books for the forward weeks, and NY AM (which earned +50.8k in the first 7 forward days) lost -12.2k over 13 days (3.4th percentile of NY AM windows). The three forward weeks are inside the range but the NY AM and NY PM books are both in their bottom 4% windows at the same time: yellow flag for NY, not for the whole book.
+
+## UPDATE 5: forward variants (EX-GATE ran all of them on the extended store; entries from 11-16, net after fees; table /mnt/l2/l2vast/_fwd1116/fwd_variants_FW2.csv)
+Forward-only (11-16..12-02) NY AM, base R450_NY: 88 trades, -12,863, forward DD 24,893:
+| variant | net | vs base | forward DD |
+|---|---|---|---|
+| chop (a) off | -9,957 | +2,906 | 22,782 |
+| sizer 0.40 | -11,332 | +1,531 | 17,017 |
+| NY-FIB lots 1 | -11,010 | +1,853 | 20,065 |
+| NMA04 off | -16,291 | -3,428 | 27,380 |
+| NY-FIB 1 + NMA04 off | -14,439 | -1,576 | 22,913 |
+| triple (66 trades) | -15,288 | -2,425 | 23,763 |
+| NY-FIB 1 + sizer 0.35 (R440 N97) | -11,852 | +1,011 | 17,696 |
+Triple ladders (NY AM) x2 / x3 / x5: -36,338 / -54,056 / -90,394, forward DD 53.8k / 80.0k / 133.7k.
+Asia (base +13,934, forward DD 15,374; V3B16 variants): lots 1 +18,292 (DD 14,110); lots 2 +17,062; G70/90 + cut15 +18,884; G50/75 + cut15 +17,004; as-built G90/70 and plain +13,674; lots 2 + G50/75 + cut15 +18,597; lots 2 plain +16,932.
+NY PM (partial, base -6,596): no NPA02 -1,359 (+5.2k); no NPA10 -5,236 (+1.4k); NPA04 x2 add (13 forward events, 29 trades) -7,969 (-1.4k, forward DD +1.4k). London halt off: identical to base (the halt never fired).
+
+Weekly table, whole window Nov 5 - Dec 2 (my reader, exit-day basis; weeks Mon..Sun; week of 11-02 = 11-05 / 11-06 only):
+| set | 2026-11-02/2026-11-08 | 2026-11-09/2026-11-15 | 2026-11-16/2026-11-22 | 2026-11-23/2026-11-29 | 2026-11-30/2026-12-06 | total | DD | worst day |
+|---|---|---|---|---|---|---|---|---|
+| base (R450, AS+LO+NY+NP) | +15.7k | +54.6k | -2.0k | +15.0k | -18.1k | +65.1k | 19.0k | -16.7k |
+|   session AS             | -1.4k | +4.0k | -0.2k | +22.4k | -7.1k | +17.8k | 15.1k | -14.5k |
+|   session LO             | -1.9k | +2.0k | -2.6k | +9.5k | -8.4k | -1.5k | 12.0k | -6.3k |
+|   session NY             | +1.4k | +49.4k | +2.2k | -15.0k | +0.6k | +38.6k | 24.5k | -8.1k |
+|   session NP             | +17.5k | -0.8k | -1.4k | -1.9k | -3.2k | +10.2k | 9.8k | -3.8k |
+| NY chop off              | +16.0k | +56.4k | -1.2k | +16.3k | -17.3k | +70.2k | 19.0k | -16.7k |
+| NY sizer 0.40            | +15.7k | +40.2k | -4.0k | +18.9k | -18.7k | +52.1k | 19.6k | -17.2k |
+| NY-FIB lots 1            | +14.8k | +48.1k | -5.2k | +20.5k | -18.7k | +59.6k | 19.6k | -17.2k |
+| NMA04 off                | +15.1k | +51.4k | -5.0k | +14.7k | -18.5k | +57.8k | 19.4k | -17.1k |
+| NY-FIB 1 + NMA04 off     | +14.3k | +44.9k | -8.2k | +20.3k | -19.0k | +52.3k | 20.0k | -17.6k |
+| NY triple                | +14.3k | +46.8k | -8.7k | +20.0k | -19.0k | +53.4k | 20.0k | -17.6k |
+| NY-FIB corr (R437)       | +15.7k | +54.6k | -2.0k | +15.0k | -18.1k | +65.1k | 19.0k | -16.7k |
+| London halt off          | +15.7k | +54.6k | -2.0k | +15.0k | -18.1k | +65.1k | 19.0k | -16.7k |
+| NPA10 off                | +14.9k | +55.6k | -3.2k | +16.1k | -16.8k | +66.7k | 17.1k | -16.7k |
+| NPA02 off                | +14.6k | +49.6k | +0.6k | +15.6k | -16.2k | +64.2k | 17.2k | -16.7k |
+
+## What the forward weeks say about each rule (4 weeks, 11-05..12-02 and 11-16..12-02 alone; weekly numbers, no p-values; the forward weeks are too short and the book is partial)
+- Chop (a) cap 3: CONTRADICTED. Off is better in the forward 13 days (+2.9k, DD -2.1k) and in Nov 5-13 (+2.2k): both windows say the chop cost income and added DD in this period (chop = one episode on 11-11 and 11-27).
+- NY AM sizer 0.30 vs 0.40: MIXED. In Nov 5-13 0.40 lost 14.3k (supports 0.30); in 11-16..12-02 0.40 is +1.5k with DD 17.0k vs 24.9k (supports 0.40 on DD). Over the whole window 0.30 leads by 13k net but 0.40 has the lower forward DD.
+- NY-FIB lots 1: forward weeks 11-16..12-02 SUPPORT it (+1.9k, DD -4.8k), Nov 5-13 contradicted it (-4.6k): the whole window is -5.5k net; the DD benefit appears only in the second window.
+- NMA04 off: CONTRADICTED (-3.4k, DD +2.5k; NMA04 earned +3.5k forward). NY-FIB 1 + NMA04 off: contradicted (-1.6k). The triple: CONTRADICTED (-2.4k, DD -1.1k; Nov 5-13 -9k): the extra NMD03 lots add to the 3-trade -11.3k NMD03 loss.
+- NY PM: NPA02 and NPA10 both lost forward (NPA02 -5.2k, 2.4th percentile of its windows; NPA10 -1.3k): removing NPA02 would have improved the partial book by +5.2k; NPA04 x2 plain lost another 1.4k (the validated component of the best-of-24 row is contradicted by 13 trades: 29 trades -8.0k vs -6.6k).
+- V3B16: forward SUPPORTS reducing it (lots 1 +4.4k, lots 2 +3.1k) and the key change G50/75 + cut15 (+3.1k, DD -1.0k to -1.3k vs base; lots 2 + key +4.7k): consistent with the in-sample reading, driven again by one or two loss days (12-01 -3.7k).
+- London halt: never fires (identical to off): no information.
+- BOND skip, BOND / DOW dial: not testable (no forward events).
+Summary: of the cut candidates (triple, NMA04 off, NY-FIB 1 + NMA04 off) the forward weeks contradict all three; NY-FIB 1 alone and sizer 0.40 help DD only in the second window; V3B16 reduction / key helps; chop (a) is contradicted twice. Nothing here is a validation; these are 13 more trading days on a partial book.

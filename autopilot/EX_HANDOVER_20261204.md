@@ -1,0 +1,47 @@
+# EX_HANDOVER_20261204 - hand-over page for Josh and the relay (EX-FIT, 2026-12-04, research only, nothing here changes the live build)
+
+## 1. The build today (v104 as the relay coded it) against the tested row (v102c)
+v104 = v102 with NY-FIB on the corrected scale and NPA10 on its plain bracket: that is exactly the tested row v102c (exact engine, 38 months, 2023-09..2026-10): income +4,308k, worst drawdown 27.8k, worst week -19.2k, worst day -23.6k. The old "tested v102" (+4,357k / 24.4k / -15.9k) was flattered by an old-scale NY-FIB series; use v102c.
+| difference between the live build and the tested row | measured cost |
+|---|---|
+| NY-FIB on the corrected scale (the live one) vs the old events | -1.1% income, DD +3.4k, ww -3.3k, all in 2025-11..2026-05: ALREADY IN v102c |
+| NPA10 plain bracket (the relay's earlier K10J keys) | K10J cost about -3k income, DD / ww unchanged; v104 is plain = tested |
+| chop (a) rule semantics: count only entries that pass later checks | 0 (identical series) |
+| chop (a): sizer reductions counted in the 3 halving slots | between cap 2 and cap 4: worst ww -1.7k, DD 0, income +0.4% |
+| chop (a): count rebuilt from the trade log after a restart | cannot be replayed; bounded by the same cap 2-4 range |
+| Asia 15-minute delay | no-op: MX02 / N0083 start 60 min, V3B16 about 65, N0122 60 (the triggers' own warm-up) |
+| NPA04 coded OFF | the tested row has NPA04 OFF too (the optional add is item 6) |
+
+## 2. The six actions, in order of value, with the evidence level
+| # | action | what the numbers say on v102c | evidence | forward weeks (11-16..12-02, partial book, 13 days) |
+|---|---|---|---|---|
+| 1 | V3B16 key: change the as-built G90/70 + cut15 to G50/75 + cut15 (or plain) | DD 27.8k -> 26.0k (G50/75) / 26.7k (plain); income 99.7% / 100.1%; protection on every book kept with G50/75 | THIN: the gain is one day (2026-03-25, -3.6k) - alone it fails held-out (4/10) and WF (49%); with NPA04 plain it passes (9/9, WF 64%) | G50/75 + cut15 +3.1k, lots 2 + key +4.7k; plain = as built (no change) |
+| 2 | NPA10 plain bracket | same DD / ww as the K10J keys, +3k income | DONE in v104; neutral | NPA10 itself -1.3k, off +1.4k |
+| 3 | BOND skip: revert candidate (skip OFF) | whole book DD 27.3k vs 27.8k, ww -17.0k vs -19.2k, income +0.2%, wd -24.0k vs -23.6k (EX-NYPM) | THIN: a ww gain, wd and DD give back; not separable from noise | not testable (no forward BOND events) |
+| 4 | NY AM sizer 0.30: confirm | 0.30 = 27.8k; 0.40 = 26.7k but income -3.8% and walk-forward 31 / 19 / 0%; 0.35 = 28.5k; no longer a DD optimum on v102c, still the best income | THIN: confirm, do not move | 0.40 +1.5k forward, -14.3k in Nov 5-13: mixed |
+| 5 | NY-FIB stays x2 | lots 1: DD 25.7k, income -2.4%, but one episode (2026-02), nested test no gain (ratio 1.005), 4 better / 3 worse episodes; off is worse (28.9k, -6.6%); NMA04 off / triple are cut candidates that FAIL held-out, WF and nested | NOISE for the cuts: keep x2 | NY-FIB lots 1 +1.9k forward but -4.6k in Nov 5-13; NMA04 off -3.4k, triple -2.4k: contradicted |
+| 6 | NPA04 plain: optional income add | +1.2% income, DD 26.8k (-1.0k), held-out 9 / 9, luck 24, WF 69 / 88 / 100: the most validated in-sample addition | VALIDATED in-sample (alone it is the component that holds) | NPA04 x2 add -1.4k on 29 trades: weakly contradicted |
+Also tested, not recommended: NY-FIB lots 1 + NMA04 off + NMD03 +1 (97.5% income, DD 24.4k): fails held-out 4/7, WF 46% and the nested test; best-of-24 joint row (triple off, skip ON, NPA04 plain, V3B16 x2: 25.9k, 99.9%): passes held-out / luck / WF but the V3B16 x2 part is the same one day; NFA x1 add (+110k, DD 24.65k): fails the knock-out and the first-half fit; every "replace NY-FIB" swap is worse (DD 32.6-38.2k).
+
+## 3. What is NOT done or unknown
+- NP-BOND, NP-DOW and V2_pnf_7_1 forward events are not rebuilt (their last events are 11-03, 11-11 and 11-08): the forward weeks omit them, and the BOND skip / dial cannot be tested forward. NP-BOND shows 0 events in 11-05..11-13: unexplained.
+- LNA03 events are an approximation (88% of history reproduced), LNH07 near-exact.
+- UW range forecast ends 11-12: EX-GATE says the v102 managers never read it, so no effect on the rows.
+- MX02 / MX16 / N0122 as live rules vs the tested events: the engine reproduces the stored events exactly, but the relay's live implementation of these cells was not compared event by event (first-entry times are the check: MX02 / N0083 not before 19:00:01 ET, V3B16 not before about 19:05).
+- Restart rebuild of the counters (chop slots, 3-stops halt, one-full-stop day cap): cannot be replayed in the research engine.
+- Replica check against the relay's live logs (11-06 / 09 / 10): not completed in this session.
+- Protection forms for NMA06 and NMD03 (no profit protection today): not built. L2 books (NYC17) cannot be rebuilt after 11-05.
+- Forward weeks cover 11-05..12-02 with the partial book; 202612 carry and the NY PM BOND / DOW trades are missing.
+
+## 4. The risk picture
+- Planning drawdown (block-resampling of the in-sample weeks, v102c, median / p90 / p99): 12 months x1 = 31.9 / 42.6 / 52.8k; x2 = 62.0 / 84.4 / 108.1k; x3 = 93.2 / 125.6 / 161.6k; x5 = 154.9 / 209.4 / 269.2k. 6 months x1 = 27.1 / 38.7 / 51.0k; 24 months x1 = 36.5 / 45.7 / 57.5k. The historic maximum (27.8k) is the median of a one-year draw: expect a worse drawdown than the table's "tested" number within a year.
+- Forward weeks (13 trading days from 11-16, same books): net -5.2k by exit day (-7.5k by entry) = 4.2nd percentile of the in-sample 13-day windows (the in-sample worst was -33.9k; 4 of 100 blocks are lower); DD 19.0k = 84th percentile. NY AM (-12.2k, 3.4th percentile) and NY PM (-6.5k, 2.3rd) are both in their bottom 4%: YELLOW FLAG for NY; Asia +15.2k and London -1.6k are normal; the worst day (12-01, -16.7k) was an Asia and London whipsaw.
+- Most DD cuts tested are single-day / single-episode effects (V3B16 2026-03-25, NY-FIB lots 1 on 2026-02, NMD03 three trades): none passes the gates as a stable cut except NPA04 plain.
+
+## 5. Open decisions for Josh (one list)
+1. L2 / NYC17: not validated (the live-style build fails the knock-out) and L2 data stops at 11-05: leave out?
+2. NPA04 plain: on (income +1.2%, DD -1.0k, in-sample validated, forward slightly negative) or stay off?
+3. V3B16 key: keep the as-built G90/70 or move to G50/75 + cut15 (cost 0.3% income, one-day DD benefit)?
+4. Scale choice: x1 (planning DD 12m p50 / p99 = 31.9 / 52.8k) or a ladder step (x2 = 62.0 / 108.1k): the income doubles, so does the drawdown.
+5. NY watch: both NY sessions are in their bottom 4% for 13 days: a watch / reduction rule for NY AM (the chop rule did not help in the forward weeks: off +2.9k) or leave it as built?
+6. BOND skip off / NY AM sizer: move or stay? (evidence thin; recommendation: stay).
