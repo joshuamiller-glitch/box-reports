@@ -1,12 +1,3 @@
-2026-12-04 08:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 8641 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-04 08:15Z | AUTO-FILL step run: dispatcher alive pid 3102987/3102988
-2026-12-04 08:20Z | box1: busy 18%, load1 4.66, workers 0, MemAvail 173 GB | server2: busy 72%, load1 49.62, workers 0, MemAvail 701 GB | pending box1-eligible 56 / server2-eligible 224 (shared queues count in both; unleased, not DONE) | serverA: busy 61%, load1 77.56, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1021 GB | serverB: busy 50%, load1 64.24, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 963 GB | serverC: busy 64%, load1 77.52, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1412 GB | serverD: busy 0%, load1 0.07, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-04 08:20Z | WARNING box1 below 85% busy for 44 readings in a row with jobs pending
-2026-12-04 08:20Z | WARNING serverA below 85% busy for 18 readings in a row with jobs pending
-2026-12-04 08:20Z | WARNING serverB below 85% busy for 26 readings in a row with jobs pending
-2026-12-04 08:20Z | WARNING serverC below 85% busy for 18 readings in a row with jobs pending
-2026-12-04 08:20Z | WARNING serverD below 85% busy for 26 readings in a row with jobs pending
-2026-12-04 08:20Z | WARNING server2 below 85% busy for 19 readings in a row with jobs pending
 2026-12-04 08:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 8940 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-04 08:20Z | AUTO-FILL step run: dispatcher alive pid 3102987/3102988
 2026-12-04 08:25Z | box1: busy 19%, load1 4.19, workers 0, MemAvail 175 GB | server2: busy 70%, load1 50.06, workers 0, MemAvail 664 GB | pending box1-eligible 56 / server2-eligible 231 (shared queues count in both; unleased, not DONE) | serverA: busy 61%, load1 77.51, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1022 GB | serverB: busy 61%, load1 88.07, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 952 GB | serverC: busy 68%, load1 127.80, workers 1 (grid) + 37 (engine), 128 threads, MemAvail 1379 GB | serverD: busy 0%, load1 0.01, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
@@ -298,3 +289,12 @@
 2026-12-04 11:40Z | WARNING serverA below 85% busy for 7 readings in a row with jobs pending
 2026-12-04 11:40Z | WARNING serverD below 85% busy for 7 readings in a row with jobs pending
 2026-12-04 11:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 2028 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-04 11:45Z | box1: busy 16%, load1 3.48, workers 0, MemAvail 175 GB | server2: busy 66%, load1 44.67, workers 0, MemAvail 745 GB | pending box1-eligible 56 / server2-eligible 232 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 52.80, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1020 GB | serverB: busy 51%, load1 64.98, workers 105 (grid) + 1 (engine), 128 threads, MemAvail 964 GB | serverC: busy 12%, load1 40.14, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1426 GB | serverD: busy 0%, load1 0.02, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-04 11:45Z | WARNING box1 below 85% busy for 85 readings in a row with jobs pending
+2026-12-04 11:45Z | WARNING serverA below 85% busy for 8 readings in a row with jobs pending
+2026-12-04 11:45Z | WARNING serverB below 85% busy for 2 readings in a row with jobs pending
+2026-12-04 11:45Z | WARNING serverC below 85% busy for 2 readings in a row with jobs pending
+2026-12-04 11:45Z | WARNING serverD below 85% busy for 8 readings in a row with jobs pending
+2026-12-04 11:45Z | WARNING server2 below 85% busy for 2 readings in a row with jobs pending
+2026-12-04 11:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 2329 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-04 11:45Z | AUTO-FILL step run: dispatcher alive pid 3674970
