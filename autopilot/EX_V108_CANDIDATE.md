@@ -1,4 +1,58 @@
 # EX_V108_CANDIDATE - v108 = v105 + NFA x1 gA50K90 + LNG03 x2 ext15tr50 + NPA04 x2 plain (exact rows; EX-FIT, written 19:39Z; research only)
+
+# DECISIONS FOR JOSH (EX-FIT, written 21:03Z; exact on v108; research only, no change made to the build)
+v108 as built = NFA x1 (NY AM layers, not counted by chop), LNG03 x2 ext15tr50, NPA04 x2 plain, NMD03 x16, NP-BOND 15:00 skip ON, NPA02 4 lots, no NK2: +4,402k, DD 23.75k, ww -16.80k, wd -22.50k, held-out 9 / 9, luck 30, WF 66 / 77 / 77, knock-out PASS / PASS, forward 11-16..12-02 +9.0k (DD 15.6k), bootstrap 12m x1 p50 / p90 / p99 30.3 / 40.2 / 51.0k. All rows below are exact session sets summed (AS R454 + London R490 LNG03 + the NY AM and NY PM variants); ladders x2 / x3 / x5 are exact ladder sets of the same variants; forward is EX-GATE's exact forward run (NP-BOND has no forward events, so the BOND skip row cannot differ forward); 60-worst-day delta is the change on v105's 60 worst days (v108 +58.1k).
+## The four items, one line each (what to do, and the cost of being wrong)
+| item | the exact change | DD | income | held-out / luck / WF / KO | forward | recommendation | cost of being wrong |
+|---|---|---|---|---|---|---|---|
+| (1) NMD03 x16 vs x12 | x12, freed lots NOT re-spent | 22.83k (-0.92k) | -143k (-3.2%) | 9 / 9, 30, 67 / 77 / 69, KO FAIL / FAIL | +11.9k (DD 15.6k) vs +9.0k | **KEEP x16** (coin flip leaning keep) | keep x16 and x12 was right: pay 0.9k DD (+4%); switch to x12 and x16 was right: pay 143k income (-3.2%) and a failed knock-out |
+| | x8, not re-spent | 23.20k (-0.55k) | -285k (-6.5%) | 8 / 9, 30, 54 / 69 / 54, KO FAIL / FAIL | +14.7k (DD 15.6k) | no | |
+| | x12 / x8 with the freed lots re-spent on NMC01 / NMA06 / split | 28.2k / 34.1k / 28.3k at x12; 35.9k to 47.4k at x8 | +95k to +393k | held-out 1 / 0 to 6 / 3, luck 15-29 | | no: DD +4.5k to +23.6k | |
+| (2) NP-BOND 15:00 skip | OFF (revert) | 26.41k (+2.66k); wd -26.41k | +7k (+0.2%) | 7 / 6, 28, 66 / 69 / 54, KO pass / pass | same as built (no BOND events forward) | **KEEP the skip ON** | skip ON and OFF was right: lose 7k income (0.2%); revert and ON was right: DD +2.7k (+11%) at x1, +7.8k at x2, +19.5k at x5 |
+| (3) NK2 x1 tr50k50 add (not counted) | ON | 24.12k (+0.37k) | +56k (+1.3%) | 9 / 8, 30, 70 / 81 / 77, KO pass / pass | +11.6k (DD 14.3k) vs +9.0k (15.6k) | **COIN FLIP** (add if the forward weeks are trusted; the gates are neutral) | skip it and it was right: forgo +56k (1.3%) and the forward +2.6k; add it and it was wrong: DD +0.4k (+1.6%), x3 +1.5k |
+| (4) NPA02 4 -> 5 lots | ON | 22.90k (-0.85k) | +47k (+1.1%) | 9 / 9, 30, 75 / 85 / 77, KO pass / pass | +6.4k (DD 16.5k) vs +9.0k (15.6k) | **COIN FLIP** (in-sample best, forward worse; leave at 4 unless Josh wants the in-sample DD) | keep 4 and 5 was right: forgo 0.85k DD and 47k income; go to 5 and it was wrong: forward -2.6k on 13 days, forward DD +0.9k |
+Why not stronger: items (1) to (4) were each selected on the same 38 months as everything else (item 4 is the best of 85 lot changes; nested test of the selection 0.977 mean test DD ratio, about 2.3% out of sample); forward is 13 days of one regime. Only item (2) is a clear keep (the ladder shows it: the BOND skip ON holds DD at 48.3k / 70.5k / 118.8k at x2 / x3 / x5; OFF is 56.1k / 82.2k / 138.3k).
+## All 16 combinations (bits: NMD03 x12 only / BOND skip OFF / NK2 ON / NPA02 +1, each against v108 as built; 'income vs v108' in k; ladder cells are income / DD / ww / wd)
+| combination (vs v108 as built) | income vs v108 | DD | ww | wd | x2 inc/DD/ww/wd | x3 | x5 | boot 12m x1 p50/p90/p99 | ep b/w | held-out | luck | WF | KO 05-01/04-30 | 60-worst delta vs v105 | forward (DD) |
+|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|---|
+| v108 as built | +0k | 23.75 | -16.80 | -22.50 | +8530k/48.3/-32.9/-48.3 | +12963k/70.5/-46.9/-70.5 | +21427k/118.8/-79.9/-118.8 | 30.3/40.2/51.0 | 7/3 | 9/9 | 30 | 66/77/77 | PASS/PASS | +58.1k | +9.0k (15.6k) |
+| NPA02 +1 | +47k | 22.90 | -16.35 | -22.29 | +8578k/48.1/-29.9/-48.1 | +13036k/70.6/-45.4/-70.1 | +21546k/118.1/-75.3/-118.1 | 30.5/40.4/50.1 | 7/3 | 9/9 | 30 | 75/85/77 | PASS/PASS | +60.3k | +6.4k (16.5k) |
+| NK2 ON | +56k | 24.12 | -17.67 | -21.70 | +8619k/47.5/-30.4/-47.5 | +13100k/72.0/-46.3/-72.0 | +21653k/119.5/-76.4/-119.5 | 30.1/40.3/50.7 | 7/3 | 9/8 | 30 | 70/81/77 | PASS/PASS | +62.3k | +11.6k (14.3k) |
+| NK2 ON+NPA02 +1 | +103k | 24.80 | -17.72 | -21.50 | +8667k/47.3/-32.0/-47.3 | +13173k/71.6/-49.7/-71.6 | +21772k/118.9/-81.7/-118.9 | 30.2/40.5/50.8 | 7/3 | 7/7 | 30 | 73/85/85 | PASS/PASS | +64.5k | +9.0k (14.6k) |
+| BOND skip OFF | +7k | 26.41 | -16.80 | -26.41 | +8555k/56.1/-30.0/-56.1 | +12997k/82.2/-44.7/-82.2 | +21481k/138.3/-74.7/-138.3 | 30.6/40.9/51.6 | 8/2 | 7/6 | 28 | 66/69/54 | PASS/PASS | +58.3k | +9.0k (15.6k) |
+| BOND skip OFF+NPA02 +1 | +54k | 26.20 | -16.35 | -26.20 | +8602k/55.9/-31.7/-55.9 | +13072k/81.8/-48.1/-81.8 | +21590k/137.7/-79.8/-137.7 | 30.6/40.8/51.2 | 8/2 | 7/6 | 29 | 69/69/46 | PASS/PASS | +60.5k | +6.4k (16.5k) |
+| BOND skip OFF+NK2 ON | +63k | 25.61 | -17.67 | -25.61 | +8643k/55.3/-30.6/-55.3 | +13134k/83.7/-46.3/-83.7 | +21706k/139.0/-76.5/-139.0 | 30.2/41.1/50.5 | 8/2 | 5/5 | 30 | 60/73/62 | PASS/PASS | +62.5k | +11.6k (14.3k) |
+| BOND skip OFF+NK2 ON+NPA02 +1 | +109k | 25.54 | -17.33 | -25.41 | +8691k/55.1/-32.3/-55.1 | +13209k/83.3/-49.3/-83.3 | +21816k/138.4/-81.5/-138.4 | 30.5/41.2/52.2 | 8/2 | 6/5 | 30 | 67/77/62 | PASS/PASS | +64.7k | +9.0k (14.6k) |
+| NMD03 D12_only | -143k | 22.83 | -16.51 | -22.50 | +8232k/48.3/-33.8/-48.3 | +12516k/70.5/-48.2/-70.5 | +20681k/118.8/-81.9/-118.8 | 29.5/39.6/49.9 | 7/3 | 9/9 | 30 | 67/77/69 | FAIL/FAIL | +73.2k | +11.9k (15.6k) |
+| NMD03 D12_only+NPA02 +1 | -96k | 22.57 | -16.06 | -22.29 | +8279k/48.1/-30.7/-48.1 | +12589k/70.8/-44.2/-70.1 | +20800k/118.1/-72.6/-118.1 | 29.6/39.5/49.1 | 9/1 | 9/10 | 30 | 69/77/69 | FAIL/FAIL | +75.4k | +9.3k (16.5k) |
+| NMD03 D12_only+NK2 ON | -87k | 24.12 | -17.38 | -21.70 | +8318k/47.5/-31.2/-47.5 | +12648k/72.0/-45.4/-72.0 | +20899k/119.5/-74.4/-119.5 | 29.4/39.5/49.2 | 8/2 | 7/8 | 30 | 70/88/85 | PASS/PASS | +77.4k | +14.5k (14.3k) |
+| NMD03 D12_only+NK2 ON+NPA02 +1 | -40k | 24.80 | -17.12 | -21.50 | +8365k/47.3/-30.8/-47.3 | +12721k/71.6/-47.9/-71.6 | +21018k/118.9/-78.7/-118.9 | 29.3/39.9/49.5 | 8/2 | 7/7 | 30 | 69/88/85 | PASS/PASS | +79.6k | +11.9k (14.6k) |
+| NMD03 D12_only+BOND skip OFF | -136k | 26.41 | -16.51 | -26.41 | +8256k/56.1/-31.3/-56.1 | +12550k/82.2/-45.3/-82.2 | +20734k/138.3/-76.6/-138.3 | 29.6/39.8/50.7 | 8/2 | 6/6 | 30 | 61/69/54 | FAIL/FAIL | +73.4k | +11.9k (15.6k) |
+| NMD03 D12_only+BOND skip OFF+NPA02 +1 | -89k | 26.20 | -16.06 | -26.20 | +8304k/55.9/-30.6/-55.9 | +12624k/81.8/-46.4/-81.8 | +20844k/137.7/-77.0/-137.7 | 30.1/40.0/50.6 | 9/1 | 6/6 | 30 | 63/69/54 | FAIL/FAIL | +75.6k | +9.3k (16.5k) |
+| NMD03 D12_only+BOND skip OFF+NK2 ON | -80k | 25.61 | -17.38 | -25.61 | +8342k/55.3/-29.8/-55.3 | +12682k/83.7/-45.4/-83.7 | +20952k/139.0/-73.7/-139.0 | 29.6/40.4/50.7 | 8/2 | 5/5 | 30 | 55/77/62 | FAIL/FAIL | +77.6k | +14.5k (14.3k) |
+| NMD03 D12_only+BOND skip OFF+NK2 ON+NPA02 +1 | -33k | 25.54 | -16.92 | -25.41 | +8389k/55.1/-31.2/-55.1 | +12756k/83.3/-47.6/-83.3 | +21062k/138.4/-78.7/-138.4 | 29.7/40.6/51.0 | 8/2 | 5/5 | 30 | 60/77/62 | PASS/FAIL | +79.8k | +11.9k (14.6k) |
+
+Reading of the 16 rows: the lowest DD that also passes the knock-out on both boundaries is NPA02 +1 alone (22.90k, +47k, held-out 9 / 9, WF 75 / 85 / 77); NMD03 x12 without NK2 has lower DD still in its own row (22.83k, 22.57k with NPA02) but fails both knock-outs; the rows with BOND skip OFF are worse at x1 (DD 25.5 to 26.4k) and much worse at scale (x5 DD 137.7k to 139.0k vs 118.1k to 119.5k); NK2 with NPA02 lowers held-out to 7 / 7 and raises DD to 24.80k; NK2 changes the forward the most (+11.6k, DD 14.3k) and NMD03 x12 adds forward (+11.9k, +14.5k with NK2) because the three forward NMD03 stops are smaller at 12 lots.
+### NMD03 lot and re-spend rows (x1, exact, v108 base; income vs v108 / DD / ww / wd / episodes / held-out / luck / WF / KO / 60-worst)
+- NMD03 x12 only NK2 off: inc -143k DD 22.83 ww -16.51 wd -22.50 ep 7/3 ho 9/9 luck 30 wf 67/77/69 ko False False 60w +73.2k
+- NMD03 x12 split NK2 off: inc +146k DD 28.27 ww -19.96 wd -24.86 ep 5/5 ho 6/3 luck 29 wf 54/65/62 ko True True 60w +12.2k
+- NMD03 x12 toNMC NK2 off: inc +196k DD 34.12 ww -22.34 wd -25.75 ep 3/7 ho 3/0 luck 15 wf 43/69/62 ko True True 60w +6.7k
+- NMD03 x12 toNMA06 NK2 off: inc +95k DD 28.22 ww -26.20 wd -27.05 ep 5/5 ho 6/2 luck 28 wf 49/73/77 ko False False 60w +27.3k
+- NMD03 x8 only NK2 off: inc -285k DD 23.20 ww -16.22 wd -22.50 ep 9/1 ho 8/9 luck 30 wf 54/69/54 ko False False 60w +88.4k
+- NMD03 x8 split NK2 off: inc +291k DD 35.93 ww -30.58 wd -27.52 ep 3/7 ho 1/0 luck 21 wf 39/62/62 ko False False 60w -24.1k
+- NMD03 x8 toNMC NK2 off: inc +393k DD 47.39 ww -34.94 wd -30.43 ep 4/6 ho 0/0 luck 16 wf 21/38/23 ko False False 60w -44.6k
+- NMD03 x8 toNMA06 NK2 off: inc +189k DD 39.94 ww -38.30 wd -32.24 ep 5/5 ho 1/0 luck 17 wf 24/15/8 ko False False 60w -3.6k
+- NMD03 x12 only NK2 nk2: inc -87k DD 24.12 ww -17.38 wd -21.70 ep 8/2 ho 7/8 luck 30 wf 70/88/85 ko True True 60w +77.4k
+- NMD03 x12 split NK2 nk2: inc +202k DD 27.25 ww -19.62 wd -24.06 ep 5/5 ho 6/3 luck 30 wf 60/73/77 ko True True 60w +16.4k
+- NMD03 x12 toNMC NK2 nk2: inc +252k DD 33.07 ww -20.86 wd -25.11 ep 5/5 ho 5/0 luck 24 wf 51/77/77 ko True True 60w +10.9k
+- NMD03 x12 toNMA06 NK2 nk2: inc +151k DD 28.95 ww -22.94 wd -26.26 ep 6/4 ho 7/6 luck 28 wf 52/81/85 ko False False 60w +31.5k
+- NMD03 x8 only NK2 nk2: inc -229k DD 24.64 ww -17.09 wd -21.70 ep 8/2 ho 7/7 luck 30 wf 58/81/77 ko False False 60w +92.5k
+- NMD03 x8 split NK2 nk2: inc +347k DD 34.88 ww -29.10 wd -26.73 ep 3/7 ho 1/0 luck 23 wf 40/65/77 ko False True 60w -19.9k
+- NMD03 x8 toNMC NK2 nk2: inc +449k DD 46.34 ww -33.46 wd -30.26 ep 5/5 ho 0/0 luck 20 wf 25/38/23 ko True True 60w -40.5k
+- NMD03 x8 toNMA06 NK2 nk2: inc +245k DD 40.67 ww -35.04 wd -31.45 ep 5/5 ho 2/0 luck 19 wf 28/31/23 ko False False 60w +0.6k
+
+---
+
 v105 = +4,296k / DD 26.03k / ww -18.03k / wd -23.64k (exact, 38 months, $4.84 per lot, trading day = exit date + 7 h as the series, entry + 6 h for day rules). Rows are sums of the exact session sets. Ladder and bootstrap rows for v108 wait on the NY AM ladder sets R620 (queued); everything else below is exact and landed.
 **FIRST LINE - the exact v108 row (NFA INSIDE the NY AM layers as the relay built it: governor on, chop (a) lots list on, NOT in chop (a)'s count list; sizer 0.30 and the chop halving are inert at 1 lot; session stack stop 37,964 at 29 lots; LNG03 x2 ext15tr50; NPA04 x2 plain): income +4,402k (+106k, 102.5% of v105), DD 23.75k (-2.3k), ww -16.80k (+1.2k), wd -22.50k (+1.1k), 7 of the 10 deepest v105 episodes better / 3 worse, held-out 9 / 9, luck 30 of 30, WF 66 / 77 / 77%, knock-out of the delta PASS on both boundaries, +58.1k on v105's 60 worst days, forward 11-16..12-02 +9.0k (DD 15.6k) against -4.4k (20.7k) for v105; nested over the 8 subsets of {NPA04, NFA, LNG03}: v108 in 7 of 10 splits (without LNG03 in 3), mean test DD ratio 0.957 (-4.3%) at 101.9% income; first half DD 24.4 -> 23.7k, second half 26.0 -> 23.4k.**
 | row | income vs v105 | DD | ww | wd | episodes b / w / s | held-out | luck | WF | knock-out of the delta | 60-worst-day delta | forward 11-16..12-02 (DD) |
