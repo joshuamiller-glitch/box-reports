@@ -377,3 +377,231 @@ trading date | signal bar close ET | side | entry fill ET | entry px | exit fill
 20261109 | 2026-11-09 15:59:45 | -1 | 2026-11-09 15:59:46.012 | 28023.00 | 2026-11-09 15:59:59.999 | 28004.25 | +18.51 | 5009529
 ```
 
+
+## TRIGGER SOURCE, VERBATIM (order 0320Z; EX-NYPM, appended 4 Dec 2026)
+
+### Feature need: tape_div needs ONLY bar columns: dlt (signed volume by aggressor from prints), h, l. NEED string in the spec: "none beyond tick data". cols=[] means Ctx is built with need_feats = False: NO feat_c / featc.py feature is read and NO L2 / depth / MBO input is used. featc.py builds the order-book and tape-footprint store used by OTHER triggers (b_* and t_* columns); it is not read by tape_div, so there is no featc builder to paste for this trigger. The only inputs are the bar frame fields h, l, dlt.
+### Meaning of div_fade N 20, k 0.5: s = rolling 20-bar sum of bar delta; sd = rolling 200-bar std of s (min 66 bars); bullish divergence (div) = this bar makes a new 20-bar low (low < min of the previous 20 lows, excluding the current bar) while s > 0.5 x sd; bearish = new 20-bar high with s < -0.5 x sd. The fade variant swaps the sides (emit with sign -1): the bullish-divergence reading is TRADED SHORT and the bearish one LONG. Events are edges of the condition; part == 1 bars are dropped.
+
+#### triggers_c/defs.py header (spec, install, helpers)
+```
+# triggers_c/defs.py lines 1-38 (verbatim)
+"""triggers_c/defs.py - specs of the W-GRIDC trigger modules (families 'book' = A order book, 'tape' = B tape/order flow). install(globals(), key) turns a spec into a harness module.
+Conventions: raw x is SIGNED, + = bullish by the 'natural' reading stated per module; variant tokens: 'follow' = trade in the direction of the reading, 'fade' = opposite; '*_native' = lookbacks in CLOCK SECONDS
+(converted with the median seconds-per-bar of the first 2000 bars; no signals before that). Every spec lists NEED = what D7 must have live to compute it as tested."""
+import numpy as np
+from triggers_c.core import *
+
+SPECS = {}
+def spec(key, family, need, mode, grid, axes, cols=None, doc=''):
+    def deco(fn):
+        SPECS[key] = dict(family=family, name=key.split('_', 1)[1], need=need, raw=fn, mode=mode, grid=grid, axes=axes, cols=cols, doc=doc or (fn.__doc__ or ''))
+        return fn
+    return deco
+def install(globs, key):
+    s = SPECS[key]; g = s['grid']
+    if s['mode'] == 'MIX': s = dict(s, mode=_mode_for_mix)
+    first = next(iter(g)); d = dict(g[first][0], variant=first)
+    make(globs, s['family'], s['name'], s['need'], s['raw'], s['mode'], g, d, s['axes'], s['cols'], s['doc'])
+def FN(variants, **axes): return G(variants, **axes)
+Z3 = (1.0, 1.5, 2.0); L3 = (50, 100, 200); LN3 = (900, 1800, 3600)
+def zgrid(base):
+    """follow/fade x (L, z) plain, + smoothed (sm=3) plain, + native; base list of name stems"""
+    g = {}
+    for st in base:
+        for fd in ('follow', 'fade'):
+            g.update(G(['%s_%s' % (st, fd)] if st else [fd], L=L3, z=Z3))
+    return g
+def zgrid_full(stems=('',), sm=True, native=True):
+    g = {}
+    for st in stems:
+        pre = st + '_' if st else ''
+        for fd in ('follow', 'fade'):
+            g.update(G([pre + fd], L=L3, z=Z3))
+            if sm: g.update(G([pre + fd + '_sm'], sm=[3], L=L3, z=Z3) if False else {pre + fd + '_sm': [dict(L=l, z=z, sm=3) for l in L3 for z in Z3]})
+            if native: g[pre + fd + '_native'] = [dict(L=l, z=z) for l in LN3 for z in Z3]
+    return g
+F_ = lambda c, k: c.F[k]
+
+# =============================================================== A. ORDER BOOK
+```
+
+#### triggers_c/defs.py spec tape_div and _g_div (grid)
+```
+# triggers_c/defs.py lines 182-196 (verbatim)
+def _g_div():
+    g = {}
+    for st in ('div', 'conf'):
+        for fd in ('follow', 'fade'): g['%s_%s' % (st, fd)] = [dict(N=n, k=k) for n in (10, 20, 40) for k in (0.0, 0.5)]
+    return g
+@spec('tape_div', 'tape', 'none beyond tick data', 'bool', _g_div(), ('N', 'k'), cols=[],
+      doc='delta divergence at the bar extreme: div = price makes a new N-bar low while the N-bar delta sum is positive by >= k std (bullish; mirror for highs); conf = new N-bar high with delta sum > k std (confirmation)')
+def _div(c):
+    b = c.b; N = c.p['N']; k = c.p['k']; d = np.nan_to_num(c.dlt()); s = rsum(d, N); sd = rstd(s, 200)
+    hh = np.r_[np.full(1, np.nan), rmax(b['h'], N)[:-1]]; ll = np.r_[np.full(1, np.nan), rmin(b['l'], N)[:-1]]
+    with np.errstate(invalid='ignore'):
+        newhi = b['h'] > hh; newlo = b['l'] < ll; ks = k * sd
+        if c.p['variant'].startswith('div'): return newlo & (s > ks), newhi & (s < -ks)
+        return newhi & (s > ks), newlo & (s < -ks)
+
+```
+
+#### triggers_c/core.py (Ctx, rolling helpers, edge, emit, thr_signal, make, G; whole file)
+```
+# triggers_c/core.py (verbatim)
+"""triggers_c/core.py - W-GRIDC shared machinery: feature-store alignment + signal pipeline (EDGE events only, long and short).
+TIMESTAMP RULE: book features at a bar close use only book records with ts_recv <= the bar's known_ts (featc.py); fills (harness) = first tape print after known_ts + 1 s.
+No look-ahead in this file either: every rolling statistic at bar i uses bars <= i; the harness causality test passes by construction (checked in test_core.py).
+D7 live need per trigger: NEED dict in each module: 'none' (bar columns only), 'L2' (10-level depth via the live feed), 'L1', 'MBO' (order-by-order), 'tape' (prints with aggressor side).
+"""
+import os, sys, glob, time
+import numpy as np, pandas as pd
+_C = os.path.dirname(os.path.dirname(os.path.dirname(os.path.realpath(__file__))))
+if _C not in sys.path: sys.path.insert(0, _C)
+from th_swap import iface
+STORE = '/mnt/l2/l2vast/_bars/feat_c/'
+_cache = {}; _colcache = {}
+def _load_keys(row):
+    """sorted key arrays of a row's store (sess_id*100000+bidx), known_ts, and the file/order bookkeeping; the store must be COMPLETE (marker written by mark_complete.py)"""
+    if row in _cache: return _cache[row]
+    if not os.path.exists(STORE + row + '/COMPLETE'): raise FileNotFoundError('feature store for row %s is missing or incomplete (no COMPLETE marker)' % row)
+    fs = sorted(glob.glob(STORE + row + '/??????.parquet'))
+    d = pd.concat([pd.read_parquet(f, columns=['sess_id', 'bidx', 'known_ts']) for f in fs], ignore_index=True)
+    key = d['sess_id'].values.astype(np.int64) * 100000 + d['bidx'].values.astype(np.int64)
+    o = np.argsort(key, kind='stable')
+    if len(_cache) >= 3: _cache.pop(next(iter(_cache)))
+    _cache[row] = (key[o], d['known_ts'].values[o], o, fs); return _cache[row]
+def _col(row, c):
+    k = (row, c)
+    if k in _colcache: return _colcache[k]
+    key_s, kt, o, fs = _load_keys(row)
+    v = np.concatenate([pd.read_parquet(f, columns=[c])[c].to_numpy() for f in fs])[o]
+    if len(_colcache) >= 48: _colcache.pop(next(iter(_colcache)))
+    _colcache[k] = v; return v
+
+class Feat(dict):
+    """lazy column dict aligned positionally to the bars frame: F['b_imb5'] -> float64 array (NaN where the store has no matching row)"""
+    def __init__(s, row, pos, ok): super().__init__(); s.row = row; s.pos = pos; s.ok = ok; dict.__setitem__(s, '_ok', ok)
+    def __missing__(s, c):
+        v = _col(s.row, c)[s.pos].astype(np.float64); v[~s.ok] = np.nan; dict.__setitem__(s, c, v); return v
+
+def feats(bars, cols=None):
+    """lazy feature dict aligned positionally to `bars`. Alignment key = (sess_id, bidx); bidx = bars['bidx'] if present else position within sess_id.
+    Verified against known_ts: rows whose stored known_ts != bars t_close are NaN (never silently misaligned)."""
+    row = bars.attrs.get('row')
+    if row in ('time_5', 'renko_5') and not os.path.exists(STORE + row + '/COMPLETE'): return _synth(bars, cols)   # check_trigger.py synthetic bars only
+    key_s, kt, o, fs = _load_keys(row)
+    b = iface.as_arrays(bars); sid = np.asarray(b['sess_id'], np.int64)
+    if 'bidx' in b: bidx = np.asarray(b['bidx'], np.int64)
+    else:
+        chg = np.r_[True, sid[1:] != sid[:-1]]; start = np.maximum.accumulate(np.where(chg, np.arange(len(sid)), 0)); bidx = np.arange(len(sid)) - start
+    k = sid * 100000 + bidx; pos = np.minimum(np.searchsorted(key_s, k), len(key_s) - 1)
+    ok = (key_s[pos] == k) & (kt[pos] == b['t_close'])
+    return Feat(row, pos, ok)
+
+_SC = dict(b_imb=1.0, b_micro=1.0, b_pslope=0.3, b_dwm=2.0, b_spr=3.0, b_dep=60.0, b_deprel=1.0, b_w=4.0, b_add=2500., b_canc=2200., b_lc=1700., b_q=1.0, b_bs0=8., b_as0=8., b_ofi=300., b_ice=1.5, b_sw=4., b_t=1., t_blk=30., t_msz=1.3, t_p1=.8, t_big=.03, t_run=8., f_stk=3., f_hi=3., f_lo=3., t_poc=.5, t_w=1.)
+def _synth(bars, cols):
+    """deterministic pseudo-features that depend ONLY on the bar's own t_close (so causality tests are meaningful); used only for check_trigger synthetic rows"""
+    sys.path.insert(0, os.path.dirname(os.path.realpath(__file__))); import featc
+    tc = np.asarray(bars['t_close'], np.int64); out = {}
+    for j, c in enumerate(featc.FCOLS):
+        sc = next((v for k, v in _SC.items() if c.startswith(k)), 1.0)
+        u = (((tc // 1000 + 7919 * (j + 1)) * 2654435761) % 4294967296) / 4294967296.0
+        v = (u - 0.5) * 2 * sc; out[c] = np.abs(v) if c.startswith(('b_dep', 'b_add', 'b_canc', 'b_lc', 'b_bs0', 'b_as0', 'b_w', 'f_', 't_msz', 't_p1', 't_big', 't_poc', 't_blk10_n', 't_blk25_n')) else v
+    out['_ok'] = np.ones(len(tc), bool); return out
+
+# ------------------------------------------------------------------ small causal helpers
+def ema(x, n):
+    x = np.asarray(x, np.float64)
+    if n <= 1: return x.copy()
+    y = pd.Series(x).ewm(span=n, adjust=False, ignore_na=True).mean().to_numpy().copy()
+    y[~np.isfinite(x)] = np.nan; return y
+def rstd(x, L): return pd.Series(x).rolling(int(L), min_periods=max(5, int(L) // 3)).std().to_numpy()
+def rmean(x, L): return pd.Series(x).rolling(int(L), min_periods=max(5, int(L) // 3)).mean().to_numpy()
+def rmed(x, L): return pd.Series(x).rolling(int(L), min_periods=max(5, int(L) // 3)).median().to_numpy()
+def rsum(x, L): return pd.Series(x).rolling(int(L), min_periods=int(L)).sum().to_numpy()
+def rmax(x, L): return pd.Series(x).rolling(int(L), min_periods=int(L)).max().to_numpy()
+def rmin(x, L): return pd.Series(x).rolling(int(L), min_periods=int(L)).min().to_numpy()
+def prev(x, k=1): y = np.full(len(x), np.nan); y[k:] = x[:-k] if k else x; return y
+def edge(c):
+    c = np.asarray(c, bool); p = np.r_[False, c[:-1]]; return c & ~p
+
+def native_len(bars, sec, warm=2000):
+    """clock seconds -> bars using the median seconds-per-bar of the FIRST `warm` bars (causal after warm-up; signals suppressed before bar `warm`). Returns (L, start)."""
+    b = iface.as_arrays(bars); tc = b['t_close']; n = len(tc)
+    spb = np.asarray(bars['spb'], float) if 'spb' in getattr(bars, 'columns', []) else np.r_[np.nan, np.diff(tc) / 1e9]
+    m = min(n, warm); s = spb[:m]; s = s[np.isfinite(s) & (s > 1e-3)]; med = float(np.median(s)) if len(s) else 1.0
+    fam = (getattr(bars, 'attrs', None) or {}).get('family', 'time')
+    if fam == 'time': return max(1, int(round(sec / med))), 0
+    return max(1, int(round(sec / med))), m
+
+class Ctx:
+    """per-call context: arrays + features + native settings"""
+    def __init__(s, bars, p, need_feats=True, cols=None):
+        s.b = iface.as_arrays(bars); s.bars = bars; s.p = p; s.n = len(s.b['c']); s.native = 'native' in p['variant']
+        s.sign = -1.0 if 'fade' in p['variant'] else 1.0
+        s.F = feats(bars, cols) if need_feats else {}
+        s.start = 0
+        s.attrs = getattr(bars, 'attrs', None) or {}
+    def L(s, key):
+        """lookback in bars: p[key] (plain variants) or p[key] read as CLOCK SECONDS and converted with the median seconds-per-bar of the first 2000 bars (variants named *_native)"""
+        if s.native:
+            n, st = native_len(s.bars, s.p[key]); s.start = max(s.start, st); return n
+        return int(s.p[key])
+    def v(s): return np.asarray(s.b['v'], float)
+    def dlt(s): return np.asarray(s.b['dlt'], float)
+
+def emit(ctx, long_, short_):
+    """long_/short_ boolean arrays (level true) -> EDGE events -> iface frame; fade sign swaps; part==1 bars and warm-up dropped."""
+    if ctx.sign < 0: long_, short_ = short_, long_
+    L = edge(long_); S = edge(short_)
+    if ctx.start: L[:ctx.start] = False; S[:ctx.start] = False
+    if 'part' in ctx.bars.columns if hasattr(ctx.bars, 'columns') else False:
+        pt = np.asarray(ctx.bars['part']) == 1; L &= ~pt; S &= ~pt
+    iL = np.flatnonzero(L); iS = np.flatnonzero(S)
+    idx = np.r_[iL, iS]; side = np.r_[np.ones(len(iL), np.int8), -np.ones(len(iS), np.int8)]
+    o = np.argsort(idx, kind='stable'); idx = idx[o]; side = side[o]
+    # a bar cannot be both long and short
+    if len(idx) > 1:
+        dup = np.r_[False, idx[1:] == idx[:-1]]; both = dup | np.r_[dup[1:], False]; idx = idx[~both]; side = side[~both]
+    fr = iface.out_frame(side, idx, ctx.b['t_close'])
+    if ctx.F is not None and hasattr(ctx.F, 'row') and len(idx):     # per-signal wall_px (exit-family contract): nearest own-book wall behind the entry (>= 3 x median level size), absolute points; bar close used as the touch proxy
+        try:
+            c = np.asarray(ctx.b['c'], float)[idx]; wB = ctx.F['b_wB_r'][idx]; wA = ctx.F['b_wA_r'][idx]; dB = ctx.F['b_wB_d'][idx]; dA = ctx.F['b_wA_d'][idx]
+            with np.errstate(invalid='ignore'):
+                fr['wall_px'] = np.where(side > 0, np.where(wB >= 3, c - 0.25 * dB, np.nan), np.where(wA >= 3, c + 0.25 * dA, np.nan))
+        except Exception: pass
+    return fr
+
+def thr_signal(ctx, x, mode):
+    """x = signed per-bar value (+ bullish). mode 'abs': threshold p['thr'] on the (EMA-smoothed) value; 'z': value / rolling std (p['L'] bars (clock seconds in *_native variants)) >= p['z'].
+    smoothing: p['sm'] bars (seconds in *_native variants). Returns (long_, short_) level-true booleans BEFORE fade handling."""
+    p = ctx.p
+    sm = ctx.L('sm') if 'sm' in p else 1
+    xs = ema(x, sm) if sm > 1 else x
+    if mode == 'abs':
+        thr = p['thr']; y = xs
+    else:
+        L = ctx.L('L'); sd = rstd(xs, L); y = xs / np.where(sd > 0, sd, np.nan); thr = p['z']
+    with np.errstate(invalid='ignore'):
+        return y >= thr, y <= -thr
+
+def make(globs, family, name, need, raw, mode, grid, defaults, axes, cols=None, doc=''):
+    """installs FAMILY NAME DEFAULTS GRID GRID_AXES NEED signal_fn into the calling module's globals. raw(ctx) -> x (signed) for mode abs/z; or mode 'bool' where raw(ctx) -> (long_, short_)."""
+    def signal_fn(bars, params):
+        ctx = Ctx(bars, params, need_feats=(cols != []), cols=cols)
+        md = mode(ctx) if callable(mode) else mode
+        if md == 'bool': l, s = raw(ctx)
+        else: l, s = thr_signal(ctx, raw(ctx), md)
+        return emit(ctx, np.asarray(l, bool), np.asarray(s, bool))
+    globs.update(FAMILY=family, NAME=name, NEED=need, DEFAULTS=defaults, GRID=grid, GRID_AXES=axes, signal_fn=signal_fn, __doc__=doc)
+
+def G(variants, **axes):
+    """grid builder: variants = list of names; axes = param name -> list; Cartesian product in axis order (first axis slowest) -> {variant: [dict...]}"""
+    import itertools
+    keys = list(axes); out = {}
+    for v in variants: out[v] = [dict(zip(keys, c)) for c in itertools.product(*[axes[k] for k in keys])]
+    return out
+
+```
+

@@ -352,3 +352,543 @@ trading date | signal bar close ET | side | entry fill ET | entry px | exit fill
 20261110 | 2026-11-10 14:42:00 | -1 | 2026-11-10 14:42:01.704 | 27717.25 | 2026-11-10 14:47:15.433 | 27741.00 | -25.49 | 424595
 20261110 | 2026-11-10 15:03:00 | -1 | 2026-11-10 15:03:01.215 | 27709.75 | 2026-11-10 15:08:17.604 | 27735.00 | -25.49 | 424602
 ```
+
+## TRIGGER SOURCE, VERBATIM (order 0320Z; EX-NYPM, appended 4 Dec 2026)
+
+### What trig_confluence_user / u3a {"k": 2, "w": 1} is, in words
+- Members of combo u3a (triggers_b/combos.py USER): three one-member vote groups: SQ = manual.squeeze variant fire {len 20, kc 1.5}; MACD = manual.macd variant sigcross {f 12, s 26, g 9}; CCI = manual.cci variant zero {len 14}. Each group is one vote; there is no OR group inside u3a (the LVL / VP OR groups belong to other combos).
+- Member signal (each on the 3-minute bar series `tm180`, prices of the bars as built, back-adjusted at contract rolls): squeeze fire = the bar where the squeeze (Bollinger(20, 2 sd) inside Keltner(EMA 20 +/- 1.5 x simple-ATR 20)) was ON on the previous bar and is OFF now; side = sign of the linreg momentum histogram (+1 if > 0, -1 if < 0). MACD sigcross = EMA12 - EMA26 crosses its EMA9 signal line: edge of (macd > signal) is long, edge of (macd < signal) is short (first 35 bars suppressed). CCI zero = CCI(14, typical price (h+l+c)/3, 0.015 x mean deviation) crosses zero: long when CCI > 0 now and <= 0 on the previous bar, short mirror.
+- k = 2: at least 2 of the 3 groups vote the same side (and strictly more votes on that side than the other side). w = 1: the vote window is 1 bar: a group votes on bar i only if its OWN signal fired ON bar i itself (last_vote: the side of the most recent nonzero signal within the last W bars including the current bar; W = 1 means the same bar exactly). So the event needs two members to fire the same direction on the SAME 3-minute bar.
+- When the event fires: combine() builds the level condition (long votes >= 2 and long votes > short votes) per bar, then core.edge turns it into EVENTS: the event is the first bar where the condition is true while it was false on the previous bar (and not both sides true). With w = 1 the condition is true only on bars where members fire, so each qualifying bar is an event; two consecutive qualifying bars of the same side give only the first one (the second is not an edge). Fires at the CLOSE of the bar (known at t_close); entry = market order t_close + 1 s. Signals on part == 1 bars and the very first bar are dropped (core.out). Repeat / re-arm: no re-arm rule inside the trigger; the book layer ignores a signal while a position is open or inside the cooldown (cd1 of the bracket cell).
+- Per-signal member values (below) show which members fired on each listed signal.
+
+### Member votes on every listed signal (tm180, module output; 1 = long fired on that bar, -1 = short fired, 0 = none; previous bar all 0)
+```
+time ET (bar close) | bar | confl side | squeeze fire | macd sigcross | cci zero
+2026-11-06 12:03:00 | 423622 | -1 | 0 | -1 | -1
+2026-11-06 13:15:00 | 423646 | +1 | 0 | +1 | +1
+2026-11-06 15:21:00 | 423688 | -1 | 0 | -1 | -1
+2026-11-09 14:39:00 | 424134 | +1 | 0 | +1 | +1
+2026-11-10 14:42:00 | 424595 | -1 | 0 | -1 | -1
+2026-11-10 15:03:00 | 424602 | -1 | 0 | -1 | -1
+```
+30 Oct and 2-5 Nov: no NY PM signal (as listed above, 0 eligible). Series counts over the whole row: squeeze fire 10,267 signals, macd sigcross 33,713, cci zero 52,075; u3a k2 w1 11,522 events (all sessions). On all six listed signals the pair MACD + CCI fired together and the squeeze did not.
+
+#### combos.py (whole file)
+```
+# triggers_b/combos.py (verbatim)
+"""combos.py - PRE-REGISTERED confluence combos (W-GRIDB, registered before any scoring; see autopilot/PREREG_GRIDB.md). Member spec: (module, variant, params|None=middle of that variant's grid)."""
+import itertools as it
+def M(spec, variant, params=None): return (spec, variant, params)
+# ---- the user's manual set (USER_SET_V0 style, standard settings): five ideas, each one vote
+SQ = [M('manual.squeeze', 'fire', dict(len=20, kc=1.5))]
+MACD = [M('manual.macd', 'sigcross', dict(f=12, s=26, g=9))]
+CCI = [M('manual.cci', 'zero', dict(len=14))]
+LVL = [M('manual.sesslevel', 'asia_break', dict(buf=0.0)), M('manual.sesslevel', 'london_break', dict(buf=0.0)), M('manual.sesslevel', 'ny_break', dict(buf=0.0)), M('structure.level', 'pd_break', dict(buf=0.0))]   # OR group
+VP = [M('manual.volprofile', 'va_break', dict(va=0.7, buf=0.0)), M('manual.volprofile', 'poc_cross', dict(va=0.7, buf=0.0))]                                                           # OR group
+USER = {'user5': [SQ, MACD, CCI, LVL, VP], 'sq_macd': [SQ, MACD], 'sq_lvl': [SQ, LVL], 'cci_lvl': [CCI, LVL], 'u3a': [SQ, MACD, CCI], 'u3b': [MACD, CCI, LVL], 'u3c': [SQ, LVL, VP]}
+USER_K = {'user5': (2, 3), 'sq_macd': (2,), 'sq_lvl': (2,), 'cci_lvl': (2,), 'u3a': (2, 3), 'u3b': (2, 3), 'u3c': (2, 3)}
+W_GRID = (1, 3, 6)
+def user_grid(): return {v: [dict(k=k, w=w) for k in USER_K[v] for w in W_GRID] for v in USER}
+# ---- cross-family pilot combos (W-GRIDA bands/trend/momentum modules + mine); each GROUP = one family/idea vote
+DELTA = [M('barnative.delta', 'imb', dict(smooth=3, thr=0.2)), M('barnative.delta', 'run', dict(n=4, thr=0.1))]
+XF = {
+ 'bandflow':   [[M('bands.keltner', 'break')], DELTA, [M('structure.breakout', 'brk', dict(n=20, buf=0.0))]],
+ 'trendpb':    [[M('trend.supertrend', 'plain')], [M('pullback.ema', 'count', dict(len=20, n=2)), M('pullback.brick', 'brick', dict(k=3, m=1))], MACD],
+ 'squeezeflow':[[M('momentum.squeeze', 'fire')], DELTA, [M('structure.level', 'pd_break', dict(buf=0.0))]],
+ 'fadeset':    [[M('bands.bollinger', 'fade')], [M('barnative.absorb', 'absorb', dict(len=20, dz=2.0, prog=0.5))], [M('structure.breakout', 'fail', dict(n=20, buf=0.0))]],
+ 'orbflow':    [[M('structure.orb', 'orb', dict(or_min=15, buf=0.1))], DELTA, [M('trend.ma_ema', 'price')]],
+ 'vaflow':     [[M('barnative.profile', 'va_break', dict(va=0.7, buf=0.0))], [M('bands.keltner', 'break')], [M('barnative.speed', 'burst_go', dict(len=20, r=0.4))]],
+}
+def xf_grid(): return {v: [dict(k=k, w=w) for k in (2, 3) for w in W_GRID] for v in XF}
+
+```
+
+#### confl_b.py (whole file, make_signal_fn is the last-but-one block)
+```
+# triggers_b/confl_b.py (verbatim)
+"""confl_b.py - W-GRIDB CONFLUENCE combiner (family F). k-of-N votes among trigger members from ANY family/module (code/th_grid/trig_*.py, triggers_c/, triggers_d/ via the contract).
+Member spec = (module 'family.name', variant, params|None) ; params None -> middle entry of that variant's GRID. A VOTE GROUP = list of members (OR inside a group, e.g. several delta triggers = one 'flow' vote) so that k counts DIFFERENT families/ideas.
+Vote of a group at bar i = side of its most recent signal within the last W bars (W=1 = same bar exactly). Confluence fires on the bar where the number of long votes reaches k (and exceeds short votes); mirror for short; edge events.
+Missing member module / variant -> the combo returns NOTRUN (exception ConflMissing) and is listed, never zero rows."""
+import os, glob, importlib.util, numpy as np, numba as nb
+from . import core, exits
+HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+class ConflMissing(Exception): pass
+_mods = {}
+def find_module(spec):
+    fam, name = spec.split('.')
+    if spec in _mods: return _mods[spec]
+    for d in (HERE, os.path.join(HERE, 'triggers_c'), os.path.join(HERE, 'triggers_d')):
+        f = os.path.join(d, f'trig_{fam}_{name}.py')
+        if os.path.exists(f):
+            if HERE not in os.sys.path: os.sys.path.insert(0, HERE)
+            if d not in os.sys.path: os.sys.path.insert(0, d)
+            sp = importlib.util.spec_from_file_location(f'cf_{fam}_{name}', f); m = importlib.util.module_from_spec(sp); sp.loader.exec_module(m); _mods[spec] = m; return m
+    raise ConflMissing(spec)
+
+def member_params(spec, variant, params):
+    m = find_module(spec)
+    if variant not in m.GRID: raise ConflMissing(f'{spec}.{variant}')
+    g = m.GRID[variant]; p = dict(params) if params else dict(g[len(g) // 2]); p['variant'] = variant; return m, p
+
+_sc = {}
+def member_sig(bars, mem):
+    spec, variant, params = mem; key = (id(bars), len(bars), spec, variant, repr(sorted((params or {}).items())))
+    if key in _sc: return _sc[key][1]
+    m, p = member_params(spec, variant, params)
+    s = m.signal_fn(bars, p); a = np.zeros(len(bars), np.int8)
+    if len(s): a[s.bar_idx.to_numpy()] = s.side.to_numpy()
+    if len(_sc) > 80: _sc.clear()
+    _sc[key] = (bars, a); return a
+
+@nb.njit(cache=True)
+def last_vote(sig, W):
+    """side of the most recent nonzero signal within the last W bars (incl. current), else 0"""
+    n = len(sig); v = np.zeros(n, np.int8); last = -1; ls = 0
+    for i in range(n):
+        if sig[i] != 0: last = i; ls = sig[i]
+        if last >= 0 and i - last < W: v[i] = ls
+    return v
+
+def group_sig(bars, group):
+    """OR of members: union of signals; both sides on one bar cancel"""
+    a = np.zeros(len(bars), np.int16)
+    for mem in group: a += member_sig(bars, mem)
+    return np.sign(a).astype(np.int8)
+
+def combine(bars, groups, k, W):
+    n = len(bars); cl = np.zeros(n, np.int16); cs = np.zeros(n, np.int16)
+    for g in groups:
+        v = last_vote(group_sig(bars, g), int(W)); cl += (v == 1); cs += (v == -1)
+    return core.edge((cl >= k) & (cl > cs), (cs >= k) & (cs > cl))
+
+def make_signal_fn(COMBOS):
+    """COMBOS: {variant: groups}; params carry k and w (bars)."""
+    def signal_fn(bars, params):
+        d = core.prep(bars); sig = combine(bars, COMBOS[params['variant']], int(params['k']), int(params['w'])); return core.out(sig, d, lambda f: exits.attach(d, 'confluence', 'confl', params['variant'], {}, f))
+    return signal_fn
+
+def notrun_report(COMBOS):
+    """which combos cannot be built now (module or variant missing)"""
+    bad = {}
+    for v, groups in COMBOS.items():
+        for g in groups:
+            for spec, var, p in g:
+                try: member_params(spec, var, p)
+                except ConflMissing as e: bad.setdefault(v, []).append(str(e))
+    return bad
+
+
+def bar_cols(bars, params):
+    d = core.prep(bars); return {'line': core.ema(d['c'], 20)}
+
+```
+
+#### member modules: thin files
+```
+# trig_manual_squeeze.py (verbatim)
+"""trig_manual_squeeze.py - W-GRIDB. TTM-style squeeze: Bollinger(L,2) inside Keltner(EMA L, kc x simple ATR L) releases, direction = linreg momentum histogram; momturn = histogram zero cross. Implementation: triggers_b/ (registry.py). Contract: README_TRIGGER_CONTRACT.md."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from triggers_b.registry import make
+globals().update(make('manual', 'squeeze'))
+
+```
+
+#### 
+```
+# trig_manual_macd.py (verbatim)
+"""trig_manual_macd.py - W-GRIDB. MACD signal-line cross / zero cross / histogram turn; native = clock-minute time-EMAs (state_fn only for the bar-count versions). Implementation: triggers_b/ (registry.py). Contract: README_TRIGGER_CONTRACT.md."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from triggers_b.registry import make
+globals().update(make('manual', 'macd'))
+
+```
+
+#### 
+```
+# trig_manual_cci.py (verbatim)
+"""trig_manual_cci.py - W-GRIDB. CCI zero cross; breakout through +/-lvl (go); cross back inside +/-lvl (rev). Implementation: triggers_b/ (registry.py). Contract: README_TRIGGER_CONTRACT.md."""
+import os, sys
+sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
+from triggers_b.registry import make
+globals().update(make('manual', 'cci'))
+
+```
+
+#### registry.py make() and the three specs (grid defaults)
+```
+# triggers_b/registry.py lines 1-20 (verbatim)
+"""registry.py - W-GRIDB trigger specs (family 4 pullback, 5 structure, 6 barnative, 7 manual). The thin files code/th_grid/trig_<family>_<name>.py call make(family, name) and expose the contract attributes.
+Grid order: length-ascending outer, width-ascending inner (neighbours = adjacent entries). Trial counts: see counts()."""
+import itertools as it, numpy as np
+from . import core, impl_pb, impl_st, impl_bn, impl_um, impl_lib, exits
+
+def G(**kw):
+    """cartesian grid, keys in order of the kwargs (first = outermost = length axis)"""
+    ks = list(kw); return [dict(zip(ks, v)) for v in it.product(*[kw[k] for k in ks])]
+
+TRIPLES = [(5, 13, 5), (8, 17, 9), (12, 26, 9), (19, 39, 9), (24, 52, 18)]
+TRIPLES_NATIVE = [(2, 5, 2), (3, 8, 3), (5, 13, 4), (10, 26, 9), (20, 45, 15)]    # clock MINUTES (time-EMA tau)
+def _tr(T, k=('f', 's', 'g')): return [dict(zip(k, t)) for t in T]
+
+SPECS = {}
+def add(fam, name, grid, axes, fn, state=None, need='none', nat=(), desc=''):
+    SPECS[(fam, name)] = dict(grid=grid, axes=axes, fn=fn, state=state, need=need, nat=set(nat), desc=desc)
+
+# ---------------- 4 pullback
+add('pullback', 'ema', {'count': G(len=(10, 20, 34, 50), n=(2, 3, 4)), 'depth': G(len=(10, 20, 34, 50), w=(0.5, 1.0, 1.5)),
+                        'count_native': G(len=(5, 10, 20, 40), n=(2, 3, 4)), 'depth_native': G(len=(5, 10, 20, 40), w=(0.5, 1.0, 1.5))}, ('len', 'n|w'),
+```
+
+#### registry.py manual specs and make()
+```
+# triggers_b/registry.py lines 58-65 (verbatim)
+# ---------------- 7 manual set
+add('manual', 'squeeze', {'fire': G(len=(14, 20, 30), kc=(1.0, 1.5, 2.0)), 'momturn': G(len=(10, 14, 20, 30, 40))}, ('len', 'kc'), impl_um.squeeze_sig, lambda d, v, p: impl_um.squeeze_state(d, p),
+    desc='TTM-style squeeze: Bollinger(L,2) inside Keltner(EMA L, kc x simple ATR L) releases, direction = linreg momentum histogram; momturn = histogram zero cross')
+MB = _tr(TRIPLES); MN = _tr(TRIPLES_NATIVE)
+add('manual', 'macd', {'sigcross': MB, 'zero': MB, 'histturn': MB, 'sigcross_native': MN, 'zero_native': MN, 'histturn_native': MN}, ('f', 's'), impl_um.macd_sig, lambda d, v, p: impl_um.macd_state(d, p),
+    desc='MACD signal-line cross / zero cross / histogram turn; native = clock-minute time-EMAs (state_fn only for the bar-count versions)')
+add('manual', 'cci', {'zero': G(len=(14, 20, 34, 50)), 'go': G(len=(14, 20, 34, 50), lvl=(100, 150)), 'rev': G(len=(14, 20, 34, 50), lvl=(100, 150))}, ('len', 'lvl'), impl_um.cci_sig, lambda d, v, p: impl_um.cci_state(d, p),
+    desc='CCI zero cross; breakout through +/-lvl (go); cross back inside +/-lvl (rev)')
+```
+
+#### registry.py make()
+```
+# triggers_b/registry.py lines 91-101 (verbatim)
+    S = SPECS[(fam, name)]
+    first = next(iter(S['grid'])); mid = S['grid'][first][len(S['grid'][first]) // 2]
+    def signal_fn(bars, params):
+        d = core.prep(bars); p = dict(params); v = p.pop('variant'); return core.out(S['fn'](d, v, p), d, lambda f: exits.attach(d, fam, name, v, p, f))
+    attrs = dict(FAMILY=fam, NAME=name, DEFAULTS=dict(variant=first, **mid), GRID=S['grid'], GRID_AXES=S['axes'], DATA_NEED=S['need'], OWNER='W-GRIDB', NATIVE_NEEDS=S['nat'], DESC=S['desc'], signal_fn=signal_fn)
+    attrs['bar_cols'] = exits.bar_cols_for(fam, name)
+    if S['state'] is not None:
+        def state_fn(bars, params):
+            d = core.prep(bars); p = dict(params); v = p.pop('variant'); return S['state'](d, v, p)
+        attrs['state_fn'] = state_fn
+    return attrs
+```
+
+#### impl_um.py (squeeze, MACD, CCI; whole file)
+```
+# triggers_b/impl_um.py (verbatim)
+"""impl_um.py - family 7 the user's MANUAL SET on the bar series: squeeze (TTM style), MACD-type, CCI, session levels (Asia/London/NY H/L), volume profile (prior-RTH VA/POC; standard settings, wrapper of impl_bn)."""
+import numpy as np, numba as nb
+from .core import ema, ema_time, sma, rstd, rmax, rmin, tr_, atr, linreg_end, edge
+from . import impl_st, impl_bn
+
+# ---------------------------------------------------------------- squeeze
+def squeeze_parts(h, l, c, L, kc):
+    m = sma(c, L); sd = rstd(c, L); atrs = sma(tr_(h, l, c), L); mid = ema(c, L)
+    with np.errstate(invalid='ignore'):
+        on = (m + 2 * sd < mid + kc * atrs) & (m - 2 * sd > mid - kc * atrs)
+    hh = rmax(h, L); ll = rmin(l, L)
+    hist, _ = linreg_end(c - ((hh + ll) / 2 + m) / 2, L)
+    return on, hist
+
+def squeeze_sig(d, variant, p):
+    h, l, c = d['h'], d['l'], d['c']; n = len(c); L = int(p['len'])
+    if variant == 'fire':
+        on, hist = squeeze_parts(h, l, c, L, float(p['kc'])); pon = np.r_[False, on[:-1]]; s = np.zeros(n, np.int8)
+        fire = pon & ~on
+        with np.errstate(invalid='ignore'):
+            s[fire & (hist > 0)] = 1; s[fire & (hist < 0)] = -1
+        return s
+    if variant == 'momturn':
+        on, hist = squeeze_parts(h, l, c, L, 1.5); ph = np.r_[np.nan, hist[:-1]]; s = np.zeros(n, np.int8)
+        with np.errstate(invalid='ignore'): s[(hist > 0) & (ph <= 0)] = 1; s[(hist < 0) & (ph >= 0)] = -1
+        return s
+    raise ValueError(variant)
+
+def squeeze_state(d, p):
+    on, hist = squeeze_parts(d['h'], d['l'], d['c'], int(p['len']), float(p.get('kc', 1.5)))
+    return np.sign(np.nan_to_num(hist)).astype(np.int8)
+
+# ---------------------------------------------------------------- MACD
+def macd_parts(d, p, native):
+    c = d['c']
+    if native: t = d['t_close']; f = ema_time(c, t, p['f'] * 60.0); s_ = ema_time(c, t, p['s'] * 60.0); m = f - s_; sg = ema_time(m, t, p['g'] * 60.0)
+    else: f = ema(c, int(p['f'])); s_ = ema(c, int(p['s'])); m = f - s_; sg = ema(m, int(p['g']))
+    return m, sg, m - sg
+
+def macd_sig(d, variant, p):
+    native = variant.endswith('_native'); v = variant.replace('_native', ''); m, sg, hi = macd_parts(d, p, native); n = len(m)
+    warm = int(p['s'] + p['g']) if not native else 40
+    if v == 'sigcross': s = edge(m > sg, m < sg)
+    elif v == 'zero': s = edge(m > 0, m < 0)
+    elif v == 'histturn':
+        h1 = np.r_[np.nan, hi[:-1]]; h2 = np.r_[np.nan, np.nan, hi[:-2]]; s = np.zeros(n, np.int8)
+        with np.errstate(invalid='ignore'):
+            s[(hi < 0) & (hi > h1) & (h1 <= h2)] = 1; s[(hi > 0) & (hi < h1) & (h1 >= h2)] = -1
+    else: raise ValueError(variant)
+    s[:warm] = 0; return s
+
+def macd_state(d, p): m, sg, hi = macd_parts(d, p, False); return np.sign(hi).astype(np.int8)
+
+# ---------------------------------------------------------------- CCI
+@nb.njit(cache=True)
+def cci(h, l, c, n):
+    N = len(c); tp = (h + l + c) / 3; o = np.full(N, np.nan)
+    for i in range(n - 1, N):
+        m = 0.0
+        for j in range(i - n + 1, i + 1): m += tp[j]
+        m /= n; md = 0.0
+        for j in range(i - n + 1, i + 1): md += abs(tp[j] - m)
+        md /= n
+        o[i] = (tp[i] - m) / (0.015 * md) if md > 0 else 0.0
+    return o
+
+def cci_sig(d, variant, p):
+    x = cci(d['h'], d['l'], d['c'], int(p['len'])); px = np.r_[np.nan, x[:-1]]; n = len(x); s = np.zeros(n, np.int8)
+    with np.errstate(invalid='ignore'):
+        if variant == 'zero': s[(x > 0) & (px <= 0)] = 1; s[(x < 0) & (px >= 0)] = -1
+        else:
+            lv = float(p['lvl'])
+            if variant == 'go': s[(x > lv) & (px <= lv)] = 1; s[(x < -lv) & (px >= -lv)] = -1
+            elif variant == 'rev': s[(x > -lv) & (px <= -lv)] = 1; s[(x < lv) & (px >= lv)] = -1
+            else: raise ValueError(variant)
+    return s
+
+def cci_state(d, p): return np.sign(np.nan_to_num(cci(d['h'], d['l'], d['c'], int(p['len'])))).astype(np.int8)
+
+```
+
+#### triggers_b/core.py (prep, out, edge, indicators: whole file)
+```
+# triggers_b/core.py (verbatim)
+"""triggers_b/core.py - W-GRIDB shared numba helpers + bar preparation. Research only.
+All indicators causal (value at bar i uses bars 0..i). Conventions: EMA alpha=2/(n+1) seeded with first value (= pandas ewm(span=n,adjust=False)); ATR Wilder-style
+(atr=(atr*(n-1)+tr)/n, seeded with first TR) exactly as th_swap/k7.py. Signals: int8 array, +1 long / -1 short / 0 none, EDGE events only."""
+import os, sys, numpy as np, pandas as pd, numba as nb
+_C = os.path.dirname(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # code/
+if _C not in sys.path: sys.path.insert(0, _C)
+from th_swap import iface
+NS = 10 ** 9
+SESS_START_MIN = {0: 1080, 1: 120, 2: 510, 3: 570, 4: 720, 5: 960}   # ET minute of day at which each session starts
+
+# ------------------------------------------------------------------ preparation
+_cache = {}
+def prep(bars):
+    """bars (iface DataFrame / dict) -> dict of numpy arrays: o h l c v dlt t_close sid day code spb n part iid? + 'elapsed' (sec since session start at bar close) + 'adj' (roll back-adjust, 0 if no iid) + 'fam'.
+    iid (if the bar frame has it) -> additive back-adjustment at contract rolls so indicators do not see the roll gap (prices are shifted, signal timing is what matters)."""
+    key = (id(bars), len(bars))
+    if key in _cache and _cache[key][0] is bars: return _cache[key][1]
+    d = iface.as_arrays(bars)
+    if isinstance(bars, pd.DataFrame):
+        from .loader import add_extras
+        for k, v in add_extras(bars).items(): d[k] = v      # iid / footprint flags from the stored row when the frame lacks them (matched on sess_id, bidx)
+    g = (lambda k: bars[k].to_numpy()) if isinstance(bars, pd.DataFrame) else (lambda k: np.asarray(bars[k]))
+    cols = set(bars.columns) if isinstance(bars, pd.DataFrame) else set(bars.keys())
+    n = len(d['c'])
+    d['sid'] = np.asarray(d['sess_id'], np.int64); d['day'] = d['sid'] // 10; d['code'] = (d['sid'] % 10).astype(np.int64)
+    tc = d['t_close']
+    d['spb'] = g('spb').astype(np.float64) if 'spb' in cols else _spb(tc, d['sid'])
+    d['n'] = g('n').astype(np.float64) if 'n' in cols else np.zeros(n)
+    d['part'] = g('part').astype(np.int8) if 'part' in cols else np.zeros(n, np.int8)
+    d['adj'] = np.zeros(n)
+    if 'iid' in d:
+        iid = d['iid']; r = np.flatnonzero(iid[1:] != iid[:-1]) + 1
+        if len(r):
+            adj = np.zeros(n)
+            for k in r: adj[:k] += d['o'][k] - d['c'][k - 1]      # older bars shifted by each later roll gap
+            for k in 'ohlc': d[k] = d[k] + adj
+            d['adj'] = adj
+    d['elapsed'] = (tc - _sess_start_ns(d['sid'])) / 1e9
+    attrs = getattr(bars, 'attrs', {}) or {}
+    d['fam'] = attrs.get('family', ''); d['has'] = cols
+    from .loader import EXTRA
+    d['ex'] = {k: d[k] for k in EXTRA if k in d}     # footprint flag columns when present
+    if len(_cache) > 4: _cache.clear()
+    _cache[key] = (bars, d)
+    return d
+
+def _spb(tc, sid):
+    s = np.diff(tc, prepend=tc[0]) / 1e9
+    first = np.r_[True, sid[1:] != sid[:-1]]; s[first] = np.nan
+    return s
+
+def _sess_start_ns(sid):
+    from th_swb.adapt import sess_start_ns_series
+    return sess_start_ns_series(sid)
+
+def out(sig, d, extra=None):
+    """sig int8 array -> iface frame (drops part==1 bars)."""
+    sig = np.where(d['part'] == 1, 0, sig); sig[:1] = 0     # first bar has no previous state to form an edge
+    idx = np.flatnonzero(sig)
+    f = iface.out_frame(sig[idx], idx, d['t_close'])
+    return extra(f) if extra is not None else f
+
+def edge(cond_long, cond_short):
+    """event = condition true now and false on the previous bar. Both true on one bar -> no signal."""
+    n = len(cond_long); sig = np.zeros(n, np.int8)
+    cl = cond_long & ~cond_short; cs = cond_short & ~cond_long
+    pl = np.r_[False, cl[:-1]]; ps = np.r_[False, cs[:-1]]
+    sig[cl & ~pl] = 1; sig[cs & ~ps] = -1
+    return sig
+
+def state_from_sig(sig):
+    """forward-fill last flip -> state array"""
+    s = np.zeros(len(sig), np.int8); cur = 0
+    for i in range(len(sig)):
+        if sig[i] != 0: cur = sig[i]
+        s[i] = cur
+    return s
+
+# ------------------------------------------------------------------ numba indicators
+@nb.njit(cache=True)
+def ema(x, n):
+    a = 2.0 / (n + 1.0); e = np.empty(len(x))
+    for i in range(len(x)): e[i] = x[i] if i == 0 else a * x[i] + (1 - a) * e[i - 1]
+    return e
+
+@nb.njit(cache=True)
+def ema_time(x, t, tau_s):
+    """irregular-sampled EMA: alpha = 1-exp(-dt/tau), dt seconds between bar closes (clock-time native smoothing)."""
+    e = np.empty(len(x))
+    for i in range(len(x)):
+        if i == 0: e[i] = x[i]
+        else:
+            dt = (t[i] - t[i - 1]) / 1e9
+            a = 1.0 - np.exp(-dt / tau_s); e[i] = a * x[i] + (1 - a) * e[i - 1]
+    return e
+
+@nb.njit(cache=True)
+def tr_(h, l, c):
+    t = np.empty(len(c))
+    for i in range(len(c)):
+        t[i] = h[i] - l[i] if i == 0 else max(h[i] - l[i], max(abs(h[i] - c[i - 1]), abs(l[i] - c[i - 1])))
+    return t
+
+@nb.njit(cache=True)
+def atr(h, l, c, n):
+    a = np.empty(len(c)); t = tr_(h, l, c)
+    for i in range(len(c)): a[i] = t[i] if i == 0 else (a[i - 1] * (n - 1) + t[i]) / n
+    return a
+
+@nb.njit(cache=True)
+def sma(x, n):
+    o = np.full(len(x), np.nan); s = 0.0
+    for i in range(len(x)):
+        s += x[i]
+        if i >= n: s -= x[i - n]
+        if i >= n - 1: o[i] = s / n
+    return o
+
+@nb.njit(cache=True)
+def rmax(x, n):
+    """rolling max over the last n bars INCLUDING current; NaN until n bars exist"""
+    o = np.full(len(x), np.nan)
+    for i in range(n - 1, len(x)):
+        m = x[i]
+        for j in range(i - n + 1, i):
+            if x[j] > m: m = x[j]
+        o[i] = m
+    return o
+
+@nb.njit(cache=True)
+def rmin(x, n):
+    o = np.full(len(x), np.nan)
+    for i in range(n - 1, len(x)):
+        m = x[i]
+        for j in range(i - n + 1, i):
+            if x[j] < m: m = x[j]
+        o[i] = m
+    return o
+
+@nb.njit(cache=True)
+def rstd(x, n):
+    """rolling population std (ddof=0), windowed two-pass for accuracy"""
+    o = np.full(len(x), np.nan)
+    for i in range(n - 1, len(x)):
+        m = 0.0
+        for j in range(i - n + 1, i + 1): m += x[j]
+        m /= n; s = 0.0
+        for j in range(i - n + 1, i + 1): s += (x[j] - m) ** 2
+        o[i] = np.sqrt(s / n)
+    return o
+
+@nb.njit(cache=True)
+def linreg_end(x, n):
+    """least-squares line over last n points: (value at last point, slope per bar)"""
+    v = np.full(len(x), np.nan); sl = np.full(len(x), np.nan)
+    xm = (n - 1) / 2.0; sxx = 0.0
+    for k in range(n): sxx += (k - xm) ** 2
+    for i in range(n - 1, len(x)):
+        ym = 0.0
+        for k in range(n): ym += x[i - n + 1 + k]
+        ym /= n; sxy = 0.0
+        for k in range(n): sxy += (k - xm) * (x[i - n + 1 + k] - ym)
+        b = sxy / sxx; sl[i] = b; v[i] = ym + b * (n - 1 - xm)
+    return v, sl
+
+@nb.njit(cache=True)
+def twin_start(t, T_ns):
+    """first index j(i) with t[j] >= t[i]-T (clock-time window, includes bar i)"""
+    n = len(t); s = np.empty(n, np.int64); j = 0
+    for i in range(n):
+        while t[j] < t[i] - T_ns: j += 1
+        s[i] = j
+    return s
+
+@nb.njit(cache=True)
+def twin_max(x, s):
+    o = np.empty(len(x))
+    for i in range(len(x)):
+        m = x[i]
+        for j in range(s[i], i):
+            if x[j] > m: m = x[j]
+        o[i] = m
+    return o
+
+@nb.njit(cache=True)
+def twin_min(x, s):
+    o = np.empty(len(x))
+    for i in range(len(x)):
+        m = x[i]
+        for j in range(s[i], i):
+            if x[j] < m: m = x[j]
+        o[i] = m
+    return o
+
+@nb.njit(cache=True)
+def supertrend(h, l, c, n, mult):
+    """Supertrend direction array (+1 up / -1 down), Wilder ATR(n), band ratchet, flip on close through the band"""
+    a = atr(h, l, c, n); N = len(c); dr = np.zeros(N, np.int8)
+    fu = 0.0; fl = 0.0; d = 1
+    for i in range(N):
+        hl2 = (h[i] + l[i]) / 2; bu = hl2 + mult * a[i]; bl = hl2 - mult * a[i]
+        if i == 0: fu = bu; fl = bl; d = 1
+        else:
+            fu = bu if (bu < fu or c[i - 1] > fu) else fu
+            fl = bl if (bl > fl or c[i - 1] < fl) else fl
+            if d == 1 and c[i] < fl: d = -1
+            elif d == -1 and c[i] > fu: d = 1
+        dr[i] = d
+    return dr
+
+@nb.njit(cache=True)
+def sess_prior_ref(sid, day, code, hi, lo, want_codes_mask):
+    """for each bar: H and L of the PRIOR trading date over sessions whose code has want_codes_mask[code]=1 (prior trading date = previous distinct date in the series)."""
+    n = len(sid); H = np.full(n, np.nan); L = np.full(n, np.nan)
+    ph = np.nan; pl = np.nan; ch = np.nan; cl = np.nan; cur = -1
+    for i in range(n):
+        if day[i] != cur:
+            if cur != -1 and not np.isnan(ch): ph = ch; pl = cl
+            cur = day[i]; ch = np.nan; cl = np.nan
+        if want_codes_mask[code[i]] == 1:
+            if np.isnan(ch) or hi[i] > ch: ch = hi[i]
+            if np.isnan(cl) or lo[i] < cl: cl = lo[i]
+        H[i] = ph; L[i] = pl
+    return H, L
+
+```
+
+
+#### registry.py make(): the two lines (89-90) cut from the block above (verbatim)
+```
+def make(fam, name):
+    """attributes for a thin trig_<fam>_<name>.py module"""
+```
