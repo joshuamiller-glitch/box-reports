@@ -1,5 +1,22 @@
 # EX_V108_CANDIDATE - v108 = v105 + NFA x1 gA50K90 + LNG03 x2 ext15tr50 + NPA04 x2 plain (exact rows; EX-FIT, written 19:39Z; research only)
 
+## NMU10 plain: least-cost profit / loss key on v110 (exact, 20 forms on MF60, NY AM set replaced; base v110 +0 / DD 23.25k; appended $N; code r800_build.py, r802_v110.py)
+| key form | d income | d DD | ww | held-out | luck | WF | KO |
+|---|---|---|---|---|---|---|---|
+| **loss cut cutat [30 min, 0.75 R] (least cost)** | -0.1k | 0.00 | -16.21k | 10 / 10 | 30 | 82 / 92 / 92 | pass / pass |
+| loss cut cutat [15 min, 0.75 R] | -1.6k | 0.00 | -16.21k | 10 / 10 | 30 | 82 / 92 / 92 | pass / pass |
+| loss cut cutat [15, 0.5] | -2.7k | 0.00 | -16.21k | 10 / 10 | 30 | 84 / 92 / 92 | pass / pass |
+| loss cut cutat [60, 0.5] | -3.0k | 0.00 | -16.21k | 10 / 10 | 30 | 82 / 92 / 92 | pass / pass |
+| loss cut cutat [30, 0.5] | -9.4k | 0.00 | -16.21k | 10 / 10 | 30 | 81 / 92 / 92 | pass / pass |
+| loss cut cutat [15, 0.25] | -11.5k | +0.46k | -18.85k | 10 / 10 | 30 | 82 / 88 / 92 | pass / pass |
+| give-back gb [0.9, 0.9] (profit key, cheapest of 9 gb forms on DD) | -77.4k | +1.15k | -15.56k | 9 / 8 | 30 | 70 / 81 / 77 | FAIL / FAIL |
+| give-back gb [0.9, 0.7] | -66.1k | +1.08k | -15.97k | 9 / 8 | 30 | 72 / 81 / 77 | FAIL / FAIL |
+| give-back gb [0.5, 0.5] / [0.7, 0.7] / [0.5, 0.9] | -93k / -83k / -109k | +1.9k to +2.1k | | 7 / 7, 8 / 7 | 29-30 | 66-73 | FAIL |
+| trail tr [0.75, 0.75] (profit key, cheapest of 5) | -44.5k | +2.89k | -15.74k | 7 / 6 | 28 | 67 / 81 / 77 | pass / pass |
+| trail tr [0.5, 1.0] / [0.5, 0.75] / [0.75, 0.5] / [0.5, 0.5] | -47k / -59k / -64k / -78k | +2.0k to +3.6k | | 7 / 6 to 7 / 7 | 27-29 | 66-69 | mixed |
+**Reading:** NMU10 is a 120-point-target / 60-point-stop trend book; a PROFIT-side key (give-back or trail) cuts its winners and costs 44k to 109k of income and +1.1k to +3.6k of DD, and fails the knock-out or the held-out gates (the 3-4 months of the cheapest forms: income -44.5k to -77.4k): no profit key is acceptable on v110. The LOSS-side key is nearly free: **the least-cost key is the loss cut cutat [30 min, 0.75 R]: -0.1k income, DD, worst week and worst day unchanged, held-out 10 / 10, luck 30, WF 82 / 92 / 92, knock-out pass / pass**; it almost never acts (a 30-minute, 0.75 R adverse cut on a trade that has not moved). The next cheapest with some effect: [15 min, 0.75 R] -1.6k, [15, 0.5] -2.7k (WF 84 / 92 / 92). Recommendation for 'a key on every book': NMU10 cutat [30, 0.75] (cost 0.1k of 4.6M, i.e. 0.00%), and no profit key.
+
+
 # V110 AS BUILT (EX-FIT, 23:12Z; exact; base name v110 = v108 + NK2 x1 tr50k50 ON + NMU10 x1 plain ON; code r800_build.py, r802_v110.py, r801_worstday.py)
 **Sets:** Asia TL3_EXF_R454_AS_B16k_G50_75_cut15_TG; London TL3_EXF_R490_LO_LNG03_ext15tr50_x2_TG; NY AM TL3_EXF_R800_NY_v110_TG (the v108 NFA spec NY AM set + NK2 as MF40 key tr50k50 + NMU10 as MF60 plain 120 / 60; both in the NY AM stack tag list (session loss stop 40,582.32 = 1,309.107 x 31 lots), NOT in the governor list, NOT in the chop lots list, NOT in the chop count list); NY PM TL3_EXN_NP100_ADD_NPA04x2_TG. **Book lock:** my sets DO apply it to MF40 and MF60: the lock (lin bl [peak 2.0 R, give-back 0.67, weekly floor -12 R], R = lots x stop x $20) is a setting of the NY AM dx_algo_ir hook and applies to every stream in that hook; in 38 months it fired 6 times (MF11 5, MF7 1) and never on MF40 or MF60.
 **THE ROW (history, 38 months):** income +190k over v108 (+4,593k, 104.3%), DD 23.25k (v108 23.75k), ww -16.21k, wd -22.24k, 7 / 3 episodes, held-out 10 / 10, luck 30 / 30, WF 82 / 92 / 92, knock-out PASS / PASS on both boundaries, 60-worst-day delta vs v108 -4.2k, forward 11-16..12-02 +16,572 (DD 14,856, worst day -11,915) against v108 +9,004 (15,585, -15,105). At x1 the as-built row equals the governed / halved form to the dollar (neither the governor nor chop (a) ever acted on MF40 or MF60).
