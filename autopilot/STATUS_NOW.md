@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-04 03:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-04 03:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-04 03:15Z | box1: busy 78%, load1 24.29, workers 19, MemAvail 151 GB | server2: busy 99%, load1 95.61, workers 44, MemAvail 807 GB | pending box1-eligible 7265 / server2-eligible 9238 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 181.18, workers 105 (grid) + 100 (engine), 128 threads, MemAvail 935 GB | serverB: busy 100%, load1 196.53, workers 105 (grid) + 98 (engine), 128 threads, MemAvail 872 GB | serverC: busy 100%, load1 276.92, workers 1 (grid) + 139 (engine), 128 threads, MemAvail 1279 GB | serverD: busy 100%, load1 149.51, workers 1 (grid) + 149 (engine), 64 threads, MemAvail 1320 GB
+LATEST CORES.md LINE: 2026-12-04 03:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -10 s; ql_drivers alive before=31 restarted=[]; workers 19
 
 ## UTC TIME WRITTEN
-2026-12-04 03:15Z
+2026-12-04 03:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-04 03:15Z | box1: busy 78%, load1 24.29, workers 1
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 150.0 GB; live reservations 14 (14 GB); workers 19, of which TP-adopted 19 (RSS 27.6 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 24.29, 26.00, 24.39
-  by tag: NYE quota 16 running 1 hungry False RSS 1.8 GB PSS 1.6 GB; TOOLS quota 0 running 18 hungry False RSS 25.8 GB PSS 23.9 G
+Server 1 (this box): MemAvail 147.6 GB; live reservations 8 (8 GB); workers 19, of which TP-adopted 19 (RSS 31.6 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 22.81, 24.24, 24.55
+  by tag: TOOLS quota 0 running 19 hungry False RSS 31.6 GB PSS 28.8 G
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_HF_G442 (x32);TL3_HF_G443 (x2);TL3_EXN_KC4_T15_TG (x2);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 94.81, 93.16, 92.82|/dev/md2         28T  2.9T   26T  11% /mnt/l2|86|
+  top running jobs: TL3_HF_G460 (x22);TL3_HF_G463 (x14);TL3_HF_G446 (x2);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 94.76, 94.49, 93.86|/dev/md2         28T  2.9T   26T  11% /mnt/l2|84|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
