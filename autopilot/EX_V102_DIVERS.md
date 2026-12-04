@@ -179,3 +179,31 @@ Method: v102 + (exact add set minus v102 session set) + (exact reduction set min
 - Caution: the DD gain is shared: NP-DOW -1 alone is DD -0.5k, wd +1.5k, ww 0.0; LNH02 x1 alone is DD +0.9k, ww +0.8k. The pair was found among ~1,300 combinations, so a held-out check on later data (the next weeks) is the real test.
 
 Other top swaps: NPD12 x1 + NMA04 off: DD -1.1k, wd +2.4k, income 98.2%, luck 30 (v93 / v96 29 / 30), held-out 8/8, WF 158.3, but KO fails (the delta and the add own series: NPD12 own 1-lot net -14.3k); LNJ05 x2 + LNH07 off: DD -0.6k, ww +2.0k, income 101.3%, held-out 7/6, luck 30 / 29 / 30, KO delta fails; NFA + MX16 -2 not buildable (NFA); LNH02 x1 + NY-FIB -1: DD -0.6k, held-out 6/7.
+
+## ADDENDUM 2: discipline checks on the swap LNH02 x1 + NP-DOW -1 (EX-GATE, in-sample)
+
+1. PLACEBO (1,000 draws): each add's daily P&L shuffled within half-year blocks, same grid (58 adds + none) x (23 reductions + none), best pair by the same gates (income >= 97%, ww and wd not worse, DD gain). Observed best: DD gain 1.28k (this pair; next NFA x1 + MX16 -2 0.82k). Placebo best-pair DD gain: median 1.11k, p90 1.67k, p99 2.03k, max 2.57k. P(placebo best >= 1.28k) = 0.29. A best of ~1,300 pairs lowering DD by 1.3k is NOT unusual.
+2. DEEP WINDOWS EXCLUDED (the five episodes, days removed): v102 DD 22.04k, pair DD 22.99k (WORSE by 0.95k); worst week -15.91k vs -14.88k (pair better by 1.0k); worst day -22.04k vs -21.24k; income 100.7%. Excluding the windows +-7 days: v102 DD 27.81k, pair 26.92k (better 0.9k). The pair earns +7.4k inside the five windows (LNH02 +4.3k, NP-DOW -1 +3.1k): the DD gain is made inside the windows it was selected on.
+3. WEEK-BLOCK BOOTSTRAP (2,000 draws): 1-week blocks P(pair DD < v102 DD) = 0.66, mean DD change -0.95k (p10 -4.3k, p90 +2.7k); 4-week blocks P = 0.66, mean -0.58k (p10 -3.2k, p90 +2.7k). Weak: about two in three.
+4. FIRST-HALF-FIT FORWARD (grid fitted on 2023-09..2025-04-29, judged on 2025-04-30..2026-10): the top fitted picks (OOS8_mrenko_14 x2 + N0122 off, OOS8 + MX16 -1, NPD12 x2 + LNH07 off, LNH03 x1 + MX16 -2) all RAISE DD on the second half (+2.1k to +3.4k); NFA x1 + MX16 -2: -0.04k. Reverse (fit second half, judge first): picks fail too (+1.4k, -0.2k, +1.1k, +0.3k, +3.2k). LNH02 x1 + NP-DOW -1 itself is not a top fitted pick in either half, but lowers DD in BOTH halves (-1.28k first half, -0.81k second half; second-half ww +4.9k, wd +2.3k): the only consistent pair, but it was not chosen by the fit.
+Reading: the pair's gain is within selection luck (placebo p 0.29), made inside the windows it was selected on, and the fit-first-half procedure does not find it. Treat as a lead for a later live-forward check, not a rule change.
+
+5. LNH02 DOSSIER: London cell (cid LT1254), row lbrk_3_40 (London-open range break, 3-bar lookback, 40), trigger LAD_manual_macd_sigcross_native_64413_both_WITH, filter vr1000_1.3 + B_adx_di (no L2 token: L2 = N, volume ratio and ADX from bars), bracket e_t40_s60_T0_cd5 (target 40, stop 60, no time stop, cooldown 5), session London (entries 02:00-08:29 ET), 1,150 events (long share 52.5%), event file /mnt/l2/l2vast/_major_f/ev/HF_LNH02.parquet, exact 1-lot set TL3_HF_LNH02 (19,922 trades, win rate 46.1%, net +69.7k); add set TL3_EXF_R396_DIV_LO_LNH02_x1_TG (London stack loss cap scaled to 15 lots, 21,600 x 15 / 14). November events from the event file: 2026-11-06: 02:21:53 short, 04:50:53 short; 2026-11-09: 02:17:22 short, 03:38:25 long, 07:47:30 long; 2026-11-10: none (exact engine fills end 2026-10-31). Knock-out (own exact 1-lot, k$ H0..H4): 04-30 boundaries 2.1 / 14.0 / 14.7 / 28.3 / 1.2 (H1/H0 669%, H2/H0 698%); 05-01 boundaries 4.4 / 11.7 / 13.9 / 27.9 / 3.0 (267%, 315%): PASS both, but H0 (the last half-year) is only +2.1k to +4.4k against H3 +28k: the cell has faded recently.
+
+6. ALL-BOOK REMOVAL TABLE (exact session sets with one book removed from v102, income / DD / ww / wd without it; "book worth" = v102 minus without: negative DD = the book lowers DD; luck of the book as a series on the without book, bar 27 of 30). Sources: EX-NYPM TL3_EXN_RM_* (NY AM five books, NP NPA02 / NPA10) and my TL3_EXF_R397_RED_* book-off sets; the EX-NYPM RM_AS_* / RM_LO_* sets are still running (queue head) and are added when they land.
+
+| session | book | income k without | DD k without | ww k without | wd k without | book worth: DD | ww | wd | income | luck |
+|---|---|---|---|---|---|---|---|---|---|---|
+| AS | N0122 | 4263 | 24.2 | -15.4 | -23.6 | +0.23 | -0.49 | +0.00 | +94 | 20 |
+| LO | LNC08 | 4253 | 26.3 | -19.6 | -24.6 | -1.91 | +3.69 | +0.98 | +104 | 29 |
+| LO | LNH07 | 4314 | 27.4 | -16.5 | -23.6 | -2.96 | +0.57 | +0.00 | +43 | 30 |
+| NP | NPA02 x4 | 4253 | 24.9 | -17.2 | -23.6 | -0.51 | +1.27 | +0.00 | +104 | 29 |
+| NP | NPA10 x2 | 4304 | 24.7 | -16.4 | -24.7 | -0.24 | +0.45 | +1.02 | +54 | 29 |
+| NY | NMA04 | 4292 | 25.2 | -14.6 | -23.7 | -0.80 | -1.26 | +0.06 | +66 | 29 |
+| NY | NMA04 | 4292 | 25.2 | -14.6 | -23.7 | -0.80 | -1.26 | +0.06 | +66 | 29 |
+| NY | NMA06 | 4040 | 30.1 | -19.6 | -21.6 | -5.67 | +3.71 | -1.99 | +318 | 30 |
+| NY | NMC01 | 4010 | 28.9 | -20.5 | -22.3 | -4.44 | +4.62 | -1.34 | +347 | 30 |
+| NY | NMD03 | 3786 | 29.5 | -23.9 | -23.6 | -5.08 | +7.97 | +0.00 | +572 | 30 |
+| NY | NY-FIB | 4026 | 28.9 | -17.8 | -23.9 | -4.46 | +1.88 | +0.24 | +331 | 30 |
+
+Reading: removing NMA04 lowers worst week by 1.3k (ww -14.65k) but costs 0.8k DD and 66k income (NMA04 is the one NY AM book whose removal helps ww); NMA06, NMC01, NMD03 and NY-FIB are each worth 4.4-5.7k DD; LNH07 3.0k DD; LNC08 1.9k DD and 3.7k ww; NPA02 x4 only 0.5k DD for 104k income; NPA10 x2 0.2k DD for 54k; N0122 is worth -0.2k DD (without it DD is 24.20k vs 24.42k, ww +0.5k) for 94k income.
