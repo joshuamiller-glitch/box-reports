@@ -153,3 +153,83 @@ Rows TL3_EXF_R411_* (14 sets, 518 rows; code code/ex_fit/r411_sets.py, r412_read
 2. NY PM EarlyCut rules on NP-BOND / NP-DOW present (income -0.56% if absent).
 3. chop (a) count not stricter than the tested one (cap 2 would cost ww 1.7k); the tested cap is 3.
 Everything else tested is HARMLESS in the exact rows: NY AM governor vs halt, NPA10 keyed vs plain, throttle, NY PM profit stop 17,920 vs 20,160, count-on-pass. UNKNOWN: Asia delay as a live rule, the ER sizer formula, the TG hooks, the restart rebuild.
+
+---
+# ADDENDUM 2 (4 Dec 2026): the combined 'v102 as the relay built it' row, and the sizer-threshold / halt-N sensitivity per session (exact, one session set changed at a time)
+Rows TL3_EXF_R413_* (26 sets, 962 rows) + R411 + EX-NYPM K10J; code code/ex_fit/r413_sets.py, r414_read.py. 'Plateau shape' is a label (neighbours), not a gate; nested = pick the lowest-DD value at income >= 97% of the tested value on 3 training blocks, judged on the other 2 (10 splits); first-half fit = the same pick on 2023-09..2025-04-29, read on the second half. Tested v102: +4,357k / DD 24.4k (first half 24.4k, second half 23.6k) / ww -15.9k / wd -23.6k.
+## 1. Combined row: the relay's coded values together (interaction rows)
+| row | income vs v102 | DD (first / second half) | ww | wd | held-out score / DD | luck | WF |
+|---|---|---|---|---|---|---|---|
+| tested v102 | 0 | 24.4k (24.4 / 23.6) | -15.9k | -23.6k | - | - | - |
+| NY AM thr 0.4 only | -178k (95.91%) | 26.5k (24.0 / 26.5) | -17.2k (-1.3k) | -23.6k | 1/10, 4/10 | 28 | 31/19/0 |
+| NY AM thr 0.4 + NPA10 K10J keys (EarlyCut as tested) | -181k (95.84%) | 26.5k (24.0 / 26.5) | -17.2k (-1.3k) | -23.6k | 0/10, 4/10 | 30 | 31/15/8 |
+| NY AM thr 0.4 + K10J + EarlyCut ABSENT | -205k (95.29%) | **33.0k (24.0 / 33.0)** | -18.2k (-2.3k) | -23.6k | 1/10, 6/10 | 11 | 30/15/8 |
+(K10J with EarlyCut absent alone: -27k, DD 25.3k, second half 25.3k; plain NPA10 with EarlyCut absent alone: -24k, DD 24.4k.) The effects are NOT additive: NY AM 0.4 costs +2.1k, K10J without the NY PM EarlyCut +0.9k, together +8.6k (33.0k): the live build can only be trusted if the NY AM sizer is 0.3 AND the NY PM EarlyCut rules are present when NPA10 is keyed. A relay build with NY AM 0.4 and everything else as tested is DD 26.5k, income 95.9%.
+## 2. Sizer threshold per session (value: DD / income vs the tested value; the tested value is in bold)
+| session | thr | income | DD (first / second half) | ww | wd | held-out | luck | WF |
+|---|---|---|---|---|---|---|---|---|
+| NY AM | 0.20 | +138k (103.2%) | 29.0k (26.2 / 29.0) | -22.3k | -23.6k | 3/10, 1/10 | 18 | 30/12/8 |
+| NY AM | 0.25 | +69k (101.6%) | 29.8k (26.2 / 29.8) | -18.5k | -23.6k | 3/10, 1/10 | 0 | 33/4/8 |
+| NY AM | **0.30** | tested | **24.4k (24.4 / 23.6)** | -15.9k | -23.6k | - | - | - |
+| NY AM | 0.35 | -137k (96.9%) | 24.0k (-0.4k) | -16.6k | -23.6k | 1/10, 9/10 | 30 | 24/8/0 |
+| NY AM | 0.40 | -178k (95.9%) | 26.5k (+2.1k) | -17.2k | -23.6k | 1/10, 4/10 | 28 | 31/19/0 |
+| NY AM | 0.50 | -319k (92.7%) | 26.5k (+2.1k) | -17.2k | -23.6k | 0/10, 6/10 | 30 | 18/15/8 |
+| NY AM | off | +447k (110.3%) | 38.4k (+13.9k) | -22.8k | -31.9k | 0/10, 0/10 | 6 | 13/19/15 |
+| Asia | 0.3 | +82k (101.9%) | 28.3k (+3.9k) | -16.3k | -24.0k | 0/10, 0/10 | 3 | 19/19/15 |
+| Asia | **0.4** | tested | **24.4k** | -15.9k | -23.6k | - | - | - |
+| Asia | 0.5 | -99k (97.7%) | 24.4k (+0.0k) | -16.3k | -24.4k | 3/10, 4/10 | 30 | 49/65/92 |
+| Asia | off | +697k (116.0%) | 33.4k (+9.0k) | -22.8k | -26.6k | 0/10, 0/10 | 12 | 21/12/8 |
+| London | 0.3 | +80k (101.8%) | 27.0k (+2.6k) | -17.6k | -23.6k | 6/10, 6/10 | 0 | 54/58/69 |
+| London | **0.4** | tested | **24.4k** | -15.9k | -23.6k | - | - | - |
+| London | 0.5 | -48k (98.9%) | 24.0k (-0.4k) | -16.7k | -23.6k | 4/10, 8/10 | 30 | 37/54/54 |
+| London | off | +344k (107.9%) | 28.4k (+4.0k) | -22.4k | -25.3k | 7/10, 2/10 | 7 | 42/35/38 |
+| NY PM | 0.3 | +56k (101.3%) | 28.4k (+4.0k) | -17.5k | -28.4k | 1/10, 1/10 | 18 | 30/46/62 |
+| NY PM | **0.4** | tested | **24.4k** | -15.9k | -23.6k | - | - | - |
+| NY PM | 0.5 | -87k (98.0%) | 24.5k (+0.1k) | -18.8k | -20.2k | 2/10, 4/10 | 30 | 51/62/54 |
+| NY PM | off | +465k (110.7%) | 37.0k (+12.6k) | -24.4k | -28.4k | 2/10, 0/10 | 9 | 34/27/23 |
+Plateau shapes (label): the sizer is a cliff on the LOW side in every session (thr 0.3 / 0.25 / 0.2 raises DD by 2.6-5.4k; no sizer raises DD by 4-14k with +8-16% income) and a plateau on the HIGH side for Asia (0.4 to 0.5: DD flat, income -2.3%), London (0.4 to 0.5: DD -0.4k, income -1.1%) and NY PM (0.4 to 0.5: DD flat, wd +3.4k, ww -2.9k). NY AM is the sharpest: 0.30 and 0.35 are the low-DD pocket (24.4k / 24.0k), 0.25 jumps to 29.8k, 0.40-0.50 sit 2.1k above: a narrow optimum on the NY AM, so a build one notch off (0.4) loses 2.1k DD and 4.1% income. Nested picks: NY AM 0.30 in 7 of 10 splits, 0.35 in 3 (mean test DD ratio 1.000); Asia 0.4 in 7, 0.5 in 3; London 0.3 / 0.5 alternate (test DD ratio 1.055: unstable, tested 0.4 is not selected by the data); NY PM 0.4 in 7, 0.5 in 3. First-half fit: NY AM picks 0.35 (second half DD 23.6k = tested, income 95.9%), Asia 0.5 (second half 24.4k vs 23.6k), London 0.5 (23.6k = tested), NY PM 0.4. So 0.30 is a fitted corner on the NY AM (nested chooses it, but the first-half fit prefers 0.35 and the neighbour 0.25 is a cliff); for the other sessions the tested value is on a plateau.
+## 3. Halt N per session (consecutive-full-stop halt; NY PM book X; NY AM governor)
+| session | value | income | DD (first / second half) | ww | wd | held-out | luck | WF |
+|---|---|---|---|---|---|---|---|---|
+| Asia consec N | 2 | -67k (98.5%) | 27.5k (+3.1k) | -17.4k | -23.6k | 2/10, 2/10 | 14 | 40/23/8 |
+| Asia | **3** | tested | **24.4k** | -15.9k | -23.6k | - | - | - |
+| Asia | 4 | +18k (100.4%) | 23.6k (-0.8k) | -15.9k | -23.6k | 7/10, 10/10 | 30 | 39/23/15 |
+| Asia | off | +18k (100.4%) | 23.6k (-0.8k) | -15.9k | -23.6k | 7/10, 10/10 | 30 | 40/27/23 |
+| London consec N | 2 | -21k (99.5%) | 26.6k (+2.1k) | -15.9k | -22.4k | 1/10, 6/10 | 13 | 33/27/0 |
+| London | **3** | tested | **24.4k** | -15.9k | -23.6k | - | - | - |
+| London | 4 | -8k (99.8%) | 24.4k (0.0) | -15.9k | -24.1k | 2/10, 6/10 | 7 | 18/27/23 |
+| London | off | -12k (99.7%) | 27.2k (+2.8k) | -15.9k | -24.1k | 2/10, 3/10 | 4 | 19/27/23 |
+| NY PM book X (close) | 2 / **3** / 4 / off | identical rows | 24.4k | -15.9k | -23.6k | - | - | - |
+| NY AM governor | after 1 same-side loss | -38k (99.1%) | 24.4k | -15.9k | -23.6k | 1/10, 6/10 | 22 | 42/35/38 |
+| NY AM governor | **after 2** / after 3 / off | identical rows (income within -1k) | 24.4k | -15.9k | -23.6k | - | - | - |
+Plateau shapes: Asia N = 3 is NOT the best: N = 4 and 'off' lower DD by 0.8k at +0.4% income (luck 30, held-out 10/10 on DD) while N = 2 raises DD by 3.1k: the halt never helps beyond N = 4 on Asia (a free 0.8k exists in the tested layer); nested picks 3 (4 splits) / 4 (5) / 2 (1), first-half fit picks N = 2 (second half DD 27.5k: wrong). London N = 3 is the best (2 and off raise DD by 2.1-2.8k; 4 is flat): a plateau at 3-4 with a cliff below. NY PM book X and the NY AM governor are inert in the tested months (rows identical for every value): they protect only if a day beyond the sample needs them; their value cannot be read from history.
+## 4. What the relay must hold fixed (ranked)
+1. NY AM sizer threshold 0.30 (0.35 equally low-DD at -3.1% income; 0.40 / 0.50 cost 2.1k DD).
+2. NY PM EarlyCut rules present when NPA10 is keyed (without them K10J costs +0.9k DD and the NY 0.4 interaction reaches 33.0k).
+3. Sizer thresholds Asia / London / NY PM: 0.4 (0.5 is on a plateau; 0.3 and 'off' cost 2.6-14k DD).
+4. London consec halt N = 3-4 (not 2, not off); Asia halt N 3-4 or off (N = 2 costs 3.1k).
+
+---
+# ADDENDUM 3 (4 Dec 2026): forward discipline on the Asia halt N 4 / off lead (DD 23.6k, -0.8k): it is ONE DAY
+Rows: TL3_EXF_R413_AS_halt{2,4,off}_TG, TL3_EXF_R413_LO_halt{2,4,off}_TG (exact); code code/ex_fit/r415_halt.py. Tested v102 = Asia halt N 3 and London halt N 3: DD 24.4k (first half 24.4k, second half 23.6k).
+## 1. Asia: forward fit, windows, bootstrap, placebo
+| test | result |
+|---|---|
+| DD by half (N 2 / 3 / 4 / off) | first half 22.6 / 24.4 / 22.6 / 22.6k; second half 27.5 / 23.6 / 23.6 / 23.6k: the whole 0.8k gain is in the FIRST half; the second half is identical (23.6k) |
+| first-half fit judged on the second half | fit on 2023-09..2025-04-29 picks N 4 (lowest DD 22.6k, ties N 2 / off broken by income); second half: DD 23.6k vs N 3 23.6k (no gain), income 99.72% of N 3 (a cost) |
+| reverse (fit on the second half, judge on the first) | second half is a four-way tie at income >= 97% for N 3 / 4 / off (23.6k; N 2 27.5k): picks N 3 (the tested value); the first half then reads N 3 = 24.4k |
+| nested over the 10 splits | picks N 3 in 4, N 4 in 5, N 2 in 1; mean test DD ratio vs N 3 = 1.022 (addendum 2 section 3): the selection does not carry |
+| deep windows excluded (Jan 2025 17-21, 2025-05-30) | DD identical for N 3 / 4 / off = 22.57k: the gain vanishes outside the Jan 2025 window |
+| week-block bootstrap (2,000 paired resamples), P(DD lower with N 4 than N 3) | 26% at 12 and 24 months, median DD ratio 1.000: not distinguishable |
+| placebo (shuffle the three halt deltas within half-year blocks, best DD gain of N 2 / 4 / off at income >= 97%) | real +0.78k; placebo median 0.00k, p95 0.00k, p99 0.78k; p = 0.035 (a 3-cell grid: small selection penalty; but see the one-day explanation: the shuffled deltas almost never land a 16.7k day on the deepest trough) |
+## 2. Why: the days where N 4 differs from N 3 (Asia)
+The N 3 halt blocked 39 entries on 34 days (all would have been taken with N 4; no entry exists only with N 3): their net is +17.8k (the halt costs 17.8k of income over the sample, +0.4% of the whole book), 32 of the 39 are MX16 (net +16.6k), 6 V3C18d15 (+2.5k), 1 N0122 (-1.2k). ONE day carries the DD: 2025-01-21 (the last day of the Jan 2025 trough): the halt blocked two MX16 entries (a 6-lot short that hit the target for +14.4k and a 3-lot long that stopped for -2.3k, net +16.7k): the 24.4k episode is cut to the next-deepest 23.6k because the halted day's recovery trade is taken. Other largest differences: 2026-01-29 +7.2k, 2024-08-05 +3.9k, 2025-04-04 +3.8k, 2025-02-27 / 2026-07-03 +3.0k; the biggest days where the halt SAVED money: 2026-10-20 -3.5k (MX16), 2026-07-14 / 2026-02-04 / 2026-06-12 / 2026-07-28 / 2026-07-30 -1.8k each (MX16). So the halt at N 3 is a protective rule that happened to block the recovery of the deepest trough; its own benefit is the many small MX16 stop-runs it cuts (the -1.8k days), and with N off / 4 the book earns +0.4% more with the same DD everywhere else.
+Verdict: NOT a lead. The 0.8k is a single recovery day (2025-01-21, +16.7k) in the first half; the forward fit gains nothing (second-half DD equal, income -0.3%); the windows-excluded DD is identical; the bootstrap says 26%. Keep N 3 (tested). The placebo p of 0.035 reflects only that a random shuffle rarely moves 16.7k into the right day.
+## 3. London halt N 3 vs 2 / 4 / off: plateau or cliff
+| N | first / second half DD | DD (whole) | income | windows excluded DD |
+|---|---|---|---|---|
+| 2 | 24.4 / 26.6k | 26.6k (+2.1k) | 99.5% | 26.56k |
+| **3 (tested)** | 24.4 / 23.6k | 24.4k | 100% | 22.57k |
+| 4 | 24.4 / 24.1k | 24.4k (0.0) | 99.8% | 22.57k |
+| off | 24.4 / 27.2k | 27.2k (+2.8k) | 99.7% | 27.23k |
+First-half fit picks N 3 (second half DD 23.6k = tested), reverse picks N 3: both directions land on the tested value. N 3 blocked 66 entries on 29 days (LNB07 55: net -1.3k; LNB09 11: net -7.2k) for a net SAVING of 8.5k; the largest single day is 2025-04-07 (19 entries blocked, net -5.4k: the tariff-crash morning), then 2026-09-08 (-3.5k); days where the halt cost money: 2026-03-09 +2.5k, 2025-06-12 / 2025-05-07 / 2025-12-11 +2.4k each. N = 4 is a plateau neighbour (DD flat, wd 0.5k worse), N = 2 and off are cliffs (+2.1k / +2.8k, the 2025-04-07 day: with the halt off London loses 13.2k more that day). VERDICT: London N 3 is a robust plateau on the high side (3-4) with a cliff on both low and off; keep 3.
