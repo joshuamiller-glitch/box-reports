@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-04 08:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-04 08:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-04 08:30Z | AUTO-FILL step run: dispatcher alive pid 3102987/3102988
+LATEST CORES.md LINE: 2026-12-04 08:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 10441 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-04 08:30Z
+2026-12-04 08:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-04 08:30Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 174.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.75, 4.64, 5.69
+Server 1 (this box): MemAvail 175.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.00, 6.52, 6.53
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 74.25, 55.26, 49.18|/dev/md2         28T  2.9T   26T  11% /mnt/l2|88|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 98.80, 97.82, 80.23|/dev/md2         28T  2.9T   26T  11% /mnt/l2|87|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 74.25, 55.26, 49.18|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261204_0205Z_Josh-v100-chop-rule-coded-next.md 20261204_0320Z_Josh-NPA04-NPC04-packs-missing-trigger-source.md 20261204_0435Z_Josh-v103-NPA04-coded-off-next-work.md 20261204_0535Z_Josh-keep-searching-new-families.md 20261204_0710Z_Josh-manifest-answers-build-matches.md
+20261204_0320Z_Josh-NPA04-NPC04-packs-missing-trigger-source.md 20261204_0435Z_Josh-v103-NPA04-coded-off-next-work.md 20261204_0535Z_Josh-keep-searching-new-families.md 20261204_0710Z_Josh-manifest-answers-build-matches.md 20261204_0840Z_Josh-rebase-on-v102c-NYFIB-first.md
