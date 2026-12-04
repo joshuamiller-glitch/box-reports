@@ -34,3 +34,32 @@ Least-cost profit-protection key forms: the give-back forms with arm 80-95% cost
 NFA x1 gA50K90: autopilot/KO_PACK_NFAx1.md (renko 28 scale-fixed bars, inverted momentum vote v3of5 thr 0.25, filter B_hma_turn, entry 09:30-10:30 ET, bracket 120 / 120, key give-back arm 50% keep 90%, verified 1,056 / 1,056). LNG03 x2 ext15tr50: autopilot/KO_PACK_LNG03x2.md (time_m_2, tape-run fade LAD_tape_run_runv_fade_35511, filters ema100 + B_heikin, stop 30 / target 60, once 30 points up trail 30 behind; verified 555 / 558 on history, 15 forward events). NPA04 x2 plain: autopilot/KO_PACK_NPA04x4.md (x2 lots, profit stop 20,160 = 1,120 x 18 lots; plain bracket 25 / 25 + 35-minute exit as the relay set it). NK2 x1 tr50k50: autopilot/KO_PACK_NK2x1.md.
 ## What is fitted on the same 38 months (selection count) and the nested test of the package
 Candidates examined per element (counts of exact sets on disk, approximate): NFA: the fade search over the NY AM add family (R443C: 80 NY AM candidates, best of 80), the key grid (58 sets: 29 forms x 2 lots), 12 layer arrangements = about 150 rows; LNG03: the key grid (29 forms), size / form variants (16 sets), x1 / x2 / x3 = about 45; NPA04: 53 sets in the NPA04 family plus 74 key forms; NK2: 6 forms. Each element was therefore the best of 6 to 80 candidates; the in-sample gates (held-out, luck, WF) are on the same 38 months and the package is not independent of its selection. The honest tests of the package: (a) nested over the 8 subsets of the three elements (training blocks pick the subset, test blocks judge it): 0.957 mean DD ratio (a 4.3% out-of-sample DD gain) at 101.9% income; (b) first half DD 24.4 -> 23.7k and second half 26.0 -> 23.4k (the gain is in the second half); (c) forward 11-16..12-02: +9.0k vs -4.4k, one regime, 13 days, 23 NFA events and 15 LNG03 events; (d) NFA is the only element whose removal changes the forward sign (-4.6k): so the forward evidence for v108 is the evidence for NFA.
+
+## Ladders and bootstrap for v108 (exact; appended 20:18Z; NY AM ladder = R620 NFA spec, scaled lots and stack cap x k; v108 without NK2; code r650_ladder.py)
+| ladder | v105 income / DD / ww / wd | v108 income / DD / ww / wd |
+|---|---|---|
+| x1 | +4,296k / 26.03k / -18.03k / -23.64k | +4,402k / 23.75k / -16.80k / -22.50k |
+| x2 | +8,271k / 50.1k / -39.3k / -44.4k | +8,530k / 48.3k / -32.9k / -48.3k |
+| x3 | +12,588k / 75.6k / -58.3k / -66.3k | +12,963k / 70.5k / -46.9k / -70.5k |
+| x5 | +20,830k / 123.8k / -97.6k / -110.7k | +21,427k / 118.8k / -79.9k / -118.8k |
+Note: DD and ww improve at every scale, but the worst day is WORSE than v105 at x2 (-48.3k vs -44.4k), x3 (-70.5k vs -66.3k) and x5 (-118.8k vs -110.7k): the worst day is a one-day event the add books do not help.
+Bootstrap planning DD (k), week blocks, 2,000 draws, Nov 2025 excluded, p50 / p90 / p99:
+| horizon | scale | v105 | v108 |
+|---|---|---|---|
+| 6m | x1 | 26.7 / 38.2 / 49.4 | 25.9 / 36.6 / 46.1 |
+| 6m | x2 | 52.4 / 74.5 / 98.2 | 50.7 / 72.7 / 91.3 |
+| 6m | x3 | 78.5 / 112.4 / 143.8 | 76.5 / 108.5 / 137.3 |
+| 12m | x1 | 31.4 / 41.9 / 52.4 | 30.3 / 40.2 / 50.5 |
+| 12m | x2 | 61.2 / 82.7 / 105.6 | 59.5 / 79.2 / 102.1 |
+| 12m | x3 | 92.1 / 125.2 / 157.8 | 89.5 / 119.3 / 150.9 |
+| 24m | x1 | 35.7 / 45.3 / 56.4 | 34.6 / 44.5 / 55.0 |
+| 24m | x2 | 70.4 / 89.0 / 108.8 (v105 111.4) | 68.0 / 87.6 / 108.8 |
+| 24m | x3 | 105.5 / 134.2 / 168.2 | 102.6 / 131.2 / 162.4 |
+(24m x2 v105 p99 is 111.4; v108 108.8.) v108 is lower at every cell, by 1 to 4% at p50 and 2 to 7% at p99.
+
+## R640 v108 lots surface (every book at -2 / -1 / +1 / +2 lots, exact, all 85 sets landed; appended 20:18Z; code r651_lots.py)
+Rows are v108 with the one book's session set replaced. Gates: income >= 97% of v108 (and shown vs v105), held-out, luck, WF, knock-out both boundaries.
+**The single lot change that lowers DD most and passes everything: London LNB07 +2 lots: DD 22.50k (-1.25k from 23.75k), income 98.9% of v108 (101.4% of v105), ww -14.79k (+2.0k), wd -22.50k (same), episodes 8 better / 2 worse, held-out 10 / 10, luck 30, WF 70 / 85 / 77, knock-out PASS / PASS.** +1 lot: DD 23.04k, 98.7%, held-out 9 / 10, WF 67 / 85 / 77, KO pass.
+Next, all pass the gates: NP NPA02 -1 lot (and -2): DD 22.90k (-0.85k), income 101.1% of v108 (it earns MORE), ww -16.35k, wd -22.29k, held-out 9 / 9, luck 30, WF 75 / 85 / 77 (-1), KO pass; NP NPA04 -1 lot: DD 23.31k, income 100.9%, ww -15.41k, WF 69 / 81 / 77; AS MX16 +1: DD 23.16k, 99.5%, held-out 9 / 10, WF 70 / 77 / 77; LO LNG03 +1: DD 23.40k, 99.7%, wd -21.89k; AS MX02 -1: DD 23.48k, 102.3%.
+Fail: AS MX16 +2 (DD 23.41k, 97.0%, knock-out FAIL), NY NMC01 +1 and NY NYFIB +1 (knock-out FAIL). Every other book at any of the four changes leaves DD at 23.75k or higher. NK2 and V2 are not in v108.
+Caution: each row is the best of 85 lot changes on the same 38 months (selection count 85); the +2 on LNB07 and the -1 on NPA02 are the two to put through the nested test if the relay wants one; I have not run a combined row (LNB07 +2 with NPA02 -1) yet.
