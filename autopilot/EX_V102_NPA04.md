@@ -28,3 +28,19 @@ Own streams inside the NPA04 x2 set (x lots, with layers): MF33 NPA04 x2 +12.7 /
 - NPA04 + NPC04 fails (C is negative in H3). A + D and C + D and A + C + D pass the rule but A + C + D has the 2024-02 interplay day (DD 30.9k).
 - BASE DEPENDENCE (EX-GATE luck by base: v84 19-23, v93 16, v96 10, v100 30, v102 30). The half-year delta does not depend on the base (same +12.7 / +17.1 / +5.5 on v100 and v102); what moves is the whole-book luck, which passes only on bases that carry NPA10 x2 plus the NY AM chop rule: label for Josh: NPA04 x2 is a base-dependent add (interaction inside the NY PM family), the plain KO fails, only the key pair passes the KO.
 - Luck / held-out of the key pair on v93 / v96 not re-run here (EX-GATE owns the luck runs); v102 + plain NPA04 x2 (EX-FIT v101): +4,407k / DD 23.9k / ww -15.0k / wd -22.6k, luck 29-30 / 30.
+
+## HALF-YEAR TABLE, books added since v84 (EX-NYPM, order follow-up 1; own series in-set with layers, $k, exact; H0 = 2026-05-01..10-30, H1 = 2025-10-31..2026-04-30, H2 = 2025-05-01..10-30, H3 = 2024-10-31..2025-04-30, H4 = 2024-05-01..10-30). Rule tested: profit > 0 in H0, H1, H2 AND H1 >= 0.6 x H0 AND H2 >= 0.6 x H0 (ratios H1 / H0 and H2 / H0 of the series). The removal-delta columns (v102 with minus without the book) fill when the removal runs land (rows TL3_EXN_RM_*).
+| book (set tag) | OWN series H0 / H1 / H2 / H3 / H4 ($k) | H1/H0, H2/H0 | own KO | v102 REMOVAL delta H0..H4 (base - base without the book) | H1/H0, H2/H0 | delta KO |
+|---|---|---|---|---|---|---|
+| NPA02 x4 (NP MF30) | +7.4 / +21.0 / +24.6 / +18.5 / +7.5 | 285% / 333% | PASS | removal run not made | | - |
+| NPA10 x2 (NP MF31) | +15.1 / +7.1 / +10.0 / +18.0 / +16.3 | 47% / 66% | FAIL | removal run not made | | - |
+| NPA04 x2 (NP MF33) | +12.7 / +4.9 / +7.4 / +13.1 / +4.4 | 39% / 58% | FAIL | +12.7 / +17.1 / +5.5 / +13.1 / +4.4 | 135% / 43% | FAIL (NPA04 added on v102 = A - NP set) |
+| V3C18d15 x4 (AS MF12) | +31.4 / +56.2 / +25.6 / +6.8 / +30.6 | 179% / 82% | PASS | removal run not made | | - |
+| V3B16 x3 (AS MF11) | +13.0 / +43.8 / +22.9 / +22.3 / +12.8 | 337% / 176% | PASS | removal run not made | | - |
+| V2_pnf_7_1 x3 (AS MF10) | +28.4 / +37.9 / +12.3 / +24.8 / +7.1 | 133% / 43% | FAIL | removal run not made | | - |
+| NP-BOND (NP MF2) | +77.4 / +21.7 / +44.3 / +33.8 / +33.3 | 28% / 57% | FAIL | removal run not made | | - |
+| NP-DOW (NP MF3) | +66.7 / +34.2 / +13.1 / +48.0 / +117.6 | 51% / 20% | FAIL | removal run not made | | - |
+| NMD03 x16 (NY AM MF11) | +116.0 / +138.4 / +79.9 / +59.0 / +83.5 | 119% / 69% | PASS | removal run not made | | - |
+| NMA06 x5 (NY AM MF8) | +89.0 / +43.2 / +28.1 / +66.2 / +41.2 | 49% / 32% | FAIL | removal run not made | | - |
+| NMC01 x4 (NY AM MF6) | +75.1 / +40.8 / +119.5 / +55.4 / +30.9 | 54% / 159% | FAIL | removal run not made | | - |
+| LNA03 x4 (LO MF11) | +28.3 / +11.1 / +21.4 / +29.4 / +16.4 | 39% / 76% | FAIL | removal run not made | | - |

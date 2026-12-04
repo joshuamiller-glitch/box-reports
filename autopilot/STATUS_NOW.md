@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-04 03:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-04 03:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-04 03:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -1 s; ql_drivers alive before=31 restarted=[]; workers 4
+LATEST CORES.md LINE: 2026-12-04 03:15Z | box1: busy 78%, load1 24.29, workers 19, MemAvail 151 GB | server2: busy 99%, load1 95.61, workers 44, MemAvail 807 GB | pending box1-eligible 7265 / server2-eligible 9238 (shared queues count in both; unleased, not DONE) | serverA: busy 100%, load1 181.18, workers 105 (grid) + 100 (engine), 128 threads, MemAvail 935 GB | serverB: busy 100%, load1 196.53, workers 105 (grid) + 98 (engine), 128 threads, MemAvail 872 GB | serverC: busy 100%, load1 276.92, workers 1 (grid) + 139 (engine), 128 threads, MemAvail 1279 GB | serverD: busy 100%, load1 149.51, workers 1 (grid) + 149 (engine), 64 threads, MemAvail 1320 GB
 
 ## UTC TIME WRITTEN
-2026-12-04 03:00Z
+2026-12-04 03:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-04 03:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 168.8 GB; live reservations 19 (19 GB); workers 4, of which TP-adopted 4 (RSS 3.2 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 21.65, 22.88, 20.31
-  by tag: TOOLS quota 0 running 4 hungry False RSS 3.2 GB PSS 2.5 GB
+Server 1 (this box): MemAvail 150.0 GB; live reservations 14 (14 GB); workers 19, of which TP-adopted 19 (RSS 27.6 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 24.29, 26.00, 24.39
+  by tag: NYE quota 16 running 1 hungry False RSS 1.8 GB PSS 1.6 GB; TOOLS quota 0 running 18 hungry False RSS 25.8 GB PSS 23.9 G
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_HF_G408 (x25);TL3_EXG_V100_MX49_gA90K50_TG (x10);TL3_NYE_B59db90b2_ALNCT14m (x1);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 89.04, 90.38, 94.97|/dev/md2         28T  2.9T   26T  11% /mnt/l2|78|
+  top running jobs: TL3_HF_G442 (x32);TL3_HF_G443 (x2);TL3_EXN_KC4_T15_TG (x2);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 94.81, 93.16, 92.82|/dev/md2         28T  2.9T   26T  11% /mnt/l2|86|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 89.04, 90.38, 94.97|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261203_2243Z_Josh-profit-protection-on-every-new-book.md 20261203_2352Z_Josh-v97-keys-in-next-survivors-and-sizer-scope.md 20261204_0055Z_Josh-v98-two-NYPM-rules-coded-checks.md 20261204_0130Z_Josh-v99-LNJ18-NPA10-coded-checks.md 20261204_0205Z_Josh-v100-chop-rule-coded-next.md
+20261203_2352Z_Josh-v97-keys-in-next-survivors-and-sizer-scope.md 20261204_0055Z_Josh-v98-two-NYPM-rules-coded-checks.md 20261204_0130Z_Josh-v99-LNJ18-NPA10-coded-checks.md 20261204_0205Z_Josh-v100-chop-rule-coded-next.md 20261204_0320Z_Josh-NPA04-NPC04-packs-missing-trigger-source.md
