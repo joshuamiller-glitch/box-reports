@@ -44,3 +44,22 @@ Pool: 669 candidate cells from the monthly-bucket ladP as of each T (top 15 per 
 Frozen books (strict 7/6/27): Asia has a book on 8 of 23 dates, London on 9 (London is empty on 14 of 23; an earlier note that said 16 was wrong); both on 3. Luck-25: Asia 10, London 12, both 5. Files: asof_books_0.csv, asof_books_1.csv, asof_books_0_luck25.csv, asof_books_1_luck25.csv.
 
 Exact month rows (variant a): T=2025-11 (zeroed in the exact series) and T=2026-11 (beyond the 2026-10-31 cap) have no data, so 21 usable dates. Sets are built from today's R454 Asia / R490 London session layers (sizer, DLC N=3, stack caps 1,000 x lots Asia and 21,600 x lots / 14 London) with every stream replaced by the frozen cells at lots x scale (x1/x2/x3/x5), plain bracket, ec/profit/zone key rules dropped. 68 sets, 72 set-month rows queued 20:51Z. Builder: code/ex_fit/wf_build.py; map set to book: wf_aslo_meta.csv. Results to follow.
+
+## Asia + London OOS series, variant (a) (exact engine, 2025-01..2026-10, 21 usable dates)
+Chained, each month traded by the book frozen at its own T. Empty-book months = 0. Tables: wf_aslo_series.csv, per-T: wf_aslo_perT.csv.
+
+Strict 7/6/27 (primary):
+| scale | part | income | max DD | worst week | worst day |
+|---|---|---|---|---|---|
+| x1 | Asia | +30,417 | 11,413 | -7,712 | -4,719 |
+| x1 | London | -16,605 | 48,537 | -15,599 | -5,544 |
+| x1 | Asia+London | +13,812 | 49,285 | -15,599 | -5,544 |
+| x2 | A+L | +35,954 | 83,586 | -29,400 | -10,482 |
+| x3 | A+L | +47,282 | 133,446 | -44,999 | -16,026 |
+| x5 | A+L | +83,236 | 217,032 | -74,399 | -26,508 |
+
+Luck 25/30 sensitivity: x1 A+L +2,562 / DD 49,285; x2 +12,316 / 83,586; x3 +12,395 / 133,446; x5 +24,712 / 217,032 (Asia +30,482 at x1, London -27,920).
+
+OOS DD vs in-sample DD at the book's own T (ratio >1 = worse out of sample, in-sample = 18-month tape DD): Asia strict 8 months, ratios 0.3-1.6 (4 of 8 above 1); London strict 7 months, 0.3-1.9 (5 of 7 at or above 1.1; worst 2026-07 ratio 1.9, OOS -34,209 against in-sample +439,434 income). London 2026-07 alone (-34k, DD 40.9k) is most of London's loss.
+
+Turnover (21 dates): Asia strict 8 distinct cells, book changes on 13 consecutive-month pairs; London 8 cells, 11 changes; luck-25 14 and 13. Overlap with v111's 28 books: NOT computed (frozen cells are registry cells under AW/LW names; matching to v111 needs stream-key comparison); the counts are not given here. Variants "today's keys on v111-member cells" and (b) v111 fixed are not run.
