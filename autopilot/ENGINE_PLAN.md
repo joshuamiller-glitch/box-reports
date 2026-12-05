@@ -158,14 +158,13 @@ Hourly measured rates (appended by W-PLAN each hour; format: HHZ box1 / Dallas /
 - 18:40Z box 1 ~320/h (partial hour, 11 workers), Dallas ~196/h (partial, 24 workers), A 0, B 0.
 
 <!-- ENGINE_PLAN_LIVE -->
-## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-05 11:05Z; sections 1-9 above are the written plan, this block is the measurement)
+## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-05 12:05Z; sections 1-9 above are the written plan, this block is the measurement)
 
 Measured engine set-months per clock hour (DONE marks; UTC hour; the current hour is partial):
 
 | hour (Z) | box 1 London | Dallas (server 2) | A Frankfurt | B Singapore | total |
 |---|---|---|---|---|---|
-| 12-05T04 | 7249 | 1054 | 1260 | 1422 | 10985 |
-| 12-05T05 | 6172 | 871 | 1079 | 1246 | 9368 |
+| 12-05T05 | 5375 | 719 | 905 | 1042 | 8041 |
 | 12-05T06 | 2024 | 222 | 429 | 345 | 3020 |
 | 12-05T07 | 6694 | 937 | 1213 | 1300 | 10144 |
 | 12-05T08 | 2779 | 386 | 492 | 547 | 4204 |

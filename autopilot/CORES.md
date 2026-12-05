@@ -1,12 +1,3 @@
-2026-12-05 09:20Z | box1: busy 13%, load1 3.81, workers 0, MemAvail 174 GB | server2: busy 56%, load1 37.06, workers 0, MemAvail 1175 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 82%, load1 75.84, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1026 GB | serverB: busy 50%, load1 66.23, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 967 GB | serverC: busy 96%, load1 191.25, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1410 GB | serverD: busy 5%, load1 0.41, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-05 09:20Z | WARNING box1 below 85% busy for 344 readings in a row with jobs pending
-2026-12-05 09:20Z | WARNING serverA below 85% busy for 13 readings in a row with jobs pending
-2026-12-05 09:20Z | WARNING serverB below 85% busy for 13 readings in a row with jobs pending
-2026-12-05 09:20Z | WARNING serverD below 85% busy for 14 readings in a row with jobs pending
-2026-12-05 09:20Z | WARNING server2 below 85% busy for 13 readings in a row with jobs pending
-2026-12-05 09:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 22570 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-05 09:20Z | AUTO-FILL step run: dispatcher alive pid 3568497/3568498
-2026-12-05 09:25Z | box1: busy 16%, load1 3.39, workers 0, MemAvail 174 GB | server2: busy 68%, load1 47.42, workers 0, MemAvail 850 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 55%, load1 76.31, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1024 GB | serverB: busy 50%, load1 63.04, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 966 GB | serverC: busy 78%, load1 107.18, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1418 GB | serverD: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
 2026-12-05 09:25Z | WARNING box1 below 85% busy for 345 readings in a row with jobs pending
 2026-12-05 09:25Z | WARNING serverA below 85% busy for 14 readings in a row with jobs pending
 2026-12-05 09:25Z | WARNING serverB below 85% busy for 14 readings in a row with jobs pending
@@ -298,3 +289,12 @@
 2026-12-05 12:00Z | WARNING server2 below 85% busy for 45 readings in a row with jobs pending
 2026-12-05 12:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 32170 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-05 12:00Z | AUTO-FILL step run: dispatcher alive pid 3878398/3878402
+2026-12-05 12:05Z | box1: busy 17%, load1 3.94, workers 0, MemAvail 174 GB | server2: busy 67%, load1 44.22, workers 0, MemAvail 780 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 58%, load1 68.15, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1024 GB | serverB: busy 69%, load1 89.17, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 959 GB | serverC: busy 21%, load1 8.20, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1375 GB | serverD: busy 0%, load1 0.12, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-05 12:05Z | WARNING box1 below 85% busy for 377 readings in a row with jobs pending
+2026-12-05 12:05Z | WARNING serverA below 85% busy for 46 readings in a row with jobs pending
+2026-12-05 12:05Z | WARNING serverB below 85% busy for 46 readings in a row with jobs pending
+2026-12-05 12:05Z | WARNING serverC below 85% busy for 33 readings in a row with jobs pending
+2026-12-05 12:05Z | WARNING serverD below 85% busy for 47 readings in a row with jobs pending
+2026-12-05 12:05Z | WARNING server2 below 85% busy for 46 readings in a row with jobs pending
+2026-12-05 12:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 32470 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-05 12:05Z | AUTO-FILL step run: dispatcher alive pid 3878398/3878402
