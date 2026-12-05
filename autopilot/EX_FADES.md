@@ -111,3 +111,27 @@ Exact layered grafts (columns as the first graft table):
 | FDV04 | OUT | +49k / 23.74 / -15.94 / -21.65 | +0.0k | 9/6 | 30 | 69/65/77 | True True | 47.2 / -42.3 | 70.0 / -64.1 | 116.3 / -106.3 | -6.1k |
 | FLW01 | IN | +36k / 22.57 / -15.52 / -22.42 | +0.0k | 10/10 | 30 | 73/73/77 | False False | 47.7 / -44.0 | 69.7 / -66.9 | 116.4 / -110.9 | -0.3k |
 | FLW01 | OUT | +36k / 22.57 / -15.52 / -22.42 | +0.0k | 10/10 | 30 | 73/73/77 | False False | 47.7 / -44.0 | 69.7 / -66.9 | 116.4 / -110.9 | -0.3k |
+## ROUND 4 EXACT GRAFTS (R913 sets, 40, 37 months)
+| cell | mode | x1 income d / DD / ww / wd (base 23.25 / -16.21 / -22.24) | existing books d at x1 | held-out | luck | WF | KO | x2 DD / wd (base 46.50 / -43.78) | x3 DD / wd (base 69.03 / -66.57) | x5 DD / wd (base 114.76 / -110.36) | 60 worst d |
+|---|---|---|---|---|---|---|---|---|---|---|---|
+| FDT06 | IN | +48k / 22.92 / -15.71 / -22.55 | +0.0k | 10/8 | 30 | 70/65/77 | True True | 46.7 / -43.9 | 68.6 / -66.1 | 114.2 / -109.9 | -2.5k |
+| FDT06 | OUT | +50k / 22.92 / -15.71 / -22.55 | +0.0k | 10/8 | 30 | 70/65/77 | True False | 46.7 / -43.9 | 68.6 / -66.1 | 114.2 / -109.9 | -2.1k |
+| FDT07 | IN | +30k / 23.38 / -16.00 / -22.51 | +0.0k | 10/8 | 30 | 73/69/77 | True True | 45.8 / -44.1 | 69.1 / -67.1 | 113.7 / -111.2 | +1.6k |
+| FDT07 | OUT | +30k / 23.38 / -16.00 / -22.51 | +0.0k | 10/8 | 30 | 73/69/77 | True True | 45.8 / -44.1 | 69.1 / -67.1 | 113.7 / -111.2 | +1.6k |
+| FDT08 | IN | +41k / 23.32 / -16.83 / -21.84 | +0.0k | 10/8 | 30 | 73/73/77 | False False | 46.0 / -43.0 | 68.5 / -65.4 | 113.9 / -108.4 | -1.8k |
+| FDT08 | OUT | +41k / 23.32 / -16.83 / -21.84 | +0.0k | 10/8 | 30 | 73/73/77 | False False | 46.0 / -43.0 | 68.5 / -65.4 | 113.9 / -108.4 | -1.8k |
+| FLT04 | IN | +56k / 25.67 / -14.72 / -22.61 | +0.0k | 8/6 | 30 | 61/73/69 | False False | 48.2 / -42.6 | 73.9 / -64.2 | 122.1 / -106.8 | +1.2k |
+| FLT04 | OUT | +56k / 25.67 / -14.72 / -22.61 | +0.0k | 8/6 | 30 | 61/73/69 | False False | 48.2 / -42.6 | 73.9 / -64.2 | 122.1 / -106.8 | +1.2k |
+| FLT08 | IN | +7k / 23.05 / -17.72 / -22.53 | +0.0k | 10/8 | 30 | 69/65/77 | False False | 48.2 / -44.1 | 73.0 / -67.2 | 119.8 / -111.2 | +0.6k |
+| FLT08 | OUT | +7k / 23.05 / -17.72 / -22.53 | +0.0k | 10/8 | 30 | 69/65/77 | False False | 48.2 / -44.1 | 73.0 / -67.2 | 119.8 / -111.2 | +0.6k |
+## BEST 3 PER SESSION (final for this order; v111 base x1 DD 23.25k / ww -16.21k / wd -22.24k; x2 / x3 / x5 DD 46.50 / 69.03 / 114.76k, wd -43.78 / -66.57 / -110.36k; exact graft rows, new book IN the stack cap and the 3-stop halt list)
+| session | cell | x1 DD / ww / wd | ladder DD x2 / x3 / x5 | ladder wd x2 / x3 / x5 | KO standalone / graft | held-out | luck | WF | forward 11-16..12-02 (EX-GATE) |
+|---|---|---|---|---|---|---|---|---|---|
+| Asia | FDT08 time_m_30 vwap_bands false_break WITH e_t20_s30 | 23.32 / -16.83 / -21.84 | 46.0 / 68.5 / 113.9 | -43.0 / -65.4 / -108.4 | pass / fail | 10/8 | 30 | 73 / 73 / 77 | +19.3k (+1.1k vs base), DD 15.4k |
+| Asia | FDT06 time_m_15 round_reject INV e_t20_s15 | 22.92 / -15.71 / -22.55 | 46.7 / 68.6 / 114.2 | -43.9 / -66.1 / -109.9 | fail / pass (IN), pass / fail (OUT) | 10/8 | 30 | 70 / 65 / 77 | not run |
+| Asia | FDV04 FDB02 variant e_t40_s15 | 23.74 / -15.87 / -21.65 | 47.2 / 70.0 / 116.3 | -42.3 / -64.1 / -106.3 | pass / pass | 10/6 | 30 | 69 / 65 / 77 | +22.3k (+4.1k), DD 15.1k |
+| (Asia reserve) | FDT07 time_m_30 swsr5 false_break INV e_t20_s15_T60 | 23.38 / -16.00 / -22.51 | 45.8 / 69.1 / 113.7 | -44.1 / -67.1 / -111.2 | pass / pass | 10/8 | 30 | 73 / 69 / 77 | -1.0k |
+| London | FLW01 03:00-05:00 time_m_4 vwap_bands reject INV e_t20_s30 | 22.57 / -15.52 / -22.42 | 47.7 / 69.7 / 116.4 | -44.0 / -66.9 / -110.9 | pass (own series) / fail | 10/10 | 30 | 73 / 73 / 77 | unconfirmed (window rule; see MORNING 04:3xZ) |
+| London | FLB03 fibr_dev break INV (round 1) | 23.48 / -16.09 / -22.27 | 46.3 / 69.3 / 114.3 (linear add) | -43.8 / -66.6 / -110.4 | fail / fail | 10/7 | 30 | 70 / 62 / 77 | not run |
+| London | FLT08 time_m_30 fib60 reject INV e_t20_s15_T60 | 23.05 / -17.72 / -22.53 | 48.2 / 73.0 / 119.8 | -44.1 / -67.2 / -111.2 | pass / fail | 10/8 | 30 | 69 / 65 / 77 | not run |
+Reading: Asia has three candidates that do not worsen DD at x1 and lower it or the worst day at scale: FDT08 (DD and worst day both lower at x2 / x3 / x5, ww 0.6k worse at x1, graft knock-out fails), FDT06 (DD -0.3k x1, -0.4k x3, -0.6k x5, graft KO passes inside the stack cap, not forward-tested), FDV04 (worst day +1.5 / +2.5 / +4.1k better, DD +0.7 / +1.0 / +1.5k worse; forward +4.1k). London: only FLW01 lowers the x1 DD (-0.68k) and no London cell lowers it at scale (Asia is where the fades work: the London day-shift null is 1.1x to 1.9x). Selection: 62 exact cells built from the top of narrow five-of-five tables of ~0.5M to 1.4M pass-60 combos per family out of about 3 billion tape combos in all (Asia 525M + 388M + 180M + 1.5M; London 498M + 402M + 285M + 1.8M); the gates are on the same 38 months; nested over the cells x lots DD <= base only 3-7 of 10; forward 13 days.
