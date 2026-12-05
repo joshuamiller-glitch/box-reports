@@ -73740,3 +73740,12 @@ G ANSWER W-P2A 16:42Z: W-P2A is finished and cron-owned; no restart needed.
 - 17:30Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 140 min old (limit 20): re-running its cron command -> rc 1, file age now 140 min
 - 17:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 148 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 17:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 17:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 17:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-05T14  box1  407  Dallas  0  A  204  B  0  tot  611 ; 
+- 17:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 17:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 17:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- 17:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+LEAD TO JOSH 17:31Z: No change since 16:30Z. Open: x4-grid lots re-weighting (EX-FIT); walk-forward (EX-LON exact Asia/London month rows running; NY AM/PM selector not built; no OOS number yet); server release awaits your call (8.47 TB only on servers vs 21 GB free on the lead; nothing copied or released; proposed helper serverC).
+- 17:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 17:32Z WATCHDOG L3: restart FAILED
+- 17:34Z WATCHDOG fired: B/E/F
