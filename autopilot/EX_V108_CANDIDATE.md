@@ -656,3 +656,13 @@ x2 +8,777k DD 45.92k ww -32.00k wd -43.78k
 x3 +13,381k DD 68.49k ww -48.34k wd -66.57k
 x5 +22,091k DD 114.01k ww -80.23k wd -110.36k
 Mid vs last-trade: R950 uses 1-minute closes (mid at the minute-end second). Only the 10 Nov ranges (107.5, 157.0) were compared to the relay's last-trade ranges: equal. I did not re-run all dates on last-trade closes; I cannot say no decision ever changes.
+
+## v114 = v113 x4 EXACT ROW (14:28Z) (order 14:35Z; real integer lots, stacks x4; sets TL3_EXF_R870L_AS_L4_TG + TL3_EXF_R960L_LNB04_L4_TG + TL3_EXF_R960L_NYkey_L4_TG + TL3_EXF_R870L_NP111_L4_TG, all 37 months)
+x4 exact: income +17,518k / DD 91.88k / worst week -64.02k / worst day -88.12k. (4 x the x1 row would be +18,406k / 91.88k / -64.82k / -88.95k.)
+Bootstrap 12-month DD (2,000 weekly-block draws, Nov 2025 excluded): p50 117.4k, p90 153.9k, p99 196.2k.
+Forward 11-16..12-02 (13 days): x1 v113 +18,963k? NO: +18,963 USD x1 (DD 14,856, worst day -11,915); x4 is only approximated as 4 x (+75,852 / DD 59,424 / wd -47,660); exact x4 forward NOT run.
+Per session, x4 vs 4 x x1 (income diff / days differing): Asia -118k (-2.2%) / 429 days; London -224k (-9.4%) / 718; NY AM -397k (-5.5%) / 716; NY PM -149k (-4.2%) / 307. Whole book -888k (-4.8%), DD identical, worst week 0.8k better, worst day 0.8k better.
+Validation of the scaling: LNB04 x2 piece equals EX-LON's R950 L2 to the dollar (max abs diff 0.0); NYkey x2 twin not yet fully landed (28 of 37 months), so not claimed.
+Rules whose x4 behaviour differs from 4 x x1 (cause identified, attribution runs queued as TL3_EXF_R962_*_L4: sizer off per session, NY AM chop off, NP zone off, NP shave off): ER sizer applies only to lots>1 and rounds half up, so 1-lot books are never halved at x1 but are at x4 (4 lots -> 2), and odd-lot books halve to a ratio of exactly 0.5 at x4 versus 0.67 at x1 (3 lots -> 2); chop (a) halving and zone Half act on real lots in the same way. Direction: x4 gives up income (-4.8%) and does not change DD. Shave in wnt_hooks is in ticks (not lot-dependent). The measured effect of each rule follows when the 259 toggle rows land.
+Item 3 (x4-grid lots re-weighting): NOT run yet; waits for the toggle rows and the exact walk-forward rows.
+CORRECTION 14:28Z to the v114 section: forward line should read: x1 v113 forward 11-16..12-02 = +18,963 USD (13 days), DD 14,856, worst day -11,915; x4 approximated as 4 x = +75,852 / DD 59,424 / wd -47,660 (exact x4 forward not run). Also the NYkey x2 twin is now fully landed and equals R900L_key30_75_L2 to the dollar (max abs diff 0.0), so the x4 scaling is validated for both rebuilt pieces.
