@@ -134,3 +134,33 @@ Verdicts: NY AM: FAM_10 x3 is the only graft that cuts the worst day at x3 / x5 
 | V110Q FAMP08 x1 (NY PM) | +17,767 | 14,856 | -11,915 | +1,195 |
 | V110Q FAMP06 x1 (NY PM) | +14,232 | 17,196 | -12,564 | -2,340 |
 Reading: the fix base changes nothing in these 13 days (F10 / F24 equal the earlier V110 graft runs); FAM_10 x3 forward is flat on net and raises DD by 2.2k (2 events at 3 lots), so the worst-day gain at x3 / x5 in history has no forward support; FAMP_07 / FAMP_08 each add one forward trade (+1.2k, DD unchanged, worst day unchanged); FAMP_06 loses. Forward MF70 streams hold 1 to 7 events: label, not a gate.
+
+## NY PM TABLE WITH THE CLEANED SETS (03:08Z; EX-GATE replaced FAMP_01 / 02 / 03 / 11 / 13 by TL3_HF_FAMPC_<nn> because the originals hit the FAKE FILL guard (UWTime exits in holiday tape gaps; the offending events dropped); FAMP_04..10 and 12 unchanged; linear add on v110, code/nypm/v110_famp2.py)
+| set | cell | months | own 1-lot H0..H4 ($k) | own KO 05-01 / 05-13 | best add (lots): income / DD / ww | held-out | luck | WF | KO of the add 05-01 / 05-13 |
+|---|---|---|---|---|---|---|---|---|---|
+| FAMP_08 | time_m_15_barnative_absorb_exhaust_len50dz2.0_INV_bare_e_t60_s60_T60_NPW3 | 42 | +5.5 / +3.2 / +7.5 / -2.5 / +1.7 | FAIL / FAIL | x1: +4607k / 23.2k / -15.6k | 7/10, 7/10 | 29/30 | 61 / 73 / 69% | FAIL / FAIL |
+| FAMP_07 | time_m_15_barnative_absorb_exhaust_len20dz2.0_INV_bare_e_t60_s60_T60_NPW3 | 42 | +5.5 / +3.3 / +4.9 / -2.1 / +2.3 | PASS / PASS | x1: +4604k / 23.0k / -16.2k | 7/10, 7/10 | 30/30 | 60 / 73 / 69% | PASS / PASS |
+| FAMP_06 | time_m_5_structure_breakout_fail_native_minutes30buf0.5_INV_bare_e_t120_s120_T0_ | 42 | +0.7 / +14.9 / +4.1 / +0.1 / +1.5 | PASS / FAIL | x1: +4622k / 23.0k / -16.6k | 10/10, 10/10 | 30/30 | 52 / 50 / 38% | PASS / FAIL |
+| FAMP_11 | time_m_2_barnative_profile_va_fade_va0.7buf0.25_INV_hma_turn_e_t60_s60_T60_NPALL | 42 | +0.0 / +4.9 / +9.7 / +6.5 / +3.9 | PASS / PASS | x1: +4616k / 24.4k / -15.5k | 6/10, 5/10 | 1/30 | 45 / 19 / 23% | PASS / PASS |
+| FAMP_01 | time_m_15_structure_breakout_fail_native_minutes60buf0.25_INV_bare_e_t120_s120_T | 42 | +1.0 / +19.1 / +16.1 / +8.3 / +9.8 | PASS / PASS | x1: +4635k / 23.8k / -16.2k | 6/10, 6/10 | 27/30 | 63 / 62 / 46% | PASS / PASS |
+| FAMP_05 | time_m_2_structure_libpattern_pin_k3.0filt50_INV_hma_turn_e_t60_s60_T60_NPW2 | 42 | -1.5 / +3.0 / +4.3 / +2.6 / +1.9 | FAIL / FAIL | x1: +4605k / 24.1k / -16.1k | 6/10, 6/10 | 2/30 | 39 / 50 / 54% | FAIL / FAIL |
+| FAMP_03 | time_m_2_barnative_absorb_absorb_len50dz2.0prog0.5_WIT_bare_e_t60_s60_T60_NPW1 | 42 | +9.5 / +8.8 / +8.7 / +1.0 / -5.7 | PASS / PASS | x1: +4610k / 23.4k / -17.4k | 6/10, 6/10 | 28/30 | 43 / 65 / 62% | PASS / PASS |
+| FAMP_12 | time_m_15_structure_libpattern_pin_k3.0filt20_INV_dlt_e_t60_s60_T60_NPALL | 42 | +5.9 / +7.2 / +8.6 / -0.7 / +5.3 | PASS / PASS | x1: +4620k / 24.7k / -16.2k | 7/10, 7/10 | 0/30 | 37 / 50 / 54% | PASS / PASS |
+| FAMP_09 | time_m_2_structure_level_round_reject_grid100buf0.0_INV_bare_e_t120_s120_T0_NPW3 | 42 | -3.6 / +12.1 / +9.9 / +13.8 / +6.6 | FAIL / FAIL | x1: +4632k / 24.1k / -17.2k | 6/10, 6/10 | 28/30 | 52 / 42 / 23% | FAIL / FAIL |
+| FAMP_04 | time_m_15_structure_orb_orb_or_min30buf0.1_INV_bare_e_t60_s60_T60_NPW2 | 42 | -0.0 / +5.4 / +9.7 / +6.9 / +4.8 | FAIL / PASS | x1: +4619k / 24.2k / -17.4k | 2/10, 2/10 | 1/30 | 45 / 65 / 38% | FAIL / PASS |
+| FAMP_10 | time_m_30_structure_orb_orb_or_min60buf0.1_INV_bare_e_t60_s60_T60_NPALL | 42 | +2.5 / +5.0 / +8.8 / +17.7 / +5.1 | PASS / FAIL | x1: +4616k / 25.7k / -16.4k | 3/10, 2/10 | 0/30 | 43 / 65 / 54% | PASS / FAIL |
+| FAMP_13 | time_m_5_barnative_avwap_fade_anchordayk1.5_INV_hma_turn_e_t120_s120_T0_NPALL | 42 | +13.4 / +18.7 / +10.5 / +8.6 / +4.0 | PASS / PASS | x1: +4639k / 24.1k / -18.1k | 6/10, 6/10 | 21/30 | 69 / 77 / 69% | PASS / PASS |
+| FAMP_02 | time_m_2_barnative_avwap_fade_anchordayk1.5_INV_hma_turn_e_t120_s120_T0_NPW1 | 42 | +19.3 / +7.9 / +21.8 / +18.7 / +3.4 | FAIL / PASS | x1: +4643k / 23.6k / -18.6k | 5/10, 3/10 | 22/30 | 52 / 50 / 62% | FAIL / PASS |
+
+Reading: the best-3 NY PM rows above are not affected (FAMP_06 / 07 / 08 use the original sets, unchanged). The cleaned cells do not change the verdict: FAMPC_01 (failed breakout fail_native m15 60-min INV, 12:00-13:30) own KO pass at both boundaries, but its add costs DD (23.8k, +0.55k), luck 27/30; FAMPC_03 (absorption m2, 12:00-13:30) KO pass, DD 23.4k, ww -17.4k (worse), luck 28/30; FAMPC_13 / 02 (avwap fades) income adds (+4,639k / +4,643k) at DD 24.1k / 23.6k and ww -18.1k / -18.6k. None lowers DD more than FAMP_07 (-0.28k, single-day). These are linear adds; adding any of them to the NY PM set inside the day-halt stack carries the 1-lot-book trigger cost found above.
+
+## FAMPC DROPPED-EVENT BOUNDS (label 'holiday-gap fills dropped'; EX-NYPM, from EX-GATE's drop list; every FAMPC row on this page carries that label)
+Envelope per cell: each dropped event at its worst (stop, minus fee) and best (target, minus fee) at 1 lot, against the cell's cleaned own series.
+| cell | dropped | stop / target pts | all-stop $ | all-target $ | cleaned own net $ | own H0 / H1 / H2 $k | dropped events in H0 / H1 / H2 | period sign can flip? |
+|---|---|---|---|---|---|---|---|---|
+| FAMPC_01 | 8 | 120 / 120 | -19,239 | +19,161 | +42,487 | +1.0 / +19.1 / +16.1 | 1 / 0 / 2 | H0 YES (one event +-2.4k vs H0 +1.0k) |
+| FAMPC_02 | 5 | 120 / 120 | -12,024 | +11,976 | +50,703 | +19.3 / +7.9 / +21.8 | 0 / 1 / 0 | no |
+| FAMPC_03 | 16 | 60 / 60 | -19,277 | +19,123 | +17,775 | +9.5 / +8.8 / +8.7 | 3 / 1 / 3 | no per period; the total could flip only if all 16 were full stops |
+| FAMPC_11 | 1 | 60 / 60 | -1,205 | +1,195 | +23,446 | +0.0 / +4.9 / +9.7 | 0 / 0 / 0 | no |
+| FAMPC_13 | 4 | 120 / 120 | -9,619 | +9,581 | +46,466 | +13.4 / +18.7 / +10.5 | 0 / 1 / 0 | no |
+Reading: the drops are UWTime (time) exits in holiday tape gaps, not stops, so the realised outcome is a time-out close near the entry (EX-GATE's guard log shows three gross values of -175, -155 and -1,560 USD); the envelope is the outer bound, not an estimate. The dropped events were never engine-evaluated, so a winner cannot be excluded (a holiday-gap time exit can close in profit). Material only for FAMPC_01 H0 (+1.0k own, knock-out H0 fragile either way: its knock-out pass at both boundaries is therefore NOT robust to the dropped event) and for FAMPC_03's total (16 of 449 events, 60 / 60 brackets: +-19k vs +17.8k net; its three H0 events are +-3.6k vs +9.5k H0). The best-3 NY PM rows (FAMP_06 / 07 / 08) are unaffected by the clean-up.
