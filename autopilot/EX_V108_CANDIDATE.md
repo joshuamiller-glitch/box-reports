@@ -649,3 +649,10 @@ Placebo (EX-LON): LNB04's dial beat 11 of 12 day-shifted dial families; the dial
 | x5 | +22,044k / 114.76k / -80.23k / -110.36k | +22,044k / 114.76k / -80.23k / -110.36k | income 0.0k, DD 0, ww 0, wd 0 | 6 days (2,520) |
 x1 gates unchanged: held-out 10 / 10, luck 30 / 30, WF 82 / 92 / 92, knock-out pass / pass. The cut acts on the same 6 trading days in 38 months at every scale and moves each of them by at most 840 x scale lots; none of them is among the deepest episodes or the worst days.
 **The two items restated:** MX16 key arm 50 keep 60 (current is arm 50 keep 85): NOT recommended, keep the current key (exact rows x1 / x2 / x3 / x5: income +21k / +42k / +63k / +104k, DD 0 / 0 / +0.36k / +0.49k, worst day 0; forward -11.5k, DD +0.6k). N0083 target 20 -> 30: NOT YET (exact rows: income +55k / +109k / +164k / +273k, DD +1.83k / +0.60k / +0.90k / +1.50k, worst week better +0.77k at x1, held-out 9 / 7; forward +6.2k and DD -1.6k over 13 days): not recommended on the history, re-test after more forward months.
+
+## v113 EXACT ROW (12:16Z) = v112 NY AM (NMU10 cut) + LNB04 quiet-London skip (R950) + v111 Asia / NY PM
+x1 +4,602k (+9.2k vs v111) DD 22.97k (-0.28) ww -16.21k wd -22.24k; gates: held-out 10/10, luck 30/30, WF 85/92/92, knock-out both boundaries pass
+x2 +8,777k DD 45.92k ww -32.00k wd -43.78k
+x3 +13,381k DD 68.49k ww -48.34k wd -66.57k
+x5 +22,091k DD 114.01k ww -80.23k wd -110.36k
+Mid vs last-trade: R950 uses 1-minute closes (mid at the minute-end second). Only the 10 Nov ranges (107.5, 157.0) were compared to the relay's last-trade ranges: equal. I did not re-run all dates on last-trade closes; I cannot say no decision ever changes.
