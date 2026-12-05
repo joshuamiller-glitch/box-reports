@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-05 02:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-05 03:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-05 02:45Z | AUTO-FILL step run: dispatcher alive pid 2362938
+LATEST CORES.md LINE: 2026-12-05 03:00Z | AUTO-FILL step run: dispatcher DEAD -> restarted
 
 ## UTC TIME WRITTEN
-2026-12-05 02:45Z
+2026-12-05 03:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-05 02:45Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 169.1 GB; live reservations 4 (4 GB); workers 4, of which TP-adopted 4 (RSS 4.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 8.83, 14.04, 10.60
-  by tag: TOOLS quota 0 running 4 hungry False RSS 4.0 GB PSS 3.7 GB
+Server 1 (this box): MemAvail 164.6 GB; live reservations 0 (0 GB); workers 6, of which TP-adopted 6 (RSS 9.7 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 7.66, 5.77, 7.27
+  by tag: TOOLS quota 0 running 6 hungry False RSS 9.7 GB PSS 8.8 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_HF_FAMPC_03 (x8);
-Server 2 (rs4 metal): load / disk / tp_launch procs: 51.29, 52.20, 55.22|/dev/md2         28T  2.9T   26T  11% /mnt/l2|6|
+  top running jobs: TL3_HF_FAMPC_01 (x8);TL3_HF_FAMPC_02 (x4);
+Server 2 (rs4 metal): load / disk / tp_launch procs: 60.66, 53.72, 53.65|/dev/md2         28T  2.9T   26T  11% /mnt/l2|2|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
