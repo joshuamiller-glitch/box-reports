@@ -73626,3 +73626,8 @@ LEAD TO JOSH 15:30Z: Status: v114 x4 exact row and its rule attribution are post
 15:50Z W-GRIDOPS SELF-HEAL: serverC engine slots 0 of 140 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 137271, supervisor restarts it (once per 30 min per host)
 15:50Z W-GRIDOPS SELF-HEAL: serverD engine slots 0 of 150 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 137544, supervisor restarts it (once per 30 min per host)
 15:50Z W-GRIDOPS SELF-HEAL: server2 engine slots 41 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 135408, supervisor restarts it (once per 30 min per host)
+- 15:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%); Dallas 0/0 (0%); Frankfurt 0/0 (0%); Singapore 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
+- lead 15:50Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 45971 s; ql_drivers alive before=31 restarted=[]; workers 0
+- lead 15:50Z AUTO-FILL (cores_meter, server 2 below 85% twice): dispatcher DEAD -> restarted; dispatch.log LAUNCH lines in last ~10 min: 0; dispatcher walks ALL queues in order and takes any eligible line with deps already pushed (prefetch threads push the rest), so an ineligible/empty front queue cannot block it.
+- 15:50Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 109.94.96.39 A
+- 15:54Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone

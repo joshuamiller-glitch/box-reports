@@ -1,11 +1,3 @@
-2026-12-05 13:00Z | AUTO-FILL step run: dispatcher alive pid 4014104/4014108
-2026-12-05 13:05Z | box1: busy 18%, load1 4.33, workers 0, MemAvail 175 GB | server2: busy 62%, load1 40.83, workers 0, MemAvail 1046 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 59%, load1 69.35, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1026 GB | serverB: busy 69%, load1 90.64, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 950 GB | serverC: busy 28%, load1 37.30, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1337 GB | serverD: busy 48%, load1 32.13, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1471 GB
-2026-12-05 13:05Z | WARNING box1 below 85% busy for 389 readings in a row with jobs pending
-2026-12-05 13:05Z | WARNING serverA below 85% busy for 58 readings in a row with jobs pending
-2026-12-05 13:05Z | WARNING serverB below 85% busy for 58 readings in a row with jobs pending
-2026-12-05 13:05Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
-2026-12-05 13:05Z | WARNING serverD below 85% busy for 3 readings in a row with jobs pending
-2026-12-05 13:05Z | WARNING server2 below 85% busy for 58 readings in a row with jobs pending
 2026-12-05 13:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 36071 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-05 13:05Z | AUTO-FILL step run: dispatcher alive pid 4014104/4014108
 2026-12-05 13:10Z | box1: busy 21%, load1 4.85, workers 0, MemAvail 175 GB | server2: busy 60%, load1 40.85, workers 0, MemAvail 984 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 52.68, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1025 GB | serverB: busy 60%, load1 66.90, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 962 GB | serverC: busy 32%, load1 41.16, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1338 GB | serverD: busy 26%, load1 16.45, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1476 GB
@@ -298,3 +290,12 @@
 2026-12-05 15:45Z | WARNING server2 below 85% busy for 90 readings in a row with jobs pending
 2026-12-05 15:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 45671 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-05 15:45Z | AUTO-FILL step run: dispatcher alive pid 135407/135408
+2026-12-05 15:50Z | box1: busy 13%, load1 3.47, workers 0, MemAvail 174 GB | server2: busy 69%, load1 48.52, workers 0, MemAvail 693 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 53.24, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1024 GB | serverB: busy 50%, load1 64.06, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 968 GB | serverC: busy 91%, load1 218.34, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1366 GB | serverD: busy 0%, load1 0.13, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-05 15:50Z | WARNING box1 below 85% busy for 422 readings in a row with jobs pending
+2026-12-05 15:50Z | WARNING serverA below 85% busy for 91 readings in a row with jobs pending
+2026-12-05 15:50Z | WARNING serverB below 85% busy for 91 readings in a row with jobs pending
+2026-12-05 15:50Z | WARNING serverD below 85% busy for 36 readings in a row with jobs pending
+2026-12-05 15:50Z | WARNING server2 below 85% busy for 91 readings in a row with jobs pending
+2026-12-05 15:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 45971 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-05 15:50Z | AUTO-FILL step run: dispatcher DEAD -> restarted
+2026-12-05 15:50Z | HOST SLOT_HEAL PRODUCING NOTHING (15:50Z W-GRIDOPS SELF-HEAL: server2 engine slots 41 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 135408, supervisor restarts it (once per 30 min per hos)
