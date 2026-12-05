@@ -124,3 +124,13 @@ WORST DAY ON THE FIX BASE: FAM_10 x3 lowers it at every scale: x2 -42.8k (+1.0k)
 
 NY PM best 3 (exact, new book outside the day-halt hooks, inside the NY PM stack caps): (1) FAMP_07 exhaustion m15 len20 INV 15:00-16:00 x1: +4,611k (+19k), DD 22.97k (-0.28k), ww -16.23k, wd -22.2k, held-out 7/10 and 7/10, luck 30/30, WF 60 / 73 / 69%, knock-out PASS both, 60 worst days +5.6k; the DD gain is single-day (2025-12-10 +0.7k, 0.00k left). (2) FAMP_08 exhaustion m15 len50 INV 15:00-16:00 x1: +4,619k (+27k), DD 23.21k (-0.04k), ww -15.61k (+0.6k), held-out 7/10, 7/10, luck 29/30, WF 66 / 73 / 69%, KO PASS both, 60 worst days +4.7k. (3) FAMP_06 failed breakout (native 30 min) m5 INV 13:30-15:00 x1: +4,643k (+51k), DD 23.02k (-0.23k), ww -16.59k (worse 0.4k), held-out 10/10, 10/10, luck 29/30, WF 55 / 54 / 38%, KO PASS both. NY PM selection count: 21,946 chain cells, 13 built exact (FAMP_01..13, 515 of 546 months landed; the three above are complete). Inside the NY PM day-halt stack the same three cost +1.58k DD and 35 to 40k income (the smallest-book trigger): to use them the new book must be held OUTSIDE the stack-halt hooks (layer spec for the relay).
 Verdicts: NY AM: FAM_10 x3 is the only graft that cuts the worst day at x3 / x5 on the fix base (-2.5k / -3.5k) at a DD cost of +0.6k / +0.8k; FAM_24 helps the worst week only; FAM_04 not recommended (DD and worst week worse). NY PM: all three are small positive books outside the halt hooks; none lowers DD beyond a single day.
+
+## FORWARD 11-16..12-02 of the fix-base NY AM grafts and the NY PM grafts outside the day-halt hooks (EX-GATE, 01:04Z; v110 composition, 13 days, one regime; v110 +16,572 / DD 14,856 / worst day -11,915)
+| set | net | DD | worst day | delta vs v110 |
+|---|---|---|---|---|
+| V830 F10 (NY AM, FAM_10 x3) | +16,733 | 17,086 | -11,915 | +161 |
+| V830 F24 (NY AM, FAM_24 x1) | +15,463 | 14,771 | -11,915 | -1,109 |
+| V110Q FAMP07 x1 (NY PM) | +17,767 | 14,856 | -11,915 | +1,195 |
+| V110Q FAMP08 x1 (NY PM) | +17,767 | 14,856 | -11,915 | +1,195 |
+| V110Q FAMP06 x1 (NY PM) | +14,232 | 17,196 | -12,564 | -2,340 |
+Reading: the fix base changes nothing in these 13 days (F10 / F24 equal the earlier V110 graft runs); FAM_10 x3 forward is flat on net and raises DD by 2.2k (2 events at 3 lots), so the worst-day gain at x3 / x5 in history has no forward support; FAMP_07 / FAMP_08 each add one forward trade (+1.2k, DD unchanged, worst day unchanged); FAMP_06 loses. Forward MF70 streams hold 1 to 7 events: label, not a gate.
