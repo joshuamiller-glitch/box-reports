@@ -429,3 +429,25 @@ v105 worst day: -23.6k / -44.4k / -66.3k / -110.7k at x1 / x2 / x3 / x5. NFA los
 | B: NFA out of the lots list AND the governor | +5k | 23.3 / 46.5 / 69.0 / 114.8 | same | same | same | same | 10 / 10 | 30 | 81 / 88 / 85 | pass |
 | C: A + plain NFA (no give-back key) | +97k | 23.4 / 45.8 / 68.8 / 114.0 | -16.2 / -32.0 / -48.3 / -80.2 | -23.0 / -45.3 / -68.8 / -114.0 | -19.4 / -59.5 / -100.0 | -68.8 / -114.0 | 10 / 9 | 30 | 82 / 85 / 85 | pass |
 **Result: taking NFA out of the chop (a) lots list (one line: remove MF14 from sess_stop lots_tags; NFA stays governed and keeps its key) leaves the x1 history unchanged (income, DD 23.25k, held-out 10 / 10, luck 30, WF 82 / 92 / 92, knock-out pass, forward unchanged because NFA is 1 lot) and fixes the scale worst day:** -43.8k at x2 (v105 -44.4k: 0.6k BETTER), -66.6k at x3 (v105 -66.3k: 0.3k worse; the x3 worst day is now 2024-09-30), -110.4k at x5 (v105 -110.7k: 0.3k BETTER); DD at scale 46.5k (x2) and 114.8k (x5) against v110's 47.5k and 116.4k. 06-26 improves by 4.8k at x3 and 9.5k at x5. So v110 with NFA outside the lots list has DD 23.25k and a worst day within 0.3k of v105's at x3 and better at x2 and x5. The governor membership makes no difference to the worst day (B = A). **This is a layer-spec point for the build: NFA must not sit in the chop (a) lots list (inert at 1 lot, harmful at 2+ lots).**
+
+### NFA profit keys on the fixed base (NFA outside the chop lots list; exact x1, 31 forms; 00:26Z; base A = DD 23.25k, key gA50K90)
+Base A (v110 with NFA out of the lots list) = reference; change in income against base A, whole-book DD / ww / wd at x1, 06-26 and 09-30 day P&L, held-out / luck / WF (all / L26 / L13), knock-out both boundaries. Time-in-profit exits are not available in the ls_mgr manager (no parameter), and the cross-instrument 'xi' exit needs feeds; neither tested.
+| key (give-back gA a K = arm at a of the target, keep K of the peak; be = break-even; tr = trail) | d income | DD | wd | 06-26 | 09-30 | held-out | luck | WF | KO |
+|---|---|---|---|---|---|---|---|---|---|
+| gA50K90 (v110 as built) | 0 | 23.25k | -22.24k | -21.7k | -22.2k | 10 / 10 | 30 | 82 / 92 / 92 | pass |
+| **gA60K90** | +25.8k | **23.15k** | -22.05k | -21.6k | -22.1k | 10 / 10 | 30 | 79 / 88 / 92 | pass |
+| gA60K80 | +21.1k | 23.30k | -22.20k | -21.7k | -22.2k | 10 / 10 | 30 | 81 / 88 / 92 | pass |
+| gA60K70 | +17.3k | 23.42k | -22.01k | -20.5k | -22.0k | 10 / 10 | 30 | 81 / 88 / 92 | pass |
+| gA50K80 / gA50K70 | -0.9k / +0.9k | 23.30k / 23.42k | -22.37k / -22.52k | -21.7k / -20.5k | | 10 / 10 | 30 | 81 / 92 / 92, 81 / 88 / 92 | pass |
+| gA70K70 / 80 / 90 / 95 | +44.9k / +53.8k / +58.4k / +50.6k | 23.42k | -22.56k | -20.3k to -21.0k | -21.9k to -22.1k | 10 / 9 | 30 | 81 / 88 / 92 | pass |
+| gA80K70 / 80 / 90 / 95 | +81.7k / +83.4k / +91.1k / +87.1k | 23.42k | -22.56k | -19.4k to -20.5k | -21.5k to -22.0k | 10 / 9 | 30 | 81 / 88 / 92 | pass |
+| gA90K70 / 80 / 90 / 95 | +110.2k / +107.7k / +112.2k / +113.4k | 23.42k | -22.97k | -19.4k to -20.0k | -23.0k | 10 / 9 | 30 | 82-84 / 88 / 92 | pass |
+| gA95K70 / 80 / 90 / 95 | +90.5k / +88.9k / +95.3k / +93.7k | 23.42k | -22.97k | -19.4k to -19.5k | -23.0k | 10 / 9 | 30 | 81-82 / 85 / 85 | pass |
+| plain (no key; = gA100) | +97.4k | 23.42k | -22.97k | -19.4k | -23.0k | 10 / 9 | 30 | 82 / 85 / 85 | pass |
+| ext15tr50 (target x1.5 + trail 0.5 R) | +106.8k | 23.42k | -22.97k | -20.2k | -23.0k | 10 / 9 | 30 | 82 / 88 / 92 | pass |
+| be75 / be50 (break-even at 75% / 50% of the target) | +80.2k / +26.1k | 23.49k | -23.49k | -19.4k | -23.5k | 10 / 9 | 30 | 84 / 88 / 92, 79 / 88 / 85 | pass |
+| tr [0.5, 0.5] | +16.2k | **23.01k** | -22.56k | -19.4k | -22.6k | 10 / 9 | 30 | 79 / 88 / 85 | pass |
+| tr [0.75, 0.75] / [0.75, 1.0] / [1.0, 1.0] | +80.1k / +83.4k / +97.4k | 23.42k | -23.17k / -22.97k / -22.97k | -19.4k | -23.2k / -23.0k | 10 / 9 | 30 | 82-84 / 88 / 92 | pass |
+| tr [0.5, 1.0] | +63.8k | 24.21k | -22.97k | -19.4k | -23.0k | 10 / 8 | 30 | 79 / 85 / 85 | pass |
+| rg (range-used exit) 0.8 / 1.0 | see page end | | | | | | | | |
+Reading at x1: every key with an arm of 70% or more of the target behaves like plain NFA (DD 23.42k, +50k to +113k of income, worst day -22.6k to -23.0k on 2024-09-30, held-out 10 / 9); only the give-back keys with an arm of 50 to 60% (gA60K90 DD 23.15k, gA60K80, gA50K80) and the tight trail [0.5, 0.5] (DD 23.01k) keep the DD at or under 23.25k. gA60K90 is the one key that lowers the DD (-0.10k), adds income (+25.8k), keeps held-out 10 / 10 and has a better worst day than v110 at x1 (-22.05k). The scale ladders (x2 / x3 / x5) for gA60K90, gA60K80, gA70K90, gA80K90, gA90K90, tr [0.5, 0.5] and ext15tr50 are running (R832L sets); the 'best scale profile and its cost against plain' follows when they land.
