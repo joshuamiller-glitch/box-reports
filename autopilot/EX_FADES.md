@@ -135,3 +135,29 @@ Exact layered grafts (columns as the first graft table):
 | London | FLB03 fibr_dev break INV (round 1) | 23.48 / -16.09 / -22.27 | 46.3 / 69.3 / 114.3 (linear add) | -43.8 / -66.6 / -110.4 | fail / fail | 10/7 | 30 | 70 / 62 / 77 | not run |
 | London | FLT08 time_m_30 fib60 reject INV e_t20_s15_T60 | 23.05 / -17.72 / -22.53 | 48.2 / 73.0 / 119.8 | -44.1 / -67.2 / -111.2 | pass / fail | 10/8 | 30 | 69 / 65 / 77 | not run |
 Reading: Asia has three candidates that do not worsen DD at x1 and lower it or the worst day at scale: FDT08 (DD and worst day both lower at x2 / x3 / x5, ww 0.6k worse at x1, graft knock-out fails), FDT06 (DD -0.3k x1, -0.4k x3, -0.6k x5, graft KO passes inside the stack cap, not forward-tested), FDV04 (worst day +1.5 / +2.5 / +4.1k better, DD +0.7 / +1.0 / +1.5k worse; forward +4.1k). London: only FLW01 lowers the x1 DD (-0.68k) and no London cell lowers it at scale (Asia is where the fades work: the London day-shift null is 1.1x to 1.9x). Selection: 62 exact cells built from the top of narrow five-of-five tables of ~0.5M to 1.4M pass-60 combos per family out of about 3 billion tape combos in all (Asia 525M + 388M + 180M + 1.5M; London 498M + 402M + 285M + 1.8M); the gates are on the same 38 months; nested over the cells x lots DD <= base only 3-7 of 10; forward 13 days.
+
+## BOOK TABLE: what each Asia and London book contributes and what loses most in the deepest episodes (v111, exact, x1; 2023-09..2026-10, 2025-11 zeroed; code/ex_fit/r920_book_table.py)
+Whole book v111: DD 23.25k, ww -16.21k, wd -22.24k. Five deepest drawdown episodes of the whole book (trough dates): 2025-12-08..12-11 (23.3k), 2024-04-11..04-18 (23.0k), 2025-01-29..02-04 (22.3k), 2024-09-29..10-01 (22.2k), 2024-06-23..07-01 (22.2k). Columns: income of the book alone; whole-book DD / ww / wd WITHOUT the book (change vs v111, positive DD change = the book lowers DD); the book's P&L on the 60 worst days of the whole book; the book's P&L from the pre-episode peak to the trough in each of the 5 episodes in the order above. Forward 11-16..12-02 per book is not in my exact rows (sets end 10-31): EX-GATE holds it.
+
+### ASIA (TL3_EXF_R454_AS_B16k_G50_75_cut15_TG)
+| tag | book | lots | income $k | whole-book DD without it (d vs 23.25k) | ww without (d) | wd without (d) | P&L on the 60 worst days $k | P&L in the 5 deepest episodes (trough-window) $k | worst single day of the book $k | days < 0 / > 0 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MF1 | MX02 | 2 | +141 | 24.30 (+1.05) | -17.11 (-0.90) | -24.30 (-2.06) | -17.7 | +1.7 / -0.7 / +2.0 / +2.1 / -0.4 | -4.8 | 326 / 464 |
+| MF2 | MX16 | 6 | +391 | 29.77 (+6.51) | -18.80 (-2.60) | -24.69 (-2.45) | -91.7 | -9.0 / -5.9 / +2.9 / -7.6 / -5.4 | -8.5 | 304 / 370 |
+| MF3 | N0122 | 2 | +94 | 23.72 (+0.46) | -15.75 (+0.46) | -21.47 (+0.77) | -1.0 | -0.9 / +0.0 / +1.7 / -1.2 / -0.9 | -5.4 | 168 / 218 |
+| MF4 | N0083 | 8 | +309 | 33.47 (+10.22) | -19.55 (-3.34) | -23.81 (-1.57) | -42.9 | -2.2 / -3.0 / +4.7 / +0.0 / +0.0 | -7.2 | 186 / 301 |
+| MF10 | V2_pnf_7_1 | 3 | +112 | 26.63 (+3.38) | -18.54 (-2.33) | -22.24 (+0.00) | +7.0 | +0.2 / +0.0 / +0.0 / +0.0 / -1.6 | -7.2 | 62 / 107 |
+| MF11 | V3B16 | 3 | +119 | 23.68 (+0.42) | -16.93 (-0.73) | -22.69 (-0.45) | -17.8 | +0.0 / +1.1 / +0.4 / -3.6 / -3.0 | -3.6 | 178 / 307 |
+| MF12 | V3C18d15 | 4 | +171 | 26.63 (+3.38) | -20.61 (-4.40) | -22.99 (-0.75) | -1.1 | +0.1 / -0.6 / +0.3 / +0.8 / +1.7 | -3.1 | 330 / 247 |
+
+### LONDON (TL3_EXF_R490_LO_LNG03_ext15tr50_x2_TG)
+| tag | book | lots | income $k | whole-book DD without it (d vs 23.25k) | ww without (d) | wd without (d) | P&L on the 60 worst days $k | P&L in the 5 deepest episodes (trough-window) $k | worst single day of the book $k | days < 0 / > 0 |
+|---|---|---|---|---|---|---|---|---|---|---|
+| MF5 | LNC08 | 2 | +104 | 24.51 (+1.26) | -17.88 (-1.67) | -23.20 (-0.96) | -7.9 | -1.2 / -1.3 / -0.2 / +1.0 / -0.8 | -4.8 | 199 / 245 |
+| MF7 | LNB09 | 2 | +96 | 24.49 (+1.23) | -16.57 (-0.37) | -22.24 (+0.00) | -13.8 | +0.1 / -0.7 / -4.6 / +0.0 / -0.5 | -4.8 | 207 / 284 |
+| MF9 | LNB07 | 3 | +105 | 23.82 (+0.57) | -19.60 (-3.40) | -22.24 (+0.00) | -33.9 | -5.2 / -0.3 / -3.2 / +0.0 / -1.3 | -5.4 | 278 / 245 |
+| MF11 | LNA03 | 4 | +111 | 27.23 (+3.97) | -16.05 (+0.16) | -21.80 (+0.44) | -28.9 | -0.5 / -0.0 / +0.0 / -2.3 / +2.6 | -7.6 | 187 / 190 |
+| MF13 | LNB04 | 2 | +73 | 24.81 (+1.56) | -15.94 (+0.26) | -22.67 (-0.43) | +5.4 | -0.9 / +2.2 / -0.7 / +0.0 / +0.4 | -4.8 | 233 / 290 |
+| MF14 | LNH07 | 1 | +43 | 23.43 (+0.18) | -18.59 (-2.39) | -23.43 (-1.20) | -18.8 | +0.4 / -1.3 / -1.1 / +1.2 / -1.5 | -3.6 | 346 / 366 |
+| MF30 | LNG03 ext15tr50 | 2 | +53 | 24.16 (+0.91) | -16.63 (-0.42) | -21.92 (+0.32) | -10.7 | +1.3 / -1.2 / -1.2 / -0.6 / -0.2 | -2.4 | 248 / 272 |
+Reading. Asia: the books that lose most in the deepest episodes are MX16 (MF2: -9.0 / -5.9 / -7.6 / -5.4k in four of the five episodes, -91.7k on the 60 worst days, but +391k income and the biggest DD protector: removing it raises DD by 6.5k), N0083 (MF4, 8 lots: -42.9k on the 60 worst days, DD +10.2k without it) and V3B16 (MF11: -3.6 / -3.0k in the last two episodes). The weakest Asia books by their contribution to the whole book are N0122 (MF3: income +94k, DD effect +0.46k, 60-worst-day -1.0k, worst day -5.4k) and V3B16 (MF11: income +119k, DD effect +0.42k, 60-worst-day -17.8k). London: weakest are LNH07 (MF14, 1 lot: income +43k, DD effect +0.18k, 60-worst-day -18.8k, ww effect -2.4k, wd effect -1.2k) and LNB07 (MF9: income +105k, DD +0.57k, -33.9k on the 60 worst days, ww -3.4k); the books that lose most in the episodes are LNB07 (-5.2k in the 2025-12 episode, -3.2k in 2025-01), LNB09 (-4.6k in 2025-01) and LNA03 (-2.3k in 2024-09, but +111k and DD +4.0k protector). So the replacement targets are Asia MF11 / MF3 and London MF14 / MF9 (swap sets R921: 84 exact grafts, new book MF70 at 1 lot or the removed book's lots, x1 / x2 / x3 / x5, queued).
