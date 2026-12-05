@@ -577,3 +577,36 @@ FDT06 forward: 41 trades, -0.8k: Asia net +17.4k against the Asia base +18.2k, A
 | FDV04 | 23.74 / 47.18 / 69.98 / 116.26k | -21.65 / -42.27 / -64.06 / -106.33k | 10 / 9 | +4.1k, DD 15.1k (-1.3k), worst day 0.6k worse (EX-GATE) | optional: forward-positive; history DD 0.5k to 1.5k worse, deep episodes worse |
 | FDT07 | 23.38 / 45.75 / 69.09 / 113.70k | -22.51 / -44.06 / -67.12 / -111.18k | 10 / 10 | not run | optional, history worst day deeper |
 Plain verdict now: none of the Asia fades goes in the build. FDT08 and FDV04 are forward-positive (+1.1k and +4.1k, both with lower forward DD) but their history DD and ladders are weaker (FDT08 mixed held-out, FDV04 worse DD); FDT06 had the best history x1 DD and fails forward; the nested selection over the Asia fade cells does not hold out of sample (mean test DD ratio 1.017). They stay optional, FDT06 is dropped.
+
+## ER SIZER STUDY, NY AM and NY PM on v111 (EX-FIT, 07:46Z; exact R880 sets, x1 and x3; hook outputs/code/ex_fit/sizer2.py reproduces the D7 sizer exactly: the 'base' rows equal v111 to the dollar; code r880_build.py, r881_read.py)
+v111 reference: DD 23.25k / x3 69.03k, worst day -22.24k / -66.57k, income +4,592k / +13,353k. Columns: change in income x1 / x3 (k), DD x1 (change) and x3 (change), worst day x1 / x3, held-out, luck, WF, knock-out.
+**NY AM (ER sizer thr 0.30, lo 0.5, look-back 20, rounding half-up):**
+| variant | d income x1 / x3 | DD x1 / x3 | worst day x1 / x3 | held-out / luck / WF | KO |
+|---|---|---|---|---|---|
+| thr 0.25 | +67k / +243k | 34.31 (+11.06) / 102.00 (+32.97) | -26.38 / -81.41 | 6 / 5, 2, 66 / 38 / 38 | pass |
+| thr 0.35 | -120k / -395k | 25.36 (+2.11) / 75.66 (+6.63) | -22.24 / -66.57 | 10 / 10, 30, 75 / 85 / 77 | pass |
+| thr 0.40 | -162k / -540k | 25.36 (+2.11) / 75.66 (+6.63) | same | 9 / 8, 30, 64 / 77 / 77 | FAIL |
+| rounding down (floor(0.5 lots)) | -33k / -231k | 23.77 (+0.51) / 71.58 (+2.56) | -22.50 / -65.76 | 10 / 9, 30, 78 / 88 / 85 | pass |
+| rounding even (round half to even) | -24k / 0 | 23.77 (+0.51) / 69.03 (0.00) | -22.00 / -66.57 | 10 / 9, 30, 75 / 88 / 85 | pass |
+| rounding up (ceil) | 0 / 0 | identical to half-up | | | |
+| ER look-back 10 | +156k / +532k | 29.42 (+6.17) / 98.33 (+29.31) | -26.99 / -70.00 | 7 / 4, 22, 54 / 77 / 77 | FAIL |
+| ER look-back 30 | -84k / -285k | 24.95 (+1.70) / 81.39 (+12.36) | -22.98 / -64.12 | 10 / 9, 30, 72 / 69 / 69 | pass |
+| ER look-back 40 | -220k / -757k | 27.42 (+4.17) / 90.99 (+21.97) | -21.70 / -64.12 | 7 / 7, 30, 61 / 73 / 69 | FAIL |
+| exempt the 1-lot books (NFA, NK2, NMU10, MF7) | 0 / +155k | 23.25 (0.00) / 68.77 (-0.26) | -22.24 / -67.92 | 10 / 10, 30, 82 / 92 / 92 | pass |
+| books with lots >= 6 cut to 0.4 (bigLo40) | -60k / -384k | **22.97 (-0.28)** / 71.21 (+2.18) | -22.24 / -66.58 | 10 / 10, 30, 82 / 92 / 92 | pass |
+| books with lots >= 6 use thr 0.40 | -53k / -499k | 23.25 (0.00) / 75.66 (+6.63) | same | 10 / 10, 30, 81 / 88 / 85 | pass |
+| thr 0.20 small books, 0.30 big | +42k / +52k | 29.00 (+5.74) / 68.87 (-0.16) | -23.43 / -66.57 | 6 / 5, 20, 67 / 58 / 62 | pass |
+**NY PM (ER sizer thr 0.40, lo 0.5, look-back 20):**
+| variant | d income x1 / x3 | DD x1 / x3 | worst day x1 / x3 | held-out / luck / WF | KO |
+|---|---|---|---|---|---|
+| thr 0.30 | +63k / +246k | 26.75 (+3.50) / 77.25 (+8.22) | -26.75 / -76.33 | 7 / 3, 29, 63 / 92 / 100 | pass |
+| thr 0.35 | +27k / +96k | 26.75 (+3.50) / 77.10 (+8.08) | -26.75 / -76.33 | 7 / 6, 26, 73 / 92 / 92 | pass |
+| thr 0.45 | -39k / -110k | 23.25 (0.00) / 69.03 (0.00) | same | 10 / 10, 30, 76 / 85 / 85 | pass |
+| thr 0.50 | -91k / -262k | 23.67 (+0.42) / 68.83 (-0.19) | -23.05 / -64.69 | 9 / 9, 30, 75 / 81 / 77 | pass |
+| rounding down | -5k / -7k | 24.04 (+0.79) / 68.83 (-0.19) | -22.24 / -66.57 | 10 / 9, 30, 81 / 88 / 92 | pass |
+| rounding even / up | 0 / -7k, 0 / 0 | 23.25 / 68.83, identical | | same | pass |
+| ER look-back 10 | -72k / -186k | 29.80 (+6.55) / 89.38 (+20.35) | -26.75 / -76.33 | 4 / 3, 29 | pass |
+| ER look-back 30 | -109k / -279k | 27.51 (+4.25) / 75.02 (+5.99) | -23.05 / -64.69 | 6 / 6, 29, 69 / 85 / 85 | pass |
+**Nested selection (10 splits, train 3 of 5 half-year blocks, candidates = the variants above, income >= 97% of the base in train):** NY AM, rule 'lowest train DD at x1': picks bigLo40 in 8 splits and the base in 1 (mean test DD ratio 0.976, test DD lower in 6 splits and worse in 0, test income 98.6%); same rule at x3: picks bigLo40 / thr35 / rounding-down (mean test DD ratio 0.996, lower 6, worse 2, income 97.5%). NY PM at x1 and x3: picks the base in 9 of 10 splits (mean test DD ratio 1.002 and 1.009, no gain). So the NY PM sizer (0.40, 20, half-up) is a clean optimum and nothing beats it out of sample; in NY AM only the 'cut deeper on big books' form has an out-of-sample x1 gain (about 2.4% of DD for 1.4% of income).
+**Answers to the questions:** (1) Threshold: 0.30 (NY AM) and 0.40 (NY PM) are both on a cliff edge: going lower by 0.05 raises DD by 11k (NY AM x1) or 3.5k (NY PM), going higher costs 120k to 540k of income for +2.1k of DD (NY AM) because more entries are halved. (2) Rounding: half-up is the best or tied (up and half-up are identical for the integer halving; half-even and floor raise NY AM DD by 0.5k at x1). (3) Look-back: 20 is a sharp optimum: 10, 30 and 40 all raise the DD (+1.7k to +6.2k at x1, +12k to +29k at x3 in NY AM): it is an in-sample constant (the D7 value), not a robust plateau, flag it. (4) 1-lot books: the sizer is inert for NFA, NK2, NMU10 and MF7 at x1 by the lots > 1 rule, not by a tag exemption; at x2 and above they are sized like every book. Exempting them at scale adds +155k at x3 and lowers DD by 0.26k but deepens the worst day by 1.35k, so the sizer protects the worst day of the small books at scale (trap). (5) Scale-aware forms: bigLo40 works at x1 (-0.28k DD, 10 / 10, WF 82 / 92 / 92) but at x3 it raises DD by 2.2k: the 'lots >= 6' test uses the SCALED lots, so at x3 nearly every book qualifies; a scale-aware form must test the book's x1 lots (big_lots 6 x k); the scale-consistent rows (big_lots = 6k at x2, x3, x5) are queued (R882, 3 sets).
+**Scale traps found:** (a) the sizer only acts at lots > 1, so every NY AM 1-lot book is unsized at x1 and sized at x2 and above; (b) half-up rounding cuts 3-lot books by a third (3 -> 2), 2-lot books by a half, 5-lot books to 3: the effective cut at a given scale depends on lot parity; (c) any threshold on the book's lots (bigLo40, smallThr20) changes meaning with the scale.
