@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-05 09:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-05 09:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-05 09:00Z | AUTO-FILL step run: dispatcher alive pid 3489917
+LATEST CORES.md LINE: 2026-12-05 09:15Z | AUTO-FILL step run: dispatcher alive pid 3568497/3568498
 
 ## UTC TIME WRITTEN
-2026-12-05 09:00Z
+2026-12-05 09:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-05 09:00Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 173.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.22, 3.84, 4.62
+Server 1 (this box): MemAvail 173.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.16, 4.85, 4.99
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 50.79, 50.91, 52.69|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 38.55, 40.22, 45.34|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,6 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 50.79, 50.91, 52.69|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261204_1545Z_Josh-queue-empty-next-work.md 20261204_1825Z_Josh-NFA-verify-and-pack.md 20261204_2005Z_Josh-v108-NFA-LNG03-NPA04-on.md 20261204_2340Z_Josh-v110-NK2-NMU10-on.md 20261205_0115Z_Josh-v111-edit-a-coded.md
+20261204_1825Z_Josh-NFA-verify-and-pack.md 20261204_2005Z_Josh-v108-NFA-LNG03-NPA04-on.md 20261204_2340Z_Josh-v110-NK2-NMU10-on.md 20261205_0115Z_Josh-v111-edit-a-coded.md 20261205_0920Z_Josh-stop-slippage-studies-next-work.md
+- lead 09:11Z INBOX 20261205_0920Z_Josh-stop-slippage-studies-next-work.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+- 09:12Z INBOX ack 20261205_0920Z_Josh-stop-slippage-studies-next-work.md (Josh typed: STOP the slippage / latency studies: 'the box is spending a lot of time o
