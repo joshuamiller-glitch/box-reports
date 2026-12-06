@@ -74560,3 +74560,13 @@ G ANSWER W-P2A 04:42Z: finished sub-agent, cron-owned; no restart needed.
 - 05:25Z SUPERVISOR restarted 3 dead loop(s): box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 206.223.224.21 B; box1: START_DISPATCH 67.213.127.157 C
 - 05:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 478 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 05:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 05:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 05:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-06T01  box1  62  Dallas  8  A  52  B  0  tot  122 ;  12-06T03  box1  52  Dallas  26  A  5  B  17  tot  100 ;  12-06T04  box1  575  Dallas  49  A  105  B  119  tot  848 ; 
+- 05:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 05:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 05:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 95171 s; ql_drivers alive before=31 restarted=[]; workers 0
+- lead 05:30Z AUTO-FILL (cores_meter, server 2 below 85% twice): dispatcher alive pid 1899767/1899768; dispatch.log LAUNCH lines in last ~10 min: 167; dispatcher walks ALL queues in order and takes any eligible line with deps already pushed (prefetch threads push the rest), so an ineligible/empty front queue cannot block it.
+- 05:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- 05:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 05:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 05:32Z WATCHDOG L3: restart FAILED
+- 05:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 55 min old (limit 20): re-running its cron command -> rc 1, file age now 55 min
