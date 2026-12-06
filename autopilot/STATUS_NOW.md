@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-06 13:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-06 14:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-06 13:45Z | AUTO-FILL step run: dispatcher alive pid 2945859/2945860
+LATEST CORES.md LINE: 2026-12-06 14:00Z | AUTO-FILL step run: dispatcher alive pid 2945859/2945860
 
 ## UTC TIME WRITTEN
-2026-12-06 13:45Z
+2026-12-06 14:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,12 +21,12 @@ LATEST CORES.md LINE: 2026-12-06 13:45Z | AUTO-FILL step run: dispatcher alive p
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 173.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.79, 4.62, 4.79
+Server 1 (this box): MemAvail 173.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.52, 3.90, 4.26
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 47.82, 47.63, 46.11|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 49.19, 49.77, 48.08|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
@@ -35,4 +35,6 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: 47.82, 47.63, 46.11|/dev/md
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261205_2055Z_Josh-walk-forward-progress-count.md 20261205_2300Z_Josh-post-discovery-test-of-the-live-books.md 20261206_0100Z_Josh-post-discovery-follow-ups.md 20261206_0400Z_Josh-worst-week-follow-up.md 20261206_0600Z_Josh-walk-forward-his-method.md
+20261205_2300Z_Josh-post-discovery-test-of-the-live-books.md 20261206_0100Z_Josh-post-discovery-follow-ups.md 20261206_0400Z_Josh-worst-week-follow-up.md 20261206_0600Z_Josh-walk-forward-his-method.md 20261206_1400Z_Josh-live-book-health-rule.md
+- lead 13:59Z INBOX 20261206_1400Z_Josh-live-book-health-rule.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+INBOX ack 14:00Z: order 14:00Z (relay): live-book health rule. Keep the 28 live books; every 2 weeks per book look at its own trailing 3 or 6 month window; if i
