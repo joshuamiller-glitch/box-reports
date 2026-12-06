@@ -1,13 +1,3 @@
-2026-12-06 14:10Z | AUTO-FILL step run: dispatcher alive pid 2945859/2945860
-2026-12-06 14:15Z | box1: busy 15%, load1 3.52, workers 0, MemAvail 174 GB | server2: busy 67%, load1 47.21, workers 0, MemAvail 825 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 52%, load1 55.01, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1028 GB | serverB: busy 66%, load1 78.89, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 967 GB | serverC: busy 2%, load1 1.13, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1450 GB | serverD: busy 0%, load1 0.02, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-06 14:15Z | WARNING box1 below 85% busy for 691 readings in a row with jobs pending
-2026-12-06 14:15Z | WARNING serverA below 85% busy for 44 readings in a row with jobs pending
-2026-12-06 14:15Z | WARNING serverB below 85% busy for 200 readings in a row with jobs pending
-2026-12-06 14:15Z | WARNING serverC below 85% busy for 43 readings in a row with jobs pending
-2026-12-06 14:15Z | WARNING serverD below 85% busy for 201 readings in a row with jobs pending
-2026-12-06 14:15Z | WARNING server2 below 85% busy for 159 readings in a row with jobs pending
-2026-12-06 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 126671 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-06 14:15Z | AUTO-FILL step run: dispatcher alive pid 2945859/2945860
 2026-12-06 14:20Z | box1: busy 13%, load1 3.06, workers 0, MemAvail 174 GB | server2: busy 66%, load1 45.83, workers 0, MemAvail 824 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 52.83, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1027 GB | serverB: busy 50%, load1 63.10, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 967 GB | serverC: busy 1%, load1 1.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1452 GB | serverD: busy 0%, load1 0.19, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
 2026-12-06 14:20Z | WARNING box1 below 85% busy for 692 readings in a row with jobs pending
 2026-12-06 14:20Z | WARNING serverA below 85% busy for 45 readings in a row with jobs pending
@@ -299,3 +289,12 @@
 2026-12-06 16:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 135970 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-06 16:50Z | AUTO-FILL step run: dispatcher alive pid 3304410/3304420
 2026-12-06 16:50Z | HOST SLOT_HEAL PRODUCING NOTHING (16:48Z W-GRIDOPS SELF-HEAL: serverB engine slots 40 of 102 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3285263, supervisor restarts it (once per 30 min per h)
+2026-12-06 16:55Z | box1: busy 14%, load1 3.67, workers 0, MemAvail 174 GB | server2: busy 67%, load1 45.15, workers 0, MemAvail 952 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 41%, load1 52.70, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1023 GB | serverB: busy 50%, load1 64.33, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 963 GB | serverC: busy 1%, load1 0.24, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1468 GB | serverD: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-06 16:55Z | WARNING box1 below 85% busy for 723 readings in a row with jobs pending
+2026-12-06 16:55Z | WARNING serverA below 85% busy for 76 readings in a row with jobs pending
+2026-12-06 16:55Z | WARNING serverB below 85% busy for 232 readings in a row with jobs pending
+2026-12-06 16:55Z | WARNING serverC below 85% busy for 75 readings in a row with jobs pending
+2026-12-06 16:55Z | WARNING serverD below 85% busy for 233 readings in a row with jobs pending
+2026-12-06 16:55Z | WARNING server2 below 85% busy for 191 readings in a row with jobs pending
+2026-12-06 16:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 136270 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-06 16:55Z | AUTO-FILL step run: dispatcher alive pid 3304410/3304420
