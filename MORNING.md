@@ -75120,3 +75120,16 @@ LEAD TO JOSH 12:51Z: No change since 11:50Z. All research orders posted; agents 
 - 13:25Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 72.46.85.15 D
 - 13:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 958 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 13:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 13:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 13:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-06T10  box1  1032  Dallas  27  A  368  B  0  tot  1427 ; 
+- 13:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 13:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 13:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- lead 13:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 123971 s; ql_drivers alive before=31 restarted=[]; workers 0
+- lead 13:30Z AUTO-FILL (cores_meter, server 2 below 85% twice): dispatcher alive pid 2888587/2888589; dispatch.log LAUNCH lines in last ~10 min: 151; dispatcher walks ALL queues in order and takes any eligible line with deps already pushed (prefetch threads push the rest), so an ineligible/empty front queue cannot block it.
+- 13:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 13:32Z WATCHDOG fired: B/E/F/G
+- 13:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 13:32Z WATCHDOG L3: restart FAILED
+13:34Z W-GRIDOPS SELF-HEAL: serverA engine slots 97 of 102 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 2888614, supervisor restarts it (once per 30 min per host)
+13:34Z W-GRIDOPS SELF-HEAL: serverC engine slots 135 of 140 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 2888704, supervisor restarts it (once per 30 min per host)
+13:34Z W-GRIDOPS SELF-HEAL: server2 engine slots 1 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 2888589, supervisor restarts it (once per 30 min per host)
