@@ -1474,3 +1474,4 @@
 2026-12-06T19:13:19Z W-GRIDA 2026-12-06T19:13Z STAGES jobs done last 60 min / todo / ETA at current rate: (a) pass-2 top cells + nulls 0 / 0 / done; (b) pass-1 level modules 0 / 0 / done; (c) pass-2 family cells 10 / 10 / 1.0 h; (d) rest of pass 1 9 / 9 / 1.0 h; workers 0 (); load 0.00; todo counts refreshed {"": 47, "_p2": 47} min ago
 2026-12-06T20:13:19Z W-GRIDA Host key verification failed.
 2026-12-06T21:13:19Z W-GRIDA Host key verification failed.
+2026-12-06T22:13:20Z W-GRIDA Host key verification failed.
