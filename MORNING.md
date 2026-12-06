@@ -75460,3 +75460,14 @@ LEAD TO JOSH 18:08Z: No change since 17:06Z. All research orders posted; agents 
 - 18:17Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_17402m)
 - 18:18Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 18:19Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 18:20Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 18:20Z WATCHDOG L3: restart FAILED
+- 18:20Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%); Dallas 0/0 (0%); Frankfurt 0/0 (0%); Singapore 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
+- 18:20Z W-NYENG AUTO NOTE: NY AM set-months landed 1 h 0 / 3 h 0 (NY AM is behind Asia in the queue by order); fleet 0.0 sm/h (tp_admit); ladder NY AM cells built 6493 of 9,081, advance stages {'A2': 734, 'out': 3322, 'looked': 3213, 'B': 5, 'C': 10}; ladder queue 487569 lines. Cells that beat K7 (yes rows, see NEW_BOOK_BEATS_LIVE_NYAM.md): L014ea865 ; L01811caa ; L09ae66e3 ; L0bd23639 ; L0c6c0074 ; L0f097450 ; L11631333 ; L13e165bc ; L1523dbb2 ; L1532bfaf ; L1fdcb7e2 ; L21f079b6 ; L301ff410 ; L34d66961 ; L3701b464 ; L4339355a ; L440aa51b ; L4560e541 ; L4899a551 ; L4ed22711 ; L4fd10b76 ; L571196bc ; L59b66d32 ; L5a49e86d ; L5c734a00 ; . EXIT ENGINE hooks built: 0 files (ex_*.py in code/th_nyeng); see D8_EXIT_ENGINE_SUPPORT.md.
+18:22Z W-GRIDOPS SELF-HEAL: serverB engine slots 40 of 102 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3468733, supervisor restarts it (once per 30 min per host)
+18:23Z W-GRIDOPS ROWS_C0 LOST-ROW AUDIT (hourly): union 286345 rows: done 282743, leased/running 0, queued/parked 13, GAVE UP feed-limited (parked-for-cause) 122, GAVE UP other cause 3467, LOST 0
+- 18:24Z WATCHDOG fired: B/E/F/G
+G ANSWER W-P2A 18:24Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-NYENG 18:24Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-SHORT 18:24Z: finished sub-agent, cron-owned; no restart needed.
+LEAD NOTE 18:24Z: Josh (typed in session): stop ALL jobs on server2, serverA, serverB and serverD now (nothing new launches there); then one last sync pass of the files still being written and re-run the comparison; say COPY VERIFIED when counts and bytes match; delete or release nothing. Starting: stop launchers on the lead, stop running jobs on the four servers by explicit pid, tell the agents to queue nothing, then the last sync + comparison.
