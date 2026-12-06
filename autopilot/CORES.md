@@ -1,12 +1,3 @@
-2026-12-05 22:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 69671 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-05 22:25Z | AUTO-FILL step run: dispatcher alive pid 1043718/1043719
-2026-12-05 22:30Z | box1: busy 12%, load1 3.14, workers 0, MemAvail 174 GB | server2: busy 70%, load1 51.19, workers 0, MemAvail 705 GB | pending box1-eligible 100 / server2-eligible 194 (shared queues count in both; unleased, not DONE) | serverA: busy 60%, load1 77.12, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1027 GB | serverB: busy 50%, load1 62.16, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 966 GB | serverC: busy 80%, load1 135.27, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1435 GB | serverD: busy 0%, load1 0.28, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-05 22:30Z | WARNING box1 below 85% busy for 502 readings in a row with jobs pending
-2026-12-05 22:30Z | WARNING serverA below 85% busy for 11 readings in a row with jobs pending
-2026-12-05 22:30Z | WARNING serverB below 85% busy for 11 readings in a row with jobs pending
-2026-12-05 22:30Z | WARNING serverC below 85% busy for 11 readings in a row with jobs pending
-2026-12-05 22:30Z | WARNING serverD below 85% busy for 12 readings in a row with jobs pending
-2026-12-05 22:30Z | WARNING server2 below 85% busy for 12 readings in a row with jobs pending
 2026-12-05 22:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 69971 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-05 22:30Z | AUTO-FILL step run: dispatcher alive pid 1043718/1043719
 2026-12-05 22:35Z | box1: busy 16%, load1 3.62, workers 0, MemAvail 174 GB | server2: busy 72%, load1 49.28, workers 0, MemAvail 661 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 60%, load1 76.94, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1027 GB | serverB: busy 64%, load1 89.88, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 955 GB | serverC: busy 82%, load1 129.95, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1442 GB | serverD: busy 0%, load1 0.08, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
@@ -298,3 +289,12 @@
 2026-12-06 01:20Z | WARNING server2 below 85% busy for 4 readings in a row with jobs pending
 2026-12-06 01:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 80170 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-06 01:20Z | AUTO-FILL step run: dispatcher alive pid 1361342/1361343
+2026-12-06 01:25Z | box1: busy 18%, load1 4.10, workers 0, MemAvail 174 GB | server2: busy 62%, load1 44.86, workers 0, MemAvail 1005 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 42%, load1 53.69, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1028 GB | serverB: busy 50%, load1 63.64, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 967 GB | serverC: busy 29%, load1 77.72, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1434 GB | serverD: busy 0%, load1 0.01, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
+2026-12-06 01:25Z | WARNING box1 below 85% busy for 537 readings in a row with jobs pending
+2026-12-06 01:25Z | WARNING serverA below 85% busy for 5 readings in a row with jobs pending
+2026-12-06 01:25Z | WARNING serverB below 85% busy for 46 readings in a row with jobs pending
+2026-12-06 01:25Z | WARNING serverC below 85% busy for 4 readings in a row with jobs pending
+2026-12-06 01:25Z | WARNING serverD below 85% busy for 47 readings in a row with jobs pending
+2026-12-06 01:25Z | WARNING server2 below 85% busy for 5 readings in a row with jobs pending
+2026-12-06 01:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 80471 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-06 01:25Z | AUTO-FILL step run: dispatcher alive pid 1361342/1361343
