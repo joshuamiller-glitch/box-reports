@@ -76,3 +76,10 @@ Clarification (order 23:00Z follow-up): live_books_D_aslo.csv holds BOTH gates a
 Correction 10:29Z: first biweekly cut (wf_bw2_*, sets TL3_EXL_BW_*) had no identical-stream removal; 59 of 96 fresh and 21 of 96 hold date-sessions held a pick pair with trailing-182-day daily correlation > 0.8. SUPERSEDED by wf_bw3_picks_{fresh,hold}.csv (skip a candidate correlated > 0.8 with a cell already picked, also in the fade swap and in kept picks) and sets TL3_EXL_BW3_*; no series from the first cut is reported.
 
 Correction 10:36Z: BW3 (corr > 0.8 skip only) superseded by BW4: plus entry-set Jaccard (5-minute bucket, side) > 0.3 against any already picked cell (whole event history). Picks wf_bw4_picks_{fresh,hold}.csv, sets TL3_EXL_BW4_*; max pair Jaccard in picks 0.27 (fresh) / 0.14 (hold), max pair corr 0.77 / 0.70. BW and BW3 rows are void.
+
+## Biweekly walk BW4 results (exact, 2025-01-06..2026-10-31, 2025-11 zeroed; USD; wf_bw4_summary / wf_bw4_series_*.csv)
+x4 (income / max DD / worst week / worst day; share of 2-week periods positive):
+- Asia fresh +2,438k / 350k / -207k / -87k; pos 0.65. Asia hold +2,886k / 332k / -176k / -131k; pos 0.57.
+- London fresh -85k / 439k / -115k / -89k; pos 0.46. London hold -657k / 725k / -151k / -72k; pos 0.43.
+x1: Asia fresh +610k / 88k / -52k / -22k; hold +722k / 83k / -44k / -33k; London fresh -17k / 101k / -28k / -19k; hold -178k / 196k / -31k / -17k.
+Last 12M x4: Asia fresh +1,842k (DD 350k), hold +2,639k (296k); London fresh +6k (355k), hold -328k (424k). Last 6M x4: Asia fresh +1,048k, hold +1,328k; London fresh +237k (DD 240k), hold -80k (320k).
