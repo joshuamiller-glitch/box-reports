@@ -75722,3 +75722,6 @@ LEAD TO JOSH 21:51Z: No change since 20:49Z. The four servers (server2, serverA,
 - lead 22:25Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 156071 s; ql_drivers alive before=31 restarted=[]; workers 0
 - 22:28Z WATCHDOG fired: B/G
 - 22:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1498 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
+- 22:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = ; 109.94.96.39: gr3 procs/XC records/B-C tasks done = ; 206.223.224.21: gr3 procs/XC records/B-C tasks done = ; SURVIVOR_COUNTS.md refreshed 22:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE: 
+- 22:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 22:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
