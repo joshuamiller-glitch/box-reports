@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-06 00:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-06 00:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-06 00:15Z | AUTO-FILL step run: dispatcher alive pid 1243558/1243560
+LATEST CORES.md LINE: 2026-12-06 00:30Z | AUTO-FILL step run: dispatcher alive pid 1303435/1303436
 
 ## UTC TIME WRITTEN
-2026-12-06 00:15Z
+2026-12-06 00:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,11 +22,11 @@ LATEST CORES.md LINE: 2026-12-06 00:15Z | AUTO-FILL step run: dispatcher alive p
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 174.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.96, 4.69, 4.77
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.05, 3.64, 4.19
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
-Server 2 (rs4 metal): load / disk / tp_launch procs: 42.79, 46.18, 47.81|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
+Server 2 (rs4 metal): load / disk / tp_launch procs: 51.14, 48.23, 47.21|/dev/md2         28T  2.9T   26T  11% /mnt/l2|0|
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
 ## NEXT DEADLINES
