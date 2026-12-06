@@ -1,6 +1,3 @@
-2026-12-06 18:45Z | box1: busy 11%, load1 2.37, workers 0, MemAvail 180 GB | server2: busy 0%, load1 0.10, workers 0, MemAvail 1404 GB | pending box1-eligible 100 / server2-eligible 194 (shared queues count in both; unleased, not DONE) | serverA: busy 0%, load1 0.10, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1392 GB | serverB: busy 0%, load1 0.17, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1384 GB | serverC: busy 2%, load1 0.63, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1468 GB | serverD: busy 0%, load1 0.10, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-06 18:45Z | WARNING box1 below 85% busy for 745 readings in a row with jobs pending
-2026-12-06 18:45Z | WARNING serverA below 85% busy for 98 readings in a row with jobs pending
 2026-12-06 18:45Z | WARNING serverB below 85% busy for 254 readings in a row with jobs pending
 2026-12-06 18:45Z | WARNING serverC below 85% busy for 97 readings in a row with jobs pending
 2026-12-06 18:45Z | WARNING serverD below 85% busy for 255 readings in a row with jobs pending
@@ -298,3 +295,6 @@
 2026-12-06 23:40Z | WARNING box1 below 85% busy for 804 readings in a row with jobs pending
 2026-12-06 23:40Z | WARNING serverC below 85% busy for 156 readings in a row with jobs pending
 2026-12-06 23:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 835 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-06 23:45Z | box1: busy 11%, load1 2.39, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 9065 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 158.67, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 1270 GB
+2026-12-06 23:45Z | WARNING box1 below 85% busy for 805 readings in a row with jobs pending
+2026-12-06 23:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1134 s; ql_drivers alive before=31 restarted=[]; workers 0
