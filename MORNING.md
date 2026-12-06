@@ -75664,3 +75664,12 @@ LEAD TO JOSH 20:49Z: No change since 19:48Z. Servers server2, serverA, serverB, 
 - 21:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 186 min old (limit 8): re-running its cron command -> rc 0, file age now 186 min
 - 21:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1438 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 21:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 21:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = ; 109.94.96.39: gr3 procs/XC records/B-C tasks done = ; 206.223.224.21: gr3 procs/XC records/B-C tasks done = ; SURVIVOR_COUNTS.md refreshed 21:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-06T14  box1  508  Dallas  0  A  0  B  0  tot  508 ; 
+- 21:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 21:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 21:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 152771 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 21:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 21:32Z WATCHDOG fired: B
+- 21:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 21:32Z WATCHDOG L3: restart FAILED
+- 21:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 415 min old (limit 20): re-running its cron command -> rc 1, file age now 415 min
