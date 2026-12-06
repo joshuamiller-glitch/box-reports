@@ -2757,3 +2757,4 @@
 2026-12-06 21:00Z WATCHDOG L1 fired: B/G
 2026-12-06 21:10Z WATCHDOG L1 fired: B
 2026-12-06 21:22Z WATCHDOG L1 fired: B/G
+2026-12-06 21:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
