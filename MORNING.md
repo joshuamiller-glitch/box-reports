@@ -74352,3 +74352,10 @@ LEAD NOTE 02:06Z: Server copy to serverC: 1.13 TB of ~5.2 TB landed (02:05Z), ~3
 02:26Z W-GRIDOPS SELF-HEAL: server2 engine slots 43 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1496150, supervisor restarts it (once per 30 min per host)
 - 02:26Z WATCHDOG fired: B/E/F/G
 - 02:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 298 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
+- 02:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 02:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-05T23  box1  23  Dallas  0  A  13  B  0  tot  36 ;  12-06T00  box1  526  Dallas  85  A  50  B  102  tot  763 ;  12-06T01  box1  62  Dallas  8  A  52  B  0  tot  122 ; 
+- 02:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 02:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 02:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- lead 02:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 84371 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 02:30Z SUPERVISOR restarted 5 dead loop(s): box1: python3 s2_dispatch.py; box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 206.223.224.21 B; box1: START_DISPATCH 67.213.127.157 C; box1: START_DISPATCH 72.46.85.15 D
+- 02:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 55 min old (limit 20): re-running its cron command -> rc 1, file age now 55 min
