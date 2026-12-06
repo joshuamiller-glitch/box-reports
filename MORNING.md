@@ -75195,3 +75195,10 @@ LEAD TO JOSH 14:08Z: 14:00Z ORDER ANSWER, live-book health rule (keep the 28 liv
 14:26Z W-GRIDOPS SELF-HEAL: serverD engine slots 147 of 150 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 2992914, supervisor restarts it (once per 30 min per host)
 - 14:26Z WATCHDOG fired: B/E/F
 - 14:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1018 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
+- 14:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 14:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-06T10  box1  1032  Dallas  27  A  368  B  0  tot  1427 ;  12-06T14  box1  213  Dallas  61  A  87  B  67  tot  428 ; 
+- 14:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 14:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 14:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 127570 s; ql_drivers alive before=31 restarted=[]; workers 0
+- lead 14:30Z AUTO-FILL (cores_meter, server 2 below 85% twice): dispatcher alive pid 3062780/3062781; dispatch.log LAUNCH lines in last ~10 min: 134; dispatcher walks ALL queues in order and takes any eligible line with deps already pushed (prefetch threads push the rest), so an ineligible/empty front queue cannot block it.
+- 14:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 72.46.85.15 D
+- 14:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 83 vs baseline 404 (guard: cut if < 95% twice).
