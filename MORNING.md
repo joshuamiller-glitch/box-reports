@@ -75786,3 +75786,6 @@ LEAD NOTE 23:26Z: EX-GATE confirms the pool on the lead + serverC is up. serverC
 - 23:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 23:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1558 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 23:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 23:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- 23:34Z WATCHDOG fired: B/E/F/G
+- 23:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 535 min old (limit 20): re-running its cron command -> rc 1, file age now 535 min
