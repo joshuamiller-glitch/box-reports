@@ -1,11 +1,3 @@
-2026-12-06 02:55Z | box1: busy 17%, load1 4.14, workers 0, MemAvail 174 GB | server2: busy 65%, load1 45.00, workers 0, MemAvail 895 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 42%, load1 54.10, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1028 GB | serverB: busy 50%, load1 64.41, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 970 GB | serverC: busy 8%, load1 10.18, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1343 GB | serverD: busy 0%, load1 0.17, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-06 02:55Z | WARNING box1 below 85% busy for 555 readings in a row with jobs pending
-2026-12-06 02:55Z | WARNING serverA below 85% busy for 23 readings in a row with jobs pending
-2026-12-06 02:55Z | WARNING serverB below 85% busy for 64 readings in a row with jobs pending
-2026-12-06 02:55Z | WARNING serverC below 85% busy for 22 readings in a row with jobs pending
-2026-12-06 02:55Z | WARNING serverD below 85% busy for 65 readings in a row with jobs pending
-2026-12-06 02:55Z | WARNING server2 below 85% busy for 23 readings in a row with jobs pending
-2026-12-06 02:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 85870 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-06 02:55Z | AUTO-FILL step run: dispatcher alive pid 1555681/1555684
 2026-12-06 03:00Z | box1: busy 15%, load1 3.70, workers 0, MemAvail 174 GB | server2: busy 66%, load1 42.18, workers 0, MemAvail 959 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 58%, load1 77.46, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1028 GB | serverB: busy 50%, load1 65.16, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 972 GB | serverC: busy 7%, load1 8.93, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1332 GB | serverD: busy 0%, load1 0.29, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
 2026-12-06 03:00Z | WARNING box1 below 85% busy for 556 readings in a row with jobs pending
@@ -298,3 +290,12 @@
 2026-12-06 05:35Z | WARNING server2 below 85% busy for 55 readings in a row with jobs pending
 2026-12-06 05:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 95470 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-06 05:35Z | AUTO-FILL step run: dispatcher alive pid 1899767/1899768
+2026-12-06 05:40Z | box1: busy 21%, load1 5.22, workers 0, MemAvail 174 GB | server2: busy 70%, load1 48.45, workers 0, MemAvail 614 GB | pending box1-eligible 100 / server2-eligible 194 (shared queues count in both; unleased, not DONE) | serverA: busy 56%, load1 60.46, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1030 GB | serverB: busy 69%, load1 90.00, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 961 GB | serverC: busy 87%, load1 153.97, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1319 GB | serverD: busy 1%, load1 0.44, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1481 GB
+2026-12-06 05:40Z | WARNING box1 below 85% busy for 588 readings in a row with jobs pending
+2026-12-06 05:40Z | WARNING serverA below 85% busy for 19 readings in a row with jobs pending
+2026-12-06 05:40Z | WARNING serverB below 85% busy for 97 readings in a row with jobs pending
+2026-12-06 05:40Z | WARNING serverD below 85% busy for 98 readings in a row with jobs pending
+2026-12-06 05:40Z | WARNING server2 below 85% busy for 56 readings in a row with jobs pending
+2026-12-06 05:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 95770 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-06 05:40Z | AUTO-FILL step run: dispatcher alive pid 1899767/1899768
+2026-12-06 05:40Z | HOST SLOT_HEAL PRODUCING NOTHING (05:38Z W-GRIDOPS SELF-HEAL: serverD engine slots 95 of 150 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1882028, supervisor restarts it (once per 30 min per h)
