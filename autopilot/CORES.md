@@ -1,12 +1,3 @@
-2026-12-06 02:50Z | box1: busy 18%, load1 3.94, workers 0, MemAvail 174 GB | server2: busy 67%, load1 45.51, workers 0, MemAvail 908 GB | pending box1-eligible 100 / server2-eligible 194 (shared queues count in both; unleased, not DONE) | serverA: busy 42%, load1 54.55, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1027 GB | serverB: busy 50%, load1 65.91, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 968 GB | serverC: busy 8%, load1 14.26, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1344 GB | serverD: busy 0%, load1 0.19, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
-2026-12-06 02:50Z | WARNING box1 below 85% busy for 554 readings in a row with jobs pending
-2026-12-06 02:50Z | WARNING serverA below 85% busy for 22 readings in a row with jobs pending
-2026-12-06 02:50Z | WARNING serverB below 85% busy for 63 readings in a row with jobs pending
-2026-12-06 02:50Z | WARNING serverC below 85% busy for 21 readings in a row with jobs pending
-2026-12-06 02:50Z | WARNING serverD below 85% busy for 64 readings in a row with jobs pending
-2026-12-06 02:50Z | WARNING server2 below 85% busy for 22 readings in a row with jobs pending
-2026-12-06 02:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 85571 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-06 02:50Z | AUTO-FILL step run: dispatcher alive pid 1555681/1555684
 2026-12-06 02:55Z | box1: busy 17%, load1 4.14, workers 0, MemAvail 174 GB | server2: busy 65%, load1 45.00, workers 0, MemAvail 895 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 42%, load1 54.10, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1028 GB | serverB: busy 50%, load1 64.41, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 970 GB | serverC: busy 8%, load1 10.18, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1343 GB | serverD: busy 0%, load1 0.17, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1482 GB
 2026-12-06 02:55Z | WARNING box1 below 85% busy for 555 readings in a row with jobs pending
 2026-12-06 02:55Z | WARNING serverA below 85% busy for 23 readings in a row with jobs pending
@@ -299,3 +290,11 @@
 2026-12-06 05:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 95171 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-06 05:30Z | AUTO-FILL step run: dispatcher alive pid 1899767/1899768
 2026-12-06 05:30Z | HOST SLOT_HEAL PRODUCING NOTHING (05:22Z W-GRIDOPS SELF-HEAL: serverC engine slots 131 of 140 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1853429, supervisor restarts it (once per 30 min per )
+2026-12-06 05:35Z | box1: busy 17%, load1 3.87, workers 0, MemAvail 174 GB | server2: busy 70%, load1 48.36, workers 0, MemAvail 709 GB | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: busy 60%, load1 77.28, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 1028 GB | serverB: busy 58%, load1 86.94, workers 105 (grid) + 0 (engine), 128 threads, MemAvail 963 GB | serverC: busy 89%, load1 204.11, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1326 GB | serverD: busy 0%, load1 0.02, workers 1 (grid) + 0 (engine), 64 threads, MemAvail 1481 GB
+2026-12-06 05:35Z | WARNING box1 below 85% busy for 587 readings in a row with jobs pending
+2026-12-06 05:35Z | WARNING serverA below 85% busy for 18 readings in a row with jobs pending
+2026-12-06 05:35Z | WARNING serverB below 85% busy for 96 readings in a row with jobs pending
+2026-12-06 05:35Z | WARNING serverD below 85% busy for 97 readings in a row with jobs pending
+2026-12-06 05:35Z | WARNING server2 below 85% busy for 55 readings in a row with jobs pending
+2026-12-06 05:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 95470 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-06 05:35Z | AUTO-FILL step run: dispatcher alive pid 1899767/1899768
