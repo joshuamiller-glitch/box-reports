@@ -75333,3 +75333,9 @@ LEAD TO JOSH 16:17Z: SERVER COPY TO serverC, file-by-file verification (fresh li
 16:26Z W-GRIDOPS SELF-HEAL: server2 engine slots 43 of 44 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3244731, supervisor restarts it (once per 30 min per host)
 - 16:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1138 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 16:30Z WATCHDOG fired: B/E/F/G
+- 16:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): 207.188.7.103: gr3 procs/XC records/B-C tasks done = 3 1304 18/18; 109.94.96.39: gr3 procs/XC records/B-C tasks done = 3 1494 1/1; 206.223.224.21: gr3 procs/XC records/B-C tasks done = 3 1413 1/1; SURVIVOR_COUNTS.md refreshed 16:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-06T10  box1  1032  Dallas  27  A  368  B  0  tot  1427 ;  12-06T14  box1  681  Dallas  83  A  125  B  102  tot  991 ; 
+- 16:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 16:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 16:30Z W-SHORT (cron, null level re-run on Dallas): gmove files done 3087 of 3,574 (errors 0), workers limit 6, Dallas engine DONE/30min 0 vs baseline 404 (guard: cut if < 95% twice).
+- 16:30Z SUPERVISOR restarted 3 dead loop(s): box1: python3 s2_dispatch.py; box1: START_DISPATCH 109.94.96.39 A; box1: START_DISPATCH 67.213.127.157 C
+16:32Z W-GRIDOPS SELF-HEAL: serverD engine slots 147 of 150 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3255762, supervisor restarts it (once per 30 min per host)
