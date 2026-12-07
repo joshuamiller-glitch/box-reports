@@ -54,3 +54,4 @@ W-SRVD (server D new Dallas 72.46.85.15 setup; started 18:58Z; id a855ef1f755bfd
 # update 23:17Z 2026-12-06: W-NYENG and W-SHORT finished/cron-owned (G ANSWER in MORNING.md).
 # update 00:42Z 2026-12-07: W-NYENG, W-SHORT and W-P2A finished/cron-owned (G ANSWER in MORNING.md).
 # update 05:30Z 2026-12-07: W-P2A finished/cron-owned (G ANSWER in MORNING.md).
+# update 07:06Z 2026-12-07: W-NYENG and W-SHORT finished/cron-owned (G ANSWER in MORNING.md).
