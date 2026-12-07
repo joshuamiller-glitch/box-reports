@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-07 00:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-07 00:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-07 00:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -1 s; ql_drivers alive before=31 restarted=[]; workers 17
+LATEST CORES.md LINE: 2026-12-07 00:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -2 s; ql_drivers alive before=31 restarted=[]; workers 19
 
 ## UTC TIME WRITTEN
-2026-12-07 00:30Z
+2026-12-07 00:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,11 +21,11 @@ LATEST CORES.md LINE: 2026-12-07 00:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 155.9 GB; live reservations 5 (5 GB); workers 17, of which TP-adopted 17 (RSS 29.7 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 20.65, 21.94, 21.53
-  by tag: TOOLS quota 0 running 17 hungry False RSS 29.7 GB PSS 27.7 G
+Server 1 (this box): MemAvail 154.2 GB; live reservations 2 (2 GB); workers 19, of which TP-adopted 19 (RSS 36.9 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 22.34, 23.81, 23.25
+  by tag: TOOLS quota 0 running 19 hungry False RSS 36.9 GB PSS 34.7 G
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NPV_NPB04_s100_t75 (x40);
+  top running jobs: TL3_NPV_NPB04_s75_t150 (x22);TL3_NPV_NPB04_s75_t100 (x14);
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
