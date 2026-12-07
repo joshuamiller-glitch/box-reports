@@ -76025,3 +76025,5 @@ LEAD NOTE 04:14Z: EX-FIT NY PM stage B/C boundary: stage B complete (4,032 of 4,
 - 04:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 04:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 28 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 04:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 04:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 6503 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 04:32Z WATCHDOG fired: B/F/G
