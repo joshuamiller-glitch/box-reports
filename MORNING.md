@@ -76711,3 +76711,4 @@ LEAD TO JOSH 18:02Z: Status. NY PM (wave 1) and London (rounds 1 and 2) verdicts
 - 18:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 18:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 118 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 18:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 18:34Z WATCHDOG fired: B/F/G
