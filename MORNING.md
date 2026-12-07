@@ -76227,3 +76227,4 @@ G ANSWER W-SHORT 07:54Z: finished sub-agent, cron-owned; no restart needed.
 - 08:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 08:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 268 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 08:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 08:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 145 min old (limit 20): re-running its cron command -> rc 1, file age now 145 min
