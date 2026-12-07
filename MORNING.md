@@ -76071,3 +76071,7 @@ LEAD TO JOSH 05:03Z: Status. London verdict posted (04:12Z): no replacement mix 
 - 05:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 05:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 05:30Z WATCHDOG fired: B/F/G
+G ANSWER W-P2A 05:30Z: finished sub-agent, cron-owned; no restart needed.
+- 05:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 05:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 05:32Z WATCHDOG L3: restart FAILED
