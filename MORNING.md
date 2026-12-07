@@ -76480,3 +76480,9 @@ LEAD NOTE 13:03Z: EX-GATE pool status 13:04Z: serverC runs everything (140 worke
 - 13:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 13:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 13:30Z WATCHDOG fired: B/F/G
+- lead 13:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 38903 s; ql_drivers alive before=31 restarted=[]; workers 0
+G ANSWER W-NYENG 13:30Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-SHORT 13:30Z: finished sub-agent, cron-owned; no restart needed.
+- 13:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 13:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 13:32Z WATCHDOG L3: restart FAILED
