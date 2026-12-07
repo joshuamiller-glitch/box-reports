@@ -1,6 +1,3 @@
-2026-12-06 21:25Z | WARNING box1 below 85% busy for 777 readings in a row with jobs pending
-2026-12-06 21:25Z | WARNING serverC below 85% busy for 129 readings in a row with jobs pending
-2026-12-06 21:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 152470 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-06 21:30Z | box1: busy 7%, load1 1.63, workers 0, MemAvail 181 GB | server2: busy 0%, load1 0.01, workers 0, MemAvail 1404 GB (120 min old) | pending box1-eligible 100 / server2-eligible 194 (shared queues count in both; unleased, not DONE) | serverA: unreachable | serverB: unreachable | serverC: busy 0%, load1 0.13, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1468 GB | serverD: unreachable
 2026-12-06 21:30Z | WARNING box1 below 85% busy for 778 readings in a row with jobs pending
 2026-12-06 21:30Z | WARNING serverC below 85% busy for 130 readings in a row with jobs pending
@@ -298,3 +295,6 @@
 2026-12-07 04:50Z | box1: busy 8%, load1 5.78, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 1668 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 153.87, workers 1 (grid) + 139 (engine), 128 threads, MemAvail 1410 GB
 2026-12-07 04:50Z | WARNING box1 below 85% busy for 866 readings in a row with jobs pending
 2026-12-07 04:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 7703 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-07 04:55Z | box1: busy 9%, load1 1.60, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 1508 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 143.28, workers 1 (grid) + 138 (engine), 128 threads, MemAvail 1427 GB
+2026-12-07 04:55Z | WARNING box1 below 85% busy for 867 readings in a row with jobs pending
+2026-12-07 04:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 8003 s; ql_drivers alive before=31 restarted=[]; workers 0
