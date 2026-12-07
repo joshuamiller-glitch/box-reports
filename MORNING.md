@@ -76386,3 +76386,4 @@ LEAD TO JOSH 11:29Z: Status. 10:15Z order running on serverC (140 workers; lead 
 - 11:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 11:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 448 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 11:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 11:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 31703 s; ql_drivers alive before=31 restarted=[]; workers 0
