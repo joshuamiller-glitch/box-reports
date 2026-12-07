@@ -76429,3 +76429,5 @@ LEAD TO JOSH 11:29Z: Status. 10:15Z order running on serverC (140 workers; lead 
 - 12:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 28 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 12:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 12:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+LEAD TO JOSH 12:31Z: No change since 11:29Z. 10:15Z order on serverC: NY PM wave 1 (5,796 exact rows) finishing ~15:20Z, London rows (12,654) behind it ~20:00Z, verdicts ~18:00Z (NY PM) and ~22:00-23:00Z (London). Lead /mnt/l2 11 GB free. Nothing deleted or released by me.
+- 12:34Z WATCHDOG fired: B/F/G
