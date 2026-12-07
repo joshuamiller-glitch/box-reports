@@ -1,6 +1,3 @@
-2026-12-06 20:25Z | WARNING serverC below 85% busy for 117 readings in a row with jobs pending
-2026-12-06 20:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 148871 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-06 20:30Z | box1: busy 7%, load1 1.79, workers 0, MemAvail 181 GB | server2: busy 0%, load1 0.01, workers 0, MemAvail 1404 GB (60 min old) | pending box1-eligible 100 / server2-eligible 188 (shared queues count in both; unleased, not DONE) | serverA: unreachable | serverB: unreachable | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1468 GB | serverD: unreachable
 2026-12-06 20:30Z | WARNING box1 below 85% busy for 766 readings in a row with jobs pending
 2026-12-06 20:30Z | WARNING serverC below 85% busy for 118 readings in a row with jobs pending
 2026-12-06 20:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 149171 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +295,6 @@
 2026-12-07 03:35Z | box1: busy 12%, load1 1.85, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 1667 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 151.39, workers 1 (grid) + 137 (engine), 128 threads, MemAvail 1415 GB
 2026-12-07 03:35Z | WARNING box1 below 85% busy for 851 readings in a row with jobs pending
 2026-12-07 03:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 3203 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-07 03:40Z | box1: busy 15%, load1 3.24, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 1320 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 153.15, workers 1 (grid) + 138 (engine), 128 threads, MemAvail 1408 GB
+2026-12-07 03:40Z | WARNING box1 below 85% busy for 852 readings in a row with jobs pending
+2026-12-07 03:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 3503 s; ql_drivers alive before=31 restarted=[]; workers 0
