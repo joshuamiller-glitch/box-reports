@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-07 00:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-07 01:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-07 00:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -2 s; ql_drivers alive before=31 restarted=[]; workers 19
+LATEST CORES.md LINE: 2026-12-07 01:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -2 s; ql_drivers alive before=31 restarted=[]; workers 18
 
 ## UTC TIME WRITTEN
-2026-12-07 00:45Z
+2026-12-07 01:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,11 +21,11 @@ LATEST CORES.md LINE: 2026-12-07 00:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 154.2 GB; live reservations 2 (2 GB); workers 19, of which TP-adopted 19 (RSS 36.9 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 22.34, 23.81, 23.25
-  by tag: TOOLS quota 0 running 19 hungry False RSS 36.9 GB PSS 34.7 G
+Server 1 (this box): MemAvail 155.0 GB; live reservations 8 (8 GB); workers 18, of which TP-adopted 18 (RSS 29.2 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 21.06, 21.70, 22.34
+  by tag: TOOLS quota 0 running 18 hungry False RSS 29.2 GB PSS 27.1 G
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NPV_NPB04_s75_t150 (x22);TL3_NPV_NPB04_s75_t100 (x14);
+  top running jobs: TL3_NPV_NPB04_s75_t75 (x30);TL3_NPV_NPD02_s125_t150 (x8);
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
