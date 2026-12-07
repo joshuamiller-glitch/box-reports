@@ -158,7 +158,7 @@ Hourly measured rates (appended by W-PLAN each hour; format: HHZ box1 / Dallas /
 - 18:40Z box 1 ~320/h (partial hour, 11 workers), Dallas ~196/h (partial, 24 workers), A 0, B 0.
 
 <!-- ENGINE_PLAN_LIVE -->
-## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-07 04:05Z; sections 1-9 above are the written plan, this block is the measurement)
+## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-07 05:05Z; sections 1-9 above are the written plan, this block is the measurement)
 
 Measured engine set-months per clock hour (DONE marks; UTC hour; the current hour is partial):
 
@@ -169,24 +169,25 @@ Measured engine set-months per clock hour (DONE marks; UTC hour; the current hou
 | 12-07T01 | 1331 | 1331 |
 | 12-07T02 | 1971 | 1971 |
 | 12-07T03 | 4093 | 4093 |
-| 12-07T04 | 178 | 178 |
+| 12-07T04 | 1658 | 1658 |
+| 12-07T05 | 167 | 167 |
 | workers now | 0 | 0 |
-| mean of last 3 full hours | 2465 | 2465 |
+| mean of last 3 full hours | 2574 | 2574 |
 
 Hyper-thread factor for A/B: ASSUMED 0.65 (no A/B engine measurement yet).
 Engine-ready status: box 1 London engine runs seen.
 
-Hours for the engine workload (section 2 totals, no screen / with validated fast replay) at the CURRENT measured fleet rate of 2465 set-months/h; and at the rate if A and B reach Dallas-equivalent per-thread speed x 0.65 (assumed):
+Hours for the engine workload (section 2 totals, no screen / with validated fast replay) at the CURRENT measured fleet rate of 2574 set-months/h; and at the rate if A and B reach Dallas-equivalent per-thread speed x 0.65 (assumed):
 
 | N per session | set-months (no screen / screen) | hours at current fleet | hours with A and B engine-ready (projected) |
 |---|---|---|---|
-| 3 | 16700 / 13700 | 7 / 6 h | 6.8 / 5.6 h |
-| 6 | 30400 / 24500 | 12 / 10 h | 12.3 / 9.9 h |
-| 10 | 48700 / 38800 | 20 / 16 h | 19.8 / 15.7 h |
-| 20 | 94300 / 74600 | 38 / 30 h | 38.3 / 30.3 h |
-| 50 | 231400 / 182100 | 94 / 74 h | 93.9 / 73.9 h |
+| 3 | 16700 / 13700 | 6 / 5 h | 6.5 / 5.3 h |
+| 6 | 30400 / 24500 | 12 / 10 h | 11.8 / 9.5 h |
+| 10 | 48700 / 38800 | 19 / 15 h | 18.9 / 15.1 h |
+| 20 | 94300 / 74600 | 37 / 29 h | 36.6 / 29.0 h |
+| 50 | 231400 / 182100 | 90 / 71 h | 89.9 / 70.7 h |
 
-Projected engine rate with A and B engine-ready: 2465 set-months/h (box 1 + Dallas measured + 2 x 128 threads x 17 per Dallas thread x factor x 90% busy).
+Projected engine rate with A and B engine-ready: 2574 set-months/h (box 1 + Dallas measured + 2 x 128 threads x 17 per Dallas thread x factor x 90% busy).
 
 Queue inventory (set-months waiting; nothing deleted; decision list for Josh):
 
