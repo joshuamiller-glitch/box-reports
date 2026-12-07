@@ -75889,3 +75889,7 @@ LEAD TO JOSH 00:57Z: Sweep running (23:40Z order), no verdict yet. NY PM stage B
 - 01:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 01:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- LEAD TO JOSH (2026-12-07T01:31:13Z) daily data top-up STOPPED rc=3 (guard: run <= $25, per request <= $25, disk reserve 60 GB); nothing further bought; see <tmp>
+- 01:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 01:32Z WATCHDOG L3: restart FAILED
