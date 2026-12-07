@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-07 02:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-07 02:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-07 02:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 4 s; ql_drivers alive before=31 restarted=[]; workers 20
+LATEST CORES.md LINE: 2026-12-07 02:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 203 s; ql_drivers alive before=31 restarted=[]; workers 4
 
 ## UTC TIME WRITTEN
-2026-12-07 02:30Z
+2026-12-07 02:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,11 +21,11 @@ LATEST CORES.md LINE: 2026-12-07 02:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 155.0 GB; live reservations 16 (16 GB); workers 20, of which TP-adopted 20 (RSS 28.9 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 20.28, 21.13, 22.02
-  by tag: TOOLS quota 0 running 20 hungry False RSS 28.9 GB PSS 26.6 G
+Server 1 (this box): MemAvail 174.9 GB; live reservations 0 (0 GB); workers 4, of which TP-adopted 4 (RSS 8.2 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 9.80, 18.04, 21.05
+  by tag: TOOLS quota 0 running 4 hungry False RSS 8.2 GB PSS 7.8 GB
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NPV_NPB08_s125_t75 (x36);
+  top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
