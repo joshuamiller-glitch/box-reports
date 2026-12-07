@@ -76122,3 +76122,5 @@ LEAD TO JOSH 05:39Z: NY PM VERDICT (23:40Z order; exact, x4 first; whole book = 
 - 06:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 148 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 06:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 06:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 06:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 13703 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 06:34Z WATCHDOG fired: B/E/F/G
