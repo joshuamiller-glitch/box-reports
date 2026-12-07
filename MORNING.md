@@ -76278,3 +76278,6 @@ LEAD TO JOSH 08:39Z: No change since 07:38Z. All orders posted (NY PM and London
 - 09:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 09:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 09:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 09:32Z WATCHDOG L3: restart FAILED
