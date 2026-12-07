@@ -76663,3 +76663,6 @@ LEAD TO JOSH 17:00Z: No change since 15:58Z. serverC (140 workers) running the L
 - 17:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 58 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 17:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 17:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 17:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 17:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 17:32Z WATCHDOG L3: restart FAILED
