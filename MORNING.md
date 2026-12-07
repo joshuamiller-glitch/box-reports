@@ -76175,3 +76175,4 @@ G ANSWER W-SHORT 07:06Z: finished sub-agent, cron-owned; no restart needed.
 - 07:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 07:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 208 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 07:30Z WATCHDOG fired: B/E/F/G
+- lead 07:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 17303 s; ql_drivers alive before=31 restarted=[]; workers 0
