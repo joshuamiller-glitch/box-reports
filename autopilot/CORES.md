@@ -1,8 +1,3 @@
-2026-12-07 10:50Z | box1: busy 8%, load1 1.96, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 16918 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 152.47, workers 1 (grid) + 137 (engine), 128 threads, MemAvail 1411 GB
-2026-12-07 10:50Z | WARNING box1 below 85% busy for 938 readings in a row with jobs pending
-2026-12-07 10:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 29303 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-07 10:55Z | box1: busy 9%, load1 1.72, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 16573 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 153.92, workers 1 (grid) + 137 (engine), 128 threads, MemAvail 1416 GB
-2026-12-07 10:55Z | WARNING box1 below 85% busy for 939 readings in a row with jobs pending
 2026-12-07 10:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 29603 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-07 11:00Z | box1: busy 7%, load1 1.79, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 16172 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 151.41, workers 1 (grid) + 140 (engine), 128 threads, MemAvail 1410 GB
 2026-12-07 11:00Z | WARNING box1 below 85% busy for 940 readings in a row with jobs pending
@@ -299,3 +294,7 @@
 2026-12-07 19:00Z | WARNING serverC below 85% busy for 4 readings in a row with jobs pending
 2026-12-07 19:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 58703 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-07 19:00Z | HOST SLOT_HEAL PRODUCING NOTHING (19:00Z W-GRIDOPS SELF-HEAL: serverC engine slots 137 of 140 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1222754, supervisor restarts it (once per 30 min per )
+2026-12-07 19:05Z | box1: busy 13%, load1 2.49, workers 0, MemAvail 180 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 4684 (shared queues count in both; unleased, not DONE) | serverC: busy 14%, load1 9.15, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1452 GB
+2026-12-07 19:05Z | WARNING box1 below 85% busy for 1037 readings in a row with jobs pending
+2026-12-07 19:05Z | WARNING serverC below 85% busy for 5 readings in a row with jobs pending
+2026-12-07 19:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 59003 s; ql_drivers alive before=31 restarted=[]; workers 0
