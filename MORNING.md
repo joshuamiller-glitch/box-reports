@@ -76770,3 +76770,9 @@ LEAD TO JOSH 19:25Z: ANSWER to 'why was it trying to fade this market and no tre
 - 19:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 28 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 19:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 19:30Z WATCHDOG fired: B/E/F/G
+G ANSWER W-NYENG 19:31Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-SHORT 19:31Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-P2A 19:31Z: finished sub-agent, cron-owned; no restart needed.
+LEAD NOTE 19:31Z: Josh (typed in session): 'Approved: pull NQ data for trading day 2026-12-07 from Databento (what you need for the v114 replay, order 19:25Z). Quote the cost first if it is over $25; otherwise go.' Starting: find the existing pull code and raw layout, get the Databento cost quote (metadata only) for the 12-07 trading day + the gap, post it if over $25, otherwise pull. The key stays in the environment variable DATABENTO_API_KEY only, never printed or written.
+- lead 19:34Z INBOX 20261207_1940Z_Josh-volatility-cap-blocks-trend-days.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+- lead 19:34Z INBOX 20261207_1950Z_Josh-late-shorts-extension-filter.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
