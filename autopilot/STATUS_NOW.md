@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-07 01:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-07 01:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-07 01:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -2 s; ql_drivers alive before=31 restarted=[]; workers 18
+LATEST CORES.md LINE: 2026-12-07 01:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 6 s; ql_drivers alive before=31 restarted=[]; workers 17
 
 ## UTC TIME WRITTEN
-2026-12-07 01:00Z
+2026-12-07 01:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,11 +21,11 @@ LATEST CORES.md LINE: 2026-12-07 01:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 155.0 GB; live reservations 8 (8 GB); workers 18, of which TP-adopted 18 (RSS 29.2 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 21.06, 21.70, 22.34
-  by tag: TOOLS quota 0 running 18 hungry False RSS 29.2 GB PSS 27.1 G
+Server 1 (this box): MemAvail 156.5 GB; live reservations 6 (6 GB); workers 17, of which TP-adopted 17 (RSS 29.5 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 21.46, 23.10, 23.27
+  by tag: TOOLS quota 0 running 17 hungry False RSS 29.5 GB PSS 27.5 G
   cell-months finished last hour (DONE markers): 
-  top running jobs: TL3_NPV_NPB04_s75_t75 (x30);TL3_NPV_NPD02_s125_t150 (x8);
+  top running jobs: TL3_NPV_NPD02_s125_t100 (x36);
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
   state: A inventory (done) B mount md0 RAID0 of 4 NVMe as /mnt/l2, packages C rsync code+data, venv D identity (JL2 202610=642/27,487.58; JN05W2 202610 598/25,943.82) E
 
