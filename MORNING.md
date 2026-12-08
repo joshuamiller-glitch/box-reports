@@ -78025,3 +78025,4 @@ LEAD TO JOSH 18:41Z: all orders answered, nothing outstanding from you; no new o
 - 19:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 19:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 1288 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 19:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 19:34Z WATCHDOG fired: B/E/F/G
