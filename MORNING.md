@@ -77323,3 +77323,4 @@ LEAD TO JOSH 05:30Z: all orders answered, nothing outstanding. London part B run
 - 06:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 06:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-07T23  box1  1816  Dallas  1816  A  B  tot ;  12-08T00  box1  1778  Dallas  1778  A  B  tot ;  12-08T02  box1  370  Dallas  370  A  B  tot ; 
 - 06:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 06:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+LEAD TO JOSH 06:32Z: all orders answered, nothing outstanding. London part B running on serverC; no new order since 02:10Z. Lead disk 9.1 GB free; nothing deleted or released.
