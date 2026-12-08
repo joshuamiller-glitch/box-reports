@@ -77688,3 +77688,10 @@ LEAD NOTE 13:27Z: EX-FIT handed EX-GATE the extended event files (serverC _exfit
 - 13:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 13:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 13:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 13:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+LEAD NOTE 13:30Z: EX-LON London part B boundary 1 (its report): ladder DONE, 64 of 64 shards, 4,374 files, 106+ GB on serverC only. Uncapped screen at T=2026-11: 12,633 surviving cell-variants over 15 new bar families (rngor 2,274; volor 1,972; sessrng 1,745; vib 1,255; micro 1,122; qmid 1,068; tsf 1,060; dltor 735; vnorm 686; time_s 208; vrb 148; bmsgq 129; bmsg 113; drb 59; dib 59). After identical-stream and one-per-base dedupe: 306 candidate cells (tsf 42, vib 41, volor 39, rngor 38, sessrng 38, vnorm 27, dltor 23, qmid 18, micro 17, others 18). Events and tape building on serverC (10 jobs, nice 19). Next: stage-1 screen with corr/Jaccard dedupe, exact protection rows via EX-GATE, whole-book vs v114. These are screen counts, not results; nothing beats v114 yet.
+- 13:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 13:32Z WATCHDOG fired: B/E/F/G
+- 13:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 13:32Z WATCHDOG L3: restart FAILED
+- 13:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 645 min old (limit 20): re-running its cron command -> rc 1, file age now 645 min

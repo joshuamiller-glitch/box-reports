@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-08 13:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-08 13:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-08 13:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 124403 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-08 13:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 125303 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-08 13:15Z
+2026-12-08 13:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-08 13:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 180.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.04, 2.90, 2.99
+Server 1 (this box): MemAvail 180.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 1.63, 2.21, 2.65
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,5 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261207_1925Z_Josh-why-no-trend-books-today.md 20261207_1940Z_Josh-volatility-cap-blocks-trend-days.md 20261207_1950Z_Josh-late-shorts-extension-filter.md 20261208_0210Z_Josh-n0083-filter-and-lnb04-step.md 20261208_1315Z_Josh-resume-part-b-and-finish-7dec-trace.md
-- lead 13:13Z INBOX 20261208_1315Z_Josh-resume-part-b-and-finish-7dec-trace.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-INBOX ack 13:13Z: order 13:15Z (Databento answer, resume London part B, 7 Dec NY pull and trace, live-vs-engine check) - EX-LON resuming part B, pull next under
