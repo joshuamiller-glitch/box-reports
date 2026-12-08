@@ -78181,3 +78181,6 @@ LEAD NOTE 21:12Z: EX-FIT on order 21:10Z (delay question; chain figures, NOT exa
 - 21:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 88 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 21:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 21:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 21:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 21:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 21:32Z WATCHDOG L3: restart FAILED
