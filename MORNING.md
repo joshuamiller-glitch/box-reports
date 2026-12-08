@@ -77062,3 +77062,9 @@ LEAD TO JOSH 00:51Z: NY AM TRACE for 2026-12-07 on the tape to 11:37 ET (16:37Z;
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 208 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 01:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+LEAD TO JOSH 01:30Z: Status. POSTED since 00:26Z: the vr-cap exact result (no variant lowers DD; the cap costs LNB04 about +250k and protects LNB07 / LNB09 / NMC01 / NMA06), Databento pull #2 (tape to 16:37Z, $0.00) and the NY AM trace to 11:37 ET (NMA06's two shorts both passed every filter and both stopped -60; no entry-location or vr-cap rule would have prevented them). RUNNING on serverC: the swing-stop rows (234) and London part B (partly). WAITING: Databento's NQ mbp-10 passing the NY session (end was 16:37Z at 00:37Z, about 8 h behind) to trace NY PM and the rest of NY AM; LNA03 / LNG03 / NMU10 / NMA04 / NY-FIB not traced. Lead /mnt/l2 9.2 GB free (alarm 8 GB). Nothing deleted or released.
+- LEAD TO JOSH (2026-12-08T01:30:55Z) daily data top-up STOPPED rc=3 (guard: run <= $25, per request <= $25, disk reserve 60 GB); nothing further bought; see <tmp>
+- 01:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+01:32Z W-GRIDOPS SELF-HEAL: serverC engine slots 137 of 140 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3256196, supervisor restarts it (once per 30 min per host)
+- 01:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 01:32Z WATCHDOG L3: restart FAILED
