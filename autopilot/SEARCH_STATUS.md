@@ -1028,7 +1028,7 @@ Phase 1 is NOT split by session (one grid job feeds all four sessions), so the g
 - Screen numbers are naked triggers; the engine rows (NEW_BOOK_ENGINE*.md) show layers and account rules change results both ways.
 
 <!-- ENGINE_PLAN_ETAS -->
-**Phase ETAs (W-PLAN, from ENGINE_PLAN.md section 11, 2026-12-08 17:05Z):**
+**Phase ETAs (W-PLAN, from ENGINE_PLAN.md section 11, 2026-12-08 18:05Z):**
 
 - phase 1 pass 1: 9 jobs left at 9/h = 1.0 h (rate from the grid line above; sums over machines).
 - phase 1 pass 2: 10 jobs left at 10/h = 1.0 h at today's allocation.
