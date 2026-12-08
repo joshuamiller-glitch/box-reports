@@ -63,3 +63,5 @@ W-SRVD (server D new Dallas 72.46.85.15 setup; started 18:58Z; id a855ef1f755bfd
 # update 19:31Z 2026-12-07: W-NYENG, W-SHORT and W-P2A finished/cron-owned (G ANSWER in MORNING.md).
 # update 00:42Z 2026-12-08: W-NYENG and W-SHORT finished/cron-owned (G ANSWER in MORNING.md).
 02:21Z EX-FIT (agent adc2e47d6968cfce4) finished order 02:10Z; London part B continues.
+10:18Z W-NYENG: G ANSWER posted; finished sub-agent, cron-owned, no restart needed.
+10:18Z W-SHORT: G ANSWER posted; finished sub-agent, cron-owned, no restart needed.
