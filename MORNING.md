@@ -78321,3 +78321,4 @@ LEAD TO JOSH 23:27Z (EX-GATE, order 21:40Z item 4: the four verdicts re-checked 
 - 23:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 23:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-08T19  box1  146  Dallas  146  A  B  tot ;  12-08T21  box1  1224  Dallas  1224  A  B  tot ;  12-08T22  box1  182  Dallas  182  A  B  tot ; 
 - 23:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 23:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 23:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 161303 s; ql_drivers alive before=31 restarted=[]; workers 0
