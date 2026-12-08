@@ -77423,3 +77423,5 @@ LEAD TO JOSH 07:33Z: all orders answered, nothing outstanding. London part B run
 - 08:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 628 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 08:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 08:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 08:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 107303 s; ql_drivers alive before=31 restarted=[]; workers 0
+LEAD TO JOSH 08:34Z: all orders answered, nothing outstanding. London part B running on serverC; no new order since 02:10Z. Lead disk 9.1 GB free; nothing deleted or released.
