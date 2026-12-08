@@ -77920,3 +77920,8 @@ LEAD TO JOSH 16:39Z: all orders answered, nothing outstanding from you; no new o
 - 17:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 17:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 17:30Z WATCHDOG fired: B/E/F/G
+G ANSWER W-NYENG 17:30Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-SHORT 17:30Z: finished sub-agent, cron-owned; no restart needed.
+- 17:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 17:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 17:32Z WATCHDOG L3: restart FAILED
