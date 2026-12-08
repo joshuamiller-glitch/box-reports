@@ -158,35 +158,35 @@ Hourly measured rates (appended by W-PLAN each hour; format: HHZ box1 / Dallas /
 - 18:40Z box 1 ~320/h (partial hour, 11 workers), Dallas ~196/h (partial, 24 workers), A 0, B 0.
 
 <!-- ENGINE_PLAN_LIVE -->
-## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-08 02:05Z; sections 1-9 above are the written plan, this block is the measurement)
+## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-08 03:05Z; sections 1-9 above are the written plan, this block is the measurement)
 
 Measured engine set-months per clock hour (DONE marks; UTC hour; the current hour is partial):
 
 | hour (Z) | box 1 London | total |
 |---|---|---|
-| 12-07T19 | 1943 | 1943 |
-| 12-07T20 | 2297 | 2297 |
+| 12-07T20 | 2123 | 2123 |
 | 12-07T21 | 2237 | 2237 |
 | 12-07T22 | 2276 | 2276 |
 | 12-07T23 | 2038 | 2038 |
 | 12-08T00 | 1778 | 1778 |
+| 12-08T02 | 370 | 370 |
 | workers now | 0 | 0 |
-| mean of last 3 full hours | 2031 | 2031 |
+| mean of last 3 full hours | 1395 | 1395 |
 
 Hyper-thread factor for A/B: ASSUMED 0.65 (no A/B engine measurement yet).
 Engine-ready status: box 1 London engine runs seen.
 
-Hours for the engine workload (section 2 totals, no screen / with validated fast replay) at the CURRENT measured fleet rate of 2031 set-months/h; and at the rate if A and B reach Dallas-equivalent per-thread speed x 0.65 (assumed):
+Hours for the engine workload (section 2 totals, no screen / with validated fast replay) at the CURRENT measured fleet rate of 1395 set-months/h; and at the rate if A and B reach Dallas-equivalent per-thread speed x 0.65 (assumed):
 
 | N per session | set-months (no screen / screen) | hours at current fleet | hours with A and B engine-ready (projected) |
 |---|---|---|---|
-| 3 | 16700 / 13700 | 8 / 7 h | 8.2 / 6.7 h |
-| 6 | 30400 / 24500 | 15 / 12 h | 15.0 / 12.1 h |
-| 10 | 48700 / 38800 | 24 / 19 h | 24.0 / 19.1 h |
-| 20 | 94300 / 74600 | 46 / 37 h | 46.4 / 36.7 h |
-| 50 | 231400 / 182100 | 114 / 90 h | 114.0 / 89.7 h |
+| 3 | 16700 / 13700 | 12 / 10 h | 12.0 / 9.8 h |
+| 6 | 30400 / 24500 | 22 / 18 h | 21.8 / 17.6 h |
+| 10 | 48700 / 38800 | 35 / 28 h | 34.9 / 27.8 h |
+| 20 | 94300 / 74600 | 68 / 53 h | 67.6 / 53.5 h |
+| 50 | 231400 / 182100 | 166 / 131 h | 165.8 / 130.5 h |
 
-Projected engine rate with A and B engine-ready: 2031 set-months/h (box 1 + Dallas measured + 2 x 128 threads x 17 per Dallas thread x factor x 90% busy).
+Projected engine rate with A and B engine-ready: 1395 set-months/h (box 1 + Dallas measured + 2 x 128 threads x 17 per Dallas thread x factor x 90% busy).
 
 Queue inventory (set-months waiting; nothing deleted; decision list for Josh):
 
@@ -208,7 +208,7 @@ Queue inventory (set-months waiting; nothing deleted; decision list for Josh):
 | S3J | _rebuild/s3j_pending.txt | 378 | park |
 | S3 first | _rebuild/s3_first.txt | 505 | park |
 | MB | _major_b/pending.txt | 59 | park |
-| TOTAL parked / cancel candidates | | 45203 | ~22 h of the projected fleet; none runs unless a core is free |
+| TOTAL parked / cancel candidates | | 45203 | ~32 h of the projected fleet; none runs unless a core is free |
 
 ### Ladder (order 1932Z): cheapest test first, no cap, a cell leaves only by FAILING a test (core-hours: R1-R3 and R5 per-unit costs from section 11 head; UPPER BOUNDS where the pass share of the previous rung is unknown)
 
