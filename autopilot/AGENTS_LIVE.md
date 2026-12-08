@@ -65,3 +65,4 @@ W-SRVD (server D new Dallas 72.46.85.15 setup; started 18:58Z; id a855ef1f755bfd
 02:21Z EX-FIT (agent adc2e47d6968cfce4) finished order 02:10Z; London part B continues.
 10:18Z W-NYENG: G ANSWER posted; finished sub-agent, cron-owned, no restart needed.
 10:18Z W-SHORT: G ANSWER posted; finished sub-agent, cron-owned, no restart needed.
+13:16Z EX-LON ac0f3b9a2a584666a and EX-FIT adc2e47d6968cfce4 resumed on order 13:15Z.
