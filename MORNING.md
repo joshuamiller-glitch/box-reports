@@ -77475,3 +77475,8 @@ LEAD TO JOSH 08:34Z: all orders answered, nothing outstanding. London part B run
 - 09:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+LEAD TO JOSH 09:30Z: all orders answered, nothing outstanding. London part B running on serverC; no new order since 02:10Z. Lead disk 9.1 GB free; nothing deleted or released.
+- 09:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 09:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 09:32Z WATCHDOG L3: restart FAILED
+- 09:34Z WATCHDOG fired: B/E/F/G
