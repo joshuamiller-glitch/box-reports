@@ -78118,3 +78118,4 @@ LEAD NOTE 20:21Z: EX-GATE posted v114-L (MX16 = delay-15 chain + lock, nothing e
 - 20:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 20:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 20:30Z WATCHDOG fired: B/E/F/G
+- 20:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
