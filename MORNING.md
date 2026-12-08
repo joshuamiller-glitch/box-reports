@@ -77219,3 +77219,4 @@ LEAD TO JOSH 03:30Z: all orders answered, nothing outstanding. London part B run
 - 04:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 04:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 04:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 388 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
+LEAD TO JOSH 04:31Z: all orders answered, nothing outstanding. London part B running on serverC; no new order since 02:10Z. Lead disk 9.1 GB free; nothing deleted or released.
