@@ -77119,3 +77119,5 @@ LEAD NOTE 02:21Z: order 02:10Z answered by EX-FIT (exact, x4 then x1, 370 rows):
 - 02:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 02:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-07T22  box1  2276  Dallas  2276  A  B  tot ;  12-07T23  box1  2038  Dallas  2038  A  B  tot ;  12-08T00  box1  1778  Dallas  1778  A  B  tot ; 
 - 02:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 02:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+LEAD TO JOSH 02:30Z: all orders answered, nothing outstanding. 02:10Z order closed by EX-FIT: N0083 filter stays (removed = DD 119.2k vs 91.9k), LNB04 cap +1 step not adopted on DD (+252k income, DD +2.8k, walk DD 58% = bar) - your call if you want income over DD. London part B running. Lead disk 9.1 GB free; nothing deleted or released.
+- 02:32Z WATCHDOG fired: B/E/F/G
