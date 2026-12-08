@@ -77581,3 +77581,4 @@ LEAD TO JOSH 10:35Z: all orders answered, nothing outstanding. London part B is 
 - 11:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 11:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 11:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 808 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
+- 11:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 525 min old (limit 20): re-running its cron command -> rc 1, file age now 525 min
