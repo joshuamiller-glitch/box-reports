@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-09 19:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-09 19:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-09 19:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 232403 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-09 19:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 233303 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-09 19:15Z
+2026-12-09 19:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-09 19:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 179.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.66, 3.98, 4.30
+Server 1 (this box): MemAvail 179.4 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.31, 2.46, 3.20
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,5 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261209_1915Z_Josh-live-order-to-fill-delay.md 20261209_1925Z_Josh-clock-entries-lose.md 20261209_1950Z_Josh-entry-wait-is-in-the-spec.md 20261209_2005Z_Josh-live-source-answers-nypm-lock.md 20261209_2020Z_Josh-own-size-is-not-it.md
-- lead 19:15Z INBOX 20261209_2020Z_Josh-own-size-is-not-it.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+20261209_1925Z_Josh-clock-entries-lose.md 20261209_1950Z_Josh-entry-wait-is-in-the-spec.md 20261209_2005Z_Josh-live-source-answers-nypm-lock.md 20261209_2020Z_Josh-own-size-is-not-it.md 20261209_2030Z_Josh-book-by-book-forensics.md
