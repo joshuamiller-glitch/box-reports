@@ -78647,3 +78647,8 @@ LEAD TO JOSH 05:02Z (FINAL LINE of the 02:10Z fidelity order, EX-GATE; full tabl
 - 05:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 28 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 05:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 05:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 05:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- lead 05:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 182903 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 05:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 05:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 05:32Z WATCHDOG L3: restart FAILED
