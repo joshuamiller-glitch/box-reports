@@ -79093,3 +79093,7 @@ LEAD TO JOSH 12:59Z: no new order since 12:25Z (the NY-FIB scale note); all answ
 - 13:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 13:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 28 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 13:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- lead 13:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 211703 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 13:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 13:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 13:32Z WATCHDOG L3: restart FAILED
