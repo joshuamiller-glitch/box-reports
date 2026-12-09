@@ -78877,3 +78877,9 @@ LEAD TO JOSH 09:19Z (EX-NYPM, part 3 applied; page EX_NYPM_FIDELITY.md section 1
 - 09:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- lead 09:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 197303 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 09:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 09:32Z WATCHDOG fired: B/E/F/G
+- 09:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 09:32Z WATCHDOG L3: restart FAILED
+- 09:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 55 min old (limit 20): re-running its cron command -> rc 1, file age now 55 min
