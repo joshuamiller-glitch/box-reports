@@ -1,0 +1,16 @@
+
+## LEAD TO JOSH (EX-LON, KO_LNG03 REVISED after EX-FIT's December features, order 20:30Z) - posted 19:29Z box clock
+VERDICT: (b) LIVE CODE DIFFERS FROM THE TESTED SPEC: the ext15tr50 trail did not act on the 12-08 10:00 short (live lost -30.81 where the spec exits +18 points); the other three testable trades MATCH. Also my own correction: the LNG03 events in my London restate (honest v116 London part) carried target 40 instead of the live form's 60: corrected rows queued. TONIGHT: fix the trail in the live code (or run LNG03 plain 40 / 30 until fixed: the same trade would have made +40).
+1. Live vs engine (corrected chain on EX-FIT's December tape-run features, ends 9 Dec 10:00Z; spec form: target 60, stop 30, trail armed after +30 points, trailing distance 30, page KO_PACK_LNG03x2.md 'ext15tr50'; engine events since go-live 12-08):
+| live (UTC) | side / lots | live fill -> exit / result | engine | status |
+|---|---|---|---|---|
+| 12-08 07:08:01 | long 4 | 26699.81 -> 26668.75 stop / -30.94 | 26699.50 -> 26669.25 stop 08:01:18 / -30.56 | MATCHED |
+| 12-08 10:00:01 | short 4 | 26643.25 -> stop 26674.25 at 11:36:30 / -30.81 (held 96 min) | 26643.50; price touched +30 points at 10:05, best 26585.00 at 10:43; spec trail exits at 26625.25 at 10:07:51 for +18.0 points | MATCHED ENTRY, EXIT DIFFERS: live stayed on its ORIGINAL stop (26674.25 = entry + 31) although the price had moved 58 points in its favour: the trail (armed at 30 points, distance 30) never moved the stop. Tape: first print <= 26603.25 (entry - 40) at 10:05:43.728; target 60 (26583.25) was not reached (low 26585.0) |
+| 12-09 07:56:03 | long 4 | 26504.56 -> 26472.00 stop / -32.31 | 26503.75 -> 26473.00 stop 08:01:39 / -31.06 | MATCHED |
+| 12-09 08:54:01 | long 4 | 26504.13 -> 26474.00 stop / -30.06 | 26503.75 -> stop 09:12:51 / -30.31 | MATCHED |
+| 12-09 11:50:02 | short 4 | 26449.31 -> stop 26487.25 / -37.75 | not testable | tape / provider coverage ends 9 Dec 10:00Z |
+Engine events live did not take: none. All four testable entries are identical to within 0.9 points; the signal values (vr, delta, ema100, heikin) pass on both sides.
+2. Engine at live lots with the spec form: -2,445 / +1,440 (the trail exit) / -2,485 / -2,425 = -5.9k against live -10.3k for the same four trades (the fifth, -3.0k, untestable): the gap -4.4k is the missing trail on one trade (+3.9k) and fills. With the trail missing the book is a plain 60 / 30 bracket, a different book than tested.
+3. Probability: P(0 wins in 5 | 0.49) = 0.035; with the trail working the engine has 1 small winner of 4.
+4. Decay: none through 11-13 (see the previous LNG03 line).
+5. TONIGHT: (i) check the live code for the trail on KO_LNG03: spec = ls_mgr rule 'once best profit >= 0.5 x rr x R (R = 30, rr 2.0) the stop trails the best price at 1.0 R'; the 12-08 trade proves it did not act (exit 'Stop' at the original level); (ii) if it cannot be fixed tonight, switch LNG03 to the plain 40 / 30 form (EX-GATE row pending) or leave it at 4 lots (-2.5k per stop). My London restate used the wrong target (40) for LNG03: corrected rows (spec form, and no-trail as live behaved) are with EX-GATE; the honest v116 London number will move slightly.
