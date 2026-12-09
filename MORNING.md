@@ -78489,3 +78489,4 @@ LEAD NOTE 02:18Z: EX-NYPM redid the 7 Dec checks on the right rows (page autopil
 - 02:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 02:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 148 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 02:30Z WATCHDOG fired: B/E/F/G
+- lead 02:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 172103 s; ql_drivers alive before=31 restarted=[]; workers 0
