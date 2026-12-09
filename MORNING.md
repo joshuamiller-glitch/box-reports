@@ -80078,3 +80078,7 @@ LEAD TO JOSH 21:26Z (hourly): STATE BEFORE THE 23:00Z GLOBEX OPEN (box clock; th
 - 21:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 328 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 21:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 21:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 21:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 21:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 21:32Z WATCHDOG L3: restart FAILED
+21:34Z W-GRIDOPS SELF-HEAL: serverC engine slots 0 of 140 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 119629, supervisor restarts it (once per 30 min per host)
