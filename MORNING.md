@@ -78822,3 +78822,4 @@ LEAD TO JOSH 08:06Z (EX-GATE, THE CLEAN TABLE of the fidelity order, posted in t
 - 08:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 208 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 08:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 08:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 08:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 193703 s; ql_drivers alive before=31 restarted=[]; workers 0
