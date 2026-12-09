@@ -79306,3 +79306,8 @@ LEAD TO JOSH 16:59Z: no new order since 14:20Z; all answered. serverC: your repo
 - 17:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 17:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 17:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- lead 17:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 226103 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 17:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 17:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 17:32Z WATCHDOG L3: restart FAILED
+- 17:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 95 min old (limit 20): re-running its cron command -> rc 1, file age now 95 min
