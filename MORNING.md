@@ -80130,3 +80130,4 @@ LEAD TO JOSH 22:28Z (EX-GATE, EXACT, whole book x4, HISTORY rows 37 of 37 months
 - 22:30Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 30 min old (limit 20): re-running its cron command -> rc 1, file age now 30 min
 - 22:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 22:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 22:32Z WATCHDOG fired: B/E/F/G
