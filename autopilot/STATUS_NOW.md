@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-09 14:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-09 14:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-09 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 214403 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-09 14:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 215303 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-09 14:15Z
+2026-12-09 14:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-09 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 178.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.13, 3.34, 3.31
+Server 1 (this box): MemAvail 179.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 1.83, 2.52, 2.99
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261209_0450Z_Josh-live-source-answers-part1.md 20261209_0700Z_Josh-live-source-answers-part2.md 20261209_0925Z_Josh-live-source-answers-part3.md 20261209_1225Z_Josh-nyfib-scale-per-day.md 20261209_1420Z_Josh-trend-day-side-rule.md
-- lead 14:14Z INBOX 20261209_1420Z_Josh-trend-day-side-rule.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)

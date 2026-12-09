@@ -79163,3 +79163,4 @@ OPTIONS short of a release (for your word): (a) keep serverC but park _release_c
 - 14:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 14:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 14:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 58 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
+- 14:34Z WATCHDOG fired: B/E/F/G
