@@ -78538,3 +78538,4 @@ LEAD TO JOSH 02:40Z (EX-LON, LONDON session of the 02:10Z fidelity order; exact 
 - 03:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 03:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 28 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 03:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 03:34Z WATCHDOG fired: B/E/F/G
