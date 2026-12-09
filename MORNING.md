@@ -78421,3 +78421,8 @@ LEAD TO JOSH 01:06Z (EX-GATE, order 21:40Z item 2: SCALING GUIDE x2..x6 on the n
 - 01:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 01:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- LEAD TO JOSH (2026-12-09T01:31:46Z) daily data top-up STOPPED rc=3 (guard: run <= $25, per request <= $25, disk reserve 60 GB); nothing further bought; see <tmp>
+- 01:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 01:32Z WATCHDOG L3: restart FAILED
+- 01:34Z WATCHDOG fired: B/E/F/G
