@@ -78981,3 +78981,5 @@ LEAD TO JOSH 10:48Z: no new order since 09:25Z (part 3); all answered; nothing i
 - 11:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 11:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE:  12-09T06  box1  1244  Dallas  1244  A  B  tot ;  12-09T07  box1  1111  Dallas  1111  A  B  tot ;  12-09T08  box1  230  Dallas  230  A  B  tot ; 
 - 11:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 11:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 11:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- 11:34Z WATCHDOG fired: B/E/F/G
