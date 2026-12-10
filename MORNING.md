@@ -80627,3 +80627,4 @@ LEAD TO JOSH 04:17Z (hourly; NEW-BOOK SEARCH, box clock): WHY serverC'S GRID WRO
 - 04:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_142m)
 - 04:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
 04:50Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 04:54Z W-COMBO RESELECT-NYPM [loop nypm-stay-w] HB nypm-stay-w | step done/0 | waiting_on 0 sets | last_progress 02:24Z | pid 998911 | basis b [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]

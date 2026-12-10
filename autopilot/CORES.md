@@ -1,7 +1,3 @@
-2026-12-09 21:45Z | WARNING box1 below 85% busy for 14 readings in a row with jobs pending
-2026-12-09 21:45Z | WARNING serverC below 85% busy for 5 readings in a row with jobs pending
-2026-12-09 21:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 241403 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-09 21:50Z | box1: busy 8%, load1 1.93, workers 0, MemAvail 180 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.28, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1468 GB
 2026-12-09 21:50Z | WARNING box1 below 85% busy for 15 readings in a row with jobs pending
 2026-12-09 21:50Z | WARNING serverC below 85% busy for 6 readings in a row with jobs pending
 2026-12-09 21:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 241703 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +294,8 @@
 2026-12-10 04:45Z | WARNING box1 below 85% busy for 10 readings in a row with jobs pending
 2026-12-10 04:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 12 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 04:45Z | LEAD SILENT 40 MIN (no real lead note in MORNING.md for 45 min)
+2026-12-10 04:50Z | box1: busy 10%, load1 2.69, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 14810 / server2-eligible 15375 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 258.77, workers 97 (grid) + 116 (engine), 128 threads, MemAvail 1056 GB
+2026-12-10 04:50Z | WARNING box1 below 85% busy for 11 readings in a row with jobs pending
+2026-12-10 04:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 11 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-10 04:50Z | LEAD SILENT 40 MIN (no real lead note in MORNING.md for 50 min)
+2026-12-10 04:50Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 1/24)
