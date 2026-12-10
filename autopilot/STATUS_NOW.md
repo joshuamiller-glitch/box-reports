@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-10 18:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-10 18:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-10 18:00Z | box1: busy 67%, load1 19.70, workers 0, MemAvail 131 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 99%, load1 147.30, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1152 GB
+LATEST CORES.md LINE: 2026-12-10 18:15Z | box1: busy 89%, load1 29.82, workers 0, MemAvail 130 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 94%, load1 134.99, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1198 GB
 
 ## UTC TIME WRITTEN
-2026-12-10 18:00Z
+2026-12-10 18:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-10 18:00Z | box1: busy 67%, load1 19.70, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 131.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 19.70, 25.37, 28.77
+Server 1 (this box): MemAvail 130.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 29.82, 30.38, 29.65
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261210_1741Z_Josh-ny-node-stop.md 20261210_1744Z_Josh-ny-node-protection-first.md 20261210_1747Z_Josh-npatr-npa10-out.md 20261210_1753Z_Josh-ny-node-keep-at-it.md 20261210_1757Z_Josh-fast-failure-all-books.md
+20261210_1753Z_Josh-ny-node-keep-at-it.md 20261210_1757Z_Josh-fast-failure-all-books.md 20261210_1809Z_Josh-fast-failure-definition.md 20261210_1812Z_Josh-near-target-protection.md 20261210_1816Z_Josh-stall-take-all-books.md
