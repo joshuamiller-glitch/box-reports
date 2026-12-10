@@ -1,4 +1,4 @@
-# GRID TOP, merged over two hosts (W-OPS, 2026-12-10T04:42:02Z)
+# GRID TOP, merged over two hosts (W-OPS, 2026-12-10T05:12:01Z)
 
 box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 495 rows (crc32 % 8 in 3..7). Ranking: cell_pctile desc, L6M_pts desc. Screen only.
 
@@ -44,8 +44,8 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |            11 | serverC | kagi_10        | levels.levels_vwap.break_native          | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5240 |      1637 |             1 |
 |            12 | serverC | micro_B500     | structure.structure_libpattern.rangeexp  | {"k": 1.5}                          | sym15u     | both   |      5166 |      2741 |             1 |
 |            13 | serverC | swing_atr_0.4  | levels.levels_round.reject_native        | {"tol": 1.0, "conf": "body"}        | sym15u     | both   |      5128 |      2732 |             1 |
-|            14 | serverC | wrenko_14      | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
-|            15 | serverC | trend_14       | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
+|            14 | serverC | trend_14       | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
+|            15 | serverC | wrenko_14      | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
 |            16 | serverC | swing_atr_0.25 | levels.levels_vwap.break_native          | {"n": 2, "k": 0.25}                 | sym15u     | both   |      5123 |      2755 |             1 |
 |            17 | serverC | lbrk_3_40      | book.book_imb.delta_follow               | {"lv": 1, "thr": 0.2}               | plain60/60 | both   |      5122 |      2376 |             1 |
 |            18 | serverC | micro_B200     | barnative.barnative_delta.imb            | {"smooth": 1, "thr": 0.1}           | sym15u     | both   |      5118 |      1538 |             1 |
