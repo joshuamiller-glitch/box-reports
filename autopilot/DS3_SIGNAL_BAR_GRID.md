@@ -1,7 +1,7 @@
 # DS3_SIGNAL_BAR_GRID - whole trigger library x every bar row x session (W-GRIDA), FIRST PASS, NAKED SCREEN
 VERDICT (data ends 2026-11-12; naked screen with bar-scaled brackets, no layers, NOT an engine verdict; first heat table on built bars; nulls: random-entry replicas randd8a,randd8ax,randd8b,randd8bx): see the headline table - a trigger x bar counts only by EXCESS over the null distribution of the BEST pick; nothing here is a pass until the engine row with layers exists.
 
-Header: pick window end = newest data week (2026-11-12); refit date = every 2 weeks, this table refreshed 2026-12-10 02:47Z; trials counted = number of cells (below); correction = best-pick null (random-entry replicas, shifted labels 2/3/5 weeks), no White/SPA at screen level; PBO not computed here; selection = walk-forward rolling (trailing 26 weeks pick, next 2 weeks scored), all numbers out of sample; prior-year flags AMBER 15-30% / RED >30% worse than doing nothing; data end 2026-11-12. Spec: autopilot/PREREG_SIGNAL_BAR_GRID.md.
+Header: pick window end = newest data week (2026-11-12); refit date = every 2 weeks, this table refreshed 2026-12-10 03:23Z; trials counted = number of cells (below); correction = best-pick null (random-entry replicas, shifted labels 2/3/5 weeks), no White/SPA at screen level; PBO not computed here; selection = walk-forward rolling (trailing 26 weeks pick, next 2 weeks scored), all numbers out of sample; prior-year flags AMBER 15-30% / RED >30% worse than doing nothing; data end 2026-11-12. Spec: autopilot/PREREG_SIGNAL_BAR_GRID.md.
 
 **CORRECTION 02:30Z (read first): every random-entry null file produced by the fast path before 02:30Z was an exact COPY of the real result (the fast runner did not recognise the tag p1randN), so all earlier excess / percentile / null columns and the claim of null draws were INVALID (excess 0.0, percentile 1.00 = no null). 31,413 such files were deleted; the 1,411 legacy-runner null files are valid. Nulls are being regenerated; a null column is shown only when the null pool covers >= 80% of the real pool, otherwise it reads NO NULL YET. Real results are unaffected.**
 
@@ -40,7 +40,7 @@ Header: pick window end = newest data week (2026-11-12); refit date = every 2 we
 | p1rand9 | 459 | 400 | 0.000 | -0.66 / -0.59 / -0.59 / -0.98 | YES | {"Asia": null, "London": null, "NYAM": null, "NYPM": null} |  |
 Draws per cell = number of accepted null tags covering the pool (see per-session null_cover); needs >= 5 before any LEAD label.
 
-**STATUS (PARTIAL until pass 1 completes; refreshed 2026-12-10 02:47Z):** result files per tag {"bench14": 1, "bench7": 1, "bfl17test": 1, "bfl7test": 1, "d8real": 0, "d8realx": 1, "p1rand1": 27070, "p1rand2": 27132, "p1rand3": 6, "p1rand4": 6, "p1rand5": 5, "p1real": 27191, "p1realx": 1, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1626}; bar families present as columns: ACTIVITY, ACTIVITY(book), ANCHORED, COMPOSITE, FOOTPRINT, INFORMATION, INFORMATION(book), PRICE, PROFILE, SESSION-RELATIVE, SMOOTHING, TIME, UNKNOWN; null draws per cell (random-entry replicas in the scored sessions): {"Asia": 2, "London": 2, "NYAM": 2, "NYPM": 2}; live-seven baseline: IN (125 rows). Sessions published: Asia, London, NYAM, NYPM (a session whose scoring failed is simply absent). Next refresh within 30 min (gcycle).
+**STATUS (PARTIAL until pass 1 completes; refreshed 2026-12-10 03:23Z):** result files per tag {"bench14": 1, "bench7": 1, "bfl17test": 1, "bfl7test": 1, "d8real": 0, "d8realx": 1, "p1rand1": 27093, "p1rand2": 27132, "p1rand3": 7, "p1rand4": 7, "p1rand5": 6, "p1real": 27205, "p1realx": 1, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1626}; bar families present as columns: ACTIVITY, ACTIVITY(book), ANCHORED, COMPOSITE, FOOTPRINT, INFORMATION, INFORMATION(book), PRICE, PROFILE, SESSION-RELATIVE, SMOOTHING, TIME, UNKNOWN; null draws per cell (random-entry replicas in the scored sessions): {"Asia": 2, "London": 2, "NYAM": 2, "NYPM": 2}; live-seven baseline: IN (125 rows). Sessions published: Asia, London, NYAM, NYPM (a session whose scoring failed is simply absent). Next refresh within 30 min (gcycle).
 
 **Every number on this page comes from: PASS 1 (coarse grid: 2-3 settings per variant spanning the range; brackets plain 60/60 + sym15u; real + rand1/rand2 nulls; long/short = side split).**
 
@@ -51,8 +51,8 @@ Draws per cell = number of accepted null tags covering the pool (see per-session
 4. Needs in D7: trigger modules are bar-indicator only (no new feed) except book/tape families flagged in TRIGGER_REGISTRY.md; non-time bars need a custom BarsType (BAR_REGISTRY.md).
 5. Next: top cells -> live layers (fast replay) -> exact JL3 engine with controls (identity first); then Asia.
 
-## Progress (2026-12-10 02:47Z)
-COVERAGE (this table is PARTIAL while pass 1 runs): result files per tag {"bench14": 1, "bench7": 1, "bfl17test": 1, "bfl7test": 1, "d8real": 0, "d8realx": 1, "p1rand1": 27070, "p1rand2": 27132, "p1rand3": 6, "p1rand4": 6, "p1rand5": 5, "p1real": 27191, "p1realx": 1, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1626}; loop status: 2026-12-10T02:44Z rows=495 mods=147 todo=18176 running=0. 
+## Progress (2026-12-10 03:23Z)
+COVERAGE (this table is PARTIAL while pass 1 runs): result files per tag {"bench14": 1, "bench7": 1, "bfl17test": 1, "bfl7test": 1, "d8real": 0, "d8realx": 1, "p1rand1": 27093, "p1rand2": 27132, "p1rand3": 7, "p1rand4": 7, "p1rand5": 6, "p1real": 27205, "p1realx": 1, "randd8a": 0, "randd8ax": 0, "randd8b": 0, "randd8bx": 0, "real": 1626}; loop status: 2026-12-10T03:09Z rows=495 mods=147 todo=7506 running=0. 
 Cells scored per session: {"Asia": 11813355, "London": 12777762, "NYAM": 13942723, "NYPM": 13954138}
 
 ## London
@@ -564,1503 +564,1561 @@ Live bar per book used here: EXACT live bars: K7 tm180 (3-min), M7 tm60 (1-min),
 ### London (level modules)
 | module | variant (entry type / definition) | best bar row | params | bracket / side | trades L6M | L6M pts | 2023 | 2024 | 2025 | 2026 | pass | bar rows with data |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| sd5 | reject | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 50 | 172 | 102 | -106 | 245 | 569 | 1 | 2 |
-| sd5 | reject_native | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 50 | 172 | 102 | -106 | 245 | 569 | 1 | 2 |
-| sdx15 | break | dol_6000 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 86 | 1280 | 474 | -825 | -291 | 1218 | 1 | 3 |
-| sdx15 | lim_mid | dol_6000 | {"d": "B", "F": 9, "tgt": "opp"} | sym15u / both | 43 | 726 | -465 | 113 | -1133 | 424 | 1 | 3 |
-| sdx15 | lim_prox | dol_6000 | {"d": "B", "F": 9, "tgt": "opp"} | sym15u / both | 42 | 864 | -465 | -10 | -735 | 203 | 1 | 3 |
-| sdx15 | rej | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 422 | 1347 | 275 | 85 | 1543 | 1993 | 1 | 3 |
-| sdx15 | rej_flow | dol_500 | {"d": "A", "F": 0} | sym15u / both | 70 | 546 | -420 | -503 | -793 | -61 | 1 | 3 |
-| sdx15 | rej_native | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 507 | 1378 | 358 | -614 | -858 | 1056 | 1 | 3 |
-| sdx15 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 507 | 1378 | 358 | -614 | -858 | 1056 | 1 | 3 |
-| sdx15 | retest | dol_6000 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 31 | 642 | 135 | -390 | -419 | -34 | 1 | 3 |
-| sdx3 | break | dol_500 | {"d": "B", "F": 9, "n": 1} | plain60/60 / both | 234 | 802 | -203 | -405 | -294 | -317 | 1 | 3 |
-| sdx3 | lim_mid | dol_500 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 261 | 1870 | -999 | 307 | -431 | 3277 | 1 | 3 |
-| sdx3 | lim_prox | dol_500 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 254 | 2542 | -660 | 336 | 238 | 4583 | 1 | 3 |
-| sdx3 | rej | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / long | 121 | 1363 | 829 | 1588 | -940 | 2490 | 1 | 3 |
-| sdx3 | rej_flow | dol_500 | {"d": "B", "F": 9} | sym15u / both | 96 | 998 | 238 | -855 | 370 | 1341 | 1 | 3 |
-| sdx3 | rej_native | dol_6000 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 185 | 1586 | 352 | 849 | -986 | 1392 | 1 | 3 |
-| sdx3 | rej_zone | dol_350 | {"d": "B", "F": 9, "tgt": "opp"} | sym15u / both | 171 | 1672 | 686 | 15 | 32 | 1057 | 1 | 3 |
-| sdx3 | retest | dol_6000 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / long | 89 | 728 | -177 | 22 | -860 | 1101 | 1 | 3 |
-| sdx30 | break | dol_6000 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 50 | 22 | -737 | -887 | -5 | -44 | 1 | 3 |
-| sdx30 | lim_mid | dol_6000 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 97 | 1708 | 367 | 522 | 155 | 1960 | 1 | 3 |
-| sdx30 | lim_prox | dol_6000 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 88 | 1737 | 253 | -133 | -244 | 1808 | 1 | 3 |
-| sdx30 | rej | dol_350 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / short | 57 | 611 | 549 | 195 | -311 | 910 | 1 | 3 |
-| sdx30 | rej_flow | dol_350 | {"d": "A", "F": 0} | sym15u / both | 31 | 595 | 340 | 318 | -802 | 812 | 1 | 3 |
-| sdx30 | rej_native | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 129 | 919 | 561 | 238 | -267 | 1121 | 1 | 3 |
-| sdx30 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 101 | 340 | -6 | -81 | -413 | 425 | 1 | 3 |
-| sdx5 | break | dol_350 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 175 | 2163 | 178 | 975 | 357 | 1809 | 1 | 2 |
-| sdx5 | lim_mid | dol_350 | {"d": "A", "F": 0, "tgt": "opp"} | plain60/60 / both | 611 | 2358 | 295 | 579 | 398 | 3264 | 1 | 2 |
-| sdx5 | lim_prox | dol_350 | {"d": "A", "F": 0, "tgt": "opp"} | plain60/60 / both | 572 | 2492 | -318 | -767 | 467 | 2734 | 1 | 2 |
-| sdx5 | rej | dol_350 | {"d": "B", "F": 9, "tol": 0.5} | plain60/60 / both | 245 | 1420 | -254 | -2108 | 971 | 1376 | 1 | 2 |
-| sdx5 | rej_flow | dol_350 | {"d": "E", "F": 9} | plain60/60 / short | 175 | 450 | -50 | -378 | -519 | -526 | 1 | 2 |
-| sdx5 | rej_native | dol_500 | {"d": "B", "F": 9, "tol": 0.5} | plain60/60 / both | 289 | 1530 | -1241 | -1512 | 1147 | 874 | 1 | 2 |
-| sdx5 | rej_zone | dol_350 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / long | 103 | 1190 | -365 | 847 | 667 | 1009 | 1 | 2 |
-| sdx5 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / short | 55 | 478 | 80 | -634 | -109 | 504 | 1 | 2 |
-| sdx60 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / long | 116 | 682 | -89 | 149 | 509 | 1066 | 1 | 2 |
-| sdx60 | lim_prox | dol_500 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 46 | 522 | -89 | -1099 | -798 | 433 | 1 | 2 |
-| sdx60 | rej | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / long | 52 | 566 | -112 | 684 | 627 | 880 | 1 | 2 |
-| sdx60 | rej_flow | dol_500 | {"d": "E", "F": 9} | sym15u / long | 30 | 302 | 286 | 59 | -60 | 298 | 1 | 2 |
-| sdx60 | rej_native | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / long | 66 | 759 | -78 | 608 | 699 | 817 | 1 | 2 |
-| sdx60 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / long | 66 | 759 | -78 | 608 | 699 | 817 | 1 | 2 |
-| sdx_renko28 | break | dol_350 | {"d": "E", "F": 9, "n": 1} | sym15u / long | 66 | 992 | -94 | -121 | 68 | 2022 | 1 | 2 |
-| sdx_renko28 | lim_mid | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / long | 389 | 1533 | 221 | 349 | 249 | 2284 | 1 | 2 |
-| sdx_renko28 | lim_prox | dol_350 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / long | 138 | 1371 | -300 | 901 | -378 | 2329 | 1 | 2 |
-| sdx_renko28 | rej | dol_350 | {"d": "B", "F": 0, "tol": 0.5} | plain60/60 / both | 109 | 841 | -135 | 472 | 1890 | 446 | 1 | 2 |
-| sdx_renko28 | rej_flow | dol_350 | {"d": "E", "F": 0} | plain60/60 / both | 137 | 639 | 351 | -677 | 1111 | 521 | 1 | 2 |
-| sdx_renko28 | rej_native | dol_500 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 244 | 1564 | -622 | 717 | -706 | 1249 | 1 | 2 |
-| sdx_renko28 | rej_zone | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / long | 115 | 626 | 366 | 955 | -462 | 995 | 1 | 2 |
-| sdx_renko28 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / long | 34 | 331 | -200 | 146 | 609 | 815 | 1 | 2 |
-| sdx_rng28 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 237 | 1402 | 1378 | 584 | -225 | 1598 | 1 | 2 |
-| sdx_rng28 | lim_mid | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 798 | 2508 | 680 | -162 | -796 | 2678 | 1 | 2 |
-| sdx_rng28 | lim_prox | dol_350 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 280 | 2430 | -369 | -1659 | 262 | 2681 | 1 | 2 |
-| sdx_rng28 | rej | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / long | 119 | -6 | 807 | 77 | -84 | 183 | 1 | 2 |
-| sdx_rng28 | rej_flow | dol_500 | {"d": "E", "F": 9} | sym15u / long | 101 | -272 | -7 | -885 | 218 | 636 | 1 | 2 |
-| sdx_rng28 | rej_native | dol_500 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / long | 140 | 345 | 359 | 657 | -1864 | 565 | 1 | 2 |
-| sdx_rng28 | rej_zone | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / both | 520 | 594 | -203 | 1801 | -475 | 120 | 1 | 2 |
-| sdx_rng28 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / long | 159 | 286 | -474 | 685 | 151 | 755 | 1 | 2 |
-| sdx_vol1100 | break | dol_350 | {"d": "B", "F": 9, "n": 1} | sym15u / short | 35 | 892 | 180 | -272 | -154 | 1245 | 1 | 2 |
-| sdx_vol1100 | lim_mid | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 257 | 1675 | 399 | -2288 | 1560 | 4777 | 1 | 2 |
-| sdx_vol1100 | lim_prox | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 250 | 1809 | -42 | -1823 | 1222 | 3536 | 1 | 2 |
-| sdx_vol1100 | rej | dol_350 | {"d": "B", "F": 0, "tol": 0.5} | plain60/60 / short | 55 | 894 | -79 | -60 | 77 | 933 | 1 | 2 |
-| sdx_vol1100 | rej_flow | dol_350 | {"d": "E", "F": 0} | sym15u / short | 67 | 1136 | -141 | -656 | 353 | 1458 | 1 | 2 |
-| sdx_vol1100 | rej_native | dol_350 | {"d": "B", "F": 0, "tol": 0.5} | sym15u / both | 114 | 1070 | -345 | -635 | -277 | 883 | 1 | 2 |
-| sdx_vol1100 | rej_zone | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / both | 429 | 1189 | -916 | 1584 | -1594 | 1449 | 1 | 2 |
-| sdx_vol1100 | retest | dol_500 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / short | 51 | 449 | 233 | -827 | -262 | -98 | 1 | 2 |
-| fib15 | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 237 | 2095 | -547 | 597 | -492 | 4406 | 1 | 3 |
-| fib15 | break_native | dol_6000 | {"n": 3, "k": 0.5} | plain60/60 / long | 173 | 1229 | -39 | -538 | 427 | 853 | 1 | 3 |
-| fib15 | false_break | dol_6000 | {"M": 3, "k": 0.5} | sym15u / long | 104 | 198 | 664 | 471 | 15 | 892 | 1 | 3 |
-| fib15 | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / long | 98 | 609 | 474 | 738 | 16 | 1243 | 1 | 3 |
-| fib15 | pullback | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / long | 216 | 578 | -226 | -428 | -434 | 750 | 1 | 3 |
-| fib15 | pullback_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / long | 232 | 1142 | -249 | -601 | -79 | 1349 | 1 | 3 |
-| fib15 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 238 | 2307 | -989 | -835 | 1849 | 1735 | 1 | 3 |
-| fib15 | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 250 | 2046 | -1020 | 6 | 2093 | 2492 | 1 | 3 |
-| fib15 | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 231 | 1999 | 142 | 1014 | -32 | 877 | 1 | 3 |
-| fib15 | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 241 | 1983 | -18 | 2260 | -875 | -23 | 1 | 3 |
-| fib5 | break | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 649 | 865 | 116 | -690 | 1370 | 956 | 1 | 2 |
-| fib5 | break_native | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 263 | 980 | 969 | -354 | -710 | 32 | 1 | 2 |
-| fib5 | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / long | 323 | 153 | 212 | 42 | -206 | 104 | 1 | 2 |
-| fib5 | false_break_native | dol_350 | {"M": 3, "k": 0.5} | plain60/60 / long | 330 | 195 | 282 | -179 | -504 | 210 | 1 | 2 |
-| fib5 | pullback | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 239 | 503 | -234 | 274 | 1550 | 246 | 1 | 2 |
-| fib5 | pullback_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 250 | 828 | -83 | 184 | 1350 | 579 | 1 | 2 |
-| fib5 | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 631 | 1571 | 442 | 1194 | -646 | 2855 | 1 | 2 |
-| fib5 | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / long | 134 | 1026 | 145 | -245 | -671 | 1805 | 1 | 2 |
-| fib5 | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 244 | 2158 | 46 | 3215 | -368 | 1423 | 1 | 2 |
-| fib5 | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 244 | 2158 | 46 | 3215 | -368 | 1423 | 1 | 2 |
-| fib60 | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 187 | 1894 | -2 | 1604 | -1096 | 1487 | 1 | 3 |
-| fib60 | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 183 | 1539 | -1154 | -483 | -696 | -688 | 1 | 3 |
-| fib60 | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 198 | 1925 | -325 | -310 | -229 | 813 | 1 | 3 |
-| fib60 | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 199 | 1742 | -741 | -208 | 264 | 99 | 1 | 3 |
-| fib60 | pullback | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 134 | 367 | -377 | 226 | -1391 | -263 | 1 | 3 |
-| fib60 | pullback_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / long | 74 | 348 | -423 | -23 | -587 | -473 | 1 | 3 |
-| fib60 | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 442 | 1799 | 225 | -696 | 1370 | 1643 | 1 | 3 |
-| fib60 | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 510 | 1125 | 963 | -1061 | -1064 | 498 | 1 | 3 |
-| fib60 | retest | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 395 | 2543 | 120 | -359 | 2776 | 1391 | 1 | 3 |
-| fib60 | retest_native | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 416 | 1941 | 471 | -655 | 2481 | 638 | 1 | 3 |
-| fibr_dev | break | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 638 | 1333 | -440 | -1715 | 485 | -1256 | 1 | 3 |
-| fibr_dev | break_native | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 638 | 1333 | -440 | -1715 | 485 | -1256 | 1 | 3 |
-| fibr_dev | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / both | 633 | 662 | -746 | -1920 | -358 | -1490 | 1 | 3 |
-| fibr_dev | false_break_native | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / both | 633 | 662 | -746 | -1920 | -358 | -1490 | 1 | 3 |
-| fibr_dev | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 664 | 1364 | 497 | -2084 | -2923 | -2178 | 1 | 3 |
-| fibr_dev | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 685 | 2174 | -110 | -1858 | -2517 | -951 | 1 | 3 |
-| fibr_dev | retest | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 630 | 1415 | 190 | -2227 | -1337 | -212 | 1 | 3 |
-| fibr_dev | retest_native | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 659 | 1518 | 385 | -2534 | -2378 | -1025 | 1 | 3 |
-| fibr_pd | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 197 | 2609 | 794 | 306 | 1054 | 1531 | 1 | 3 |
-| fibr_pd | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 202 | 1876 | 434 | 772 | -2073 | 2016 | 1 | 3 |
-| fibr_pd | false_break | dol_6000 | {"M": 2, "k": 0.5} | sym15u / long | 86 | 766 | -27 | -14 | -291 | 1386 | 1 | 3 |
-| fibr_pd | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 189 | 1356 | 683 | -739 | -556 | 790 | 1 | 3 |
-| fibr_pd | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | plain60/60 / long | 118 | 1465 | -139 | -5 | -997 | 1447 | 1 | 3 |
-| fibr_pd | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 232 | 1899 | 590 | 989 | -1632 | 584 | 1 | 3 |
-| fibr_pd | retest | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / both | 137 | 1421 | -458 | -85 | -2669 | 1305 | 1 | 3 |
-| fibr_pd | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 173 | 1856 | -483 | 447 | -2309 | 1174 | 1 | 3 |
-| piv_cama | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 216 | 2096 | -93 | -648 | -4345 | 2382 | 1 | 2 |
-| piv_cama | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 216 | 2096 | -93 | -648 | -4345 | 2382 | 1 | 2 |
-| piv_cama | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 215 | 2317 | -220 | -670 | -4345 | 2604 | 1 | 2 |
-| piv_cama | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 215 | 2317 | -220 | -670 | -4345 | 2604 | 1 | 2 |
-| piv_cama | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 101 | 25 | 218 | -1251 | 445 | -1037 | 1 | 2 |
-| piv_cama | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 133 | 320 | -226 | -133 | 243 | 750 | 1 | 2 |
-| piv_cama | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / long | 88 | 1168 | 244 | 295 | -45 | 1912 | 1 | 2 |
-| piv_cama | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / long | 88 | 1168 | 244 | 295 | -45 | 1912 | 1 | 2 |
-| piv_floor | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 180 | 1201 | -677 | -896 | -1036 | 812 | 1 | 2 |
-| piv_floor | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 180 | 1201 | -677 | -896 | -1036 | 812 | 1 | 2 |
-| piv_floor | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 180 | 1733 | -558 | -772 | -867 | 1077 | 1 | 2 |
-| piv_floor | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 174 | 2284 | -569 | -927 | -520 | 1817 | 1 | 2 |
-| piv_floor | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 176 | 331 | 1355 | 269 | 160 | 159 | 1 | 2 |
-| piv_floor | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 217 | 2321 | 417 | 1571 | -187 | 1903 | 1 | 2 |
-| piv_floor | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 161 | 2144 | -132 | -35 | 808 | 3016 | 1 | 2 |
-| piv_floor | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 169 | 2046 | -23 | -119 | -188 | 2599 | 1 | 2 |
-| piv_wf | break | dol_6000 | {"n": 3, "k": 0.5} | plain60/60 / both | 203 | 1777 | 321 | -959 | -656 | 1968 | 1 | 3 |
-| piv_wf | break_native | dol_6000 | {"n": 3, "k": 0.5} | plain60/60 / both | 203 | 1210 | 266 | -402 | -78 | 2079 | 1 | 3 |
-| piv_wf | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 97 | 446 | 246 | -512 | -280 | -492 | 1 | 3 |
-| piv_wf | false_break_native | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 102 | 580 | 314 | -802 | -127 | -311 | 1 | 3 |
-| piv_wf | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 169 | 971 | -395 | -325 | -572 | 2259 | 1 | 3 |
-| piv_wf | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 212 | 1244 | 70 | 21 | 103 | 1481 | 1 | 3 |
-| piv_wf | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 84 | 725 | -15 | -1601 | 561 | 280 | 1 | 3 |
-| piv_wf | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 202 | 1025 | 310 | -772 | -2131 | 696 | 1 | 3 |
-| swcluster | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 53 | 1499 | -295 | -392 | -37 | 1271 | 1 | 3 |
-| swcluster | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 51 | 728 | 188 | -384 | -580 | 510 | 1 | 3 |
-| swcluster | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 58 | 554 | -70 | 239 | 608 | 304 | 1 | 3 |
-| swcluster | false_break_native | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / short | 41 | 553 | 136 | -60 | 38 | 102 | 1 | 3 |
-| swcluster | reject | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 35 | 500 | -313 | 101 | -106 | 229 | 1 | 3 |
-| swcluster | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 56 | 577 | -188 | -759 | -634 | 328 | 1 | 3 |
-| swcluster | retest | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 64 | 563 | 197 | 94 | -459 | 71 | 1 | 3 |
-| swcluster | retest_native | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 70 | 855 | 168 | 159 | 144 | 341 | 1 | 3 |
-| swsr15 | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 230 | 2311 | 223 | -327 | -8 | 3157 | 1 | 3 |
-| swsr15 | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 237 | 2596 | 79 | -84 | -1309 | 3896 | 1 | 3 |
-| swsr15 | false_break | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / long | 259 | 646 | 379 | 398 | 954 | 824 | 1 | 3 |
-| swsr15 | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / long | 117 | 1149 | 99 | 736 | 718 | 1791 | 1 | 3 |
-| swsr15 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 241 | 2478 | 214 | -863 | -296 | 4375 | 1 | 3 |
-| swsr15 | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 225 | 2243 | 161 | -71 | 348 | 2515 | 1 | 3 |
-| swsr15 | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 215 | 3007 | -662 | -672 | -105 | 3909 | 1 | 3 |
-| swsr15 | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 233 | 1952 | -199 | -97 | 68 | 1798 | 1 | 3 |
-| swsr5 | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / long | 138 | 512 | 65 | 849 | 696 | 680 | 1 | 2 |
-| swsr5 | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / long | 138 | 512 | 65 | 849 | 696 | 680 | 1 | 2 |
-| swsr5 | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / long | 336 | 1104 | 831 | 675 | -722 | 1378 | 1 | 2 |
-| swsr5 | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / long | 326 | 941 | 545 | 1014 | 148 | 1139 | 1 | 2 |
-| swsr5 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / long | 137 | 889 | 375 | 857 | 820 | 1052 | 1 | 2 |
-| swsr5 | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 256 | 528 | 47 | 1150 | -796 | 400 | 1 | 2 |
-| swsr5 | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / long | 113 | 1215 | 758 | 949 | 515 | 913 | 1 | 2 |
-| swsr5 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / long | 113 | 1215 | 758 | 949 | 515 | 913 | 1 | 2 |
-| swsr60 | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 164 | 1169 | 1333 | 436 | -1475 | 2204 | 1 | 2 |
-| swsr60 | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 164 | 1169 | 1333 | 436 | -1475 | 2204 | 1 | 2 |
-| swsr60 | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 178 | 1408 | 691 | -200 | -406 | 2591 | 1 | 2 |
-| swsr60 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 178 | 1408 | 691 | -200 | -406 | 2591 | 1 | 2 |
-| swsr60 | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / short | 94 | 540 | -903 | -910 | 297 | 230 | 1 | 2 |
-| swsr60 | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 209 | 294 | -639 | -951 | -440 | 353 | 1 | 2 |
-| swsr60 | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / short | 104 | 1116 | 399 | 310 | -622 | 1327 | 1 | 2 |
-| swsr60 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / short | 104 | 1116 | 399 | 310 | -622 | 1327 | 1 | 2 |
-| stack | break | dol_350 | {"k": 4, "cw": 2.0} | plain60/60 / both | 171 | 1324 | -184 | 402 | -1161 | 504 | 1 | 3 |
-| stack | break_native | dol_6000 | {"k": 2, "cw": 0.5} | sym15u / both | 166 | 2044 | 168 | -215 | -923 | 3129 | 1 | 3 |
-| stack | reject | dol_500 | {"k": 4, "cw": 2.0} | sym15u / long | 58 | 1371 | -78 | 764 | -843 | 1591 | 1 | 3 |
-| stack | reject_native | dol_500 | {"k": 3, "cw": 1.0} | sym15u / both | 243 | 2000 | 307 | -362 | 319 | 1868 | 1 | 3 |
-| book_walls | break | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 34 | 403 | 313 | -786 | -559 | 871 | 1 | 4 |
-| book_walls | break_native | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 34 | 403 | 313 | -786 | -559 | 871 | 1 | 4 |
-| book_walls | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 32 | 240 | -759 | -378 | -210 | 850 | 1 | 4 |
-| book_walls | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 39 | 386 | -852 | -225 | 6 | 1061 | 1 | 4 |
-| book_walls_loose | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / long | 41 | 779 | 533 | -866 | -254 | 1176 | 1 | 3 |
-| book_walls_loose | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / long | 38 | 920 | 464 | -620 | 468 | 1416 | 1 | 3 |
-| book_walls_loose | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 131 | 1592 | 368 | 790 | 32 | 1326 | 1 | 3 |
-| book_walls_loose | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 161 | 1675 | 300 | 102 | 201 | 1681 | 1 | 3 |
-| book_walls_loose | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 33 | 512 | -435 | -354 | -608 | 1005 | 1 | 3 |
-| book_walls_loose | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 39 | 654 | -439 | 269 | -365 | 738 | 1 | 3 |
-| channel | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 246 | 2195 | -175 | 403 | -312 | 2454 | 1 | 3 |
-| channel | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / long | 101 | 1594 | -28 | 277 | -557 | 1886 | 1 | 3 |
-| channel | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / long | 317 | 393 | -28 | 427 | -155 | -608 | 1 | 3 |
-| channel | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 254 | 572 | -421 | 1439 | 2428 | 1278 | 1 | 3 |
-| channel | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 613 | 1388 | 22 | -909 | -1092 | 511 | 1 | 3 |
-| channel | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 684 | 2045 | 300 | 46 | -62 | 2090 | 1 | 3 |
-| channel | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 234 | 1221 | -471 | 1134 | -904 | 1417 | 1 | 3 |
-| channel | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 262 | 1697 | 194 | -329 | 1353 | 1908 | 1 | 3 |
-| fvg15 | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / long | 62 | 800 | 85 | -57 | -535 | 82 | 1 | 3 |
-| fvg15 | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 154 | 1633 | 134 | -9 | -1159 | 2200 | 1 | 3 |
-| fvg15 | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / short | 106 | 85 | 111 | 64 | -329 | 297 | 1 | 3 |
-| fvg15 | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / short | 102 | -1 | 99 | 149 | -148 | 404 | 1 | 3 |
-| fvg15 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 160 | 2306 | 36 | -377 | -1310 | 3252 | 1 | 3 |
-| fvg15 | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 174 | 3748 | 628 | -189 | -449 | 4032 | 1 | 3 |
-| fvg15 | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 143 | 1417 | 1092 | 374 | -81 | 2635 | 1 | 3 |
-| fvg15 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 158 | 2957 | 1199 | 1020 | -199 | 3816 | 1 | 3 |
-| fvg5 | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / long | 111 | 160 | -35 | 156 | 1095 | 944 | 1 | 2 |
-| fvg5 | break_native | dol_350 | {"n": 3, "k": 0.5} | sym15u / long | 110 | 542 | 364 | -323 | 1085 | 261 | 1 | 2 |
-| fvg5 | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / short | 205 | -105 | -865 | 306 | 279 | 44 | 1 | 2 |
-| fvg5 | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / short | 186 | 108 | -645 | 100 | -347 | 266 | 1 | 2 |
-| fvg5 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 120 | 726 | 747 | 27 | -23 | 1174 | 1 | 2 |
-| fvg5 | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 559 | 679 | 1113 | -1301 | 291 | 640 | 1 | 2 |
-| fvg5 | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 201 | 1526 | 1141 | 1693 | 1785 | 1898 | 1 | 2 |
-| fvg5 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / long | 118 | 1189 | 639 | 1437 | 988 | 1372 | 1 | 2 |
-| gaps | break | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 178 | 1250 | 567 | -756 | -133 | 1146 | 1 | 3 |
-| gaps | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / long | 57 | 1128 | -3 | 210 | -1309 | 921 | 1 | 3 |
-| gaps | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 100 | 411 | 227 | -1672 | -582 | 1234 | 1 | 3 |
-| gaps | false_break_native | dol_6000 | {"M": 2, "k": 0.5} | sym15u / long | 31 | 408 | -190 | -710 | -659 | 110 | 1 | 3 |
-| gaps | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 77 | 1787 | -503 | -1304 | -74 | 1632 | 1 | 3 |
-| gaps | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 120 | 1775 | -22 | -1146 | -1037 | 1614 | 1 | 3 |
-| gaps | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 75 | 961 | -428 | 37 | 695 | 933 | 1 | 3 |
-| gaps | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 75 | 961 | -428 | 37 | 695 | 933 | 1 | 3 |
-| mmove | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / long | 90 | 1451 | -126 | 262 | -672 | 2054 | 1 | 3 |
-| mmove | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 133 | 1514 | -127 | -469 | -1430 | 1063 | 1 | 3 |
-| mmove | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / long | 310 | 971 | 821 | -441 | -794 | 256 | 1 | 3 |
-| mmove | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / long | 296 | 980 | 585 | -244 | -344 | 299 | 1 | 3 |
-| mmove | reject | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 482 | 1243 | 293 | -1258 | -422 | 183 | 1 | 3 |
-| mmove | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 211 | 1836 | 199 | -667 | -1125 | 1860 | 1 | 3 |
-| mmove | retest | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 483 | 731 | 991 | 288 | -1256 | 2074 | 1 | 3 |
-| mmove | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 238 | 1406 | 1087 | 1442 | -478 | 1244 | 1 | 3 |
-| ob15 | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 50 | 1052 | 44 | -972 | 350 | 894 | 1 | 3 |
-| ob15 | break_native | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 66 | 916 | 532 | -811 | -722 | 1406 | 1 | 3 |
-| ob15 | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 82 | 787 | -429 | -443 | -506 | 1161 | 1 | 3 |
-| ob15 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 82 | 787 | -429 | -443 | -506 | 1161 | 1 | 3 |
-| ob15 | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 64 | 781 | 283 | -160 | -1024 | 1055 | 1 | 3 |
-| ob15 | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 64 | 781 | 283 | -160 | -1024 | 1055 | 1 | 3 |
-| ob15 | retest | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 74 | 346 | -285 | -229 | 448 | 567 | 1 | 3 |
-| ob15 | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 63 | 566 | -108 | -263 | 889 | 1281 | 1 | 3 |
-| ob5 | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 184 | 1059 | -303 | 822 | 628 | 496 | 1 | 3 |
-| ob5 | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 184 | 1059 | -303 | 822 | 628 | 496 | 1 | 3 |
-| ob5 | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 134 | 1165 | 153 | 874 | 1444 | 63 | 1 | 3 |
-| ob5 | false_break_native | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 128 | 1660 | -267 | 93 | 1440 | 498 | 1 | 3 |
-| ob5 | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 135 | 720 | 253 | -978 | -488 | -196 | 1 | 3 |
-| ob5 | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / long | 124 | 441 | 16 | -1100 | -677 | 22 | 1 | 3 |
-| ob5 | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 121 | 639 | 557 | -873 | 1261 | -304 | 1 | 3 |
-| ob5 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / long | 69 | 215 | 484 | 328 | 1012 | 134 | 1 | 3 |
-| opens | break | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / short | 207 | 879 | 232 | -1509 | -1037 | 505 | 1 | 2 |
-| opens | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 407 | 338 | 1107 | -1333 | 63 | 3 | 1 | 2 |
-| opens | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 180 | 1247 | 580 | -10 | -940 | 1108 | 1 | 2 |
-| opens | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 180 | 1247 | 580 | -10 | -940 | 1108 | 1 | 2 |
-| opens | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 181 | 623 | 319 | -742 | 983 | -120 | 1 | 2 |
-| opens | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / long | 84 | 479 | -559 | 70 | 1107 | 502 | 1 | 2 |
-| opens | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / long | 90 | 625 | -132 | -813 | 1369 | -211 | 1 | 2 |
-| opens | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / long | 93 | 381 | -31 | -110 | 76 | 1010 | 1 | 2 |
-| prior_day | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / short | 46 | 1056 | 138 | -57 | 75 | 934 | 1 | 3 |
-| prior_day | break_native | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 218 | 1097 | 525 | -103 | -452 | 1683 | 1 | 3 |
-| prior_day | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 50 | 1135 | 566 | 169 | -550 | 2032 | 1 | 3 |
-| prior_day | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / short | 45 | 1169 | 72 | 150 | 129 | 1101 | 1 | 3 |
-| prior_day | reject | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 115 | 696 | 26 | -473 | 881 | 896 | 1 | 3 |
-| prior_day | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 130 | 788 | -297 | -90 | 662 | 530 | 1 | 3 |
-| prior_day | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / short | 38 | 734 | 449 | 309 | 334 | 1408 | 1 | 3 |
-| prior_day | retest_native | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / short | 87 | 766 | 329 | -165 | 525 | 834 | 1 | 3 |
-| profile_nodes | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 154 | 2006 | -705 | -284 | -2517 | -162 | 1 | 3 |
-| profile_nodes | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / long | 83 | 935 | 286 | 679 | -1523 | 487 | 1 | 3 |
-| profile_nodes | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / long | 78 | 977 | 338 | -120 | -850 | 1104 | 1 | 3 |
-| profile_nodes | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / long | 78 | 1195 | 102 | -258 | -954 | 1399 | 1 | 3 |
-| profile_nodes | reject | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 367 | 1409 | 328 | 537 | -1160 | 2240 | 1 | 3 |
-| profile_nodes | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 367 | 1409 | 328 | 537 | -1160 | 2240 | 1 | 3 |
-| profile_nodes | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 148 | 1761 | -705 | -1531 | -1102 | 458 | 1 | 3 |
-| profile_nodes | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 155 | 1905 | -798 | -883 | -980 | 1333 | 1 | 3 |
-| profile_va | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / long | 56 | 1440 | -276 | -454 | -790 | 1195 | 1 | 3 |
-| profile_va | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / long | 71 | 1161 | 49 | -58 | -634 | 1891 | 1 | 3 |
-| profile_va | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / long | 71 | 1161 | 154 | -16 | -504 | 1796 | 1 | 3 |
-| profile_va | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 135 | 1485 | 387 | -722 | -1585 | 2807 | 1 | 3 |
-| profile_va | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / long | 69 | 1607 | -263 | 42 | 167 | 1325 | 1 | 3 |
-| profile_va | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / long | 69 | 1607 | -263 | 42 | 167 | 1325 | 1 | 3 |
-| profile_va | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / long | 65 | 662 | -80 | 363 | -44 | 601 | 1 | 3 |
-| profile_va | retest_native | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 242 | 1521 | 892 | -308 | 36 | 1202 | 1 | 3 |
-| round | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 193 | 1873 | 485 | -275 | 158 | 2711 | 1 | 3 |
-| round | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 193 | 1873 | 492 | -275 | 158 | 2711 | 1 | 3 |
-| round | false_break | dol_6000 | {"M": 1, "k": 0.0} | sym15u / both | 221 | 2163 | 609 | -881 | -570 | 2613 | 1 | 3 |
-| round | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / both | 214 | 2615 | 120 | -996 | -422 | 3383 | 1 | 3 |
-| round | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 117 | 626 | -151 | 1061 | -242 | 1208 | 1 | 3 |
-| round | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 261 | 2083 | -315 | 751 | 139 | 1821 | 1 | 3 |
-| round | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 209 | 2962 | 234 | 1823 | -1005 | 3337 | 1 | 3 |
-| round | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 209 | 2962 | 234 | 1823 | -1005 | 3337 | 1 | 3 |
-| session_hl | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 93 | 968 | -321 | -1700 | -713 | 292 | 1 | 3 |
-| session_hl | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 86 | 1135 | -110 | 95 | -782 | 845 | 1 | 3 |
-| session_hl | false_break | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / short | 84 | 477 | -4 | -62 | -382 | 400 | 1 | 3 |
-| session_hl | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / short | 87 | 364 | 79 | 35 | -306 | 386 | 1 | 3 |
-| session_hl | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 62 | -0 | -794 | -214 | -734 | 546 | 1 | 3 |
-| session_hl | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 74 | 643 | 238 | -570 | 436 | 728 | 1 | 3 |
-| session_hl | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / short | 80 | 224 | -202 | -632 | -170 | 167 | 1 | 3 |
-| session_hl | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 59 | 240 | -532 | -1042 | 279 | 114 | 1 | 3 |
-| trendline | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 437 | 2014 | -419 | -819 | 963 | 883 | 1 | 2 |
-| trendline | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 437 | 2014 | -419 | -819 | 963 | 883 | 1 | 2 |
-| trendline | false_break | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 481 | 1722 | -187 | -1129 | 1605 | 521 | 1 | 2 |
-| trendline | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / long | 229 | 1706 | 227 | -362 | 557 | 922 | 1 | 2 |
-| trendline | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 418 | 1737 | 425 | -377 | 418 | 2023 | 1 | 2 |
-| trendline | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 497 | 3116 | -9 | 31 | 2074 | 4060 | 1 | 2 |
-| trendline | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 199 | 1887 | 463 | -405 | 1066 | 1066 | 1 | 2 |
-| trendline | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / long | 100 | 1495 | 341 | 1054 | 826 | 1934 | 1 | 2 |
-| uw_dp | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / long | 41 | 979 | 0 | 0 | 140 | 1970 | 1 | 2 |
-| uw_dp | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / long | 41 | 979 | 0 | 0 | 140 | 1970 | 1 | 2 |
-| uw_dp | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / long | 42 | 1099 | 0 | 0 | 140 | 2033 | 1 | 2 |
-| uw_dp | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / long | 36 | 1011 | 0 | 0 | 178 | 1624 | 1 | 2 |
-| uw_dp | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 39 | 355 | 0 | 0 | -14 | -74 | 1 | 2 |
-| uw_dp | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 48 | 887 | 0 | 0 | 268 | 85 | 1 | 2 |
-| uw_dp | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / long | 40 | 728 | 0 | 0 | 97 | 1107 | 1 | 2 |
-| uw_dp | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / long | 38 | 661 | 0 | 0 | 225 | 675 | 1 | 2 |
-| uw_ndx | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 107 | 2460 | 0 | -423 | -879 | 1726 | 1 | 3 |
-| uw_ndx | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 113 | 1499 | 0 | -65 | -849 | 716 | 1 | 3 |
-| uw_ndx | false_break | dol_350 | {"M": 3, "k": 0.5} | plain60/60 / both | 197 | 1093 | 0 | 15 | -216 | 964 | 1 | 3 |
-| uw_ndx | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / both | 95 | 1205 | 0 | 226 | -723 | 490 | 1 | 3 |
-| uw_ndx | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 115 | 750 | 0 | -496 | 1096 | 470 | 1 | 3 |
-| uw_ndx | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 123 | 961 | 0 | -140 | 637 | -545 | 1 | 3 |
-| uw_ndx | retest | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / short | 91 | 1012 | 0 | 146 | -610 | 653 | 1 | 3 |
-| uw_ndx | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 107 | 1502 | 0 | -38 | -906 | 995 | 1 | 3 |
-| uw_qqq | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 119 | 1921 | 0 | -49 | 319 | 1330 | 1 | 3 |
-| uw_qqq | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 119 | 1921 | 0 | -49 | 319 | 1330 | 1 | 3 |
-| uw_qqq | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 119 | 1921 | 0 | -49 | 319 | 1330 | 1 | 3 |
-| uw_qqq | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 119 | 1921 | 0 | -49 | 319 | 1330 | 1 | 3 |
-| uw_qqq | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 131 | 720 | 0 | 405 | -1595 | 317 | 1 | 3 |
-| uw_qqq | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 147 | 764 | 0 | -28 | 443 | -20 | 1 | 3 |
-| uw_qqq | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 108 | 1200 | 0 | 384 | 1008 | -342 | 1 | 3 |
-| uw_qqq | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 108 | 1212 | 0 | 345 | -945 | 941 | 1 | 3 |
-| vwap | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 215 | 2992 | 870 | -632 | -899 | 3375 | 1 | 3 |
-| vwap | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 217 | 3487 | 400 | 19 | 964 | 3031 | 1 | 3 |
-| vwap | false_break | dol_6000 | {"M": 2, "k": 0.5} | plain60/60 / long | 154 | 289 | -485 | -421 | -197 | 949 | 1 | 3 |
-| vwap | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | plain60/60 / long | 133 | 295 | -486 | -474 | 303 | 879 | 1 | 3 |
-| vwap | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 220 | 4297 | 484 | 401 | 1196 | 4956 | 1 | 3 |
-| vwap | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 229 | 4804 | -119 | 958 | -231 | 5494 | 1 | 3 |
-| vwap | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 207 | 3062 | 637 | -1245 | -251 | 3287 | 1 | 3 |
-| vwap | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 218 | 4581 | 771 | -515 | -436 | 4764 | 1 | 3 |
-| vwap_bands | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / long | 131 | 1438 | 287 | 509 | 371 | 1602 | 1 | 2 |
-| vwap_bands | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 256 | 1191 | 401 | -1518 | 310 | 1667 | 1 | 2 |
-| vwap_bands | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / long | 351 | 1332 | 1010 | -97 | 612 | 1791 | 1 | 2 |
-| vwap_bands | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 646 | 1347 | 1311 | -1690 | 108 | 3656 | 1 | 2 |
-| vwap_bands | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / long | 129 | 967 | -270 | 380 | -410 | 1851 | 1 | 2 |
-| vwap_bands | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / long | 144 | 963 | 137 | 1113 | 60 | 1745 | 1 | 2 |
-| vwap_bands | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / long | 126 | 1077 | 349 | 939 | -409 | 1853 | 1 | 2 |
-| vwap_bands | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 274 | 1483 | 1016 | -406 | -229 | 2326 | 1 | 2 |
-| week_month | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 37 | 862 | 302 | 21 | -186 | 724 | 1 | 2 |
-| week_month | break_native | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 57 | 901 | -43 | -403 | -931 | 548 | 1 | 2 |
-| week_month | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 59 | 510 | -125 | -398 | -263 | 490 | 1 | 2 |
-| week_month | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 58 | 574 | -280 | -532 | -391 | 501 | 1 | 2 |
-| week_month | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 35 | 906 | 172 | -326 | -1714 | 1499 | 1 | 2 |
-| week_month | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 41 | 762 | 20 | -276 | -1365 | 966 | 1 | 2 |
-| week_month | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 45 | 909 | 207 | -392 | -46 | 1067 | 1 | 2 |
-| week_month | retest_native | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 54 | 1061 | 87 | -685 | -294 | 1251 | 1 | 2 |
-| zones | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / long | 96 | 468 | -566 | -66 | -1315 | 1616 | 1 | 2 |
-| zones | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / long | 43 | 904 | -947 | 263 | 708 | 2203 | 1 | 2 |
-| zones | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / long | 88 | 347 | 70 | 335 | -1281 | 1382 | 1 | 2 |
-| zones | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / long | 85 | 466 | -503 | 255 | -1482 | 1818 | 1 | 2 |
-| zones | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 76 | 933 | -43 | 386 | 1029 | 655 | 1 | 2 |
-| zones | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 168 | 1794 | -65 | 647 | 1783 | 1393 | 1 | 2 |
-| zones | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 67 | 824 | -335 | -800 | 197 | 670 | 1 | 2 |
-| zones | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 67 | 824 | -335 | -800 | 197 | 670 | 1 | 2 |
+| sd5 | break | sessrng_B030 | {"n": 1, "F": 0} | plain60/60 / both | 34 | 59 | 148 | -149 | 207 | 172 | 1 | 162 |
+| sd5 | break_native | sessrng_B030 | {"n": 1, "F": 0} | plain60/60 / both | 34 | 59 | 148 | -149 | 207 | 172 | 1 | 162 |
+| sd5 | reject | tm60 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / long | 31 | 802 | -289 | 66 | -183 | 802 | 1 | 162 |
+| sd5 | reject_flow | volor_B320 | {"F": 2, "D": 15} | plain60/60 / both | 30 | 425 | -25 | -249 | 15 | 471 | 1 | 162 |
+| sd5 | reject_flow_native | volor_B320 | {"F": 2, "D": 15} | plain60/60 / both | 30 | 425 | -25 | -249 | 15 | 471 | 1 | 162 |
+| sd5 | reject_native | tm60 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / long | 31 | 802 | -289 | 66 | -183 | 802 | 1 | 162 |
+| sdx15 | break | kagi_80 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 140 | 2579 | 645 | -535 | -454 | 2325 | 1 | 162 |
+| sdx15 | lim_mid | swing_pct_12 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 225 | 2295 | 526 | -206 | -1801 | 916 | 1 | 162 |
+| sdx15 | lim_prox | swing_pct_12 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 230 | 2391 | 129 | -344 | -452 | 1089 | 1 | 162 |
+| sdx15 | rej | rngor_B130 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 390 | 1972 | -86 | -424 | 1241 | 1767 | 1 | 162 |
+| sdx15 | rej_flow | sessrng_B030 | {"d": "A", "F": 0} | sym15u / both | 59 | 1752 | 25 | -408 | -911 | 1172 | 1 | 162 |
+| sdx15 | rej_native | vrb_700 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 460 | 2407 | 914 | -42 | -1257 | 1411 | 1 | 162 |
+| sdx15 | rej_zone | vrb_700 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 460 | 2407 | 914 | -42 | -1257 | 1411 | 1 | 162 |
+| sdx15 | retest | kagi_80 | {"d": "A", "M": 6, "tol": 0.5} | sym15u / both | 73 | 1895 | -252 | -737 | -146 | 1593 | 1 | 162 |
+| sdx3 | break | vnorm_150 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 209 | 3117 | 98 | -196 | -24 | 3447 | 1 | 162 |
+| sdx3 | lim_mid | swing_atr_0.15 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 274 | 4489 | 763 | 2580 | -104 | 4953 | 1 | 162 |
+| sdx3 | lim_prox | swing_atr_0.15 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 267 | 4508 | 522 | 1199 | -2351 | 6092 | 1 | 162 |
+| sdx3 | rej | trb_240 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 273 | 3689 | 1058 | -271 | -644 | 3712 | 1 | 162 |
+| sdx3 | rej_flow | tsf_5_200 | {"d": "A", "F": 0} | sym15u / both | 137 | 2863 | 566 | 515 | 821 | 2543 | 1 | 162 |
+| sdx3 | rej_native | kagi_10 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 245 | 3620 | 859 | 1354 | 441 | 3653 | 1 | 162 |
+| sdx3 | rej_zone | vrb_700 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 219 | 3956 | 1228 | 1976 | -779 | 5574 | 1 | 162 |
+| sdx3 | retest | sessrng_B080 | {"d": "A", "M": 6, "tol": 0.5} | sym15u / both | 168 | 2520 | -702 | 36 | -2009 | 3162 | 1 | 162 |
+| sdx30 | break | kagi_112 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 75 | 1445 | 411 | -743 | -552 | 1630 | 1 | 162 |
+| sdx30 | lim_mid | swing_pct_8 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 122 | 2295 | -541 | 457 | 1326 | 2249 | 1 | 162 |
+| sdx30 | lim_prox | swing_atr_0.6 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 210 | 3905 | -417 | 886 | 2588 | 2684 | 1 | 162 |
+| sdx30 | rej | tpo_30m | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 70 | 1381 | 736 | -454 | -0 | 833 | 1 | 162 |
+| sdx30 | rej_flow | tsf_10_60 | {"d": "A", "F": 0} | sym15u / both | 30 | 868 | 87 | -206 | -7 | 1076 | 1 | 162 |
+| sdx30 | rej_native | vfp_t5m | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 123 | 1886 | 872 | -405 | 317 | 1591 | 1 | 162 |
+| sdx30 | rej_zone | swing_atr_0.6 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 197 | 1468 | 146 | -191 | -523 | 1127 | 1 | 162 |
+| sdx30 | retest | pnf_20 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 30 | 570 | 110 | -6 | 144 | 250 | 1 | 162 |
+| sdx5 | break | sessrng_B050 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 203 | 4421 | -905 | -450 | 482 | 2419 | 1 | 162 |
+| sdx5 | lim_mid | trend_80 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 204 | 2840 | 464 | -38 | 1181 | 4601 | 1 | 162 |
+| sdx5 | lim_prox | pasl_14 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 207 | 4260 | -634 | 463 | 2033 | 4909 | 1 | 162 |
+| sdx5 | rej | vrb_700 | {"d": "B", "F": 9, "tol": 0.5} | plain60/60 / both | 216 | 2671 | -193 | -1603 | 1240 | 2253 | 1 | 162 |
+| sdx5 | rej_flow | vfp_vol1000 | {"d": "A", "F": 0} | sym15u / both | 115 | 2098 | 859 | 978 | 26 | 1907 | 1 | 162 |
+| sdx5 | rej_native | tib_40000 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 114 | 2327 | 388 | 343 | -1391 | 2401 | 1 | 162 |
+| sdx5 | rej_zone | tib_40000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 114 | 2327 | 388 | 343 | -1391 | 2401 | 1 | 162 |
+| sdx5 | retest | kagi_20 | {"d": "A", "M": 6, "tol": 0.5} | sym15u / both | 156 | 3004 | -581 | -1198 | -562 | 1728 | 1 | 162 |
+| sdx60 | break | swing_pct_20 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 44 | 1760 | -308 | -44 | 410 | 1705 | 1 | 162 |
+| sdx60 | lim_mid | kagi_56 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 162 | 2417 | -215 | 125 | -1666 | 2534 | 1 | 162 |
+| sdx60 | lim_prox | pnf_14 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 179 | 3080 | 290 | 236 | -323 | 3089 | 1 | 162 |
+| sdx60 | rej | tsf_2_2000 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / long | 41 | 1175 | -119 | 260 | 408 | 1212 | 1 | 162 |
+| sdx60 | rej_flow | mom_40 | {"d": "E", "F": 9} | sym15u / both | 47 | 940 | 64 | -332 | -304 | 922 | 1 | 162 |
+| sdx60 | rej_native | pnf_20 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 66 | 2072 | -291 | 171 | -795 | 1823 | 1 | 162 |
+| sdx60 | rej_zone | tm600 | {"d": "E", "F": 9, "tgt": "r2"} | OWN zone/level bracket / long | 57 | 2089 | -231 | 212 | -13 | 2092 | 1 | 162 |
+| sdx_renko28 | break | kagi_112 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 144 | 2263 | -119 | -618 | -1891 | 1174 | 1 | 162 |
+| sdx_renko28 | lim_mid | tpo_30m | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 269 | 3664 | -871 | 1371 | -394 | 2778 | 1 | 162 |
+| sdx_renko28 | lim_prox | kagi_112 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 156 | 3623 | -359 | -657 | -693 | 3375 | 1 | 162 |
+| sdx_renko28 | rej | tib_10000 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / long | 104 | 1296 | -130 | 118 | -188 | 1512 | 1 | 162 |
+| sdx_renko28 | rej_flow | tib_3500 | {"d": "E", "F": 0} | sym15u / both | 127 | 1149 | -285 | -461 | 1115 | 827 | 1 | 162 |
+| sdx_renko28 | rej_native | vnorm_40 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 158 | 2786 | 305 | -89 | -1261 | 4731 | 1 | 162 |
+| sdx_renko28 | rej_zone | vnorm_40 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 158 | 2786 | 305 | -89 | -1261 | 4731 | 1 | 162 |
+| sdx_renko28 | retest | swing_pct_12 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 166 | 1786 | -301 | 327 | 635 | 1549 | 1 | 162 |
+| sdx_rng28 | break | lbrk_3_20 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 233 | 3527 | 904 | -349 | 756 | 2289 | 1 | 161 |
+| sdx_rng28 | lim_mid | swing_atr_0.6 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 240 | 3534 | -117 | 505 | 2396 | 4289 | 1 | 161 |
+| sdx_rng28 | lim_prox | rngor_B200 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / both | 762 | 3634 | -436 | -821 | -2509 | 3179 | 1 | 161 |
+| sdx_rng28 | rej | vnorm_40 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 157 | 1859 | -532 | 968 | -926 | 3205 | 1 | 161 |
+| sdx_rng28 | rej_flow | vnorm_40 | {"d": "E", "F": 0} | sym15u / both | 122 | 1729 | 181 | -335 | 243 | 2027 | 1 | 161 |
+| sdx_rng28 | rej_native | vnorm_40 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 162 | 3826 | -610 | 656 | -1307 | 4030 | 1 | 161 |
+| sdx_rng28 | rej_zone | vnorm_40 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 162 | 3826 | -610 | 656 | -1307 | 4030 | 1 | 161 |
+| sdx_rng28 | retest | pnf_7 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 235 | 2538 | 635 | -1058 | -796 | 2576 | 1 | 161 |
+| sdx_vol1100 | break | trb_2000 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 176 | 2888 | 358 | -693 | 670 | 3632 | 1 | 162 |
+| sdx_vol1100 | lim_mid | dol_6000 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 209 | 3784 | 896 | 457 | 888 | 4785 | 1 | 162 |
+| sdx_vol1100 | lim_prox | tsf_2_100 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 261 | 3126 | -132 | -733 | -1341 | 4632 | 1 | 162 |
+| sdx_vol1100 | rej | swing_atr_0.1 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / short | 210 | 2125 | -470 | -339 | 539 | 2284 | 1 | 162 |
+| sdx_vol1100 | rej_flow | rngor_B030 | {"d": "E", "F": 9} | sym15u / both | 172 | 1970 | 44 | -427 | 2007 | 3095 | 1 | 162 |
+| sdx_vol1100 | rej_native | vnorm_40 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 160 | 2514 | 74 | -267 | 1920 | 1410 | 1 | 162 |
+| sdx_vol1100 | rej_zone | vnorm_40 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 153 | 2507 | -156 | -637 | 314 | 1341 | 1 | 162 |
+| sdx_vol1100 | retest | swing_pct_5 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 153 | 1926 | 778 | -1615 | 824 | 2113 | 1 | 162 |
+| fib15 | break | swing_atr_0.6 | {"n": 2, "k": 0.25} | sym15u / both | 222 | 3349 | 72 | -1488 | -2842 | 3388 | 1 | 162 |
+| fib15 | break_native | swing_atr_0.15 | {"n": 2, "k": 0.25} | sym15u / both | 241 | 3875 | -629 | -511 | 2215 | 4625 | 1 | 162 |
+| fib15 | false_break | kagi_56 | {"M": 3, "k": 0.5} | sym15u / both | 243 | 4142 | 430 | 262 | -578 | 3255 | 1 | 162 |
+| fib15 | false_break_native | kagi_56 | {"M": 1, "k": 0.0} | sym15u / both | 243 | 3974 | 399 | 289 | -884 | 3402 | 1 | 162 |
+| fib15 | pullback | tsf_10_30 | {"tol": 1.0, "conf": "body"} | sym15u / both | 146 | 1994 | 210 | 313 | -1254 | 2290 | 1 | 162 |
+| fib15 | pullback_native | tsf_10_30 | {"tol": 0.5, "conf": "body"} | sym15u / both | 160 | 2562 | 527 | 71 | 107 | 2897 | 1 | 162 |
+| fib15 | reject | kagi_10 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 525 | 3712 | -473 | -683 | 2041 | 4718 | 1 | 162 |
+| fib15 | reject_native | vrb_700 | {"tol": 0.5, "conf": "body"} | sym15u / both | 249 | 3703 | -555 | 839 | 2164 | 4988 | 1 | 162 |
+| fib15 | retest | tib_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 215 | 3026 | 594 | -427 | -629 | 2938 | 1 | 162 |
+| fib15 | retest_native | tib_3500 | {"M": 3, "tol": 0.0} | sym15u / both | 204 | 2963 | 937 | 328 | -1139 | 1614 | 1 | 162 |
+| fib5 | break | vfp_vol2500 | {"n": 2, "k": 0.25} | sym15u / both | 235 | 2679 | 329 | -351 | 1252 | 3559 | 1 | 162 |
+| fib5 | break_native | trb_3500 | {"n": 2, "k": 0.25} | sym15u / both | 221 | 2984 | -125 | -737 | 2280 | 2984 | 1 | 162 |
+| fib5 | false_break | kagi_80 | {"M": 2, "k": 0.5} | sym15u / both | 215 | 3383 | 715 | 310 | -1361 | 3415 | 1 | 162 |
+| fib5 | false_break_native | kagi_80 | {"M": 3, "k": 0.5} | sym15u / both | 214 | 3196 | 963 | 251 | -520 | 2826 | 1 | 162 |
+| fib5 | pullback | urenko_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 194 | 1590 | 1243 | 113 | 223 | 1728 | 1 | 162 |
+| fib5 | pullback_native | mom_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 162 | 1566 | 692 | -1335 | -2153 | 2425 | 1 | 162 |
+| fib5 | reject | trend_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 234 | 3284 | 591 | 275 | -945 | 2936 | 1 | 162 |
+| fib5 | reject_native | swing_atr_0.6 | {"tol": 0.5, "conf": "body"} | sym15u / both | 238 | 2724 | 103 | -1330 | -2201 | 3907 | 1 | 162 |
+| fib5 | retest | rngor_B320 | {"M": 3, "tol": 0.0} | plain60/60 / both | 597 | 2842 | -1497 | 593 | 837 | 2520 | 1 | 162 |
+| fib5 | retest_native | kagi_80 | {"M": 6, "tol": 0.5} | sym15u / both | 207 | 3002 | 919 | 626 | -2031 | 4002 | 1 | 162 |
+| fib60 | break | mom_14 | {"n": 2, "k": 0.25} | sym15u / both | 195 | 2876 | 877 | 219 | -770 | 1952 | 1 | 162 |
+| fib60 | break_native | tsf_2_200 | {"n": 2, "k": 0.25} | plain60/60 / both | 441 | 2750 | 252 | -943 | 396 | 2509 | 1 | 162 |
+| fib60 | false_break | tib_2000 | {"M": 3, "k": 0.5} | sym15u / both | 192 | 2689 | 10 | 525 | 329 | 2014 | 1 | 162 |
+| fib60 | false_break_native | swing_atr_0.25 | {"M": 2, "k": 0.5} | sym15u / both | 208 | 2893 | 639 | 1418 | -423 | 3303 | 1 | 162 |
+| fib60 | pullback | tsf_25_20 | {"tol": 0.0, "conf": "close"} | sym15u / both | 64 | 1454 | -594 | -222 | 755 | 1483 | 1 | 162 |
+| fib60 | pullback_native | trend_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 124 | 1824 | 223 | -126 | -1859 | -12 | 1 | 162 |
+| fib60 | reject | vrb_400 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 465 | 2535 | -197 | -279 | 650 | 3117 | 1 | 162 |
+| fib60 | reject_native | mom_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 207 | 2992 | 240 | -767 | -147 | 2476 | 1 | 162 |
+| fib60 | retest | kagi_80 | {"M": 6, "tol": 0.5} | sym15u / both | 150 | 3143 | 228 | 413 | -1867 | 3391 | 1 | 162 |
+| fib60 | retest_native | kagi_80 | {"M": 10, "tol": 0.5} | sym15u / both | 170 | 3612 | -726 | 592 | -710 | 4771 | 1 | 162 |
+| fibr_dev | break | volor_B030 | {"n": 1, "k": 0.0} | plain60/60 / both | 625 | 2694 | -259 | -287 | -45 | 848 | 1 | 161 |
+| fibr_dev | break_native | volor_B030 | {"n": 1, "k": 0.0} | plain60/60 / both | 625 | 2694 | -259 | -287 | -45 | 848 | 1 | 161 |
+| fibr_dev | false_break | volor_B030 | {"M": 1, "k": 0.0} | plain60/60 / both | 621 | 2546 | -809 | -42 | -972 | 971 | 1 | 161 |
+| fibr_dev | false_break_native | pasl_10 | {"M": 3, "k": 0.5} | plain60/60 / both | 641 | 2820 | -1024 | 192 | -1993 | 1923 | 1 | 161 |
+| fibr_dev | reject | rngor_B050 | {"tol": 0.0, "conf": "close"} | sym15u / both | 253 | 3427 | -234 | 438 | -268 | 2437 | 1 | 161 |
+| fibr_dev | reject_native | rngor_B050 | {"tol": 0.0, "conf": "close"} | sym15u / both | 253 | 3427 | -244 | 438 | -268 | 2437 | 1 | 161 |
+| fibr_dev | retest | vib_2000 | {"M": 10, "tol": 0.5} | plain60/60 / both | 623 | 3322 | 130 | 1241 | -198 | 2311 | 1 | 161 |
+| fibr_dev | retest_native | vib_2000 | {"M": 6, "tol": 0.5} | plain60/60 / both | 623 | 3680 | 127 | 1254 | 711 | 3326 | 1 | 161 |
+| fibr_ib | break | volor_B500 | {"n": 1, "k": 0.0} | sym15u / both | 99 | 1067 | -431 | 845 | 1616 | 149 | 1 | 54 |
+| fibr_ib | break_native | volor_B500 | {"n": 1, "k": 0.0} | sym15u / both | 99 | 1067 | -431 | 845 | 1616 | 149 | 1 | 54 |
+| fibr_ib | false_break | volor_B500 | {"M": 1, "k": 0.0} | sym15u / both | 99 | 1067 | -431 | 845 | 1563 | 149 | 1 | 54 |
+| fibr_ib | false_break_native | volor_B500 | {"M": 1, "k": 0.0} | sym15u / both | 99 | 1067 | -431 | 845 | 1563 | 149 | 1 | 54 |
+| fibr_ib | reject | tpo_30m | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 32 | 227 | 142 | 67 | 22 | 264 | 1 | 54 |
+| fibr_ib | reject_native | tpo_30m | {"tol": 1.0, "conf": "body"} | sym15u / both | 47 | 963 | 1255 | -152 | -897 | 648 | 1 | 54 |
+| fibr_on | break | vfp_vol2500 | {"n": 1, "k": 0.0} | sym15u / both | 84 | 1874 | -164 | 425 | 630 | 910 | 1 | 54 |
+| fibr_on | break_native | vfp_vol2500 | {"n": 1, "k": 0.0} | sym15u / both | 84 | 1874 | -164 | 425 | 630 | 910 | 1 | 54 |
+| fibr_on | false_break | vfp_vol2500 | {"M": 3, "k": 0.5} | sym15u / both | 84 | 1874 | -171 | 614 | 670 | 1031 | 1 | 54 |
+| fibr_on | false_break_native | vfp_vol2500 | {"M": 2, "k": 0.5} | sym15u / both | 77 | 2214 | -355 | 416 | 779 | 1250 | 1 | 54 |
+| fibr_on | reject_native | tpo_30m | {"tol": 1.0, "conf": "body"} | sym15u / both | 49 | 936 | 789 | -652 | -597 | 848 | 1 | 54 |
+| fibr_or | break | vfp_vol2500 | {"n": 1, "k": 0.0} | sym15u / long | 45 | 1059 | -104 | 870 | 866 | 456 | 1 | 54 |
+| fibr_or | break_native | vfp_vol2500 | {"n": 1, "k": 0.0} | sym15u / long | 45 | 1059 | -104 | 870 | 866 | 456 | 1 | 54 |
+| fibr_or | false_break | vfp_vol2500 | {"M": 1, "k": 0.0} | sym15u / long | 45 | 1059 | -104 | 870 | 866 | 456 | 1 | 54 |
+| fibr_or | false_break_native | vfp_vol2500 | {"M": 1, "k": 0.0} | sym15u / long | 45 | 1059 | -104 | 870 | 866 | 456 | 1 | 54 |
+| fibr_or | reject | tpo_30m | {"tol": 0.5, "conf": "body"} | sym15u / both | 31 | 1032 | 508 | 85 | -339 | 1621 | 1 | 54 |
+| fibr_or | reject_native | tpo_30m | {"tol": 1.0, "conf": "body"} | sym15u / both | 43 | 1681 | 973 | 147 | -513 | 1666 | 1 | 54 |
+| fibr_or | retest_native | tpo_30m | {"M": 10, "tol": 0.5} | sym15u / both | 32 | 461 | 773 | 359 | 706 | 66 | 1 | 54 |
+| fibr_pd | break | sessrng_B050 | {"n": 1, "k": 0.0} | sym15u / both | 212 | 2833 | -211 | -1310 | -749 | 1846 | 1 | 161 |
+| fibr_pd | break_native | tib_6000 | {"n": 3, "k": 0.5} | sym15u / both | 185 | 3419 | -502 | -354 | -1620 | 3200 | 1 | 161 |
+| fibr_pd | false_break | vfp_rng16 | {"M": 1, "k": 0.0} | sym15u / both | 448 | 2964 | -383 | -233 | -993 | 1916 | 1 | 161 |
+| fibr_pd | false_break_native | volor_B500 | {"M": 2, "k": 0.5} | sym15u / both | 260 | 3280 | -780 | 77 | 1451 | 2750 | 1 | 161 |
+| fibr_pd | reject | tib_3500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 193 | 2824 | 862 | -210 | -799 | 2966 | 1 | 161 |
+| fibr_pd | reject_native | swing_atr_0.4 | {"tol": 1.0, "conf": "body"} | sym15u / both | 234 | 4770 | -455 | 305 | -2654 | 3740 | 1 | 161 |
+| fibr_pd | retest | pasl_56 | {"M": 10, "tol": 0.5} | sym15u / both | 179 | 3167 | -439 | -15 | -2016 | 4017 | 1 | 161 |
+| fibr_pd | retest_native | kagi_40 | {"M": 10, "tol": 0.5} | sym15u / both | 202 | 2979 | -199 | -788 | -742 | 2241 | 1 | 161 |
+| piv_cama | break | volor_B320 | {"n": 1, "k": 0.0} | sym15u / both | 252 | 2822 | -1446 | 1057 | -332 | 1611 | 1 | 161 |
+| piv_cama | break_native | tpo_30m | {"n": 2, "k": 0.25} | sym15u / both | 216 | 2985 | -411 | -127 | 596 | 1310 | 1 | 161 |
+| piv_cama | false_break | volor_B080 | {"M": 2, "k": 0.5} | sym15u / both | 239 | 2812 | -1209 | 1779 | -97 | 1246 | 1 | 161 |
+| piv_cama | false_break_native | volor_B080 | {"M": 3, "k": 0.5} | sym15u / both | 237 | 2897 | -783 | 1568 | -15 | 1480 | 1 | 161 |
+| piv_cama | reject | trb_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 149 | 2757 | -307 | -952 | -146 | 3434 | 1 | 161 |
+| piv_cama | reject_native | vnorm_150 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 577 | 4012 | -191 | -1152 | -1087 | 4672 | 1 | 161 |
+| piv_cama | retest | kagi_40 | {"M": 3, "tol": 0.0} | sym15u / both | 201 | 3129 | -577 | 292 | 2082 | 1817 | 1 | 161 |
+| piv_cama | retest_native | kagi_40 | {"M": 3, "tol": 0.0} | sym15u / both | 201 | 3129 | -577 | 292 | 2082 | 1817 | 1 | 161 |
+| piv_floor | break | tm600 | {"n": 3, "k": 0.5} | sym15u / both | 159 | 3362 | 14 | -442 | -2052 | 4155 | 1 | 162 |
+| piv_floor | break_native | sessrng_B050 | {"n": 3, "k": 0.5} | sym15u / both | 216 | 3570 | -953 | 185 | 639 | 2916 | 1 | 162 |
+| piv_floor | false_break | pasl_14 | {"M": 2, "k": 0.5} | sym15u / both | 203 | 3561 | -443 | -1227 | -389 | 4694 | 1 | 162 |
+| piv_floor | false_break_native | pasl_10 | {"M": 2, "k": 0.5} | sym15u / both | 195 | 3732 | -551 | -1934 | -1135 | 5263 | 1 | 162 |
+| piv_floor | reject | volor_B130 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 334 | 1509 | 249 | -443 | -1363 | 965 | 1 | 162 |
+| piv_floor | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 217 | 2321 | 417 | 1571 | -187 | 1903 | 1 | 162 |
+| piv_floor | retest | kagi_14 | {"M": 3, "tol": 0.0} | sym15u / both | 169 | 3948 | 347 | -890 | -497 | 3361 | 1 | 162 |
+| piv_floor | retest_native | kagi_14 | {"M": 3, "tol": 0.0} | sym15u / both | 169 | 3948 | 347 | -890 | -497 | 3361 | 1 | 162 |
+| piv_wf | break | tib_6000 | {"n": 3, "k": 0.5} | sym15u / both | 183 | 3059 | -449 | -334 | 582 | 1345 | 1 | 161 |
+| piv_wf | break_native | tm600 | {"n": 3, "k": 0.5} | sym15u / both | 196 | 3206 | -693 | -122 | -489 | 5280 | 1 | 161 |
+| piv_wf | false_break | kagi_80 | {"M": 2, "k": 0.5} | sym15u / both | 199 | 2887 | -211 | -1555 | -414 | 1976 | 1 | 161 |
+| piv_wf | false_break_native | volor_B130 | {"M": 2, "k": 0.5} | sym15u / both | 247 | 3132 | 474 | 1076 | -1959 | 713 | 1 | 161 |
+| piv_wf | reject | tsf_10_120 | {"tol": 0.0, "conf": "close"} | sym15u / both | 167 | 2507 | -426 | 415 | -1203 | 2270 | 1 | 161 |
+| piv_wf | reject_native | kagi_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 230 | 3435 | -674 | 1015 | -1014 | 4860 | 1 | 161 |
+| piv_wf | retest | tsf_2_400 | {"M": 3, "tol": 0.0} | sym15u / both | 173 | 2476 | 785 | -1527 | 1005 | 1329 | 1 | 161 |
+| piv_wf | retest_native | kagi_80 | {"M": 10, "tol": 0.5} | sym15u / both | 192 | 3307 | -134 | -1185 | -1620 | 3176 | 1 | 161 |
+| swcluster | break | tpo_30m | {"n": 2, "k": 0.25} | sym15u / both | 59 | 1755 | 23 | 316 | -2 | 1564 | 1 | 162 |
+| swcluster | break_native | vfp_t15m | {"n": 3, "k": 0.5} | sym15u / both | 64 | 1735 | 232 | 119 | 95 | 1058 | 1 | 162 |
+| swcluster | false_break | swing_pct_20 | {"M": 2, "k": 0.5} | sym15u / both | 76 | 1820 | 75 | -944 | -705 | 1157 | 1 | 162 |
+| swcluster | false_break_native | swing_pct_20 | {"M": 1, "k": 0.0} | sym15u / both | 75 | 1813 | 75 | -944 | -585 | 1149 | 1 | 162 |
+| swcluster | reject | kagi_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 45 | 1206 | -808 | 524 | -708 | 198 | 1 | 162 |
+| swcluster | reject_native | trend_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 60 | 1559 | -403 | -1130 | -83 | 1224 | 1 | 162 |
+| swcluster | retest | vfp_vol1000 | {"M": 6, "tol": 0.5} | sym15u / both | 39 | 1668 | 261 | -71 | -578 | 1803 | 1 | 162 |
+| swcluster | retest_native | rngor_B050 | {"M": 10, "tol": 0.5} | sym15u / both | 48 | 1628 | -285 | 439 | 287 | 1440 | 1 | 162 |
+| swsr15 | break | tm180 | {"n": 2, "k": 0.25} | sym15u / both | 236 | 3948 | -36 | -443 | 1132 | 5269 | 1 | 161 |
+| swsr15 | break_native | sessrng_B200 | {"n": 3, "k": 0.5} | sym15u / both | 250 | 3789 | -863 | 393 | 182 | 4067 | 1 | 161 |
+| swsr15 | false_break | swing_atr_0.9 | {"M": 1, "k": 0.0} | sym15u / both | 225 | 1884 | 649 | -398 | -770 | 1567 | 1 | 161 |
+| swsr15 | false_break_native | swing_atr_0.9 | {"M": 2, "k": 0.5} | sym15u / both | 210 | 2709 | 664 | -442 | -1328 | 1568 | 1 | 161 |
+| swsr15 | reject | rngor_B200 | {"tol": 1.0, "conf": "body"} | sym15u / both | 245 | 3549 | -294 | -1071 | -3305 | 5716 | 1 | 161 |
+| swsr15 | reject_native | swing_pct_8 | {"tol": 0.5, "conf": "body"} | sym15u / both | 232 | 4197 | -63 | -1513 | -1770 | 3201 | 1 | 161 |
+| swsr15 | retest | mrenko_20 | {"M": 10, "tol": 0.5} | sym15u / both | 192 | 3116 | -742 | -538 | 263 | 2136 | 1 | 161 |
+| swsr15 | retest_native | swing_atr_0.9 | {"M": 10, "tol": 0.5} | sym15u / both | 229 | 2856 | 308 | -312 | -1196 | 2867 | 1 | 161 |
+| swsr5 | break | tib_2000 | {"n": 2, "k": 0.25} | plain60/60 / both | 632 | 2382 | 1168 | -1727 | -1682 | 2739 | 1 | 161 |
+| swsr5 | break_native | pasl_14 | {"n": 3, "k": 0.5} | sym15u / both | 238 | 3200 | 11 | -566 | -1952 | 3183 | 1 | 161 |
+| swsr5 | false_break | kagi_112 | {"M": 2, "k": 0.5} | sym15u / both | 171 | 2538 | 48 | 76 | -1945 | 2966 | 1 | 161 |
+| swsr5 | false_break_native | kagi_112 | {"M": 2, "k": 0.5} | sym15u / both | 168 | 2788 | 236 | -264 | -2437 | 2402 | 1 | 161 |
+| swsr5 | reject | volor_B320 | {"tol": 0.5, "conf": "body"} | sym15u / both | 271 | 2600 | -111 | -1213 | 630 | 2249 | 1 | 161 |
+| swsr5 | reject_native | kagi_40 | {"tol": 0.5, "conf": "body"} | sym15u / both | 236 | 3237 | 265 | 1368 | 654 | 2042 | 1 | 161 |
+| swsr5 | retest | mrenko_20 | {"M": 10, "tol": 0.5} | plain60/60 / both | 529 | 2659 | -716 | -995 | -709 | 3038 | 1 | 161 |
+| swsr5 | retest_native | vfp_vol1000 | {"M": 3, "tol": 0.0} | sym15u / both | 206 | 2455 | 633 | -24 | -3283 | 2239 | 1 | 161 |
+| swsr60 | break | tm600 | {"n": 3, "k": 0.5} | sym15u / both | 163 | 2717 | -1017 | -1729 | 785 | 3146 | 1 | 161 |
+| swsr60 | break_native | sessrng_B320 | {"n": 3, "k": 0.5} | sym15u / both | 206 | 2422 | -37 | 77 | -1009 | 1689 | 1 | 161 |
+| swsr60 | false_break | tib_2000 | {"M": 1, "k": 0.0} | sym15u / both | 178 | 2101 | 560 | -517 | -986 | 4149 | 1 | 161 |
+| swsr60 | false_break_native | trb_700 | {"M": 2, "k": 0.5} | sym15u / both | 170 | 2331 | 394 | -908 | -546 | 3984 | 1 | 161 |
+| swsr60 | reject | swing_atr_0.6 | {"tol": 1.0, "conf": "body"} | sym15u / both | 87 | 2369 | -566 | -942 | -1260 | 1154 | 1 | 161 |
+| swsr60 | reject_native | kagi_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 193 | 2648 | -423 | -1524 | 1834 | 2876 | 1 | 161 |
+| swsr60 | retest | tm600 | {"M": 3, "tol": 0.0} | sym15u / both | 108 | 2008 | -65 | 1007 | 320 | 2657 | 1 | 161 |
+| swsr60 | retest_native | swing_atr_0.6 | {"M": 10, "tol": 0.5} | sym15u / both | 196 | 2660 | -428 | 211 | -803 | 3281 | 1 | 161 |
+| stack | break | swing_pct_5 | {"k": 3, "cw": 1.0} | sym15u / both | 146 | 3658 | 150 | 1374 | -1383 | 2692 | 1 | 161 |
+| stack | break_native | trb_3500 | {"k": 2, "cw": 0.5} | sym15u / both | 177 | 3483 | 500 | -928 | -2461 | 5932 | 1 | 161 |
+| stack | reject | rngor_B050 | {"k": 2, "cw": 0.5} | plain60/60 / both | 364 | 2725 | -872 | -186 | -1579 | 1623 | 1 | 161 |
+| stack | reject_native | rngor_B050 | {"k": 3, "cw": 1.0} | sym15u / both | 243 | 4621 | 305 | 261 | 353 | 4855 | 1 | 161 |
+| book_walls | break | urenko_10 | {"n": 2, "k": 0.25} | sym15u / both | 40 | 1020 | -371 | -66 | -270 | 854 | 1 | 160 |
+| book_walls | break_native | vrb_240 | {"n": 1, "k": 0.0} | plain60/60 / both | 55 | 1006 | 29 | -546 | -932 | 1184 | 1 | 160 |
+| book_walls | false_break | swing_atr_0.1 | {"M": 1, "k": 0.0} | sym15u / both | 32 | 809 | 547 | -1665 | -90 | 1101 | 1 | 160 |
+| book_walls | false_break_native | swing_atr_0.1 | {"M": 1, "k": 0.0} | sym15u / both | 32 | 809 | 547 | -1665 | -90 | 1101 | 1 | 160 |
+| book_walls | reject | vrb_240 | {"tol": 0.5, "conf": "body"} | sym15u / both | 39 | 1108 | -583 | 276 | 43 | 1133 | 1 | 160 |
+| book_walls | reject_native | volor_B320 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 68 | 1320 | 743 | -827 | -593 | 1228 | 1 | 160 |
+| book_walls | retest | vfp_rng16 | {"M": 10, "tol": 0.5} | plain60/60 / both | 55 | 181 | -762 | 691 | -1893 | -418 | 1 | 160 |
+| book_walls | retest_native | vfp_rng16 | {"M": 6, "tol": 0.5} | plain60/60 / both | 49 | 563 | -193 | 1045 | -1351 | 19 | 1 | 160 |
+| book_walls_loose | break | volor_B500 | {"n": 2, "k": 0.25} | sym15u / both | 162 | 1967 | 71 | -2021 | 319 | 1039 | 1 | 162 |
+| book_walls_loose | break_native | urenko_10 | {"n": 2, "k": 0.25} | sym15u / both | 154 | 2161 | -1653 | -1091 | -2596 | 795 | 1 | 162 |
+| book_walls_loose | false_break | time_s_30 | {"M": 1, "k": 0.0} | sym15u / both | 147 | 1228 | -358 | 61 | -673 | 911 | 1 | 162 |
+| book_walls_loose | false_break_native | time_s_30 | {"M": 1, "k": 0.0} | sym15u / both | 147 | 1228 | -358 | 61 | -673 | 911 | 1 | 162 |
+| book_walls_loose | reject | volor_B500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 127 | 3067 | -79 | -2313 | 42 | 2697 | 1 | 162 |
+| book_walls_loose | reject_native | volor_B500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 127 | 3067 | -25 | -2313 | 42 | 2697 | 1 | 162 |
+| book_walls_loose | retest | swing_atr_0.1 | {"M": 10, "tol": 0.5} | sym15u / both | 107 | 1151 | -1103 | 1079 | 2225 | 356 | 1 | 162 |
+| book_walls_loose | retest_native | swing_atr_0.1 | {"M": 10, "tol": 0.5} | sym15u / both | 119 | 1788 | -1327 | 520 | 1049 | 1216 | 1 | 162 |
+| channel | break | trb_700 | {"n": 2, "k": 0.25} | sym15u / both | 253 | 3225 | 747 | 240 | -1081 | 3456 | 1 | 162 |
+| channel | break_native | tib_3500 | {"n": 2, "k": 0.25} | sym15u / both | 242 | 4938 | 1342 | 691 | -1153 | 4270 | 1 | 162 |
+| channel | false_break | kagi_112 | {"M": 1, "k": 0.0} | sym15u / both | 172 | 2909 | -148 | -291 | -2237 | 2992 | 1 | 162 |
+| channel | false_break_native | kagi_80 | {"M": 2, "k": 0.5} | sym15u / both | 201 | 3344 | 373 | 1739 | 1102 | 4639 | 1 | 162 |
+| channel | reject | tsf_10_30 | {"tol": 0.5, "conf": "body"} | sym15u / both | 211 | 3608 | -599 | -731 | 285 | 3334 | 1 | 162 |
+| channel | reject_native | tib_2000 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 716 | 4354 | 78 | -447 | 660 | 3634 | 1 | 162 |
+| channel | retest | mom_14 | {"M": 3, "tol": 0.0} | sym15u / both | 259 | 3329 | -46 | 160 | -815 | 3455 | 1 | 162 |
+| channel | retest_native | tsf_5_50 | {"M": 10, "tol": 0.5} | sym15u / both | 244 | 3901 | 166 | 463 | -554 | 4061 | 1 | 162 |
+| fvg15 | break | pasl_10 | {"n": 2, "k": 0.25} | sym15u / both | 134 | 2460 | -440 | 199 | -694 | 2286 | 1 | 162 |
+| fvg15 | break_native | wrenko_10 | {"n": 3, "k": 0.5} | sym15u / both | 161 | 2142 | 699 | 1173 | -2521 | 1701 | 1 | 162 |
+| fvg15 | false_break | tsf_2_2000 | {"M": 3, "k": 0.5} | plain60/60 / both | 119 | 1305 | 260 | 241 | 232 | 1413 | 1 | 162 |
+| fvg15 | false_break_native | pnf_10 | {"M": 1, "k": 0.0} | plain60/60 / short | 130 | 1094 | 257 | -577 | -633 | 1723 | 1 | 162 |
+| fvg15 | reject | tm60 | {"tol": 1.0, "conf": "body"} | sym15u / both | 171 | 3746 | 117 | -599 | -2542 | 5297 | 1 | 162 |
+| fvg15 | reject_native | kagi_14 | {"tol": 0.5, "conf": "body"} | sym15u / both | 167 | 4419 | -178 | 432 | 336 | 5177 | 1 | 162 |
+| fvg15 | retest | tib_3500 | {"M": 6, "tol": 0.5} | sym15u / both | 135 | 1733 | 1053 | 1014 | -264 | 2161 | 1 | 162 |
+| fvg15 | retest_native | swing_atr_0.4 | {"M": 10, "tol": 0.5} | sym15u / both | 160 | 3378 | 303 | 614 | -905 | 3895 | 1 | 162 |
+| fvg5 | break | pnf_10 | {"n": 1, "k": 0.0} | sym15u / both | 228 | 3565 | 411 | 793 | 1067 | 3507 | 1 | 162 |
+| fvg5 | break_native | pnf_10 | {"n": 1, "k": 0.0} | sym15u / both | 228 | 3565 | 411 | 793 | 1067 | 3507 | 1 | 162 |
+| fvg5 | false_break | pasl_20 | {"M": 3, "k": 0.5} | sym15u / both | 185 | 3425 | -434 | -439 | 310 | 4342 | 1 | 162 |
+| fvg5 | false_break_native | pasl_28 | {"M": 3, "k": 0.5} | sym15u / both | 161 | 3028 | 437 | -2182 | 339 | 2828 | 1 | 162 |
+| fvg5 | reject | kagi_10 | {"tol": 1.0, "conf": "body"} | sym15u / both | 239 | 2756 | 214 | -1882 | -387 | 2095 | 1 | 162 |
+| fvg5 | reject_native | vnorm_150 | {"tol": 1.0, "conf": "body"} | sym15u / both | 212 | 2760 | 164 | -1273 | 382 | 3672 | 1 | 162 |
+| fvg5 | retest | frenko_40 | {"M": 10, "tol": 0.5} | sym15u / both | 172 | 2473 | -230 | -1137 | -66 | 1925 | 1 | 162 |
+| fvg5 | retest_native | frenko_40 | {"M": 10, "tol": 0.5} | sym15u / both | 189 | 3090 | -276 | -1553 | 384 | 2624 | 1 | 162 |
+| gaps | break | tm300 | {"n": 3, "k": 0.5} | sym15u / both | 91 | 2922 | 839 | -755 | -1955 | 2658 | 1 | 162 |
+| gaps | break_native | pnf_7 | {"n": 3, "k": 0.5} | sym15u / both | 112 | 2868 | -251 | -161 | -3421 | 2136 | 1 | 162 |
+| gaps | false_break | pasl_20 | {"M": 1, "k": 0.0} | sym15u / both | 124 | 2164 | 292 | -70 | -125 | 3244 | 1 | 162 |
+| gaps | false_break_native | pasl_20 | {"M": 3, "k": 0.5} | sym15u / both | 120 | 2263 | -51 | -233 | 70 | 3737 | 1 | 162 |
+| gaps | reject | sessrng_B050 | {"tol": 1.0, "conf": "body"} | sym15u / both | 108 | 2501 | -672 | -948 | -1438 | 2977 | 1 | 162 |
+| gaps | reject_native | mom_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 134 | 2574 | 125 | -631 | -934 | 2426 | 1 | 162 |
+| gaps | retest | sessrng_B500 | {"M": 3, "tol": 0.0} | sym15u / both | 97 | 2386 | 324 | -960 | -350 | 1663 | 1 | 162 |
+| gaps | retest_native | kagi_40 | {"M": 10, "tol": 0.5} | sym15u / both | 100 | 2963 | -29 | 441 | -1448 | 3370 | 1 | 162 |
+| mmove | break | pasl_14 | {"n": 1, "k": 0.0} | sym15u / both | 257 | 2852 | -518 | -1582 | -2148 | 3360 | 1 | 162 |
+| mmove | break_native | pasl_14 | {"n": 1, "k": 0.0} | sym15u / both | 257 | 2852 | -518 | -1582 | -2148 | 3360 | 1 | 162 |
+| mmove | false_break | sessrng_B500 | {"M": 2, "k": 0.5} | sym15u / both | 283 | 2720 | -498 | 126 | -632 | 2087 | 1 | 162 |
+| mmove | false_break_native | sessrng_B500 | {"M": 2, "k": 0.5} | sym15u / both | 283 | 3235 | -728 | 458 | -517 | 2362 | 1 | 162 |
+| mmove | reject | vrb_700 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 481 | 3098 | 409 | 646 | -265 | 2767 | 1 | 162 |
+| mmove | reject_native | urenko_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 214 | 3153 | -70 | 1060 | -1089 | 3669 | 1 | 162 |
+| mmove | retest | pnf_5 | {"M": 3, "tol": 0.0} | sym15u / both | 221 | 3290 | 700 | 11 | -758 | 3384 | 1 | 162 |
+| mmove | retest_native | pnf_5 | {"M": 3, "tol": 0.0} | sym15u / both | 221 | 3290 | 700 | 11 | -758 | 3384 | 1 | 162 |
+| ob15 | break | rngor_B320 | {"n": 2, "k": 0.25} | sym15u / both | 79 | 1695 | -628 | -1096 | 132 | 2278 | 1 | 162 |
+| ob15 | break_native | rngor_B200 | {"n": 3, "k": 0.5} | sym15u / both | 83 | 2147 | -435 | -1057 | 762 | 1762 | 1 | 162 |
+| ob15 | false_break | vib_3500 | {"M": 3, "k": 0.5} | plain60/60 / both | 78 | 930 | -319 | -580 | -25 | 800 | 1 | 162 |
+| ob15 | false_break_native | volor_B050 | {"M": 2, "k": 0.5} | plain60/60 / both | 88 | 1000 | -333 | -172 | 3 | 1229 | 1 | 162 |
+| ob15 | reject | sessrng_B080 | {"tol": 0.5, "conf": "body"} | sym15u / both | 63 | 2223 | 620 | -603 | 451 | 2383 | 1 | 162 |
+| ob15 | reject_native | sessrng_B080 | {"tol": 0.5, "conf": "body"} | sym15u / both | 76 | 1939 | 458 | -656 | -148 | 1849 | 1 | 162 |
+| ob15 | retest | kagi_56 | {"M": 10, "tol": 0.5} | sym15u / both | 44 | 1142 | 267 | -325 | 553 | 1702 | 1 | 162 |
+| ob15 | retest_native | trend_20 | {"M": 6, "tol": 0.5} | plain60/60 / both | 87 | 1197 | 155 | -638 | 61 | 1172 | 1 | 162 |
+| ob5 | break | swing_pct_5 | {"n": 1, "k": 0.0} | plain60/60 / both | 220 | 2381 | 503 | -31 | 387 | 2015 | 1 | 162 |
+| ob5 | break_native | swing_pct_5 | {"n": 1, "k": 0.0} | plain60/60 / both | 220 | 2381 | 503 | -31 | 387 | 2015 | 1 | 162 |
+| ob5 | false_break | tpo_30m | {"M": 3, "k": 0.5} | sym15u / both | 109 | 2302 | 151 | -335 | 1196 | 2244 | 1 | 162 |
+| ob5 | false_break_native | vrb_700 | {"M": 2, "k": 0.5} | sym15u / both | 126 | 2383 | -849 | -727 | 1517 | 1531 | 1 | 162 |
+| ob5 | reject | trend_40 | {"tol": 0.5, "conf": "body"} | sym15u / both | 104 | 1634 | 303 | -1278 | -1957 | 995 | 1 | 162 |
+| ob5 | reject_native | urenko_40 | {"tol": 0.5, "conf": "body"} | sym15u / both | 109 | 1981 | -488 | -1059 | -729 | 757 | 1 | 162 |
+| ob5 | retest | mrenko_14 | {"M": 6, "tol": 0.5} | sym15u / both | 97 | 2215 | -850 | -680 | 932 | 2095 | 1 | 162 |
+| ob5 | retest_native | mrenko_14 | {"M": 6, "tol": 0.5} | sym15u / both | 111 | 2232 | -468 | -959 | 1160 | 2143 | 1 | 162 |
+| open_range | break | volor_B130 | {"n": 1, "k": 0.0} | plain60/60 / both | 87 | 863 | -444 | 616 | 1459 | 368 | 1 | 54 |
+| open_range | break_native | volor_B130 | {"n": 1, "k": 0.0} | plain60/60 / both | 87 | 863 | -444 | 616 | 1459 | 368 | 1 | 54 |
+| open_range | false_break | volor_B130 | {"M": 1, "k": 0.0} | plain60/60 / both | 87 | 863 | -466 | 616 | 1460 | 368 | 1 | 54 |
+| open_range | false_break_native | sessrng_B030 | {"M": 3, "k": 0.5} | sym15u / both | 83 | 992 | -869 | 99 | 428 | 316 | 1 | 54 |
+| open_range | reject | tpo_30m | {"tol": 0.0, "conf": "close"} | sym15u / both | 31 | 360 | 467 | 147 | -459 | 285 | 1 | 54 |
+| open_range | reject_native | tpo_30m | {"tol": 1.0, "conf": "body"} | sym15u / both | 45 | 1259 | 937 | 255 | -269 | 1312 | 1 | 54 |
+| opens | break | trend_14 | {"n": 1, "k": 0.0} | sym15u / both | 188 | 2806 | 130 | 1375 | 178 | 2252 | 1 | 162 |
+| opens | break_native | vfp_rng16 | {"n": 2, "k": 0.25} | sym15u / both | 371 | 3232 | 95 | -414 | -642 | 1820 | 1 | 162 |
+| opens | false_break | pasl_20 | {"M": 1, "k": 0.0} | plain60/60 / both | 429 | 3114 | 444 | -588 | -837 | 2750 | 1 | 162 |
+| opens | false_break_native | pasl_20 | {"M": 1, "k": 0.0} | plain60/60 / both | 429 | 3114 | 444 | -588 | -837 | 2750 | 1 | 162 |
+| opens | reject | volor_B320 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 341 | 3102 | 378 | 212 | 245 | 1866 | 1 | 162 |
+| opens | reject_native | volor_B320 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 341 | 3102 | 334 | 212 | 245 | 1866 | 1 | 162 |
+| opens | retest | pasl_28 | {"M": 10, "tol": 0.5} | plain60/60 / both | 365 | 3307 | 120 | -78 | -1413 | 3961 | 1 | 162 |
+| opens | retest_native | kagi_56 | {"M": 10, "tol": 0.5} | sym15u / both | 205 | 2734 | 423 | 270 | -1522 | 5013 | 1 | 162 |
+| prior_day | break | tm600 | {"n": 3, "k": 0.5} | sym15u / both | 112 | 2773 | 102 | -1087 | -1733 | 4007 | 1 | 162 |
+| prior_day | break_native | volor_B500 | {"n": 1, "k": 0.0} | sym15u / both | 157 | 2282 | 123 | 1584 | -182 | 3135 | 1 | 162 |
+| prior_day | false_break | volor_B500 | {"M": 1, "k": 0.0} | sym15u / both | 187 | 2871 | 220 | 1502 | -275 | 2410 | 1 | 162 |
+| prior_day | false_break_native | volor_B500 | {"M": 1, "k": 0.0} | sym15u / both | 187 | 2871 | 220 | 1502 | -275 | 2410 | 1 | 162 |
+| prior_day | reject | sessrng_B500 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 111 | 1781 | -320 | 53 | 322 | 1787 | 1 | 162 |
+| prior_day | reject_native | sessrng_B080 | {"tol": 0.5, "conf": "body"} | sym15u / both | 138 | 2046 | -166 | -180 | -2619 | 826 | 1 | 162 |
+| prior_day | retest | tm300 | {"M": 10, "tol": 0.5} | plain60/60 / both | 167 | 2609 | 12 | -329 | 707 | 2514 | 1 | 162 |
+| prior_day | retest_native | rngor_B080 | {"M": 10, "tol": 0.5} | sym15u / both | 119 | 3234 | -157 | 1293 | -807 | 3648 | 1 | 162 |
+| profile_nodes | break | volor_B080 | {"n": 1, "k": 0.0} | sym15u / both | 173 | 3157 | -39 | -257 | -1676 | 2400 | 1 | 162 |
+| profile_nodes | break_native | volor_B080 | {"n": 1, "k": 0.0} | sym15u / both | 173 | 3157 | -39 | -257 | -1676 | 2400 | 1 | 162 |
+| profile_nodes | false_break | vfp_vol2500 | {"M": 1, "k": 0.0} | sym15u / both | 164 | 2983 | 278 | -487 | 207 | 2696 | 1 | 162 |
+| profile_nodes | false_break_native | vfp_t5m | {"M": 2, "k": 0.5} | sym15u / both | 175 | 3128 | -949 | -225 | 1462 | 3222 | 1 | 162 |
+| profile_nodes | reject | trend_10 | {"tol": 0.0, "conf": "close"} | sym15u / both | 152 | 2819 | -414 | -1221 | -2496 | 1650 | 1 | 162 |
+| profile_nodes | reject_native | trend_10 | {"tol": 0.0, "conf": "close"} | sym15u / both | 152 | 2819 | -414 | -1221 | -2496 | 1650 | 1 | 162 |
+| profile_nodes | retest | volor_B500 | {"M": 10, "tol": 0.5} | sym15u / both | 183 | 2713 | 271 | -984 | -1954 | 1795 | 1 | 162 |
+| profile_nodes | retest_native | volor_B500 | {"M": 6, "tol": 0.5} | sym15u / both | 186 | 2596 | 100 | -979 | -1707 | 1686 | 1 | 162 |
+| profile_va | break | tm300 | {"n": 3, "k": 0.5} | sym15u / both | 137 | 2970 | -121 | -1950 | -524 | 1758 | 1 | 162 |
+| profile_va | break_native | kagi_112 | {"n": 1, "k": 0.0} | sym15u / both | 119 | 2362 | -277 | -912 | -900 | 2804 | 1 | 162 |
+| profile_va | false_break | rngor_B500 | {"M": 3, "k": 0.5} | sym15u / both | 194 | 3979 | -184 | 386 | -294 | 4155 | 1 | 162 |
+| profile_va | false_break_native | sessrng_B500 | {"M": 2, "k": 0.5} | sym15u / both | 190 | 4021 | 65 | 271 | 78 | 4692 | 1 | 162 |
+| profile_va | reject | tib_2000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 128 | 2405 | -523 | 863 | 668 | 2266 | 1 | 162 |
+| profile_va | reject_native | tib_2000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 128 | 2405 | -523 | 863 | 668 | 2266 | 1 | 162 |
+| profile_va | retest | mom_28 | {"M": 10, "tol": 0.5} | sym15u / both | 133 | 3198 | 93 | -1886 | -354 | 2602 | 1 | 162 |
+| profile_va | retest_native | vib_2000 | {"M": 10, "tol": 0.5} | sym15u / both | 132 | 3041 | 241 | -1329 | 794 | 5325 | 1 | 162 |
+| round | break | volor_B320 | {"n": 1, "k": 0.0} | sym15u / both | 279 | 4289 | -337 | 598 | 2614 | 5233 | 1 | 216 |
+| round | break_native | volor_B320 | {"n": 1, "k": 0.0} | sym15u / both | 279 | 4289 | -337 | 598 | 2614 | 5233 | 1 | 216 |
+| round | false_break | sessrng_B500 | {"M": 1, "k": 0.0} | sym15u / both | 305 | 4311 | -729 | -298 | 887 | 3838 | 1 | 216 |
+| round | false_break_native | typ_qmid_B080 | {"M": 3, "k": 0.5} | sym15u / both | 277 | 4927 | 217 | -2006 | -1716 | 4318 | 1 | 216 |
+| round | reject | med_volor_B080 | {"tol": 0.5, "conf": "body"} | sym15u / both | 271 | 4449 | -128 | -11 | 111 | 3828 | 1 | 216 |
+| round | reject_native | swing_atr_0.4 | {"tol": 1.0, "conf": "body"} | sym15u / both | 264 | 5128 | -1159 | 392 | 2022 | 5678 | 1 | 216 |
+| round | retest | rngor_B050 | {"M": 3, "tol": 0.0} | sym15u / both | 212 | 3702 | -129 | 1240 | -1053 | 3798 | 1 | 216 |
+| round | retest_native | volor_B320 | {"M": 10, "tol": 0.5} | sym15u / both | 262 | 3951 | 95 | -1166 | -49 | 5395 | 1 | 216 |
+| session_hl | break | tsf_5_400 | {"n": 2, "k": 0.25} | sym15u / both | 105 | 1790 | -699 | -897 | -558 | 1861 | 1 | 161 |
+| session_hl | break_native | pasl_20 | {"n": 3, "k": 0.5} | sym15u / both | 137 | 2654 | -107 | 389 | -378 | 3494 | 1 | 161 |
+| session_hl | false_break | volor_B200 | {"M": 1, "k": 0.0} | plain60/60 / both | 263 | 1507 | -188 | 351 | 432 | 105 | 1 | 161 |
+| session_hl | false_break_native | volor_B200 | {"M": 1, "k": 0.0} | plain60/60 / both | 263 | 1507 | -188 | 351 | 432 | 105 | 1 | 161 |
+| session_hl | reject | rv_12_8 | {"tol": 1.0, "conf": "body"} | sym15u / both | 166 | 1453 | 830 | -507 | -686 | 1475 | 1 | 161 |
+| session_hl | reject_native | swing_pct_5 | {"tol": 0.5, "conf": "body"} | sym15u / both | 132 | 1805 | -162 | -987 | -1228 | -754 | 1 | 161 |
+| session_hl | retest | urenko_10 | {"M": 3, "tol": 0.0} | plain60/60 / both | 122 | 1558 | 212 | 18 | 482 | 1950 | 1 | 161 |
+| session_hl | retest_native | swing_pct_12 | {"M": 10, "tol": 0.5} | sym15u / both | 142 | 2330 | -299 | -559 | 604 | 3117 | 1 | 161 |
+| trendline | break | tib_2000 | {"n": 2, "k": 0.25} | sym15u / both | 217 | 3572 | 1307 | -1072 | -804 | 4451 | 1 | 161 |
+| trendline | break_native | mom_14 | {"n": 3, "k": 0.5} | sym15u / both | 226 | 3203 | -70 | 311 | 652 | 4615 | 1 | 161 |
+| trendline | false_break | pasl_28 | {"M": 3, "k": 0.5} | sym15u / both | 231 | 2852 | -904 | 507 | 900 | 2905 | 1 | 161 |
+| trendline | false_break_native | pasl_14 | {"M": 3, "k": 0.5} | sym15u / both | 227 | 2554 | -1041 | -747 | -251 | 1499 | 1 | 161 |
+| trendline | reject | trend_14 | {"tol": 0.0, "conf": "close"} | sym15u / both | 208 | 3780 | -429 | -284 | 730 | 4408 | 1 | 161 |
+| trendline | reject_native | trend_14 | {"tol": 0.0, "conf": "close"} | sym15u / both | 208 | 3780 | -429 | -284 | 730 | 4408 | 1 | 161 |
+| trendline | retest | volor_B200 | {"M": 10, "tol": 0.5} | sym15u / both | 219 | 4477 | -350 | -1163 | -317 | 3562 | 1 | 161 |
+| trendline | retest_native | rngor_B200 | {"M": 10, "tol": 0.5} | sym15u / both | 226 | 3119 | -613 | -1694 | -122 | 3598 | 1 | 161 |
+| uw_dp | break | tpo_30m | {"n": 1, "k": 0.0} | sym15u / both | 118 | 2850 | 0 | 0 | -452 | 3235 | 1 | 162 |
+| uw_dp | break_native | tpo_30m | {"n": 1, "k": 0.0} | sym15u / both | 118 | 2850 | 0 | 0 | -452 | 3235 | 1 | 162 |
+| uw_dp | false_break | rngor_B500 | {"M": 3, "k": 0.5} | sym15u / both | 142 | 3116 | 0 | 0 | -85 | 3310 | 1 | 162 |
+| uw_dp | false_break_native | tpo_30m | {"M": 2, "k": 0.5} | sym15u / both | 123 | 3358 | 0 | 0 | -119 | 3632 | 1 | 162 |
+| uw_dp | reject | lbrk_3_10 | {"tol": 1.0, "conf": "body"} | sym15u / both | 112 | 1964 | 0 | 0 | 365 | 1874 | 1 | 162 |
+| uw_dp | reject_native | sessrng_B050 | {"tol": 1.0, "conf": "body"} | sym15u / both | 112 | 2128 | 0 | 0 | -83 | 1462 | 1 | 162 |
+| uw_dp | retest | pasl_20 | {"M": 10, "tol": 0.5} | sym15u / both | 88 | 2915 | 0 | 0 | -57 | 3691 | 1 | 162 |
+| uw_dp | retest_native | kagi_40 | {"M": 10, "tol": 0.5} | sym15u / both | 104 | 2422 | 0 | 0 | 560 | 1866 | 1 | 162 |
+| uw_ndx | break | tm180 | {"n": 3, "k": 0.5} | sym15u / both | 114 | 3365 | 0 | 362 | -1630 | 3657 | 1 | 161 |
+| uw_ndx | break_native | rngor_B500 | {"n": 1, "k": 0.0} | plain60/60 / both | 232 | 2846 | 0 | 592 | -121 | 1648 | 1 | 161 |
+| uw_ndx | false_break | sessrng_B500 | {"M": 2, "k": 0.5} | plain60/60 / both | 265 | 3213 | 0 | 683 | 826 | 1221 | 1 | 161 |
+| uw_ndx | false_break_native | sessrng_B500 | {"M": 2, "k": 0.5} | plain60/60 / both | 262 | 3282 | 0 | 598 | 532 | 1225 | 1 | 161 |
+| uw_ndx | reject | tsf_2_400 | {"tol": 1.0, "conf": "body"} | sym15u / both | 109 | 2473 | 0 | -674 | -485 | 2070 | 1 | 161 |
+| uw_ndx | reject_native | pasl_56 | {"tol": 0.5, "conf": "body"} | sym15u / both | 101 | 2337 | 0 | -39 | -615 | 2186 | 1 | 161 |
+| uw_ndx | retest | tsf_2_400 | {"M": 6, "tol": 0.5} | sym15u / both | 96 | 2561 | 0 | -351 | -1425 | 2203 | 1 | 161 |
+| uw_ndx | retest_native | pasl_56 | {"M": 10, "tol": 0.5} | sym15u / both | 133 | 2673 | 0 | 781 | -2189 | 2188 | 1 | 161 |
+| uw_qqq | break | tsf_2_700 | {"n": 2, "k": 0.25} | sym15u / both | 113 | 2741 | 0 | 249 | -1181 | 3498 | 1 | 161 |
+| uw_qqq | break_native | vfp_t15m | {"n": 1, "k": 0.0} | sym15u / both | 132 | 2651 | 0 | -774 | 475 | 1941 | 1 | 161 |
+| uw_qqq | false_break | sessrng_B320 | {"M": 2, "k": 0.5} | sym15u / both | 174 | 2277 | 0 | 616 | -154 | 1074 | 1 | 161 |
+| uw_qqq | false_break_native | tpo_30m | {"M": 3, "k": 0.5} | sym15u / both | 155 | 2498 | 0 | 1014 | -875 | 1949 | 1 | 161 |
+| uw_qqq | reject | trend_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 109 | 3288 | 0 | 305 | -1998 | 1890 | 1 | 161 |
+| uw_qqq | reject_native | kagi_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 174 | 2539 | 0 | 511 | -2282 | 2258 | 1 | 161 |
+| uw_qqq | retest | pasl_56 | {"M": 10, "tol": 0.5} | sym15u / both | 124 | 3332 | 0 | 198 | -544 | 3834 | 1 | 161 |
+| uw_qqq | retest_native | sessrng_B080 | {"M": 10, "tol": 0.5} | sym15u / both | 113 | 2549 | 0 | 281 | -603 | 901 | 1 | 161 |
+| vwap | break | urenko_20 | {"n": 3, "k": 0.5} | sym15u / both | 219 | 5432 | 1248 | -1972 | -1111 | 6190 | 1 | 161 |
+| vwap | break_native | kagi_10 | {"n": 3, "k": 0.5} | sym15u / both | 244 | 5240 | 192 | -2917 | 96 | 6072 | 1 | 161 |
+| vwap | false_break | trb_2000 | {"M": 2, "k": 0.5} | sym15u / both | 181 | 3231 | -238 | -642 | 725 | 1849 | 1 | 161 |
+| vwap | false_break_native | kagi_56 | {"M": 1, "k": 0.0} | sym15u / both | 212 | 2668 | 302 | -1216 | 1444 | 3285 | 1 | 161 |
+| vwap | reject | rngor_B050 | {"tol": 0.0, "conf": "close"} | sym15u / both | 207 | 4934 | 712 | -854 | 272 | 4131 | 1 | 161 |
+| vwap | reject_native | trb_400 | {"tol": 1.0, "conf": "body"} | sym15u / both | 237 | 5883 | 724 | 960 | -101 | 4877 | 1 | 161 |
+| vwap | retest | vrb_240 | {"M": 10, "tol": 0.5} | sym15u / both | 239 | 3862 | 132 | -351 | -1315 | 3869 | 1 | 161 |
+| vwap | retest_native | vfp_t5m | {"M": 10, "tol": 0.5} | sym15u / both | 208 | 4967 | 40 | 270 | 1512 | 5907 | 1 | 161 |
+| vwap_bands | break | tm600 | {"n": 3, "k": 0.5} | sym15u / both | 241 | 2999 | 1074 | -394 | -2393 | 4697 | 1 | 161 |
+| vwap_bands | break_native | sessrng_B030 | {"n": 3, "k": 0.5} | sym15u / both | 256 | 2982 | -796 | 311 | 1158 | 2951 | 1 | 161 |
+| vwap_bands | false_break | trb_400 | {"M": 2, "k": 0.5} | plain60/60 / both | 683 | 3101 | 1047 | -1385 | -97 | 3836 | 1 | 161 |
+| vwap_bands | false_break_native | trb_400 | {"M": 3, "k": 0.5} | plain60/60 / both | 686 | 3449 | 1096 | -1867 | -261 | 3131 | 1 | 161 |
+| vwap_bands | reject | swing_pct_8 | {"tol": 1.0, "conf": "body"} | sym15u / both | 219 | 3399 | -354 | -1802 | -242 | 3209 | 1 | 161 |
+| vwap_bands | reject_native | pnf_14 | {"tol": 0.5, "conf": "body"} | sym15u / both | 214 | 2829 | -797 | -123 | 535 | 3387 | 1 | 161 |
+| vwap_bands | retest | kagi_80 | {"M": 10, "tol": 0.5} | sym15u / both | 207 | 3205 | -492 | 653 | -1885 | 2018 | 1 | 161 |
+| vwap_bands | retest_native | trb_400 | {"M": 6, "tol": 0.5} | sym15u / both | 259 | 3843 | 676 | 375 | -2683 | 4990 | 1 | 161 |
+| week_month | break | pnf_7 | {"n": 2, "k": 0.25} | sym15u / both | 42 | 1567 | 304 | -30 | -1454 | 1575 | 1 | 161 |
+| week_month | break_native | swing_atr_0.25 | {"n": 2, "k": 0.25} | sym15u / both | 43 | 1508 | -111 | -183 | -1226 | 1563 | 1 | 161 |
+| week_month | false_break | vfp_t15m | {"M": 1, "k": 0.0} | sym15u / both | 56 | 1432 | -324 | 477 | 227 | 1444 | 1 | 161 |
+| week_month | false_break_native | vfp_t15m | {"M": 2, "k": 0.5} | sym15u / both | 54 | 1719 | -197 | 647 | 517 | 955 | 1 | 161 |
+| week_month | reject | tib_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 34 | 1905 | -46 | -393 | -862 | 2501 | 1 | 161 |
+| week_month | reject_native | tib_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 42 | 1981 | -30 | -448 | -602 | 2427 | 1 | 161 |
+| week_month | retest | volor_B130 | {"M": 10, "tol": 0.5} | sym15u / both | 34 | 1407 | -167 | 227 | 691 | 2082 | 1 | 161 |
+| week_month | retest_native | pnf_40 | {"M": 10, "tol": 0.5} | sym15u / both | 30 | 1759 | 102 | -138 | -542 | 2195 | 1 | 161 |
+| zones | break | vfp_t15m | {"n": 3, "k": 0.5} | sym15u / both | 135 | 1972 | -297 | 306 | -1088 | 852 | 1 | 161 |
+| zones | break_native | vnorm_80 | {"n": 2, "k": 0.25} | sym15u / both | 72 | 1985 | 309 | 998 | -225 | 2459 | 1 | 161 |
+| zones | false_break | vrb_240 | {"M": 1, "k": 0.0} | sym15u / long | 102 | 1749 | -816 | 304 | -295 | 3376 | 1 | 161 |
+| zones | false_break_native | sessrng_B500 | {"M": 2, "k": 0.5} | plain60/60 / both | 299 | 1919 | -864 | 734 | -1012 | 1161 | 1 | 161 |
+| zones | reject | vrb_240 | {"tol": 0.0, "conf": "close"} | sym15u / both | 167 | 2786 | 134 | -1320 | 736 | 2971 | 1 | 161 |
+| zones | reject_native | vrb_240 | {"tol": 0.0, "conf": "close"} | sym15u / both | 167 | 2786 | 134 | -1320 | 736 | 2971 | 1 | 161 |
+| zones | retest | rngor_B030 | {"M": 10, "tol": 0.5} | sym15u / both | 104 | 2481 | -216 | -1079 | 670 | 2117 | 1 | 161 |
+| zones | retest_native | rngor_B030 | {"M": 10, "tol": 0.5} | sym15u / both | 131 | 2426 | -424 | 61 | 1307 | 2239 | 1 | 161 |
 
 ### NYAM (level modules)
 | module | variant (entry type / definition) | best bar row | params | bracket / side | trades L6M | L6M pts | 2023 | 2024 | 2025 | 2026 | pass | bar rows with data |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| sd15 | reject | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 33 | -234 | 67 | -448 | -269 | -2 | 1 | 2 |
-| sd15 | reject_native | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 33 | -234 | 67 | -448 | -269 | -2 | 1 | 2 |
-| sd5 | break | dol_350 | {"n": 2, "F": 2} | plain60/60 / both | 30 | -93 | -177 | 306 | -382 | -313 | 1 | 2 |
-| sd5 | break_native | dol_350 | {"n": 2, "F": 2} | plain60/60 / both | 30 | -93 | -177 | 306 | -382 | -313 | 1 | 2 |
-| sd5 | reject | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | sym15u / both | 34 | 316 | 265 | -707 | -255 | 653 | 1 | 2 |
-| sd5 | reject_native | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | sym15u / both | 34 | 316 | 265 | -707 | -255 | 653 | 1 | 2 |
-| sdx15 | break | dol_6000 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 137 | 1367 | 139 | -220 | 2842 | 1927 | 1 | 3 |
-| sdx15 | lim_mid | dol_500 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 120 | 2883 | -399 | -1339 | -3208 | 2381 | 1 | 3 |
-| sdx15 | lim_prox | dol_350 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 129 | 2822 | -660 | -1220 | -1966 | 2550 | 1 | 3 |
-| sdx15 | rej | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | plain60/60 / both | 174 | 947 | -982 | -714 | -759 | 1597 | 1 | 3 |
-| sdx15 | rej_flow | dol_350 | {"d": "A", "F": 0} | sym15u / long | 32 | 888 | -425 | 309 | -321 | 964 | 1 | 3 |
-| sdx15 | rej_native | dol_6000 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / long | 156 | 1431 | -765 | -281 | -1427 | 1440 | 1 | 3 |
-| sdx15 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / long | 156 | 1431 | -765 | -281 | -1427 | 1440 | 1 | 3 |
-| sdx15 | retest | dol_6000 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 50 | 711 | -351 | 1011 | 2192 | 1166 | 1 | 3 |
-| sdx3 | break | dol_350 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 260 | 1287 | 1807 | 600 | 4413 | 989 | 1 | 3 |
-| sdx3 | lim_mid | dol_500 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 344 | 1609 | -451 | -1100 | -3236 | 270 | 1 | 3 |
-| sdx3 | lim_prox | dol_350 | {"d": "A", "F": 0, "tgt": "opp"} | plain60/60 / short | 368 | 1998 | -1233 | -1199 | -649 | 1330 | 1 | 3 |
-| sdx3 | rej | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 411 | 1831 | -910 | -1044 | -6843 | 1590 | 1 | 3 |
-| sdx3 | rej_flow | dol_500 | {"d": "E", "F": 9} | sym15u / long | 149 | 2221 | 155 | -634 | -2925 | 2569 | 1 | 3 |
-| sdx3 | rej_native | dol_350 | {"d": "A", "F": 0, "tol": 0.5} | plain60/60 / both | 649 | 2040 | -278 | -1856 | -3694 | 811 | 1 | 3 |
-| sdx3 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / long | 263 | 1695 | 2 | -371 | -2197 | 3744 | 1 | 3 |
-| sdx3 | retest | dol_350 | {"d": "A", "M": 6, "tol": 0.5} | sym15u / both | 215 | 1369 | 1289 | 1891 | 5124 | 1384 | 1 | 3 |
-| sdx30 | break | dol_6000 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 46 | 719 | 783 | 259 | 882 | 1271 | 1 | 3 |
-| sdx30 | lim_mid | dol_6000 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / short | 37 | 663 | -237 | -827 | -420 | -39 | 1 | 3 |
-| sdx30 | lim_prox | dol_500 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / short | 42 | 1220 | 31 | -223 | 190 | 689 | 1 | 3 |
-| sdx30 | rej | dol_6000 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / short | 34 | 438 | -276 | -427 | 735 | 465 | 1 | 3 |
-| sdx30 | rej_flow | dol_350 | {"d": "E", "F": 9} | sym15u / both | 146 | 1480 | -676 | -2116 | -2930 | 1823 | 1 | 3 |
-| sdx30 | rej_native | dol_6000 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / long | 227 | 545 | -551 | -640 | -252 | 1244 | 1 | 3 |
-| sdx30 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / long | 227 | 545 | -551 | -640 | -252 | 1244 | 1 | 3 |
-| sdx30 | retest | dol_500 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 31 | 160 | 588 | 172 | 351 | -61 | 1 | 3 |
-| sdx5 | break | dol_350 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 113 | 1986 | -19 | 351 | 1701 | 2104 | 1 | 2 |
-| sdx5 | lim_mid | dol_350 | {"d": "A", "F": 0, "tgt": "opp"} | plain60/60 / both | 491 | 1975 | 47 | -1857 | -1722 | 1335 | 1 | 2 |
-| sdx5 | lim_prox | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 463 | 1797 | -116 | -1432 | 256 | 2644 | 1 | 2 |
-| sdx5 | rej | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 252 | 1768 | -758 | -713 | -3558 | 2890 | 1 | 2 |
-| sdx5 | rej_flow | dol_500 | {"d": "E", "F": 9} | sym15u / both | 258 | 1062 | -1205 | -898 | -1943 | 1771 | 1 | 2 |
-| sdx5 | rej_native | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | plain60/60 / long | 247 | 1147 | -220 | 89 | -438 | 1870 | 1 | 2 |
-| sdx5 | rej_zone | dol_350 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 199 | 1056 | -301 | -596 | -3072 | 810 | 1 | 2 |
-| sdx5 | retest | dol_500 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 165 | 2309 | 1186 | -216 | 3671 | 2698 | 1 | 2 |
-| sdx60 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 417 | 1570 | -1168 | -222 | -1705 | 689 | 1 | 2 |
-| sdx60 | lim_prox | dol_500 | {"d": "A", "F": 0, "tgt": "opp"} | plain60/60 / short | 52 | 507 | -73 | -239 | 72 | 543 | 1 | 2 |
-| sdx60 | rej | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | plain60/60 / long | 65 | 281 | -381 | -227 | -829 | 271 | 1 | 2 |
-| sdx60 | rej_flow | dol_500 | {"d": "E", "F": 9} | plain60/60 / both | 133 | 810 | -520 | -259 | -580 | 261 | 1 | 2 |
-| sdx60 | rej_native | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / short | 91 | 703 | -740 | 242 | 174 | 195 | 1 | 2 |
-| sdx60 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 91 | 703 | -740 | 242 | 174 | 195 | 1 | 2 |
-| sdx_renko28 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 324 | 901 | 1066 | 1663 | 5532 | 873 | 1 | 2 |
-| sdx_renko28 | lim_mid | dol_350 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / short | 614 | 815 | -1612 | -1773 | -314 | 343 | 1 | 2 |
-| sdx_renko28 | lim_prox | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / long | 267 | 756 | -444 | -126 | 246 | 1021 | 1 | 2 |
-| sdx_renko28 | rej | dol_350 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / both | 916 | 1534 | -2810 | -2502 | -3115 | 1647 | 1 | 2 |
-| sdx_renko28 | rej_flow | dol_350 | {"d": "E", "F": 0} | sym15u / long | 101 | 1507 | 321 | -499 | -38 | 3799 | 1 | 2 |
-| sdx_renko28 | rej_native | dol_350 | {"d": "B", "F": 0, "tol": 0.5} | plain60/60 / long | 176 | 1866 | -379 | 397 | -1618 | 2727 | 1 | 2 |
-| sdx_renko28 | rej_zone | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / long | 224 | 783 | -700 | -2134 | -2967 | 2707 | 1 | 2 |
-| sdx_renko28 | retest | dol_500 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / short | 118 | 977 | 392 | 1821 | 163 | 839 | 1 | 2 |
-| sdx_rng28 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 480 | 4135 | -249 | -747 | 7833 | 6261 | 1 | 2 |
-| sdx_rng28 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 1713 | 760 | -1304 | 37 | -4815 | 4396 | 1 | 2 |
-| sdx_rng28 | lim_prox | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / short | 576 | 805 | -97 | -659 | -165 | 895 | 1 | 2 |
-| sdx_rng28 | rej | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / long | 254 | 18 | 692 | 1602 | -1984 | 99 | 1 | 2 |
-| sdx_rng28 | rej_flow | dol_500 | {"d": "E", "F": 0} | sym15u / long | 171 | 767 | -202 | 647 | -263 | 2128 | 1 | 2 |
-| sdx_rng28 | rej_native | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 1530 | 2621 | -75 | -1547 | -3362 | 2847 | 1 | 2 |
-| sdx_rng28 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 1530 | 2621 | -75 | -1547 | -3362 | 2847 | 1 | 2 |
-| sdx_rng28 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 445 | 3741 | 1098 | -711 | 4872 | 5506 | 1 | 2 |
-| sdx_vol1100 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 432 | 3924 | -781 | 1019 | 5689 | 4212 | 1 | 2 |
-| sdx_vol1100 | lim_mid | dol_350 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 497 | 3273 | 1482 | 911 | -3564 | 3362 | 1 | 2 |
-| sdx_vol1100 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 501 | 3809 | -323 | -506 | -1569 | 6111 | 1 | 2 |
-| sdx_vol1100 | rej | dol_500 | {"d": "B", "F": 0, "tol": 0.5} | plain60/60 / both | 344 | 1932 | 118 | -80 | -4202 | 2554 | 1 | 2 |
-| sdx_vol1100 | rej_flow | dol_350 | {"d": "E", "F": 0} | sym15u / long | 172 | 1644 | 704 | 1655 | -3187 | 3745 | 1 | 2 |
-| sdx_vol1100 | rej_native | dol_350 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / both | 1324 | 2682 | 150 | -1791 | -2877 | 806 | 1 | 2 |
-| sdx_vol1100 | rej_zone | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / both | 1040 | 1987 | 1290 | -3756 | -3937 | 2605 | 1 | 2 |
-| sdx_vol1100 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 375 | 4034 | 902 | 713 | 2371 | 3527 | 1 | 2 |
-| fib15 | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / long | 174 | 1300 | 873 | -583 | 145 | 2675 | 1 | 3 |
-| fib15 | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 309 | 3889 | 1224 | -1144 | 3109 | 4406 | 1 | 3 |
-| fib15 | false_break | dol_6000 | {"M": 1, "k": 0.0} | sym15u / both | 335 | 1345 | 75 | 2348 | 2958 | -113 | 1 | 3 |
-| fib15 | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / both | 309 | 1464 | 919 | 3195 | 542 | 1029 | 1 | 3 |
-| fib15 | pullback | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / long | 113 | 1859 | 2134 | -69 | -2374 | 3386 | 1 | 3 |
-| fib15 | pullback_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / long | 122 | 1794 | 2060 | 190 | -2686 | 3274 | 1 | 3 |
-| fib15 | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 290 | 1757 | -133 | -2396 | 1708 | -164 | 1 | 3 |
-| fib15 | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 354 | 1946 | 85 | -400 | 1641 | 2743 | 1 | 3 |
-| fib15 | retest | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / both | 237 | 1095 | -1105 | 376 | -898 | -676 | 1 | 3 |
-| fib15 | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 331 | 1993 | -315 | -715 | 4791 | 420 | 1 | 3 |
-| fib5 | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / long | 187 | 2098 | 52 | -22 | 749 | 3064 | 1 | 2 |
-| fib5 | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / long | 194 | 2372 | 157 | 1216 | 990 | 4379 | 1 | 2 |
-| fib5 | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 400 | 2629 | -356 | -2084 | 3607 | 1757 | 1 | 2 |
-| fib5 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 400 | 2629 | -356 | -2084 | 3607 | 1757 | 1 | 2 |
-| fib5 | pullback | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 311 | 1761 | -248 | 597 | -1175 | 3870 | 1 | 2 |
-| fib5 | pullback_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 311 | 2409 | 129 | 147 | 363 | 4528 | 1 | 2 |
-| fib5 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 196 | 922 | 556 | 779 | -1211 | 3319 | 1 | 2 |
-| fib5 | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / long | 192 | 2023 | 555 | 847 | 175 | 3783 | 1 | 2 |
-| fib5 | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / long | 178 | 1753 | 136 | -700 | -313 | 2739 | 1 | 2 |
-| fib5 | retest_native | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 806 | 1483 | -45 | 396 | 1140 | 180 | 1 | 2 |
-| fib60 | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 286 | 4189 | 1780 | 567 | 1201 | 4963 | 1 | 3 |
-| fib60 | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 286 | 4189 | 1780 | 567 | 1201 | 4963 | 1 | 3 |
-| fib60 | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 288 | 4302 | 869 | 588 | 1330 | 5241 | 1 | 3 |
-| fib60 | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 289 | 4225 | 1675 | 395 | 1376 | 4683 | 1 | 3 |
-| fib60 | pullback | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / short | 61 | 578 | -865 | 1931 | -444 | -284 | 1 | 3 |
-| fib60 | pullback_native | dol_6000 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 135 | 624 | -891 | -25 | -477 | 761 | 1 | 3 |
-| fib60 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 295 | 3352 | -569 | -2793 | 3024 | 5199 | 1 | 3 |
-| fib60 | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 295 | 3280 | 604 | -1398 | -1567 | 2847 | 1 | 3 |
-| fib60 | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 260 | 2343 | 549 | 280 | -903 | -431 | 1 | 3 |
-| fib60 | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 251 | 2175 | -935 | 52 | -1849 | -1116 | 1 | 3 |
-| fibr_dev | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 416 | 1935 | 2141 | 896 | 3552 | 1347 | 1 | 3 |
-| fibr_dev | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 413 | 2890 | 2825 | 2199 | 900 | 2777 | 1 | 3 |
-| fibr_dev | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / long | 214 | 1761 | -615 | -467 | 610 | 4464 | 1 | 3 |
-| fibr_dev | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / long | 210 | 1731 | -404 | -397 | 612 | 4140 | 1 | 3 |
-| fibr_dev | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 432 | 2156 | 1970 | 906 | -874 | 2038 | 1 | 3 |
-| fibr_dev | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 432 | 2156 | 1970 | 906 | -874 | 2038 | 1 | 3 |
-| fibr_dev | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 415 | 1565 | 1125 | -1799 | 615 | 2852 | 1 | 3 |
-| fibr_dev | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 426 | 2150 | 1199 | 2897 | 2592 | 1371 | 1 | 3 |
-| fibr_ib | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 314 | 2855 | -277 | 881 | 4137 | 3297 | 1 | 3 |
-| fibr_ib | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 311 | 1440 | -869 | -781 | 1845 | 2851 | 1 | 3 |
-| fibr_ib | false_break | dol_6000 | {"M": 2, "k": 0.5} | sym15u / long | 132 | 806 | 562 | -129 | -415 | 1203 | 1 | 3 |
-| fibr_ib | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | sym15u / long | 132 | 578 | 690 | 103 | -344 | 995 | 1 | 3 |
-| fibr_ib | reject | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 389 | 991 | -1286 | -1168 | 585 | 376 | 1 | 3 |
-| fibr_ib | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 990 | 934 | -1316 | -1591 | 3237 | 390 | 1 | 3 |
-| fibr_ib | retest | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / short | 344 | 1170 | -1094 | 105 | 310 | -552 | 1 | 3 |
-| fibr_ib | retest_native | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / short | 364 | 1178 | -1081 | -181 | 59 | -339 | 1 | 3 |
-| fibr_on | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 397 | 1838 | 3089 | 1850 | 2409 | -30 | 1 | 3 |
-| fibr_on | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 332 | 1991 | 1927 | 2302 | -1104 | 1748 | 1 | 3 |
-| fibr_on | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 400 | 1578 | 2073 | 2011 | 492 | 417 | 1 | 3 |
-| fibr_on | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 400 | 1578 | 2073 | 2011 | 492 | 417 | 1 | 3 |
-| fibr_on | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 325 | 2757 | 1096 | -1554 | 649 | 1688 | 1 | 3 |
-| fibr_on | reject_native | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 325 | 2757 | 1096 | -1554 | 649 | 1688 | 1 | 3 |
-| fibr_on | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 359 | 2442 | 137 | 1062 | -1504 | 2586 | 1 | 3 |
-| fibr_on | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 359 | 2442 | 137 | 1062 | -1504 | 2586 | 1 | 3 |
-| fibr_or | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 363 | 2838 | 671 | -1563 | 1724 | 581 | 1 | 3 |
-| fibr_or | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 363 | 2838 | 671 | -1563 | 1724 | 581 | 1 | 3 |
-| fibr_or | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 361 | 3723 | -532 | 774 | -1011 | 1523 | 1 | 3 |
-| fibr_or | false_break_native | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 350 | 3729 | -1114 | -212 | -965 | 1239 | 1 | 3 |
-| fibr_or | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 362 | 2397 | 437 | -4092 | 1703 | 2271 | 1 | 3 |
-| fibr_or | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 362 | 2397 | 437 | -4092 | 1703 | 2271 | 1 | 3 |
-| fibr_or | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 355 | 2797 | -602 | 519 | 771 | 1060 | 1 | 3 |
-| fibr_or | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 355 | 2797 | -602 | 519 | 771 | 1060 | 1 | 3 |
-| fibr_pd | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 318 | 2075 | 1721 | -1626 | 1166 | 2326 | 1 | 3 |
-| fibr_pd | break_native | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 327 | 1570 | 863 | 673 | -332 | 2689 | 1 | 3 |
-| fibr_pd | false_break | dol_6000 | {"M": 2, "k": 0.5} | sym15u / both | 319 | 923 | -385 | 2226 | 2898 | -72 | 1 | 3 |
-| fibr_pd | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / both | 301 | 1709 | -26 | 1733 | -849 | 1626 | 1 | 3 |
-| fibr_pd | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 355 | 2995 | -935 | -968 | -377 | 2272 | 1 | 3 |
-| fibr_pd | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 381 | 4091 | -746 | -3096 | 709 | 3289 | 1 | 3 |
-| fibr_pd | retest | dol_6000 | {"M": 6, "tol": 0.5} | plain60/60 / both | 509 | 1919 | -834 | 1433 | 1208 | 503 | 1 | 3 |
-| fibr_pd | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 341 | 1526 | -1012 | -2220 | 2816 | 1807 | 1 | 3 |
-| piv_cama | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 397 | 1264 | -1867 | 1260 | -2689 | -1395 | 1 | 2 |
-| piv_cama | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 967 | 1393 | 55 | -23 | -195 | 673 | 1 | 2 |
-| piv_cama | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / long | 176 | 211 | 271 | 881 | 1472 | -667 | 1 | 2 |
-| piv_cama | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / long | 168 | 696 | 392 | 1179 | 1990 | 129 | 1 | 2 |
-| piv_cama | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 381 | 3907 | -760 | 253 | 597 | 3463 | 1 | 2 |
-| piv_cama | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 381 | 3907 | -760 | 253 | 597 | 3463 | 1 | 2 |
-| piv_cama | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 346 | 1308 | -1754 | -744 | 3517 | 3113 | 1 | 2 |
-| piv_cama | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 388 | 2869 | -602 | -54 | -1703 | 1537 | 1 | 2 |
-| piv_floor | break | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 764 | 2194 | 794 | 2606 | 851 | 2498 | 1 | 2 |
-| piv_floor | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 768 | 814 | -229 | 589 | 4875 | -731 | 1 | 2 |
-| piv_floor | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / long | 163 | 439 | 847 | 1283 | 841 | 127 | 1 | 2 |
-| piv_floor | false_break_native | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 337 | 1270 | -1460 | -72 | 1873 | -1041 | 1 | 2 |
-| piv_floor | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 351 | 2917 | 1884 | -488 | -3275 | 2870 | 1 | 2 |
-| piv_floor | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 351 | 2917 | 1884 | -488 | -3275 | 2870 | 1 | 2 |
-| piv_floor | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 328 | 1181 | 1490 | -638 | 1241 | -232 | 1 | 2 |
-| piv_floor | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / short | 276 | 1158 | -192 | 2398 | 1485 | 1259 | 1 | 2 |
-| piv_wf | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 334 | 2892 | 2036 | -151 | 2031 | 2523 | 1 | 3 |
-| piv_wf | break_native | dol_6000 | {"n": 2, "k": 0.25} | sym15u / long | 169 | 2311 | 1523 | -342 | 651 | 3312 | 1 | 3 |
-| piv_wf | false_break | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / short | 342 | 1705 | -342 | 527 | 810 | 1163 | 1 | 3 |
-| piv_wf | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / short | 342 | 1705 | -342 | 527 | 810 | 1163 | 1 | 3 |
-| piv_wf | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 365 | 1490 | -1897 | -2327 | 163 | 2031 | 1 | 3 |
-| piv_wf | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 433 | 1751 | -1670 | 196 | -1417 | 1505 | 1 | 3 |
-| piv_wf | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 348 | 3798 | -424 | 132 | 1098 | 1071 | 1 | 3 |
-| piv_wf | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / long | 180 | 2069 | 115 | 482 | -1394 | 1653 | 1 | 3 |
-| swcluster | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 82 | 907 | -300 | 483 | -1305 | 496 | 1 | 3 |
-| swcluster | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 84 | 388 | -328 | 1152 | 1657 | 60 | 1 | 3 |
-| swcluster | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 86 | 817 | -734 | 1041 | 1620 | 574 | 1 | 3 |
-| swcluster | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / long | 72 | 494 | 92 | -133 | -254 | -383 | 1 | 3 |
-| swcluster | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / long | 42 | 776 | -849 | 351 | 106 | 735 | 1 | 3 |
-| swcluster | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 93 | 941 | -293 | -671 | -1280 | 351 | 1 | 3 |
-| swcluster | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 84 | 959 | -600 | 707 | -1102 | 825 | 1 | 3 |
-| swcluster | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 84 | 311 | -693 | 1054 | -1397 | 255 | 1 | 3 |
-| swsr15 | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 289 | 1723 | 799 | 799 | 759 | 1654 | 1 | 3 |
-| swsr15 | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 326 | 908 | 279 | 434 | 4467 | -574 | 1 | 3 |
-| swsr15 | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 351 | 2074 | 90 | -687 | 3491 | 2687 | 1 | 3 |
-| swsr15 | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 343 | 5020 | 338 | -1450 | 5190 | 5244 | 1 | 3 |
-| swsr15 | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 241 | 1072 | -541 | -219 | 1170 | 369 | 1 | 3 |
-| swsr15 | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 370 | 1936 | -1391 | -699 | -3168 | 3028 | 1 | 3 |
-| swsr15 | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 304 | 1914 | 1487 | -39 | -1921 | 2713 | 1 | 3 |
-| swsr15 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 304 | 1914 | 1487 | -39 | -1921 | 2713 | 1 | 3 |
-| swsr5 | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 409 | 2658 | -53 | 1520 | 5694 | 2022 | 1 | 2 |
-| swsr5 | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / long | 188 | 1915 | 1250 | 1089 | 1368 | 2641 | 1 | 2 |
-| swsr5 | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 429 | 1639 | 304 | -385 | 720 | -206 | 1 | 2 |
-| swsr5 | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 440 | 2556 | -1270 | -546 | 475 | 1267 | 1 | 2 |
-| swsr5 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / long | 204 | 1067 | 220 | -1024 | -385 | 2370 | 1 | 2 |
-| swsr5 | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 212 | 1304 | 718 | -921 | -482 | 1615 | 1 | 2 |
-| swsr5 | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 735 | 3406 | -1681 | 1460 | -718 | 3572 | 1 | 2 |
-| swsr5 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 735 | 3406 | -1681 | 1460 | -718 | 3572 | 1 | 2 |
-| swsr60 | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 262 | 2121 | -574 | 344 | 712 | 2389 | 1 | 2 |
-| swsr60 | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 262 | 2121 | -574 | 344 | 712 | 2389 | 1 | 2 |
-| swsr60 | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 272 | 2354 | 754 | -564 | 1942 | 2221 | 1 | 2 |
-| swsr60 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 272 | 2354 | 754 | -564 | 1942 | 2221 | 1 | 2 |
-| swsr60 | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / long | 138 | 396 | 416 | 1129 | -1789 | 402 | 1 | 2 |
-| swsr60 | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / long | 138 | 396 | 416 | 1129 | -1789 | 402 | 1 | 2 |
-| swsr60 | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / long | 101 | 1043 | 236 | 846 | 388 | 2425 | 1 | 2 |
-| swsr60 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 249 | 1449 | -1050 | 1003 | 75 | 1874 | 1 | 2 |
-| stack | break | dol_500 | {"k": 3, "cw": 1.0} | sym15u / both | 184 | 2408 | -298 | -49 | 2455 | 1480 | 1 | 3 |
-| stack | break_native | dol_500 | {"k": 4, "cw": 2.0} | sym15u / both | 312 | 5469 | -22 | 968 | 4199 | 2830 | 1 | 3 |
-| stack | reject | dol_6000 | {"k": 3, "cw": 1.0} | plain60/60 / both | 140 | 1161 | -1140 | 201 | 1117 | 2498 | 1 | 3 |
-| stack | reject_native | dol_500 | {"k": 4, "cw": 2.0} | sym15u / both | 348 | 1867 | -841 | -1669 | -2218 | 3111 | 1 | 3 |
-| book_walls_loose | break | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 78 | 566 | 2 | 530 | 220 | 1724 | 1 | 3 |
-| book_walls_loose | break_native | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 56 | 299 | -297 | -724 | 113 | 748 | 1 | 3 |
-| book_walls_loose | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / short | 30 | -246 | -412 | -944 | -665 | -142 | 1 | 3 |
-| book_walls_loose | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 37 | 23 | 542 | -940 | -197 | -22 | 1 | 3 |
-| book_walls_loose | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 67 | 789 | -410 | 67 | 2459 | 1012 | 1 | 3 |
-| book_walls_loose | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 81 | 1112 | -467 | 756 | 2680 | 1736 | 1 | 3 |
-| book_walls_loose | retest | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 40 | -55 | -521 | 967 | 1159 | 87 | 1 | 3 |
-| book_walls_loose | retest_native | dol_500 | {"M": 10, "tol": 0.5} | plain60/60 / short | 33 | 89 | -597 | -70 | 436 | 547 | 1 | 3 |
-| channel | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 344 | 2328 | 2338 | 3290 | 2404 | 2951 | 1 | 3 |
-| channel | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 419 | 2193 | 761 | 2690 | 3451 | -508 | 1 | 3 |
-| channel | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 418 | 2330 | 572 | 3241 | 3186 | -693 | 1 | 3 |
-| channel | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 418 | 2330 | 572 | 3241 | 3186 | -693 | 1 | 3 |
-| channel | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / long | 181 | 1414 | -129 | -472 | 1009 | 2184 | 1 | 3 |
-| channel | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 461 | 1818 | -1046 | -1482 | 3302 | 1439 | 1 | 3 |
-| channel | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 380 | 1080 | 351 | 1791 | 4977 | 1088 | 1 | 3 |
-| channel | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 380 | 1080 | 351 | 1791 | 4977 | 1088 | 1 | 3 |
-| fvg15 | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 135 | 929 | -736 | -616 | 547 | 388 | 1 | 3 |
-| fvg15 | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 160 | 757 | -417 | 18 | -502 | -26 | 1 | 3 |
-| fvg15 | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 171 | 844 | -894 | -1038 | -771 | -1182 | 1 | 3 |
-| fvg15 | false_break_native | dol_6000 | {"M": 2, "k": 0.5} | sym15u / both | 132 | 1237 | 885 | 453 | -2058 | 772 | 1 | 3 |
-| fvg15 | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / long | 79 | 721 | 437 | 1383 | -700 | 234 | 1 | 3 |
-| fvg15 | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 113 | 200 | 137 | -643 | 984 | 1384 | 1 | 3 |
-| fvg15 | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / short | 63 | 331 | -411 | -229 | 589 | 439 | 1 | 3 |
-| fvg15 | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / short | 63 | 331 | -411 | -229 | 589 | 439 | 1 | 3 |
-| fvg5 | break | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / long | 213 | 887 | 269 | -704 | 5 | 662 | 1 | 2 |
-| fvg5 | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / long | 225 | 348 | 520 | -841 | 154 | 219 | 1 | 2 |
-| fvg5 | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / long | 198 | 550 | 888 | 269 | -781 | 779 | 1 | 2 |
-| fvg5 | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / long | 183 | 954 | 655 | 780 | -1319 | 1124 | 1 | 2 |
-| fvg5 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / long | 214 | 1261 | 647 | 285 | -362 | 1555 | 1 | 2 |
-| fvg5 | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / long | 137 | 1549 | 517 | 109 | -874 | 2866 | 1 | 2 |
-| fvg5 | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / long | 112 | 600 | 958 | -108 | 76 | 589 | 1 | 2 |
-| fvg5 | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / long | 115 | 1604 | 908 | -722 | 204 | 2365 | 1 | 2 |
-| gaps | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 177 | 2115 | -116 | 1385 | -2581 | 2769 | 1 | 3 |
-| gaps | break_native | dol_6000 | {"n": 2, "k": 0.25} | sym15u / short | 102 | 2326 | -1328 | -323 | -847 | 2501 | 1 | 3 |
-| gaps | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 228 | 1359 | 741 | 1537 | 1161 | -7 | 1 | 3 |
-| gaps | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 228 | 882 | 403 | 646 | 2099 | -53 | 1 | 3 |
-| gaps | reject | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / long | 210 | 907 | 925 | -118 | -1169 | 1304 | 1 | 3 |
-| gaps | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 217 | 1562 | -393 | -294 | -875 | 1255 | 1 | 3 |
-| gaps | retest | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / both | 132 | 2127 | -230 | 992 | -804 | 2894 | 1 | 3 |
-| gaps | retest_native | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / both | 132 | 2127 | -230 | 992 | -804 | 2894 | 1 | 3 |
-| mmove | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 329 | 2602 | 2170 | -1145 | 2721 | -1181 | 1 | 3 |
-| mmove | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 329 | 2655 | 435 | -1969 | 2892 | 1091 | 1 | 3 |
-| mmove | false_break | dol_6000 | {"M": 3, "k": 0.5} | plain60/60 / short | 331 | 756 | -1375 | -34 | 1482 | 630 | 1 | 3 |
-| mmove | false_break_native | dol_6000 | {"M": 2, "k": 0.5} | plain60/60 / short | 292 | 803 | -1053 | 92 | 1205 | 50 | 1 | 3 |
-| mmove | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 274 | 1551 | -283 | 289 | 450 | 3334 | 1 | 3 |
-| mmove | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 178 | 2150 | 1190 | -182 | -1472 | 1776 | 1 | 3 |
-| mmove | retest | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / both | 257 | 1188 | 130 | -596 | 772 | 871 | 1 | 3 |
-| mmove | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / both | 306 | 2020 | 488 | 17 | 1733 | 1964 | 1 | 3 |
-| ob15 | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 128 | 2257 | -324 | -667 | -326 | 977 | 1 | 3 |
-| ob15 | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / short | 64 | 1817 | -754 | -137 | -528 | 2908 | 1 | 3 |
-| ob15 | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 57 | 1547 | -27 | -254 | -62 | 1483 | 1 | 3 |
-| ob15 | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 57 | 1547 | -27 | -254 | -62 | 1483 | 1 | 3 |
-| ob15 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / short | 66 | 1436 | -878 | -1085 | -433 | 1874 | 1 | 3 |
-| ob15 | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 133 | 2093 | -1313 | -1871 | 232 | 2483 | 1 | 3 |
-| ob15 | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 107 | 1942 | -1299 | -1076 | -13 | 1822 | 1 | 3 |
-| ob15 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 107 | 1942 | -1299 | -1076 | -13 | 1822 | 1 | 3 |
-| ob5 | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / short | 70 | 1179 | -357 | -1086 | -1118 | 380 | 1 | 3 |
-| ob5 | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / short | 66 | 1398 | 55 | -1308 | -312 | 1688 | 1 | 3 |
-| ob5 | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 148 | 1452 | 112 | 629 | -1027 | -638 | 1 | 3 |
-| ob5 | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 148 | 1452 | 112 | 629 | -1027 | -638 | 1 | 3 |
-| ob5 | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / short | 73 | 961 | -447 | -1209 | -375 | 1889 | 1 | 3 |
-| ob5 | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 359 | 1377 | -619 | 373 | 680 | 1352 | 1 | 3 |
-| ob5 | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / short | 65 | 1176 | 148 | -649 | -1119 | 1170 | 1 | 3 |
-| ob5 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / short | 64 | 1466 | -216 | -1494 | -1678 | 1198 | 1 | 3 |
-| open_range | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 317 | 2956 | 1317 | 345 | -615 | 3348 | 1 | 3 |
-| open_range | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 329 | 1335 | 393 | -51 | -2432 | 1592 | 1 | 3 |
-| open_range | false_break | dol_6000 | {"M": 2, "k": 0.5} | plain60/60 / long | 336 | -29 | 320 | 1018 | -163 | 694 | 1 | 3 |
-| open_range | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / long | 384 | 982 | -1265 | -390 | -721 | 854 | 1 | 3 |
-| open_range | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 315 | 1999 | 440 | 1087 | -1070 | 1440 | 1 | 3 |
-| open_range | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 1149 | 1595 | -49 | -10 | -1288 | 825 | 1 | 3 |
-| open_range | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / long | 344 | 1305 | 977 | -378 | 530 | 3545 | 1 | 3 |
-| open_range | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / long | 344 | 1305 | 977 | -378 | 530 | 3545 | 1 | 3 |
-| opens | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 325 | 4389 | -636 | 1547 | -999 | 4834 | 1 | 2 |
-| opens | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 343 | 4451 | -520 | 1473 | -14 | 3396 | 1 | 2 |
-| opens | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / short | 344 | 1204 | -989 | -176 | -545 | -273 | 1 | 2 |
-| opens | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 313 | 1859 | 1058 | -1405 | -1945 | 215 | 1 | 2 |
-| opens | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 315 | 4982 | -996 | -570 | 2619 | 6379 | 1 | 2 |
-| opens | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 315 | 4982 | -996 | -570 | 2619 | 6379 | 1 | 2 |
-| opens | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 296 | 1947 | -1685 | 776 | 1208 | 190 | 1 | 2 |
-| opens | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 309 | 1965 | -1567 | -314 | -2438 | 1335 | 1 | 2 |
-| prior_day | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 179 | 4013 | 671 | -465 | 4279 | 2395 | 1 | 3 |
-| prior_day | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 179 | 4013 | 671 | -465 | 4279 | 2395 | 1 | 3 |
-| prior_day | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 178 | 4266 | 1012 | -562 | 5013 | 3247 | 1 | 3 |
-| prior_day | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 178 | 4289 | 825 | -117 | 3985 | 2993 | 1 | 3 |
-| prior_day | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 212 | 1349 | -1403 | -844 | -265 | 1372 | 1 | 3 |
-| prior_day | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / short | 96 | 1351 | -710 | -259 | -436 | 1211 | 1 | 3 |
-| prior_day | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 165 | 3312 | -1395 | -576 | 2196 | 3027 | 1 | 3 |
-| prior_day | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 167 | 3451 | -292 | 348 | 101 | 4284 | 1 | 3 |
-| profile_nodes | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 223 | 1729 | 1632 | -658 | 1867 | 4240 | 1 | 3 |
-| profile_nodes | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 244 | 1627 | 3054 | 75 | -456 | 1139 | 1 | 3 |
-| profile_nodes | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 270 | 1121 | 379 | 1047 | 923 | 2183 | 1 | 3 |
-| profile_nodes | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 268 | 1538 | -87 | 2312 | 2448 | 2309 | 1 | 3 |
-| profile_nodes | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 273 | 1179 | -468 | -1555 | -673 | 546 | 1 | 3 |
-| profile_nodes | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 283 | 3031 | -337 | -2673 | 1446 | 2897 | 1 | 3 |
-| profile_nodes | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 242 | 4251 | -587 | -1214 | 1954 | 2715 | 1 | 3 |
-| profile_nodes | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 242 | 4251 | -587 | -1214 | 1954 | 2715 | 1 | 3 |
-| profile_va | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 213 | 3019 | -901 | 443 | 3445 | 2211 | 1 | 3 |
-| profile_va | break_native | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 490 | 1803 | -1564 | -1203 | 4030 | 1725 | 1 | 3 |
-| profile_va | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 212 | 1511 | 264 | 1190 | 2174 | 747 | 1 | 3 |
-| profile_va | false_break_native | dol_6000 | {"M": 2, "k": 0.5} | sym15u / both | 170 | 2149 | 883 | 2468 | 2832 | 1903 | 1 | 3 |
-| profile_va | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 460 | 2707 | 244 | -1419 | 2793 | 3376 | 1 | 3 |
-| profile_va | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 226 | 2126 | -225 | 184 | -771 | 5385 | 1 | 3 |
-| profile_va | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 209 | 3119 | 275 | 841 | 3073 | 2019 | 1 | 3 |
-| profile_va | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 201 | 3117 | -971 | 892 | 2069 | 2495 | 1 | 3 |
-| round | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 483 | 4353 | -28 | 2912 | 2864 | 3900 | 1 | 3 |
-| round | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 489 | 3076 | 166 | 2945 | 3278 | 2669 | 1 | 3 |
-| round | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 531 | 2737 | -491 | 55 | -1125 | 1693 | 1 | 3 |
-| round | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 533 | 3810 | -1069 | -1680 | -3036 | 4931 | 1 | 3 |
-| round | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 493 | 2223 | 435 | -466 | 2713 | 4239 | 1 | 3 |
-| round | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 503 | 1887 | 486 | 861 | 2729 | 5540 | 1 | 3 |
-| round | retest | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / both | 389 | 2872 | 1087 | 714 | 203 | 1987 | 1 | 3 |
-| round | retest_native | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / both | 389 | 2872 | 1087 | 714 | 203 | 1987 | 1 | 3 |
-| session_hl | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 330 | 2539 | 1707 | -522 | 3197 | 708 | 1 | 3 |
-| session_hl | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 330 | 2539 | 1707 | -522 | 3197 | 708 | 1 | 3 |
-| session_hl | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 329 | 1654 | 987 | 1943 | 2680 | 586 | 1 | 3 |
-| session_hl | false_break_native | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 327 | 1833 | 2013 | -192 | 1153 | 2224 | 1 | 3 |
-| session_hl | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / long | 426 | -189 | 1104 | -1034 | -1226 | 771 | 1 | 3 |
-| session_hl | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 826 | 1059 | -375 | -221 | 2822 | 1325 | 1 | 3 |
-| session_hl | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / long | 141 | 1125 | 637 | -352 | 412 | 961 | 1 | 3 |
-| session_hl | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / long | 141 | 1125 | 637 | -352 | 412 | 961 | 1 | 3 |
-| trendline | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 518 | 1467 | -76 | -1759 | 1330 | -287 | 1 | 2 |
-| trendline | break_native | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 502 | 2195 | 370 | 797 | 1020 | 1494 | 1 | 2 |
-| trendline | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / long | 154 | 18 | 565 | 813 | -1382 | 1243 | 1 | 2 |
-| trendline | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / short | 121 | -193 | -300 | -244 | 1004 | -1357 | 1 | 2 |
-| trendline | reject | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 499 | 895 | -591 | 2030 | -1217 | -1287 | 1 | 2 |
-| trendline | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 550 | 1474 | -515 | 1643 | -1940 | -2420 | 1 | 2 |
-| trendline | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / long | 123 | 354 | 1160 | 1554 | -718 | 1298 | 1 | 2 |
-| trendline | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / long | 141 | 881 | 958 | 1809 | -841 | 2046 | 1 | 2 |
-| uw_dp | break | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 311 | 1822 | 0 | 0 | 132 | 2338 | 1 | 2 |
-| uw_dp | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 345 | 833 | 0 | 0 | -985 | 479 | 1 | 2 |
-| uw_dp | false_break | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / short | 160 | 197 | 0 | 0 | 561 | 427 | 1 | 2 |
-| uw_dp | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 276 | 451 | 0 | 0 | 661 | 717 | 1 | 2 |
-| uw_dp | reject | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 308 | 998 | 0 | 0 | 446 | -110 | 1 | 2 |
-| uw_dp | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 368 | 1037 | 0 | 0 | -616 | 305 | 1 | 2 |
-| uw_dp | retest | dol_500 | {"M": 10, "tol": 0.5} | plain60/60 / both | 269 | 949 | 0 | 0 | 460 | 17 | 1 | 2 |
-| uw_dp | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 136 | 1224 | 0 | 0 | 1385 | 685 | 1 | 2 |
-| uw_ndx | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 343 | 1710 | 0 | 32 | -450 | 170 | 1 | 3 |
-| uw_ndx | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 343 | 1710 | 0 | 32 | -450 | 170 | 1 | 3 |
-| uw_ndx | false_break | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / both | 341 | 1591 | 0 | 209 | -318 | -52 | 1 | 3 |
-| uw_ndx | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / both | 338 | 1601 | 0 | 224 | -740 | 370 | 1 | 3 |
-| uw_ndx | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 197 | 1170 | 0 | -558 | -1219 | 1399 | 1 | 3 |
-| uw_ndx | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 205 | 1150 | 0 | -865 | -1422 | 1128 | 1 | 3 |
-| uw_ndx | retest | dol_6000 | {"M": 10, "tol": 0.5} | plain60/60 / short | 135 | 1335 | 0 | -559 | -725 | 1123 | 1 | 3 |
-| uw_ndx | retest_native | dol_500 | {"M": 10, "tol": 0.5} | plain60/60 / both | 340 | 1851 | 0 | -1046 | -118 | 1163 | 1 | 3 |
-| uw_qqq | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 175 | 1754 | 0 | -402 | -1923 | 2370 | 1 | 3 |
-| uw_qqq | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / short | 94 | 1516 | 0 | -785 | 1047 | 540 | 1 | 3 |
-| uw_qqq | false_break | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 94 | 1516 | 0 | -785 | 1047 | 540 | 1 | 3 |
-| uw_qqq | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 94 | 1516 | 0 | -785 | 1047 | 540 | 1 | 3 |
-| uw_qqq | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 195 | 1877 | 0 | -1036 | -1534 | 1820 | 1 | 3 |
-| uw_qqq | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 195 | 1877 | 0 | -1036 | -1534 | 1820 | 1 | 3 |
-| uw_qqq | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 174 | 1662 | 0 | -407 | -1597 | 1847 | 1 | 3 |
-| uw_qqq | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 174 | 1662 | 0 | -407 | -1597 | 1847 | 1 | 3 |
-| vwap | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 291 | 4031 | 1837 | -478 | 1521 | 4050 | 1 | 3 |
-| vwap | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 297 | 2453 | 601 | 2287 | 3418 | 2626 | 1 | 3 |
-| vwap | false_break | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 149 | 152 | 256 | 952 | 2131 | -498 | 1 | 3 |
-| vwap | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 149 | 152 | 290 | 952 | 2131 | -498 | 1 | 3 |
-| vwap | reject | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 265 | 4534 | 469 | 229 | 1644 | 6259 | 1 | 3 |
-| vwap | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 332 | 3708 | 544 | 2648 | 3768 | 5011 | 1 | 3 |
-| vwap | retest | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / long | 127 | 790 | 351 | 511 | 52 | 1577 | 1 | 3 |
-| vwap | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 322 | 1698 | 892 | 218 | 3221 | 2569 | 1 | 3 |
-| vwap_bands | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 494 | 2339 | 137 | 2590 | 1847 | 4492 | 1 | 2 |
-| vwap_bands | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 500 | 2788 | -1436 | -1697 | 1459 | 3730 | 1 | 2 |
-| vwap_bands | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / long | 257 | -173 | 363 | -1058 | 761 | 150 | 1 | 2 |
-| vwap_bands | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / short | 612 | 639 | -981 | -1459 | -356 | -548 | 1 | 2 |
-| vwap_bands | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 479 | 3222 | -1391 | -1064 | -2987 | 2470 | 1 | 2 |
-| vwap_bands | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 1516 | 1788 | -149 | -1966 | -942 | -2002 | 1 | 2 |
-| vwap_bands | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 467 | 2425 | 407 | -2429 | -845 | 5253 | 1 | 2 |
-| vwap_bands | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 481 | 2210 | 272 | -1953 | 3123 | 4780 | 1 | 2 |
-| week_month | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 70 | 1980 | 351 | 859 | -1567 | 1807 | 1 | 2 |
-| week_month | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 65 | 1471 | -519 | -10 | 176 | 1239 | 1 | 2 |
-| week_month | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 65 | 1459 | -1015 | 669 | 80 | 1228 | 1 | 2 |
-| week_month | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 66 | 1174 | -440 | 400 | -172 | 1063 | 1 | 2 |
-| week_month | reject | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 118 | 627 | 276 | 807 | 286 | 387 | 1 | 2 |
-| week_month | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 118 | 627 | 276 | 807 | 286 | 387 | 1 | 2 |
-| week_month | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 58 | 593 | -1117 | 441 | -1680 | 206 | 1 | 2 |
-| week_month | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 65 | 1001 | 176 | 358 | -303 | 585 | 1 | 2 |
-| zones | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / short | 78 | 1339 | -126 | -569 | -883 | 427 | 1 | 2 |
-| zones | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / short | 78 | 1339 | -126 | -569 | -883 | 427 | 1 | 2 |
-| zones | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 178 | 1478 | 1102 | -509 | -2462 | 1071 | 1 | 2 |
-| zones | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 173 | 1816 | 1009 | -95 | -2912 | 1299 | 1 | 2 |
-| zones | reject | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 125 | 925 | -1103 | -602 | 1336 | 959 | 1 | 2 |
-| zones | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 125 | 925 | -1103 | -602 | 1336 | 959 | 1 | 2 |
-| zones | retest | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 124 | 1107 | 609 | 371 | -638 | 1674 | 1 | 2 |
-| zones | retest_native | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 124 | 1107 | 609 | 371 | -638 | 1674 | 1 | 2 |
+| sd15 | reject | rngor_B500 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 36 | 223 | 87 | -203 | -334 | 286 | 1 | 162 |
+| sd15 | reject_flow | vfp_rng16 | {"F": 2, "D": 15} | plain60/60 / both | 31 | 210 | -35 | -333 | -45 | 266 | 1 | 162 |
+| sd15 | reject_flow_native | vfp_rng16 | {"F": 2, "D": 15} | plain60/60 / both | 31 | 210 | -35 | -333 | -45 | 266 | 1 | 162 |
+| sd15 | reject_native | rngor_B500 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 36 | 223 | 87 | -203 | -334 | 286 | 1 | 162 |
+| sd5 | break | dol_350 | {"n": 2, "F": 2} | plain60/60 / both | 30 | -93 | -177 | 306 | -382 | -313 | 1 | 162 |
+| sd5 | break_native | dol_350 | {"n": 2, "F": 2} | plain60/60 / both | 30 | -93 | -177 | 306 | -382 | -313 | 1 | 162 |
+| sd5 | reject | vfp_vol1000 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 37 | 448 | 210 | -37 | -736 | 409 | 1 | 162 |
+| sd5 | reject_flow | vrb_240 | {"F": 2, "D": 15} | sym15u / both | 32 | 302 | -251 | 112 | -499 | 412 | 1 | 162 |
+| sd5 | reject_flow_native | vrb_240 | {"F": 2, "D": 15} | sym15u / both | 32 | 302 | -251 | 112 | -499 | 412 | 1 | 162 |
+| sd5 | reject_native | vfp_vol1000 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 37 | 448 | 210 | -37 | -736 | 409 | 1 | 162 |
+| sd5 | retest | kagi_10 | {"M": 6, "tol": 0.5} | plain60/60 / both | 31 | -237 | -183 | 312 | -408 | -277 | 1 | 162 |
+| sd5 | retest_native | trend_20 | {"M": 6, "tol": 0.5} | plain60/60 / both | 30 | -115 | -213 | 319 | -270 | -121 | 1 | 162 |
+| sdx15 | break | tib_15000 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 128 | 2750 | -772 | 1126 | 3852 | 4445 | 1 | 162 |
+| sdx15 | lim_mid | trb_700 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 899 | 3718 | -1603 | -1657 | -1980 | 2546 | 1 | 162 |
+| sdx15 | lim_prox | vnorm_80 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 362 | 3932 | -1505 | 146 | -3054 | 1538 | 1 | 162 |
+| sdx15 | rej | frenko_40 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 68 | 2107 | -1412 | -869 | 341 | 1563 | 1 | 162 |
+| sdx15 | rej_flow | trb_2000 | {"d": "E", "F": 9} | sym15u / long | 87 | 1795 | 81 | -337 | -1305 | 1954 | 1 | 162 |
+| sdx15 | rej_native | trb_3500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 296 | 3244 | -1718 | -339 | -5598 | 2853 | 1 | 162 |
+| sdx15 | rej_zone | trb_3500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 296 | 3244 | -1718 | -339 | -5598 | 2853 | 1 | 162 |
+| sdx15 | retest | vrb_15000 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 59 | 1800 | 436 | 786 | 2832 | 1896 | 1 | 162 |
+| sdx3 | break | swing_atr_0.25 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 346 | 3861 | 1880 | 3505 | 4822 | 4032 | 1 | 162 |
+| sdx3 | lim_mid | trb_700 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 321 | 4337 | 517 | -3301 | -4246 | 5152 | 1 | 162 |
+| sdx3 | lim_prox | trb_3500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 441 | 4021 | -1606 | 2211 | -1995 | 6330 | 1 | 162 |
+| sdx3 | rej | mom_56 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 227 | 3907 | -1697 | -2395 | -1090 | 2988 | 1 | 162 |
+| sdx3 | rej_flow | mom_56 | {"d": "E", "F": 9} | sym15u / both | 183 | 3580 | -989 | -2612 | -1066 | 3611 | 1 | 162 |
+| sdx3 | rej_native | vfp_t5m | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 304 | 3972 | 1368 | -2603 | -2297 | 4740 | 1 | 162 |
+| sdx3 | rej_zone | vfp_t5m | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 304 | 3972 | 1368 | -2603 | -2297 | 4740 | 1 | 162 |
+| sdx3 | retest | swing_pct_5 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 253 | 2854 | 2716 | 284 | 6090 | 2296 | 1 | 162 |
+| sdx30 | break | swing_atr_0.4 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 79 | 3068 | 97 | 97 | 1008 | 2612 | 1 | 162 |
+| sdx30 | lim_mid | tsf_5_1200 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 370 | 2110 | -670 | -374 | -2048 | 4113 | 1 | 162 |
+| sdx30 | lim_prox | sessrng_B050 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 637 | 2384 | -2138 | -2167 | -957 | 3793 | 1 | 162 |
+| sdx30 | rej | rngor_B050 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 67 | 1561 | -783 | -714 | -1359 | 1711 | 1 | 162 |
+| sdx30 | rej_flow | rngor_B030 | {"d": "A", "F": 0} | sym15u / both | 32 | 1718 | -1022 | 27 | -971 | 1839 | 1 | 162 |
+| sdx30 | rej_native | tsf_5_1200 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 106 | 3521 | -886 | -2510 | -2114 | 2555 | 1 | 162 |
+| sdx30 | rej_zone | pasl_56 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 137 | 2255 | -300 | -1736 | -412 | 2905 | 1 | 162 |
+| sdx30 | retest | swing_pct_20 | {"d": "A", "M": 6, "tol": 0.5} | sym15u / both | 51 | 1816 | 124 | 743 | -711 | 1729 | 1 | 162 |
+| sdx5 | break | swing_pct_35 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 182 | 3802 | 393 | -1034 | 2302 | 4565 | 1 | 162 |
+| sdx5 | lim_mid | pnf_56 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 179 | 4263 | -912 | -271 | 1146 | 4807 | 1 | 162 |
+| sdx5 | lim_prox | urenko_80 | {"d": "A", "F": 0, "tgt": "opp"} | sym15u / both | 214 | 4370 | 1480 | 714 | 2473 | 2468 | 1 | 162 |
+| sdx5 | rej | tsf_5_200 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 317 | 2761 | -709 | -794 | -4157 | 4461 | 1 | 162 |
+| sdx5 | rej_flow | tib_40000 | {"d": "E", "F": 9} | sym15u / both | 191 | 2298 | -2298 | -1544 | -1229 | 4645 | 1 | 162 |
+| sdx5 | rej_native | wrenko_20 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 385 | 3244 | 1053 | 165 | -5880 | 4433 | 1 | 162 |
+| sdx5 | rej_zone | wrenko_20 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 385 | 3244 | 1053 | 165 | -5880 | 4433 | 1 | 162 |
+| sdx5 | retest | swing_pct_35 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 158 | 2944 | 23 | -652 | 881 | 3788 | 1 | 162 |
+| sdx60 | break | swing_atr_0.4 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 45 | 1465 | 154 | -315 | 1544 | 651 | 1 | 162 |
+| sdx60 | lim_mid | tsf_2_200 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 443 | 2111 | -1104 | 261 | -2046 | 1588 | 1 | 162 |
+| sdx60 | lim_prox | tib_70000 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 305 | 1954 | -1356 | -869 | 614 | 1102 | 1 | 162 |
+| sdx60 | rej | lbrk_3_10 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 124 | 2540 | -595 | -1785 | -237 | 2453 | 1 | 162 |
+| sdx60 | rej_flow | trb_400 | {"d": "E", "F": 9} | plain60/60 / both | 171 | 1402 | -573 | -175 | -990 | 1694 | 1 | 162 |
+| sdx60 | rej_native | lbrk_3_10 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 145 | 2102 | -330 | -834 | -199 | 1844 | 1 | 162 |
+| sdx60 | rej_zone | lbrk_3_10 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 145 | 2102 | -330 | -834 | -199 | 1844 | 1 | 162 |
+| sdx60 | retest | swing_pct_20 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 31 | 762 | 349 | 778 | -446 | -199 | 1 | 162 |
+| sdx_renko28 | break | swing_atr_0.25 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 411 | 3093 | 1782 | 1226 | 7760 | 3165 | 1 | 162 |
+| sdx_renko28 | lim_mid | pasl_20 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 377 | 4792 | -2232 | 592 | -232 | 4145 | 1 | 162 |
+| sdx_renko28 | lim_prox | rngor_B030 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 425 | 5506 | -807 | -4099 | -1786 | 6259 | 1 | 162 |
+| sdx_renko28 | rej | volor_B200 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / both | 760 | 3146 | -803 | -1693 | -2904 | 520 | 1 | 162 |
+| sdx_renko28 | rej_flow | wrenko_10 | {"d": "E", "F": 0} | sym15u / both | 202 | 2765 | 740 | -3083 | 894 | 2859 | 1 | 162 |
+| sdx_renko28 | rej_native | swing_atr_0.6 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 372 | 3059 | 304 | -1195 | -2485 | 703 | 1 | 162 |
+| sdx_renko28 | rej_zone | swing_atr_0.6 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 372 | 3059 | 304 | -1195 | -2485 | 703 | 1 | 162 |
+| sdx_renko28 | retest | pnf_56 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 135 | 2994 | -717 | 618 | 233 | 2746 | 1 | 162 |
+| sdx_rng28 | break | kagi_20 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 487 | 4615 | 1288 | 2874 | 6639 | 8079 | 1 | 161 |
+| sdx_rng28 | lim_mid | volor_B320 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / both | 1528 | 4343 | -2022 | -4206 | -9892 | 3214 | 1 | 161 |
+| sdx_rng28 | lim_prox | wrenko_20 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 493 | 5342 | 520 | 1267 | -40 | 7530 | 1 | 161 |
+| sdx_rng28 | rej | tib_40000 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 303 | 2940 | -364 | -2544 | -574 | 3028 | 1 | 161 |
+| sdx_rng28 | rej_flow | tib_3500 | {"d": "E", "F": 0} | sym15u / both | 381 | 2925 | -620 | 1126 | -4391 | 1201 | 1 | 161 |
+| sdx_rng28 | rej_native | mom_40 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 427 | 3544 | 2586 | 2911 | -5364 | 2703 | 1 | 161 |
+| sdx_rng28 | rej_zone | frenko_40 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 284 | 4594 | 559 | -3692 | -3237 | 3340 | 1 | 161 |
+| sdx_rng28 | retest | sessrng_B500 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 477 | 6689 | -782 | 2111 | 1871 | 8355 | 1 | 161 |
+| sdx_vol1100 | break | tib_2000 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 446 | 4363 | 46 | 1145 | 1220 | 5553 | 1 | 162 |
+| sdx_vol1100 | lim_mid | volor_B050 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 446 | 6280 | -304 | -1653 | -1852 | 8579 | 1 | 162 |
+| sdx_vol1100 | lim_prox | mrenko_14 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / both | 1412 | 4616 | 1989 | -3 | -5487 | 5378 | 1 | 162 |
+| sdx_vol1100 | rej | kagi_14 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 429 | 5058 | -1453 | -1789 | -1589 | 7224 | 1 | 162 |
+| sdx_vol1100 | rej_flow | vfp_rng40 | {"d": "E", "F": 0} | plain60/60 / both | 609 | 3997 | -1428 | -1523 | -691 | 6516 | 1 | 162 |
+| sdx_vol1100 | rej_native | pasl_14 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 326 | 5263 | -837 | -1860 | -2380 | 3547 | 1 | 162 |
+| sdx_vol1100 | rej_zone | pasl_14 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 326 | 5263 | -837 | -1860 | -2380 | 3547 | 1 | 162 |
+| sdx_vol1100 | retest | tib_3500 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 383 | 5062 | 1113 | 1027 | 1814 | 4347 | 1 | 162 |
+| fib15 | break | kagi_20 | {"n": 1, "k": 0.0} | sym15u / both | 346 | 3524 | 552 | 2335 | 3568 | 2093 | 1 | 162 |
+| fib15 | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 309 | 3889 | 1224 | -1144 | 3109 | 4406 | 1 | 162 |
+| fib15 | false_break | pnf_5 | {"M": 3, "k": 0.5} | sym15u / both | 356 | 3289 | -131 | 2456 | 3878 | 2191 | 1 | 162 |
+| fib15 | false_break_native | kagi_28 | {"M": 2, "k": 0.5} | plain60/60 / both | 985 | 3291 | 444 | 1910 | -2104 | 2878 | 1 | 162 |
+| fib15 | pullback | vnorm_250 | {"tol": 1.0, "conf": "body"} | sym15u / both | 199 | 2680 | 154 | 241 | -2380 | 3172 | 1 | 162 |
+| fib15 | pullback_native | pnf_5 | {"tol": 0.5, "conf": "body"} | sym15u / long | 106 | 2608 | 1196 | 45 | -914 | 4367 | 1 | 162 |
+| fib15 | reject | swing_pct_5 | {"tol": 1.0, "conf": "body"} | sym15u / both | 325 | 3303 | 1379 | -1738 | 2139 | 3392 | 1 | 162 |
+| fib15 | reject_native | swing_pct_5 | {"tol": 0.5, "conf": "body"} | sym15u / both | 361 | 5051 | 722 | -694 | 2601 | 3935 | 1 | 162 |
+| fib15 | retest | swing_atr_0.25 | {"M": 10, "tol": 0.5} | sym15u / both | 327 | 4337 | -1272 | 1478 | 2083 | 3679 | 1 | 162 |
+| fib15 | retest_native | kagi_20 | {"M": 10, "tol": 0.5} | sym15u / both | 342 | 3490 | -840 | 1601 | -161 | 3295 | 1 | 162 |
+| fib5 | break | pnf_10 | {"n": 2, "k": 0.25} | sym15u / both | 392 | 4876 | -635 | -1541 | 2534 | 5721 | 1 | 162 |
+| fib5 | break_native | tsf_5_100 | {"n": 2, "k": 0.25} | sym15u / both | 365 | 4292 | 745 | -2450 | 1424 | 1265 | 1 | 162 |
+| fib5 | false_break | kagi_20 | {"M": 3, "k": 0.5} | sym15u / both | 403 | 4940 | 944 | 1313 | 3307 | 5844 | 1 | 162 |
+| fib5 | false_break_native | trend_10 | {"M": 2, "k": 0.5} | sym15u / both | 394 | 5403 | 71 | -2916 | 969 | 2564 | 1 | 162 |
+| fib5 | pullback | tsf_2_2000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 244 | 2293 | 758 | 451 | 140 | 3844 | 1 | 162 |
+| fib5 | pullback_native | vrb_15000 | {"tol": 0.5, "conf": "body"} | sym15u / long | 84 | 2547 | 238 | 1468 | -1243 | 3555 | 1 | 162 |
+| fib5 | reject | mom_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 390 | 4482 | 1115 | -1670 | 884 | 7049 | 1 | 162 |
+| fib5 | reject_native | trb_240 | {"tol": 1.0, "conf": "body"} | sym15u / both | 541 | 2959 | 62 | -555 | 956 | 2775 | 1 | 162 |
+| fib5 | retest | trb_1200 | {"M": 3, "tol": 0.0} | sym15u / both | 344 | 5540 | -1363 | -1951 | 1085 | 4996 | 1 | 162 |
+| fib5 | retest_native | sessrng_B130 | {"M": 10, "tol": 0.5} | sym15u / both | 370 | 5570 | 240 | 121 | -50 | 4848 | 1 | 162 |
+| fib60 | break | vnorm_150 | {"n": 3, "k": 0.5} | sym15u / both | 274 | 4746 | 195 | 2278 | 58 | 4400 | 1 | 162 |
+| fib60 | break_native | swing_atr_0.1 | {"n": 2, "k": 0.25} | sym15u / both | 318 | 4456 | -778 | -2620 | 1524 | 5407 | 1 | 162 |
+| fib60 | false_break | vnorm_250 | {"M": 3, "k": 0.5} | sym15u / both | 275 | 4788 | 651 | 49 | 1652 | 3843 | 1 | 162 |
+| fib60 | false_break_native | swing_pct_8 | {"M": 2, "k": 0.5} | sym15u / both | 308 | 4583 | 2331 | 2922 | 2124 | 5925 | 1 | 162 |
+| fib60 | pullback | tsf_5_700 | {"tol": 0.5, "conf": "body"} | sym15u / both | 97 | 2509 | -224 | 1972 | -1446 | 1514 | 1 | 162 |
+| fib60 | pullback_native | tsf_10_250 | {"tol": 1.0, "conf": "body"} | sym15u / both | 137 | 2437 | -533 | 1319 | -568 | 1592 | 1 | 162 |
+| fib60 | reject | wrenko_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 297 | 3853 | 197 | -2307 | -1069 | 5413 | 1 | 162 |
+| fib60 | reject_native | pnf_7 | {"tol": 1.0, "conf": "body"} | sym15u / both | 309 | 3595 | -544 | -1575 | -629 | 3065 | 1 | 162 |
+| fib60 | retest | swing_atr_0.15 | {"M": 10, "tol": 0.5} | sym15u / both | 291 | 4340 | 459 | 1604 | 1214 | 6750 | 1 | 162 |
+| fib60 | retest_native | swing_atr_0.6 | {"M": 10, "tol": 0.5} | sym15u / both | 322 | 4036 | -189 | 1236 | 60 | 4083 | 1 | 162 |
+| fibr_dev | break | swing_atr_0.6 | {"n": 1, "k": 0.0} | sym15u / both | 461 | 3867 | 2870 | 1895 | 2537 | 5074 | 1 | 161 |
+| fibr_dev | break_native | swing_atr_0.6 | {"n": 1, "k": 0.0} | sym15u / both | 461 | 3867 | 2870 | 1895 | 2537 | 5074 | 1 | 161 |
+| fibr_dev | false_break | pasl_28 | {"M": 1, "k": 0.0} | sym15u / both | 408 | 6006 | 1472 | -1054 | 6758 | 3415 | 1 | 161 |
+| fibr_dev | false_break_native | pasl_28 | {"M": 1, "k": 0.0} | sym15u / both | 408 | 6006 | 1472 | -1054 | 6758 | 3415 | 1 | 161 |
+| fibr_dev | reject | tsf_5_200 | {"tol": 1.0, "conf": "body"} | sym15u / both | 406 | 3910 | 1893 | 3558 | 1641 | 2058 | 1 | 161 |
+| fibr_dev | reject_native | pnf_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 448 | 4974 | 1168 | 2667 | 817 | 4931 | 1 | 161 |
+| fibr_dev | retest | pnf_7 | {"M": 10, "tol": 0.5} | sym15u / both | 414 | 5720 | -316 | 1766 | 2350 | 3254 | 1 | 161 |
+| fibr_dev | retest_native | pnf_7 | {"M": 6, "tol": 0.5} | sym15u / both | 427 | 4867 | -1061 | -570 | 4293 | 5344 | 1 | 161 |
+| fibr_ib | break | rngor_B200 | {"n": 2, "k": 0.25} | sym15u / both | 317 | 3694 | -689 | -1182 | 3687 | 4364 | 1 | 162 |
+| fibr_ib | break_native | vfp_rng40 | {"n": 3, "k": 0.5} | sym15u / both | 324 | 3687 | 770 | 650 | 4317 | 3489 | 1 | 162 |
+| fibr_ib | false_break | kagi_40 | {"M": 1, "k": 0.0} | sym15u / both | 325 | 4545 | 1796 | -1944 | 2034 | 3922 | 1 | 162 |
+| fibr_ib | false_break_native | kagi_40 | {"M": 1, "k": 0.0} | sym15u / both | 325 | 4545 | 1796 | -1944 | 2034 | 3922 | 1 | 162 |
+| fibr_ib | reject | tib_2000 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 895 | 3812 | -820 | -1622 | 1250 | 1884 | 1 | 162 |
+| fibr_ib | reject_native | tib_40000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 308 | 3240 | -6 | 77 | 1141 | 4132 | 1 | 162 |
+| fibr_ib | retest | trb_240 | {"M": 3, "tol": 0.0} | sym15u / both | 488 | 2959 | 443 | -336 | -961 | 1072 | 1 | 162 |
+| fibr_ib | retest_native | swing_atr_0.25 | {"M": 6, "tol": 0.5} | sym15u / both | 327 | 3617 | 750 | 2349 | 2829 | 5665 | 1 | 162 |
+| fibr_on | break | vnorm_80 | {"n": 2, "k": 0.25} | sym15u / both | 334 | 4036 | -455 | -86 | 2809 | 4470 | 1 | 162 |
+| fibr_on | break_native | kagi_20 | {"n": 3, "k": 0.5} | sym15u / both | 414 | 4795 | 1610 | 372 | 7170 | 7330 | 1 | 162 |
+| fibr_on | false_break | pnf_14 | {"M": 3, "k": 0.5} | sym15u / both | 383 | 5252 | 1464 | 1013 | 2918 | 7973 | 1 | 162 |
+| fibr_on | false_break_native | pnf_10 | {"M": 2, "k": 0.5} | sym15u / both | 381 | 5512 | 761 | 1389 | 392 | 8972 | 1 | 162 |
+| fibr_on | reject | tsf_5_100 | {"tol": 0.0, "conf": "close"} | sym15u / both | 372 | 4487 | 1300 | -4169 | 1376 | 3449 | 1 | 162 |
+| fibr_on | reject_native | tsf_5_100 | {"tol": 0.0, "conf": "close"} | sym15u / both | 372 | 4487 | 1300 | -4169 | 1376 | 3449 | 1 | 162 |
+| fibr_on | retest | vib_3500 | {"M": 6, "tol": 0.5} | sym15u / both | 371 | 6895 | 468 | 685 | 1681 | 6510 | 1 | 162 |
+| fibr_on | retest_native | vib_3500 | {"M": 6, "tol": 0.5} | sym15u / both | 378 | 5309 | 876 | -714 | 3676 | 4477 | 1 | 162 |
+| fibr_or | break | kagi_40 | {"n": 1, "k": 0.0} | sym15u / both | 391 | 5520 | -1080 | -710 | -2013 | 5470 | 1 | 162 |
+| fibr_or | break_native | kagi_40 | {"n": 1, "k": 0.0} | sym15u / both | 391 | 5520 | -1080 | -710 | -2013 | 5470 | 1 | 162 |
+| fibr_or | false_break | tsf_2_200 | {"M": 2, "k": 0.5} | sym15u / both | 368 | 5266 | -365 | 1874 | -2933 | 3892 | 1 | 162 |
+| fibr_or | false_break_native | tib_6000 | {"M": 2, "k": 0.5} | sym15u / both | 354 | 5941 | -286 | 3902 | -1175 | 4149 | 1 | 162 |
+| fibr_or | reject | trend_14 | {"tol": 0.5, "conf": "body"} | sym15u / both | 374 | 4024 | -231 | 374 | 4255 | 4073 | 1 | 162 |
+| fibr_or | reject_native | swing_atr_0.6 | {"tol": 1.0, "conf": "body"} | sym15u / both | 380 | 5085 | 440 | -1183 | -3296 | 8286 | 1 | 162 |
+| fibr_or | retest | kagi_20 | {"M": 3, "tol": 0.0} | sym15u / both | 361 | 5330 | -762 | -231 | -3898 | 3669 | 1 | 162 |
+| fibr_or | retest_native | kagi_20 | {"M": 3, "tol": 0.0} | sym15u / both | 361 | 5330 | -762 | -231 | -3898 | 3669 | 1 | 162 |
+| fibr_pd | break | kagi_20 | {"n": 3, "k": 0.5} | sym15u / both | 363 | 6035 | -981 | 1122 | 3395 | 6251 | 1 | 161 |
+| fibr_pd | break_native | swing_pct_5 | {"n": 2, "k": 0.25} | sym15u / both | 354 | 6098 | -429 | -415 | -229 | 6578 | 1 | 161 |
+| fibr_pd | false_break | pnf_56 | {"M": 1, "k": 0.0} | sym15u / both | 193 | 3574 | -320 | 484 | 1967 | 1800 | 1 | 161 |
+| fibr_pd | false_break_native | pnf_56 | {"M": 1, "k": 0.0} | sym15u / both | 193 | 3574 | -278 | 484 | 1967 | 1800 | 1 | 161 |
+| fibr_pd | reject | trend_20 | {"tol": 0.0, "conf": "close"} | sym15u / both | 340 | 5238 | -1748 | 1982 | 2411 | 6394 | 1 | 161 |
+| fibr_pd | reject_native | vfp_vol2500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 397 | 5644 | -799 | -444 | 980 | 7790 | 1 | 161 |
+| fibr_pd | retest | trb_1200 | {"M": 3, "tol": 0.0} | sym15u / both | 300 | 5183 | 276 | -1410 | 1403 | 4241 | 1 | 161 |
+| fibr_pd | retest_native | trb_1200 | {"M": 3, "tol": 0.0} | sym15u / both | 300 | 5183 | 276 | -1410 | 1403 | 4241 | 1 | 161 |
+| piv_cama | break | pnf_10 | {"n": 2, "k": 0.25} | sym15u / both | 357 | 5210 | 1949 | 420 | -2741 | 6204 | 1 | 161 |
+| piv_cama | break_native | pnf_7 | {"n": 2, "k": 0.25} | sym15u / both | 379 | 6524 | 489 | 1354 | 649 | 7212 | 1 | 161 |
+| piv_cama | false_break | pnf_56 | {"M": 3, "k": 0.5} | sym15u / both | 194 | 3092 | 319 | 526 | 2048 | 2764 | 1 | 161 |
+| piv_cama | false_break_native | pnf_56 | {"M": 3, "k": 0.5} | sym15u / both | 187 | 3276 | 454 | 729 | 1972 | 3605 | 1 | 161 |
+| piv_cama | reject | rngor_B050 | {"tol": 0.0, "conf": "close"} | sym15u / both | 321 | 6572 | -132 | -44 | -1727 | 7271 | 1 | 161 |
+| piv_cama | reject_native | rngor_B050 | {"tol": 0.0, "conf": "close"} | sym15u / both | 321 | 6572 | -132 | -44 | -1727 | 7271 | 1 | 161 |
+| piv_cama | retest | trb_400 | {"M": 3, "tol": 0.0} | sym15u / both | 377 | 4740 | -316 | -1044 | 2165 | 3288 | 1 | 161 |
+| piv_cama | retest_native | trb_400 | {"M": 3, "tol": 0.0} | sym15u / both | 377 | 4740 | -316 | -1044 | 2165 | 3288 | 1 | 161 |
+| piv_floor | break | tsf_2_2000 | {"n": 3, "k": 0.5} | sym15u / both | 317 | 4227 | 995 | -1336 | 1773 | 4902 | 1 | 162 |
+| piv_floor | break_native | pnf_10 | {"n": 2, "k": 0.25} | sym15u / both | 354 | 4181 | 1622 | 504 | 3964 | 2860 | 1 | 162 |
+| piv_floor | false_break | swing_pct_35 | {"M": 2, "k": 0.5} | sym15u / both | 234 | 4303 | 34 | -2120 | -29 | 4914 | 1 | 162 |
+| piv_floor | false_break_native | swing_pct_35 | {"M": 3, "k": 0.5} | sym15u / both | 223 | 4897 | -863 | -1594 | 296 | 5486 | 1 | 162 |
+| piv_floor | reject | vrb_15000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 245 | 3194 | -1531 | -134 | -309 | 2743 | 1 | 162 |
+| piv_floor | reject_native | tib_40000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 358 | 4124 | -439 | 4759 | 3148 | 6290 | 1 | 162 |
+| piv_floor | retest | tib_10000 | {"M": 6, "tol": 0.5} | sym15u / both | 291 | 4485 | 1649 | 989 | 2127 | 4087 | 1 | 162 |
+| piv_floor | retest_native | pnf_56 | {"M": 10, "tol": 0.5} | sym15u / both | 151 | 3913 | 1673 | 239 | 2389 | 4656 | 1 | 162 |
+| piv_wf | break | tib_10000 | {"n": 3, "k": 0.5} | plain60/60 / both | 784 | 3879 | 406 | -161 | 1190 | 3424 | 1 | 161 |
+| piv_wf | break_native | tsf_5_200 | {"n": 3, "k": 0.5} | sym15u / both | 354 | 5333 | 64 | -2615 | 1177 | 6384 | 1 | 161 |
+| piv_wf | false_break | kagi_40 | {"M": 2, "k": 0.5} | sym15u / both | 395 | 3750 | 2632 | 2336 | 1588 | 3570 | 1 | 161 |
+| piv_wf | false_break_native | swing_pct_35 | {"M": 2, "k": 0.5} | sym15u / both | 222 | 4694 | -296 | -1612 | 878 | 6190 | 1 | 161 |
+| piv_wf | reject | urenko_20 | {"tol": 1.0, "conf": "body"} | sym15u / both | 306 | 2772 | -874 | -732 | 1160 | 5492 | 1 | 161 |
+| piv_wf | reject_native | vnorm_150 | {"tol": 0.5, "conf": "body"} | sym15u / both | 383 | 3043 | 2604 | 2125 | -328 | 1785 | 1 | 161 |
+| piv_wf | retest | sessrng_B130 | {"M": 3, "tol": 0.0} | plain60/60 / both | 555 | 5123 | 201 | 873 | 2419 | 3059 | 1 | 161 |
+| piv_wf | retest_native | swing_atr_0.6 | {"M": 6, "tol": 0.5} | sym15u / both | 393 | 5146 | 2815 | 1011 | 430 | 4962 | 1 | 161 |
+| swcluster | break | tsf_2_100 | {"n": 2, "k": 0.25} | sym15u / both | 86 | 1410 | -843 | 790 | -1412 | 261 | 1 | 162 |
+| swcluster | break_native | swing_atr_0.25 | {"n": 1, "k": 0.0} | plain60/60 / both | 200 | 1274 | -542 | 474 | 82 | 684 | 1 | 162 |
+| swcluster | false_break | swing_atr_0.25 | {"M": 2, "k": 0.5} | plain60/60 / both | 198 | 1636 | -603 | 353 | -377 | 1347 | 1 | 162 |
+| swcluster | false_break_native | pnf_40 | {"M": 3, "k": 0.5} | sym15u / both | 84 | 1583 | -538 | -389 | -652 | 2255 | 1 | 162 |
+| swcluster | reject | vrb_240 | {"tol": 0.5, "conf": "body"} | sym15u / both | 120 | 1681 | -1109 | -353 | -1304 | 2494 | 1 | 162 |
+| swcluster | reject_native | vrb_400 | {"tol": 0.5, "conf": "body"} | sym15u / both | 97 | 1695 | -31 | -215 | -1648 | 964 | 1 | 162 |
+| swcluster | retest | tsf_2_400 | {"M": 3, "tol": 0.0} | sym15u / both | 67 | 1887 | -6 | -284 | -232 | 1393 | 1 | 162 |
+| swcluster | retest_native | swing_atr_0.15 | {"M": 10, "tol": 0.5} | sym15u / both | 86 | 1888 | -1192 | 24 | -629 | 1495 | 1 | 162 |
+| swsr15 | break | swing_pct_5 | {"n": 3, "k": 0.5} | sym15u / both | 348 | 3826 | 192 | 3855 | 187 | 7571 | 1 | 161 |
+| swsr15 | break_native | vnorm_250 | {"n": 1, "k": 0.0} | sym15u / both | 316 | 3811 | 886 | 1067 | 2985 | 87 | 1 | 161 |
+| swsr15 | false_break | swing_pct_8 | {"M": 2, "k": 0.5} | sym15u / both | 368 | 5210 | 130 | -399 | 962 | 4650 | 1 | 161 |
+| swsr15 | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 343 | 5020 | 338 | -1450 | 5190 | 5244 | 1 | 161 |
+| swsr15 | reject | kagi_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 328 | 3874 | -2044 | -176 | -1129 | 4458 | 1 | 161 |
+| swsr15 | reject_native | swing_atr_0.4 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 832 | 4170 | -444 | 783 | -656 | 4640 | 1 | 161 |
+| swsr15 | retest | vfp_vol1000 | {"M": 10, "tol": 0.5} | sym15u / both | 313 | 5139 | -340 | 414 | 2372 | 4377 | 1 | 161 |
+| swsr15 | retest_native | urenko_14 | {"M": 6, "tol": 0.5} | sym15u / both | 333 | 4907 | 1503 | -111 | 2647 | 3519 | 1 | 161 |
+| swsr5 | break | kagi_28 | {"n": 1, "k": 0.0} | sym15u / both | 435 | 5683 | 1075 | -778 | -1404 | 4628 | 1 | 161 |
+| swsr5 | break_native | kagi_28 | {"n": 1, "k": 0.0} | sym15u / both | 435 | 5683 | 1075 | -778 | -1404 | 4628 | 1 | 161 |
+| swsr5 | false_break | swing_atr_0.4 | {"M": 1, "k": 0.0} | sym15u / both | 442 | 5631 | 1084 | 66 | -1630 | 3925 | 1 | 161 |
+| swsr5 | false_break_native | kagi_28 | {"M": 2, "k": 0.5} | sym15u / both | 432 | 8188 | 1948 | -2061 | 866 | 8579 | 1 | 161 |
+| swsr5 | reject | vfp_rng40 | {"tol": 0.0, "conf": "close"} | sym15u / both | 390 | 4483 | 1577 | -1581 | -937 | 4245 | 1 | 161 |
+| swsr5 | reject_native | vfp_rng40 | {"tol": 0.0, "conf": "close"} | sym15u / both | 390 | 4483 | 1577 | -1581 | -937 | 4245 | 1 | 161 |
+| swsr5 | retest | vnorm_250 | {"M": 3, "tol": 0.0} | sym15u / both | 294 | 4911 | -50 | 2393 | -2185 | 3590 | 1 | 161 |
+| swsr5 | retest_native | tsf_2_400 | {"M": 10, "tol": 0.5} | sym15u / both | 392 | 5647 | 2386 | 2871 | 1919 | 5813 | 1 | 161 |
+| swsr60 | break | vfp_vol1000 | {"n": 3, "k": 0.5} | sym15u / both | 257 | 4973 | -248 | -1918 | -1401 | 5472 | 1 | 161 |
+| swsr60 | break_native | tsf_5_100 | {"n": 2, "k": 0.25} | sym15u / both | 264 | 5009 | -1528 | 305 | -759 | 2393 | 1 | 161 |
+| swsr60 | false_break | swing_pct_35 | {"M": 2, "k": 0.5} | sym15u / both | 212 | 3629 | -683 | -2090 | 154 | 4928 | 1 | 161 |
+| swsr60 | false_break_native | swing_pct_35 | {"M": 2, "k": 0.5} | sym15u / both | 178 | 4118 | -561 | -1900 | 750 | 4417 | 1 | 161 |
+| swsr60 | reject | mom_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 269 | 3440 | -1584 | -89 | -5492 | 2699 | 1 | 161 |
+| swsr60 | reject_native | tsf_5_400 | {"tol": 0.5, "conf": "body"} | sym15u / both | 278 | 3157 | -687 | -1482 | -2348 | 3676 | 1 | 161 |
+| swsr60 | retest | vnorm_250 | {"M": 10, "tol": 0.5} | sym15u / both | 219 | 4385 | 572 | -145 | 2229 | 1770 | 1 | 161 |
+| swsr60 | retest_native | vnorm_250 | {"M": 10, "tol": 0.5} | sym15u / both | 248 | 4732 | 858 | -183 | 2065 | 2118 | 1 | 161 |
+| stack | break | urenko_20 | {"k": 3, "cw": 1.0} | sym15u / both | 192 | 3858 | 256 | -192 | 2298 | 1786 | 1 | 161 |
+| stack | break_native | dol_500 | {"k": 4, "cw": 2.0} | sym15u / both | 312 | 5469 | -22 | 968 | 4199 | 2830 | 1 | 161 |
+| stack | reject | mom_28 | {"k": 2, "cw": 0.5} | sym15u / both | 301 | 3518 | 400 | 1911 | 1013 | 4829 | 1 | 161 |
+| stack | reject_native | trb_240 | {"k": 2, "cw": 0.5} | sym15u / both | 484 | 4685 | 556 | -66 | -3505 | 5213 | 1 | 161 |
+| book_walls_loose | break | tsf_5_50 | {"n": 2, "k": 0.25} | sym15u / both | 67 | 1398 | -308 | -1338 | 427 | 2308 | 1 | 163 |
+| book_walls_loose | break_native | tm60 | {"n": 1, "k": 0.0} | sym15u / both | 65 | 1335 | -822 | 539 | 550 | 1717 | 1 | 163 |
+| book_walls_loose | false_break | kagi_10 | {"M": 1, "k": 0.0} | sym15u / both | 70 | 1435 | -1807 | -2151 | -1332 | 2138 | 1 | 163 |
+| book_walls_loose | false_break_native | kagi_10 | {"M": 1, "k": 0.0} | sym15u / both | 70 | 1435 | -1807 | -2151 | -1332 | 2138 | 1 | 163 |
+| book_walls_loose | reject | mom_10 | {"tol": 1.0, "conf": "body"} | sym15u / both | 82 | 1415 | -42 | -1125 | 792 | 1358 | 1 | 163 |
+| book_walls_loose | reject_native | vfp_rng40 | {"tol": 0.5, "conf": "body"} | sym15u / both | 76 | 1257 | -60 | 1075 | 1777 | 2151 | 1 | 163 |
+| book_walls_loose | retest | kagi_14 | {"M": 10, "tol": 0.5} | sym15u / both | 43 | 1156 | -824 | 306 | 430 | 1353 | 1 | 163 |
+| book_walls_loose | retest_native | kagi_14 | {"M": 10, "tol": 0.5} | sym15u / both | 46 | 1406 | -801 | -688 | 1368 | 1762 | 1 | 163 |
+| channel | break | trend_14 | {"n": 1, "k": 0.0} | sym15u / both | 411 | 4675 | -649 | 4553 | 4359 | 5761 | 1 | 162 |
+| channel | break_native | trend_14 | {"n": 1, "k": 0.0} | sym15u / both | 411 | 4675 | -649 | 4553 | 4359 | 5761 | 1 | 162 |
+| channel | false_break | tib_15000 | {"M": 1, "k": 0.0} | sym15u / both | 391 | 3607 | 1288 | 3770 | 2446 | 505 | 1 | 162 |
+| channel | false_break_native | tib_15000 | {"M": 1, "k": 0.0} | sym15u / both | 391 | 3607 | 1288 | 3770 | 2446 | 505 | 1 | 162 |
+| channel | reject | vrb_400 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 1127 | 4027 | 2194 | -2323 | -1894 | 1091 | 1 | 162 |
+| channel | reject_native | trend_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 463 | 4187 | 148 | -2640 | 4010 | 4709 | 1 | 162 |
+| channel | retest | urenko_10 | {"M": 10, "tol": 0.5} | sym15u / both | 527 | 5168 | 1396 | -726 | 235 | 2951 | 1 | 162 |
+| channel | retest_native | swing_atr_0.25 | {"M": 10, "tol": 0.5} | sym15u / both | 428 | 7756 | 1440 | 3439 | 3298 | 7185 | 1 | 162 |
+| fvg15 | break | swing_pct_35 | {"n": 1, "k": 0.0} | sym15u / both | 113 | 3385 | 258 | -198 | 1294 | 3715 | 1 | 162 |
+| fvg15 | break_native | swing_pct_35 | {"n": 1, "k": 0.0} | sym15u / both | 113 | 3385 | 190 | -198 | 1294 | 3715 | 1 | 162 |
+| fvg15 | false_break | swing_pct_35 | {"M": 3, "k": 0.5} | sym15u / both | 85 | 2838 | 226 | -109 | -701 | 2813 | 1 | 162 |
+| fvg15 | false_break_native | pasl_40 | {"M": 1, "k": 0.0} | sym15u / both | 158 | 2579 | 406 | -953 | 125 | 2137 | 1 | 162 |
+| fvg15 | reject | tm60 | {"tol": 0.5, "conf": "body"} | sym15u / both | 153 | 2223 | -702 | 677 | 1944 | 2163 | 1 | 162 |
+| fvg15 | reject_native | tib_10000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 218 | 1659 | -810 | 974 | 3382 | 1769 | 1 | 162 |
+| fvg15 | retest | swing_atr_0.9 | {"M": 6, "tol": 0.5} | sym15u / both | 133 | 3736 | 313 | 1181 | 757 | 3928 | 1 | 162 |
+| fvg15 | retest_native | kagi_80 | {"M": 3, "tol": 0.0} | sym15u / both | 108 | 2444 | 878 | 1057 | -281 | 2788 | 1 | 162 |
+| fvg5 | break | pasl_28 | {"n": 2, "k": 0.25} | sym15u / both | 170 | 3495 | 1806 | 1148 | 3141 | 2967 | 1 | 162 |
+| fvg5 | break_native | swing_atr_0.9 | {"n": 1, "k": 0.0} | sym15u / both | 240 | 2663 | 988 | -2507 | -863 | 2845 | 1 | 162 |
+| fvg5 | false_break | pasl_28 | {"M": 1, "k": 0.0} | sym15u / long | 104 | 2322 | 483 | 161 | -232 | 2472 | 1 | 162 |
+| fvg5 | false_break_native | pasl_28 | {"M": 1, "k": 0.0} | sym15u / long | 104 | 2322 | 483 | 161 | -232 | 2472 | 1 | 162 |
+| fvg5 | reject | swing_atr_0.4 | {"tol": 1.0, "conf": "body"} | sym15u / long | 78 | 2670 | 1315 | 463 | 159 | 3100 | 1 | 162 |
+| fvg5 | reject_native | swing_atr_0.4 | {"tol": 1.0, "conf": "body"} | sym15u / both | 300 | 2857 | 1827 | 1574 | 1148 | 2893 | 1 | 162 |
+| fvg5 | retest | swing_atr_0.6 | {"M": 10, "tol": 0.5} | sym15u / both | 219 | 3970 | -587 | 167 | 1432 | 2456 | 1 | 162 |
+| fvg5 | retest_native | swing_atr_0.6 | {"M": 10, "tol": 0.5} | plain60/60 / both | 465 | 2861 | 535 | 83 | 335 | 1538 | 1 | 162 |
+| gaps | break | swing_pct_35 | {"n": 1, "k": 0.0} | sym15u / both | 169 | 2629 | 94 | -1286 | 2337 | 3135 | 1 | 162 |
+| gaps | break_native | swing_pct_35 | {"n": 1, "k": 0.0} | sym15u / both | 169 | 2629 | -49 | -1286 | 2337 | 3135 | 1 | 162 |
+| gaps | false_break | pnf_56 | {"M": 1, "k": 0.0} | sym15u / both | 138 | 3123 | -820 | -86 | 2898 | 2982 | 1 | 162 |
+| gaps | false_break_native | pnf_56 | {"M": 1, "k": 0.0} | sym15u / both | 138 | 3123 | -762 | -86 | 2898 | 2982 | 1 | 162 |
+| gaps | reject | mom_20 | {"tol": 0.0, "conf": "close"} | sym15u / both | 199 | 3018 | -346 | -686 | -1185 | 3192 | 1 | 162 |
+| gaps | reject_native | mom_20 | {"tol": 0.0, "conf": "close"} | sym15u / both | 199 | 3018 | -346 | -686 | -1185 | 3192 | 1 | 162 |
+| gaps | retest | tsf_10_400 | {"M": 6, "tol": 0.5} | sym15u / both | 137 | 3056 | -366 | 789 | -925 | 3279 | 1 | 162 |
+| gaps | retest_native | vrb_700 | {"M": 6, "tol": 0.5} | sym15u / both | 221 | 3004 | 496 | -2177 | 458 | 3709 | 1 | 162 |
+| mmove | break | kagi_14 | {"n": 1, "k": 0.0} | sym15u / both | 336 | 3567 | 239 | -51 | 4187 | 5149 | 1 | 162 |
+| mmove | break_native | tsf_2_200 | {"n": 2, "k": 0.25} | sym15u / both | 329 | 3608 | 188 | -2832 | 4053 | 1480 | 1 | 162 |
+| mmove | false_break | pnf_56 | {"M": 1, "k": 0.0} | sym15u / both | 177 | 2201 | 17 | 122 | 1471 | 1317 | 1 | 162 |
+| mmove | false_break_native | pnf_56 | {"M": 3, "k": 0.5} | sym15u / both | 175 | 2638 | 531 | -330 | 1424 | 1843 | 1 | 162 |
+| mmove | reject | vnorm_40 | {"tol": 0.0, "conf": "close"} | sym15u / both | 233 | 2939 | 252 | -1034 | 507 | 1405 | 1 | 162 |
+| mmove | reject_native | swing_atr_0.25 | {"tol": 0.5, "conf": "body"} | sym15u / both | 325 | 4412 | 247 | 955 | -1048 | 3434 | 1 | 162 |
+| mmove | retest | swing_pct_35 | {"M": 10, "tol": 0.5} | sym15u / both | 207 | 3764 | -206 | 317 | 2343 | 4615 | 1 | 162 |
+| mmove | retest_native | swing_pct_35 | {"M": 10, "tol": 0.5} | sym15u / both | 234 | 3676 | -780 | 868 | 2993 | 5019 | 1 | 162 |
+| ob15 | break | rngor_B320 | {"n": 2, "k": 0.25} | sym15u / both | 132 | 3246 | -37 | -280 | -1763 | 3756 | 1 | 162 |
+| ob15 | break_native | volor_B320 | {"n": 2, "k": 0.25} | sym15u / both | 132 | 2843 | 190 | 45 | -1341 | 3115 | 1 | 162 |
+| ob15 | false_break | vib_2000 | {"M": 2, "k": 0.5} | sym15u / both | 127 | 2626 | 717 | -313 | 454 | 2300 | 1 | 162 |
+| ob15 | false_break_native | vib_2000 | {"M": 2, "k": 0.5} | sym15u / both | 127 | 2853 | 631 | -828 | 317 | 2297 | 1 | 162 |
+| ob15 | reject | sessrng_B320 | {"tol": 0.5, "conf": "body"} | sym15u / both | 128 | 3010 | 333 | -942 | -296 | 2287 | 1 | 162 |
+| ob15 | reject_native | sessrng_B320 | {"tol": 0.5, "conf": "body"} | sym15u / both | 136 | 2413 | 96 | -1636 | -691 | 1518 | 1 | 162 |
+| ob15 | retest | swing_atr_0.6 | {"M": 6, "tol": 0.5} | sym15u / both | 106 | 3083 | 1704 | 101 | 656 | 2523 | 1 | 162 |
+| ob15 | retest_native | mom_14 | {"M": 6, "tol": 0.5} | sym15u / both | 124 | 2726 | -481 | -1213 | 170 | 2196 | 1 | 162 |
+| ob5 | break | kagi_10 | {"n": 1, "k": 0.0} | sym15u / both | 150 | 3190 | -50 | -560 | -1480 | 43 | 1 | 162 |
+| ob5 | break_native | kagi_10 | {"n": 1, "k": 0.0} | sym15u / both | 150 | 3190 | -50 | -560 | -1480 | 43 | 1 | 162 |
+| ob5 | false_break | swing_atr_0.15 | {"M": 1, "k": 0.0} | sym15u / both | 151 | 2727 | 691 | 264 | 656 | 977 | 1 | 162 |
+| ob5 | false_break_native | tsf_5_50 | {"M": 3, "k": 0.5} | sym15u / both | 140 | 2765 | -212 | -283 | 203 | 1263 | 1 | 162 |
+| ob5 | reject | tsf_2_200 | {"tol": 1.0, "conf": "body"} | sym15u / both | 151 | 2770 | -252 | 383 | -372 | 3347 | 1 | 162 |
+| ob5 | reject_native | rv_12_8 | {"tol": 1.0, "conf": "body"} | sym15u / both | 205 | 2515 | 1485 | -273 | 288 | 1080 | 1 | 162 |
+| ob5 | retest | trb_700 | {"M": 3, "tol": 0.0} | sym15u / both | 123 | 4010 | -1026 | 1294 | -321 | 5598 | 1 | 162 |
+| ob5 | retest_native | trb_700 | {"M": 3, "tol": 0.0} | sym15u / both | 123 | 4010 | -1026 | 1294 | -321 | 5598 | 1 | 162 |
+| open_range | break | swing_atr_0.4 | {"n": 3, "k": 0.5} | sym15u / both | 397 | 4634 | 1364 | -1317 | -1376 | 3040 | 1 | 162 |
+| open_range | break_native | pnf_10 | {"n": 3, "k": 0.5} | sym15u / both | 390 | 5029 | -69 | -3515 | -2743 | 2289 | 1 | 162 |
+| open_range | false_break | vrb_240 | {"M": 2, "k": 0.5} | sym15u / both | 605 | 1878 | 354 | 261 | -3453 | 87 | 1 | 162 |
+| open_range | false_break_native | pnf_56 | {"M": 1, "k": 0.0} | sym15u / both | 96 | 1834 | 522 | 1059 | 706 | 3817 | 1 | 162 |
+| open_range | reject | vnorm_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 253 | 4759 | 456 | -610 | 1221 | 4098 | 1 | 162 |
+| open_range | reject_native | swing_atr_0.4 | {"tol": 0.5, "conf": "body"} | sym15u / both | 383 | 5558 | 1667 | -1006 | -4225 | 3661 | 1 | 162 |
+| open_range | retest | swing_atr_0.6 | {"M": 10, "tol": 0.5} | sym15u / both | 360 | 4800 | 1260 | 1255 | -2074 | 5665 | 1 | 162 |
+| open_range | retest_native | vrb_240 | {"M": 3, "tol": 0.0} | sym15u / both | 571 | 3956 | -477 | -1146 | -1074 | 3126 | 1 | 162 |
+| opens | break | kagi_40 | {"n": 1, "k": 0.0} | sym15u / both | 360 | 5488 | -646 | 798 | 224 | 6740 | 1 | 162 |
+| opens | break_native | kagi_40 | {"n": 1, "k": 0.0} | sym15u / both | 360 | 5488 | -646 | 798 | 224 | 6740 | 1 | 162 |
+| opens | false_break | pnf_56 | {"M": 3, "k": 0.5} | sym15u / both | 168 | 4705 | -649 | -420 | 1329 | 4754 | 1 | 162 |
+| opens | false_break_native | pnf_56 | {"M": 2, "k": 0.5} | sym15u / both | 139 | 4781 | -690 | 144 | 2901 | 3989 | 1 | 162 |
+| opens | reject | trb_400 | {"tol": 0.0, "conf": "close"} | sym15u / both | 344 | 5546 | -263 | 563 | 1910 | 8183 | 1 | 162 |
+| opens | reject_native | trb_400 | {"tol": 0.0, "conf": "close"} | sym15u / both | 344 | 5546 | -263 | 563 | 1910 | 8183 | 1 | 162 |
+| opens | retest | swing_atr_0.9 | {"M": 10, "tol": 0.5} | sym15u / both | 306 | 4952 | 1079 | -2912 | 3174 | 4784 | 1 | 162 |
+| opens | retest_native | pnf_20 | {"M": 6, "tol": 0.5} | sym15u / both | 294 | 4635 | 1331 | 789 | 2801 | 6670 | 1 | 162 |
+| prior_day | break | swing_atr_0.25 | {"n": 1, "k": 0.0} | sym15u / both | 203 | 5918 | 1300 | 387 | 6559 | 6302 | 1 | 162 |
+| prior_day | break_native | swing_atr_0.25 | {"n": 1, "k": 0.0} | sym15u / both | 203 | 5918 | 1300 | 387 | 6559 | 6302 | 1 | 162 |
+| prior_day | false_break | swing_atr_0.25 | {"M": 2, "k": 0.5} | sym15u / both | 200 | 6120 | 1169 | 654 | 6266 | 6027 | 1 | 162 |
+| prior_day | false_break_native | swing_atr_0.25 | {"M": 1, "k": 0.0} | sym15u / both | 202 | 5639 | 1638 | 523 | 6789 | 6233 | 1 | 162 |
+| prior_day | reject | vib_3500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 328 | 2305 | -459 | -1329 | -19 | 2596 | 1 | 162 |
+| prior_day | reject_native | mrenko_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 187 | 3175 | -215 | 424 | 4304 | 1550 | 1 | 162 |
+| prior_day | retest | volor_B500 | {"M": 10, "tol": 0.5} | sym15u / both | 184 | 4669 | -62 | -384 | 54 | 5086 | 1 | 162 |
+| prior_day | retest_native | mom_14 | {"M": 6, "tol": 0.5} | sym15u / both | 175 | 4509 | 883 | 213 | 3193 | 4493 | 1 | 162 |
+| profile_nodes | break | tib_25000 | {"n": 1, "k": 0.0} | sym15u / both | 241 | 3760 | -105 | 2744 | 3238 | 4007 | 1 | 162 |
+| profile_nodes | break_native | pnf_7 | {"n": 2, "k": 0.25} | sym15u / both | 277 | 3995 | 2467 | -1651 | 1370 | 3940 | 1 | 162 |
+| profile_nodes | false_break | tib_25000 | {"M": 3, "k": 0.5} | sym15u / both | 240 | 3719 | 2 | 1783 | 3064 | 3861 | 1 | 162 |
+| profile_nodes | false_break_native | tib_25000 | {"M": 1, "k": 0.0} | sym15u / both | 239 | 3520 | -302 | 2726 | 3206 | 3783 | 1 | 162 |
+| profile_nodes | reject | tsf_5_50 | {"tol": 0.0, "conf": "close"} | sym15u / both | 258 | 2660 | -1211 | -1245 | 861 | 1656 | 1 | 162 |
+| profile_nodes | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 283 | 3031 | -337 | -2673 | 1446 | 2897 | 1 | 162 |
+| profile_nodes | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 242 | 4251 | -587 | -1214 | 1954 | 2715 | 1 | 162 |
+| profile_nodes | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 242 | 4251 | -587 | -1214 | 1954 | 2715 | 1 | 162 |
+| profile_va | break | vrb_700 | {"n": 3, "k": 0.5} | sym15u / both | 227 | 3705 | -2515 | -651 | 1841 | 3946 | 1 | 162 |
+| profile_va | break_native | pnf_7 | {"n": 1, "k": 0.0} | plain60/60 / both | 548 | 3113 | 1454 | -50 | -77 | 2108 | 1 | 162 |
+| profile_va | false_break | pnf_7 | {"M": 1, "k": 0.0} | plain60/60 / both | 548 | 2993 | 1062 | 46 | 172 | 1929 | 1 | 162 |
+| profile_va | false_break_native | vrb_15000 | {"M": 3, "k": 0.5} | sym15u / both | 136 | 3168 | 1599 | 897 | 751 | 4360 | 1 | 162 |
+| profile_va | reject | mom_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 206 | 3236 | -2021 | 1217 | 1231 | 3864 | 1 | 162 |
+| profile_va | reject_native | vib_2000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 251 | 4856 | 93 | -616 | 1178 | 5862 | 1 | 162 |
+| profile_va | retest | volor_B500 | {"M": 6, "tol": 0.5} | sym15u / both | 219 | 3728 | -176 | 1986 | 876 | 4478 | 1 | 162 |
+| profile_va | retest_native | swing_atr_0.1 | {"M": 10, "tol": 0.5} | plain60/60 / both | 472 | 5646 | -87 | 79 | 1170 | 3842 | 1 | 162 |
+| round | break | micro_B200 | {"n": 1, "k": 0.0} | sym15u / both | 490 | 5652 | 2994 | 702 | 858 | 6180 | 1 | 216 |
+| round | break_native | micro_B200 | {"n": 1, "k": 0.0} | sym15u / both | 490 | 5652 | 2994 | 702 | 858 | 6180 | 1 | 216 |
+| round | false_break | med_sessrng_B200 | {"M": 1, "k": 0.0} | sym15u / both | 513 | 4676 | 1054 | 1992 | -918 | 5254 | 1 | 216 |
+| round | false_break_native | med_sessrng_B200 | {"M": 1, "k": 0.0} | sym15u / both | 513 | 4676 | 1054 | 1992 | -918 | 5254 | 1 | 216 |
+| round | reject | urenko_10 | {"tol": 1.0, "conf": "body"} | sym15u / both | 651 | 6223 | -133 | -915 | -5366 | 7548 | 1 | 216 |
+| round | reject_native | micro_B080 | {"tol": 0.5, "conf": "body"} | sym15u / both | 483 | 6202 | 1208 | 1809 | 6293 | 6823 | 1 | 216 |
+| round | retest | tsf_2_700 | {"M": 10, "tol": 0.5} | sym15u / both | 480 | 5660 | -1002 | -1181 | -123 | 7260 | 1 | 216 |
+| round | retest_native | kagi_14 | {"M": 10, "tol": 0.5} | sym15u / both | 504 | 5819 | 615 | 1622 | 2855 | 3805 | 1 | 216 |
+| session_hl | break | sessrng_B030 | {"n": 1, "k": 0.0} | sym15u / both | 293 | 3767 | -982 | 1354 | 1611 | 2789 | 1 | 161 |
+| session_hl | break_native | sessrng_B030 | {"n": 1, "k": 0.0} | sym15u / both | 293 | 3767 | -982 | 1354 | 1611 | 2789 | 1 | 161 |
+| session_hl | false_break | tsf_5_200 | {"M": 1, "k": 0.0} | sym15u / both | 304 | 5700 | 445 | 717 | 2007 | 4594 | 1 | 161 |
+| session_hl | false_break_native | tsf_5_200 | {"M": 1, "k": 0.0} | sym15u / both | 304 | 5700 | 445 | 717 | 2007 | 4594 | 1 | 161 |
+| session_hl | reject | mrenko_20 | {"tol": 0.5, "conf": "body"} | sym15u / long | 70 | 2389 | 337 | -258 | -28 | 3791 | 1 | 161 |
+| session_hl | reject_native | tib_70000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 297 | 2515 | -742 | -1691 | -841 | 5752 | 1 | 161 |
+| session_hl | retest | mrenko_20 | {"M": 3, "tol": 0.0} | sym15u / both | 195 | 4546 | -340 | -1541 | 1111 | 5098 | 1 | 161 |
+| session_hl | retest_native | mrenko_20 | {"M": 3, "tol": 0.0} | sym15u / both | 195 | 4546 | -340 | -1541 | 1111 | 5098 | 1 | 161 |
+| trendline | break | vrb_240 | {"n": 3, "k": 0.5} | sym15u / both | 357 | 4291 | -656 | -98 | 1644 | 4319 | 1 | 161 |
+| trendline | break_native | kagi_28 | {"n": 1, "k": 0.0} | sym15u / both | 297 | 3534 | 1905 | 1508 | -2673 | 3553 | 1 | 161 |
+| trendline | false_break | pnf_20 | {"M": 3, "k": 0.5} | sym15u / both | 285 | 4062 | 1560 | 1127 | 1434 | 5996 | 1 | 161 |
+| trendline | false_break_native | pnf_20 | {"M": 3, "k": 0.5} | sym15u / both | 275 | 4692 | 42 | 1654 | 1101 | 5496 | 1 | 161 |
+| trendline | reject | trb_1200 | {"tol": 0.0, "conf": "close"} | sym15u / both | 257 | 3968 | 547 | 154 | 718 | 3038 | 1 | 161 |
+| trendline | reject_native | trb_1200 | {"tol": 0.0, "conf": "close"} | sym15u / both | 257 | 3968 | 547 | 154 | 718 | 3038 | 1 | 161 |
+| trendline | retest | vfp_vol2500 | {"M": 6, "tol": 0.5} | sym15u / both | 203 | 3963 | -17 | 1344 | 476 | 3910 | 1 | 161 |
+| trendline | retest_native | tsf_5_1200 | {"M": 10, "tol": 0.5} | sym15u / both | 217 | 3610 | 1041 | -731 | 264 | 3561 | 1 | 161 |
+| uw_dp | break | swing_pct_8 | {"n": 1, "k": 0.0} | sym15u / both | 166 | 2760 | 0 | 0 | 430 | 2509 | 1 | 162 |
+| uw_dp | break_native | swing_pct_8 | {"n": 1, "k": 0.0} | sym15u / both | 166 | 2760 | 0 | 0 | 430 | 2509 | 1 | 162 |
+| uw_dp | false_break | swing_pct_8 | {"M": 1, "k": 0.0} | sym15u / both | 166 | 2760 | 0 | 0 | 430 | 2509 | 1 | 162 |
+| uw_dp | false_break_native | swing_pct_8 | {"M": 1, "k": 0.0} | sym15u / both | 166 | 2760 | 0 | 0 | 430 | 2509 | 1 | 162 |
+| uw_dp | reject | vfp_rng40 | {"tol": 0.0, "conf": "close"} | sym15u / both | 129 | 4506 | 0 | 0 | 241 | 3031 | 1 | 162 |
+| uw_dp | reject_native | vfp_rng40 | {"tol": 0.0, "conf": "close"} | sym15u / both | 129 | 4506 | 0 | 0 | 241 | 3031 | 1 | 162 |
+| uw_dp | retest | tib_2000 | {"M": 3, "tol": 0.0} | sym15u / both | 129 | 3256 | 0 | 0 | 342 | 2692 | 1 | 162 |
+| uw_dp | retest_native | tib_2000 | {"M": 3, "tol": 0.0} | sym15u / both | 129 | 3256 | 0 | 0 | 342 | 2692 | 1 | 162 |
+| uw_ndx | break | pnf_56 | {"n": 1, "k": 0.0} | sym15u / both | 127 | 3128 | 0 | -546 | 405 | 3823 | 1 | 161 |
+| uw_ndx | break_native | pnf_56 | {"n": 1, "k": 0.0} | sym15u / both | 127 | 3128 | 0 | -546 | 405 | 3823 | 1 | 161 |
+| uw_ndx | false_break | pnf_56 | {"M": 1, "k": 0.0} | sym15u / both | 132 | 3610 | 0 | -751 | 396 | 4581 | 1 | 161 |
+| uw_ndx | false_break_native | pnf_56 | {"M": 3, "k": 0.5} | sym15u / both | 123 | 3723 | 0 | -835 | 637 | 4863 | 1 | 161 |
+| uw_ndx | reject | trend_14 | {"tol": 0.5, "conf": "body"} | sym15u / both | 164 | 2550 | 0 | -500 | 235 | 5607 | 1 | 161 |
+| uw_ndx | reject_native | vrb_40000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 110 | 2298 | 0 | -564 | 2955 | 2339 | 1 | 161 |
+| uw_ndx | retest | kagi_20 | {"M": 3, "tol": 0.0} | sym15u / both | 157 | 3551 | 0 | 363 | 3184 | 2729 | 1 | 161 |
+| uw_ndx | retest_native | kagi_20 | {"M": 3, "tol": 0.0} | sym15u / both | 157 | 3551 | 0 | 363 | 3184 | 2729 | 1 | 161 |
+| uw_qqq | break | pasl_20 | {"n": 3, "k": 0.5} | sym15u / both | 165 | 3715 | 0 | -228 | 1568 | 4396 | 1 | 161 |
+| uw_qqq | break_native | swing_atr_0.6 | {"n": 1, "k": 0.0} | sym15u / both | 227 | 3384 | 0 | 197 | 3751 | 4321 | 1 | 161 |
+| uw_qqq | false_break | swing_atr_0.6 | {"M": 2, "k": 0.5} | sym15u / both | 224 | 3700 | 0 | 196 | 4339 | 4603 | 1 | 161 |
+| uw_qqq | false_break_native | swing_atr_0.6 | {"M": 1, "k": 0.0} | sym15u / both | 227 | 3384 | 0 | 197 | 3751 | 4321 | 1 | 161 |
+| uw_qqq | reject | rngor_B200 | {"tol": 0.5, "conf": "body"} | sym15u / both | 218 | 4150 | 0 | -273 | 2534 | 3126 | 1 | 161 |
+| uw_qqq | reject_native | vnorm_250 | {"tol": 0.0, "conf": "close"} | sym15u / both | 196 | 3479 | 0 | -384 | -93 | 3817 | 1 | 161 |
+| uw_qqq | retest | vrb_700 | {"M": 3, "tol": 0.0} | sym15u / both | 173 | 3046 | 0 | 132 | 1882 | 1869 | 1 | 161 |
+| uw_qqq | retest_native | tsf_5_50 | {"M": 10, "tol": 0.5} | sym15u / both | 186 | 3713 | 0 | -852 | 2981 | 3016 | 1 | 161 |
+| vwap | break | tsf_10_120 | {"n": 3, "k": 0.5} | sym15u / both | 300 | 5066 | 1744 | 2102 | 1335 | 5377 | 1 | 161 |
+| vwap | break_native | trb_700 | {"n": 3, "k": 0.5} | sym15u / both | 352 | 4312 | 1805 | -322 | 5744 | 4553 | 1 | 161 |
+| vwap | false_break | pnf_56 | {"M": 3, "k": 0.5} | sym15u / both | 178 | 4696 | 63 | -174 | 2422 | 5048 | 1 | 161 |
+| vwap | false_break_native | pnf_56 | {"M": 3, "k": 0.5} | sym15u / both | 166 | 4411 | -108 | -214 | 2319 | 4241 | 1 | 161 |
+| vwap | reject | swing_atr_0.1 | {"tol": 1.0, "conf": "body"} | sym15u / both | 369 | 4623 | -1241 | 1583 | -1348 | 6541 | 1 | 161 |
+| vwap | reject_native | vnorm_150 | {"tol": 1.0, "conf": "body"} | sym15u / both | 379 | 6884 | 93 | -773 | 2670 | 8896 | 1 | 161 |
+| vwap | retest | vrb_400 | {"M": 6, "tol": 0.5} | sym15u / both | 364 | 5402 | 219 | -90 | 1699 | 5388 | 1 | 161 |
+| vwap | retest_native | vrb_400 | {"M": 6, "tol": 0.5} | sym15u / both | 369 | 4676 | 125 | 382 | 2643 | 3279 | 1 | 161 |
+| vwap_bands | break | mom_20 | {"n": 3, "k": 0.5} | sym15u / both | 475 | 6544 | 86 | 1981 | 5311 | 8312 | 1 | 161 |
+| vwap_bands | break_native | trb_400 | {"n": 2, "k": 0.25} | sym15u / both | 528 | 6544 | 628 | -1660 | 456 | 6948 | 1 | 161 |
+| vwap_bands | false_break | swing_atr_0.6 | {"M": 3, "k": 0.5} | sym15u / both | 477 | 3977 | 1234 | -534 | 5712 | 3574 | 1 | 161 |
+| vwap_bands | false_break_native | swing_pct_5 | {"M": 2, "k": 0.5} | plain60/60 / both | 1468 | 3970 | 781 | 1565 | -1673 | 3793 | 1 | 161 |
+| vwap_bands | reject | tib_15000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 441 | 6693 | -1321 | 2749 | -202 | 7876 | 1 | 161 |
+| vwap_bands | reject_native | vnorm_250 | {"tol": 1.0, "conf": "body"} | sym15u / both | 499 | 6644 | -1047 | 1014 | 43 | 2560 | 1 | 161 |
+| vwap_bands | retest | vnorm_250 | {"M": 6, "tol": 0.5} | sym15u / both | 431 | 5295 | 396 | -414 | 2250 | 5569 | 1 | 161 |
+| vwap_bands | retest_native | tib_15000 | {"M": 6, "tol": 0.5} | sym15u / both | 452 | 5820 | -431 | 1126 | 1466 | 4714 | 1 | 161 |
+| week_month | break | urenko_10 | {"n": 2, "k": 0.25} | sym15u / both | 85 | 2422 | 598 | 46 | 248 | 2392 | 1 | 161 |
+| week_month | break_native | urenko_10 | {"n": 2, "k": 0.25} | sym15u / both | 85 | 2580 | 198 | -95 | 402 | 2427 | 1 | 161 |
+| week_month | false_break | mrenko_10 | {"M": 2, "k": 0.5} | sym15u / both | 81 | 2001 | 336 | -778 | -1219 | 1592 | 1 | 161 |
+| week_month | false_break_native | sessrng_B200 | {"M": 2, "k": 0.5} | sym15u / both | 65 | 2084 | -77 | -783 | -252 | 2627 | 1 | 161 |
+| week_month | reject | wrenko_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 68 | 1812 | 674 | -92 | 992 | 1655 | 1 | 161 |
+| week_month | reject_native | mrenko_10 | {"tol": 1.0, "conf": "body"} | sym15u / both | 82 | 2131 | 988 | -272 | -1646 | 1573 | 1 | 161 |
+| week_month | retest | mom_10 | {"M": 3, "tol": 0.0} | sym15u / both | 58 | 2393 | 223 | -4 | -3 | 1773 | 1 | 161 |
+| week_month | retest_native | mom_10 | {"M": 10, "tol": 0.5} | sym15u / both | 67 | 2708 | -479 | 411 | -884 | 2549 | 1 | 161 |
+| zones | break | volor_B200 | {"n": 2, "k": 0.25} | sym15u / both | 140 | 2836 | 27 | -522 | -937 | 3735 | 1 | 161 |
+| zones | break_native | swing_pct_8 | {"n": 3, "k": 0.5} | sym15u / both | 157 | 3433 | -813 | -1533 | -456 | 4515 | 1 | 161 |
+| zones | false_break | urenko_28 | {"M": 1, "k": 0.0} | sym15u / both | 171 | 3068 | 829 | 2566 | -2302 | 3067 | 1 | 161 |
+| zones | false_break_native | urenko_28 | {"M": 3, "k": 0.5} | sym15u / both | 169 | 3155 | 720 | 2082 | -2078 | 3224 | 1 | 161 |
+| zones | reject | urenko_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 96 | 2134 | 178 | -1365 | -390 | 3312 | 1 | 161 |
+| zones | reject_native | trb_10000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 200 | 3387 | -549 | -1947 | 4011 | 3027 | 1 | 161 |
+| zones | retest | vrb_400 | {"M": 3, "tol": 0.0} | plain60/60 / both | 184 | 2487 | 831 | 740 | -1030 | 1924 | 1 | 161 |
+| zones | retest_native | vrb_400 | {"M": 3, "tol": 0.0} | plain60/60 / both | 184 | 2487 | 831 | 740 | -1030 | 1924 | 1 | 161 |
 
 ### NYPM (level modules)
 | module | variant (entry type / definition) | best bar row | params | bracket / side | trades L6M | L6M pts | 2023 | 2024 | 2025 | 2026 | pass | bar rows with data |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| sdx15 | break | dol_6000 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 32 | -52 | -982 | -607 | 308 | -471 | 1 | 3 |
-| sdx15 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 221 | 3400 | 133 | -1681 | -2632 | 3458 | 1 | 3 |
-| sdx15 | lim_prox | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 578 | 2264 | -14 | -984 | 68 | 3194 | 1 | 3 |
-| sdx15 | rej | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 195 | 2396 | 1301 | -1445 | 263 | 2223 | 1 | 3 |
-| sdx15 | rej_flow | dol_350 | {"d": "E", "F": 9} | sym15u / both | 127 | 1521 | -960 | -1296 | 259 | 2027 | 1 | 3 |
-| sdx15 | rej_native | dol_6000 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 344 | 2906 | 1016 | -529 | -826 | 2452 | 1 | 3 |
-| sdx15 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 344 | 2906 | 1016 | -529 | -826 | 2452 | 1 | 3 |
-| sdx3 | break | dol_6000 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 91 | 1340 | -736 | -145 | 1764 | 1884 | 1 | 3 |
-| sdx3 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 182 | 1931 | 980 | 199 | -3051 | 1560 | 1 | 3 |
-| sdx3 | lim_prox | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 303 | 1698 | 369 | 2935 | -494 | 2323 | 1 | 3 |
-| sdx3 | rej | dol_350 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 251 | 2478 | 724 | 613 | -327 | 1370 | 1 | 3 |
-| sdx3 | rej_flow | dol_350 | {"d": "E", "F": 9} | sym15u / both | 218 | 3964 | 768 | 815 | -3268 | 3684 | 1 | 3 |
-| sdx3 | rej_native | dol_350 | {"d": "A", "F": 0, "tol": 0.5} | plain60/60 / both | 518 | 2303 | 1479 | -1765 | -1524 | 2486 | 1 | 3 |
-| sdx3 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 145 | 1991 | 846 | 1115 | -1185 | 2435 | 1 | 3 |
-| sdx3 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / short | 60 | 966 | -460 | 820 | 909 | 1592 | 1 | 3 |
-| sdx30 | lim_mid | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 197 | 1316 | 552 | -365 | -456 | -255 | 1 | 3 |
-| sdx30 | lim_prox | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 199 | 3042 | -219 | -1016 | 531 | 2612 | 1 | 3 |
-| sdx30 | rej | dol_6000 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / short | 82 | 618 | 373 | 32 | 1066 | 485 | 1 | 3 |
-| sdx30 | rej_flow | dol_500 | {"d": "E", "F": 9} | plain60/60 / short | 62 | 592 | -282 | -737 | -409 | 420 | 1 | 3 |
-| sdx30 | rej_native | dol_6000 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / short | 129 | 765 | 82 | -674 | -730 | 266 | 1 | 3 |
-| sdx30 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 129 | 765 | 82 | -674 | -730 | 266 | 1 | 3 |
-| sdx5 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 54 | 515 | -536 | 0 | -197 | 62 | 1 | 2 |
-| sdx5 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 399 | 1311 | 304 | 1035 | -2363 | 1912 | 1 | 2 |
-| sdx5 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 396 | 1619 | -408 | 685 | -835 | 1883 | 1 | 2 |
-| sdx5 | rej | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / short | 141 | 1883 | 722 | -27 | -1763 | 1737 | 1 | 2 |
-| sdx5 | rej_flow | dol_500 | {"d": "A", "F": 0} | sym15u / both | 97 | 1766 | 159 | -855 | -1246 | 2358 | 1 | 2 |
-| sdx5 | rej_native | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / short | 106 | 1741 | 362 | -1006 | 107 | 1880 | 1 | 2 |
-| sdx5 | rej_zone | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 328 | 1500 | 211 | 283 | -205 | 1764 | 1 | 2 |
-| sdx5 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / short | 35 | 390 | -1126 | -207 | -65 | 292 | 1 | 2 |
-| sdx60 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 67 | 646 | -4 | -605 | -240 | 903 | 1 | 2 |
-| sdx60 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 146 | 697 | -63 | -749 | -524 | 289 | 1 | 2 |
-| sdx60 | rej | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 171 | 709 | 654 | -390 | 585 | 673 | 1 | 2 |
-| sdx60 | rej_flow | dol_500 | {"d": "E", "F": 9} | plain60/60 / short | 34 | 255 | -200 | 56 | 401 | 163 | 1 | 2 |
-| sdx60 | rej_native | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / short | 94 | 686 | 308 | -151 | 848 | 742 | 1 | 2 |
-| sdx60 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 94 | 686 | 308 | -151 | 848 | 742 | 1 | 2 |
-| sdx_renko28 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 76 | 373 | -1146 | 2624 | -490 | -893 | 1 | 2 |
-| sdx_renko28 | lim_mid | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 162 | 1412 | 10 | -1319 | -270 | 1468 | 1 | 2 |
-| sdx_renko28 | lim_prox | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / short | 150 | 1615 | -238 | 449 | 143 | 2141 | 1 | 2 |
-| sdx_renko28 | rej | dol_500 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / both | 537 | 5198 | -406 | -1538 | 809 | 6421 | 1 | 2 |
-| sdx_renko28 | rej_flow | dol_500 | {"d": "E", "F": 9} | sym15u / short | 102 | 1940 | 787 | 26 | -743 | 1348 | 1 | 2 |
-| sdx_renko28 | rej_native | dol_350 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / both | 638 | 2679 | 13 | -1979 | 1598 | 3671 | 1 | 2 |
-| sdx_renko28 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 695 | 1976 | -142 | -1811 | 1554 | 3094 | 1 | 2 |
-| sdx_renko28 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / long | 94 | 135 | -1179 | 689 | -698 | 265 | 1 | 2 |
-| sdx_rng28 | break | dol_350 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 170 | 286 | -618 | 951 | -1988 | 1055 | 1 | 2 |
-| sdx_rng28 | lim_mid | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 400 | 1760 | 29 | -356 | 325 | 2630 | 1 | 2 |
-| sdx_rng28 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 1047 | 3007 | 167 | -611 | -2626 | 3280 | 1 | 2 |
-| sdx_rng28 | rej | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / short | 462 | 2252 | -1322 | -833 | -1038 | 2734 | 1 | 2 |
-| sdx_rng28 | rej_flow | dol_500 | {"d": "E", "F": 9} | plain60/60 / short | 300 | 1148 | 101 | -933 | 1420 | 1015 | 1 | 2 |
-| sdx_rng28 | rej_native | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 971 | 2442 | 621 | 1040 | -945 | 3247 | 1 | 2 |
-| sdx_rng28 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 971 | 2442 | 621 | 1040 | -945 | 3247 | 1 | 2 |
-| sdx_rng28 | retest | dol_500 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / short | 283 | 1132 | 41 | 1298 | 699 | -318 | 1 | 2 |
-| sdx_vol1100 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 144 | 2001 | -1449 | 860 | -315 | 3091 | 1 | 2 |
-| sdx_vol1100 | lim_mid | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 159 | 1896 | -404 | -462 | -1284 | 2219 | 1 | 2 |
-| sdx_vol1100 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 154 | 1530 | -489 | 181 | -478 | 1504 | 1 | 2 |
-| sdx_vol1100 | rej | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / short | 455 | 2348 | 775 | 167 | 316 | 2211 | 1 | 2 |
-| sdx_vol1100 | rej_flow | dol_500 | {"d": "E", "F": 9} | plain60/60 / short | 247 | 2104 | 408 | 217 | -1011 | 1195 | 1 | 2 |
-| sdx_vol1100 | rej_native | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / short | 483 | 2484 | 931 | 169 | 166 | 2324 | 1 | 2 |
-| sdx_vol1100 | rej_zone | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / short | 349 | 2506 | -1329 | -553 | 857 | 3731 | 1 | 2 |
-| sdx_vol1100 | retest | dol_500 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / both | 390 | 916 | -1280 | 621 | -227 | 185 | 1 | 2 |
-| fib15 | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / short | 132 | 3206 | 269 | -467 | 638 | 3248 | 1 | 3 |
-| fib15 | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / short | 121 | 3033 | -66 | -35 | -18 | 3625 | 1 | 3 |
-| fib15 | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 126 | 2702 | -508 | -1080 | 334 | 3392 | 1 | 3 |
-| fib15 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 126 | 2702 | -508 | -1080 | 334 | 3392 | 1 | 3 |
-| fib15 | pullback | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / short | 102 | 1086 | 234 | -420 | -132 | 1544 | 1 | 3 |
-| fib15 | pullback_native | dol_6000 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 154 | 1645 | 437 | 765 | 111 | 830 | 1 | 3 |
-| fib15 | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 135 | 2480 | -124 | -1121 | 204 | 2387 | 1 | 3 |
-| fib15 | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 276 | 2798 | -467 | 1465 | -486 | 1962 | 1 | 3 |
-| fib15 | retest | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / both | 190 | 2513 | 812 | 1268 | -1696 | 1583 | 1 | 3 |
-| fib15 | retest_native | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / both | 190 | 2513 | 812 | 1268 | -1696 | 1583 | 1 | 3 |
-| fib5 | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 278 | 3324 | -704 | -1927 | 652 | 3009 | 1 | 2 |
-| fib5 | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 278 | 3324 | -704 | -1927 | 652 | 3009 | 1 | 2 |
-| fib5 | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 286 | 2289 | -770 | -561 | -1071 | 2541 | 1 | 2 |
-| fib5 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 286 | 2289 | -770 | -561 | -1071 | 2541 | 1 | 2 |
-| fib5 | pullback | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 111 | 590 | -122 | -15 | 205 | 1002 | 1 | 2 |
-| fib5 | pullback_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 133 | 632 | -219 | 548 | 502 | 868 | 1 | 2 |
-| fib5 | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 297 | 2590 | 414 | -1258 | 1294 | 2109 | 1 | 2 |
-| fib5 | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 142 | 2008 | -146 | 1226 | 774 | 2933 | 1 | 2 |
-| fib5 | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 131 | 1424 | -682 | 923 | 441 | 1773 | 1 | 2 |
-| fib5 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / short | 116 | 1382 | -1559 | 1303 | 578 | 1333 | 1 | 2 |
-| fib60 | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / short | 72 | 1502 | 131 | -556 | -1238 | 1942 | 1 | 3 |
-| fib60 | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 431 | 1781 | -613 | 63 | 993 | 528 | 1 | 3 |
-| fib60 | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 185 | 2793 | -114 | -1593 | -370 | 2750 | 1 | 3 |
-| fib60 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 183 | 2544 | -178 | -1636 | -748 | 2587 | 1 | 3 |
-| fib60 | pullback | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 112 | 1154 | -168 | 33 | 1030 | 1211 | 1 | 3 |
-| fib60 | pullback_native | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 124 | 1147 | -154 | -514 | 855 | 1018 | 1 | 3 |
-| fib60 | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 160 | 1847 | -862 | 2531 | 1525 | 2927 | 1 | 3 |
-| fib60 | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 160 | 1847 | -862 | 2531 | 1525 | 2927 | 1 | 3 |
-| fib60 | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / short | 67 | 1241 | -391 | -504 | 166 | 787 | 1 | 3 |
-| fib60 | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / short | 67 | 1241 | -391 | -504 | 166 | 787 | 1 | 3 |
-| fibr_dev | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / short | 152 | 2241 | -690 | -407 | 2955 | 3152 | 1 | 3 |
-| fibr_dev | break_native | dol_6000 | {"n": 2, "k": 0.25} | sym15u / short | 149 | 2521 | -1124 | 808 | 1140 | 3429 | 1 | 3 |
-| fibr_dev | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / short | 154 | 1611 | -476 | -669 | -421 | 1951 | 1 | 3 |
-| fibr_dev | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / short | 150 | 2157 | -469 | -722 | -791 | 2049 | 1 | 3 |
-| fibr_dev | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 159 | 2100 | -1153 | 18 | -404 | 2688 | 1 | 3 |
-| fibr_dev | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 310 | 2919 | -21 | 3751 | 295 | 2947 | 1 | 3 |
-| fibr_dev | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / short | 393 | 803 | -15 | 1194 | 29 | 1064 | 1 | 3 |
-| fibr_dev | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / short | 136 | 1165 | -1106 | 768 | -1430 | 902 | 1 | 3 |
-| fibr_ib | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 235 | 3158 | -322 | 1421 | 180 | 2750 | 1 | 3 |
-| fibr_ib | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / short | 123 | 1767 | -496 | -677 | 1365 | 2534 | 1 | 3 |
-| fibr_ib | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 267 | 2149 | -1781 | 308 | -921 | 4431 | 1 | 3 |
-| fibr_ib | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 270 | 1757 | -2305 | -109 | -16 | 4043 | 1 | 3 |
-| fibr_ib | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 103 | 2850 | -295 | -373 | -692 | 2170 | 1 | 3 |
-| fibr_ib | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 267 | 3485 | 245 | 3147 | -1000 | 2581 | 1 | 3 |
-| fibr_ib | retest | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / short | 94 | 2795 | 219 | -460 | -2092 | 2233 | 1 | 3 |
-| fibr_ib | retest_native | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / short | 94 | 2795 | 219 | -460 | -2092 | 2233 | 1 | 3 |
-| fibr_on | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 235 | 2308 | -806 | 3069 | -2296 | 3200 | 1 | 3 |
-| fibr_on | break_native | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 544 | 1567 | -1506 | -1167 | -2617 | 965 | 1 | 3 |
-| fibr_on | false_break | dol_6000 | {"M": 2, "k": 0.5} | plain60/60 / long | 203 | 238 | -501 | 292 | -1120 | -740 | 1 | 3 |
-| fibr_on | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 228 | 547 | -616 | -160 | -3913 | 855 | 1 | 3 |
-| fibr_on | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 224 | 4457 | -1590 | -30 | -30 | 3118 | 1 | 3 |
-| fibr_on | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 224 | 4457 | -1590 | -30 | -30 | 3118 | 1 | 3 |
-| fibr_on | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 184 | 1457 | -175 | 1397 | 580 | 308 | 1 | 3 |
-| fibr_on | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / short | 104 | 1685 | 11 | 802 | -156 | 1909 | 1 | 3 |
-| fibr_or | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / short | 131 | 2345 | -757 | -617 | -321 | 2248 | 1 | 3 |
-| fibr_or | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 235 | 3359 | -844 | 380 | -352 | 3018 | 1 | 3 |
-| fibr_or | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 95 | 1947 | -363 | -108 | 104 | 2664 | 1 | 3 |
-| fibr_or | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 101 | 1915 | -644 | 237 | 34 | 2797 | 1 | 3 |
-| fibr_or | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 114 | 2224 | -251 | -387 | 381 | 2411 | 1 | 3 |
-| fibr_or | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 118 | 1989 | -217 | -763 | 16 | 2124 | 1 | 3 |
-| fibr_or | retest | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / short | 220 | 1842 | -373 | -366 | -1444 | 1836 | 1 | 3 |
-| fibr_or | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / short | 111 | 1940 | -1340 | -367 | -1353 | 2432 | 1 | 3 |
-| fibr_pd | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / short | 103 | 1498 | -63 | -222 | -1809 | 1540 | 1 | 3 |
-| fibr_pd | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / short | 108 | 1337 | 272 | -423 | -581 | 142 | 1 | 3 |
-| fibr_pd | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / short | 206 | 1267 | 172 | -203 | -203 | 1178 | 1 | 3 |
-| fibr_pd | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / short | 215 | 1390 | -358 | 73 | 223 | 1290 | 1 | 3 |
-| fibr_pd | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 102 | 1736 | 1186 | -1977 | -1571 | 1245 | 1 | 3 |
-| fibr_pd | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 211 | 1729 | 250 | -922 | 490 | 1015 | 1 | 3 |
-| fibr_pd | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / short | 171 | 1375 | -260 | -866 | -857 | 2264 | 1 | 3 |
-| fibr_pd | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / short | 171 | 1375 | -260 | -866 | -857 | 2264 | 1 | 3 |
-| piv_cama | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / short | 258 | 1289 | 794 | 851 | -30 | 877 | 1 | 2 |
-| piv_cama | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 229 | 3002 | -798 | 88 | -642 | 3792 | 1 | 2 |
-| piv_cama | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 219 | 1032 | -1235 | 891 | -371 | 161 | 1 | 2 |
-| piv_cama | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 224 | 1497 | -1854 | 1699 | -3056 | 2291 | 1 | 2 |
-| piv_cama | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 226 | 1297 | 320 | -143 | 1470 | 3075 | 1 | 2 |
-| piv_cama | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 234 | 1376 | 480 | -195 | -583 | 2834 | 1 | 2 |
-| piv_cama | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 384 | 799 | -254 | -1299 | 1569 | -864 | 1 | 2 |
-| piv_cama | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 384 | 799 | -254 | -1299 | 1569 | -864 | 1 | 2 |
-| piv_floor | break | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / short | 149 | 581 | -532 | -169 | -147 | -663 | 1 | 2 |
-| piv_floor | break_native | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / short | 153 | 657 | -248 | -240 | -769 | -59 | 1 | 2 |
-| piv_floor | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 83 | 680 | -164 | -868 | -242 | 63 | 1 | 2 |
-| piv_floor | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 83 | 680 | -164 | -868 | -242 | 63 | 1 | 2 |
-| piv_floor | reject | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 165 | 692 | -470 | -587 | -889 | -23 | 1 | 2 |
-| piv_floor | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 214 | 1238 | 448 | 2300 | 655 | -615 | 1 | 2 |
-| piv_floor | retest | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / short | 133 | 159 | -355 | -163 | -372 | -751 | 1 | 2 |
-| piv_floor | retest_native | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / short | 144 | 237 | -134 | -161 | -228 | -147 | 1 | 2 |
-| piv_wf | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 199 | 1238 | -1364 | 1670 | -2262 | 1407 | 1 | 3 |
-| piv_wf | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 199 | 1238 | -1364 | 1670 | -2262 | 1407 | 1 | 3 |
-| piv_wf | false_break | dol_6000 | {"M": 1, "k": 0.0} | sym15u / both | 199 | 1297 | -1437 | 1668 | -2179 | 1465 | 1 | 3 |
-| piv_wf | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / both | 183 | 1580 | -1714 | 1189 | -3484 | 1745 | 1 | 3 |
-| piv_wf | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 116 | 1257 | 320 | 110 | -1973 | 1224 | 1 | 3 |
-| piv_wf | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 253 | 2301 | 319 | -234 | -305 | 595 | 1 | 3 |
-| piv_wf | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 213 | 1967 | 159 | 2615 | -2683 | 1744 | 1 | 3 |
-| piv_wf | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 205 | 2085 | -2602 | 722 | -2855 | 1276 | 1 | 3 |
-| swcluster | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 40 | 882 | -980 | 384 | -628 | 1206 | 1 | 3 |
-| swcluster | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 52 | 1251 | -193 | 717 | 525 | 1608 | 1 | 3 |
-| swcluster | false_break | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 55 | 400 | -396 | 629 | -353 | 485 | 1 | 3 |
-| swcluster | false_break_native | dol_6000 | {"M": 2, "k": 0.5} | sym15u / both | 35 | 424 | -598 | 967 | 305 | 24 | 1 | 3 |
-| swcluster | reject | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 65 | 1010 | 277 | 444 | -1021 | 1327 | 1 | 3 |
-| swcluster | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 56 | 1435 | 270 | -419 | -931 | 842 | 1 | 3 |
-| swcluster | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 39 | 701 | -781 | 1226 | -1663 | 499 | 1 | 3 |
-| swcluster | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / both | 35 | 935 | -1132 | 605 | -495 | -334 | 1 | 3 |
-| swsr15 | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / short | 108 | 2427 | -563 | -623 | 28 | 2854 | 1 | 3 |
-| swsr15 | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / short | 108 | 2427 | -563 | -623 | 28 | 2854 | 1 | 3 |
-| swsr15 | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 112 | 2495 | -762 | -252 | 672 | 2908 | 1 | 3 |
-| swsr15 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 116 | 2166 | -280 | -987 | 910 | 2510 | 1 | 3 |
-| swsr15 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 120 | 2339 | 285 | -497 | 1171 | 1180 | 1 | 3 |
-| swsr15 | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / short | 134 | 3198 | -1156 | -297 | 368 | 3053 | 1 | 3 |
-| swsr15 | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / short | 103 | 1545 | -628 | 348 | 178 | 2010 | 1 | 3 |
-| swsr15 | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / short | 126 | 2410 | -568 | 350 | 681 | 2051 | 1 | 3 |
-| swsr5 | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / short | 139 | 2597 | -337 | -222 | -949 | 3228 | 1 | 2 |
-| swsr5 | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / short | 137 | 2736 | -369 | -482 | -1666 | 4054 | 1 | 2 |
-| swsr5 | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 150 | 2310 | -761 | 337 | 2174 | 2444 | 1 | 2 |
-| swsr5 | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 150 | 2310 | -761 | 337 | 2174 | 2444 | 1 | 2 |
-| swsr5 | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 145 | 1920 | -829 | 78 | 1907 | 2608 | 1 | 2 |
-| swsr5 | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 152 | 2259 | 701 | 935 | -5 | 2842 | 1 | 2 |
-| swsr5 | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / short | 122 | 1791 | -783 | 476 | -204 | 1268 | 1 | 2 |
-| swsr5 | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 128 | 2268 | -821 | -193 | 714 | 2736 | 1 | 2 |
-| swsr60 | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / short | 126 | 779 | -511 | -494 | 873 | 1195 | 1 | 2 |
-| swsr60 | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / short | 143 | 936 | -701 | -757 | -32 | 1042 | 1 | 2 |
-| swsr60 | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / short | 87 | 839 | -325 | 293 | -756 | 1620 | 1 | 2 |
-| swsr60 | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 175 | 1764 | -395 | 517 | -1641 | 3169 | 1 | 2 |
-| swsr60 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 147 | 886 | -120 | 301 | -237 | 714 | 1 | 2 |
-| swsr60 | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 189 | 1064 | -427 | 442 | -49 | 1198 | 1 | 2 |
-| swsr60 | retest | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / short | 102 | 507 | 185 | -706 | 585 | 395 | 1 | 2 |
-| swsr60 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / short | 111 | 689 | 303 | -698 | 442 | 711 | 1 | 2 |
-| stack | break | dol_350 | {"k": 3, "cw": 1.0} | sym15u / both | 106 | 2198 | -1538 | -710 | -443 | 1033 | 1 | 3 |
-| stack | break_native | dol_500 | {"k": 3, "cw": 1.0} | sym15u / both | 197 | 2157 | -1469 | 306 | 569 | 3009 | 1 | 3 |
-| stack | reject | dol_350 | {"k": 4, "cw": 2.0} | sym15u / both | 80 | 903 | 4 | 1015 | 2070 | 639 | 1 | 3 |
-| stack | reject_native | dol_350 | {"k": 4, "cw": 2.0} | plain60/60 / short | 192 | 3062 | -384 | 254 | 556 | 2627 | 1 | 3 |
-| book_walls | break | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 30 | -405 | 41 | -200 | 59 | -545 | 1 | 4 |
-| book_walls | break_native | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 30 | -405 | 41 | -200 | 59 | -545 | 1 | 4 |
-| book_walls | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 32 | -523 | 207 | -545 | -485 | -303 | 1 | 4 |
-| book_walls | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 35 | -654 | 369 | -1314 | -503 | -328 | 1 | 4 |
-| book_walls_loose | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 105 | 753 | -2 | 1026 | -934 | 1093 | 1 | 3 |
-| book_walls_loose | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 105 | 753 | -2 | 1026 | -934 | 1093 | 1 | 3 |
-| book_walls_loose | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 59 | 567 | 863 | 705 | 936 | 308 | 1 | 3 |
-| book_walls_loose | false_break_native | dol_350 | {"M": 3, "k": 0.5} | plain60/60 / both | 48 | 545 | 195 | 64 | 842 | 251 | 1 | 3 |
-| book_walls_loose | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 161 | 804 | 1348 | -1255 | -582 | 775 | 1 | 3 |
-| book_walls_loose | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 107 | 538 | -622 | -1932 | -126 | -1461 | 1 | 3 |
-| book_walls_loose | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / short | 33 | 593 | -51 | -1005 | 359 | 162 | 1 | 3 |
-| book_walls_loose | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 83 | 916 | 213 | -1322 | 4 | 57 | 1 | 3 |
-| channel | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / short | 131 | 2891 | -746 | -580 | 1666 | 2590 | 1 | 3 |
-| channel | break_native | dol_6000 | {"n": 2, "k": 0.25} | sym15u / short | 138 | 2190 | -1130 | 611 | 1255 | 2753 | 1 | 3 |
-| channel | false_break | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 141 | 988 | -987 | 641 | 851 | 716 | 1 | 3 |
-| channel | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 141 | 988 | -987 | 641 | 851 | 716 | 1 | 3 |
-| channel | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 146 | 1908 | -213 | 31 | -683 | 1569 | 1 | 3 |
-| channel | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 409 | 2271 | -842 | 579 | 152 | 1533 | 1 | 3 |
-| channel | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / short | 121 | 1738 | -1201 | -426 | -86 | 2356 | 1 | 3 |
-| channel | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / short | 121 | 1738 | -1201 | -426 | -86 | 2356 | 1 | 3 |
-| fvg15 | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 104 | 1347 | 97 | 511 | -716 | 1428 | 1 | 3 |
-| fvg15 | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 104 | 1347 | 97 | 511 | -716 | 1428 | 1 | 3 |
-| fvg15 | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 101 | 1146 | 718 | 563 | -1379 | 1557 | 1 | 3 |
-| fvg15 | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 101 | 1144 | 312 | 723 | -1567 | 818 | 1 | 3 |
-| fvg15 | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 98 | 739 | 279 | -985 | -843 | 969 | 1 | 3 |
-| fvg15 | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 71 | 364 | -575 | -456 | -909 | 394 | 1 | 3 |
-| fvg15 | retest | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 120 | 601 | 276 | -383 | 344 | 869 | 1 | 3 |
-| fvg15 | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / both | 99 | 733 | 10 | 151 | -335 | 255 | 1 | 3 |
-| fvg5 | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 200 | 1011 | 717 | 1812 | 121 | 1033 | 1 | 2 |
-| fvg5 | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 208 | 2242 | -1096 | -547 | -2145 | 1206 | 1 | 2 |
-| fvg5 | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 197 | 1213 | 802 | 1590 | 551 | 1201 | 1 | 2 |
-| fvg5 | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 197 | 1108 | 852 | 2541 | 1493 | 1157 | 1 | 2 |
-| fvg5 | reject | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 331 | 1028 | -601 | -972 | -1599 | -289 | 1 | 2 |
-| fvg5 | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 331 | 1028 | -601 | -972 | -1599 | -289 | 1 | 2 |
-| fvg5 | retest | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 311 | 2041 | -507 | -733 | 178 | 770 | 1 | 2 |
-| fvg5 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 271 | 1762 | 88 | -1082 | 69 | 1092 | 1 | 2 |
-| gaps | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 92 | 593 | -604 | -335 | -754 | -572 | 1 | 3 |
-| gaps | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / short | 50 | 1902 | -425 | 476 | -875 | 1782 | 1 | 3 |
-| gaps | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 103 | 1184 | -1438 | 165 | -1289 | 984 | 1 | 3 |
-| gaps | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 103 | 1184 | -1438 | 165 | -1289 | 984 | 1 | 3 |
-| gaps | reject | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 189 | 1492 | 731 | -1239 | -821 | 493 | 1 | 3 |
-| gaps | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 118 | 2446 | -357 | 1370 | -177 | 2150 | 1 | 3 |
-| gaps | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 98 | 819 | -1071 | -409 | -1478 | 375 | 1 | 3 |
-| gaps | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / both | 94 | 1148 | -1546 | 100 | 442 | 872 | 1 | 3 |
-| mmove | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 198 | 2300 | -1038 | -194 | -330 | 2191 | 1 | 3 |
-| mmove | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 198 | 2300 | -1038 | -194 | -330 | 2191 | 1 | 3 |
-| mmove | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 285 | 3509 | -276 | 1342 | -585 | 4192 | 1 | 3 |
-| mmove | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 285 | 3509 | -276 | 1342 | -585 | 4192 | 1 | 3 |
-| mmove | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 242 | 2230 | 761 | -280 | -16 | 1468 | 1 | 3 |
-| mmove | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 129 | 1999 | -320 | 567 | -154 | 1998 | 1 | 3 |
-| mmove | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / short | 106 | 1500 | -1018 | -1086 | 314 | 391 | 1 | 3 |
-| mmove | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / short | 114 | 1376 | -1318 | 749 | -581 | 246 | 1 | 3 |
-| ob15 | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 45 | 870 | -1115 | 1921 | -1209 | 1982 | 1 | 3 |
-| ob15 | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 45 | 870 | -1115 | 1921 | -1209 | 1982 | 1 | 3 |
-| ob15 | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 45 | 978 | -825 | 254 | -114 | 1714 | 1 | 3 |
-| ob15 | false_break_native | dol_6000 | {"M": 3, "k": 0.5} | sym15u / both | 39 | 1164 | -538 | 1213 | -684 | 1581 | 1 | 3 |
-| ob15 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 90 | 904 | 512 | -409 | -673 | 873 | 1 | 3 |
-| ob15 | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 96 | 874 | 301 | 159 | -52 | 903 | 1 | 3 |
-| ob15 | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 35 | 1080 | -107 | -198 | -526 | 894 | 1 | 3 |
-| ob15 | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 35 | 1080 | -107 | -198 | -526 | 894 | 1 | 3 |
-| ob5 | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 68 | 1342 | 393 | 635 | 2003 | 1962 | 1 | 3 |
-| ob5 | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 68 | 1342 | 393 | 635 | 2003 | 1962 | 1 | 3 |
-| ob5 | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 68 | 1771 | -70 | 552 | 1555 | 2673 | 1 | 3 |
-| ob5 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 68 | 1771 | -70 | 552 | 1555 | 2673 | 1 | 3 |
-| ob5 | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 112 | 930 | -169 | -394 | 268 | 1627 | 1 | 3 |
-| ob5 | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 114 | 1128 | -604 | -630 | -299 | 1764 | 1 | 3 |
-| ob5 | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 66 | 1637 | 192 | 955 | 1323 | 2213 | 1 | 3 |
-| ob5 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 70 | 2211 | -406 | 884 | 1917 | 2671 | 1 | 3 |
-| open_range | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / both | 215 | 1536 | -2581 | 1129 | -1292 | 1146 | 1 | 3 |
-| open_range | break_native | dol_6000 | {"n": 2, "k": 0.25} | sym15u / short | 113 | 1319 | -581 | 624 | 1596 | 1512 | 1 | 3 |
-| open_range | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 240 | 1383 | -890 | -2090 | 1196 | 1851 | 1 | 3 |
-| open_range | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 240 | 1383 | -890 | -2090 | 1196 | 1851 | 1 | 3 |
-| open_range | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 191 | 937 | -240 | -687 | 301 | 1149 | 1 | 3 |
-| open_range | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 135 | 1113 | -493 | 1112 | -832 | 507 | 1 | 3 |
-| open_range | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 225 | 1882 | -560 | 751 | -1960 | 2133 | 1 | 3 |
-| open_range | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 234 | 2270 | -1111 | 264 | -2394 | 1483 | 1 | 3 |
-| opens | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / short | 94 | 1946 | -394 | -223 | 69 | 1648 | 1 | 2 |
-| opens | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / short | 75 | 1345 | 137 | 413 | -285 | 1667 | 1 | 2 |
-| opens | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / short | 73 | 1559 | 10 | 449 | -25 | 1799 | 1 | 2 |
-| opens | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / short | 71 | 1347 | 168 | 481 | -614 | 1613 | 1 | 2 |
-| opens | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 88 | 1458 | -192 | 107 | -575 | 1590 | 1 | 2 |
-| opens | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 160 | 1312 | -363 | -652 | -86 | 1130 | 1 | 2 |
-| opens | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 72 | 1799 | -309 | -37 | -482 | 1962 | 1 | 2 |
-| opens | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / short | 76 | 1741 | -680 | -446 | -415 | 1769 | 1 | 2 |
-| prior_day | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 86 | 2663 | -258 | 309 | -1483 | 1889 | 1 | 3 |
-| prior_day | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 86 | 2663 | -258 | 309 | -1483 | 1889 | 1 | 3 |
-| prior_day | false_break | dol_6000 | {"M": 2, "k": 0.5} | sym15u / both | 86 | 2663 | -429 | 15 | -1099 | 2308 | 1 | 3 |
-| prior_day | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 89 | 2551 | -325 | 546 | -1575 | 2112 | 1 | 3 |
-| prior_day | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 81 | 742 | 861 | -2237 | -550 | 1792 | 1 | 3 |
-| prior_day | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 151 | 1576 | 114 | -978 | -3193 | 2142 | 1 | 3 |
-| prior_day | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 88 | 2568 | -149 | -1124 | -2622 | 2472 | 1 | 3 |
-| prior_day | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 88 | 2400 | 100 | 65 | -2978 | 2457 | 1 | 3 |
-| profile_nodes | break | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 116 | 1192 | -1750 | 854 | -3247 | 601 | 1 | 3 |
-| profile_nodes | break_native | dol_350 | {"n": 3, "k": 0.5} | sym15u / short | 81 | 1110 | 537 | -154 | -239 | 505 | 1 | 3 |
-| profile_nodes | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 71 | 1117 | -215 | 405 | -1396 | 131 | 1 | 3 |
-| profile_nodes | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 71 | 1117 | -215 | 405 | -1396 | 131 | 1 | 3 |
-| profile_nodes | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 77 | 1225 | 49 | -67 | -29 | 680 | 1 | 3 |
-| profile_nodes | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 92 | 2176 | 64 | 95 | -1086 | 1500 | 1 | 3 |
-| profile_nodes | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 130 | 2226 | -757 | 1574 | -2942 | 800 | 1 | 3 |
-| profile_nodes | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 130 | 2226 | -757 | 1574 | -2942 | 800 | 1 | 3 |
-| profile_va | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / short | 51 | 1326 | 554 | 351 | -926 | 1421 | 1 | 3 |
-| profile_va | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / short | 64 | 1398 | 1142 | -14 | -726 | 1623 | 1 | 3 |
-| profile_va | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 52 | 913 | -21 | 96 | -41 | 708 | 1 | 3 |
-| profile_va | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 113 | 1975 | -1229 | 386 | -282 | 2315 | 1 | 3 |
-| profile_va | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 58 | 1420 | 895 | -605 | -1159 | 2333 | 1 | 3 |
-| profile_va | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 62 | 1416 | 458 | -810 | -1060 | 2215 | 1 | 3 |
-| profile_va | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / short | 52 | 899 | 212 | 80 | -374 | 742 | 1 | 3 |
-| profile_va | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / short | 52 | 899 | 212 | 80 | -374 | 742 | 1 | 3 |
-| round | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / short | 141 | 1692 | -665 | 1179 | -659 | 440 | 1 | 3 |
-| round | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / short | 141 | 1692 | -665 | 1179 | -659 | 440 | 1 | 3 |
-| round | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / short | 472 | 1062 | -482 | 526 | -712 | 1016 | 1 | 3 |
-| round | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / short | 506 | 1284 | -1286 | 776 | -1543 | 687 | 1 | 3 |
-| round | reject | dol_500 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 349 | 2385 | 916 | -552 | -1131 | 1913 | 1 | 3 |
-| round | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 314 | 3611 | 409 | 111 | -1280 | 3546 | 1 | 3 |
-| round | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / short | 148 | 1354 | 340 | 1429 | -846 | 810 | 1 | 3 |
-| round | retest_native | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / short | 132 | 1294 | -20 | 1064 | -765 | 509 | 1 | 3 |
-| session_hl | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / short | 104 | 2031 | -191 | 47 | 288 | 1967 | 1 | 3 |
-| session_hl | break_native | dol_6000 | {"n": 3, "k": 0.5} | sym15u / short | 106 | 2096 | -855 | 1004 | 328 | 2683 | 1 | 3 |
-| session_hl | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / short | 110 | 2468 | -836 | -589 | -3 | 2810 | 1 | 3 |
-| session_hl | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 107 | 2388 | -768 | -1367 | 236 | 2852 | 1 | 3 |
-| session_hl | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 104 | 1961 | 204 | -527 | -575 | 2690 | 1 | 3 |
-| session_hl | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / short | 114 | 2144 | 326 | -712 | -33 | 2778 | 1 | 3 |
-| session_hl | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / short | 102 | 1736 | -76 | 588 | -782 | 2940 | 1 | 3 |
-| session_hl | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / short | 107 | 2063 | 102 | 519 | -1919 | 3644 | 1 | 3 |
-| trendline | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 229 | 2153 | 870 | 1223 | 5536 | 3245 | 1 | 2 |
-| trendline | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 238 | 2318 | 1154 | 1901 | 653 | 3119 | 1 | 2 |
-| trendline | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / short | 120 | 688 | -550 | -723 | 1529 | 1928 | 1 | 2 |
-| trendline | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / short | 122 | 969 | -767 | -931 | 887 | 2639 | 1 | 2 |
-| trendline | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 116 | 1525 | -39 | 1499 | 1727 | 1107 | 1 | 2 |
-| trendline | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 254 | 4010 | 1369 | 1988 | 1894 | 2118 | 1 | 2 |
-| trendline | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / short | 102 | 1208 | -428 | 250 | -63 | 1172 | 1 | 2 |
-| trendline | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / short | 106 | 1301 | -803 | -236 | 611 | 964 | 1 | 2 |
-| uw_dp | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 60 | 862 | 0 | 0 | 154 | 1169 | 1 | 2 |
-| uw_dp | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 60 | 862 | 0 | 0 | 154 | 1169 | 1 | 2 |
-| uw_dp | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 60 | 1058 | 0 | 0 | 154 | 1176 | 1 | 2 |
-| uw_dp | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 60 | 862 | 0 | 0 | 154 | 1169 | 1 | 2 |
-| uw_dp | reject | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / long | 63 | -24 | 0 | 0 | 204 | 210 | 1 | 2 |
-| uw_dp | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / short | 34 | 104 | 0 | 0 | 7 | 202 | 1 | 2 |
-| uw_dp | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 97 | 843 | 0 | 0 | 211 | 1003 | 1 | 2 |
-| uw_dp | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 97 | 843 | 0 | 0 | 211 | 1003 | 1 | 2 |
-| uw_ndx | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 97 | 1058 | 0 | 487 | -2184 | 224 | 1 | 3 |
-| uw_ndx | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 101 | 1552 | 0 | 347 | -2135 | 633 | 1 | 3 |
-| uw_ndx | false_break | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 48 | 792 | 0 | -92 | -2069 | 555 | 1 | 3 |
-| uw_ndx | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | sym15u / short | 48 | 792 | 0 | -92 | -2069 | 555 | 1 | 3 |
-| uw_ndx | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 96 | 1078 | 0 | -116 | -978 | 1834 | 1 | 3 |
-| uw_ndx | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 89 | 994 | 0 | -210 | 1666 | 946 | 1 | 3 |
-| uw_ndx | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / short | 42 | 590 | 0 | -12 | -427 | 273 | 1 | 3 |
-| uw_ndx | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 88 | 544 | 0 | -28 | -3187 | 401 | 1 | 3 |
-| uw_qqq | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 104 | 680 | 0 | 365 | -1071 | 519 | 1 | 3 |
-| uw_qqq | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 104 | 680 | 0 | 365 | -1071 | 519 | 1 | 3 |
-| uw_qqq | false_break | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 104 | 680 | 0 | 365 | -1071 | 519 | 1 | 3 |
-| uw_qqq | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / both | 104 | 680 | 0 | 365 | -1071 | 519 | 1 | 3 |
-| uw_qqq | reject | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 247 | 872 | 0 | -760 | -683 | 1732 | 1 | 3 |
-| uw_qqq | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 251 | 852 | 0 | -368 | -208 | 1509 | 1 | 3 |
-| uw_qqq | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 93 | 1577 | 0 | 63 | -2462 | 869 | 1 | 3 |
-| uw_qqq | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 93 | 1577 | 0 | 63 | -2462 | 869 | 1 | 3 |
-| vwap | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 178 | 1786 | -1862 | 942 | -731 | 2203 | 1 | 3 |
-| vwap | break_native | dol_350 | {"n": 3, "k": 0.5} | sym15u / both | 186 | 2202 | -1180 | 1959 | -1573 | 1963 | 1 | 3 |
-| vwap | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / both | 358 | 1684 | 180 | -423 | -579 | 400 | 1 | 3 |
-| vwap | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 159 | 1730 | -2077 | -162 | 27 | -838 | 1 | 3 |
-| vwap | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 73 | 1858 | 211 | 603 | -1613 | 1190 | 1 | 3 |
-| vwap | reject_native | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / short | 82 | 1652 | 154 | -1022 | 281 | 2352 | 1 | 3 |
-| vwap | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 164 | 1603 | -1250 | 485 | -860 | 475 | 1 | 3 |
-| vwap | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 164 | 2363 | -1328 | 40 | -1598 | 1546 | 1 | 3 |
-| vwap_bands | break | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 264 | 2422 | -669 | -809 | 2727 | 1966 | 1 | 2 |
-| vwap_bands | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 279 | 3100 | -1716 | -382 | -628 | 3324 | 1 | 2 |
-| vwap_bands | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 133 | 2148 | -1285 | 312 | 14 | 2425 | 1 | 2 |
-| vwap_bands | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / short | 134 | 2513 | -1533 | 805 | 95 | 2624 | 1 | 2 |
-| vwap_bands | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / short | 147 | 2015 | -418 | 523 | 775 | 1953 | 1 | 2 |
-| vwap_bands | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 148 | 1761 | -815 | -1302 | 1896 | 616 | 1 | 2 |
-| vwap_bands | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / short | 124 | 1704 | -1365 | 296 | 369 | 2593 | 1 | 2 |
-| vwap_bands | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 132 | 2080 | -1242 | 37 | 890 | 2771 | 1 | 2 |
-| week_month | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 47 | 909 | 27 | 625 | 1054 | 1242 | 1 | 2 |
-| week_month | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 48 | 969 | 146 | 537 | 227 | 1433 | 1 | 2 |
-| week_month | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 66 | 325 | -91 | 1041 | -379 | 974 | 1 | 2 |
-| week_month | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / long | 31 | 258 | -62 | 117 | -499 | 433 | 1 | 2 |
-| week_month | reject | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 68 | 893 | 31 | -333 | 497 | 554 | 1 | 2 |
-| week_month | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 68 | 893 | 31 | -333 | 497 | 554 | 1 | 2 |
-| week_month | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 44 | 566 | 172 | -1036 | 1873 | 1166 | 1 | 2 |
-| week_month | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 45 | 917 | 177 | -701 | 1578 | 1352 | 1 | 2 |
-| zones | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / short | 50 | 1101 | 148 | -252 | -341 | 1459 | 1 | 2 |
-| zones | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / short | 49 | 1488 | 44 | -337 | -447 | 1302 | 1 | 2 |
-| zones | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 57 | 1194 | -410 | 210 | -829 | 1186 | 1 | 2 |
-| zones | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 57 | 1194 | -410 | 210 | -829 | 1186 | 1 | 2 |
-| zones | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 57 | 1610 | -97 | -573 | -94 | 2013 | 1 | 2 |
-| zones | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 57 | 1610 | -97 | -573 | -94 | 2013 | 1 | 2 |
-| zones | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / short | 43 | 732 | -208 | 199 | -943 | 744 | 1 | 2 |
-| zones | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 49 | 666 | -227 | 57 | -810 | 1006 | 1 | 2 |
+| sdx15 | break | pnf_40 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 63 | 745 | -750 | 713 | 55 | 78 | 1 | 162 |
+| sdx15 | lim_mid | tsf_5_700 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 244 | 4559 | 1118 | 17 | -1873 | 6440 | 1 | 162 |
+| sdx15 | lim_prox | trb_2000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 262 | 4294 | 73 | -1698 | -2543 | 4644 | 1 | 162 |
+| sdx15 | rej | trb_240 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 269 | 3088 | 422 | -99 | -2189 | 3908 | 1 | 162 |
+| sdx15 | rej_flow | tib_3500 | {"d": "E", "F": 9} | sym15u / both | 123 | 3138 | 737 | -1191 | -1140 | 3255 | 1 | 162 |
+| sdx15 | rej_native | swing_atr_0.4 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 181 | 4125 | -32 | 507 | 1180 | 4452 | 1 | 162 |
+| sdx15 | rej_zone | swing_atr_0.4 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 181 | 4125 | -32 | 507 | 1180 | 4452 | 1 | 162 |
+| sdx15 | retest | pnf_40 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / both | 31 | 526 | -752 | 859 | -350 | 61 | 1 | 162 |
+| sdx3 | break | tib_3500 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 291 | 2573 | -2183 | -45 | 283 | 4061 | 1 | 162 |
+| sdx3 | lim_mid | tib_10000 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 776 | 3618 | -55 | -2 | -2068 | 4992 | 1 | 162 |
+| sdx3 | lim_prox | pasl_20 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 610 | 4100 | -633 | 199 | -1842 | 3142 | 1 | 162 |
+| sdx3 | rej | trend_28 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 145 | 2976 | 191 | -5 | -2150 | 2471 | 1 | 162 |
+| sdx3 | rej_flow | dol_350 | {"d": "E", "F": 9} | sym15u / both | 218 | 3964 | 768 | 815 | -3268 | 3684 | 1 | 162 |
+| sdx3 | rej_native | vfp_t15m | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 201 | 4060 | -147 | 389 | -1156 | 3558 | 1 | 162 |
+| sdx3 | rej_zone | kagi_56 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 213 | 3617 | -84 | 3155 | -2428 | 3839 | 1 | 162 |
+| sdx3 | retest | swing_pct_12 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / short | 83 | 1545 | -533 | 1182 | 456 | 1380 | 1 | 162 |
+| sdx30 | break | pnf_40 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 34 | 466 | -431 | 870 | -122 | 440 | 1 | 162 |
+| sdx30 | lim_mid | trb_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 189 | 2523 | -373 | -1171 | -983 | 701 | 1 | 162 |
+| sdx30 | lim_prox | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 199 | 3042 | -219 | -1016 | 531 | 2612 | 1 | 162 |
+| sdx30 | rej | tsf_2_1200 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / short | 104 | 1231 | 60 | -833 | -582 | 784 | 1 | 162 |
+| sdx30 | rej_flow | tsf_25_150 | {"d": "E", "F": 9} | sym15u / both | 35 | 1326 | -175 | -749 | 877 | 264 | 1 | 162 |
+| sdx30 | rej_native | volor_B030 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 269 | 2452 | -355 | -979 | -138 | 1620 | 1 | 162 |
+| sdx30 | rej_zone | volor_B030 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 269 | 2452 | -355 | -979 | -138 | 1620 | 1 | 162 |
+| sdx5 | break | pnf_14 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 91 | 2323 | -533 | 988 | 255 | 1749 | 1 | 162 |
+| sdx5 | lim_mid | vrb_700 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 720 | 2734 | 720 | 3 | -3881 | 2478 | 1 | 162 |
+| sdx5 | lim_prox | tsf_10_60 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 290 | 3062 | 3138 | -569 | -392 | 5016 | 1 | 162 |
+| sdx5 | rej | vrb_240 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / short | 262 | 2521 | -220 | 1136 | -393 | 2008 | 1 | 162 |
+| sdx5 | rej_flow | dol_500 | {"d": "A", "F": 0} | sym15u / both | 97 | 1766 | 159 | -855 | -1246 | 2358 | 1 | 162 |
+| sdx5 | rej_native | vfp_vol2500 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 555 | 2913 | 2097 | -199 | -3612 | 3497 | 1 | 162 |
+| sdx5 | rej_zone | vfp_vol2500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 555 | 2913 | 2097 | -199 | -3612 | 3497 | 1 | 162 |
+| sdx5 | retest | kagi_20 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 82 | 1774 | -756 | -147 | -45 | 2087 | 1 | 162 |
+| sdx60 | break | kagi_80 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 30 | 384 | 10 | 407 | 778 | 289 | 1 | 162 |
+| sdx60 | lim_mid | swing_pct_8 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 158 | 2069 | 172 | -1085 | -80 | 2408 | 1 | 162 |
+| sdx60 | lim_prox | vnorm_40 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 67 | 2268 | 193 | 243 | -1236 | 2215 | 1 | 162 |
+| sdx60 | rej | sessrng_B500 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 181 | 1164 | -109 | -1211 | 1037 | 1561 | 1 | 162 |
+| sdx60 | rej_flow | vfp_vol1000 | {"d": "E", "F": 9} | sym15u / short | 30 | 770 | 19 | -111 | -16 | 1139 | 1 | 162 |
+| sdx60 | rej_native | volor_B030 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 179 | 1327 | 494 | -778 | 130 | 1127 | 1 | 162 |
+| sdx60 | rej_zone | tm600 | {"d": "E", "F": 9, "tgt": "r2"} | OWN zone/level bracket / short | 46 | 1535 | 105 | -423 | -532 | 1176 | 1 | 162 |
+| sdx_renko28 | break | pnf_14 | {"d": "E", "F": 9, "n": 1} | sym15u / short | 129 | 2292 | -1534 | 786 | -391 | 1043 | 1 | 162 |
+| sdx_renko28 | lim_mid | vfp_rng16 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 651 | 3979 | 1296 | -1516 | 2248 | 4080 | 1 | 162 |
+| sdx_renko28 | lim_prox | pasl_14 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 269 | 3497 | -2225 | -819 | -425 | 1059 | 1 | 162 |
+| sdx_renko28 | rej | dol_500 | {"d": "E", "F": 0, "tol": 0.5} | plain60/60 / both | 537 | 5198 | -406 | -1538 | 809 | 6421 | 1 | 162 |
+| sdx_renko28 | rej_flow | vib_3500 | {"d": "E", "F": 9} | plain60/60 / both | 381 | 2639 | 522 | 444 | 1229 | 2310 | 1 | 162 |
+| sdx_renko28 | rej_native | volor_B500 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 691 | 4153 | -458 | -1204 | 2099 | 5934 | 1 | 162 |
+| sdx_renko28 | rej_zone | volor_B500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 691 | 4153 | -458 | -1204 | 2099 | 5934 | 1 | 162 |
+| sdx_renko28 | retest | swing_atr_0.9 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / short | 117 | 1840 | -275 | 1109 | -196 | 913 | 1 | 162 |
+| sdx_rng28 | break | sessrng_B050 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 287 | 4666 | -1155 | 1282 | 65 | 5083 | 1 | 161 |
+| sdx_rng28 | lim_mid | tib_15000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 327 | 4507 | -1513 | 2267 | -1712 | 6066 | 1 | 161 |
+| sdx_rng28 | lim_prox | trb_3500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 334 | 4743 | -715 | -779 | -187 | 3457 | 1 | 161 |
+| sdx_rng28 | rej | tsf_5_700 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 249 | 3230 | 115 | 31 | -1569 | 1258 | 1 | 161 |
+| sdx_rng28 | rej_flow | trend_10 | {"d": "E", "F": 0} | sym15u / both | 223 | 2649 | 268 | -1445 | 2200 | 812 | 1 | 161 |
+| sdx_rng28 | rej_native | trb_2000 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 733 | 5151 | -1966 | -85 | -422 | 2702 | 1 | 161 |
+| sdx_rng28 | rej_zone | trb_2000 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 733 | 5151 | -1966 | -85 | -422 | 2702 | 1 | 161 |
+| sdx_rng28 | retest | vfp_t5m | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 209 | 3215 | -949 | 611 | -1013 | 2615 | 1 | 161 |
+| sdx_vol1100 | break | mom_14 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 294 | 6170 | -1949 | -146 | 3286 | 8309 | 1 | 162 |
+| sdx_vol1100 | lim_mid | pnf_20 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 275 | 6337 | -998 | 71 | 1443 | 6397 | 1 | 162 |
+| sdx_vol1100 | lim_prox | pnf_20 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 278 | 5565 | -679 | -26 | -465 | 6171 | 1 | 162 |
+| sdx_vol1100 | rej | rv_12_8 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 837 | 3900 | 658 | -3776 | 1643 | 4601 | 1 | 162 |
+| sdx_vol1100 | rej_flow | rngor_B500 | {"d": "E", "F": 9} | sym15u / both | 307 | 3199 | -485 | -1630 | 139 | 3278 | 1 | 162 |
+| sdx_vol1100 | rej_native | trb_240 | {"d": "E", "F": 9, "tol": 0.5} | plain60/60 / both | 937 | 4330 | 776 | -26 | -864 | 4042 | 1 | 162 |
+| sdx_vol1100 | rej_zone | trb_240 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 937 | 4330 | 776 | -26 | -864 | 4042 | 1 | 162 |
+| sdx_vol1100 | retest | dol_6000 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 227 | 3437 | -1140 | -704 | 968 | 4601 | 1 | 162 |
+| fib15 | break | vrb_400 | {"n": 1, "k": 0.0} | sym15u / short | 154 | 3506 | -353 | -365 | 541 | 3829 | 1 | 162 |
+| fib15 | break_native | vrb_400 | {"n": 1, "k": 0.0} | sym15u / short | 154 | 3506 | -353 | -365 | 541 | 3829 | 1 | 162 |
+| fib15 | false_break | urenko_28 | {"M": 1, "k": 0.0} | sym15u / short | 130 | 3285 | -897 | -1602 | 168 | 3662 | 1 | 162 |
+| fib15 | false_break_native | vib_3500 | {"M": 2, "k": 0.5} | sym15u / short | 131 | 3617 | -414 | -1411 | -1658 | 4145 | 1 | 162 |
+| fib15 | pullback | vrb_240 | {"tol": 0.0, "conf": "close"} | sym15u / short | 164 | 2209 | -330 | -931 | -337 | 2621 | 1 | 162 |
+| fib15 | pullback_native | trb_1200 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 207 | 2349 | -600 | 148 | -405 | 2068 | 1 | 162 |
+| fib15 | reject | trend_14 | {"tol": 0.0, "conf": "close"} | sym15u / both | 239 | 3784 | -347 | -1339 | 2139 | 4737 | 1 | 162 |
+| fib15 | reject_native | trend_14 | {"tol": 0.0, "conf": "close"} | sym15u / both | 239 | 3784 | -347 | -1339 | 2139 | 4737 | 1 | 162 |
+| fib15 | retest | trb_240 | {"M": 3, "tol": 0.0} | sym15u / both | 372 | 4012 | -1755 | -1138 | -2038 | 2975 | 1 | 162 |
+| fib15 | retest_native | trb_240 | {"M": 3, "tol": 0.0} | sym15u / both | 372 | 4012 | -1755 | -1138 | -2038 | 2975 | 1 | 162 |
+| fib5 | break | trb_2000 | {"n": 1, "k": 0.0} | sym15u / both | 267 | 5136 | -274 | 595 | -630 | 5524 | 1 | 162 |
+| fib5 | break_native | trb_2000 | {"n": 1, "k": 0.0} | sym15u / both | 267 | 5136 | -274 | 595 | -630 | 5524 | 1 | 162 |
+| fib5 | false_break | trb_2000 | {"M": 3, "k": 0.5} | sym15u / both | 273 | 5281 | -115 | -434 | 2246 | 5957 | 1 | 162 |
+| fib5 | false_break_native | tib_40000 | {"M": 1, "k": 0.0} | sym15u / both | 226 | 5009 | -304 | 136 | 1436 | 6643 | 1 | 162 |
+| fib5 | pullback | urenko_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 177 | 2745 | 927 | 815 | -218 | 2230 | 1 | 162 |
+| fib5 | pullback_native | tib_15000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 222 | 1905 | 142 | 1693 | 879 | 1405 | 1 | 162 |
+| fib5 | reject | vib_3500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 297 | 5451 | 557 | -623 | 1089 | 4348 | 1 | 162 |
+| fib5 | reject_native | vib_3500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 297 | 5451 | 557 | -623 | 1089 | 4348 | 1 | 162 |
+| fib5 | retest | vib_2000 | {"M": 6, "tol": 0.5} | sym15u / both | 329 | 4990 | 1222 | -576 | 1279 | 3610 | 1 | 162 |
+| fib5 | retest_native | vib_2000 | {"M": 6, "tol": 0.5} | sym15u / both | 328 | 4404 | 360 | -805 | 372 | 3151 | 1 | 162 |
+| fib60 | break | urenko_20 | {"n": 1, "k": 0.0} | sym15u / both | 158 | 3622 | -931 | 339 | -776 | 3501 | 1 | 162 |
+| fib60 | break_native | urenko_20 | {"n": 1, "k": 0.0} | sym15u / both | 158 | 3622 | -931 | 339 | -776 | 3501 | 1 | 162 |
+| fib60 | false_break | frenko_28 | {"M": 1, "k": 0.0} | sym15u / both | 185 | 2975 | -251 | -49 | -2488 | 2245 | 1 | 162 |
+| fib60 | false_break_native | frenko_28 | {"M": 1, "k": 0.0} | sym15u / both | 185 | 2975 | -251 | -49 | -2488 | 2245 | 1 | 162 |
+| fib60 | pullback | trb_400 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 138 | 1340 | -206 | -429 | 921 | 1237 | 1 | 162 |
+| fib60 | pullback_native | trb_240 | {"tol": 1.0, "conf": "body"} | sym15u / short | 98 | 1290 | -479 | -201 | 1746 | 1315 | 1 | 162 |
+| fib60 | reject | rv_12_8 | {"tol": 0.5, "conf": "body"} | sym15u / both | 250 | 2610 | -1091 | 1103 | 579 | 1330 | 1 | 162 |
+| fib60 | reject_native | trb_400 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 448 | 2658 | -442 | -204 | -80 | 2250 | 1 | 162 |
+| fib60 | retest | volor_B200 | {"M": 10, "tol": 0.5} | sym15u / both | 153 | 2602 | -596 | -1282 | -1342 | 674 | 1 | 162 |
+| fib60 | retest_native | pnf_20 | {"M": 10, "tol": 0.5} | sym15u / both | 142 | 2972 | -1194 | 195 | 1413 | 1856 | 1 | 162 |
+| fibr_dev | break | vfp_t5m | {"n": 3, "k": 0.5} | sym15u / both | 291 | 3576 | -1333 | -1283 | 1774 | 2873 | 1 | 161 |
+| fibr_dev | break_native | tm600 | {"n": 2, "k": 0.25} | sym15u / both | 275 | 3436 | -1149 | -913 | 166 | 3601 | 1 | 161 |
+| fibr_dev | false_break | tsf_2_400 | {"M": 3, "k": 0.5} | sym15u / both | 312 | 2443 | -22 | -403 | 2939 | 3048 | 1 | 161 |
+| fibr_dev | false_break_native | pasl_56 | {"M": 2, "k": 0.5} | sym15u / both | 284 | 2389 | -528 | 1521 | 1976 | 1855 | 1 | 161 |
+| fibr_dev | reject | volor_B320 | {"tol": 0.5, "conf": "body"} | sym15u / both | 310 | 4488 | -1093 | 779 | 2738 | 5057 | 1 | 161 |
+| fibr_dev | reject_native | sessrng_B080 | {"tol": 1.0, "conf": "body"} | sym15u / both | 330 | 3848 | 198 | 322 | 2576 | 4205 | 1 | 161 |
+| fibr_dev | retest | tsf_5_1200 | {"M": 6, "tol": 0.5} | plain60/60 / both | 435 | 3723 | -543 | -245 | -71 | 3358 | 1 | 161 |
+| fibr_dev | retest_native | swing_atr_0.25 | {"M": 10, "tol": 0.5} | sym15u / both | 310 | 2895 | -915 | 826 | -879 | 3206 | 1 | 161 |
+| fibr_ib | break | swing_pct_12 | {"n": 2, "k": 0.25} | sym15u / both | 225 | 4880 | -911 | 923 | -1452 | 4719 | 1 | 162 |
+| fibr_ib | break_native | trb_1200 | {"n": 1, "k": 0.0} | sym15u / both | 253 | 4121 | -1151 | -1070 | -2623 | 5948 | 1 | 162 |
+| fibr_ib | false_break | trb_1200 | {"M": 1, "k": 0.0} | sym15u / both | 253 | 4121 | -1039 | -922 | -2846 | 5732 | 1 | 162 |
+| fibr_ib | false_break_native | trb_1200 | {"M": 1, "k": 0.0} | sym15u / both | 253 | 4121 | -1039 | -922 | -2846 | 5732 | 1 | 162 |
+| fibr_ib | reject | vrb_25000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 151 | 2981 | -701 | 817 | -116 | 3496 | 1 | 162 |
+| fibr_ib | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 267 | 3485 | 245 | 3147 | -1000 | 2581 | 1 | 162 |
+| fibr_ib | retest | rngor_B080 | {"M": 3, "tol": 0.0} | sym15u / both | 213 | 3835 | -1273 | -2466 | -4651 | 3591 | 1 | 162 |
+| fibr_ib | retest_native | tsf_2_700 | {"M": 6, "tol": 0.5} | sym15u / both | 255 | 4366 | -70 | 1138 | 79 | 4343 | 1 | 162 |
+| fibr_on | break | pasl_28 | {"n": 2, "k": 0.25} | sym15u / both | 196 | 2727 | -2211 | -67 | -1940 | 39 | 1 | 162 |
+| fibr_on | break_native | mom_20 | {"n": 3, "k": 0.5} | sym15u / both | 236 | 3685 | -160 | -242 | 952 | 3701 | 1 | 162 |
+| fibr_on | false_break | pnf_14 | {"M": 3, "k": 0.5} | sym15u / both | 232 | 2221 | -828 | 1006 | -1840 | 1304 | 1 | 162 |
+| fibr_on | false_break_native | pnf_14 | {"M": 1, "k": 0.0} | sym15u / both | 233 | 2219 | -607 | 594 | -2194 | 1699 | 1 | 162 |
+| fibr_on | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 224 | 4457 | -1590 | -30 | -30 | 3118 | 1 | 162 |
+| fibr_on | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 224 | 4457 | -1590 | -30 | -30 | 3118 | 1 | 162 |
+| fibr_on | retest | tm600 | {"M": 10, "tol": 0.5} | sym15u / both | 168 | 2602 | 271 | -1005 | 761 | 1954 | 1 | 162 |
+| fibr_on | retest_native | tsf_2_1200 | {"M": 10, "tol": 0.5} | plain60/60 / both | 478 | 2735 | -78 | -1094 | -3164 | -3 | 1 | 162 |
+| fibr_or | break | volor_B320 | {"n": 2, "k": 0.25} | sym15u / both | 225 | 4262 | 817 | -334 | 2355 | 3432 | 1 | 162 |
+| fibr_or | break_native | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 235 | 3359 | -844 | 380 | -352 | 3018 | 1 | 162 |
+| fibr_or | false_break | kagi_10 | {"M": 2, "k": 0.5} | sym15u / both | 227 | 3162 | -2539 | 1556 | 88 | 4085 | 1 | 162 |
+| fibr_or | false_break_native | swing_atr_0.6 | {"M": 2, "k": 0.5} | sym15u / both | 223 | 2905 | -1598 | 482 | 173 | 2310 | 1 | 162 |
+| fibr_or | reject | vnorm_250 | {"tol": 0.5, "conf": "body"} | sym15u / short | 115 | 3348 | -257 | -768 | 585 | 2496 | 1 | 162 |
+| fibr_or | reject_native | volor_B130 | {"tol": 1.0, "conf": "body"} | sym15u / both | 241 | 3242 | -497 | -1105 | -3483 | 2270 | 1 | 162 |
+| fibr_or | retest | tsf_2_100 | {"M": 3, "tol": 0.0} | sym15u / short | 126 | 2663 | -116 | 303 | 540 | 3310 | 1 | 162 |
+| fibr_or | retest_native | trend_14 | {"M": 6, "tol": 0.5} | sym15u / both | 226 | 3433 | -1075 | 1976 | 1077 | 4690 | 1 | 162 |
+| fibr_pd | break | vfp_rng16 | {"n": 2, "k": 0.25} | plain60/60 / both | 439 | 2945 | -798 | 543 | -2719 | 2087 | 1 | 161 |
+| fibr_pd | break_native | vfp_rng16 | {"n": 2, "k": 0.25} | sym15u / both | 434 | 3768 | -859 | 513 | -2779 | 2421 | 1 | 161 |
+| fibr_pd | false_break | rv_12_8 | {"M": 2, "k": 0.5} | sym15u / both | 291 | 2043 | -1717 | 1005 | 1974 | 1493 | 1 | 161 |
+| fibr_pd | false_break_native | rv_12_8 | {"M": 2, "k": 0.5} | sym15u / both | 291 | 2676 | -1611 | 1063 | 2171 | 2503 | 1 | 161 |
+| fibr_pd | reject | trend_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 197 | 3093 | -10 | 1021 | -2224 | 3340 | 1 | 161 |
+| fibr_pd | reject_native | kagi_112 | {"tol": 0.5, "conf": "body"} | sym15u / both | 132 | 3634 | -868 | -66 | -1162 | 2545 | 1 | 161 |
+| fibr_pd | retest | trend_80 | {"M": 10, "tol": 0.5} | sym15u / both | 124 | 2808 | -1040 | 2629 | -2070 | 2581 | 1 | 161 |
+| fibr_pd | retest_native | trend_80 | {"M": 10, "tol": 0.5} | sym15u / both | 153 | 3064 | -1434 | 1651 | -2201 | 3131 | 1 | 161 |
+| piv_cama | break | tsf_2_700 | {"n": 2, "k": 0.25} | sym15u / both | 217 | 3325 | 165 | 3952 | 1671 | 4519 | 1 | 161 |
+| piv_cama | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 229 | 3002 | -798 | 88 | -642 | 3792 | 1 | 161 |
+| piv_cama | false_break | tsf_2_2000 | {"M": 1, "k": 0.0} | sym15u / both | 198 | 2542 | -2506 | 1061 | -488 | 2495 | 1 | 161 |
+| piv_cama | false_break_native | tsf_2_2000 | {"M": 1, "k": 0.0} | sym15u / both | 198 | 2542 | -2506 | 1061 | -488 | 2495 | 1 | 161 |
+| piv_cama | reject | tsf_2_100 | {"tol": 0.5, "conf": "body"} | sym15u / both | 247 | 3149 | 1430 | -1551 | -697 | 5269 | 1 | 161 |
+| piv_cama | reject_native | sessrng_B320 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 462 | 2890 | 948 | -893 | -47 | 183 | 1 | 161 |
+| piv_cama | retest | urenko_20 | {"M": 10, "tol": 0.5} | sym15u / both | 194 | 3017 | 1323 | -981 | 973 | 1360 | 1 | 161 |
+| piv_cama | retest_native | tsf_2_2000 | {"M": 6, "tol": 0.5} | sym15u / both | 206 | 3041 | -1051 | -245 | -1692 | 2625 | 1 | 161 |
+| piv_floor | break | trend_28 | {"n": 3, "k": 0.5} | sym15u / both | 177 | 2612 | -423 | 3421 | -592 | 819 | 1 | 162 |
+| piv_floor | break_native | mom_56 | {"n": 3, "k": 0.5} | sym15u / both | 165 | 3215 | -1002 | 882 | -641 | 2620 | 1 | 162 |
+| piv_floor | false_break | swing_pct_8 | {"M": 2, "k": 0.5} | sym15u / both | 188 | 1953 | -877 | -320 | -2993 | 1218 | 1 | 162 |
+| piv_floor | false_break_native | swing_pct_8 | {"M": 1, "k": 0.0} | sym15u / both | 189 | 1766 | -1080 | -121 | -3013 | 1151 | 1 | 162 |
+| piv_floor | reject | kagi_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 174 | 2732 | 312 | 945 | 1219 | 3340 | 1 | 162 |
+| piv_floor | reject_native | kagi_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 243 | 4162 | -247 | 2182 | -410 | 2889 | 1 | 162 |
+| piv_floor | retest | trend_80 | {"M": 10, "tol": 0.5} | sym15u / both | 104 | 2273 | 241 | 1683 | 462 | 2812 | 1 | 162 |
+| piv_floor | retest_native | vrb_15000 | {"M": 6, "tol": 0.5} | sym15u / both | 146 | 2310 | -1697 | 1982 | -676 | 1780 | 1 | 162 |
+| piv_wf | break | pasl_56 | {"n": 1, "k": 0.0} | sym15u / both | 227 | 3485 | -946 | 955 | 942 | 2430 | 1 | 161 |
+| piv_wf | break_native | pasl_56 | {"n": 1, "k": 0.0} | sym15u / both | 227 | 3485 | -946 | 955 | 942 | 2430 | 1 | 161 |
+| piv_wf | false_break | pasl_56 | {"M": 1, "k": 0.0} | sym15u / both | 227 | 3485 | -963 | 778 | 942 | 2430 | 1 | 161 |
+| piv_wf | false_break_native | pasl_56 | {"M": 1, "k": 0.0} | sym15u / both | 227 | 3485 | -963 | 778 | 942 | 2430 | 1 | 161 |
+| piv_wf | reject | vrb_240 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 502 | 2073 | 1508 | -902 | -140 | 1741 | 1 | 161 |
+| piv_wf | reject_native | kagi_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 265 | 3055 | -151 | -947 | -2159 | 1619 | 1 | 161 |
+| piv_wf | retest | tm180 | {"M": 10, "tol": 0.5} | sym15u / both | 174 | 2547 | -2167 | -414 | -1984 | 883 | 1 | 161 |
+| piv_wf | retest_native | tm180 | {"M": 10, "tol": 0.5} | sym15u / both | 192 | 3318 | -894 | 343 | -2402 | 1054 | 1 | 161 |
+| swcluster | break | trend_28 | {"n": 3, "k": 0.5} | sym15u / both | 41 | 1633 | -238 | -1014 | -2064 | 1488 | 1 | 162 |
+| swcluster | break_native | tsf_5_50 | {"n": 3, "k": 0.5} | sym15u / both | 53 | 1803 | 236 | 449 | 192 | 1597 | 1 | 162 |
+| swcluster | false_break | tib_40000 | {"M": 1, "k": 0.0} | sym15u / both | 31 | 1135 | -1726 | 553 | -246 | 1038 | 1 | 162 |
+| swcluster | false_break_native | tib_40000 | {"M": 1, "k": 0.0} | sym15u / both | 31 | 1135 | -1726 | 553 | -246 | 1038 | 1 | 162 |
+| swcluster | reject | mom_14 | {"tol": 0.5, "conf": "body"} | sym15u / both | 51 | 1783 | -73 | 660 | -140 | 1654 | 1 | 162 |
+| swcluster | reject_native | mom_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 70 | 2031 | -335 | 903 | -2463 | 2811 | 1 | 162 |
+| swcluster | retest | vrb_400 | {"M": 10, "tol": 0.5} | sym15u / both | 46 | 1635 | 68 | 1694 | -1137 | 1335 | 1 | 162 |
+| swcluster | retest_native | tsf_2_700 | {"M": 6, "tol": 0.5} | sym15u / both | 40 | 1751 | -530 | -1174 | 1099 | 1464 | 1 | 162 |
+| swsr15 | break | pasl_56 | {"n": 1, "k": 0.0} | sym15u / both | 236 | 3350 | -558 | 1035 | 2529 | 1598 | 1 | 161 |
+| swsr15 | break_native | trend_56 | {"n": 2, "k": 0.25} | sym15u / both | 182 | 3702 | -1363 | -296 | 550 | 4617 | 1 | 161 |
+| swsr15 | false_break | pasl_56 | {"M": 2, "k": 0.5} | sym15u / both | 237 | 4412 | -1184 | 135 | 2943 | 2738 | 1 | 161 |
+| swsr15 | false_break_native | pasl_56 | {"M": 1, "k": 0.0} | sym15u / both | 237 | 3930 | -1061 | 239 | 2990 | 2256 | 1 | 161 |
+| swsr15 | reject | rngor_B320 | {"tol": 1.0, "conf": "body"} | sym15u / short | 138 | 4307 | 106 | 117 | 923 | 4339 | 1 | 161 |
+| swsr15 | reject_native | volor_B320 | {"tol": 0.5, "conf": "body"} | sym15u / both | 234 | 4589 | -493 | 619 | 1034 | 3151 | 1 | 161 |
+| swsr15 | retest | tsf_2_200 | {"M": 3, "tol": 0.0} | sym15u / both | 207 | 3995 | -575 | 301 | -635 | 3208 | 1 | 161 |
+| swsr15 | retest_native | tsf_2_200 | {"M": 3, "tol": 0.0} | sym15u / both | 207 | 3995 | -575 | 301 | -635 | 3208 | 1 | 161 |
+| swsr5 | break | swing_atr_0.4 | {"n": 3, "k": 0.5} | sym15u / both | 288 | 4040 | -1437 | -1098 | 645 | 4867 | 1 | 161 |
+| swsr5 | break_native | trb_400 | {"n": 2, "k": 0.25} | sym15u / short | 179 | 3795 | -193 | 317 | 64 | 4288 | 1 | 161 |
+| swsr5 | false_break | urenko_10 | {"M": 1, "k": 0.0} | sym15u / short | 192 | 3895 | -1112 | -1283 | 613 | 3121 | 1 | 161 |
+| swsr5 | false_break_native | pasl_40 | {"M": 3, "k": 0.5} | sym15u / both | 279 | 3979 | -1586 | -618 | 522 | 3024 | 1 | 161 |
+| swsr5 | reject | tib_2000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 290 | 4874 | 810 | -1129 | -3662 | 6000 | 1 | 161 |
+| swsr5 | reject_native | tib_2000 | {"tol": 0.0, "conf": "close"} | sym15u / short | 148 | 3503 | -706 | 150 | 732 | 4125 | 1 | 161 |
+| swsr5 | retest | kagi_56 | {"M": 10, "tol": 0.5} | sym15u / both | 260 | 4440 | -950 | -3103 | 1054 | 1787 | 1 | 161 |
+| swsr5 | retest_native | pasl_20 | {"M": 6, "tol": 0.5} | sym15u / both | 276 | 4131 | -1819 | 617 | -719 | 3102 | 1 | 161 |
+| swsr60 | break | mom_56 | {"n": 3, "k": 0.5} | sym15u / both | 121 | 2067 | -3250 | 188 | 313 | 1812 | 1 | 161 |
+| swsr60 | break_native | kagi_40 | {"n": 3, "k": 0.5} | sym15u / both | 163 | 2879 | -1426 | 831 | -277 | 3346 | 1 | 161 |
+| swsr60 | false_break | vrb_700 | {"M": 1, "k": 0.0} | sym15u / both | 187 | 2016 | 888 | -971 | -1148 | 2792 | 1 | 161 |
+| swsr60 | false_break_native | tib_3500 | {"M": 2, "k": 0.5} | sym15u / both | 167 | 2047 | -1775 | -639 | -14 | 2599 | 1 | 161 |
+| swsr60 | reject | swing_atr_0.6 | {"tol": 1.0, "conf": "body"} | sym15u / both | 74 | 2345 | -1107 | 401 | -1718 | 3166 | 1 | 161 |
+| swsr60 | reject_native | kagi_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 212 | 3196 | -733 | 1116 | -3739 | 3316 | 1 | 161 |
+| swsr60 | retest | trb_10000 | {"M": 6, "tol": 0.5} | sym15u / both | 96 | 2105 | -1427 | 261 | 411 | 1917 | 1 | 161 |
+| swsr60 | retest_native | swing_atr_0.9 | {"M": 10, "tol": 0.5} | sym15u / both | 182 | 2617 | -2238 | 661 | -1997 | 3098 | 1 | 161 |
+| stack | break | trb_1200 | {"k": 3, "cw": 1.0} | sym15u / both | 88 | 3177 | -245 | -2478 | -479 | 2680 | 1 | 161 |
+| stack | break_native | volor_B320 | {"k": 3, "cw": 1.0} | sym15u / both | 179 | 3366 | -341 | -334 | 365 | 2255 | 1 | 161 |
+| stack | reject | vfp_rng40 | {"k": 4, "cw": 2.0} | sym15u / both | 75 | 2065 | 70 | -1256 | -794 | 3138 | 1 | 161 |
+| stack | reject_native | tsf_10_60 | {"k": 4, "cw": 2.0} | sym15u / both | 219 | 4390 | -454 | -790 | -4663 | 5642 | 1 | 161 |
+| book_walls | break | vfp_rng16 | {"n": 1, "k": 0.0} | plain60/60 / both | 30 | 234 | 228 | -437 | 39 | 506 | 1 | 161 |
+| book_walls | break_native | vfp_rng16 | {"n": 1, "k": 0.0} | plain60/60 / both | 30 | 234 | 228 | -437 | 39 | 506 | 1 | 161 |
+| book_walls | reject | trb_240 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 38 | 110 | -62 | 444 | 120 | 264 | 1 | 161 |
+| book_walls | reject_native | vrb_400 | {"tol": 0.5, "conf": "body"} | sym15u / both | 32 | 116 | -264 | 255 | 472 | 9 | 1 | 161 |
+| book_walls | retest | trb_240 | {"M": 6, "tol": 0.5} | plain60/60 / both | 34 | 151 | -190 | 1048 | -481 | 165 | 1 | 161 |
+| book_walls | retest_native | trb_240 | {"M": 6, "tol": 0.5} | sym15u / both | 30 | 108 | -126 | 562 | -155 | 155 | 1 | 161 |
+| book_walls_loose | break | wrenko_10 | {"n": 1, "k": 0.0} | sym15u / both | 82 | 1851 | 1296 | 929 | 1045 | 1127 | 1 | 163 |
+| book_walls_loose | break_native | wrenko_10 | {"n": 1, "k": 0.0} | sym15u / both | 82 | 1851 | 1296 | 929 | 1045 | 1127 | 1 | 163 |
+| book_walls_loose | false_break | vib_2000 | {"M": 3, "k": 0.5} | sym15u / both | 85 | 1787 | -567 | 521 | 524 | 1145 | 1 | 163 |
+| book_walls_loose | false_break_native | vib_2000 | {"M": 2, "k": 0.5} | plain60/60 / both | 82 | 1600 | -511 | -424 | 349 | 865 | 1 | 163 |
+| book_walls_loose | reject | vrb_700 | {"tol": 0.5, "conf": "body"} | sym15u / both | 109 | 1151 | 2253 | 2430 | -161 | 709 | 1 | 163 |
+| book_walls_loose | reject_native | mom_20 | {"tol": 0.0, "conf": "close"} | sym15u / both | 33 | 851 | 654 | 44 | -123 | 688 | 1 | 163 |
+| book_walls_loose | retest | rngor_B200 | {"M": 10, "tol": 0.5} | sym15u / both | 59 | 1173 | 89 | 361 | 1224 | 1614 | 1 | 163 |
+| book_walls_loose | retest_native | vib_2000 | {"M": 3, "tol": 0.0} | sym15u / short | 40 | 949 | -67 | -183 | 268 | 1680 | 1 | 163 |
+| channel | break | tsf_5_400 | {"n": 2, "k": 0.25} | sym15u / both | 251 | 4247 | 155 | 740 | 1066 | 4538 | 1 | 162 |
+| channel | break_native | mrenko_20 | {"n": 3, "k": 0.5} | sym15u / both | 275 | 3932 | -2003 | 2173 | -8 | 4372 | 1 | 162 |
+| channel | false_break | tib_40000 | {"M": 3, "k": 0.5} | sym15u / both | 214 | 3531 | -1366 | 1252 | -414 | 3596 | 1 | 162 |
+| channel | false_break_native | tib_40000 | {"M": 1, "k": 0.0} | sym15u / both | 214 | 3448 | -1395 | 1301 | -508 | 3447 | 1 | 162 |
+| channel | reject | vib_3500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 288 | 4323 | -586 | 62 | -2219 | 2002 | 1 | 162 |
+| channel | reject_native | vib_3500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 288 | 4323 | -586 | 62 | -2219 | 2002 | 1 | 162 |
+| channel | retest | trend_56 | {"M": 10, "tol": 0.5} | sym15u / both | 193 | 4300 | -1313 | 2900 | -1969 | 4438 | 1 | 162 |
+| channel | retest_native | kagi_40 | {"M": 6, "tol": 0.5} | sym15u / both | 279 | 4816 | -153 | -1208 | 1427 | 4943 | 1 | 162 |
+| fvg15 | break | tib_2000 | {"n": 1, "k": 0.0} | sym15u / both | 111 | 1705 | -645 | 759 | -315 | 1461 | 1 | 162 |
+| fvg15 | break_native | tpo_30m | {"n": 2, "k": 0.25} | sym15u / both | 77 | 1756 | 214 | 478 | -2774 | 1274 | 1 | 162 |
+| fvg15 | false_break | vib_3500 | {"M": 2, "k": 0.5} | sym15u / both | 105 | 1547 | 673 | 1450 | -1029 | 1216 | 1 | 162 |
+| fvg15 | false_break_native | pasl_40 | {"M": 2, "k": 0.5} | sym15u / both | 74 | 1652 | -632 | 717 | 2286 | 950 | 1 | 162 |
+| fvg15 | reject | vib_2000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 113 | 2116 | 821 | -1469 | -150 | 2206 | 1 | 162 |
+| fvg15 | reject_native | vib_2000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 113 | 2116 | 821 | -1469 | -150 | 2206 | 1 | 162 |
+| fvg15 | retest | vrb_400 | {"M": 10, "tol": 0.5} | sym15u / both | 120 | 2032 | -538 | -1332 | -2444 | 1430 | 1 | 162 |
+| fvg15 | retest_native | vrb_400 | {"M": 10, "tol": 0.5} | sym15u / both | 119 | 2194 | -495 | -740 | -2250 | 1785 | 1 | 162 |
+| fvg5 | break | swing_atr_0.6 | {"n": 1, "k": 0.0} | sym15u / both | 209 | 3255 | 219 | -103 | 223 | 2251 | 1 | 162 |
+| fvg5 | break_native | swing_atr_0.4 | {"n": 3, "k": 0.5} | sym15u / both | 185 | 3348 | -1626 | -159 | -751 | 2006 | 1 | 162 |
+| fvg5 | false_break | tsf_5_200 | {"M": 3, "k": 0.5} | sym15u / both | 182 | 1749 | -305 | 2385 | 1646 | 2759 | 1 | 162 |
+| fvg5 | false_break_native | tsf_5_200 | {"M": 2, "k": 0.5} | sym15u / both | 168 | 2182 | 500 | 876 | -68 | 2255 | 1 | 162 |
+| fvg5 | reject | tm300 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 256 | 2169 | -567 | 1217 | -475 | 1867 | 1 | 162 |
+| fvg5 | reject_native | tsf_5_100 | {"tol": 1.0, "conf": "body"} | sym15u / both | 233 | 3003 | 433 | -79 | 1488 | 2514 | 1 | 162 |
+| fvg5 | retest | tm180 | {"M": 10, "tol": 0.5} | sym15u / both | 166 | 2635 | -1049 | -1067 | 91 | 899 | 1 | 162 |
+| fvg5 | retest_native | swing_pct_12 | {"M": 6, "tol": 0.5} | sym15u / both | 170 | 3038 | -497 | 75 | 1971 | 1948 | 1 | 162 |
+| gaps | break | kagi_28 | {"n": 3, "k": 0.5} | sym15u / both | 106 | 2351 | -1950 | -331 | -1857 | 1830 | 1 | 162 |
+| gaps | break_native | trend_14 | {"n": 3, "k": 0.5} | sym15u / both | 108 | 1966 | -1485 | 314 | -671 | 1813 | 1 | 162 |
+| gaps | false_break | tib_40000 | {"M": 1, "k": 0.0} | sym15u / both | 77 | 1640 | -1183 | 498 | 301 | 1413 | 1 | 162 |
+| gaps | false_break_native | kagi_56 | {"M": 3, "k": 0.5} | sym15u / both | 113 | 1904 | -1039 | 978 | -175 | 1124 | 1 | 162 |
+| gaps | reject | rngor_B500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 108 | 1890 | 101 | -217 | 673 | 1221 | 1 | 162 |
+| gaps | reject_native | kagi_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 132 | 2841 | -343 | 129 | -838 | 2493 | 1 | 162 |
+| gaps | retest | trb_700 | {"M": 6, "tol": 0.5} | sym15u / both | 87 | 1928 | -507 | 132 | -112 | 1509 | 1 | 162 |
+| gaps | retest_native | kagi_56 | {"M": 10, "tol": 0.5} | sym15u / both | 122 | 2649 | -496 | -97 | 417 | 1216 | 1 | 162 |
+| mmove | break | swing_atr_0.6 | {"n": 1, "k": 0.0} | sym15u / both | 242 | 4100 | 306 | -544 | -435 | 3656 | 1 | 162 |
+| mmove | break_native | swing_atr_0.6 | {"n": 1, "k": 0.0} | sym15u / both | 242 | 4100 | 306 | -544 | -435 | 3656 | 1 | 162 |
+| mmove | false_break | mrenko_14 | {"M": 1, "k": 0.0} | sym15u / both | 280 | 4681 | -1015 | 591 | -1419 | 3520 | 1 | 162 |
+| mmove | false_break_native | mrenko_14 | {"M": 1, "k": 0.0} | sym15u / both | 280 | 4681 | -1015 | 591 | -1419 | 3520 | 1 | 162 |
+| mmove | reject | tsf_2_100 | {"tol": 0.5, "conf": "body"} | sym15u / short | 144 | 2399 | -418 | 33 | 355 | 1887 | 1 | 162 |
+| mmove | reject_native | pnf_7 | {"tol": 1.0, "conf": "body"} | sym15u / short | 134 | 2490 | -534 | 260 | 1315 | 2427 | 1 | 162 |
+| mmove | retest | trend_28 | {"M": 6, "tol": 0.5} | sym15u / both | 209 | 3446 | -1126 | 1155 | 843 | 4317 | 1 | 162 |
+| mmove | retest_native | urenko_10 | {"M": 3, "tol": 0.0} | sym15u / both | 220 | 3260 | -205 | -1462 | 726 | 2729 | 1 | 162 |
+| ob15 | break | vnorm_80 | {"n": 1, "k": 0.0} | sym15u / both | 41 | 1479 | -71 | 1384 | -697 | 2363 | 1 | 162 |
+| ob15 | break_native | vnorm_80 | {"n": 1, "k": 0.0} | sym15u / both | 41 | 1479 | -71 | 1384 | -697 | 2363 | 1 | 162 |
+| ob15 | false_break | trb_1200 | {"M": 3, "k": 0.5} | sym15u / both | 43 | 1502 | -426 | 1010 | -319 | 2247 | 1 | 162 |
+| ob15 | false_break_native | vnorm_80 | {"M": 1, "k": 0.0} | sym15u / both | 41 | 1479 | -32 | 1417 | -306 | 2363 | 1 | 162 |
+| ob15 | reject | tsf_5_100 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 75 | 1671 | -77 | -655 | 150 | 2147 | 1 | 162 |
+| ob15 | reject_native | tsf_5_100 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 95 | 1262 | 234 | -705 | -487 | 1573 | 1 | 162 |
+| ob15 | retest | swing_atr_0.1 | {"M": 10, "tol": 0.5} | sym15u / both | 48 | 1957 | -323 | -586 | -292 | 2681 | 1 | 162 |
+| ob15 | retest_native | swing_atr_0.1 | {"M": 10, "tol": 0.5} | sym15u / both | 48 | 2000 | -495 | -508 | -590 | 2861 | 1 | 162 |
+| ob5 | break | mom_80 | {"n": 1, "k": 0.0} | sym15u / both | 50 | 2278 | -567 | 725 | 124 | 3097 | 1 | 162 |
+| ob5 | break_native | mom_80 | {"n": 1, "k": 0.0} | sym15u / both | 50 | 2278 | -567 | 725 | 124 | 3097 | 1 | 162 |
+| ob5 | false_break | tsf_10_120 | {"M": 1, "k": 0.0} | sym15u / both | 57 | 2154 | -368 | 515 | 931 | 2532 | 1 | 162 |
+| ob5 | false_break_native | tsf_10_30 | {"M": 2, "k": 0.5} | sym15u / both | 58 | 2155 | 526 | 884 | 2781 | 2434 | 1 | 162 |
+| ob5 | reject | rv_12_8 | {"tol": 0.0, "conf": "close"} | sym15u / both | 80 | 1552 | -432 | 71 | 615 | 1539 | 1 | 162 |
+| ob5 | reject_native | mom_40 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 152 | 1815 | -275 | 282 | 72 | 2350 | 1 | 162 |
+| ob5 | retest | urenko_10 | {"M": 6, "tol": 0.5} | sym15u / both | 77 | 2171 | -115 | 238 | -314 | 2762 | 1 | 162 |
+| ob5 | retest_native | vfp_vol1000 | {"M": 6, "tol": 0.5} | sym15u / both | 67 | 2413 | -67 | 737 | 789 | 2429 | 1 | 162 |
+| open_range | break | swing_pct_8 | {"n": 1, "k": 0.0} | sym15u / both | 234 | 3999 | -973 | 293 | 1639 | 4350 | 1 | 162 |
+| open_range | break_native | swing_pct_8 | {"n": 1, "k": 0.0} | sym15u / both | 234 | 3999 | -973 | 293 | 1639 | 4350 | 1 | 162 |
+| open_range | false_break | swing_pct_8 | {"M": 3, "k": 0.5} | sym15u / both | 234 | 3833 | -796 | 831 | 1402 | 4184 | 1 | 162 |
+| open_range | false_break_native | swing_atr_0.6 | {"M": 2, "k": 0.5} | sym15u / both | 233 | 3862 | -340 | 1191 | 2887 | 4260 | 1 | 162 |
+| open_range | reject | vfp_rng40 | {"tol": 0.0, "conf": "close"} | sym15u / both | 220 | 3359 | 493 | -1008 | -1305 | 3237 | 1 | 162 |
+| open_range | reject_native | vfp_rng40 | {"tol": 0.0, "conf": "close"} | sym15u / both | 220 | 3359 | 493 | -1008 | -1305 | 3237 | 1 | 162 |
+| open_range | retest | tsf_10_250 | {"M": 3, "tol": 0.0} | sym15u / both | 157 | 3210 | -954 | 968 | 452 | 3428 | 1 | 162 |
+| open_range | retest_native | vfp_vol1000 | {"M": 10, "tol": 0.5} | sym15u / both | 226 | 3732 | -1504 | -416 | 1816 | 6180 | 1 | 162 |
+| opens | break | volor_B500 | {"n": 2, "k": 0.25} | sym15u / both | 169 | 2803 | -1787 | -859 | -817 | 2376 | 1 | 162 |
+| opens | break_native | pnf_14 | {"n": 1, "k": 0.0} | sym15u / short | 81 | 2447 | -235 | 560 | 39 | 1904 | 1 | 162 |
+| opens | false_break | sessrng_B080 | {"M": 1, "k": 0.0} | sym15u / both | 154 | 2764 | -1124 | 635 | -861 | 3387 | 1 | 162 |
+| opens | false_break_native | tib_25000 | {"M": 3, "k": 0.5} | sym15u / both | 125 | 2780 | -851 | -477 | -259 | 2715 | 1 | 162 |
+| opens | reject | tsf_5_100 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 304 | 2549 | -325 | -1271 | 1827 | 791 | 1 | 162 |
+| opens | reject_native | tsf_5_100 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 360 | 2844 | 607 | -988 | 388 | 1503 | 1 | 162 |
+| opens | retest | tm60 | {"M": 6, "tol": 0.5} | sym15u / both | 139 | 3043 | -507 | 292 | -1206 | 3048 | 1 | 162 |
+| opens | retest_native | mom_40 | {"M": 10, "tol": 0.5} | sym15u / both | 143 | 2742 | -1502 | -295 | -1024 | 2859 | 1 | 162 |
+| prior_day | break | vfp_vol2500 | {"n": 1, "k": 0.0} | sym15u / both | 89 | 2848 | -472 | -949 | -2490 | 2699 | 1 | 162 |
+| prior_day | break_native | vfp_vol2500 | {"n": 1, "k": 0.0} | sym15u / both | 89 | 2848 | -472 | -949 | -2490 | 2699 | 1 | 162 |
+| prior_day | false_break | pasl_10 | {"M": 2, "k": 0.5} | sym15u / both | 115 | 2873 | -837 | 323 | -2884 | 1490 | 1 | 162 |
+| prior_day | false_break_native | trb_1200 | {"M": 3, "k": 0.5} | sym15u / both | 87 | 2890 | -317 | 530 | -1790 | 2494 | 1 | 162 |
+| prior_day | reject | wrenko_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 90 | 1824 | -531 | -1493 | 541 | 2176 | 1 | 162 |
+| prior_day | reject_native | trend_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 129 | 2629 | -195 | -582 | -1466 | 2626 | 1 | 162 |
+| prior_day | retest | swing_atr_0.25 | {"M": 10, "tol": 0.5} | sym15u / both | 88 | 2704 | -415 | -138 | -1222 | 3080 | 1 | 162 |
+| prior_day | retest_native | swing_atr_0.25 | {"M": 10, "tol": 0.5} | sym15u / both | 93 | 2940 | 75 | -924 | -980 | 2719 | 1 | 162 |
+| profile_nodes | break | swing_atr_0.6 | {"n": 3, "k": 0.5} | sym15u / both | 140 | 2411 | -1188 | 1868 | -925 | 2221 | 1 | 162 |
+| profile_nodes | break_native | pnf_10 | {"n": 3, "k": 0.5} | sym15u / both | 146 | 2992 | -647 | 1127 | -2618 | 2123 | 1 | 162 |
+| profile_nodes | false_break | pnf_14 | {"M": 1, "k": 0.0} | sym15u / short | 69 | 1471 | 87 | 858 | -686 | 449 | 1 | 162 |
+| profile_nodes | false_break_native | trb_1200 | {"M": 2, "k": 0.5} | sym15u / both | 122 | 1666 | -838 | -39 | -2655 | 556 | 1 | 162 |
+| profile_nodes | reject | tsf_5_50 | {"tol": 1.0, "conf": "body"} | sym15u / both | 146 | 2516 | -708 | 195 | 1328 | 2489 | 1 | 162 |
+| profile_nodes | reject_native | tsf_5_400 | {"tol": 1.0, "conf": "body"} | sym15u / both | 172 | 3352 | 455 | -102 | -1561 | 2559 | 1 | 162 |
+| profile_nodes | retest | trb_240 | {"M": 3, "tol": 0.0} | sym15u / both | 181 | 2629 | -801 | 1854 | -941 | 2491 | 1 | 162 |
+| profile_nodes | retest_native | pnf_20 | {"M": 10, "tol": 0.5} | sym15u / both | 128 | 2802 | -508 | 830 | -3084 | 3094 | 1 | 162 |
+| profile_va | break | kagi_14 | {"n": 1, "k": 0.0} | sym15u / short | 50 | 2026 | 106 | 300 | -1244 | 1833 | 1 | 162 |
+| profile_va | break_native | kagi_14 | {"n": 1, "k": 0.0} | sym15u / short | 50 | 2026 | 106 | 300 | -1244 | 1833 | 1 | 162 |
+| profile_va | false_break | lbrk_3_40 | {"M": 2, "k": 0.5} | sym15u / both | 105 | 1601 | -1097 | 1179 | -1955 | 650 | 1 | 162 |
+| profile_va | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 113 | 1975 | -1229 | 386 | -282 | 2315 | 1 | 162 |
+| profile_va | reject | tsf_5_50 | {"tol": 0.5, "conf": "body"} | sym15u / both | 119 | 2842 | -524 | -471 | 96 | 4435 | 1 | 162 |
+| profile_va | reject_native | urenko_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 124 | 2239 | 805 | 1816 | -229 | 4674 | 1 | 162 |
+| profile_va | retest | tsf_5_50 | {"M": 3, "tol": 0.0} | sym15u / both | 94 | 2447 | -724 | 604 | -1672 | 3052 | 1 | 162 |
+| profile_va | retest_native | tsf_5_50 | {"M": 3, "tol": 0.0} | sym15u / both | 94 | 2447 | -724 | 604 | -1672 | 3052 | 1 | 162 |
+| round | break | urenko_20 | {"n": 3, "k": 0.5} | sym15u / both | 290 | 4837 | -1805 | 1243 | 3655 | 5119 | 1 | 216 |
+| round | break_native | sessrng_B080 | {"n": 2, "k": 0.25} | sym15u / both | 290 | 4406 | -487 | 2662 | 2387 | 4824 | 1 | 216 |
+| round | false_break | lbrk_3_20 | {"M": 2, "k": 0.5} | plain60/60 / both | 907 | 4237 | -627 | 2215 | 788 | 4463 | 1 | 216 |
+| round | false_break_native | urenko_20 | {"M": 2, "k": 0.5} | plain60/60 / both | 965 | 4358 | -1829 | -1460 | 284 | 6297 | 1 | 216 |
+| round | reject | t3_bmsgq_B200 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 893 | 4640 | -84 | -266 | -1810 | 2979 | 1 | 216 |
+| round | reject_native | qmid_B130 | {"tol": 1.0, "conf": "body"} | sym15u / both | 332 | 5382 | 1274 | 778 | -622 | 5313 | 1 | 216 |
+| round | retest | qmid_B320 | {"M": 10, "tol": 0.5} | sym15u / both | 326 | 4725 | -2305 | 3576 | -774 | 5374 | 1 | 216 |
+| round | retest_native | t3_entropy_B200 | {"M": 6, "tol": 0.5} | sym15u / both | 344 | 5489 | -104 | 258 | 700 | 4619 | 1 | 216 |
+| session_hl | break | trb_1200 | {"n": 3, "k": 0.5} | sym15u / short | 114 | 3126 | 376 | 283 | -75 | 3409 | 1 | 161 |
+| session_hl | break_native | pasl_28 | {"n": 3, "k": 0.5} | sym15u / short | 93 | 2891 | -710 | -901 | -459 | 838 | 1 | 161 |
+| session_hl | false_break | volor_B500 | {"M": 1, "k": 0.0} | sym15u / both | 221 | 3066 | 1036 | 753 | 433 | 1593 | 1 | 161 |
+| session_hl | false_break_native | sessrng_B030 | {"M": 2, "k": 0.5} | sym15u / both | 175 | 3269 | -1839 | 8 | -2652 | 4015 | 1 | 161 |
+| session_hl | reject | tm180 | {"tol": 1.0, "conf": "body"} | sym15u / short | 94 | 3102 | -1056 | 1294 | 418 | 2908 | 1 | 161 |
+| session_hl | reject_native | trb_10000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 220 | 3429 | -1195 | 1160 | -105 | 2735 | 1 | 161 |
+| session_hl | retest | tsf_2_400 | {"M": 3, "tol": 0.0} | sym15u / both | 190 | 3253 | 644 | 982 | -1094 | 3446 | 1 | 161 |
+| session_hl | retest_native | tsf_2_400 | {"M": 3, "tol": 0.0} | sym15u / both | 190 | 3253 | 644 | 982 | -1094 | 3446 | 1 | 161 |
+| trendline | break | tm600 | {"n": 2, "k": 0.25} | sym15u / both | 199 | 3303 | -1640 | -725 | 154 | 3150 | 1 | 161 |
+| trendline | break_native | kagi_14 | {"n": 3, "k": 0.5} | sym15u / both | 244 | 3812 | 1332 | 2406 | 3337 | 5866 | 1 | 161 |
+| trendline | false_break | kagi_40 | {"M": 2, "k": 0.5} | sym15u / both | 246 | 3067 | 348 | -1809 | 440 | 2553 | 1 | 161 |
+| trendline | false_break_native | mom_40 | {"M": 1, "k": 0.0} | plain60/60 / both | 381 | 3040 | -47 | -1215 | -176 | 2782 | 1 | 161 |
+| trendline | reject | sessrng_B500 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 449 | 2732 | 1218 | -425 | -233 | 2876 | 1 | 161 |
+| trendline | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 254 | 4010 | 1369 | 1988 | 1894 | 2118 | 1 | 161 |
+| trendline | retest | urenko_20 | {"M": 3, "tol": 0.0} | sym15u / both | 154 | 3496 | 392 | -2357 | 725 | 3295 | 1 | 161 |
+| trendline | retest_native | urenko_20 | {"M": 3, "tol": 0.0} | sym15u / both | 154 | 3496 | 392 | -2357 | 725 | 3295 | 1 | 161 |
+| uw_dp | break | swing_atr_0.4 | {"n": 2, "k": 0.25} | sym15u / both | 63 | 2095 | 0 | 0 | 399 | 1949 | 1 | 162 |
+| uw_dp | break_native | dol_6000 | {"n": 2, "k": 0.25} | sym15u / both | 61 | 2272 | 0 | 0 | 421 | 2655 | 1 | 162 |
+| uw_dp | false_break | vrb_15000 | {"M": 2, "k": 0.5} | sym15u / both | 47 | 1258 | 0 | 0 | 471 | 1147 | 1 | 162 |
+| uw_dp | false_break_native | trb_1200 | {"M": 3, "k": 0.5} | sym15u / both | 60 | 1411 | 0 | 0 | 835 | 1656 | 1 | 162 |
+| uw_dp | reject | rv_12_8 | {"tol": 1.0, "conf": "body"} | sym15u / both | 85 | 2162 | 0 | 0 | -204 | 1345 | 1 | 162 |
+| uw_dp | reject_native | rv_12_8 | {"tol": 1.0, "conf": "body"} | sym15u / both | 87 | 2060 | 0 | 0 | -204 | 1166 | 1 | 162 |
+| uw_dp | retest | urenko_10 | {"M": 3, "tol": 0.0} | sym15u / both | 56 | 1926 | 0 | 0 | 295 | 2044 | 1 | 162 |
+| uw_dp | retest_native | swing_atr_0.25 | {"M": 6, "tol": 0.5} | sym15u / both | 65 | 2346 | 0 | 0 | -187 | 1520 | 1 | 162 |
+| uw_ndx | break | rngor_B080 | {"n": 2, "k": 0.25} | sym15u / both | 87 | 2387 | 0 | 72 | -11 | 1547 | 1 | 161 |
+| uw_ndx | break_native | tsf_5_50 | {"n": 2, "k": 0.25} | sym15u / both | 94 | 1953 | 0 | 633 | -1621 | 340 | 1 | 161 |
+| uw_ndx | false_break | tsf_10_400 | {"M": 2, "k": 0.5} | sym15u / short | 43 | 1677 | 0 | 93 | -655 | 1826 | 1 | 161 |
+| uw_ndx | false_break_native | tsf_10_400 | {"M": 3, "k": 0.5} | sym15u / short | 38 | 1624 | 0 | 220 | -968 | 1863 | 1 | 161 |
+| uw_ndx | reject | trend_28 | {"tol": 0.0, "conf": "close"} | sym15u / both | 84 | 2097 | 0 | -307 | 2131 | 1969 | 1 | 161 |
+| uw_ndx | reject_native | trend_28 | {"tol": 0.0, "conf": "close"} | sym15u / both | 84 | 2097 | 0 | -307 | 2131 | 1969 | 1 | 161 |
+| uw_ndx | retest | tib_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 90 | 2531 | 0 | -546 | -895 | 2819 | 1 | 161 |
+| uw_ndx | retest_native | urenko_10 | {"M": 6, "tol": 0.5} | sym15u / both | 110 | 2464 | 0 | -631 | 475 | 2424 | 1 | 161 |
+| uw_qqq | break | tib_25000 | {"n": 2, "k": 0.25} | sym15u / both | 89 | 1643 | 0 | 237 | -1702 | -322 | 1 | 161 |
+| uw_qqq | break_native | vnorm_40 | {"n": 1, "k": 0.0} | sym15u / both | 86 | 1577 | 0 | 681 | -636 | 929 | 1 | 161 |
+| uw_qqq | false_break | vrb_15000 | {"M": 2, "k": 0.5} | sym15u / both | 76 | 1780 | 0 | 278 | -1194 | 1849 | 1 | 161 |
+| uw_qqq | false_break_native | trb_240 | {"M": 2, "k": 0.5} | sym15u / both | 138 | 1677 | 0 | -676 | 1778 | 1086 | 1 | 161 |
+| uw_qqq | reject | sessrng_B080 | {"tol": 1.0, "conf": "body"} | sym15u / both | 103 | 1629 | 0 | -698 | 81 | 2011 | 1 | 161 |
+| uw_qqq | reject_native | kagi_112 | {"tol": 1.0, "conf": "body"} | sym15u / both | 105 | 2075 | 0 | 174 | -875 | 3019 | 1 | 161 |
+| uw_qqq | retest | tsf_10_30 | {"M": 6, "tol": 0.5} | sym15u / both | 88 | 1948 | 0 | 13 | -2008 | 771 | 1 | 161 |
+| uw_qqq | retest_native | kagi_20 | {"M": 6, "tol": 0.5} | sym15u / both | 108 | 1937 | 0 | 451 | -988 | 1142 | 1 | 161 |
+| vwap | break | mom_40 | {"n": 1, "k": 0.0} | sym15u / both | 153 | 3296 | -928 | 1205 | 276 | 1811 | 1 | 161 |
+| vwap | break_native | mom_40 | {"n": 1, "k": 0.0} | sym15u / both | 153 | 3296 | -928 | 1205 | 276 | 1811 | 1 | 161 |
+| vwap | false_break | trb_1200 | {"M": 2, "k": 0.5} | sym15u / both | 159 | 3248 | -227 | 988 | 303 | 2394 | 1 | 161 |
+| vwap | false_break_native | trb_1200 | {"M": 3, "k": 0.5} | sym15u / both | 157 | 3581 | -694 | 734 | 1463 | 3038 | 1 | 161 |
+| vwap | reject | mrenko_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 91 | 2424 | -43 | 12 | 1717 | 1574 | 1 | 161 |
+| vwap | reject_native | lbrk_3_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 141 | 2247 | 589 | -748 | -179 | 1775 | 1 | 161 |
+| vwap | retest | volor_B320 | {"M": 10, "tol": 0.5} | sym15u / both | 165 | 3202 | -1647 | -22 | -800 | 1748 | 1 | 161 |
+| vwap | retest_native | sessrng_B500 | {"M": 6, "tol": 0.5} | sym15u / both | 177 | 3065 | -164 | 1332 | 339 | 2802 | 1 | 161 |
+| vwap_bands | break | mom_14 | {"n": 3, "k": 0.5} | sym15u / both | 267 | 4022 | -815 | -2816 | 1718 | 4334 | 1 | 161 |
+| vwap_bands | break_native | volor_B030 | {"n": 3, "k": 0.5} | sym15u / both | 261 | 4115 | -1571 | 1737 | 2754 | 2248 | 1 | 161 |
+| vwap_bands | false_break | vfp_vol2500 | {"M": 1, "k": 0.0} | sym15u / both | 242 | 3260 | -2622 | -1992 | 2034 | 4192 | 1 | 161 |
+| vwap_bands | false_break_native | tib_3500 | {"M": 2, "k": 0.5} | sym15u / both | 257 | 3413 | -1478 | 773 | 627 | 3190 | 1 | 161 |
+| vwap_bands | reject | sessrng_B200 | {"tol": 1.0, "conf": "body"} | sym15u / both | 279 | 4596 | 1018 | -618 | 946 | 3912 | 1 | 161 |
+| vwap_bands | reject_native | volor_B130 | {"tol": 1.0, "conf": "body"} | sym15u / both | 299 | 4651 | -91 | -947 | -1123 | 4753 | 1 | 161 |
+| vwap_bands | retest | sessrng_B200 | {"M": 10, "tol": 0.5} | sym15u / both | 242 | 4029 | -1625 | -1933 | -1913 | 4052 | 1 | 161 |
+| vwap_bands | retest_native | sessrng_B200 | {"M": 10, "tol": 0.5} | sym15u / both | 247 | 4776 | -1852 | -2671 | -133 | 5279 | 1 | 161 |
+| week_month | break | swing_pct_8 | {"n": 2, "k": 0.25} | sym15u / both | 54 | 1996 | -302 | -1266 | -107 | 1728 | 1 | 161 |
+| week_month | break_native | swing_pct_8 | {"n": 2, "k": 0.25} | sym15u / both | 59 | 1868 | -333 | -1138 | 420 | 756 | 1 | 161 |
+| week_month | false_break | tib_70000 | {"M": 1, "k": 0.0} | sym15u / both | 33 | 1083 | 88 | -489 | 89 | 1723 | 1 | 161 |
+| week_month | false_break_native | pasl_40 | {"M": 2, "k": 0.5} | sym15u / both | 60 | 1289 | -307 | -629 | 75 | 1587 | 1 | 161 |
+| week_month | reject | tsf_2_1200 | {"tol": 0.0, "conf": "close"} | sym15u / both | 42 | 1983 | -358 | -597 | 503 | 1654 | 1 | 161 |
+| week_month | reject_native | trb_10000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 68 | 2713 | -386 | -893 | -814 | 2837 | 1 | 161 |
+| week_month | retest | tsf_5_50 | {"M": 6, "tol": 0.5} | sym15u / both | 42 | 1478 | -233 | -644 | 172 | 2268 | 1 | 161 |
+| week_month | retest_native | tsf_5_400 | {"M": 6, "tol": 0.5} | sym15u / both | 43 | 1697 | 3 | -162 | -682 | 2327 | 1 | 161 |
+| zones | break | mom_14 | {"n": 3, "k": 0.5} | sym15u / both | 63 | 2369 | -404 | 426 | 270 | 3020 | 1 | 161 |
+| zones | break_native | mom_10 | {"n": 3, "k": 0.5} | sym15u / both | 95 | 2794 | -344 | 462 | -516 | 3524 | 1 | 161 |
+| zones | false_break | swing_pct_12 | {"M": 2, "k": 0.5} | sym15u / short | 45 | 1617 | -848 | 544 | -322 | 1725 | 1 | 161 |
+| zones | false_break_native | vfp_t15m | {"M": 3, "k": 0.5} | sym15u / short | 39 | 1654 | -389 | 409 | -1157 | 1521 | 1 | 161 |
+| zones | reject | vrb_700 | {"tol": 0.5, "conf": "body"} | sym15u / both | 117 | 2198 | 582 | -184 | -856 | 2828 | 1 | 161 |
+| zones | reject_native | rngor_B200 | {"tol": 0.5, "conf": "body"} | sym15u / both | 129 | 2809 | 992 | -171 | 1537 | 3459 | 1 | 161 |
+| zones | retest | vrb_700 | {"M": 10, "tol": 0.5} | sym15u / short | 43 | 1551 | -102 | 748 | 138 | 1524 | 1 | 161 |
+| zones | retest_native | vfp_rng40 | {"M": 6, "tol": 0.5} | sym15u / short | 47 | 1776 | 284 | 48 | 115 | 2750 | 1 | 161 |
 
 ### Asia (level modules)
 | module | variant (entry type / definition) | best bar row | params | bracket / side | trades L6M | L6M pts | 2023 | 2024 | 2025 | 2026 | pass | bar rows with data |
 |---|---|---|---|---|---|---|---|---|---|---|---|---|
-| sd5 | reject | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 31 | 195 | -34 | -11 | -200 | 446 | 1 | 2 |
-| sd5 | reject_native | dol_350 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 31 | 195 | -34 | -11 | -200 | 446 | 1 | 2 |
-| sdx15 | break | dol_500 | {"d": "A", "F": 9, "n": 1} | plain60/60 / both | 45 | 229 | -140 | -211 | 785 | 51 | 1 | 3 |
-| sdx15 | lim_mid | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 252 | 2124 | 13 | 1265 | 158 | -185 | 1 | 3 |
-| sdx15 | lim_prox | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 318 | 4155 | 759 | 194 | -1585 | 2577 | 1 | 3 |
-| sdx15 | rej | dol_6000 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 143 | 1639 | -197 | 375 | -1227 | 1202 | 1 | 3 |
-| sdx15 | rej_flow | dol_500 | {"d": "A", "F": 0} | sym15u / both | 53 | 1065 | -42 | -617 | -253 | 1086 | 1 | 3 |
-| sdx15 | rej_native | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 176 | 2161 | -32 | -1685 | -2099 | 1283 | 1 | 3 |
-| sdx15 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 195 | 2091 | -651 | -27 | -1140 | 2775 | 1 | 3 |
-| sdx3 | break | dol_6000 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 231 | 2243 | 309 | 882 | -149 | 2186 | 1 | 3 |
-| sdx3 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 357 | 2213 | 12 | 390 | -1510 | -175 | 1 | 3 |
-| sdx3 | lim_prox | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 353 | 2585 | -269 | 1326 | 207 | 526 | 1 | 3 |
-| sdx3 | rej | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / short | 147 | 2159 | -420 | -1303 | -1665 | 3069 | 1 | 3 |
-| sdx3 | rej_flow | dol_350 | {"d": "E", "F": 9} | sym15u / short | 117 | 2069 | -220 | -709 | -1314 | 3044 | 1 | 3 |
-| sdx3 | rej_native | dol_500 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 315 | 2066 | -528 | -1319 | -3774 | 2543 | 1 | 3 |
-| sdx3 | rej_zone | dol_6000 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 203 | 1722 | 296 | -285 | 635 | 1498 | 1 | 3 |
-| sdx3 | retest | dol_6000 | {"d": "A", "M": 6, "tol": 0.5} | sym15u / both | 151 | 1308 | 81 | 126 | 831 | 1812 | 1 | 3 |
-| sdx30 | break | dol_6000 | {"d": "A", "F": 9, "n": 1} | plain60/60 / both | 35 | -3 | -74 | 103 | 762 | -47 | 1 | 3 |
-| sdx30 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 192 | 1242 | -471 | -520 | -3170 | 155 | 1 | 3 |
-| sdx30 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / short | 257 | 1475 | 51 | -1229 | -253 | 1375 | 1 | 3 |
-| sdx30 | rej | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 159 | 1658 | 62 | -1293 | -821 | 349 | 1 | 3 |
-| sdx30 | rej_flow | dol_350 | {"d": "E", "F": 9} | sym15u / short | 44 | 1278 | -32 | -42 | -652 | 899 | 1 | 3 |
-| sdx30 | rej_native | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 186 | 1569 | 172 | -1180 | -1517 | 785 | 1 | 3 |
-| sdx30 | rej_zone | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 186 | 1569 | 172 | -1180 | -1517 | 785 | 1 | 3 |
-| sdx5 | break | dol_500 | {"d": "B", "F": 9, "n": 1} | sym15u / both | 108 | 1562 | -270 | -47 | 1058 | 1404 | 1 | 2 |
-| sdx5 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 350 | 1764 | -353 | -1309 | -1738 | -497 | 1 | 2 |
-| sdx5 | lim_prox | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 359 | 1319 | 49 | 1044 | -806 | -1251 | 1 | 2 |
-| sdx5 | rej | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 294 | 4072 | -615 | -701 | 982 | 2449 | 1 | 2 |
-| sdx5 | rej_flow | dol_500 | {"d": "E", "F": 9} | sym15u / short | 107 | 1466 | -172 | -632 | 515 | 2171 | 1 | 2 |
-| sdx5 | rej_native | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 318 | 1929 | -702 | -880 | 174 | -249 | 1 | 2 |
-| sdx5 | rej_zone | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 318 | 1929 | -702 | -880 | 174 | -249 | 1 | 2 |
-| sdx5 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / long | 33 | 582 | -106 | 71 | 931 | 610 | 1 | 2 |
-| sdx60 | lim_mid | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 70 | 668 | -209 | -461 | -1611 | 676 | 1 | 2 |
-| sdx60 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 90 | 523 | -210 | -732 | -539 | 957 | 1 | 2 |
-| sdx60 | rej | dol_350 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 46 | 2001 | -43 | -297 | -277 | 2024 | 1 | 2 |
-| sdx60 | rej_flow | dol_350 | {"d": "E", "F": 9} | sym15u / short | 39 | 736 | -84 | -113 | 331 | 732 | 1 | 2 |
-| sdx60 | rej_native | dol_350 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 55 | 1865 | -30 | -186 | -356 | 1683 | 1 | 2 |
-| sdx60 | rej_zone | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 62 | 1004 | -203 | -171 | -112 | 822 | 1 | 2 |
-| sdx_renko28 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 273 | 1706 | 308 | 697 | -359 | 2748 | 1 | 2 |
-| sdx_renko28 | lim_mid | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 328 | 1365 | -595 | 1061 | -234 | -271 | 1 | 2 |
-| sdx_renko28 | lim_prox | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 337 | 1882 | -89 | 1513 | -2130 | -30 | 1 | 2 |
-| sdx_renko28 | rej | dol_350 | {"d": "B", "F": 0, "tol": 0.5} | sym15u / short | 60 | 1237 | 107 | -399 | -397 | 1772 | 1 | 2 |
-| sdx_renko28 | rej_flow | dol_500 | {"d": "E", "F": 0} | sym15u / both | 129 | 2136 | -201 | -119 | -1662 | 3211 | 1 | 2 |
-| sdx_renko28 | rej_native | dol_500 | {"d": "B", "F": 0, "tol": 0.5} | sym15u / short | 70 | 1512 | 321 | -1170 | -1062 | 1337 | 1 | 2 |
-| sdx_renko28 | rej_zone | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / short | 277 | 460 | -296 | -1255 | -1325 | 251 | 1 | 2 |
-| sdx_renko28 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 53 | 479 | -254 | 437 | 780 | 1399 | 1 | 2 |
-| sdx_rng28 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 708 | 3956 | -302 | 427 | 73 | 3341 | 1 | 2 |
-| sdx_rng28 | lim_mid | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 363 | 2474 | -659 | 794 | 276 | 3658 | 1 | 2 |
-| sdx_rng28 | lim_prox | dol_350 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / short | 156 | -71 | -37 | -1120 | -1375 | -99 | 1 | 2 |
-| sdx_rng28 | rej | dol_350 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / short | 190 | 374 | -303 | -1206 | -395 | 852 | 1 | 2 |
-| sdx_rng28 | rej_flow | dol_500 | {"d": "E", "F": 0} | sym15u / short | 104 | 883 | -276 | -1003 | -2315 | 669 | 1 | 2 |
-| sdx_rng28 | rej_native | dol_500 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 345 | 2502 | 360 | 1558 | -1448 | 196 | 1 | 2 |
-| sdx_rng28 | rej_zone | dol_500 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 345 | 2502 | 360 | 1558 | -1448 | 196 | 1 | 2 |
-| sdx_rng28 | retest | dol_500 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / long | 119 | 2305 | -153 | 972 | 546 | 2556 | 1 | 2 |
-| sdx_vol1100 | break | dol_500 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 409 | 2099 | -9 | 557 | 1446 | 2950 | 1 | 2 |
-| sdx_vol1100 | lim_mid | dol_350 | {"d": "E", "F": 0, "tgt": "opp"} | plain60/60 / both | 849 | 2256 | 548 | -787 | -2088 | 2083 | 1 | 2 |
-| sdx_vol1100 | lim_prox | dol_350 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 328 | 1818 | 35 | -9 | 596 | 3126 | 1 | 2 |
-| sdx_vol1100 | rej | dol_500 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 281 | 4086 | 117 | -233 | -2354 | 3347 | 1 | 2 |
-| sdx_vol1100 | rej_flow | dol_500 | {"d": "E", "F": 0} | sym15u / both | 178 | 1823 | -107 | 68 | -2207 | 1847 | 1 | 2 |
-| sdx_vol1100 | rej_native | dol_500 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 315 | 4153 | -19 | -209 | -2233 | 3638 | 1 | 2 |
-| sdx_vol1100 | rej_zone | dol_500 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 254 | 1320 | -390 | 331 | -2491 | -122 | 1 | 2 |
-| sdx_vol1100 | retest | dol_350 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / long | 57 | 1250 | 94 | 309 | 1050 | 1214 | 1 | 2 |
-| fib15 | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 664 | 4358 | 1020 | 111 | 108 | 5473 | 1 | 3 |
-| fib15 | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 706 | 2534 | 752 | 195 | 810 | 3054 | 1 | 3 |
-| fib15 | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 719 | 3265 | -100 | -525 | 1345 | 2488 | 1 | 3 |
-| fib15 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 724 | 2793 | 10 | -642 | 1509 | 1799 | 1 | 3 |
-| fib15 | pullback | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 393 | 1383 | -786 | 38 | -1096 | 195 | 1 | 3 |
-| fib15 | pullback_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 211 | 1333 | -291 | -67 | -1540 | 503 | 1 | 3 |
-| fib15 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 641 | 1780 | -63 | -389 | -1282 | 3453 | 1 | 3 |
-| fib15 | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 646 | 1654 | -404 | -1032 | 705 | 3215 | 1 | 3 |
-| fib15 | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 520 | 2385 | -510 | 483 | 220 | 3257 | 1 | 3 |
-| fib15 | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 520 | 2385 | -510 | 483 | 220 | 3257 | 1 | 3 |
-| fib5 | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / short | 390 | 1538 | 143 | -324 | -394 | 1907 | 1 | 2 |
-| fib5 | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / short | 406 | 1367 | 5 | -131 | -449 | 1959 | 1 | 2 |
-| fib5 | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / short | 396 | 877 | -462 | -661 | -667 | 428 | 1 | 2 |
-| fib5 | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / short | 394 | 1195 | -376 | -665 | -1006 | 854 | 1 | 2 |
-| fib5 | pullback | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 153 | 1705 | -705 | -2220 | 108 | 3172 | 1 | 2 |
-| fib5 | pullback_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 153 | 1705 | -705 | -2220 | 108 | 3172 | 1 | 2 |
-| fib5 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 160 | 1134 | -51 | -778 | -1814 | 2320 | 1 | 2 |
-| fib5 | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 894 | 1935 | -1118 | 154 | -704 | 3451 | 1 | 2 |
-| fib5 | retest | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 733 | 887 | -736 | -733 | -1229 | 707 | 1 | 2 |
-| fib5 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / short | 138 | 1574 | -267 | 58 | -1567 | 2234 | 1 | 2 |
-| fib60 | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 546 | 3316 | -354 | -596 | -431 | 3796 | 1 | 3 |
-| fib60 | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 556 | 4408 | -100 | 188 | -541 | 3433 | 1 | 3 |
-| fib60 | false_break | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / both | 559 | 1990 | 161 | -857 | -585 | 2631 | 1 | 3 |
-| fib60 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 556 | 1419 | 170 | -503 | -1336 | 1695 | 1 | 3 |
-| fib60 | pullback | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 78 | 1400 | 273 | -104 | -239 | 2025 | 1 | 3 |
-| fib60 | pullback_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 98 | 1239 | -43 | -381 | -1335 | 1250 | 1 | 3 |
-| fib60 | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 161 | 2645 | -40 | -503 | 537 | 2560 | 1 | 3 |
-| fib60 | reject_native | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 161 | 2645 | -40 | -503 | 537 | 2560 | 1 | 3 |
-| fib60 | retest | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 471 | 1348 | 48 | -430 | 1118 | 1183 | 1 | 3 |
-| fib60 | retest_native | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 513 | 1807 | 98 | 214 | 137 | 2831 | 1 | 3 |
-| fibr_dev | break | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 794 | 1200 | 194 | -791 | -3046 | 3223 | 1 | 3 |
-| fibr_dev | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / short | 413 | 1275 | 233 | -1659 | -1115 | 2026 | 1 | 3 |
-| fibr_dev | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / short | 353 | 971 | -253 | -1248 | -1158 | 1779 | 1 | 3 |
-| fibr_dev | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / short | 353 | 971 | -222 | -1248 | -1158 | 1779 | 1 | 3 |
-| fibr_dev | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / short | 415 | 1665 | 231 | -2418 | -2161 | 2543 | 1 | 3 |
-| fibr_dev | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 394 | 1452 | 193 | -1466 | -1018 | 1403 | 1 | 3 |
-| fibr_dev | retest | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / short | 357 | 2048 | -233 | -1156 | -2303 | 2490 | 1 | 3 |
-| fibr_dev | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / short | 128 | 1739 | -139 | -1122 | -1673 | 1873 | 1 | 3 |
-| fibr_ib | break | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 65 | 777 | 13 | 583 | 213 | 617 | 1 | 3 |
-| fibr_ib | break_native | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 65 | 777 | 13 | 583 | 213 | 617 | 1 | 3 |
-| fibr_ib | false_break | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 65 | 777 | 13 | 583 | 213 | 617 | 1 | 3 |
-| fibr_ib | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 65 | 777 | 13 | 583 | 213 | 617 | 1 | 3 |
-| fibr_ib | reject | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 46 | 583 | -124 | -72 | 163 | 553 | 1 | 3 |
-| fibr_ib | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 67 | 746 | 217 | 496 | -491 | 704 | 1 | 3 |
-| fibr_ib | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 45 | 950 | -154 | -86 | -373 | 1468 | 1 | 3 |
-| fibr_ib | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 49 | 1035 | -57 | -384 | -713 | 1267 | 1 | 3 |
-| fibr_on | break | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 62 | 1079 | 118 | 617 | 30 | 742 | 1 | 3 |
-| fibr_on | break_native | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 62 | 1079 | 118 | 617 | 30 | 742 | 1 | 3 |
-| fibr_on | false_break | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 62 | 1079 | 118 | 617 | 30 | 742 | 1 | 3 |
-| fibr_on | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 62 | 1079 | 118 | 617 | 30 | 742 | 1 | 3 |
-| fibr_on | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 40 | 171 | 34 | -182 | -10 | 174 | 1 | 3 |
-| fibr_on | reject_native | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 40 | 171 | 34 | -182 | -10 | 174 | 1 | 3 |
-| fibr_on | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 39 | 1028 | 379 | 451 | -273 | 920 | 1 | 3 |
-| fibr_on | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 44 | 688 | 226 | 428 | -341 | 718 | 1 | 3 |
-| fibr_or | break | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 65 | 1018 | 235 | 522 | -164 | 814 | 1 | 3 |
-| fibr_or | break_native | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 65 | 1018 | 235 | 522 | -164 | 814 | 1 | 3 |
-| fibr_or | false_break | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 65 | 1018 | 258 | 522 | -164 | 814 | 1 | 3 |
-| fibr_or | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 65 | 1018 | 258 | 522 | -164 | 814 | 1 | 3 |
-| fibr_or | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 33 | 489 | 144 | -523 | -654 | 44 | 1 | 3 |
-| fibr_or | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 33 | 489 | 144 | -523 | -654 | 44 | 1 | 3 |
-| fibr_or | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 43 | 334 | 114 | 47 | -612 | 336 | 1 | 3 |
-| fibr_or | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 49 | 350 | 120 | 63 | -565 | 19 | 1 | 3 |
-| fibr_pd | break | dol_6000 | {"n": 3, "k": 0.5} | sym15u / short | 89 | 1850 | 270 | -8 | 467 | 2527 | 1 | 3 |
-| fibr_pd | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 630 | 2165 | -103 | 1588 | -427 | 2239 | 1 | 3 |
-| fibr_pd | false_break | dol_6000 | {"M": 2, "k": 0.5} | plain60/60 / both | 436 | 1980 | -440 | 795 | 1346 | 1956 | 1 | 3 |
-| fibr_pd | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 442 | 1752 | -480 | 793 | 1383 | 1789 | 1 | 3 |
-| fibr_pd | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / short | 135 | 1712 | -120 | -1420 | -455 | 1332 | 1 | 3 |
-| fibr_pd | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 273 | 1884 | 97 | -1703 | -206 | 3908 | 1 | 3 |
-| fibr_pd | retest | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / short | 60 | 1340 | 16 | -545 | 357 | 1825 | 1 | 3 |
-| fibr_pd | retest_native | dol_6000 | {"M": 3, "tol": 0.0} | sym15u / short | 60 | 1340 | 16 | -545 | 357 | 1825 | 1 | 3 |
-| piv_cama | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 708 | 2959 | -125 | 493 | -1733 | 3655 | 1 | 2 |
-| piv_cama | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 708 | 2959 | -125 | 493 | -1733 | 3655 | 1 | 2 |
-| piv_cama | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 736 | 1980 | -660 | -481 | -1534 | 3418 | 1 | 2 |
-| piv_cama | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 726 | 2431 | -1374 | -797 | -3118 | 3507 | 1 | 2 |
-| piv_cama | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 319 | 3165 | -462 | -874 | 1496 | 3297 | 1 | 2 |
-| piv_cama | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 344 | 3538 | -773 | -527 | -550 | 2854 | 1 | 2 |
-| piv_cama | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 558 | 2113 | -244 | 387 | -22 | 2224 | 1 | 2 |
-| piv_cama | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 558 | 2113 | -244 | 387 | -22 | 2224 | 1 | 2 |
-| piv_floor | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 233 | 2914 | -212 | -232 | 2261 | 3511 | 1 | 2 |
-| piv_floor | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 237 | 2024 | 222 | 946 | 2662 | 3800 | 1 | 2 |
-| piv_floor | false_break | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / both | 502 | 1430 | -941 | -1648 | -325 | 3482 | 1 | 2 |
-| piv_floor | false_break_native | dol_350 | {"M": 1, "k": 0.0} | plain60/60 / both | 502 | 1430 | -941 | -1648 | -325 | 3482 | 1 | 2 |
-| piv_floor | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 110 | 200 | -113 | -1735 | -186 | 915 | 1 | 2 |
-| piv_floor | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 117 | 433 | 35 | -1225 | -254 | 652 | 1 | 2 |
-| piv_floor | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 171 | 975 | -180 | 486 | 2563 | 2615 | 1 | 2 |
-| piv_floor | retest_native | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / both | 431 | 1141 | -273 | -18 | 268 | 1899 | 1 | 2 |
-| piv_wf | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 584 | 2182 | -723 | -256 | 505 | 2299 | 1 | 3 |
-| piv_wf | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 273 | 2079 | -217 | 1120 | 2282 | 2352 | 1 | 3 |
-| piv_wf | false_break | dol_6000 | {"M": 2, "k": 0.5} | plain60/60 / both | 430 | 2083 | -705 | 242 | 1750 | 2389 | 1 | 3 |
-| piv_wf | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 295 | 2342 | -937 | -1501 | 271 | 3266 | 1 | 3 |
-| piv_wf | reject | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 498 | 1690 | 391 | -273 | 123 | 888 | 1 | 3 |
-| piv_wf | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 498 | 1690 | 391 | -273 | 123 | 888 | 1 | 3 |
-| piv_wf | retest | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 344 | 1917 | 105 | -1315 | -27 | 1775 | 1 | 3 |
-| piv_wf | retest_native | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 344 | 1917 | 105 | -1315 | -27 | 1775 | 1 | 3 |
-| swcluster | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 54 | 655 | 192 | -634 | 282 | 1471 | 1 | 3 |
-| swcluster | break_native | dol_500 | {"n": 3, "k": 0.5} | sym15u / both | 59 | 575 | 193 | -262 | 233 | 1225 | 1 | 3 |
-| swcluster | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 61 | 545 | -117 | -169 | 1397 | 1679 | 1 | 3 |
-| swcluster | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 82 | 735 | -68 | 258 | 847 | 1109 | 1 | 3 |
-| swcluster | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 35 | 576 | -2 | 29 | -595 | 402 | 1 | 3 |
-| swcluster | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / short | 34 | 654 | 57 | -580 | 147 | 916 | 1 | 3 |
-| swcluster | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 50 | 1005 | -370 | 289 | 169 | 1869 | 1 | 3 |
-| swcluster | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 50 | 939 | 1 | -497 | 339 | 1531 | 1 | 3 |
-| swsr15 | break | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / short | 303 | 1546 | 193 | -524 | -509 | 1929 | 1 | 3 |
-| swsr15 | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 639 | 2579 | 273 | 977 | -86 | 2926 | 1 | 3 |
-| swsr15 | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 129 | 1506 | 374 | -1395 | -98 | 1724 | 1 | 3 |
-| swsr15 | false_break_native | dol_500 | {"M": 2, "k": 0.5} | sym15u / short | 131 | 1725 | 454 | -1379 | -623 | 1955 | 1 | 3 |
-| swsr15 | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 274 | 1892 | 157 | 467 | 495 | 2489 | 1 | 3 |
-| swsr15 | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 754 | 3070 | 146 | 508 | -2024 | 2007 | 1 | 3 |
-| swsr15 | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / short | 124 | 1482 | 245 | -410 | -333 | 1854 | 1 | 3 |
-| swsr15 | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | plain60/60 / both | 336 | 1427 | -257 | 1129 | 490 | 1077 | 1 | 3 |
-| swsr5 | break | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 798 | 1591 | 408 | 394 | 299 | 1715 | 1 | 2 |
-| swsr5 | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 824 | 2558 | 706 | 1884 | 525 | 3109 | 1 | 2 |
-| swsr5 | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 345 | 1166 | 127 | 266 | 490 | -578 | 1 | 2 |
-| swsr5 | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 342 | 1555 | -71 | 240 | 512 | -51 | 1 | 2 |
-| swsr5 | reject | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 366 | 1801 | -243 | -1456 | -678 | 1780 | 1 | 2 |
-| swsr5 | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / short | 346 | 1637 | 270 | -1240 | 64 | 1532 | 1 | 2 |
-| swsr5 | retest | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / short | 327 | 2394 | -338 | -1284 | -1751 | 2578 | 1 | 2 |
-| swsr5 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / short | 368 | 1701 | -359 | -1506 | -1538 | 1552 | 1 | 2 |
-| swsr60 | break | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / short | 165 | 1249 | 164 | -622 | 254 | 1932 | 1 | 2 |
-| swsr60 | break_native | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / short | 165 | 1249 | 164 | -622 | 254 | 1932 | 1 | 2 |
-| swsr60 | false_break | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 374 | 1877 | 236 | 250 | 1617 | 3238 | 1 | 2 |
-| swsr60 | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 363 | 2242 | 332 | -109 | 1535 | 3722 | 1 | 2 |
-| swsr60 | reject | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / short | 96 | 896 | -71 | -830 | -537 | 397 | 1 | 2 |
-| swsr60 | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 98 | 651 | -235 | -1481 | -1299 | 496 | 1 | 2 |
-| swsr60 | retest | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / short | 138 | 1144 | 126 | -374 | 14 | 1064 | 1 | 2 |
-| swsr60 | retest_native | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / short | 153 | 1367 | 157 | -662 | 55 | 1089 | 1 | 2 |
-| stack | break | dol_500 | {"k": 3, "cw": 1.0} | sym15u / both | 157 | 1596 | 770 | 1166 | -234 | 1996 | 1 | 3 |
-| stack | break_native | dol_6000 | {"k": 3, "cw": 1.0} | sym15u / both | 204 | 2569 | 310 | 820 | -217 | 3015 | 1 | 3 |
-| stack | reject | dol_350 | {"k": 2, "cw": 0.5} | sym15u / short | 136 | 2289 | -104 | -1012 | -2311 | 2102 | 1 | 3 |
-| stack | reject_native | dol_500 | {"k": 2, "cw": 0.5} | plain60/60 / short | 404 | 2492 | -100 | -1358 | -2089 | 2951 | 1 | 3 |
-| book_walls | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 60 | 309 | 265 | 208 | -1116 | 986 | 1 | 4 |
-| book_walls | break_native | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 42 | 428 | -76 | 265 | 192 | 122 | 1 | 4 |
-| book_walls | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 53 | 1041 | -386 | 921 | 486 | 1354 | 1 | 4 |
-| book_walls | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / long | 38 | 1209 | -506 | 888 | 307 | 1604 | 1 | 4 |
-| book_walls_loose | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 128 | 1066 | -50 | 303 | -850 | 1107 | 1 | 3 |
-| book_walls_loose | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 89 | 862 | -320 | 259 | 973 | 500 | 1 | 3 |
-| book_walls_loose | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 34 | 224 | -521 | -998 | -1055 | -677 | 1 | 3 |
-| book_walls_loose | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / long | 93 | 1338 | 66 | 876 | 1299 | 2244 | 1 | 3 |
-| book_walls_loose | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 236 | 984 | 339 | -271 | 1987 | 2249 | 1 | 3 |
-| book_walls_loose | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 31 | 657 | -1 | 525 | -360 | 1376 | 1 | 3 |
-| book_walls_loose | retest_native | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 31 | 657 | -1 | 525 | -360 | 1376 | 1 | 3 |
-| channel | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 681 | 3651 | -768 | 948 | 2734 | 5375 | 1 | 3 |
-| channel | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 731 | 3717 | -414 | 129 | 1845 | 3898 | 1 | 3 |
-| channel | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 695 | 3253 | -687 | 480 | 1888 | 4822 | 1 | 3 |
-| channel | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 705 | 3193 | -741 | 141 | 1981 | 4742 | 1 | 3 |
-| channel | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 319 | 2451 | -40 | -904 | 1980 | 74 | 1 | 3 |
-| channel | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 319 | 2451 | -40 | -904 | 1980 | 74 | 1 | 3 |
-| channel | retest | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 488 | 3847 | -658 | -725 | -31 | 3628 | 1 | 3 |
-| channel | retest_native | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 488 | 3847 | -658 | -725 | -31 | 3628 | 1 | 3 |
-| fvg15 | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 188 | 3945 | -148 | -317 | 1449 | 3172 | 1 | 3 |
-| fvg15 | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 188 | 3945 | -148 | -317 | 1449 | 3172 | 1 | 3 |
-| fvg15 | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 179 | 4460 | -421 | 153 | 1819 | 3544 | 1 | 3 |
-| fvg15 | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 172 | 4624 | -258 | 241 | 2280 | 3548 | 1 | 3 |
-| fvg15 | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 178 | 1063 | -951 | 2 | -2437 | 1751 | 1 | 3 |
-| fvg15 | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 197 | 1748 | -922 | -425 | 1122 | 1414 | 1 | 3 |
-| fvg15 | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 158 | 2861 | -10 | 344 | -1206 | 2681 | 1 | 3 |
-| fvg15 | retest_native | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 170 | 2409 | -235 | -43 | -508 | 3001 | 1 | 3 |
-| fvg5 | break | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 445 | 2122 | -166 | 849 | -30 | 2808 | 1 | 2 |
-| fvg5 | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 457 | 1869 | -386 | 607 | 53 | 2487 | 1 | 2 |
-| fvg5 | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 265 | 1167 | -246 | -532 | 1509 | 1001 | 1 | 2 |
-| fvg5 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | sym15u / short | 120 | 948 | -82 | -1178 | -47 | 514 | 1 | 2 |
-| fvg5 | reject | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 447 | 1478 | -77 | 39 | 809 | 2201 | 1 | 2 |
-| fvg5 | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 447 | 1478 | -77 | 39 | 809 | 2201 | 1 | 2 |
-| fvg5 | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 114 | 775 | 327 | -149 | -259 | 734 | 1 | 2 |
-| fvg5 | retest_native | dol_350 | {"M": 10, "tol": 0.5} | plain60/60 / short | 241 | 609 | 475 | -1217 | -478 | 802 | 1 | 2 |
-| gaps | break | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 162 | 1868 | 135 | -51 | 279 | 2169 | 1 | 3 |
-| gaps | break_native | dol_6000 | {"n": 1, "k": 0.0} | sym15u / both | 162 | 1868 | 135 | -51 | 279 | 2169 | 1 | 3 |
-| gaps | false_break | dol_6000 | {"M": 2, "k": 0.5} | sym15u / both | 174 | 1551 | -64 | 32 | 356 | 1098 | 1 | 3 |
-| gaps | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | sym15u / both | 174 | 1429 | -66 | -43 | 452 | 1000 | 1 | 3 |
-| gaps | reject | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 191 | 1921 | 543 | -137 | -1532 | 2198 | 1 | 3 |
-| gaps | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / long | 102 | 599 | 206 | 751 | -883 | 518 | 1 | 3 |
-| gaps | retest | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 170 | 2115 | 559 | -46 | -146 | 2158 | 1 | 3 |
-| gaps | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 175 | 2163 | 435 | 29 | -230 | 2389 | 1 | 3 |
-| mmove | break | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 355 | 1761 | -8 | 736 | 1461 | 1837 | 1 | 3 |
-| mmove | break_native | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 355 | 1761 | 3 | 736 | 1461 | 1837 | 1 | 3 |
-| mmove | false_break | dol_350 | {"M": 1, "k": 0.0} | sym15u / both | 322 | 4674 | -803 | 888 | 1620 | 3258 | 1 | 3 |
-| mmove | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 322 | 5031 | -813 | 1377 | 2286 | 3597 | 1 | 3 |
-| mmove | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 274 | 2229 | -215 | -135 | -986 | 3788 | 1 | 3 |
-| mmove | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 296 | 1626 | -163 | 113 | -1948 | 2244 | 1 | 3 |
-| mmove | retest | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 266 | 3166 | -617 | 1628 | -199 | 3495 | 1 | 3 |
-| mmove | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 279 | 2802 | -598 | 1925 | -304 | 3173 | 1 | 3 |
-| ob15 | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 85 | 505 | 211 | 341 | 398 | 387 | 1 | 3 |
-| ob15 | break_native | dol_6000 | {"n": 3, "k": 0.5} | plain60/60 / both | 56 | 659 | 123 | 319 | 69 | 1073 | 1 | 3 |
-| ob15 | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 83 | 293 | 298 | 329 | 250 | 114 | 1 | 3 |
-| ob15 | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 83 | 293 | 298 | 329 | 250 | 114 | 1 | 3 |
-| ob15 | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 59 | 1016 | -445 | -109 | 212 | 1364 | 1 | 3 |
-| ob15 | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 79 | 1546 | -161 | -222 | 273 | 1825 | 1 | 3 |
-| ob15 | retest | dol_350 | {"M": 3, "tol": 0.0} | sym15u / both | 46 | 601 | -41 | -56 | 771 | 988 | 1 | 3 |
-| ob15 | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | plain60/60 / both | 43 | 702 | 134 | 200 | -0 | 871 | 1 | 3 |
-| ob5 | break | dol_350 | {"n": 3, "k": 0.5} | sym15u / long | 60 | 1272 | -347 | 24 | 1246 | 1557 | 1 | 3 |
-| ob5 | break_native | dol_350 | {"n": 3, "k": 0.5} | sym15u / long | 59 | 1571 | -502 | -31 | 1049 | 1663 | 1 | 3 |
-| ob5 | false_break | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 94 | 765 | 148 | 94 | 403 | 1194 | 1 | 3 |
-| ob5 | false_break_native | dol_6000 | {"M": 2, "k": 0.5} | sym15u / long | 33 | 818 | 43 | 313 | 741 | 1423 | 1 | 3 |
-| ob5 | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 198 | 976 | -212 | 157 | -57 | 1407 | 1 | 3 |
-| ob5 | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 284 | 1297 | -525 | -136 | 67 | 1508 | 1 | 3 |
-| ob5 | retest | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 173 | 800 | -69 | 38 | 1089 | 1019 | 1 | 3 |
-| ob5 | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | sym15u / short | 38 | 1077 | 36 | -74 | 468 | 938 | 1 | 3 |
-| open_range | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 35 | 402 | 131 | 489 | 393 | 196 | 1 | 3 |
-| open_range | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 35 | 402 | 131 | 489 | 393 | 196 | 1 | 3 |
-| open_range | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 33 | 403 | 85 | 478 | 333 | 318 | 1 | 3 |
-| open_range | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / both | 31 | 404 | 132 | 369 | 333 | 380 | 1 | 3 |
-| open_range | reject | dol_6000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 33 | 1062 | -9 | 211 | -364 | 975 | 1 | 3 |
-| open_range | reject_native | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 40 | 1038 | -156 | -484 | -86 | 687 | 1 | 3 |
-| open_range | retest | dol_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 37 | 1531 | 136 | 201 | -470 | 439 | 1 | 3 |
-| open_range | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | plain60/60 / both | 36 | 850 | -182 | 119 | 167 | 813 | 1 | 3 |
-| opens | break | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 340 | 2200 | 284 | 881 | -831 | 2564 | 1 | 2 |
-| opens | break_native | dol_350 | {"n": 1, "k": 0.0} | plain60/60 / both | 340 | 2200 | 284 | 881 | -831 | 2564 | 1 | 2 |
-| opens | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 202 | 1224 | 202 | -242 | 745 | 1853 | 1 | 2 |
-| opens | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 197 | 1695 | 271 | -441 | 1012 | 2322 | 1 | 2 |
-| opens | reject | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 95 | 1383 | -16 | -1184 | -1109 | 1522 | 1 | 2 |
-| opens | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 95 | 1383 | -16 | -1184 | -1109 | 1522 | 1 | 2 |
-| opens | retest | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 155 | 1359 | -551 | 1089 | 1666 | 811 | 1 | 2 |
-| opens | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 155 | 1359 | -551 | 1089 | 1666 | 811 | 1 | 2 |
-| prior_day | break | dol_350 | {"n": 2, "k": 0.25} | sym15u / both | 206 | 1769 | 453 | 1391 | -450 | 2321 | 1 | 3 |
-| prior_day | break_native | dol_350 | {"n": 1, "k": 0.0} | sym15u / both | 211 | 1208 | -386 | 547 | 1232 | 658 | 1 | 3 |
-| prior_day | false_break | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 409 | 1087 | -814 | -1204 | 832 | 2199 | 1 | 3 |
-| prior_day | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / both | 391 | 1278 | -826 | -1386 | 745 | 2079 | 1 | 3 |
-| prior_day | reject | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 61 | 732 | 341 | 145 | -621 | 1562 | 1 | 3 |
-| prior_day | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | plain60/60 / long | 99 | 722 | 47 | 395 | 77 | 1000 | 1 | 3 |
-| prior_day | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 248 | 1142 | -220 | -333 | 74 | 596 | 1 | 3 |
-| prior_day | retest_native | dol_350 | {"M": 6, "tol": 0.5} | sym15u / both | 185 | 1922 | -52 | 740 | -587 | 1894 | 1 | 3 |
-| profile_nodes | break | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 245 | 3278 | -116 | 558 | 760 | 4269 | 1 | 3 |
-| profile_nodes | break_native | dol_500 | {"n": 2, "k": 0.25} | sym15u / both | 255 | 3919 | -552 | 1081 | 1394 | 4316 | 1 | 3 |
-| profile_nodes | false_break | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / short | 264 | 1857 | -191 | 40 | -8 | 2744 | 1 | 3 |
-| profile_nodes | false_break_native | dol_350 | {"M": 2, "k": 0.5} | plain60/60 / short | 251 | 2287 | -168 | 75 | 88 | 3012 | 1 | 3 |
-| profile_nodes | reject | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 297 | 2635 | -163 | 192 | -170 | 3858 | 1 | 3 |
-| profile_nodes | reject_native | dol_500 | {"tol": 0.0, "conf": "close"} | sym15u / short | 149 | 2163 | -117 | -841 | -1175 | 2371 | 1 | 3 |
-| profile_nodes | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 423 | 3161 | -418 | 382 | 215 | 3926 | 1 | 3 |
-| profile_nodes | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 423 | 3161 | -418 | 382 | 215 | 3926 | 1 | 3 |
-| profile_va | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 398 | 1718 | -112 | 536 | 1488 | 1253 | 1 | 3 |
-| profile_va | break_native | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 475 | 1917 | -53 | -463 | 333 | 1269 | 1 | 3 |
-| profile_va | false_break | dol_6000 | {"M": 2, "k": 0.5} | sym15u / both | 200 | 1526 | -247 | 113 | 882 | 1355 | 1 | 3 |
-| profile_va | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 420 | 1707 | -542 | 507 | 134 | 2975 | 1 | 3 |
-| profile_va | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 232 | 2636 | -521 | -406 | -848 | 2708 | 1 | 3 |
-| profile_va | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 232 | 2636 | -521 | -406 | -848 | 2708 | 1 | 3 |
-| profile_va | retest | dol_6000 | {"M": 6, "tol": 0.5} | plain60/60 / both | 163 | 1251 | -128 | -94 | -297 | 1745 | 1 | 3 |
-| profile_va | retest_native | dol_500 | {"M": 10, "tol": 0.5} | plain60/60 / short | 203 | 1170 | -32 | -714 | 172 | 1735 | 1 | 3 |
-| round | break | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 713 | 1848 | 198 | -947 | 60 | 1418 | 1 | 3 |
-| round | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 655 | 1665 | 343 | 938 | 844 | 2518 | 1 | 3 |
-| round | false_break | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 370 | 2450 | -11 | 944 | 4241 | 1552 | 1 | 3 |
-| round | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | sym15u / both | 272 | 1949 | 84 | -647 | 1376 | 2899 | 1 | 3 |
-| round | reject | dol_6000 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 250 | 1602 | -108 | 145 | -303 | 2586 | 1 | 3 |
-| round | reject_native | dol_6000 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 388 | 1664 | -213 | 213 | 192 | 1929 | 1 | 3 |
-| round | retest | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / both | 658 | 2079 | -51 | -829 | 748 | 1759 | 1 | 3 |
-| round | retest_native | dol_500 | {"M": 6, "tol": 0.5} | plain60/60 / both | 761 | 2946 | 320 | -1498 | 1421 | 2063 | 1 | 3 |
-| session_hl | break | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 51 | 903 | 230 | 591 | -442 | 504 | 1 | 3 |
-| session_hl | break_native | dol_6000 | {"n": 1, "k": 0.0} | plain60/60 / both | 51 | 903 | 230 | 591 | -442 | 504 | 1 | 3 |
-| session_hl | false_break | dol_6000 | {"M": 2, "k": 0.5} | plain60/60 / both | 47 | 1025 | 224 | 645 | -462 | 687 | 1 | 3 |
-| session_hl | false_break_native | dol_6000 | {"M": 1, "k": 0.0} | plain60/60 / both | 49 | 1024 | 230 | 591 | -381 | 686 | 1 | 3 |
-| session_hl | reject | dol_6000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 34 | 227 | -313 | 305 | -644 | 374 | 1 | 3 |
-| session_hl | reject_native | dol_6000 | {"tol": 1.0, "conf": "body"} | sym15u / short | 33 | 331 | 63 | -210 | -319 | 222 | 1 | 3 |
-| session_hl | retest | dol_6000 | {"M": 10, "tol": 0.5} | plain60/60 / both | 30 | -16 | 93 | 249 | -727 | -345 | 1 | 3 |
-| session_hl | retest_native | dol_6000 | {"M": 6, "tol": 0.5} | plain60/60 / both | 36 | 489 | -123 | -8 | -176 | 227 | 1 | 3 |
-| trendline | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 277 | 2434 | 340 | -559 | -497 | 3214 | 1 | 2 |
-| trendline | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 277 | 2434 | 340 | -559 | -497 | 3214 | 1 | 2 |
-| trendline | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 304 | 2146 | 1041 | -922 | 1369 | 1170 | 1 | 2 |
-| trendline | false_break_native | dol_350 | {"M": 1, "k": 0.0} | sym15u / short | 119 | 1571 | 303 | -1496 | 251 | 616 | 1 | 2 |
-| trendline | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 140 | 1908 | -389 | -337 | -229 | 2503 | 1 | 2 |
-| trendline | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / short | 140 | 1908 | -389 | -337 | -229 | 2503 | 1 | 2 |
-| trendline | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / short | 107 | 2672 | -76 | -1151 | -251 | 3477 | 1 | 2 |
-| trendline | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / short | 110 | 2940 | -11 | -899 | -333 | 3003 | 1 | 2 |
-| uw_dp | break | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 310 | 1717 | 0 | 0 | 49 | 2853 | 1 | 2 |
-| uw_dp | break_native | dol_500 | {"n": 3, "k": 0.5} | plain60/60 / both | 320 | 2061 | 0 | 0 | 126 | 2720 | 1 | 2 |
-| uw_dp | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 179 | 979 | 0 | 0 | 627 | 1894 | 1 | 2 |
-| uw_dp | false_break_native | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 177 | 1735 | 0 | 0 | 627 | 2416 | 1 | 2 |
-| uw_dp | reject | dol_350 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 264 | 1687 | 0 | 0 | 385 | 2583 | 1 | 2 |
-| uw_dp | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 274 | 1267 | 0 | 0 | 217 | 1008 | 1 | 2 |
-| uw_dp | retest | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 237 | 1485 | 0 | 0 | 250 | 2636 | 1 | 2 |
-| uw_dp | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 197 | 1205 | 0 | 0 | 420 | 1530 | 1 | 2 |
-| uw_ndx | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 370 | 1233 | 0 | 519 | -89 | 788 | 1 | 3 |
-| uw_ndx | break_native | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 416 | 2248 | 0 | -82 | -1 | 1412 | 1 | 3 |
-| uw_ndx | false_break | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 369 | 1654 | 0 | 355 | -167 | 1210 | 1 | 3 |
-| uw_ndx | false_break_native | dol_500 | {"M": 1, "k": 0.0} | plain60/60 / both | 369 | 1654 | 0 | 355 | -167 | 1210 | 1 | 3 |
-| uw_ndx | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 175 | 2103 | 0 | -205 | -1815 | 1978 | 1 | 3 |
-| uw_ndx | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 188 | 2528 | 0 | 28 | -437 | 2103 | 1 | 3 |
-| uw_ndx | retest | dol_6000 | {"M": 10, "tol": 0.5} | plain60/60 / long | 123 | 932 | 0 | 15 | -161 | 507 | 1 | 3 |
-| uw_ndx | retest_native | dol_6000 | {"M": 10, "tol": 0.5} | plain60/60 / long | 149 | 1256 | 0 | 57 | -99 | 914 | 1 | 3 |
-| uw_qqq | break | dol_350 | {"n": 1, "k": 0.0} | sym15u / long | 119 | 1391 | 0 | 6 | 1919 | 2752 | 1 | 3 |
-| uw_qqq | break_native | dol_350 | {"n": 2, "k": 0.25} | plain60/60 / both | 468 | 1682 | 0 | 333 | 711 | 1189 | 1 | 3 |
-| uw_qqq | false_break | dol_500 | {"M": 2, "k": 0.5} | sym15u / both | 223 | 1783 | 0 | -571 | 2915 | 2764 | 1 | 3 |
-| uw_qqq | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / long | 119 | 1593 | 0 | -63 | 1807 | 2999 | 1 | 3 |
-| uw_qqq | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 211 | 4506 | 0 | -170 | -57 | 4909 | 1 | 3 |
-| uw_qqq | reject_native | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 232 | 2580 | 0 | 99 | 1133 | 3530 | 1 | 3 |
-| uw_qqq | retest | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 323 | 1461 | 0 | -38 | -30 | 1483 | 1 | 3 |
-| uw_qqq | retest_native | dol_350 | {"M": 3, "tol": 0.0} | plain60/60 / both | 323 | 1461 | 0 | -38 | -30 | 1483 | 1 | 3 |
-| vwap | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 509 | 3065 | -171 | -1042 | 1470 | 4312 | 1 | 3 |
-| vwap | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 509 | 3065 | -108 | -1042 | 1470 | 4312 | 1 | 3 |
-| vwap | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 514 | 3136 | -213 | -161 | 819 | 4342 | 1 | 3 |
-| vwap | false_break_native | dol_500 | {"M": 3, "k": 0.5} | plain60/60 / both | 502 | 3560 | -159 | -460 | 1086 | 4928 | 1 | 3 |
-| vwap | reject | dol_350 | {"tol": 0.0, "conf": "close"} | sym15u / both | 246 | 1568 | -789 | 490 | 2017 | 1500 | 1 | 3 |
-| vwap | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 262 | 2501 | 257 | 625 | -2602 | 3827 | 1 | 3 |
-| vwap | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / both | 224 | 2767 | 254 | 1471 | -222 | 3956 | 1 | 3 |
-| vwap | retest_native | dol_500 | {"M": 3, "tol": 0.0} | sym15u / both | 198 | 1958 | -637 | 341 | 217 | 3257 | 1 | 3 |
-| vwap_bands | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 309 | 2553 | 175 | 1747 | 1308 | 3048 | 1 | 2 |
-| vwap_bands | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 309 | 2553 | 241 | 1747 | 1308 | 3048 | 1 | 2 |
-| vwap_bands | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 313 | 1274 | -193 | 1294 | 1743 | 1871 | 1 | 2 |
-| vwap_bands | false_break_native | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 305 | 1998 | -205 | 1034 | 1833 | 2081 | 1 | 2 |
-| vwap_bands | reject | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 682 | 1921 | -376 | 513 | -471 | 1495 | 1 | 2 |
-| vwap_bands | reject_native | dol_350 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 682 | 1921 | -376 | 513 | -471 | 1495 | 1 | 2 |
-| vwap_bands | retest | dol_350 | {"M": 6, "tol": 0.5} | plain60/60 / both | 615 | 1270 | -314 | 1107 | 34 | 717 | 1 | 2 |
-| vwap_bands | retest_native | dol_500 | {"M": 6, "tol": 0.5} | sym15u / both | 296 | 1551 | 207 | -155 | 1355 | 1459 | 1 | 2 |
-| week_month | break | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 57 | 985 | -168 | -421 | 390 | 823 | 1 | 2 |
-| week_month | break_native | dol_500 | {"n": 1, "k": 0.0} | plain60/60 / both | 57 | 985 | -168 | -421 | 390 | 823 | 1 | 2 |
-| week_month | false_break | dol_350 | {"M": 2, "k": 0.5} | sym15u / both | 55 | 1076 | -235 | 336 | 681 | 1683 | 1 | 2 |
-| week_month | false_break_native | dol_350 | {"M": 3, "k": 0.5} | sym15u / both | 55 | 1001 | -179 | 400 | 681 | 1368 | 1 | 2 |
-| week_month | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 37 | 620 | 66 | 123 | -243 | 835 | 1 | 2 |
-| week_month | reject_native | dol_500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 42 | 610 | 98 | 653 | -477 | 1104 | 1 | 2 |
-| week_month | retest | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 34 | 884 | 87 | -568 | 7 | 762 | 1 | 2 |
-| week_month | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / both | 35 | 1012 | -0 | -718 | -236 | 1507 | 1 | 2 |
-| zones | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 190 | 2800 | 2 | 899 | -526 | 2742 | 1 | 2 |
-| zones | break_native | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 190 | 2800 | 2 | 899 | -526 | 2742 | 1 | 2 |
-| zones | false_break | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 305 | 1417 | -409 | 570 | -1138 | 1595 | 1 | 2 |
-| zones | false_break_native | dol_500 | {"M": 2, "k": 0.5} | plain60/60 / both | 297 | 1456 | -289 | 539 | -1248 | 1574 | 1 | 2 |
-| zones | reject | dol_500 | {"tol": 1.0, "conf": "body"} | sym15u / both | 167 | 1926 | 402 | -1176 | -923 | 1462 | 1 | 2 |
-| zones | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 224 | 1639 | 106 | -573 | 941 | 2606 | 1 | 2 |
-| zones | retest | dol_500 | {"M": 10, "tol": 0.5} | sym15u / short | 43 | 783 | -328 | -786 | -1522 | 886 | 1 | 2 |
-| zones | retest_native | dol_350 | {"M": 10, "tol": 0.5} | sym15u / short | 52 | 1217 | -117 | -803 | -1092 | 1742 | 1 | 2 |
+| sd5 | break | kagi_40 | {"n": 1, "F": 0} | sym15u / both | 30 | 485 | -56 | -17 | 715 | 994 | 1 | 134 |
+| sd5 | break_native | kagi_40 | {"n": 1, "F": 0} | sym15u / both | 30 | 485 | -56 | -17 | 715 | 994 | 1 | 134 |
+| sd5 | reject | tm600 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 31 | 397 | -300 | 94 | 41 | 634 | 1 | 134 |
+| sd5 | reject_native | tm600 | {"F": 2, "D": 15, "tol": 0.0} | plain60/60 / both | 31 | 397 | -300 | 94 | 41 | 634 | 1 | 134 |
+| sdx15 | break | vnorm_250 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 68 | 1310 | -123 | 355 | 1980 | 1822 | 1 | 134 |
+| sdx15 | lim_mid | trend_20 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 303 | 3630 | -249 | -670 | -865 | 3468 | 1 | 134 |
+| sdx15 | lim_prox | dol_350 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 318 | 4155 | 759 | 194 | -1585 | 2577 | 1 | 134 |
+| sdx15 | rej | mom_40 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 138 | 2818 | 13 | -624 | -601 | 3328 | 1 | 134 |
+| sdx15 | rej_flow | trend_20 | {"d": "E", "F": 9} | sym15u / both | 111 | 2275 | 39 | -418 | -673 | 3243 | 1 | 134 |
+| sdx15 | rej_native | tsf_10_30 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 203 | 3589 | 261 | -782 | -1712 | 2848 | 1 | 134 |
+| sdx15 | rej_zone | tsf_10_30 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 203 | 3589 | 261 | -782 | -1712 | 2848 | 1 | 134 |
+| sdx15 | retest | pnf_28 | {"d": "E", "M": 6, "tol": 0.5} | sym15u / both | 44 | 546 | -90 | -274 | 367 | 375 | 1 | 134 |
+| sdx3 | break | tib_15000 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 238 | 4193 | 331 | 942 | -437 | 2927 | 1 | 134 |
+| sdx3 | lim_mid | vrb_400 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 361 | 4777 | -1113 | 1932 | -2887 | 3527 | 1 | 134 |
+| sdx3 | lim_prox | kagi_10 | {"d": "E", "F": 9, "tgt": "r2"} | plain60/60 / both | 1050 | 6224 | -119 | -224 | -2213 | 5021 | 1 | 134 |
+| sdx3 | rej | kagi_10 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 305 | 3708 | -457 | -454 | -1839 | 2258 | 1 | 134 |
+| sdx3 | rej_flow | tsf_10_250 | {"d": "E", "F": 9} | sym15u / both | 119 | 2941 | -101 | 641 | -522 | 2535 | 1 | 134 |
+| sdx3 | rej_native | urenko_10 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 397 | 4669 | 123 | 34 | -3034 | 1867 | 1 | 134 |
+| sdx3 | rej_zone | urenko_10 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 397 | 4669 | 123 | 34 | -3034 | 1867 | 1 | 134 |
+| sdx3 | retest | swing_atr_0.4 | {"d": "A", "M": 6, "tol": 0.5} | plain60/60 / both | 420 | 3089 | -9 | 855 | 534 | 3890 | 1 | 134 |
+| sdx30 | break | trb_10000 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 43 | 971 | -38 | 138 | 295 | 830 | 1 | 134 |
+| sdx30 | lim_mid | wrenko_14 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 206 | 3133 | -150 | -817 | -949 | 1695 | 1 | 134 |
+| sdx30 | lim_prox | urenko_20 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 232 | 3270 | -189 | -1338 | -13 | 2950 | 1 | 134 |
+| sdx30 | rej | mom_10 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 171 | 2434 | -533 | -253 | -1571 | 1694 | 1 | 134 |
+| sdx30 | rej_flow | mom_10 | {"d": "E", "F": 9} | sym15u / both | 105 | 1918 | -277 | -67 | -1046 | 1638 | 1 | 134 |
+| sdx30 | rej_native | tsf_2_100 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 185 | 2793 | -747 | -611 | -619 | 1692 | 1 | 134 |
+| sdx30 | rej_zone | tsf_2_100 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 185 | 2793 | -747 | -611 | -619 | 1692 | 1 | 134 |
+| sdx5 | break | tsf_2_200 | {"d": "A", "F": 9, "n": 1} | sym15u / both | 176 | 3165 | -497 | 358 | -140 | 4580 | 1 | 134 |
+| sdx5 | lim_mid | mom_40 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 341 | 5035 | -630 | -1196 | -1515 | 4470 | 1 | 134 |
+| sdx5 | lim_prox | swing_atr_0.1 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 380 | 5638 | -16 | -1635 | -489 | 4947 | 1 | 134 |
+| sdx5 | rej | vrb_700 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 258 | 5300 | -710 | -111 | -394 | 5406 | 1 | 134 |
+| sdx5 | rej_flow | vnorm_80 | {"d": "E", "F": 9} | sym15u / both | 164 | 2906 | -268 | -1116 | 2474 | 2382 | 1 | 134 |
+| sdx5 | rej_native | vrb_700 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 284 | 4619 | -598 | -24 | -1073 | 5324 | 1 | 134 |
+| sdx5 | rej_zone | tsf_2_700 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 274 | 4379 | -137 | -630 | -3128 | 3574 | 1 | 134 |
+| sdx5 | retest | kagi_40 | {"d": "A", "M": 6, "tol": 0.5} | sym15u / short | 93 | 1465 | -6 | -476 | -174 | 1868 | 1 | 134 |
+| sdx60 | break | swing_pct_12 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 38 | 251 | -103 | -172 | -446 | 223 | 1 | 134 |
+| sdx60 | lim_mid | mom_28 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 83 | 1718 | -116 | -851 | -758 | 1275 | 1 | 134 |
+| sdx60 | lim_prox | trend_56 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 173 | 1658 | -160 | 231 | 904 | 1361 | 1 | 134 |
+| sdx60 | rej | vrb_400 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 46 | 2005 | -46 | -249 | 40 | 1993 | 1 | 134 |
+| sdx60 | rej_flow | vib_3500 | {"d": "E", "F": 9} | sym15u / short | 42 | 1429 | -1 | -565 | -282 | 1289 | 1 | 134 |
+| sdx60 | rej_native | swing_atr_0.15 | {"d": "A", "F": 0, "tol": 0.5} | sym15u / both | 48 | 2144 | -0 | -191 | -276 | 2365 | 1 | 134 |
+| sdx60 | rej_zone | wrenko_10 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / short | 64 | 1710 | 25 | -264 | -895 | 1797 | 1 | 134 |
+| sdx_renko28 | break | vrb_700 | {"d": "E", "F": 9, "n": 1} | sym15u / both | 182 | 3218 | 348 | 613 | 1501 | 3608 | 1 | 134 |
+| sdx_renko28 | lim_mid | trend_28 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 324 | 4579 | -195 | 1590 | -2548 | 5584 | 1 | 134 |
+| sdx_renko28 | lim_prox | vnorm_250 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 334 | 4687 | 280 | -1013 | -1569 | 3325 | 1 | 134 |
+| sdx_renko28 | rej | trb_1200 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 236 | 3259 | -398 | -918 | -1747 | 2058 | 1 | 134 |
+| sdx_renko28 | rej_flow | tib_3500 | {"d": "E", "F": 9} | sym15u / both | 191 | 2533 | 48 | -1879 | -559 | 2037 | 1 | 134 |
+| sdx_renko28 | rej_native | mom_10 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 329 | 3915 | -767 | -2279 | -4673 | 2869 | 1 | 134 |
+| sdx_renko28 | rej_zone | mom_10 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 329 | 3915 | -767 | -2279 | -4673 | 2869 | 1 | 134 |
+| sdx_renko28 | retest | kagi_56 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / both | 377 | 2189 | 230 | -226 | -1251 | 1966 | 1 | 134 |
+| sdx_rng28 | break | mrenko_20 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 803 | 5407 | 129 | 1213 | -529 | 4740 | 1 | 133 |
+| sdx_rng28 | lim_mid | vrb_400 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 386 | 3058 | -130 | 896 | 302 | 1004 | 1 | 133 |
+| sdx_rng28 | lim_prox | rv_12_8 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 673 | 4318 | 268 | 708 | -1115 | 2985 | 1 | 133 |
+| sdx_rng28 | rej | frenko_40 | {"d": "E", "F": 9, "tol": 0.5} | sym15u / both | 180 | 4551 | 663 | 859 | -858 | 6367 | 1 | 133 |
+| sdx_rng28 | rej_flow | vib_3500 | {"d": "E", "F": 0} | sym15u / both | 265 | 3825 | -544 | -84 | -2016 | 1194 | 1 | 133 |
+| sdx_rng28 | rej_native | trb_2000 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 270 | 3652 | -372 | 569 | 431 | 3892 | 1 | 133 |
+| sdx_rng28 | rej_zone | urenko_20 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 325 | 2693 | -208 | -802 | -2507 | 1921 | 1 | 133 |
+| sdx_rng28 | retest | trb_1200 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / both | 465 | 3796 | 271 | 707 | 1107 | 4161 | 1 | 133 |
+| sdx_vol1100 | break | tsf_2_1200 | {"d": "E", "F": 9, "n": 1} | plain60/60 / both | 398 | 3262 | -190 | 260 | 647 | 3853 | 1 | 134 |
+| sdx_vol1100 | lim_mid | vnorm_250 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 320 | 3352 | 18 | -51 | -1945 | 4844 | 1 | 134 |
+| sdx_vol1100 | lim_prox | kagi_10 | {"d": "E", "F": 0, "tgt": "opp"} | sym15u / both | 334 | 4466 | -175 | -58 | -998 | 5680 | 1 | 134 |
+| sdx_vol1100 | rej | dol_500 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 281 | 4086 | 117 | -233 | -2354 | 3347 | 1 | 134 |
+| sdx_vol1100 | rej_flow | trb_400 | {"d": "E", "F": 9} | sym15u / short | 138 | 2858 | -229 | -1146 | 27 | 3160 | 1 | 134 |
+| sdx_vol1100 | rej_native | swing_atr_0.1 | {"d": "E", "F": 0, "tol": 0.5} | sym15u / both | 309 | 4958 | -381 | -529 | -2743 | 4516 | 1 | 134 |
+| sdx_vol1100 | rej_zone | tsf_10_30 | {"d": "E", "F": 9, "tgt": "r2"} | sym15u / both | 268 | 4138 | 161 | -461 | -2226 | 4003 | 1 | 134 |
+| sdx_vol1100 | retest | urenko_40 | {"d": "E", "M": 6, "tol": 0.5} | plain60/60 / both | 273 | 2414 | 61 | -321 | 464 | 2757 | 1 | 134 |
+| fib15 | break | dol_350 | {"n": 3, "k": 0.5} | plain60/60 / both | 664 | 4358 | 1020 | 111 | 108 | 5473 | 1 | 134 |
+| fib15 | break_native | lbrk_3_10 | {"n": 1, "k": 0.0} | sym15u / both | 357 | 3199 | -503 | 800 | 2149 | 1847 | 1 | 134 |
+| fib15 | false_break | mom_14 | {"M": 2, "k": 0.5} | sym15u / both | 303 | 3606 | -141 | 703 | 54 | 3795 | 1 | 134 |
+| fib15 | false_break_native | tm60 | {"M": 3, "k": 0.5} | sym15u / both | 351 | 4160 | -305 | 559 | -388 | 5350 | 1 | 134 |
+| fib15 | pullback | frenko_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 187 | 2905 | -586 | 78 | -1531 | 2041 | 1 | 134 |
+| fib15 | pullback_native | frenko_28 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 327 | 2602 | -56 | 387 | -221 | 1036 | 1 | 134 |
+| fib15 | reject | urenko_10 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 583 | 3114 | 323 | -624 | 1153 | 3098 | 1 | 134 |
+| fib15 | reject_native | urenko_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 367 | 3684 | 770 | -1991 | 1912 | 3118 | 1 | 134 |
+| fib15 | retest | frenko_28 | {"M": 6, "tol": 0.5} | sym15u / both | 240 | 3328 | 623 | 999 | -465 | 4425 | 1 | 134 |
+| fib15 | retest_native | tib_3500 | {"M": 6, "tol": 0.5} | plain60/60 / both | 597 | 3357 | -702 | 1080 | -1031 | 2499 | 1 | 134 |
+| fib5 | break | frenko_40 | {"n": 2, "k": 0.25} | plain60/60 / both | 780 | 3710 | 255 | 1241 | -1391 | 4410 | 1 | 134 |
+| fib5 | break_native | swing_atr_0.15 | {"n": 2, "k": 0.25} | plain60/60 / both | 858 | 4087 | -178 | -548 | -767 | 2741 | 1 | 134 |
+| fib5 | false_break | trend_40 | {"M": 2, "k": 0.5} | plain60/60 / both | 657 | 3182 | -627 | 391 | 352 | 3890 | 1 | 134 |
+| fib5 | false_break_native | kagi_56 | {"M": 3, "k": 0.5} | sym15u / both | 298 | 3381 | 57 | 598 | -2618 | 1711 | 1 | 134 |
+| fib5 | pullback | mrenko_20 | {"tol": 1.0, "conf": "body"} | sym15u / both | 217 | 3450 | -194 | -957 | 412 | 4059 | 1 | 134 |
+| fib5 | pullback_native | tib_10000 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 450 | 3874 | -211 | 1122 | -126 | 4645 | 1 | 134 |
+| fib5 | reject | mom_40 | {"tol": 0.0, "conf": "close"} | plain60/60 / both | 581 | 3970 | -426 | -45 | -1263 | 2795 | 1 | 134 |
+| fib5 | reject_native | mom_10 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 856 | 4318 | 484 | 23 | -1089 | 5057 | 1 | 134 |
+| fib5 | retest | kagi_28 | {"M": 3, "tol": 0.0} | sym15u / both | 305 | 5432 | 117 | -762 | -4567 | 7004 | 1 | 134 |
+| fib5 | retest_native | kagi_28 | {"M": 3, "tol": 0.0} | sym15u / both | 305 | 5432 | 117 | -762 | -4567 | 7004 | 1 | 134 |
+| fib60 | break | urenko_14 | {"n": 3, "k": 0.5} | sym15u / both | 263 | 4046 | -15 | -506 | 1369 | 4306 | 1 | 134 |
+| fib60 | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 556 | 4408 | -100 | 188 | -541 | 3433 | 1 | 134 |
+| fib60 | false_break | lbrk_3_40 | {"M": 2, "k": 0.5} | plain60/60 / both | 430 | 2589 | -24 | 1523 | -232 | 2171 | 1 | 134 |
+| fib60 | false_break_native | lbrk_3_40 | {"M": 3, "k": 0.5} | plain60/60 / both | 415 | 2559 | -102 | 1257 | -523 | 1966 | 1 | 134 |
+| fib60 | pullback | tsf_10_30 | {"tol": 0.5, "conf": "body"} | sym15u / both | 96 | 2647 | 307 | -270 | -1301 | 2451 | 1 | 134 |
+| fib60 | pullback_native | mom_80 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 190 | 2738 | 33 | 315 | 981 | 2462 | 1 | 134 |
+| fib60 | reject | swing_atr_0.1 | {"tol": 1.0, "conf": "body"} | sym15u / both | 281 | 4096 | 418 | -1825 | -400 | 4799 | 1 | 134 |
+| fib60 | reject_native | swing_atr_0.1 | {"tol": 0.5, "conf": "body"} | sym15u / both | 284 | 3282 | -295 | -1069 | -55 | 4124 | 1 | 134 |
+| fib60 | retest | trb_1200 | {"M": 10, "tol": 0.5} | plain60/60 / both | 390 | 2616 | -304 | 177 | -135 | 2965 | 1 | 134 |
+| fib60 | retest_native | mom_10 | {"M": 6, "tol": 0.5} | sym15u / both | 272 | 2841 | -12 | 884 | -73 | 2425 | 1 | 134 |
+| fibr_dev | break | pasl_20 | {"n": 1, "k": 0.0} | sym15u / both | 325 | 3487 | 337 | -211 | -1561 | 3962 | 1 | 133 |
+| fibr_dev | break_native | pasl_20 | {"n": 1, "k": 0.0} | sym15u / both | 325 | 3487 | 337 | -211 | -1561 | 3962 | 1 | 133 |
+| fibr_dev | false_break | tsf_10_120 | {"M": 2, "k": 0.5} | plain60/60 / both | 466 | 3802 | -217 | 820 | 1602 | 4205 | 1 | 133 |
+| fibr_dev | false_break_native | tsf_10_120 | {"M": 3, "k": 0.5} | plain60/60 / both | 443 | 3564 | -433 | 665 | 1357 | 3618 | 1 | 133 |
+| fibr_dev | reject | frenko_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 268 | 3144 | -189 | 873 | -2406 | 3760 | 1 | 133 |
+| fibr_dev | reject_native | frenko_40 | {"tol": 0.5, "conf": "body"} | sym15u / both | 285 | 4083 | -588 | 684 | -1434 | 4699 | 1 | 133 |
+| fibr_dev | retest | swing_atr_0.1 | {"M": 3, "tol": 0.0} | plain60/60 / both | 809 | 3304 | -574 | -1306 | -1464 | 4834 | 1 | 133 |
+| fibr_dev | retest_native | tsf_2_200 | {"M": 10, "tol": 0.5} | plain60/60 / both | 753 | 3552 | -131 | -529 | -1578 | 4257 | 1 | 133 |
+| fibr_ib | break | tsf_10_120 | {"n": 1, "k": 0.0} | plain60/60 / both | 69 | 1378 | -230 | 257 | 192 | 1556 | 1 | 134 |
+| fibr_ib | break_native | tsf_10_120 | {"n": 1, "k": 0.0} | plain60/60 / both | 69 | 1378 | -230 | 257 | 192 | 1556 | 1 | 134 |
+| fibr_ib | false_break | vnorm_40 | {"M": 3, "k": 0.5} | plain60/60 / both | 70 | 1392 | -102 | 578 | 387 | 1289 | 1 | 134 |
+| fibr_ib | false_break_native | tsf_10_120 | {"M": 1, "k": 0.0} | plain60/60 / both | 69 | 1378 | -230 | 257 | 192 | 1556 | 1 | 134 |
+| fibr_ib | reject | tib_40000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 48 | 1387 | -172 | 179 | 115 | 1737 | 1 | 134 |
+| fibr_ib | reject_native | pnf_28 | {"tol": 0.5, "conf": "body"} | sym15u / both | 45 | 1206 | 460 | -101 | 173 | 929 | 1 | 134 |
+| fibr_ib | retest | tib_40000 | {"M": 6, "tol": 0.5} | sym15u / both | 35 | 1852 | -259 | -56 | 317 | 2356 | 1 | 134 |
+| fibr_ib | retest_native | tib_40000 | {"M": 6, "tol": 0.5} | sym15u / both | 46 | 1753 | -130 | -119 | 676 | 2334 | 1 | 134 |
+| fibr_on | break | vnorm_40 | {"n": 1, "k": 0.0} | sym15u / both | 59 | 1669 | 73 | 1135 | 1149 | 2003 | 1 | 134 |
+| fibr_on | break_native | vnorm_40 | {"n": 1, "k": 0.0} | sym15u / both | 59 | 1669 | 73 | 1135 | 1149 | 2003 | 1 | 134 |
+| fibr_on | false_break | vnorm_40 | {"M": 2, "k": 0.5} | sym15u / both | 58 | 1790 | 3 | 1120 | 1164 | 2123 | 1 | 134 |
+| fibr_on | false_break_native | vnorm_40 | {"M": 1, "k": 0.0} | sym15u / both | 59 | 1669 | 73 | 1135 | 1149 | 2003 | 1 | 134 |
+| fibr_on | reject | trb_10000 | {"tol": 0.0, "conf": "close"} | sym15u / both | 51 | 1325 | 37 | 188 | 90 | 1432 | 1 | 134 |
+| fibr_on | reject_native | pnf_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 37 | 1587 | -6 | 47 | -1673 | 1060 | 1 | 134 |
+| fibr_on | retest | vnorm_40 | {"M": 10, "tol": 0.5} | sym15u / both | 38 | 1311 | 58 | -602 | -242 | 1399 | 1 | 134 |
+| fibr_on | retest_native | tib_40000 | {"M": 10, "tol": 0.5} | sym15u / both | 43 | 1379 | 241 | -496 | 279 | 1605 | 1 | 134 |
+| fibr_or | break | urenko_80 | {"n": 1, "k": 0.0} | sym15u / both | 74 | 1194 | 169 | -60 | 437 | 2215 | 1 | 134 |
+| fibr_or | break_native | urenko_80 | {"n": 1, "k": 0.0} | sym15u / both | 74 | 1194 | 169 | -60 | 437 | 2215 | 1 | 134 |
+| fibr_or | false_break | tsf_10_120 | {"M": 1, "k": 0.0} | plain60/60 / both | 62 | 1145 | -11 | 440 | 215 | 1570 | 1 | 134 |
+| fibr_or | false_break_native | tsf_10_120 | {"M": 1, "k": 0.0} | plain60/60 / both | 62 | 1145 | -11 | 440 | 215 | 1570 | 1 | 134 |
+| fibr_or | reject | tsf_10_250 | {"tol": 0.0, "conf": "close"} | sym15u / both | 43 | 1219 | -13 | -154 | -144 | 1109 | 1 | 134 |
+| fibr_or | reject_native | tsf_10_250 | {"tol": 0.0, "conf": "close"} | sym15u / both | 43 | 1219 | -13 | -154 | -144 | 1109 | 1 | 134 |
+| fibr_or | retest | urenko_80 | {"M": 6, "tol": 0.5} | sym15u / both | 44 | 1143 | 260 | -956 | -170 | 1606 | 1 | 134 |
+| fibr_or | retest_native | urenko_80 | {"M": 10, "tol": 0.5} | sym15u / both | 63 | 1342 | 216 | -1025 | -198 | 1902 | 1 | 134 |
+| fibr_pd | break | tsf_2_200 | {"n": 2, "k": 0.25} | sym15u / both | 272 | 3224 | 252 | 452 | -272 | 3839 | 1 | 133 |
+| fibr_pd | break_native | tib_6000 | {"n": 3, "k": 0.5} | plain60/60 / both | 541 | 3406 | 408 | 680 | 362 | 4201 | 1 | 133 |
+| fibr_pd | false_break | kagi_10 | {"M": 2, "k": 0.5} | plain60/60 / both | 678 | 3579 | -1005 | -279 | 981 | 5723 | 1 | 133 |
+| fibr_pd | false_break_native | pasl_10 | {"M": 2, "k": 0.5} | plain60/60 / both | 615 | 3470 | -1321 | -135 | 597 | 3099 | 1 | 133 |
+| fibr_pd | reject | tsf_5_100 | {"tol": 0.0, "conf": "close"} | sym15u / both | 252 | 3759 | 10 | -623 | 35 | 2470 | 1 | 133 |
+| fibr_pd | reject_native | tsf_2_100 | {"tol": 1.0, "conf": "body"} | sym15u / both | 321 | 4598 | -132 | -1095 | -956 | 6235 | 1 | 133 |
+| fibr_pd | retest | kagi_28 | {"M": 6, "tol": 0.5} | plain60/60 / both | 603 | 2661 | 78 | 584 | 477 | 2260 | 1 | 133 |
+| fibr_pd | retest_native | kagi_28 | {"M": 10, "tol": 0.5} | plain60/60 / both | 686 | 3100 | 305 | 253 | 787 | 3272 | 1 | 133 |
+| piv_cama | break | trb_700 | {"n": 1, "k": 0.0} | plain60/60 / both | 666 | 4029 | -74 | 797 | -1859 | 4279 | 1 | 133 |
+| piv_cama | break_native | trb_700 | {"n": 1, "k": 0.0} | plain60/60 / both | 666 | 4029 | -74 | 797 | -1859 | 4279 | 1 | 133 |
+| piv_cama | false_break | mom_40 | {"M": 2, "k": 0.5} | plain60/60 / both | 697 | 2819 | -476 | 199 | -1797 | 4108 | 1 | 133 |
+| piv_cama | false_break_native | kagi_14 | {"M": 3, "k": 0.5} | plain60/60 / both | 832 | 3200 | -1113 | -1440 | 84 | 4151 | 1 | 133 |
+| piv_cama | reject | tsf_10_30 | {"tol": 0.5, "conf": "body"} | sym15u / both | 257 | 3915 | 292 | 193 | 1382 | 3245 | 1 | 133 |
+| piv_cama | reject_native | vrb_400 | {"tol": 1.0, "conf": "body"} | sym15u / both | 343 | 3789 | -60 | -267 | -488 | 5147 | 1 | 133 |
+| piv_cama | retest | swing_atr_0.25 | {"M": 10, "tol": 0.5} | plain60/60 / both | 762 | 3986 | -81 | -205 | -81 | 4658 | 1 | 133 |
+| piv_cama | retest_native | pnf_5 | {"M": 10, "tol": 0.5} | plain60/60 / both | 751 | 4190 | -481 | -909 | -37 | 3794 | 1 | 133 |
+| piv_floor | break | pnf_5 | {"n": 1, "k": 0.0} | plain60/60 / both | 520 | 3642 | 216 | 77 | 945 | 4099 | 1 | 134 |
+| piv_floor | break_native | pnf_5 | {"n": 1, "k": 0.0} | plain60/60 / both | 520 | 3642 | 216 | 77 | 945 | 4099 | 1 | 134 |
+| piv_floor | false_break | pasl_10 | {"M": 2, "k": 0.5} | plain60/60 / both | 561 | 3679 | -777 | -376 | 847 | 3652 | 1 | 134 |
+| piv_floor | false_break_native | kagi_10 | {"M": 1, "k": 0.0} | plain60/60 / both | 553 | 3592 | -577 | -783 | 419 | 3557 | 1 | 134 |
+| piv_floor | reject | tsf_2_100 | {"tol": 0.5, "conf": "body"} | sym15u / both | 248 | 2934 | -335 | -1028 | -1036 | 2875 | 1 | 134 |
+| piv_floor | reject_native | urenko_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 222 | 2515 | 703 | -945 | -1135 | 3210 | 1 | 134 |
+| piv_floor | retest | kagi_14 | {"M": 10, "tol": 0.5} | plain60/60 / both | 468 | 3194 | -7 | 722 | -1698 | 3884 | 1 | 134 |
+| piv_floor | retest_native | mrenko_10 | {"M": 6, "tol": 0.5} | sym15u / both | 257 | 2992 | 134 | -1048 | 1326 | 4059 | 1 | 134 |
+| piv_wf | break | mom_80 | {"n": 1, "k": 0.0} | plain60/60 / both | 438 | 2888 | -650 | 29 | 1956 | 2522 | 1 | 133 |
+| piv_wf | break_native | mom_80 | {"n": 1, "k": 0.0} | plain60/60 / both | 438 | 2888 | -650 | 29 | 1956 | 2522 | 1 | 133 |
+| piv_wf | false_break | mom_80 | {"M": 1, "k": 0.0} | plain60/60 / both | 463 | 3491 | -457 | 754 | 1343 | 3641 | 1 | 133 |
+| piv_wf | false_break_native | trb_400 | {"M": 3, "k": 0.5} | sym15u / both | 316 | 3723 | -1249 | -1651 | 2310 | 4403 | 1 | 133 |
+| piv_wf | reject | mom_10 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 597 | 2741 | -381 | -693 | -1909 | 2273 | 1 | 133 |
+| piv_wf | reject_native | kagi_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 294 | 3050 | -355 | -1518 | -2651 | 4373 | 1 | 133 |
+| piv_wf | retest | mom_10 | {"M": 10, "tol": 0.5} | plain60/60 / both | 536 | 3303 | -667 | 1072 | 99 | 3500 | 1 | 133 |
+| piv_wf | retest_native | mrenko_14 | {"M": 6, "tol": 0.5} | sym15u / both | 246 | 4286 | -12 | 529 | -29 | 5442 | 1 | 133 |
+| swcluster | break | tsf_10_30 | {"n": 3, "k": 0.5} | sym15u / both | 48 | 1609 | 130 | -411 | 582 | 2484 | 1 | 134 |
+| swcluster | break_native | swing_atr_0.25 | {"n": 1, "k": 0.0} | sym15u / both | 55 | 1048 | -268 | -524 | 1787 | 1907 | 1 | 134 |
+| swcluster | false_break | swing_atr_0.25 | {"M": 1, "k": 0.0} | sym15u / both | 66 | 1486 | -138 | -385 | 1736 | 2314 | 1 | 134 |
+| swcluster | false_break_native | swing_atr_0.25 | {"M": 1, "k": 0.0} | sym15u / both | 66 | 1486 | -138 | -385 | 1736 | 2314 | 1 | 134 |
+| swcluster | reject | trb_240 | {"tol": 0.0, "conf": "close"} | sym15u / both | 51 | 1043 | -307 | -224 | -1601 | 36 | 1 | 134 |
+| swcluster | reject_native | tsf_5_100 | {"tol": 0.5, "conf": "body"} | sym15u / both | 52 | 1389 | 78 | -389 | -349 | 1565 | 1 | 134 |
+| swcluster | retest | mom_14 | {"M": 6, "tol": 0.5} | sym15u / both | 51 | 1397 | -236 | 108 | -129 | 1648 | 1 | 134 |
+| swcluster | retest_native | tib_6000 | {"M": 10, "tol": 0.5} | sym15u / both | 49 | 1406 | -21 | 49 | -142 | 1821 | 1 | 134 |
+| swsr15 | break | urenko_28 | {"n": 3, "k": 0.5} | plain60/60 / both | 607 | 2835 | -125 | 665 | 1504 | 4520 | 1 | 133 |
+| swsr15 | break_native | dol_500 | {"n": 2, "k": 0.25} | plain60/60 / both | 639 | 2579 | 273 | 977 | -86 | 2926 | 1 | 133 |
+| swsr15 | false_break | tib_2000 | {"M": 2, "k": 0.5} | sym15u / both | 303 | 2628 | 435 | -633 | -427 | 3511 | 1 | 133 |
+| swsr15 | false_break_native | pasl_20 | {"M": 3, "k": 0.5} | sym15u / both | 315 | 3974 | 50 | -937 | -1381 | 5408 | 1 | 133 |
+| swsr15 | reject | vnorm_80 | {"tol": 0.5, "conf": "body"} | sym15u / both | 215 | 3510 | -164 | -304 | 405 | 3543 | 1 | 133 |
+| swsr15 | reject_native | dol_500 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 754 | 3070 | 146 | 508 | -2024 | 2007 | 1 | 133 |
+| swsr15 | retest | vnorm_80 | {"M": 10, "tol": 0.5} | sym15u / both | 224 | 3094 | 106 | 300 | 645 | 3414 | 1 | 133 |
+| swsr15 | retest_native | swing_atr_0.1 | {"M": 3, "tol": 0.0} | sym15u / both | 298 | 2885 | -305 | 427 | -417 | 2401 | 1 | 133 |
+| swsr5 | break | mom_28 | {"n": 3, "k": 0.5} | plain60/60 / both | 826 | 4061 | 424 | 736 | 2166 | 4059 | 1 | 133 |
+| swsr5 | break_native | trend_20 | {"n": 3, "k": 0.5} | plain60/60 / both | 786 | 3576 | 63 | 1796 | 1372 | 4927 | 1 | 133 |
+| swsr5 | false_break | pasl_20 | {"M": 3, "k": 0.5} | sym15u / both | 341 | 3575 | -679 | 523 | -2251 | 3995 | 1 | 133 |
+| swsr5 | false_break_native | pasl_20 | {"M": 1, "k": 0.0} | sym15u / both | 341 | 3368 | -712 | 29 | -2237 | 3676 | 1 | 133 |
+| swsr5 | reject | pnf_5 | {"tol": 1.0, "conf": "body"} | sym15u / both | 228 | 4159 | 82 | 315 | 42 | 4336 | 1 | 133 |
+| swsr5 | reject_native | tsf_10_120 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 425 | 3778 | 48 | 77 | 1211 | 5880 | 1 | 133 |
+| swsr5 | retest | mom_28 | {"M": 6, "tol": 0.5} | sym15u / both | 302 | 4517 | 270 | -698 | -1335 | 6504 | 1 | 133 |
+| swsr5 | retest_native | tsf_25_20 | {"M": 10, "tol": 0.5} | plain60/60 / both | 343 | 3982 | -56 | 268 | 1201 | 5597 | 1 | 133 |
+| swsr60 | break | mom_40 | {"n": 1, "k": 0.0} | plain60/60 / both | 316 | 2257 | 397 | 281 | 363 | 3643 | 1 | 133 |
+| swsr60 | break_native | mom_40 | {"n": 1, "k": 0.0} | plain60/60 / both | 316 | 2257 | 397 | 281 | 363 | 3643 | 1 | 133 |
+| swsr60 | false_break | lbrk_3_20 | {"M": 1, "k": 0.0} | plain60/60 / both | 359 | 3080 | 63 | -144 | 856 | 5035 | 1 | 133 |
+| swsr60 | false_break_native | lbrk_3_20 | {"M": 1, "k": 0.0} | plain60/60 / both | 359 | 3080 | 63 | -144 | 856 | 5035 | 1 | 133 |
+| swsr60 | reject | tsf_2_100 | {"tol": 0.0, "conf": "close"} | sym15u / both | 193 | 1643 | -1261 | -1043 | 83 | 1731 | 1 | 133 |
+| swsr60 | reject_native | trb_6000 | {"tol": 1.0, "conf": "body"} | plain60/60 / short | 135 | 1710 | 56 | -724 | -178 | 1785 | 1 | 133 |
+| swsr60 | retest | vrb_700 | {"M": 10, "tol": 0.5} | plain60/60 / both | 278 | 2336 | -13 | -70 | -477 | 2897 | 1 | 133 |
+| swsr60 | retest_native | urenko_40 | {"M": 6, "tol": 0.5} | plain60/60 / both | 254 | 2089 | 120 | -274 | -719 | 2097 | 1 | 133 |
+| stack | break | mom_20 | {"k": 3, "cw": 1.0} | sym15u / both | 158 | 4433 | -1105 | 219 | 562 | 4615 | 1 | 133 |
+| stack | break_native | trb_240 | {"k": 3, "cw": 1.0} | sym15u / both | 220 | 4827 | -702 | 640 | 1147 | 5289 | 1 | 133 |
+| stack | reject | tsf_5_50 | {"k": 2, "cw": 0.5} | sym15u / both | 227 | 3195 | 174 | -1997 | -618 | 3322 | 1 | 133 |
+| stack | reject_native | vnorm_80 | {"k": 3, "cw": 1.0} | sym15u / both | 266 | 3272 | -113 | -258 | -1952 | 383 | 1 | 133 |
+| book_walls | break | kagi_14 | {"n": 1, "k": 0.0} | plain60/60 / both | 126 | 1050 | -96 | -1190 | -1463 | 1196 | 1 | 132 |
+| book_walls | break_native | kagi_14 | {"n": 1, "k": 0.0} | plain60/60 / both | 126 | 1050 | -96 | -1190 | -1463 | 1196 | 1 | 132 |
+| book_walls | false_break | swing_atr_0.15 | {"M": 1, "k": 0.0} | sym15u / both | 31 | 500 | -250 | 867 | -330 | 49 | 1 | 132 |
+| book_walls | false_break_native | swing_atr_0.15 | {"M": 1, "k": 0.0} | sym15u / both | 31 | 500 | -250 | 867 | -330 | 49 | 1 | 132 |
+| book_walls | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 53 | 1041 | -386 | 921 | 486 | 1354 | 1 | 132 |
+| book_walls | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / long | 38 | 1209 | -506 | 888 | 307 | 1604 | 1 | 132 |
+| book_walls | retest | swing_atr_0.1 | {"M": 10, "tol": 0.5} | sym15u / long | 30 | 417 | -67 | 295 | -235 | 776 | 1 | 132 |
+| book_walls | retest_native | swing_atr_0.1 | {"M": 10, "tol": 0.5} | sym15u / long | 31 | 301 | 2 | 487 | -265 | 840 | 1 | 132 |
+| book_walls_loose | break | rv_12_8 | {"n": 2, "k": 0.25} | sym15u / both | 164 | 2186 | -513 | 795 | 1536 | 2532 | 1 | 135 |
+| book_walls_loose | break_native | rv_12_8 | {"n": 2, "k": 0.25} | sym15u / both | 165 | 2180 | -643 | 542 | 1611 | 2561 | 1 | 135 |
+| book_walls_loose | false_break | vib_2000 | {"M": 3, "k": 0.5} | sym15u / both | 77 | 2023 | -1249 | -345 | -729 | 1888 | 1 | 135 |
+| book_walls_loose | false_break_native | vib_2000 | {"M": 1, "k": 0.0} | sym15u / both | 70 | 1916 | -467 | -943 | 49 | 1098 | 1 | 135 |
+| book_walls_loose | reject | time_s_30 | {"tol": 1.0, "conf": "body"} | sym15u / both | 330 | 3337 | -1111 | -279 | -2930 | 3893 | 1 | 135 |
+| book_walls_loose | reject_native | time_s_30 | {"tol": 1.0, "conf": "body"} | sym15u / both | 328 | 2347 | -1214 | -1153 | -2091 | 2607 | 1 | 135 |
+| book_walls_loose | retest | tm60 | {"M": 3, "tol": 0.0} | sym15u / both | 75 | 1549 | -1293 | -657 | 353 | 745 | 1 | 135 |
+| book_walls_loose | retest_native | time_s_30 | {"M": 10, "tol": 0.5} | sym15u / both | 252 | 1713 | -325 | -115 | -592 | 2581 | 1 | 135 |
+| channel | break | mom_14 | {"n": 2, "k": 0.25} | plain60/60 / both | 734 | 3797 | -1364 | 1364 | 3404 | 3155 | 1 | 134 |
+| channel | break_native | tsf_2_100 | {"n": 2, "k": 0.25} | plain60/60 / both | 737 | 3833 | -508 | 1476 | 1061 | 4679 | 1 | 134 |
+| channel | false_break | pnf_5 | {"M": 1, "k": 0.0} | plain60/60 / both | 825 | 4523 | -84 | 780 | 1351 | 6011 | 1 | 134 |
+| channel | false_break_native | pnf_5 | {"M": 1, "k": 0.0} | plain60/60 / both | 825 | 4523 | -84 | 780 | 1351 | 6011 | 1 | 134 |
+| channel | reject | tsf_2_100 | {"tol": 1.0, "conf": "body"} | sym15u / both | 336 | 3196 | -84 | -1302 | -665 | 2077 | 1 | 134 |
+| channel | reject_native | tm60 | {"tol": 1.0, "conf": "body"} | sym15u / both | 399 | 3625 | -2001 | -1316 | -1128 | 2216 | 1 | 134 |
+| channel | retest | dol_500 | {"M": 3, "tol": 0.0} | plain60/60 / both | 488 | 3847 | -658 | -725 | -31 | 3628 | 1 | 134 |
+| channel | retest_native | tsf_2_100 | {"M": 10, "tol": 0.5} | sym15u / both | 325 | 4193 | -588 | 1011 | 1530 | 4215 | 1 | 134 |
+| fvg15 | break | tsf_5_50 | {"n": 1, "k": 0.0} | sym15u / both | 171 | 4895 | 20 | -198 | 1446 | 5209 | 1 | 134 |
+| fvg15 | break_native | tsf_5_50 | {"n": 1, "k": 0.0} | sym15u / both | 171 | 4895 | 20 | -198 | 1446 | 5209 | 1 | 134 |
+| fvg15 | false_break | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 179 | 4460 | -421 | 153 | 1819 | 3544 | 1 | 134 |
+| fvg15 | false_break_native | dol_500 | {"M": 3, "k": 0.5} | sym15u / both | 172 | 4624 | -258 | 241 | 2280 | 3548 | 1 | 134 |
+| fvg15 | reject | tib_3500 | {"tol": 0.5, "conf": "body"} | sym15u / both | 167 | 2895 | -372 | 777 | -385 | 2670 | 1 | 134 |
+| fvg15 | reject_native | mrenko_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 192 | 3238 | -531 | 176 | 1230 | 3572 | 1 | 134 |
+| fvg15 | retest | vrb_400 | {"M": 6, "tol": 0.5} | sym15u / both | 176 | 4311 | -153 | 822 | -98 | 4262 | 1 | 134 |
+| fvg15 | retest_native | vrb_400 | {"M": 6, "tol": 0.5} | sym15u / both | 178 | 4081 | -555 | 1076 | -732 | 4005 | 1 | 134 |
+| fvg5 | break | frenko_28 | {"n": 2, "k": 0.25} | plain60/60 / both | 450 | 3449 | 423 | 609 | -1560 | 5044 | 1 | 134 |
+| fvg5 | break_native | frenko_28 | {"n": 2, "k": 0.25} | plain60/60 / both | 461 | 3420 | 327 | 253 | -1454 | 4831 | 1 | 134 |
+| fvg5 | false_break | tib_6000 | {"M": 1, "k": 0.0} | sym15u / both | 232 | 3330 | 32 | -321 | -292 | 3262 | 1 | 134 |
+| fvg5 | false_break_native | tib_6000 | {"M": 1, "k": 0.0} | sym15u / both | 232 | 3330 | 35 | -321 | -292 | 3262 | 1 | 134 |
+| fvg5 | reject | mrenko_10 | {"tol": 1.0, "conf": "body"} | sym15u / both | 326 | 5293 | -657 | -3 | -1020 | 7490 | 1 | 134 |
+| fvg5 | reject_native | mrenko_10 | {"tol": 1.0, "conf": "body"} | sym15u / both | 345 | 4619 | -963 | -126 | -1590 | 6845 | 1 | 134 |
+| fvg5 | retest | wrenko_10 | {"M": 6, "tol": 0.5} | sym15u / both | 258 | 3156 | -584 | -548 | -2079 | 4493 | 1 | 134 |
+| fvg5 | retest_native | trend_10 | {"M": 6, "tol": 0.5} | sym15u / both | 271 | 3689 | -525 | -298 | -233 | 4918 | 1 | 134 |
+| gaps | break | trb_400 | {"n": 1, "k": 0.0} | plain60/60 / both | 341 | 3293 | 221 | 174 | 1807 | 3529 | 1 | 134 |
+| gaps | break_native | trb_400 | {"n": 1, "k": 0.0} | plain60/60 / both | 341 | 3293 | 221 | 174 | 1807 | 3529 | 1 | 134 |
+| gaps | false_break | swing_atr_0.15 | {"M": 1, "k": 0.0} | plain60/60 / both | 427 | 4246 | -448 | -197 | 465 | 5311 | 1 | 134 |
+| gaps | false_break_native | swing_atr_0.15 | {"M": 1, "k": 0.0} | plain60/60 / both | 427 | 4246 | -448 | -197 | 465 | 5311 | 1 | 134 |
+| gaps | reject | mrenko_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 129 | 2273 | 361 | 369 | -613 | 1685 | 1 | 134 |
+| gaps | reject_native | mrenko_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 142 | 1958 | 164 | -170 | 120 | 1606 | 1 | 134 |
+| gaps | retest | swing_atr_0.15 | {"M": 10, "tol": 0.5} | plain60/60 / both | 347 | 2225 | 648 | -536 | -268 | 1270 | 1 | 134 |
+| gaps | retest_native | kagi_14 | {"M": 6, "tol": 0.5} | plain60/60 / both | 377 | 2867 | 373 | -484 | 328 | 2569 | 1 | 134 |
+| mmove | break | frenko_28 | {"n": 2, "k": 0.25} | plain60/60 / both | 575 | 3266 | -125 | -274 | 199 | 3622 | 1 | 134 |
+| mmove | break_native | trb_1200 | {"n": 3, "k": 0.5} | plain60/60 / both | 421 | 3177 | 228 | 445 | 1308 | 3877 | 1 | 134 |
+| mmove | false_break | trb_2000 | {"M": 2, "k": 0.5} | plain60/60 / both | 637 | 5031 | 35 | -1598 | -3264 | 5130 | 1 | 134 |
+| mmove | false_break_native | trb_2000 | {"M": 2, "k": 0.5} | plain60/60 / both | 621 | 5157 | 107 | -2057 | -3001 | 5215 | 1 | 134 |
+| mmove | reject | mom_10 | {"tol": 0.0, "conf": "close"} | sym15u / both | 272 | 3907 | 91 | -790 | 1419 | 3301 | 1 | 134 |
+| mmove | reject_native | mom_10 | {"tol": 0.0, "conf": "close"} | sym15u / both | 272 | 3907 | 91 | -790 | 1419 | 3301 | 1 | 134 |
+| mmove | retest | pnf_7 | {"M": 10, "tol": 0.5} | sym15u / both | 270 | 4009 | -265 | 707 | 166 | 4154 | 1 | 134 |
+| mmove | retest_native | trend_56 | {"M": 10, "tol": 0.5} | plain60/60 / both | 413 | 4300 | 229 | 822 | -1006 | 5352 | 1 | 134 |
+| ob15 | break | trb_6000 | {"n": 1, "k": 0.0} | sym15u / both | 44 | 1303 | 95 | 109 | 887 | 1710 | 1 | 134 |
+| ob15 | break_native | mrenko_14 | {"n": 2, "k": 0.25} | plain60/60 / both | 91 | 1395 | 9 | -204 | 659 | 1133 | 1 | 134 |
+| ob15 | false_break | tsf_10_60 | {"M": 1, "k": 0.0} | plain60/60 / both | 73 | 1300 | 306 | 173 | 921 | 1492 | 1 | 134 |
+| ob15 | false_break_native | tsf_10_60 | {"M": 1, "k": 0.0} | plain60/60 / both | 73 | 1300 | 306 | 173 | 921 | 1492 | 1 | 134 |
+| ob15 | reject | mom_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 52 | 1489 | 74 | 147 | 113 | 1355 | 1 | 134 |
+| ob15 | reject_native | dol_350 | {"tol": 1.0, "conf": "body"} | sym15u / both | 79 | 1546 | -161 | -222 | 273 | 1825 | 1 | 134 |
+| ob15 | retest | trb_2000 | {"M": 6, "tol": 0.5} | sym15u / both | 35 | 1683 | 45 | 174 | 651 | 1951 | 1 | 134 |
+| ob15 | retest_native | mom_10 | {"M": 3, "tol": 0.0} | plain60/60 / both | 73 | 1140 | -48 | 168 | 399 | 1517 | 1 | 134 |
+| ob5 | break | swing_atr_0.6 | {"n": 2, "k": 0.25} | sym15u / both | 144 | 2048 | 16 | -161 | 1160 | 2358 | 1 | 134 |
+| ob5 | break_native | swing_atr_0.1 | {"n": 2, "k": 0.25} | sym15u / both | 159 | 2338 | -304 | 247 | 42 | 3112 | 1 | 134 |
+| ob5 | false_break | tsf_10_60 | {"M": 1, "k": 0.0} | sym15u / both | 88 | 1867 | -262 | 164 | 1583 | 2766 | 1 | 134 |
+| ob5 | false_break_native | tsf_10_60 | {"M": 1, "k": 0.0} | sym15u / both | 88 | 1867 | -262 | 164 | 1583 | 2766 | 1 | 134 |
+| ob5 | reject | kagi_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 81 | 2035 | 288 | -683 | -526 | 2219 | 1 | 134 |
+| ob5 | reject_native | vrb_400 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 241 | 2766 | -174 | -303 | 752 | 2844 | 1 | 134 |
+| ob5 | retest | kagi_28 | {"M": 6, "tol": 0.5} | sym15u / both | 114 | 2116 | -453 | -364 | 1873 | 1885 | 1 | 134 |
+| ob5 | retest_native | tib_3500 | {"M": 10, "tol": 0.5} | plain60/60 / both | 189 | 2108 | -194 | 63 | 1467 | 1959 | 1 | 134 |
+| open_range | break | trb_25000 | {"n": 1, "k": 0.0} | sym15u / short | 38 | 997 | -38 | 184 | -443 | 1728 | 1 | 134 |
+| open_range | break_native | trend_112 | {"n": 2, "k": 0.25} | sym15u / both | 47 | 1160 | -129 | -75 | -676 | 317 | 1 | 134 |
+| open_range | false_break | trb_25000 | {"M": 2, "k": 0.5} | sym15u / short | 38 | 997 | -38 | 184 | -460 | 1609 | 1 | 134 |
+| open_range | false_break_native | trb_25000 | {"M": 1, "k": 0.0} | sym15u / short | 37 | 927 | -38 | 184 | -443 | 1659 | 1 | 134 |
+| open_range | reject | tib_15000 | {"tol": 0.5, "conf": "body"} | sym15u / both | 31 | 1425 | -69 | 71 | 102 | 1326 | 1 | 134 |
+| open_range | reject_native | trend_56 | {"tol": 1.0, "conf": "body"} | sym15u / both | 53 | 1713 | 199 | 145 | -135 | 2075 | 1 | 134 |
+| open_range | retest | tib_40000 | {"M": 10, "tol": 0.5} | sym15u / both | 42 | 1729 | 78 | 85 | -517 | 1653 | 1 | 134 |
+| open_range | retest_native | tib_40000 | {"M": 10, "tol": 0.5} | sym15u / both | 44 | 1630 | 90 | 126 | -312 | 1681 | 1 | 134 |
+| opens | break | vrb_240 | {"n": 1, "k": 0.0} | plain60/60 / both | 368 | 3121 | -294 | 675 | 1044 | 3453 | 1 | 134 |
+| opens | break_native | vrb_240 | {"n": 1, "k": 0.0} | plain60/60 / both | 368 | 3121 | -294 | 675 | 1044 | 3453 | 1 | 134 |
+| opens | false_break | vrb_240 | {"M": 1, "k": 0.0} | plain60/60 / both | 357 | 2844 | -968 | 1001 | -131 | 3008 | 1 | 134 |
+| opens | false_break_native | vrb_240 | {"M": 1, "k": 0.0} | plain60/60 / both | 357 | 2844 | -968 | 1001 | -131 | 3008 | 1 | 134 |
+| opens | reject | rv_12_8 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 349 | 2922 | 367 | 168 | -977 | 3242 | 1 | 134 |
+| opens | reject_native | rv_12_8 | {"tol": 0.5, "conf": "body"} | plain60/60 / both | 349 | 2367 | 491 | -149 | -1199 | 3007 | 1 | 134 |
+| opens | retest | lbrk_3_10 | {"M": 10, "tol": 0.5} | sym15u / both | 189 | 2398 | 48 | -421 | -849 | 1805 | 1 | 134 |
+| opens | retest_native | tsf_2_100 | {"M": 3, "tol": 0.0} | plain60/60 / both | 248 | 2320 | -609 | -155 | -241 | 2576 | 1 | 134 |
+| prior_day | break | mom_28 | {"n": 1, "k": 0.0} | sym15u / both | 194 | 2910 | -559 | 933 | 883 | 3189 | 1 | 134 |
+| prior_day | break_native | mom_28 | {"n": 1, "k": 0.0} | sym15u / both | 194 | 2910 | -559 | 933 | 883 | 3189 | 1 | 134 |
+| prior_day | false_break | swing_atr_0.15 | {"M": 1, "k": 0.0} | plain60/60 / both | 429 | 3183 | -1040 | -1330 | 1769 | 4675 | 1 | 134 |
+| prior_day | false_break_native | swing_atr_0.15 | {"M": 1, "k": 0.0} | plain60/60 / both | 429 | 3183 | -1040 | -1330 | 1769 | 4675 | 1 | 134 |
+| prior_day | reject | tsf_5_100 | {"tol": 0.0, "conf": "close"} | sym15u / both | 171 | 2428 | 816 | -681 | -1601 | 3145 | 1 | 134 |
+| prior_day | reject_native | tsf_5_100 | {"tol": 0.0, "conf": "close"} | sym15u / both | 171 | 2428 | 816 | -681 | -1601 | 3145 | 1 | 134 |
+| prior_day | retest | swing_atr_0.15 | {"M": 3, "tol": 0.0} | plain60/60 / both | 321 | 2470 | -206 | 649 | 531 | 3545 | 1 | 134 |
+| prior_day | retest_native | swing_atr_0.15 | {"M": 3, "tol": 0.0} | plain60/60 / both | 321 | 2470 | -206 | 649 | 531 | 3545 | 1 | 134 |
+| profile_nodes | break | mom_20 | {"n": 2, "k": 0.25} | sym15u / both | 241 | 5086 | -99 | 262 | -213 | 5205 | 1 | 134 |
+| profile_nodes | break_native | trb_240 | {"n": 2, "k": 0.25} | sym15u / both | 273 | 5261 | 353 | 109 | 1957 | 6468 | 1 | 134 |
+| profile_nodes | false_break | tsf_2_100 | {"M": 1, "k": 0.0} | plain60/60 / short | 251 | 2908 | -585 | -349 | -518 | 2978 | 1 | 134 |
+| profile_nodes | false_break_native | tsf_2_100 | {"M": 3, "k": 0.5} | plain60/60 / short | 255 | 2942 | -466 | -254 | -726 | 2731 | 1 | 134 |
+| profile_nodes | reject | tsf_10_30 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 373 | 2864 | 349 | 814 | -851 | 2789 | 1 | 134 |
+| profile_nodes | reject_native | vib_2000 | {"tol": 1.0, "conf": "body"} | sym15u / both | 281 | 2895 | -16 | 286 | -137 | 2480 | 1 | 134 |
+| profile_nodes | retest | mrenko_10 | {"M": 10, "tol": 0.5} | sym15u / both | 296 | 4628 | -315 | 325 | 906 | 5594 | 1 | 134 |
+| profile_nodes | retest_native | mrenko_10 | {"M": 10, "tol": 0.5} | sym15u / both | 295 | 4808 | -512 | 139 | 1484 | 5809 | 1 | 134 |
+| profile_va | break | mrenko_14 | {"n": 3, "k": 0.5} | sym15u / both | 232 | 3734 | 98 | -1260 | -135 | 2075 | 1 | 134 |
+| profile_va | break_native | mom_20 | {"n": 2, "k": 0.25} | sym15u / both | 226 | 3492 | 315 | -685 | 532 | 2004 | 1 | 134 |
+| profile_va | false_break | kagi_10 | {"M": 1, "k": 0.0} | plain60/60 / both | 495 | 3037 | -1012 | -1 | 1006 | 4258 | 1 | 134 |
+| profile_va | false_break_native | kagi_10 | {"M": 1, "k": 0.0} | plain60/60 / both | 495 | 3037 | -1012 | -1 | 1006 | 4258 | 1 | 134 |
+| profile_va | reject | vnorm_150 | {"tol": 0.0, "conf": "close"} | sym15u / both | 190 | 3177 | -558 | 100 | 166 | 2207 | 1 | 134 |
+| profile_va | reject_native | swing_atr_0.15 | {"tol": 0.5, "conf": "body"} | sym15u / both | 239 | 3423 | -318 | -705 | -1077 | 3545 | 1 | 134 |
+| profile_va | retest | mom_14 | {"M": 10, "tol": 0.5} | plain60/60 / both | 395 | 2529 | -160 | -604 | 379 | 2636 | 1 | 134 |
+| profile_va | retest_native | swing_pct_8 | {"M": 10, "tol": 0.5} | plain60/60 / both | 528 | 2876 | -589 | -641 | 945 | 3902 | 1 | 134 |
+| round | break | kagi_40 | {"n": 1, "k": 0.0} | plain60/60 / both | 788 | 3262 | 232 | 1254 | -1584 | 4320 | 1 | 134 |
+| round | break_native | vrb_240 | {"n": 3, "k": 0.5} | plain60/60 / both | 754 | 3317 | 85 | -1140 | 265 | 2830 | 1 | 134 |
+| round | false_break | tm600 | {"M": 3, "k": 0.5} | plain60/60 / both | 758 | 4021 | -174 | -384 | 1144 | 3078 | 1 | 134 |
+| round | false_break_native | swing_atr_0.15 | {"M": 2, "k": 0.5} | plain60/60 / both | 1088 | 4209 | -127 | -226 | 152 | 2446 | 1 | 134 |
+| round | reject | tsf_25_80 | {"tol": 0.0, "conf": "close"} | sym15u / both | 114 | 2698 | 3 | 668 | -39 | 2903 | 1 | 134 |
+| round | reject_native | tsf_10_30 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 535 | 3854 | -241 | -428 | -915 | 4634 | 1 | 134 |
+| round | retest | trb_400 | {"M": 6, "tol": 0.5} | plain60/60 / both | 652 | 4376 | -446 | -203 | 687 | 3945 | 1 | 134 |
+| round | retest_native | tib_2000 | {"M": 10, "tol": 0.5} | plain60/60 / both | 746 | 4186 | -64 | -517 | -1818 | 3708 | 1 | 134 |
+| session_hl | break | mom_112 | {"n": 1, "k": 0.0} | sym15u / both | 70 | 1191 | 365 | -30 | -555 | 957 | 1 | 133 |
+| session_hl | break_native | mom_112 | {"n": 1, "k": 0.0} | sym15u / both | 70 | 1191 | 365 | -30 | -555 | 957 | 1 | 133 |
+| session_hl | false_break | mom_112 | {"M": 2, "k": 0.5} | sym15u / both | 68 | 1379 | 345 | -101 | -707 | 1114 | 1 | 133 |
+| session_hl | false_break_native | mom_112 | {"M": 1, "k": 0.0} | sym15u / both | 68 | 1310 | 345 | -28 | -555 | 1077 | 1 | 133 |
+| session_hl | reject | swing_pct_20 | {"tol": 1.0, "conf": "body"} | sym15u / both | 31 | 966 | 156 | 215 | 82 | 717 | 1 | 133 |
+| session_hl | reject_native | tsf_2_2000 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 46 | 993 | -66 | -133 | -509 | 770 | 1 | 133 |
+| session_hl | retest | swing_atr_0.9 | {"M": 10, "tol": 0.5} | sym15u / both | 42 | 930 | 394 | -159 | 104 | 1490 | 1 | 133 |
+| session_hl | retest_native | mom_80 | {"M": 6, "tol": 0.5} | plain60/60 / both | 42 | 1071 | 10 | -357 | 55 | 691 | 1 | 133 |
+| trendline | break | tm300 | {"n": 1, "k": 0.0} | sym15u / both | 262 | 4353 | -190 | 39 | -1065 | 2602 | 1 | 133 |
+| trendline | break_native | tm300 | {"n": 1, "k": 0.0} | sym15u / both | 262 | 4353 | -190 | 39 | -1065 | 2602 | 1 | 133 |
+| trendline | false_break | vnorm_80 | {"M": 1, "k": 0.0} | sym15u / both | 227 | 3270 | 84 | -956 | 1360 | 3182 | 1 | 133 |
+| trendline | false_break_native | vnorm_80 | {"M": 1, "k": 0.0} | sym15u / both | 227 | 3270 | 93 | -956 | 1360 | 3182 | 1 | 133 |
+| trendline | reject | vib_3500 | {"tol": 0.0, "conf": "close"} | sym15u / both | 256 | 2953 | 204 | -342 | 699 | 3635 | 1 | 133 |
+| trendline | reject_native | lbrk_3_40 | {"tol": 1.0, "conf": "body"} | sym15u / both | 164 | 3233 | -304 | 1786 | -548 | 2457 | 1 | 133 |
+| trendline | retest | trb_1200 | {"M": 6, "tol": 0.5} | sym15u / both | 210 | 3609 | -104 | 1106 | -2130 | 4818 | 1 | 133 |
+| trendline | retest_native | trb_1200 | {"M": 6, "tol": 0.5} | sym15u / both | 240 | 3912 | 144 | 1009 | -2784 | 4852 | 1 | 133 |
+| uw_dp | break | trend_28 | {"n": 2, "k": 0.25} | plain60/60 / both | 276 | 2772 | 0 | 0 | -365 | 3612 | 1 | 134 |
+| uw_dp | break_native | tib_6000 | {"n": 3, "k": 0.5} | plain60/60 / both | 290 | 2910 | 0 | 0 | 322 | 3545 | 1 | 134 |
+| uw_dp | false_break | lbrk_3_20 | {"M": 1, "k": 0.0} | plain60/60 / both | 287 | 2541 | 0 | 0 | 860 | 3869 | 1 | 134 |
+| uw_dp | false_break_native | lbrk_3_20 | {"M": 2, "k": 0.5} | plain60/60 / both | 284 | 2570 | 0 | 0 | 860 | 3898 | 1 | 134 |
+| uw_dp | reject | rv_12_8 | {"tol": 0.0, "conf": "close"} | sym15u / both | 216 | 2508 | 0 | 0 | -653 | 2537 | 1 | 134 |
+| uw_dp | reject_native | rv_12_8 | {"tol": 0.0, "conf": "close"} | sym15u / both | 216 | 2508 | 0 | 0 | -653 | 2537 | 1 | 134 |
+| uw_dp | retest | kagi_28 | {"M": 3, "tol": 0.0} | sym15u / both | 152 | 3220 | 0 | 0 | 811 | 3427 | 1 | 134 |
+| uw_dp | retest_native | kagi_14 | {"M": 10, "tol": 0.5} | plain60/60 / both | 342 | 3596 | 0 | 0 | 53 | 3846 | 1 | 134 |
+| uw_ndx | break | trend_28 | {"n": 1, "k": 0.0} | sym15u / both | 184 | 2821 | 0 | 832 | 1783 | 4375 | 1 | 133 |
+| uw_ndx | break_native | trend_28 | {"n": 1, "k": 0.0} | sym15u / both | 184 | 2821 | 0 | 832 | 1783 | 4375 | 1 | 133 |
+| uw_ndx | false_break | lbrk_3_10 | {"M": 1, "k": 0.0} | sym15u / both | 249 | 2515 | 0 | -439 | 311 | 2557 | 1 | 133 |
+| uw_ndx | false_break_native | lbrk_3_10 | {"M": 1, "k": 0.0} | sym15u / both | 249 | 2515 | 0 | -439 | 311 | 2557 | 1 | 133 |
+| uw_ndx | reject | kagi_28 | {"tol": 1.0, "conf": "body"} | sym15u / both | 156 | 2429 | 0 | -854 | 1816 | 907 | 1 | 133 |
+| uw_ndx | reject_native | urenko_14 | {"tol": 1.0, "conf": "body"} | sym15u / both | 198 | 2841 | 0 | -205 | -680 | 3963 | 1 | 133 |
+| uw_ndx | retest | urenko_80 | {"M": 10, "tol": 0.5} | plain60/60 / both | 164 | 2395 | 0 | -185 | 374 | 2570 | 1 | 133 |
+| uw_ndx | retest_native | urenko_80 | {"M": 10, "tol": 0.5} | plain60/60 / both | 219 | 2602 | 0 | -349 | 88 | 2658 | 1 | 133 |
+| uw_qqq | break | urenko_10 | {"n": 3, "k": 0.5} | plain60/60 / both | 488 | 3261 | 0 | 123 | 1667 | 2295 | 1 | 133 |
+| uw_qqq | break_native | urenko_10 | {"n": 3, "k": 0.5} | plain60/60 / both | 495 | 2953 | 0 | 45 | 1343 | 2046 | 1 | 133 |
+| uw_qqq | false_break | trb_240 | {"M": 2, "k": 0.5} | sym15u / both | 236 | 2834 | 0 | -144 | 3884 | 3559 | 1 | 133 |
+| uw_qqq | false_break_native | kagi_14 | {"M": 3, "k": 0.5} | plain60/60 / both | 503 | 2330 | 0 | -807 | 1022 | 2522 | 1 | 133 |
+| uw_qqq | reject | dol_350 | {"tol": 0.5, "conf": "body"} | sym15u / both | 211 | 4506 | 0 | -170 | -57 | 4909 | 1 | 133 |
+| uw_qqq | reject_native | swing_pct_8 | {"tol": 1.0, "conf": "body"} | sym15u / both | 252 | 3647 | 0 | 19 | -946 | 3882 | 1 | 133 |
+| uw_qqq | retest | trend_40 | {"M": 6, "tol": 0.5} | plain60/60 / both | 305 | 2856 | 0 | 24 | 1254 | 3932 | 1 | 133 |
+| uw_qqq | retest_native | trend_40 | {"M": 6, "tol": 0.5} | plain60/60 / both | 386 | 2552 | 0 | -129 | 1370 | 3595 | 1 | 133 |
+| vwap | break | vrb_240 | {"n": 2, "k": 0.25} | sym15u / both | 288 | 5309 | -171 | -93 | 2594 | 5153 | 1 | 133 |
+| vwap | break_native | pasl_14 | {"n": 1, "k": 0.0} | sym15u / both | 274 | 4766 | -317 | 672 | 719 | 6551 | 1 | 133 |
+| vwap | false_break | trb_240 | {"M": 2, "k": 0.5} | sym15u / both | 272 | 3726 | -21 | -906 | 2143 | 5852 | 1 | 133 |
+| vwap | false_break_native | pasl_10 | {"M": 1, "k": 0.0} | sym15u / both | 272 | 3707 | 24 | -1009 | 1272 | 5049 | 1 | 133 |
+| vwap | reject | vrb_400 | {"tol": 1.0, "conf": "body"} | sym15u / both | 251 | 2643 | -218 | 1642 | 790 | 2125 | 1 | 133 |
+| vwap | reject_native | kagi_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 256 | 3573 | -468 | -190 | 407 | 4506 | 1 | 133 |
+| vwap | retest | mom_14 | {"M": 6, "tol": 0.5} | sym15u / both | 242 | 3440 | 561 | -1618 | 3431 | 4819 | 1 | 133 |
+| vwap | retest_native | mrenko_14 | {"M": 10, "tol": 0.5} | sym15u / both | 226 | 3782 | -49 | 172 | 1188 | 5163 | 1 | 133 |
+| vwap_bands | break | frenko_40 | {"n": 2, "k": 0.25} | plain60/60 / both | 618 | 4055 | 470 | -88 | 753 | 4340 | 1 | 133 |
+| vwap_bands | break_native | mom_10 | {"n": 3, "k": 0.5} | sym15u / both | 310 | 3418 | 50 | -608 | 355 | 2042 | 1 | 133 |
+| vwap_bands | false_break | tib_25000 | {"M": 1, "k": 0.0} | plain60/60 / both | 395 | 3171 | 189 | -104 | -756 | 3247 | 1 | 133 |
+| vwap_bands | false_break_native | tib_25000 | {"M": 1, "k": 0.0} | plain60/60 / both | 395 | 3171 | 201 | -104 | -756 | 3247 | 1 | 133 |
+| vwap_bands | reject | mom_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 315 | 4433 | 431 | -493 | -3278 | 5352 | 1 | 133 |
+| vwap_bands | reject_native | mom_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 324 | 4872 | 598 | -246 | -2166 | 4854 | 1 | 133 |
+| vwap_bands | retest | mom_10 | {"M": 3, "tol": 0.0} | plain60/60 / both | 632 | 3469 | 309 | -358 | -560 | 1950 | 1 | 133 |
+| vwap_bands | retest_native | mom_10 | {"M": 3, "tol": 0.0} | plain60/60 / both | 632 | 3469 | 309 | -358 | -560 | 1950 | 1 | 133 |
+| week_month | break | frenko_28 | {"n": 2, "k": 0.25} | sym15u / both | 41 | 1357 | -472 | -345 | 67 | 873 | 1 | 133 |
+| week_month | break_native | frenko_28 | {"n": 2, "k": 0.25} | sym15u / both | 41 | 1508 | -384 | -405 | 191 | 1025 | 1 | 133 |
+| week_month | false_break | swing_atr_0.6 | {"M": 1, "k": 0.0} | sym15u / both | 59 | 1710 | 48 | 6 | 86 | 1948 | 1 | 133 |
+| week_month | false_break_native | swing_atr_0.6 | {"M": 1, "k": 0.0} | sym15u / both | 59 | 1710 | 48 | 6 | 86 | 1948 | 1 | 133 |
+| week_month | reject | mom_20 | {"tol": 0.5, "conf": "body"} | sym15u / both | 34 | 1258 | 146 | -282 | -335 | 871 | 1 | 133 |
+| week_month | reject_native | mom_80 | {"tol": 1.0, "conf": "body"} | plain60/60 / both | 73 | 1171 | -67 | 718 | -71 | 1871 | 1 | 133 |
+| week_month | retest | mom_10 | {"M": 6, "tol": 0.5} | plain60/60 / both | 59 | 902 | -331 | -243 | -451 | 545 | 1 | 133 |
+| week_month | retest_native | mom_28 | {"M": 6, "tol": 0.5} | sym15u / both | 36 | 1160 | -99 | 167 | -411 | 1645 | 1 | 133 |
+| zones | break | dol_500 | {"n": 1, "k": 0.0} | sym15u / both | 190 | 2800 | 2 | 899 | -526 | 2742 | 1 | 133 |
+| zones | break_native | pasl_14 | {"n": 2, "k": 0.25} | sym15u / both | 122 | 3175 | -379 | 685 | 2177 | 3414 | 1 | 133 |
+| zones | false_break | vrb_700 | {"M": 1, "k": 0.0} | sym15u / both | 205 | 2688 | -432 | 553 | -982 | 2216 | 1 | 133 |
+| zones | false_break_native | vrb_700 | {"M": 1, "k": 0.0} | sym15u / both | 205 | 2688 | -432 | 553 | -982 | 2216 | 1 | 133 |
+| zones | reject | wrenko_10 | {"tol": 0.5, "conf": "body"} | sym15u / both | 196 | 3254 | -73 | -1065 | -502 | 3105 | 1 | 133 |
+| zones | reject_native | lbrk_3_20 | {"tol": 1.0, "conf": "body"} | sym15u / both | 168 | 2908 | -217 | -17 | -1066 | 2399 | 1 | 133 |
+| zones | retest | urenko_10 | {"M": 6, "tol": 0.5} | plain60/60 / both | 218 | 2609 | 131 | 97 | -411 | 2417 | 1 | 133 |
+| zones | retest_native | urenko_14 | {"M": 6, "tol": 0.5} | sym15u / both | 147 | 2584 | -390 | 203 | 515 | 1925 | 1 | 133 |
 
 ## LEVEL triggers: FAMILY-LEVEL rolling result (pick the best level cell of the pool every 2 weeks on the trailing 26 weeks, trade the next 2 weeks; neighbour-agreed pick), own null
 Null = the same procedure on the random-entry draws available for ALL level cells at pass 1 (p1rand1, p1rand2: only 2 draws per pool, so NO LABEL, <5 draws; 5+ draws exist only for candidate cells). Shifted label = pick lagged 2/3/5 weeks (mean). Year flags vs the pooled mean: AMBER 15-30% worse, RED >30% worse (standing rule). pnf = point-and-figure bars (post-reversal entries, see notice 1); "without pnf" = Renko/Kagi/etc. price bars only.
@@ -3710,6 +3768,6 @@ Columns: bracket = bracket code and stop/target in points after the 10..120 clip
 | week_month | retest_native | cusum_20 | {"M": 3, "tol": 0.0} | sym15u / both | 120 / 120 | 32 | 1176 | -66 | -246 | 312 | 1474 | 34 (-97 / -373 / -345) | mom_28, 1160 (-99 / 167 / -411) |
 
 ## DATA-QUALITY NOTICE: the load-dependent "SLOW" acceptance check silently dropped 30 modules from the job lists (found 05:00Z, fixed 05:40Z)
-Affected modules (pass-1 cells missing for them while rejected): bands_donchian, bands_envelope, bands_keltner, momentum_cci, momentum_mvote, momentum_willr, trend_heikin, trend_hma_turn, trend_supertrend, xmarket_commod, xmarket_es, xmarket_nkd, xmarket_rates, xmarket_rty, xmarket_tick, xmarket_leaders, levels_sd5, levels_sd15, levels_sd60, levels_fib5, levels_fib15, levels_fib60, levels_sdx3, levels_sdx5, levels_sdx15, levels_sdx30, levels_sdx60, levels_sdx_rng28, levels_sdx_vol1100, levels_sdx_renko28. All 146 modules are accepted again; their missing (row, module) pass-1 jobs are re-queued (stage b for level modules on time/volume/range rows, stage d for the rest). Missing pairs now: 11287 of 14310 (modules x 477 bar rows); pass-1 result files written in the last hour: 188 (all modules); ETA for these at that rate if they were alone: 60.0 h, real ETA depends on stage order (b before d).
+Affected modules (pass-1 cells missing for them while rejected): bands_donchian, bands_envelope, bands_keltner, momentum_cci, momentum_mvote, momentum_willr, trend_heikin, trend_hma_turn, trend_supertrend, xmarket_commod, xmarket_es, xmarket_nkd, xmarket_rates, xmarket_rty, xmarket_tick, xmarket_leaders, levels_sd5, levels_sd15, levels_sd60, levels_fib5, levels_fib15, levels_fib60, levels_sdx3, levels_sdx5, levels_sdx15, levels_sdx30, levels_sdx60, levels_sdx_rng28, levels_sdx_vol1100, levels_sdx_renko28. All 146 modules are accepted again; their missing (row, module) pass-1 jobs are re-queued (stage b for level modules on time/volume/range rows, stage d for the rest). Missing pairs now: 11287 of 14310 (modules x 477 bar rows); pass-1 result files written in the last hour: 202 (all modules); ETA for these at that rate if they were alone: 55.9 h, real ETA depends on stage order (b before d).
 Their pass-1 tables above are therefore PARTIAL for those modules (bands: Keltner/Donchian/envelope; momentum: CCI/mvote/Williams %R; trend: Supertrend/HMA turn/Heikin-Ashi; xmarket: ES/RTY/NKD/rates/commodities/tick/leaders; levels: supply-demand sd5/15/60, sdx3/5/15/30/60 + rng/vol/renko variants, Fibonacci 5/15/60).
 
