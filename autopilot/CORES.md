@@ -1,8 +1,3 @@
-2026-12-10 14:35Z | box1: busy 97%, load1 39.31, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 8737 / server2-eligible 8839 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 143.11, workers 41 (grid) + 59 (engine), 128 threads, MemAvail 1143 GB
-2026-12-10 14:40Z | box1: busy 99%, load1 47.83, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 8435 / server2-eligible 8539 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 142.65, workers 41 (grid) + 57 (engine), 128 threads, MemAvail 1050 GB
-2026-12-10 14:40Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
-2026-12-10 14:45Z | box1: busy 99%, load1 48.07, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 8127 / server2-eligible 8229 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 136.65, workers 41 (grid) + 53 (engine), 128 threads, MemAvail 1088 GB
-2026-12-10 14:50Z | box1: busy 100%, load1 36.71, workers 0, MemAvail 121 GB | server2: released 1206 (server2 gone) | pending box1-eligible 7841 / server2-eligible 7944 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 180.68, workers 41 (grid) + 54 (engine), 128 threads, MemAvail 1062 GB
 2026-12-10 14:55Z | box1: busy 94%, load1 26.51, workers 0, MemAvail 137 GB | server2: released 1206 (server2 gone) | pending box1-eligible 7535 / server2-eligible 7639 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 167.06, workers 41 (grid) + 59 (engine), 128 threads, MemAvail 1007 GB
 2026-12-10 15:00Z | box1: busy 85%, load1 33.69, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 7224 / server2-eligible 7327 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 186.24, workers 41 (grid) + 62 (engine), 128 threads, MemAvail 953 GB
 2026-12-10 15:00Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 0/24)
@@ -299,3 +294,7 @@
 2026-12-10 22:50Z | WARNING serverC below 85% busy for 13 readings in a row with jobs pending
 2026-12-10 22:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 21880 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 22:50Z | HOST SLOT_HEAL PRODUCING NOTHING (22:42Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 428309, supervisor restarts it (once per 30 min per hos)
+2026-12-10 22:55Z | box1: busy 11%, load1 2.79, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 28%, load1 34.27, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1270 GB
+2026-12-10 22:55Z | WARNING box1 below 85% busy for 56 readings in a row with jobs pending
+2026-12-10 22:55Z | WARNING serverC below 85% busy for 14 readings in a row with jobs pending
+2026-12-10 22:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 22180 s; ql_drivers alive before=31 restarted=[]; workers 0
