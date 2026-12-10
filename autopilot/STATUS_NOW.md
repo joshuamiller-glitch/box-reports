@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-10 03:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-10 03:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-10 03:30Z | box1: busy 95%, load1 30.26, workers 0, MemAvail 59 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 187.53, workers 97 (grid) + 93 (engine), 128 threads, MemAvail 1226 GB
+LATEST CORES.md LINE: 2026-12-10 03:45Z | box1: busy 100%, load1 73.45, workers 0, MemAvail 41 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 163.75, workers 97 (grid) + 78 (engine), 128 threads, MemAvail 1211 GB
 
 ## UTC TIME WRITTEN
-2026-12-10 03:30Z
+2026-12-10 03:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-10 03:30Z | box1: busy 95%, load1 30.26, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 59.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 30.26, 48.20, 73.82
+Server 1 (this box): MemAvail 40.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 73.45, 63.97, 64.99
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
