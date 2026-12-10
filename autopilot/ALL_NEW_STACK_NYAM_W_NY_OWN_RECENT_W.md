@@ -1,4 +1,4 @@
-# ALL-NEW STACK, NY AM: WEIGHTED LOOP ny-own-recent-w (W-COMBO, order 1416Z part 2). Updated 2026-12-01 07:57Z.
+# ALL-NEW STACK, NY AM: WEIGHTED LOOP ny-own-recent-w (W-COMBO, order 1416Z part 2). Updated 2026-12-10 03:29Z.
 
 **DECISION BASIS: EQUAL L6M ULCER (recent basis, order 1552Z; 15% L6M max-DD / worst-week guard; L3M beside; prior years only as the 15-30% band, RED not chosen).** Candidates are tried at sizes [0.25, 0.5, 1.0, 2.0] relative to 1 lot (lots = round(4 x size)); a stack whose sizes are all 1 is the existing lot-1 stack set. Every window number below is in 1-lot units (x4-lots sets divided by 4).
 **CAPS: scaled x4 with the lots: same-side lots cap 6 -> 24, each new-book stream day-cap pair $12,000/$4,800 -> $48,000/$19,200; NOT scaled: sizer thr 0.3 lo 0.5 hi 1.0, p7_daycap, StackCut / BookLock / c_gov / screens / ev_panel / ev_profit values (calibration of lot-linearity: see the CALIBRATION line); weights do not change the dollar layers meaning for the live D7**
@@ -25,7 +25,7 @@ Phase **done**; pool 42 books (B15d193ef.BRA15U30U, B32cec996, B3987e3da.BRF60_1
 
 ## FINAL (weighted): L8cfda948.BRF90_30 x1 + Lf0346d55.BRP60 x1 + L7cc56d99 x1 + Lbb254083.BRP45 x1 + L8f11883e.BRF30_90 x1
 
-Controls beaten (30): (30, 26, 30) (L6M drawdown-first / L3M / ulcer-only); own persistence 0.68; moves: no swap/drop/resize passed the add rule + gate; moves blocked by the 15% max-DD / worst-week guard: swap:L7cc56d99>B7bfd33b7 (max DD +0%, worst wk +146% at equal risk)
+Controls beaten (30): [30, 26, 30] (L6M drawdown-first / L3M / ulcer-only); own persistence 0.68; moves: no swap/drop/resize passed the add rule + gate; moves blocked by the 15% max-DD / worst-week guard: swap:L7cc56d99>B7bfd33b7 (max DD +0%, worst wk +146% at equal risk)
 
 ### this mix, 1-lot units (ulcer / maxDD / worst wk / $ per wk)
 
