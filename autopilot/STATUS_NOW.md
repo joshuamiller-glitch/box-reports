@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-10 14:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-10 14:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-10 14:00Z | box1: busy 100%, load1 37.23, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 11015 / server2-eligible 11119 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 133.42, workers 41 (grid) + 90 (engine), 128 threads, MemAvail 1215 GB
+LATEST CORES.md LINE: 2026-12-10 14:15Z | box1: busy 100%, load1 47.59, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 9955 / server2-eligible 10059 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 138.24, workers 41 (grid) + 89 (engine), 128 threads, MemAvail 1156 GB
 
 ## UTC TIME WRITTEN
-2026-12-10 14:00Z
+2026-12-10 14:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-10 14:00Z | box1: busy 100%, load1 37.23, workers 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 122.8 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 37.23, 38.00, 37.82
+Server 1 (this box): MemAvail 122.0 GB; live reservations 64 (64 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 47.59, 46.35, 42.50
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261210_1232Z_Josh-put-the-D7-books-in-the-contest.md 20261210_1320Z_Josh-what-the-live-winners-share-find-more-like-them.md 20261210_1326Z_Josh-NEW-RULE-every-book-keys-off-an-outside-reference.md 20261210_1340Z_Josh-labels-for-the-four-undocumented-books.md 20261210_1352Z_Josh-levels-finding-fixed-vs-moving-and-AS-PNF-label.md
+20261210_1404Z_Josh-as-rsi-other-sessions.md 20261210_1406Z_Josh-live-record-window.md 20261210_1408Z_Josh-version-out-four-books.md 20261210_1410Z_Josh-relative-thresholds-checklists.md 20261210_1425Z_Josh-ny-rsi-forward-test-spec.md
