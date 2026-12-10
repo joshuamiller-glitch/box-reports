@@ -158,14 +158,13 @@ Hourly measured rates (appended by W-PLAN each hour; format: HHZ box1 / Dallas /
 - 18:40Z box 1 ~320/h (partial hour, 11 workers), Dallas ~196/h (partial, 24 workers), A 0, B 0.
 
 <!-- ENGINE_PLAN_LIVE -->
-## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-10 19:05Z; sections 1-9 above are the written plan, this block is the measurement)
+## 11. LIVE NUMBERS (auto, W-PLAN code/th_plan/plan_refresh.py, refreshed 2026-12-10 20:05Z; sections 1-9 above are the written plan, this block is the measurement)
 
 Measured engine set-months per clock hour (DONE marks; UTC hour; the current hour is partial):
 
 | hour (Z) | box 1 London | total |
 |---|---|---|
-| 12-10T12 | 1721 | 1721 |
-| 12-10T13 | 1841 | 1841 |
+| 12-10T13 | 1681 | 1681 |
 | 12-10T14 | 1387 | 1387 |
 | 12-10T15 | 1476 | 1476 |
 | 12-10T16 | 1081 | 1081 |
