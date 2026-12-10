@@ -80298,3 +80298,11 @@ PART 2 (Oct / Nov v119 trade lists, as tested, plus at-signal and as-live-ran ro
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 208 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 01:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+G ANSWER W-NYENG 01:30Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-SHORT 01:30Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-P2A 01:30Z: finished sub-agent, cron-owned; no restart needed.
+- 01:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- LEAD TO JOSH (2026-12-10T01:31:29Z) daily data top-up STOPPED rc=3 (guard: run <= $25, per request <= $25, disk reserve 60 GB); nothing further bought; see <tmp>
+- 01:32Z WATCHDOG fired: B/E/F/G
+- 01:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 01:32Z WATCHDOG L3: restart FAILED

@@ -84,3 +84,4 @@ W-SRVD (server D new Dallas 72.46.85.15 setup; started 18:58Z; id a855ef1f755bfd
 18:34Z W-SHORT: G ANSWER posted; finished sub-agent, cron-owned, no restart needed.
 18:34Z W-P2A: G ANSWER posted; finished sub-agent, cron-owned, no restart needed.
 19:10Z W-P2A: G ANSWER posted; finished sub-agent, cron-owned, no restart needed.
+- 01:30Z G ANSWER W-NYENG / W-SHORT / W-P2A: finished sub-agents, cron-owned; no restart needed (lead answered the watchdog pastes).
