@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-10 17:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-10 17:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-10 17:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1780 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-10 17:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 2680 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-10 17:15Z
+2026-12-10 17:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-10 17:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 156.4 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.37, 3.58, 4.05
+Server 1 (this box): MemAvail 127.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 32.73, 17.58, 9.35
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,5 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261210_1432Z_Josh-fade-confirmations.md 20261210_1436Z_Josh-second-qualifier-confirmations.md 20261210_1515Z_Josh-relay-answers-nyrsi-size.md 20261210_1626Z_Josh-levels-only.md 20261210_1716Z_Josh-chop-cap-late-entry.md
-- lead 17:15Z INBOX 20261210_1716Z_Josh-chop-cap-late-entry.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+20261210_1730Z_Josh-nypm-wick-fade.md 20261210_1733Z_Josh-three-rulings.md 20261210_1737Z_Josh-no-entry-near-bell.md 20261210_1741Z_Josh-ny-node-stop.md 20261210_1744Z_Josh-ny-node-protection-first.md
