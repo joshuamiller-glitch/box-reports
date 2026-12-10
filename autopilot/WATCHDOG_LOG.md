@@ -3593,3 +3593,6 @@
 2026-12-10 05:42Z WATCHDOG L1 fired: C/B/E/F/G
 2026-12-10 05:54Z WATCHDOG L1 fired: C/B/E/F/G
 2026-12-10 06:06Z WATCHDOG L1 fired: B/E/F/G
+2026-12-10 06:18Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+2026-12-10 06:18Z WATCHDOG L1 fired: B/E/F/G
+2026-12-10 06:19Z WATCHDOG L3: start command did not hold; fallback `claude`
