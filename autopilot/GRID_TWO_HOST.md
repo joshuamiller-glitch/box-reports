@@ -32,3 +32,10 @@ Identical to the 22 Nov numbers on the corrected tape. NOT proven whether the de
 - Workers: serverC 62 real p1 (nice 6) + 12 pass 2 (nice 8) + 12 null 1-2 (nice 10) + 10 null 3-5 (nice 12) = 96; box1 10 + 2 + 1 + 1 = 14 (box1 load must stay < 40).
 - serverC relaunch: `PART= EXCL=/mnt/l2/l2vast/_grid_c/rows_owned_by_box1.txt W1=62 W2=12 W12=12 W35=10 bash /mnt/l2/l2vast/_grid_c/launch_c.sh`; box1 relaunch: `PART= EXCL=/mnt/l2/l2vast/_grid/rows_owned_by_C.txt W1=10 W2=2 W12=1 W35=1 bash code/th_gridops/launch_all.sh` (supervisor procedure as above).
 - Merge cron on box1: 12,42 * * * * nice 10 flock grid_merge.py (log <tmp>); crontab backup autopilot/crontab.bak_wops_0312.
+
+## UPDATE 10 Dec 04:10Z (lead order after /mnt/l2 on box1 hit 100%): serverC is the ONLY grid host
+- Cause: box1's grid cache (_grid/cache, 47,713 trig_*.npz, 36.8 GB) filled the lead disk; the lead deleted that regenerable cache (autopilot/freed_lead_20261210.txt). box1 grid stays OFF (STOP file present: do not remove); no grid process runs on box1.
+- Split now: serverC owns ALL 495 rows (rows_owned_by_C.txt = 495 rows, rows_owned_by_box1.txt empty): 495 of 495, overlap 0, uncovered 0. box1's finished results were synced to serverC (res, --ignore-existing). serverC relaunch: `PART= W1=62 W2=12 W12=12 W35=10 bash /mnt/l2/l2vast/_grid_c/launch_c.sh` (no exclusion; stop the old loops by explicit pid first, separate ssh calls).
+- grid_merge.py (cron 12,42 on box1) now only contributes serverC tables.
+- Disk guard v2 (code/th_gridops/disk_guard_grid.sh, every 30 s): touches _grid/STOP if free < 40 GB, or the cache grows > 3 GB in 90 s, or cache > 20 GB; it never deletes and never removes STOP.
+- serverC 0-results incident (02:41-04:00Z): the isolated serverC autopilot/ folder I made lacked BAR_SLIPPAGE_TABLE.csv (gjob2 reads it per row after loading the bars): every job read its bars (48 GB read per worker) and then failed without writing a result. Fixed by copying the 20 autopilot files the grid code references into _grid_c/outputs/autopilot; results landed again from 04:00Z.
