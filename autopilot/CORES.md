@@ -1,4 +1,3 @@
-2026-12-10 06:30Z | WARNING box1 below 85% busy for 31 readings in a row with jobs pending
 2026-12-10 06:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 06:30Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 1/24)
 2026-12-10 06:35Z | box1: busy 13%, load1 2.40, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 32110 / server2-eligible 32214 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 144.65, workers 41 (grid) + 88 (engine), 128 threads, MemAvail 1266 GB
@@ -298,3 +297,5 @@
 2026-12-10 15:05Z | box1: busy 100%, load1 36.51, workers 0, MemAvail 121 GB | server2: released 1206 (server2 gone) | pending box1-eligible 6908 / server2-eligible 7011 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 150.94, workers 41 (grid) + 62 (engine), 128 threads, MemAvail 1018 GB
 2026-12-10 15:10Z | box1: busy 95%, load1 43.39, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 6585 / server2-eligible 6689 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 164.27, workers 41 (grid) + 63 (engine), 128 threads, MemAvail 1140 GB
 2026-12-10 15:15Z | box1: busy 96%, load1 32.35, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 6280 / server2-eligible 6384 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 160.06, workers 41 (grid) + 57 (engine), 128 threads, MemAvail 1140 GB
+2026-12-10 15:20Z | box1: busy 57%, load1 18.69, workers 0, MemAvail 127 GB | server2: released 1206 (server2 gone) | pending box1-eligible 5948 / server2-eligible 6052 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 171.76, workers 41 (grid) + 60 (engine), 128 threads, MemAvail 1158 GB
+2026-12-10 15:20Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 2/24)
