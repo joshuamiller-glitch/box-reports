@@ -80235,3 +80235,4 @@ LEAD NOTE 00:19Z (reading EX-GATE's redone like-for-like table; the table is now
 - 00:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 148 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 487569
 - 00:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 00:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 00:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 251303 s; ql_drivers alive before=31 restarted=[]; workers 0
