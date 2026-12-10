@@ -1,4 +1,4 @@
-# ALL-NEW STACK, NY PM: WEIGHTED LOOP nypm-own-recent-w (W-COMBO, order 1416Z part 2). Updated 2026-12-10 13:14Z.
+# ALL-NEW STACK, NY PM: WEIGHTED LOOP nypm-own-recent-w (W-COMBO, order 1416Z part 2). Updated 2026-12-10 13:19Z.
 
 **DECISION BASIS: EQUAL L6M ULCER (recent basis, order 1552Z; 15% L6M max-DD / worst-week guard; L3M beside; prior years only as the 15-30% band, RED not chosen).** Candidates are tried at sizes [0.25, 0.5, 1.0, 2.0] relative to 1 lot (lots = round(4 x size)); a stack whose sizes are all 1 is the existing lot-1 stack set. Every window number below is in 1-lot units (x4-lots sets divided by 4).
 **CAPS: scaled x4 with the lots: same-side lots cap 6 -> 24, each new-book stream day-cap pair $12,000/$4,800 -> $48,000/$19,200; NOT scaled: sizer thr 0.3 lo 0.5 hi 1.0, p7_daycap, StackCut / BookLock / c_gov / screens / ev_panel / ev_profit values (calibration of lot-linearity: see the CALIBRATION line); weights do not change the dollar layers meaning for the live D7**
@@ -25,4 +25,10 @@ Phase **final**; pool 7 books (L2c6916a5.BRP60, L4bdd521a.BRF80_40, L52359bf4.BR
 - prior-year band, step 5 (vs the stack before this step scaled to the candidate L6M ulcer (k = 1.01), information only): 2023 AMBER / 2024 GREEN / 2025 GREEN
 - prior-year band, step 6 (vs the stack before this step scaled to the candidate L6M ulcer (k = 0.79), information only): 2023 AMBER / 2024 AMBER / 2025 GREEN
 
-### BARE D7 session sta
+### BARE D7 session stack at the same L6M ulcer as the weighted mix (bare vs bare only)
+
+| L6M | 3008 / -6310 / -1860 / -13 |
+| L3M | 3878 / -5983 / -1860 / -264 |
+| Y2023 | 3894 / -7490 / -1942 / -141 |
+| Y2024 | 3015 / -7430 / -2262 / 189 |
+| Y2025 | 4992 / -9304 / -2308 / -83 |
