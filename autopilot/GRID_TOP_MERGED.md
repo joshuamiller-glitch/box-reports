@@ -1,4 +1,4 @@
-# GRID TOP, merged over two hosts (W-OPS, 2026-12-10T07:12:02Z)
+# GRID TOP, merged over two hosts (W-OPS, 2026-12-10T07:42:01Z)
 
 box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 495 rows (crc32 % 8 in 3..7). Ranking: cell_pctile desc, L6M_pts desc. Screen only.
 
@@ -18,8 +18,8 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |            10 | serverC | mrenko_14     | book.book_imb.fade               | {"lv": 1, "thr": 0.35}                  | sym15u     | both   |      5480 |      3338 |             1 |
 |            11 | serverC | mrenko_14     | book.book_pslope.follow_native   | {"L": 900, "z": 1.0}                    | sym15u     | both   |      5474 |      3043 |             1 |
 |            12 | serverC | tsf_2_200     | bands.bands_atrchan.fade_ext     | {"n": 40, "atr": 14, "k": 4.0}          | sym15u     | both   |      5458 |      3436 |             1 |
-|            13 | serverC | kagi_28       | levels.levels_fib5.retest_native | {"M": 3, "tol": 0.0}                    | sym15u     | both   |      5432 |      1459 |             1 |
-|            14 | serverC | kagi_28       | levels.levels_fib5.retest        | {"M": 3, "tol": 0.0}                    | sym15u     | both   |      5432 |      1459 |             1 |
+|            13 | serverC | kagi_28       | levels.levels_fib5.retest        | {"M": 3, "tol": 0.0}                    | sym15u     | both   |      5432 |      1459 |             1 |
+|            14 | serverC | kagi_28       | levels.levels_fib5.retest_native | {"M": 3, "tol": 0.0}                    | sym15u     | both   |      5432 |      1459 |             1 |
 |            15 | serverC | mom_14        | tape.tape_block.b25_fade         | {"L": 100, "z": 1.5}                    | sym15u     | both   |      5426 |      1758 |             1 |
 |            16 | serverC | mrenko_20     | levels.levels_sdx_rng28.break    | {"d": "E", "F": 9, "n": 1}              | plain60/60 | both   |      5407 |      3085 |             1 |
 |            17 | serverC | mrenko_14     | book.book_thin.spr_fade          | {"w": 2, "i": 0.2}                      | sym15u     | both   |      5403 |      1652 |             1 |
@@ -44,8 +44,8 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |            11 | serverC | kagi_10        | levels.levels_vwap.break_native          | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5240 |      1637 |             1 |
 |            12 | serverC | micro_B500     | structure.structure_libpattern.rangeexp  | {"k": 1.5}                          | sym15u     | both   |      5166 |      2741 |             1 |
 |            13 | serverC | swing_atr_0.4  | levels.levels_round.reject_native        | {"tol": 1.0, "conf": "body"}        | sym15u     | both   |      5128 |      2732 |             1 |
-|            14 | serverC | wrenko_14      | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
-|            15 | serverC | trend_14       | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
+|            14 | serverC | trend_14       | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
+|            15 | serverC | wrenko_14      | levels.levels_vwap.break                 | {"n": 3, "k": 0.5}                  | sym15u     | both   |      5127 |      2032 |             1 |
 |            16 | serverC | swing_atr_0.25 | levels.levels_vwap.break_native          | {"n": 2, "k": 0.25}                 | sym15u     | both   |      5123 |      2755 |             1 |
 |            17 | serverC | lbrk_3_40      | book.book_imb.delta_follow               | {"lv": 1, "thr": 0.2}               | plain60/60 | both   |      5122 |      2376 |             1 |
 |            18 | serverC | micro_B200     | barnative.barnative_delta.imb            | {"smooth": 1, "thr": 0.1}           | sym15u     | both   |      5118 |      1538 |             1 |
@@ -63,19 +63,19 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |             5 | serverC | kagi_28          | levels.levels_swsr5.false_break_native | {"M": 2, "k": 0.5}           | sym15u     | both   |      8188 |      3060 |             1 |
 |             6 | serverC | swing_atr_0.1    | tape.tape_speed.follow_native          | {"f": 3.0, "L": 3600}        | sym15u     | both   |      8142 |      2340 |             1 |
 |             7 | serverC | mrenko_14        | book.book_sweep.cnt_fade               | {"thr": 1}                   | plain60/60 | both   |      8102 |      4824 |             1 |
-|             8 | serverC | med_sessrng_B200 | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
-|             9 | serverC | typ_sessrng_B200 | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
-|            10 | serverC | sessrng_B200     | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
-|            11 | serverC | t3_sessrng_B200  | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
+|             8 | serverC | typ_sessrng_B200 | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
+|             9 | serverC | t3_sessrng_B200  | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
+|            10 | serverC | med_sessrng_B200 | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
+|            11 | serverC | sessrng_B200     | tape.tape_sizemix.diff_follow          | {"L": 200, "thr": 1.0}       | plain60/60 | both   |      7939 |      3293 |             1 |
 |            12 | serverC | tib_6000         | book.book_pslope.fade_sm               | {"L": 50, "z": 1.0, "sm": 3} | plain60/60 | both   |      7855 |      5912 |             1 |
 |            13 | serverC | tsf_2_400        | book.book_thin.spr_follow              | {"w": 1, "i": 0.2}           | sym15u     | both   |      7759 |      4159 |             1 |
 |            14 | serverC | swing_atr_0.25   | levels.levels_channel.retest_native    | {"M": 10, "tol": 0.5}        | sym15u     | both   |      7756 |      3970 |             1 |
-|            15 | serverC | qmid_B200        | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
-|            16 | serverC | t3_micro_B200    | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
-|            17 | serverC | micro_B200       | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
-|            18 | serverC | typ_micro_B200   | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
-|            19 | serverC | typ_qmid_B200    | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
-|            20 | serverC | t3_qmid_B200     | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
+|            15 | serverC | t3_micro_B200    | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
+|            16 | serverC | qmid_B200        | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
+|            17 | serverC | typ_micro_B200   | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
+|            18 | serverC | t3_qmid_B200     | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
+|            19 | serverC | micro_B200       | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
+|            20 | serverC | typ_qmid_B200    | book.book_cancel.canc_follow           | {"L": 200, "z": 2.0}         | sym15u     | both   |      7694 |      2047 |             1 |
 
 ## p1 NYPM
 
@@ -91,8 +91,8 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |             8 | serverC | tib_6000         | book.book_ofi.follow              | {"L": 100, "z": 1.5}            | sym15u     | both   |      6230 |       130 |             1 |
 |             9 | serverC | trb_1200         | book.book_dwm.drift_follow_native | {"L": 1800, "z": 1.5}           | sym15u     | both   |      6180 |      1014 |             1 |
 |            10 | serverC | mom_14           | levels.levels_sdx_vol1100.break   | {"d": "E", "F": 9, "n": 1}      | sym15u     | both   |      6170 |      2321 |             1 |
-|            11 | serverC | typ_bmsgq_B080   | book.book_cancel.canc_follow      | {"L": 50, "z": 1.0}             | sym15u     | both   |      6050 |      1955 |             1 |
-|            12 | serverC | t3_bmsgq_B080    | book.book_cancel.canc_follow      | {"L": 50, "z": 1.0}             | sym15u     | both   |      6050 |      1955 |             1 |
+|            11 | serverC | t3_bmsgq_B080    | book.book_cancel.canc_follow      | {"L": 50, "z": 1.0}             | sym15u     | both   |      6050 |      1955 |             1 |
+|            12 | serverC | typ_bmsgq_B080   | book.book_cancel.canc_follow      | {"L": 50, "z": 1.0}             | sym15u     | both   |      6050 |      1955 |             1 |
 |            13 | serverC | tsf_2_700        | tape.tape_stack.r3_follow         | {"k": 4}                        | sym15u     | both   |      5961 |      1764 |             1 |
 |            14 | serverC | dol_500          | book.book_ofi.follow_sm           | {"L": 50, "z": 1.0, "sm": 3}    | sym15u     | both   |      5943 |      1567 |             1 |
 |            15 | serverC | tm10             | tape.tape_vpin.follow             | {"N": 25, "thr": 0.08}          | plain60/60 | both   |      5867 |      1722 |             1 |
