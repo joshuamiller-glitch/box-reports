@@ -7,7 +7,7 @@
 | 4 | vr800 seed from loaded days vs continuous | NMA06 case RETRACTED by relay; other vr books OPEN | not measured |
 | 5 | bar delta NinjaTrader tick vs tape delta | OPEN | LNB04 +3.8k live ahead |
 | 6 | renko / brick sequence NFA, NMD03 | OPEN | pending EX-FIT |
-| 7 | NY PM stack stop definition (engine flat 6,000 blocks 7 Dec 15:20 NPA02; live 6,000 x smallest book lots) | OPEN | one trade (NPA02 15:20, -4.1k live) |
+| 7 | NY PM stack stop definition (engine flat 6,000 blocks 7 Dec 15:20 NPA02; live 6,000 x smallest book lots) | ENGINE-SIDE FIXED (engine base_qty = 1: stack Y is flat USD; live = 6,000 x smallest lots = 48,000) | whole book x4: 17,645k vs 17,481k (+164k), DD unchanged; stack off 17,657k |
 | 8 | NMD03 / NMU10 9:30 open signal 8 s / 19 s late; NMU10 bucket 11,319 vs 7,212 | OPEN (grid) | pending |
 | 9 | LNC08 adx/DI 12-04 10:54 | OPEN | pending EX-LON |
 | 10 | N0083 cooldown 75 min vs engine 5 bars | OPEN | pending |
@@ -26,9 +26,15 @@
 | 23 | LNB04 quiet-London skip details | NOT A DEFECT (differs on 1 of 709 events) | ~0 |
 | 24 | ZN / YM lag and missing-minute rules (BOND / DOW) | OPEN | untested |
 | 25 | MX16 live vs re-chained signals (9 engine-only -79.6k vs 13 live-only +42.6k, 12-01..12-08) | OPEN | see 19:45Z note |
-| 26 | day-file duplicated prints 11-23 / 24 / 25 / 27, 12-01 (gaps 11-25, 11-05) | ENGINE-SIDE FIXED 20:20Z | day table unchanged after rebuild |
+| 26 | day-file duplicated prints 11-23 / 24 / 25 / 27, 12-01 (gaps 11-25, 11-05) | ENGINE-SIDE FIXED (store3: block duplicates removed 23 / 24 Nov, 7 / 8 Dec; 24 Nov 17Z and 25 Nov 14Z replaced from provider) | all 530 hours 2 Nov-9 Dec 20Z match provider within 37 contracts; day table moves <= 14k |
 | 27 | London rows used full scale (LNC08 / LNB07 / LNB09 / V2PNF) vs live piece scale 4.0725 | ENGINE-SIDE, being rebuilt | pending EX-LON files |
-| 28 | NPA02 / NPA04 / LNH07 time-bar close convention (receive clock: first print at / after boundary, +19 / +48 ms) | OPEN, engine test running (GC1 / GC20 rows) | pending |
+| 28 | NPA02 / NPA04 / LNH07 time-bar close convention (receive clock: first print at / after boundary, +19 / +48 ms) | NOT A DEFECT (EX-FIT / EX-LON: agreed close = last print at or before the boundary = stored events; first-print convention matches 4 of 51) | no change to the history base |
 | 29 | engine forward sets carry no NPA04 December events; NPA02 / NPA10 events stop 12-07 / 12-08 | ENGINE-SIDE OPEN | coverage |
 | 30 | live NPA10 not live before v114; builds v106 -> v114 -> v116 (lots doubled at v114) | NOT A DEFECT (build history); other v114 changes OPEN | n/a |
 | 31 | MX16 delay: v114 delay 15 (7-8 Dec), v116 delay 5 | NOT A DEFECT (build) | day table uses d15 for those days |
+| 32 | NY-FIB wide-stop day cap (live: books with stop >= 100 pts except NME03, NMC10, NYC27, V2PNF, NPA10, NFA, NK2, NMU10) | NOT A DEFECT in history (priced) | -12k over 37 months, 7 trades on 1 day
+| 33 | per-book 3-full-stops halt live only on new Asia / London books, none on NY | NOT A DEFECT (priced) | removing it +34k, DD unchanged; on all four sessions +183k |
+| 34 | time stops dead on Asia / London (only LNA03 60-min exit exists) | FIXED IN v119 behind the key switch (see #1) | LNA03 alone 488k keys on vs -148k off |
+| 35 | my forward store: day-file duplicates 23 / 24 Nov, 7 / 8 Dec; hole 25 Nov 14Z; 9 Dec L2 ends 10:00Z | ENGINE-SIDE FIXED (store3) except 9 Dec after 10:00Z (needs mbp-10 pull) | 9 Dec after 10Z not engine-testable |
+| 36 | same-entry exit differences (NMA06, NFA, LNH07, NMD03, NMA04, NMU10) | NOT A DEFECT of exit rules: entry fill price differs by 1 to 30 pts on fast entries (see #15) | exits agree on the matched trades |
+| 37 | forward event files not built by EX-FIT: NY-FIB (ends 7 Dec 16:59Z), BOND, DOW, NPA04, LNG03 | OPEN (EX-NYPM / EX-LON) | engine rows 0 or short; live had BOND +2.5k, DOW +10.7k, LNG03 -13.0k, NPA04 +2.5k |
