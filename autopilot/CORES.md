@@ -1,6 +1,3 @@
-2026-12-09 20:25Z | WARNING box1 below 85% busy for 1629 readings in a row with jobs pending
-2026-12-09 20:25Z | WARNING serverC below 85% busy for 10 readings in a row with jobs pending
-2026-12-09 20:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 236603 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-09 20:30Z | box1: busy 12%, load1 1.66, workers 0, MemAvail 176 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 246 (shared queues count in both; unleased, not DONE) | serverC: busy 89%, load1 136.77, workers 1 (grid) + 138 (engine), 128 threads, MemAvail 1390 GB
 2026-12-09 20:30Z | WARNING box1 below 85% busy for 1630 readings in a row with jobs pending
 2026-12-09 20:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 236903 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -299,3 +296,5 @@
 2026-12-10 02:50Z | box1: busy 100%, load1 142.65, workers 0, MemAvail 97 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 266 (shared queues count in both; unleased, not DONE) | serverC: busy 82%, load1 85.24, workers 71 (grid) + 2 (engine), 128 threads, MemAvail 1362 GB
 2026-12-10 02:50Z | WARNING serverC below 85% busy for 66 readings in a row with jobs pending
 2026-12-10 02:50Z | HOST SLOT_HEAL PRODUCING NOTHING (02:46Z W-GRIDOPS SELF-HEAL: serverC engine slots 0 of 140 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 985165, supervisor restarts it (once per 30 min per hos)
+2026-12-10 02:55Z | box1: busy 100%, load1 144.63, workers 0, MemAvail 93 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 78%, load1 91.22, workers 71 (grid) + 1 (engine), 128 threads, MemAvail 1360 GB
+2026-12-10 02:55Z | WARNING serverC below 85% busy for 67 readings in a row with jobs pending
