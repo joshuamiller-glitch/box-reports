@@ -481,7 +481,7 @@ The stored month rows hold trades per book (trades.parquet has a `book` column: 
 Count to do it exactly: (a) minimum, leave-one-book-out of the CURRENT fixed pick of the four live stacks (NY AM nine 9 + Asia 4 + NY PM primary 5 + London 3 = 21 sets) x 42 months = 882 engine month-runs, which allows a fixed-pick mix test only; (b) a true walk-forward of the mix choice needs every leave-one-out for every candidate combo: 9 x 242 + 4 x 80 + 5 x 80 + 3 x 80 = 3,138 sets x 42 months = 131,796 month-runs, plus any weight levels (each extra weight level multiplies by the books). Not run; waiting for the LEAD.
 
 ## Files and reproduction
-Candidate month rows read from /mnt/l2/l2vast/_th_sz/ijk/exact/runs_rf/<set>/<month>/trades.parquet via pool_run.daily_safe (the BAREFIT loader) and the joint maps /mnt/l2/l2vast/_layers/barefitjoint_*.json (Asia and NY PM four: the _r200 files). Scripts (scratchpad, read-only, niced): load.py, bake.py, rep.py, gen.py under <tmp> No engine file, gate or live item touched.
+Candidate month rows read from /mnt/l2/l2vast/_th_sz/ijk/exact/runs_rf/<set>/<month>/trades.parquet via pool_run.daily_safe (the BAREFIT loader) and the joint maps /mnt/l2/l2vast/_layers/barefitjoint_*.json (Asia and NY PM four: the _r200 files). Scripts (scratchpad, read-only, niced): load.py, bake.py, rep.py, gen.py under /tmp/claude-1000/-home-ubuntu-mbo4x-v2-resume/286aaa96-d728-4f6b-a187-ef8d7a22e202/scratchpad/bk/. No engine file, gate or live item touched.
 
 ## Recommendation: the best 2-week method going forward (plain, as far as the evidence allows)
 
