@@ -1,5 +1,3 @@
-2026-12-10 05:40Z | box1: busy 17%, load1 3.59, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 33568 / server2-eligible 33656 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 253.92, workers 97 (grid) + 137 (engine), 128 threads, MemAvail 1092 GB
-2026-12-10 05:40Z | WARNING box1 below 85% busy for 21 readings in a row with jobs pending
 2026-12-10 05:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -2 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 05:45Z | box1: busy 13%, load1 2.91, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 33432 / server2-eligible 33720 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 253.12, workers 97 (grid) + 140 (engine), 128 threads, MemAvail 1178 GB
 2026-12-10 05:45Z | WARNING box1 below 85% busy for 22 readings in a row with jobs pending
@@ -299,3 +297,4 @@
 2026-12-10 13:20Z | WARNING box1 below 85% busy for 113 readings in a row with jobs pending
 2026-12-10 13:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent -10 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 13:20Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 2/24)
+2026-12-10 13:25Z | box1: busy 92%, load1 29.42, workers 0, MemAvail 119 GB | server2: released 1206 (server2 gone) | pending box1-eligible 13544 / server2-eligible 13642 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 144.17, workers 41 (grid) + 90 (engine), 128 threads, MemAvail 1118 GB
