@@ -25,3 +25,10 @@
 
 ## Re-score of the 10 sets on 202611 (see W_OPS_RESCORE_RESULT_202611.txt)
 Identical to the 22 Nov numbers on the corrected tape. NOT proven whether the defects did not touch these entries / exits, or the old run already read the same days.
+
+## UPDATE 10 Dec 03:11Z (lead decision: move the bulk to serverC)
+- The 26 box1-only bar rows (2,260 files, 1,023 MB incl. feat_c / feat_d) were copied ADD-ONLY (rsync --ignore-existing, count and size verified equal) into serverC /mnt/l2/l2vast/_bars (the grid code reads bars from that fixed path; no existing dir was touched). box1's res (new files since the first copy) was synced to serverC with --ignore-existing.
+- NEW SPLIT: box1 owns 92 rows (list _grid/rows_owned_by_box1.txt: the smallest-bar rows among box1's original rows, 17.3% of the 43,383 remaining p1real jobs), serverC owns the other 403 (_grid/rows_owned_by_C.txt, copy in _grid_c). Proof: both hosts list 495 rows and the same 147 modules; box1-owned 92 + C-owned 403 = 495, overlap 0, uncovered 0, none missing on its owner. (Old C list: rows_owned_by_C.txt.old_0245.)
+- Workers: serverC 62 real p1 (nice 6) + 12 pass 2 (nice 8) + 12 null 1-2 (nice 10) + 10 null 3-5 (nice 12) = 96; box1 10 + 2 + 1 + 1 = 14 (box1 load must stay < 40).
+- serverC relaunch: `PART= EXCL=/mnt/l2/l2vast/_grid_c/rows_owned_by_box1.txt W1=62 W2=12 W12=12 W35=10 bash /mnt/l2/l2vast/_grid_c/launch_c.sh`; box1 relaunch: `PART= EXCL=/mnt/l2/l2vast/_grid/rows_owned_by_C.txt W1=10 W2=2 W12=1 W35=1 bash code/th_gridops/launch_all.sh` (supervisor procedure as above).
+- Merge cron on box1: 12,42 * * * * nice 10 flock grid_merge.py (log <tmp>); crontab backup autopilot/crontab.bak_wops_0312.
