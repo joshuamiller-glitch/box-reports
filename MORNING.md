@@ -80570,3 +80570,5 @@ LEAD TO JOSH 04:06Z DISK (box clock; lead /mnt/l2): the lead disk /mnt/l2 reache
 - 04:10Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 50 min old (limit 20): re-running its cron command -> rc 1, file age now 50 min
 - 04:10Z WATCHDOG fired: E/F/G
 04:10Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+- 04:10Z W-BRKT NIGHT daemon brkt_step2b.py was DEAD, restarted (pid 1267680)
+- 04:15Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
