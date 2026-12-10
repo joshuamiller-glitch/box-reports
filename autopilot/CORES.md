@@ -1,6 +1,3 @@
-2026-12-10 04:50Z | WARNING box1 below 85% busy for 11 readings in a row with jobs pending
-2026-12-10 04:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 11 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-10 04:50Z | LEAD SILENT 40 MIN (no real lead note in MORNING.md for 50 min)
 2026-12-10 04:50Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 1/24)
 2026-12-10 04:55Z | box1: busy 11%, load1 2.51, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 26960 / server2-eligible 27675 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 260.99, workers 97 (grid) + 118 (engine), 128 threads, MemAvail 1072 GB
 2026-12-10 04:55Z | WARNING box1 below 85% busy for 12 readings in a row with jobs pending
@@ -298,3 +295,7 @@
 2026-12-10 12:25Z | box1: busy 12%, load1 2.49, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 18179 / server2-eligible 18280 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 146.22, workers 41 (grid) + 88 (engine), 128 threads, MemAvail 1099 GB
 2026-12-10 12:25Z | WARNING box1 below 85% busy for 102 readings in a row with jobs pending
 2026-12-10 12:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 9 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-10 12:30Z | box1: busy 22%, load1 14.87, workers 0, MemAvail 135 GB | server2: released 1206 (server2 gone) | pending box1-eligible 17778 / server2-eligible 17881 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 135.07, workers 41 (grid) + 87 (engine), 128 threads, MemAvail 1104 GB
+2026-12-10 12:30Z | WARNING box1 below 85% busy for 103 readings in a row with jobs pending
+2026-12-10 12:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 3 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-10 12:30Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 0/24)
