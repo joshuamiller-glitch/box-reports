@@ -1,4 +1,4 @@
-# GRID TOP, merged over two hosts (W-OPS, 2026-12-10T10:12:01Z)
+# GRID TOP, merged over two hosts (W-OPS, 2026-12-10T10:42:02Z)
 
 box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 495 rows (crc32 % 8 in 3..7). Ranking: cell_pctile desc, L6M_pts desc. Screen only.
 
@@ -6,26 +6,26 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 
 |   merged_rank | host    | row           | trigger                            | params                                  | bracket    | mode   |   L6M_pts |   L3M_pts |   cell_pctile |
 |--------------:|:--------|:--------------|:-----------------------------------|:----------------------------------------|:-----------|:-------|----------:|----------:|--------------:|
-|             1 | serverC | time_s_10     | trend.trend_ma_hma.cross           | {"len": 8, "width": 3, "hyst": 0.0}     | sym30u     | both   |      6728 |      2518 |             1 |
-|             2 | serverC | trb_400       | bands.bands_atrchan.fade_ext       | {"n": 40, "atr": 14, "k": 4.0}          | sym15u     | both   |      6579 |      1893 |             1 |
-|             3 | serverC | mrenko_14     | book.book_imb.fade_native          | {"lv": 1, "thr": 0.35, "sm": 60}        | sym15u     | both   |      6464 |      3197 |             1 |
-|             4 | serverC | urenko_14     | book.book_pslope.follow_native     | {"L": 900, "z": 1.0}                    | plain60/60 | both   |      6194 |      2575 |             1 |
-|             5 | serverC | pnf_5         | tape.tape_speed.follow_native      | {"f": 3.0, "L": 3600}                   | sym15u     | both   |      5772 |       832 |             1 |
-|             6 | serverC | swing_atr_0.1 | levels.levels_sdx5.lim_prox        | {"d": "E", "F": 9, "tgt": "r2"}         | sym15u     | both   |      5638 |      2665 |             1 |
-|             7 | serverC | mom_20        | tape.tape_block.b25_fade           | {"L": 50, "z": 1.0}                     | sym15u     | both   |      5608 |      2348 |             1 |
-|             8 | serverC | pnf_7         | trend.trend_psar.flip              | {"af0": 0.02, "step": 0.03, "max": 0.2} | sym15u     | both   |      5604 |      3176 |             1 |
-|             9 | serverC | pnf_7         | trend.trend_psar.flip              | {"af0": 0.03, "step": 0.02, "max": 0.2} | sym15u     | both   |      5578 |      2533 |             1 |
+|             1 | serverC | trb_400       | bands.bands_atrchan.fade_ext       | {"n": 40, "atr": 14, "k": 4.0}          | sym15u     | both   |      6579 |      1893 |             1 |
+|             2 | serverC | mrenko_14     | book.book_imb.fade_native          | {"lv": 1, "thr": 0.35, "sm": 60}        | sym15u     | both   |      6464 |      3197 |             1 |
+|             3 | serverC | urenko_14     | book.book_pslope.follow_native     | {"L": 900, "z": 1.0}                    | plain60/60 | both   |      6194 |      2575 |             1 |
+|             4 | serverC | pnf_5         | tape.tape_speed.follow_native      | {"f": 3.0, "L": 3600}                   | sym15u     | both   |      5772 |       832 |             1 |
+|             5 | serverC | swing_atr_0.1 | levels.levels_sdx5.lim_prox        | {"d": "E", "F": 9, "tgt": "r2"}         | sym15u     | both   |      5638 |      2665 |             1 |
+|             6 | serverC | mom_20        | tape.tape_block.b25_fade           | {"L": 50, "z": 1.0}                     | sym15u     | both   |      5608 |      2348 |             1 |
+|             7 | serverC | pnf_7         | trend.trend_psar.flip              | {"af0": 0.02, "step": 0.03, "max": 0.2} | sym15u     | both   |      5604 |      3176 |             1 |
+|             8 | serverC | pnf_7         | trend.trend_psar.flip              | {"af0": 0.03, "step": 0.02, "max": 0.2} | sym15u     | both   |      5578 |      2533 |             1 |
+|             9 | serverC | time_m_1      | tape.tape_stack.r3_fade            | {"k": 5}                                | sym15u     | both   |      5507 |      3424 |             1 |
 |            10 | serverC | lbrk_3_20     | tape.tape_stack.r3_fade            | {"k": 5}                                | sym15u     | both   |      5506 |      2161 |             1 |
-|            11 | serverC | mrenko_14     | book.book_imb.fade                 | {"lv": 1, "thr": 0.35}                  | sym15u     | both   |      5480 |      3338 |             1 |
-|            12 | serverC | mrenko_14     | book.book_pslope.follow_native     | {"L": 900, "z": 1.0}                    | sym15u     | both   |      5474 |      3043 |             1 |
-|            13 | serverC | rng_20        | book.book_pslope.follow_native     | {"L": 1800, "z": 1.5}                   | sym15u     | both   |      6709 |      1912 |           nan |
-|            14 | serverC | rng_28        | tape.tape_stack.r5_fade            | {"k": 4}                                | sym15u     | both   |      6537 |      3532 |           nan |
-|            15 | serverC | rng_56        | tape.tape_run.run_follow           | {"thr": 6}                              | sym15u     | both   |      6078 |      1420 |           nan |
+|            11 | serverC | rng_20        | book.book_pslope.follow_native     | {"L": 1800, "z": 1.5}                   | sym15u     | both   |      6709 |      1912 |           nan |
+|            12 | serverC | vsess_80      | tape.tape_stack.r3_fade            | {"k": 3}                                | sym15u     | both   |      6583 |      2943 |           nan |
+|            13 | serverC | rng_28        | tape.tape_stack.r5_fade            | {"k": 4}                                | sym15u     | both   |      6537 |      3532 |           nan |
+|            14 | serverC | rng_56        | tape.tape_run.run_follow           | {"thr": 6}                              | sym15u     | both   |      6078 |      1420 |           nan |
+|            15 | serverC | dib_1200      | trend.trend_libstack.ema_hold      | {"len": 21, "hold": 5}                  | plain60/60 | both   |      6002 |      2374 |           nan |
 |            16 | serverC | rng_56        | tape.tape_stack.r3_fade            | {"k": 5}                                | sym15u     | both   |      5829 |      3194 |           nan |
 |            17 | serverC | vol_750       | tape.tape_block.b25_fade           | {"L": 50, "z": 1.0}                     | sym15u     | both   |      5763 |      2366 |           nan |
 |            18 | serverC | vsess_450     | levels.levels_fibr_pd.break_native | {"n": 3, "k": 0.5}                      | sym15u     | both   |      5703 |      2217 |           nan |
 |            19 | serverC | rng_20        | book.book_micro.fade_native        | {"L": 1800, "z": 1.5}                   | sym15u     | both   |      5583 |      1732 |           nan |
-|            20 | serverC | time_m_1      | tape.tape_stack.r3_fade            | {"k": 5}                                | sym15u     | both   |      5507 |      3424 |           nan |
+|            20 | serverC | vsess_600     | trend.trend_ma_hma.cross_native    | {"len": 21, "width": 0.25, "ratio": 3}  | sym15u     | both   |      5549 |      1933 |           nan |
 
 ## p1 London
 
