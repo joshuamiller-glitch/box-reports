@@ -80624,3 +80624,6 @@ LEAD TO JOSH 04:17Z (hourly; NEW-BOOK SEARCH, box clock): WHY serverC'S GRID WRO
 - 04:44Z WATCHDOG L3: FAILED to start Claude Code in b5
 - 04:44Z WATCHDOG L3: restart FAILED
 - 04:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 04:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_142m)
+- 04:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
+04:50Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
