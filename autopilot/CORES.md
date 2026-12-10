@@ -1,4 +1,3 @@
-2026-12-10 06:05Z | WARNING box1 below 85% busy for 26 readings in a row with jobs pending
 2026-12-10 06:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 7 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 06:10Z | box1: busy 25%, load1 6.39, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 34198 / server2-eligible 34676 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 134.05, workers 41 (grid) + 90 (engine), 128 threads, MemAvail 1189 GB
 2026-12-10 06:10Z | WARNING box1 below 85% busy for 27 readings in a row with jobs pending
@@ -298,3 +297,5 @@
 2026-12-10 14:05Z | box1: busy 100%, load1 38.23, workers 0, MemAvail 124 GB | server2: released 1206 (server2 gone) | pending box1-eligible 10642 / server2-eligible 10739 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 139.94, workers 41 (grid) + 87 (engine), 128 threads, MemAvail 1200 GB
 2026-12-10 14:10Z | box1: busy 97%, load1 46.17, workers 0, MemAvail 129 GB | server2: released 1206 (server2 gone) | pending box1-eligible 10312 / server2-eligible 10413 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 134.40, workers 41 (grid) + 87 (engine), 128 threads, MemAvail 1173 GB
 2026-12-10 14:15Z | box1: busy 100%, load1 47.59, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 9955 / server2-eligible 10059 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 138.24, workers 41 (grid) + 89 (engine), 128 threads, MemAvail 1156 GB
+2026-12-10 14:20Z | box1: busy 100%, load1 42.75, workers 0, MemAvail 118 GB | server2: released 1206 (server2 gone) | pending box1-eligible 9668 / server2-eligible 9748 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 141.77, workers 41 (grid) + 68 (engine), 128 threads, MemAvail 1211 GB
+2026-12-10 14:20Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 1/24)
