@@ -80883,3 +80883,5 @@ LEAD TO JOSH 05:02Z (EX-GATE) DEC 1-9 LIKE-FOR-LIKE AT THE SAME LOTS (27 live bo
 - 05:20Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
 - 05:20Z WATCHDOG fired: C/B/E/F/G
 05:20Z W-ASIA ALERT: lx_prog.py failed rc=1 (see <tmp>)
+05:23Z W-GRIDOPS ROWS_C0 LOST-ROW AUDIT (hourly): union 286345 rows: done 282743, leased/running 0, queued/parked 13, GAVE UP feed-limited (parked-for-cause) 122, GAVE UP other cause 3467, LOST 0
+- 05:24Z W-COMBO RESELECT-NYPM [loop nypm-stay-w] HB nypm-stay-w | step done/0 | waiting_on 0 sets | last_progress 02:24Z | pid 998911 | basis b [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
