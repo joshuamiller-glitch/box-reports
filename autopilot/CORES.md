@@ -1,5 +1,3 @@
-2026-12-10 05:50Z | box1: busy 11%, load1 3.34, workers 0, MemAvail 154 GB | server2: released 1206 (server2 gone) | pending box1-eligible 34398 / server2-eligible 34502 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 247.93, workers 97 (grid) + 133 (engine), 128 threads, MemAvail 1127 GB
-2026-12-10 05:50Z | WARNING box1 below 85% busy for 23 readings in a row with jobs pending
 2026-12-10 05:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 2 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 05:55Z | box1: busy 45%, load1 15.21, workers 0, MemAvail 141 GB | server2: released 1206 (server2 gone) | pending box1-eligible 34902 / server2-eligible 36121 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 250.43, workers 97 (grid) + 140 (engine), 128 threads, MemAvail 1022 GB
 2026-12-10 05:55Z | WARNING box1 below 85% busy for 24 readings in a row with jobs pending
@@ -299,3 +297,4 @@
 2026-12-10 13:35Z | box1: busy 85%, load1 26.07, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 12819 / server2-eligible 12917 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 143.42, workers 41 (grid) + 89 (engine), 128 threads, MemAvail 1175 GB
 2026-12-10 13:40Z | box1: busy 99%, load1 43.90, workers 0, MemAvail 121 GB | server2: released 1206 (server2 gone) | pending box1-eligible 12465 / server2-eligible 12569 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 136.46, workers 41 (grid) + 87 (engine), 128 threads, MemAvail 1198 GB
 2026-12-10 13:40Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 0/24)
+2026-12-10 13:45Z | box1: busy 100%, load1 44.13, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 12092 / server2-eligible 12196 (shared queues count in both; unleased, not DONE) | serverC: busy 99%, load1 136.89, workers 41 (grid) + 90 (engine), 128 threads, MemAvail 1205 GB
