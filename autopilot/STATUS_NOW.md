@@ -1,11 +1,11 @@
-# STATUS_NOW (written 2026-12-10 04:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-10 05:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
 LEAD SILENT 40 MIN (CORES.md says no real lead note in MORNING.md for 40+ min)
 
-LATEST CORES.md LINE: 2026-12-10 04:45Z | LEAD SILENT 40 MIN (no real lead note in MORNING.md for 45 min)
+LATEST CORES.md LINE: 2026-12-10 05:00Z | LEAD SILENT 40 MIN (no real lead note in MORNING.md for 60 min)
 
 ## UTC TIME WRITTEN
-2026-12-10 04:45Z
+2026-12-10 05:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -23,8 +23,8 @@ LATEST CORES.md LINE: 2026-12-10 04:45Z | LEAD SILENT 40 MIN (no real lead note 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 156.3 GB; live reservations 84 (84 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.96, 4.53, 7.38
+Server 1 (this box): MemAvail 156.2 GB; live reservations 80 (80 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.54, 3.43, 4.90
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 

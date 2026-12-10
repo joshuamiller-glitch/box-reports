@@ -1,7 +1,3 @@
-2026-12-09 21:55Z | WARNING serverC below 85% busy for 7 readings in a row with jobs pending
-2026-12-09 21:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 242003 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-09 22:00Z | box1: busy 7%, load1 1.78, workers 0, MemAvail 180 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.16, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1468 GB
-2026-12-09 22:00Z | WARNING box1 below 85% busy for 17 readings in a row with jobs pending
 2026-12-09 22:00Z | WARNING serverC below 85% busy for 8 readings in a row with jobs pending
 2026-12-09 22:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 242303 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-09 22:05Z | box1: busy 12%, load1 2.35, workers 0, MemAvail 181 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 1%, load1 0.23, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1468 GB
@@ -298,3 +294,8 @@
 2026-12-10 04:55Z | WARNING box1 below 85% busy for 12 readings in a row with jobs pending
 2026-12-10 04:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 10 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-10 04:55Z | LEAD SILENT 40 MIN (no real lead note in MORNING.md for 55 min)
+2026-12-10 05:00Z | box1: busy 12%, load1 3.54, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 26511 / server2-eligible 27017 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 259.73, workers 97 (grid) + 117 (engine), 128 threads, MemAvail 1076 GB
+2026-12-10 05:00Z | WARNING box1 below 85% busy for 13 readings in a row with jobs pending
+2026-12-10 05:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 9 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-10 05:00Z | LEAD SILENT 40 MIN (no real lead note in MORNING.md for 60 min)
+2026-12-10 05:00Z | HOST box1 PRODUCING NOTHING (E-ENGINE host box1 slots 0/24)
