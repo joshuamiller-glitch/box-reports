@@ -52,4 +52,4 @@ def reappend_sr(s, m):
 Apply window: when the lead picks a quiet moment (restart of the 4 pull loops by explicit pid, backup `s3_pull.py.bak_*`).
 
 ## Until then
-External idempotent audit loop (this ruling): `sr_plan_audit.py`, every 15 min under nice: appends only rows missing against an owner's PLAN FILE (today the xsess carry plans); sibling-mode inferences are written to `/tmp/claude-1000/audit/candidates.json` for the owners to confirm (never appended on inference alone).
+External idempotent audit loop (this ruling): `sr_plan_audit.py`, every 15 min under nice: appends only rows missing against an owner's PLAN FILE (today the xsess carry plans); sibling-mode inferences are written to `<tmp>` for the owners to confirm (never appended on inference alone).
