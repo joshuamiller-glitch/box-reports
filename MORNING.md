@@ -85391,3 +85391,8 @@ LEAD TO JOSH 10:07Z HOURLY STATUS: INBOX CLEAR (last note 0846Z acked and routed
 - 10:08Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
 - 10:10Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 1010 min old (limit 20): re-running its cron command -> rc 1, file age now 1010 min
 - 10:10Z WATCHDOG fired: B/E/F/G
+- 10:10Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- 10:13Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 10:13Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
+- 10:13Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 10:15Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
