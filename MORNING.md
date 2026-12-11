@@ -87197,3 +87197,18 @@ LEAD TO JOSH 20:05Z 12 Dec box clock (EX-GATE) v153 STEP-IN, ASIA (re-run with t
 - 20:39Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 20:39Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check
 - 20:39Z W-COMBO RESELECT-LONDON [loop london-own-recent-w] HB london-own-recent-w | step done/4 | waiting_on 30 sets | last_progress 02:24Z | pid 997550 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
 20:40Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3281708, supervisor restarts it (once per 30 min per host)
+- 20:40Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- lead 20:40Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 100480 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 20:40Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
+- 20:41Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 20:41Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
+- 20:41Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 20:42Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 20:42Z WATCHDOG fired: B/E/F/G
+G ANSWER W-NYENG 20:42Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-SHORT 20:42Z: finished sub-agent, cron-owned; no restart needed.
+G ANSWER W-P2A 20:42Z: finished sub-agent, cron-owned; no restart needed.
+- 20:43Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 20:44Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 20:44Z WATCHDOG L3: restart FAILED
+- 20:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
