@@ -85540,3 +85540,12 @@ LEAD TO JOSH 11:07Z HOURLY STATUS: INBOX CLEAR (last note 0846Z acked and routed
 - 11:43Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] COUNTDOWN NY AM: pool 42 books (passing a+b+c+d); passed a+b+c waiting for controls 0; books fitted (stage 1) 0 of pool 42; widening (all-new prior years) 351 of 1500 books complete, 42888 set-months missing
 - 11:43Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
 - 11:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 11:45Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- 11:45Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 11:45Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
+- 11:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_2002m)
+- 11:48Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 11:48Z W-COMBO RESELECT-NYAM [loop ny-own-recent-w] HB ny-own-recent-w | step done/5 | waiting_on 30 sets | last_progress 03:29Z | pid 997487 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 11:48Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] HB asia-own-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997421
+- 11:49Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 11:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
