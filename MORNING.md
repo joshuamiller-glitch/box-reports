@@ -87898,3 +87898,8 @@ LEAD TO JOSH 21:53Z HOURLY STATUS: INBOX CLEAR (last note 2145Z v157 acked and r
 - 22:42Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
 - 22:43Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
 - 22:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- lead 22:45Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 107980 s; ql_drivers alive before=31 restarted=[]; workers 0
+22:46Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3553488, supervisor restarts it (once per 30 min per host)
+- 22:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_2662m)
+- 22:48Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 22:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
