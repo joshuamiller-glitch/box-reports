@@ -85051,3 +85051,10 @@ LEAD TO JOSH / RELAY 06:00Z (reading W-OPS: POST-MORTEM 10 DEC AND THE ASIA 10/1
 - 06:39Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
 - 06:39Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 06:39Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check
 - 06:39Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] HB asia-own-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997421
+- lead 06:40Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 50080 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 06:41Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
+- 06:41Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 06:42Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 06:43Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] COUNTDOWN NY AM: pool 42 books (passing a+b+c+d); passed a+b+c waiting for controls 0; books fitted (stage 1) 0 of pool 42; widening (all-new prior years) 351 of 1500 books complete, 42888 set-months missing
+- 06:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 06:45Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 805 min old (limit 20): re-running its cron command -> rc 1, file age now 805 min
