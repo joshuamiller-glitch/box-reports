@@ -1,4 +1,4 @@
-# GRID TOP, merged over two hosts (W-OPS, 2026-12-11T03:42:02Z)
+# GRID TOP, merged over two hosts (W-OPS, 2026-12-11T04:12:02Z)
 
 box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 495 rows (crc32 % 8 in 3..7). Ranking: cell_pctile desc, L6M_pts desc. Screen only.
 
@@ -9,48 +9,48 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |             1 | serverC | dib_400  | trend.trend_ma_hma.cross       | {"len": 13, "width": 3, "hyst": 0.0} | sym30u      | both   |      7428 |      3631 |             1 |
 |             2 | serverC | tm60     | book.book_pslope.follow_native | {"L": 1800, "z": 1.0}                | sym8u       | both   |      6832 |      2984 |             1 |
 |             3 | serverC | drb_240  | trend.trend_macd.hist_turn     | {"len": 12, "width": 0.01}           | sym15u      | both   |      6751 |       922 |             1 |
-|             4 | serverC | rng_20   | book.book_pslope.follow_native | {"L": 1800, "z": 1.5}                | asym15u/30u | both   |      6726 |      1912 |             1 |
-|             5 | serverC | rng_20   | book.book_pslope.follow_native | {"L": 1800, "z": 1.5}                | sym30u      | both   |      6726 |      1912 |             1 |
+|             4 | serverC | rng_20   | book.book_pslope.follow_native | {"L": 1800, "z": 1.5}                | sym30u      | both   |      6726 |      1912 |             1 |
+|             5 | serverC | rng_20   | book.book_pslope.follow_native | {"L": 1800, "z": 1.5}                | asym15u/30u | both   |      6726 |      1912 |             1 |
 |             6 | serverC | rng_20   | book.book_micro.fade           | {"L": 50, "z": 2.0}                  | asym20u/10u | both   |      6710 |      2568 |             1 |
 |             7 | serverC | rng_20   | book.book_pslope.follow_native | {"L": 1800, "z": 1.5}                | sym15u      | both   |      6709 |      1912 |             1 |
-|             8 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | sym30u      | both   |      6597 |      3447 |             1 |
+|             8 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | asym10u/20u | both   |      6597 |      3447 |             1 |
 |             9 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | asym15u/30u | both   |      6597 |      3447 |             1 |
-|            10 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | asym10u/20u | both   |      6597 |      3447 |             1 |
+|            10 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | sym15u      | both   |      6597 |      3447 |             1 |
 |            11 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | asym20u/10u | both   |      6597 |      3447 |             1 |
-|            12 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | sym15u      | both   |      6597 |      3447 |             1 |
+|            12 | serverC | cusum_28 | tape.tape_stack.r5_fade        | {"k": 4}                             | sym30u      | both   |      6597 |      3447 |             1 |
 |            13 | serverC | vsess_80 | tape.tape_stack.r3_fade        | {"k": 3}                             | sym15u      | both   |      6583 |      2943 |             1 |
 |            14 | serverC | trb_400  | bands.bands_atrchan.fade_ext   | {"n": 40, "atr": 14, "k": 4.0}       | sym15u      | both   |      6579 |      1893 |             1 |
 |            15 | serverC | tib_400  | trend.trend_macd.hist_turn     | {"len": 6, "width": 0.0}             | asym10u/20u | both   |      6569 |      3101 |             1 |
-|            16 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | sym30u      | both   |      6537 |      3532 |             1 |
-|            17 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | asym20u/10u | both   |      6537 |      3532 |             1 |
-|            18 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | asym15u/30u | both   |      6537 |      3532 |             1 |
-|            19 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | sym15u      | both   |      6537 |      3532 |             1 |
-|            20 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | asym10u/20u | both   |      6537 |      3532 |             1 |
+|            16 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | asym20u/10u | both   |      6537 |      3532 |             1 |
+|            17 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | asym10u/20u | both   |      6537 |      3532 |             1 |
+|            18 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | sym30u      | both   |      6537 |      3532 |             1 |
+|            19 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | asym15u/30u | both   |      6537 |      3532 |             1 |
+|            20 | serverC | rng_28   | tape.tape_stack.r5_fade        | {"k": 4}                             | sym15u      | both   |      6537 |      3532 |             1 |
 
 ## p1 London
 
 |   merged_rank | host    | row        | trigger                            | params                               | bracket     | mode   |   L6M_pts |   L3M_pts |   cell_pctile |
 |--------------:|:--------|:-----------|:-----------------------------------|:-------------------------------------|:------------|:-------|----------:|----------:|--------------:|
-|             1 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | asym15u/30u | both   |      6399 |      2685 |             1 |
-|             2 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | sym8u       | both   |      6399 |      2685 |             1 |
-|             3 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | sym30u      | both   |      6399 |      2685 |             1 |
-|             4 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | sym15u      | both   |      6399 |      2685 |             1 |
-|             5 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | asym20u/10u | both   |      6399 |      2685 |             1 |
-|             6 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | asym10u/20u | both   |      6399 |      2685 |             1 |
+|             1 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | asym20u/10u | both   |      6399 |      2685 |             1 |
+|             2 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | asym15u/30u | both   |      6399 |      2685 |             1 |
+|             3 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | asym10u/20u | both   |      6399 |      2685 |             1 |
+|             4 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | sym8u       | both   |      6399 |      2685 |             1 |
+|             5 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | sym15u      | both   |      6399 |      2685 |             1 |
+|             6 | serverC | vnorm_400  | manual.manual_macd.histturn_native | {"f": 5, "s": 13, "g": 4}            | sym30u      | both   |      6399 |      2685 |             1 |
 |             7 | serverC | vsess_600  | trend.trend_ma_hma.cross           | {"len": 21, "width": 2, "hyst": 0.0} | sym8u       | both   |      6120 |      2666 |             1 |
 |             8 | serverC | dltor_B130 | levels.levels_vwap.reject_native   | {"tol": 0.5, "conf": "body"}         | asym20u/10u | both   |      6084 |      2102 |             1 |
 |             9 | serverC | dltor_B130 | levels.levels_vwap.reject_native   | {"tol": 0.5, "conf": "body"}         | asym15u/30u | both   |      6002 |      1997 |             1 |
 |            10 | serverC | dltor_B130 | levels.levels_vwap.reject_native   | {"tol": 0.5, "conf": "body"}         | sym30u      | both   |      5987 |      1982 |             1 |
 |            11 | serverC | dltor_B130 | levels.levels_vwap.reject_native   | {"tol": 0.5, "conf": "body"}         | sym15u      | both   |      5984 |      1978 |             1 |
-|            12 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | sym30u      | both   |      5901 |      2810 |             1 |
-|            13 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | asym15u/30u | both   |      5901 |      2810 |             1 |
-|            14 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | asym10u/20u | both   |      5901 |      2810 |             1 |
-|            15 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | sym15u      | both   |      5901 |      2810 |             1 |
+|            12 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | sym15u      | both   |      5901 |      2810 |             1 |
+|            13 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | asym10u/20u | both   |      5901 |      2810 |             1 |
+|            14 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | asym15u/30u | both   |      5901 |      2810 |             1 |
+|            15 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | sym30u      | both   |      5901 |      2810 |             1 |
 |            16 | serverC | trb_400    | levels.levels_vwap.reject_native   | {"tol": 1.0, "conf": "body"}         | sym15u      | both   |      5883 |      2756 |             1 |
 |            17 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | asym20u/10u | both   |      5879 |      2787 |             1 |
 |            18 | serverC | cdr_100    | levels.levels_vwap.reject_native   | {"tol": 0.5, "conf": "body"}         | sym8u       | both   |      5846 |      2536 |             1 |
 |            19 | serverC | dib_6000   | levels.levels_fvg15.reject_native  | {"tol": 1.0, "conf": "body"}         | sym8u       | both   |      5816 |      2699 |             1 |
-|            20 | serverC | time_m_13  | tape.tape_stack.r5_follow          | {"k": 2}                             | sym8u       | both   |      5803 |      3194 |             1 |
+|            20 | serverC | time_m_13  | tape.tape_stack.r5_follow          | {"k": 2}                             | sym15u      | both   |      5803 |      3194 |             1 |
 
 ## p1 NYAM
 
@@ -64,17 +64,17 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |             6 | serverC | rngor_B500   | book.book_sweep.cnt_fade               | {"thr": 2}                    | plain60/60  | both   |      8485 |      4234 |             1 |
 |             7 | serverC | dib_700      | bands.bands_bollinger.break            | {"n": 14, "k": 1.5}           | asym20u/10u | both   |      8440 |      3980 |             1 |
 |             8 | serverC | time_s_20    | xmarket.xmarket_fast.follow_RTY        | {"w": 5, "thr": 1.0}          | sym15u      | both   |      8370 |      2950 |             1 |
-|             9 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | asym10u/20u | both   |      8330 |      2851 |             1 |
+|             9 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | sym8u       | both   |      8330 |      2851 |             1 |
 |            10 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | sym15u      | both   |      8330 |      2851 |             1 |
 |            11 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | asym15u/30u | both   |      8330 |      2851 |             1 |
-|            12 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | sym8u       | both   |      8330 |      2851 |             1 |
+|            12 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | asym10u/20u | both   |      8330 |      2851 |             1 |
 |            13 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | asym20u/10u | both   |      8330 |      2851 |             1 |
 |            14 | serverC | tick_3200    | xmarket.xmarket_es.revert              | {"w": 1, "thr": 1.0}          | sym30u      | both   |      8330 |      2851 |             1 |
 |            15 | serverC | vib_1200     | levels.levels_piv_cama.reject_native   | {"tol": 0.0, "conf": "close"} | sym15u      | both   |      8327 |      4127 |             1 |
 |            16 | serverC | vib_1200     | levels.levels_piv_cama.reject          | {"tol": 0.0, "conf": "close"} | sym15u      | both   |      8327 |      4127 |             1 |
 |            17 | serverC | time_s_20    | xmarket.xmarket_fast.follow_RTY        | {"w": 5, "thr": 1.0}          | sym30u      | both   |      8307 |      1998 |             1 |
 |            18 | serverC | vol_500      | levels.levels_round.break              | {"n": 2, "k": 0.5}            | asym20u/10u | both   |      8284 |      2906 |             1 |
-|            19 | serverC | dchg_28      | levels.levels_swsr5.false_break_native | {"M": 2, "k": 0.5}            | asym20u/10u | both   |      8191 |      3061 |             1 |
+|            19 | serverC | dchg_28      | levels.levels_swsr5.false_break_native | {"M": 2, "k": 0.5}            | sym8u       | both   |      8191 |      3061 |             1 |
 |            20 | serverC | dchg_28      | levels.levels_swsr5.false_break_native | {"M": 2, "k": 0.5}            | sym30u      | both   |      8191 |      3061 |             1 |
 
 ## p1 NYPM
@@ -83,22 +83,22 @@ box1 rows owned: all rows not in _grid/rows_owned_by_C.txt; serverC rows owned: 
 |--------------:|:--------|:----------|:-------------------------------------|:-------------------------|:------------|:-------|----------:|----------:|--------------:|
 |             1 | serverC | time_m_1  | book.book_cancel.canc_follow         | {"L": 50, "z": 1.0}      | sym8u       | both   |      7366 |      2160 |             1 |
 |             2 | serverC | tsf_5_200 | book.book_ofi.norm_follow            | {"L": 50, "z": 1.0}      | sym15u      | both   |      7160 |       603 |             1 |
-|             3 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | asym15u/30u | both   |      7013 |      4035 |             1 |
-|             4 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | asym10u/20u | both   |      7013 |      4035 |             1 |
-|             5 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | sym15u      | both   |      7013 |      4035 |             1 |
-|             6 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | sym30u      | both   |      7013 |      4035 |             1 |
-|             7 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | asym20u/10u | both   |      7013 |      4035 |             1 |
+|             3 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | sym15u      | both   |      7013 |      4035 |             1 |
+|             4 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | asym20u/10u | both   |      7013 |      4035 |             1 |
+|             5 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | sym30u      | both   |      7013 |      4035 |             1 |
+|             6 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | asym10u/20u | both   |      7013 |      4035 |             1 |
+|             7 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | asym15u/30u | both   |      7013 |      4035 |             1 |
 |             8 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | sym30u      | both   |      7007 |      4043 |             1 |
 |             9 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | asym10u/20u | both   |      7007 |      4043 |             1 |
-|            10 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | sym15u      | both   |      7007 |      4043 |             1 |
-|            11 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | asym15u/30u | both   |      7007 |      4043 |             1 |
-|            12 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | asym20u/10u | both   |      7007 |      4043 |             1 |
+|            10 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | asym20u/10u | both   |      7007 |      4043 |             1 |
+|            11 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | sym15u      | both   |      7007 |      4043 |             1 |
+|            12 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | asym15u/30u | both   |      7007 |      4043 |             1 |
 |            13 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 200, "z": 1.0}     | sym8u       | both   |      6997 |      4019 |             1 |
 |            14 | serverC | dib_2000  | barnative.barnative_speed.burst_fade | {"len": 100, "r": 0.6}   | plain60/60  | both   |      6993 |      1620 |             1 |
 |            15 | serverC | dol_2600  | book.book_ofi.follow                 | {"L": 50, "z": 1.0}      | sym8u       | both   |      6991 |      4027 |             1 |
 |            16 | serverC | tick_300  | tape.tape_stack.r3_follow            | {"k": 3}                 | sym15u      | both   |      6975 |      1405 |             1 |
-|            17 | serverC | dib_240   | trend.trend_heikin.run               | {"len": 4, "width": 0.0} | sym15u      | both   |      6891 |      2495 |             1 |
-|            18 | serverC | dib_240   | trend.trend_heikin.run_native        | {"len": 4, "width": 0.0} | sym15u      | both   |      6891 |      2495 |             1 |
+|            17 | serverC | dib_240   | trend.trend_heikin.run_native        | {"len": 4, "width": 0.0} | sym15u      | both   |      6891 |      2495 |             1 |
+|            18 | serverC | dib_240   | trend.trend_heikin.run               | {"len": 4, "width": 0.0} | sym15u      | both   |      6891 |      2495 |             1 |
 |            19 | serverC | tick_300  | tape.tape_stack.r3_follow            | {"k": 3}                 | asym15u/30u | both   |      6807 |      1237 |             1 |
 |            20 | serverC | tick_300  | tape.tape_stack.r3_follow            | {"k": 3}                 | sym30u      | both   |      6737 |      1167 |             1 |
 
