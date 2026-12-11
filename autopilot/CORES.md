@@ -1,6 +1,3 @@
-2026-12-11 15:20Z | WARNING box1 below 85% busy for 253 readings in a row with jobs pending
-2026-12-11 15:20Z | WARNING serverC below 85% busy for 211 readings in a row with jobs pending
-2026-12-11 15:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 81280 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-11 15:25Z | box1: busy 13%, load1 2.66, workers 0, MemAvail 155 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 78%, load1 123.48, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1151 GB
 2026-12-11 15:25Z | WARNING box1 below 85% busy for 254 readings in a row with jobs pending
 2026-12-11 15:25Z | WARNING serverC below 85% busy for 212 readings in a row with jobs pending
@@ -298,3 +295,6 @@
 2026-12-11 22:00Z | box1: busy 9%, load1 2.56, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 223.59, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1095 GB
 2026-12-11 22:00Z | WARNING box1 below 85% busy for 333 readings in a row with jobs pending
 2026-12-11 22:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 105280 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-11 22:05Z | box1: busy 14%, load1 2.70, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 211.23, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1119 GB
+2026-12-11 22:05Z | WARNING box1 below 85% busy for 334 readings in a row with jobs pending
+2026-12-11 22:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 105581 s; ql_drivers alive before=31 restarted=[]; workers 0
