@@ -87851,3 +87851,13 @@ LEAD TO JOSH 21:53Z HOURLY STATUS: INBOX CLEAR (last note 2145Z v157 acked and r
 - 22:12Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
 22:14Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3487184, supervisor restarts it (once per 30 min per host)
 - 22:15Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 22:15Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- 22:17Z W-P2P (auto) fleet 0 sm/h (HEALTH), queue 204 lines, fast share 0%; PASS2_COMBINER.md present (mtime 21:29Z; last status line: The GRID's fixed-bracket tape walk (gcore2.walk1, identical rules to gcore2.sim_slice / build_chunk / run_tabl) | PASS2_HOOKS.md present (mtime 23:06Z; last status line: | 4d entry: order-book confirmed | bookconf wait_s, min_imb, levels | BUILT, RUNNING (BC1, BC2; BC inert insid); FAST_KINDS pass-2 related lines 7; Asia first look end ~23:20Z (order 1850Z; recheck W-ASIA), NY AM first looks end ?; dates (Asia/NY AM done, top N per session, base 1,214 sm/book): 50: >120d/>120d; 100
+- 22:17Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_2632m)
+- 22:18Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
+- 22:18Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 22:19Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 22:19Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
+- 22:19Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 22:19Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check
+- 22:20Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
+- 22:20Z WATCHDOG fired: B/E/F
