@@ -85491,3 +85491,6 @@ LEAD TO JOSH 11:07Z HOURLY STATUS: INBOX CLEAR (last note 0846Z acked and routed
 - 11:08Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
 - 11:09Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
 11:10Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 2042157, supervisor restarts it (once per 30 min per host)
+- 11:13Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 11:15Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 11:15Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 1075 min old (limit 20): re-running its cron command -> rc 1, file age now 1075 min
