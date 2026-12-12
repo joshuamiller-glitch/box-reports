@@ -35,3 +35,19 @@ WHERE THE CAP BITES (winner dollars given up at 10k, largest first): KO-RVWB 475
 - after selection: CORE (with T1): worst day -80.4k, max DD 244k, full-stop$ -1.90M, income +115k | CORE-without-T1: worst day -84.6k, max DD 258k, full-stop$ -1.96M, income +103k
 - live 149 rows: CORE (with T1): worst day -3.9k, max DD 29k, full-stop$ -0.14M, income +121k | CORE-without-T1: worst day -3.9k, max DD 29k, full-stop$ -0.14M, income +120k
 READ: T1 IS OPTIONAL. Raw, 12 months: with T1 worst day -81.0k vs -86.8k without, full stops -13.98M vs -14.59M, but max DD 326k vs 318k and income +3,512k vs +3,630k (T1 gives up 3% of income); at equal income vs the cap-only frontier T1 adds about +2k on the worst day and costs about 29k of drawdown (Round 4). After selection: with T1 -80.4k / 244k / +115k, without -84.6k / 258k / +103k (T1 slightly better). Live: identical (-3.9k / 29k, +121k vs +120k). The relay can build cap + clip alone and add T1 later.
+
+## D. PER-BOOK CAP vs ONE CAP AT EQUAL INCOME (EX-LON, 12 Dec ~05:45Z; tape / chain-level; CORE recipe; each schedule scored against the ONE-cap CORE ladder (caps 5k-21.6k) interpolated at the schedule income: worst day / max DD, + better; "above" = on the better side of the single-cap frontier)
+
+| schedule | income | worst day | max DD | full-stop$ | EQ vs one cap: 12 months | EQ: last 6 months |
+|---|---|---|---|---|---|---|
+| ONE CAP 10k (reference) | +3512k | -81.0k | 326k | -13.98M | +0.0k / -0.0k | +0.0k / -0.0k |
+| LO-CRUDE 15k, others 10k | +3620k | -78.9k | 329k | -14.20M | +5.2k / +12.2k | +5.8k / +15.0k |
+| LO-CRUDE 21.6k, others 10k | +3776k | -88.0k | 331k | -14.53M | +0.7k / +32.0k | +2.4k / +39.7k |
+| KO-RVWB 12k, others 10k | +3682k | -85.5k | 349k | -14.70M | +0.5k / +1.1k | +1.3k / +5.0k |
+| LO-CRUDE 15k + KO-RVWB 12k, others 10k | +3790k | -83.8k | 352k | -14.92M | +5.4k / +13.3k | +6.4k / +18.0k |
+| LO-CRUDE 21.6k + KO-RVWB 15k, others 10k | +4116k | -97.7k | 377k | -15.97M | -2.1k / +18.7k | -1.8k / +20.1k |
+| LO-CRUDE 15k + KO-RVWB 12k, others 8k | +3394k | -82.4k | 317k | -13.40M | -4.5k / -3.6k | +4.9k / +7.2k |
+| KO-FIB 21.6k (runner uncapped), others 10k | +3579k | -85.8k | 349k | -14.48M | -2.9k / -13.0k | -4.8k / -22.0k |
+| LO-CRUDE 7.5k, others 10k (the other way) | +3464k | -82.1k | 327k | -13.87M | -2.4k / -6.2k | -3.5k / -11.0k |
+| LO-CRUDE 15k + KO-RVWB 12k + KO-FIB 12k, others 10k | +3857k | -88.4k | 373k | -15.42M | +2.3k / -0.5k | +1.8k / -2.9k |
+READ (section D): a per-book cap schedule that spares the expensive books is ON OR ABOVE the one-cap frontier but the gain is small. LO-CRUDE 15k with 10k elsewhere: income +3,620k vs +3,512k (+108k), worst day -78.9k vs -81.0k, max DD 329k vs 326k: equal-income delta +5.2k / +12.2k on the 12 months, +5.8k / +15.0k on the last 6: a real but small plus. LO-CRUDE 21.6k: +0.7k / +32.0k (12 m), +2.4k / +39.7k (6 m): drawdown gain at a worse worst day. KO-RVWB 12k: about nothing (+0.5k / +1.1k). Both together: +5.4k / +13.3k. Sparing KO-FIB (runner uncapped to 21.6k) is BELOW the frontier (-2.9k / -13.0k); cutting LO-CRUDE to 7.5k is below (-2.4k / -6.2k). So: the single 10k is almost on the frontier; the one useful per-book change is LO-CRUDE at 15k (8 lots instead of 5). WHAT I NEED FROM THE RELAY: a per-book dollar cap (or per-book max lots) is buildable only if the strategy can hold a different cap number for each book: asked in RELAY_QUESTIONS_ALL.md line 17. LO-CRUDE's page: autopilot/LO_CRUDE_PAGE.md (the live exit on 11 Dec is NOT the 90 / 30 bracket, which also decides this).
