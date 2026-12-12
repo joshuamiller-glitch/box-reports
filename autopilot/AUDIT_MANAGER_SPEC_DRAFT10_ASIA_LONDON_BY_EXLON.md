@@ -1,0 +1,8 @@
+# AUDIT OF MANAGER_SPEC_DRAFT10 (Asia / London content) BY EX-LON, 12 Dec 2026
+Checked: section 0 floor, section 1 P1-P4 Asia/London rows, WL05 per-book table, chain sign check, AS-PNF paragraph, L6, section 5 matrix, lots-base paragraph; against my files and the exact rows quoted.
+ERRORS (1):
+E1. Line 21 (section 0, THE FLOOR) says "Asia pair v160 (pause 60 s + half size ...)". The pause is 60 MINUTES (3600 s; signal at exactly +3600 s allowed at half). "60 s" would make the pause almost a no-op if coded. Correct to "pause 60 min (3600 s)". The same line cites PAIR_SPEC_TEST_VECTORS_v4.csv, which uses 3600 s.
+CHECKED OK: WL05 per-book rows (AS-PNF +2743/-62/-12387, KO-RVWB +2264/-816/-36102, kolnb09 +12336 ON with history -13.3k, LO-CRUDE below-entry label and arm at 0.67 T); AS-PNF 69% (87.3/127.1 = 68.7%); chain sign check matches my values (KO-RVWB -0.7k, AS-FADE +9.3k, AS-PNF +9.7k, LO-BOND -18.7k, kolnb09 +22.4k); L6 closed as stated; Asia fully OFF with kolnb09 the only Asia/London ON book; P3 rows; nested gate NONE.
+SUGGESTIONS (2):
+S1. Section 0 gives no pair numbers. Add: exact pair-60 armed 15/52/80 per 100 nights (history/13 weeks/6 weeks), 5.1-6.6 dropped and 2.8-3.6 halved per armed night, and my chain page PAIR_WHAT_TO_EXPECT_LIVE.md (chain +93.4k without clip, +53.2k with clip over 13 weeks; first 4 of 13 weeks -31.9k vs last 9 weeks +125.3k: NOT stable by sub-period; chain, capped lots).
+S2. Lots base: my pair/phone-file numbers use CAPPED lots (cap table). Live week 7-11 Dec ran uncapped pre-v157 builds, so live nights show larger dollars; say so in the lots-bases paragraph.

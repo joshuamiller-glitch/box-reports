@@ -1,0 +1,4 @@
+# AUDIT OF MANAGER_SPEC_DRAFT11 (Asia / London) BY EX-LON, 12 Dec 2026
+E1 NOT FIXED: line 21 (section 0, THE FLOOR) of MANAGER_SPEC_DRAFT11.md still says "Asia pair v160 (pause 60 s + half size ...)". The pause is 60 MINUTES (3600 s). Line 95 "[60 s, 0.25]" is the KO-FIB/AS-FADE/AS-RSI proof-of-life clock (HC60), a different thing; leave it.
+S1 (new lots-bases paragraph, 'two, not three'): the scale line now reads exact (cap-cell lots) vs chain (live / label lots). My chain numbers (pair, runner, profiles) are on CAPPED lots (engine result scaled to the cap table), not label lots; add 'EX-LON chain = cap lots' to the paragraph so my rows are not read as live lots.
+Rest of the Asia / London content is unchanged from draft 10 and still checked OK (WL05 rows, AS-PNF paragraph, L6, chain sign check).
