@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-12 14:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-12 14:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-12 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 163780 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-12 14:30Z | box1: busy 99%, load1 122.22, workers 0, MemAvail 121 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 272.40, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1086 GB
 
 ## UTC TIME WRITTEN
-2026-12-12 14:15Z
+2026-12-12 14:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-12 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 138.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 45.02, 18.49, 9.66
+Server 1 (this box): MemAvail 120.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 122.22, 85.43, 52.03
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261212_1412Z_Josh-manager-inputs.md 20261212_1415Z_Josh-perfect-manager-last-week.md 20261212_1418Z_Josh-perfect-manager-many-weeks.md 20261212_1420Z_Josh-show-perfect-manager-5-days-FIRST.md 20261212_1423Z_Josh-everything-in-the-perfect-manager.md
-- lead 14:15Z INBOX 20261212_1423Z_Josh-everything-in-the-perfect-manager.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
