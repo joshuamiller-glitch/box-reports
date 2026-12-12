@@ -1,7 +1,11 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+## FINAL SET (v10k++, 13:31Z 12 Dec): FIRST_NIGHT_CHECKLIST_v9.md (also top level; links FAIL_LINE_RUNBOOK_v2.md; v1 of the runbook retired) replaces v7 / v8; the rest as v10k. NOTE: FAIL_LINE_RUNBOOK.md (v1) is SUPERSEDED by FAIL_LINE_RUNBOOK_v2.md; FIRST_NIGHT_CHECKLIST_v7 / v8 link v1 and are superseded by v9.
+
 ## FINAL SET (v10k+, 13:29Z 12 Dec): as v10k with FIRST_NIGHT_CHECKLIST_v7.md (links FAIL_LINE_RUNBOOK.md, EX-LON; also top level) replacing v6.
+
+## FINAL SET (v10l, 13:33Z 12 Dec): RELAY_HANDOVER_v10l.md, SUNDAY_BUILD_LIST_FINAL_v10l.md (first line of the pair block: DEFINITION GAP), JOSH_ONE_PAGE_FINAL_v11j.md, FIRST_WEEK_READS_v9j.md, FIRST_NIGHT_CHECKLIST_v10.md (also top level), FAIL_LINE_RUNBOOK_v2.md, SPEC_LINES_RECONCILED_v2.md, WHIPSAW_LEADS_VERDICT_v8.md; relay questions 25-29 open. v10k blocks below superseded.
 
 ## FINAL SET (v10k, 13:28Z 12 Dec): RELAY_HANDOVER_v10k.md, SUNDAY_BUILD_LIST_FINAL_v10k.md (the chain order in every list), WHIPSAW_LEADS_VERDICT_v8.md (NM7 = week-2 shadow candidate); the rest as v10j (JOSH_ONE_PAGE_FINAL_v11i.md, FIRST_WEEK_READS_v9i.md, FIRST_NIGHT_CHECKLIST_v6.md, SPEC_LINES_RECONCILED_v2.md). NY block: EX-NYPM v3 files pending.
 
