@@ -11,6 +11,8 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
 | 0000000000000000000 | BOOK_MIX.md | W-OPS | Daily-result correlations of the books, each book's marginal drawdown / worst day at the 10k cap, which books add drawdown without income | The relay's book-mix question | 12 Dec 05:34Z |
+| 0000000000000000000 | REAL_BOOK_CAP_DIAL_v2.md | W-OPS | The real-book cap dial: EXACT block first (K cells), tape dial second | The dial for Josh | 12 Dec 05:36Z |
+| 0000000000000000000 | JOSH_ONE_PAGE_FINAL_v6.md | W-OPS | The one page v6 (exact dial first) | READ THIS ONE | 12 Dec 05:36Z |
 | 000000000000000000 | JOSH_ONE_PAGE_FINAL_v5.md | W-OPS | The one page v5 (exact clip rows in) | READ THIS ONE | 12 Dec 05:13Z |
 | 00000000000000000 | JOSH_ONE_PAGE_FINAL_v4.md | W-OPS | The one page v4 (EX-NYPM's page check applied) | READ THIS ONE | 12 Dec 05:06Z |
 | 0000000000000000 | JOSH_ONE_PAGE_FINAL_v3.md | W-OPS | The one page v3 (roll dates aligned to CONTRACT_ROLL_DAYS.csv, calendar note) | Read this | 12 Dec 05:04Z |
