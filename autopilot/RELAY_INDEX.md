@@ -10,6 +10,9 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 | # | file | owner | what it is | one-line verdict | last written (UTC) |
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
+| 0000000000000 | SUNDAY_BUILD_LIST.md | W-OPS | THE SUNDAY BUILD LIST per book (keys and manager stay; new: cap, clip KO-FIB / AS-RSI, shadow log; not built list) | Code from this | 12 Dec 04:52Z |
+| 0000000000000 | REAL_BOOK_CAP_DIAL.md | W-OPS | Cap dial 8k..none with the CORE on the real book | For Josh | 12 Dec 04:52Z |
+| 0000000000000 | REAL_BOOK_REDUNDANCY.md | W-OPS | Redundancy map of the manager pieces on top of the keys; the three engines; replacements | The relay's answer E1 | 12 Dec 04:52Z |
 | 000000000000 | ROLL_DAYS.md | W-OPS | The four roll days in the tape, whole book, per recipe; the day AFTER the roll is the risk day; clip / T1 window reset rule; cost of suppressing model bands | One page for 16-17 Dec | 12 Dec $N |
 | 00000000000 | CROSS_AUDIT_NY.md | W-OPS | W-OPS's audit of EX-NYPM's nine relay-facing NY files: matches, mismatches, stale lines, missing caveats, with file and line | Cap and the asymmetric cap re-computed and agree; five worst-day edge values to reduce to two | 12 Dec 04:14Z |
 | 0000000000 | CLAIMS_LEDGER.md | W-OPS | Every claim of the weekend in one file: whole-book (W-OPS) + Asia / London (EX-LON) + NY (EX-NYPM): number, evidence level, survives?, status, what would change it | The relay's source for 'what is proven' | 12 Dec 04:12Z |
