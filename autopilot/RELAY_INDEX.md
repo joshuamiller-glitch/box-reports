@@ -3,11 +3,11 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 
 
 ## READ THE FINAL VERSIONS ONLY (W-OPS, 07:41Z): WHICH FILE FOR EACH TOPIC (older versions stay on the box as derivation; do not quote them)
-- THE BUILD (what to code): SUNDAY_BUILD_LIST_FINAL.md (supersedes SUNDAY_BUILD_LIST.md, _v2, _v3, _v4 and BUILD_ALL.md as the build; BUILD_DELTA.md is history).
+- THE BUILD (what to code): SUNDAY_BUILD_LIST_FINAL_v2.md (FINAL + the optional GA shadow flag; supersedes SUNDAY_BUILD_LIST_FINAL.md) (supersedes SUNDAY_BUILD_LIST.md, _v2, _v3, _v4 and BUILD_ALL.md as the build; BUILD_DELTA.md is history).
 - THE ONE PAGE FOR JOSH: JOSH_ONE_PAGE_FINAL_v7.md (supersedes the _FINAL, _v2 .. _v6 pages and JOSH_SUMMARY.md); JOSH_DECISIONS.md for the decisions.
 - THE CAP DIAL: REAL_BOOK_CAP_DIAL_v3.md (exact first; supersedes REAL_BOOK_CAP_DIAL.md, _v2 and R1_CAP_DIAL.md).
 - THE MODEL INPUTS: SMALL_FEATURE_BOOK_v3.md and SMALL_PARITY_CASES_v3.md (supersede v1 and v2: entry = the first print at or after the fill second; the price at the decision time = the LAST PRINT AT OR BEFORE entry print + t; NY has its own +1 s convention).
-- THE FIRST LIVE WEEK: FIRST_WEEK_PLAIN_v2.md (for Josh) and FIRST_WEEK_READS_v2.md (the reads and the fail lines (a)-(i)); NY_OPEN_CHECKLIST.md / NY_MONDAY_WATCH.md / AL_WEEK2_TEMPLATE.md are TAPE templates: counts and bands there are superseded by the exact band in these two.
+- THE FIRST LIVE WEEK: FIRST_WEEK_PLAIN_v3.md (for Josh) and FIRST_WEEK_READS_v2.md (the reads and the fail lines (a)-(i)); NY_OPEN_CHECKLIST.md / NY_MONDAY_WATCH.md / AL_WEEK2_TEMPLATE.md are TAPE templates: counts and bands there are superseded by the exact band in these two.
 - HOW MUCH TO TRUST A TAPE NUMBER: TAPE_TO_EXACT.md.
 - WHAT IS PROVEN: CLAIMS_LEDGER.md (merged) and the exact rows (autopilot/R25_*.csv, RK*_rows*.csv).
 - THE BOOK MIX: BOOK_MIX.md (signs not robust; no book removed). THE LIVE REPLAY: LIVE_REPLAY_REAL_BOOK.md. THE WORST DAYS: WORST_DAYS_ANATOMY.md. THE REDUNDANCY MAP OF THE MANAGER: SUNDAY_BUILD_LIST_FINAL.md (exact map) and REAL_BOOK_REDUNDANCY.md (tape; its partial verdict is WRONG: the exact engine has the partial above the line).
@@ -23,6 +23,10 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
 | 0000000000000000000 | BOOK_MIX.md | W-OPS | Daily-result correlations of the books, each book's marginal drawdown / worst day at the 10k cap, which books add drawdown without income | The relay's book-mix question | 12 Dec 05:34Z |
+| 000000000000000000000000000000 | SMALL_PARITY_CASES_v4.md | W-OPS | NY parity cases on the unified rule (14 of 14) and the release line for BOTH candidate bundles | NY inputs | 12 Dec 07:54Z |
+| 00000000000000000000000000000 | DAYS_BELOW_HALF.md | W-OPS | The merge of the four engines on days below half of the peak: ~half, nothing moves it; GA optional shadow flag | For Josh | 12 Dec 07:52Z |
+| 00000000000000000000000000000 | SUNDAY_BUILD_LIST_FINAL_v2.md | W-OPS | FINAL + the optional GA shadow flag | CODE FROM THIS | 12 Dec 07:52Z |
+| 00000000000000000000000000000 | FIRST_WEEK_PLAIN_v3.md | W-OPS | First week in plain words v3 (honest days-below-half sentence) | For Josh | 12 Dec 07:52Z |
 | 0000000000000000000000000000 | SMALL_PARITY_CASES_v3.md | W-OPS | Parity cases with the RAW prints (entry print, last print, best, worst): 14 of 14 reproduce | USE THIS (replaces v2) | 12 Dec 07:46Z |
 | 0000000000000000000000000000 | SMALL_FEATURE_BOOK_v3.md | W-OPS | Price conventions: Asia / London rule and NY (EX-NYPM) with two options | USE THIS (replaces v2) | 12 Dec 07:46Z |
 | 000000000000000000000000000 | SMALL_PARITY_CASES_v2.md | W-OPS | Parity cases with the TRAINING price (last print at or before the decision second) | USE THIS, not v1 | 12 Dec 07:44Z |
