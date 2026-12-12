@@ -1,0 +1,45 @@
+# ASIA / LONDON BOOK TABLE (EX-LON, Sat 12 Dec; research only): per book, what each plain piece buys and costs, so the relay can choose per book on objective columns
+
+TAPE / chain-level, not exact engine. Each book ALONE, 12 months Dec 2025 - Nov 2026, my plan lots (the live base lots are shown for scale: dollar columns scale with lots, the shape does not), bare bracket T / R, CAP 10k = lots min(plan, floor(10,000 / (R x 20))), HALF = first clip round(lots / 2) after the cap, SELL = sell half at open <= -R/3 on prints (N = 1: stop to price - R/4). "Target winners $" = income of the trades that end at their target (the winners the pieces haircut; for MX16 these are the +120 runners). Slow-stop share = the share of the book's full stops (before the window) that had been up >= T/6 first: >= 50 percent = a slow-stop book (the lots are the fact), < 50 percent = a straight-stop book. **Honest frame:** the half clip is a size cut (every column about halves) and the sell half acts like a lower cap: at equal income a plain lower dollar cap does about as well on the tape (see the frontier at the end); the per-book table shows what each piece does to each book, not a free gain.
+
+| book (tag) | stop / target | plan lots (live base) | full stop at plan | slow-stop share | CAP 10k alone: largest / full-stop$ / worst day / income / target winners$ | PLAIN set: largest / full-stop$ / worst day / income / target winners$ | HALF clip adds | SELL half adds | after selection (CAP -> PLAIN: worst day / income) |
+|---|---|---|---|---|---|---|---|---|---|
+| MX16 (KO-FIB) | 30 / 120 | 18 (24) | 10.8k | 34% (straight) | -9.7k / -5.64M / -150.4k / +449k / +4824k | -4.8k / -1.92M / -52.5k / +153k / +1723k | fs +2.82M, worst day +75.2k, income -225k, winners -2412k | fs +1.80M, worst day +45.4k, income -144k, winners -1378k | -150.4k -> -52.5k / +3k -> +31k |
+| N0122 (KO-FADE) | 60 / 120 | 6 (8) | 7.2k | 18% (straight) | -7.2k / -0.53M / -42.2k / +371k / +661k | -3.0k / -0.21M / -16.9k / +156k / +283k | fs +0.27M, worst day +21.1k, income -186k, winners -331k | fs +0.17M, worst day +12.4k, income -90k, winners -144k | -11.3k -> -4.6k / +46k -> +23k |
+| V3B16 (KO-V3B16) | 60 / 60 | 12 (12) | 14.4k | 62% (slow) | -9.6k / -0.38M / -11.8k / +212k / +555k | -3.4k / -0.13M / -4.6k / +75k / +197k | fs +0.19M, worst day +5.9k, income -106k, winners -277k | fs +0.12M, worst day +2.6k, income -62k, winners -161k | -11.8k -> -4.6k / +26k -> +7k |
+| ASRSI (AS-RSI) | 60 / 60 | 18 (6) | 21.6k | 59% (slow) | -9.6k / -0.86M / -29.0k / +490k / +1309k | -3.5k / -0.29M / -11.5k / +144k / +442k | fs +0.43M, worst day +14.5k, income -245k, winners -655k | fs +0.28M, worst day +6.0k, income -201k, winners -424k | -29.0k -> -11.5k / +18k -> +8k |
+| ASPNF (AS-PNF) | 45 / 45 nominal | 18 (6) | 16.2k | 69% (slow) | -10.0k / -3.83M / -75.1k / +504k / +0k | -5.4k / -1.42M / -28.1k / +261k / +0k | fs +1.74M, worst day +34.1k, income -229k, winners +0k | fs +1.12M, worst day +21.4k, income -23k, winners +0k | -49.8k -> -18.4k / -43k -> +1k |
+| ASFADE (AS-FADE) | 45 / 45 | 3 (3) | 2.7k | 58% (slow) | -2.7k / -1.77M / -19.4k / +330k / +2102k | -1.8k / -0.80M / -8.8k / +123k / +942k | fs +0.59M, worst day +6.5k, income -110k, winners -701k | fs +0.38M, worst day +4.1k, income -97k, winners -460k | -11.1k -> -7.0k / +8k -> -3k |
+| RDO6 (KO-RVWB) | 60 / 60 | 18 (18) | 21.6k | 71% (slow) | -9.6k / -3.24M / -48.5k / +662k / +3891k | -4.1k / -1.09M / -16.8k / +256k / +1401k | fs +1.62M, worst day +24.3k, income -331k, winners -1946k | fs +1.05M, worst day +14.9k, income -151k, winners -1090k | -38.6k -> -14.7k / +45k -> -11k |
+| LOCRUDE (LO-CRUDE) | 90 / 30 | 24 (24) | 43.2k | 82% (slow) | -9.0k / -0.54M / -21.1k / +242k / +917k | -2.7k / -0.15M / -4.9k / +81k / +279k | fs +0.32M, worst day +12.7k, income -145k, winners -550k | fs +0.14M, worst day +7.2k, income -32k, winners -175k | -12.1k -> -4.9k / -18k -> -6k |
+| LOBOND (LO-BOND) | 120 / 60 | 2 (2) | 4.8k | 68% (slow) | -4.8k / -0.65M / -12.5k / +101k / +918k | -1.7k / -0.34M / -4.2k / +74k / +391k | fs +0.32M, worst day +6.3k, income -50k, winners -459k | fs +0.21M, worst day +4.3k, income -11k, winners -203k | -10.6k -> -4.0k / -18k -> -4k |
+| LNB09 (kolnb09) | 60 / 40 | 6 (2) | 7.2k | 69% (slow) | -7.2k / -0.68M / -34.7k / +286k / +983k | -3.0k / -0.27M / -13.6k / +107k / +392k | fs +0.34M, worst day +17.4k, income -143k, winners -491k | fs +0.22M, worst day +11.3k, income -106k, winners -298k | -11.0k -> -4.5k / +13k -> +6k |
+
+## What the relay gains / loses per book if a piece is on or off (change vs CAP 10k alone; "-" = cost)
+
+| book | cap only (the lots are the fact) | + HALF clip | + SELL half | + both | verdict on the columns |
+|---|---|---|---|---|---|
+| MX16 | cap binds: yes (largest -10.9k bare -> -9.7k) | worst day +75k, fs +2.82M, income -225k | worst day +45k, fs +1.80M, income -144k | worst day +98k, fs +3.72M, income -296k | PLAIN keeps 34% of the capped income and cuts the worst day by 65%; a straight-stop book: the half clip is a size cut and costs the runners |
+| N0122 | cap binds: no (largest -7.2k bare -> -7.2k) | worst day +21k, fs +0.27M, income -186k | worst day +12k, fs +0.17M, income -90k | worst day +25k, fs +0.33M, income -216k | PLAIN keeps 42% of the capped income and cuts the worst day by 60%; a straight-stop book: the half clip is a size cut and costs the runners |
+| V3B16 | cap binds: yes (largest -14.5k bare -> -9.6k) | worst day +6k, fs +0.19M, income -106k | worst day +3k, fs +0.12M, income -62k | worst day +7k, fs +0.25M, income -137k | PLAIN keeps 35% of the capped income and cuts the worst day by 61%; a slow-stop book (full stops that had been up first) |
+| ASRSI | cap binds: yes (largest -21.7k bare -> -9.6k) | worst day +14k, fs +0.43M, income -245k | worst day +6k, fs +0.28M, income -201k | worst day +17k, fs +0.57M, income -345k | PLAIN keeps 30% of the capped income and cuts the worst day by 60%; a slow-stop book (full stops that had been up first) |
+| ASPNF | cap binds: yes (largest -16.3k bare -> -10.0k) | worst day +34k, fs +1.74M, income -229k | worst day +21k, fs +1.12M, income -23k | worst day +47k, fs +2.41M, income -243k | PLAIN keeps 52% of the capped income and cuts the worst day by 63%; a slow-stop book (full stops that had been up first) |
+| ASFADE | cap binds: no (largest -2.7k bare -> -2.7k) | worst day +6k, fs +0.59M, income -110k | worst day +4k, fs +0.38M, income -97k | worst day +11k, fs +0.97M, income -207k | PLAIN keeps 37% of the capped income and cuts the worst day by 54%; a slow-stop book (full stops that had been up first) |
+| RDO6 | cap binds: yes (largest -21.7k bare -> -9.6k) | worst day +24k, fs +1.62M, income -331k | worst day +15k, fs +1.05M, income -151k | worst day +32k, fs +2.15M, income -407k | PLAIN keeps 39% of the capped income and cuts the worst day by 65%; a slow-stop book (full stops that had been up first) |
+| LOCRUDE | cap binds: yes (largest -43.3k bare -> -9.0k) | worst day +13k, fs +0.32M, income -145k | worst day +7k, fs +0.14M, income -32k | worst day +16k, fs +0.40M, income -161k | PLAIN keeps 33% of the capped income and cuts the worst day by 77%; a slow-stop book (full stops that had been up first) |
+| LOBOND | cap binds: no (largest -4.8k bare -> -4.8k) | worst day +6k, fs +0.32M, income -50k | worst day +4k, fs +0.21M, income -11k | worst day +8k, fs +0.31M, income -27k | PLAIN keeps 73% of the capped income and cuts the worst day by 67%; a slow-stop book (full stops that had been up first) |
+| LNB09 | cap binds: no (largest -7.2k bare -> -7.2k) | worst day +17k, fs +0.34M, income -143k | worst day +11k, fs +0.22M, income -106k | worst day +21k, fs +0.41M, income -178k | PLAIN keeps 38% of the capped income and cuts the worst day by 61%; a slow-stop book (full stops that had been up first) |
+
+## The equal-income frontier (all ten books together, tape): the plain set vs a plain LOWER CAP
+
+| set | largest loss | full-stop$ | worst day | losing run | income |
+|---|---|---|---|---|---|
+| CAP 3k | -3.0k | -6.5M | -48k | -50k | +1,267k |
+| PLAIN (10k + half + sell) | -5.4k | -6.6M | -58k | -53k | +1,430k |
+| CAP 4k | -3.6k | -8.1M | -60k | -63k | +1,669k |
+| 15k + half + sell | -7.2k | -8.3M | -80k | -67k | +1,863k |
+| CAP 5k | -4.8k | -10.2M | -73k | -78k | +2,102k |
+| 10k + sell half only | -10.0k | -12.6M | -124k | -101k | +2,730k |
+| CAP 7.5k | -7.3k | -14.4M | -110k | -112k | +3,008k |
+
+On the tape, at equal income, a plain lower dollar cap does as well as the half clip + sell half (CAP 3k vs PLAIN: same full-stop$ and run, a better worst day and largest loss at 11 percent less income); the half clip is a size cut and the sell half adds about 0.7M of full-stop dollars and costs 25k of worst day at equal income. On the 189 LIVE rows the plain set is better than a lower cap at equal income (CAP 3k: income +27.3k, full-stop$ -162k, worst day -10.5k, run -19.7k; PLAIN: +31.7k, -101k, -4.6k, -10.5k), but that is 19 days. After selection (1 Nov - 11 Dec tape, all ten books): CAP 10k worst day -119k, income +79k; PLAIN worst day -45k, income +51k (65 percent kept).
