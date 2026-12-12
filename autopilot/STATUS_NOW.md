@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-12 14:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-12 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-12 14:45Z | box1: busy 98%, load1 83.87, workers 0, MemAvail 140 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 254.88, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1109 GB
+LATEST CORES.md LINE: 2026-12-12 15:00Z | box1: busy 96%, load1 54.81, workers 0, MemAvail 139 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 265.12, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 950 GB
 
 ## UTC TIME WRITTEN
-2026-12-12 14:45Z
+2026-12-12 15:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-12 14:45Z | box1: busy 98%, load1 83.87, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 139.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 83.87, 87.89, 74.64
+Server 1 (this box): MemAvail 138.4 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 54.81, 58.50, 65.63
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261212_1412Z_Josh-manager-inputs.md 20261212_1415Z_Josh-perfect-manager-last-week.md 20261212_1418Z_Josh-perfect-manager-many-weeks.md 20261212_1420Z_Josh-show-perfect-manager-5-days-FIRST.md 20261212_1423Z_Josh-everything-in-the-perfect-manager.md
+20261212_1418Z_Josh-perfect-manager-many-weeks.md 20261212_1420Z_Josh-show-perfect-manager-5-days-FIRST.md 20261212_1423Z_Josh-everything-in-the-perfect-manager.md 20261212_1450Z_Josh-start-the-models-now.md 20261212_1502Z_Josh-load-and-first-model.md
+- lead 15:00Z INBOX 20261212_1502Z_Josh-load-and-first-model.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
