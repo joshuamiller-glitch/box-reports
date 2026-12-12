@@ -6,7 +6,7 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 - THE BUILD (what to code): SUNDAY_BUILD_LIST_FINAL.md (supersedes SUNDAY_BUILD_LIST.md, _v2, _v3, _v4 and BUILD_ALL.md as the build; BUILD_DELTA.md is history).
 - THE ONE PAGE FOR JOSH: JOSH_ONE_PAGE_FINAL_v7.md (supersedes the _FINAL, _v2 .. _v6 pages and JOSH_SUMMARY.md); JOSH_DECISIONS.md for the decisions.
 - THE CAP DIAL: REAL_BOOK_CAP_DIAL_v3.md (exact first; supersedes REAL_BOOK_CAP_DIAL.md, _v2 and R1_CAP_DIAL.md).
-- THE MODEL INPUTS: SMALL_FEATURE_BOOK_v2.md and SMALL_PARITY_CASES_v2.md (supersede v1: the price at the decision second is the LAST PRINT AT OR BEFORE it).
+- THE MODEL INPUTS: SMALL_FEATURE_BOOK_v3.md and SMALL_PARITY_CASES_v3.md (supersede v1 and v2: entry = the first print at or after the fill second; the price at the decision time = the LAST PRINT AT OR BEFORE entry print + t; NY has its own +1 s convention).
 - THE FIRST LIVE WEEK: FIRST_WEEK_PLAIN_v2.md (for Josh) and FIRST_WEEK_READS_v2.md (the reads and the fail lines (a)-(i)); NY_OPEN_CHECKLIST.md / NY_MONDAY_WATCH.md / AL_WEEK2_TEMPLATE.md are TAPE templates: counts and bands there are superseded by the exact band in these two.
 - HOW MUCH TO TRUST A TAPE NUMBER: TAPE_TO_EXACT.md.
 - WHAT IS PROVEN: CLAIMS_LEDGER.md (merged) and the exact rows (autopilot/R25_*.csv, RK*_rows*.csv).
@@ -23,6 +23,8 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
 | 0000000000000000000 | BOOK_MIX.md | W-OPS | Daily-result correlations of the books, each book's marginal drawdown / worst day at the 10k cap, which books add drawdown without income | The relay's book-mix question | 12 Dec 05:34Z |
+| 0000000000000000000000000000 | SMALL_PARITY_CASES_v3.md | W-OPS | Parity cases with the RAW prints (entry print, last print, best, worst): 14 of 14 reproduce | USE THIS (replaces v2) | 12 Dec 07:46Z |
+| 0000000000000000000000000000 | SMALL_FEATURE_BOOK_v3.md | W-OPS | Price conventions: Asia / London rule and NY (EX-NYPM) with two options | USE THIS (replaces v2) | 12 Dec 07:46Z |
 | 000000000000000000000000000 | SMALL_PARITY_CASES_v2.md | W-OPS | Parity cases with the TRAINING price (last print at or before the decision second) | USE THIS, not v1 | 12 Dec 07:44Z |
 | 000000000000000000000000000 | SMALL_FEATURE_BOOK_v2.md | W-OPS | The input definitions with the price at the decision second defined | USE THIS | 12 Dec 07:44Z |
 | 00000000000000000000000000 | FIRST_WEEK_READS_v2.md | W-OPS | The first-week reads v2 (exact count and worst-day bands, fail line (i)) | READ THIS, not v1 | 12 Dec 07:41Z |
