@@ -1,0 +1,10 @@
+# KO-FIB HC60: BOOTSTRAP CONFIRMATION AND WHERE THE SELECTED 32 WEEKS SIT IN THE 124 WEEKS (EX-NYPM, 12 Dec 2026; EXGATE_KOFIB_HC60_weekly_v1.csv: 124 weekly rows, delta = HC60 minus base; exact engine, KO-FIB; description; no model)
+
+## (1) CONFIRMATION of the 32-week bootstrap (the in_32_weeks rows, 32 weeks): observed sum +17750; block-4 bootstrap (20,000 circular blocks of 4 weeks) 90% interval -90 to +33260, P(sum > 0) 0.949; iid weeks: -4280 to +35640, P 0.915; weeks positive 18, negative 3, zero 11 (the file: 18 better, 3 worse, 11 same in the FQ rows); largest single week -9660 (54% of the sum). The coordinator's block-4 result [+0.4k, +33.1k], P 0.95: CONFIRMED within bootstrap noise.
+
+## (2) THE 124-WEEK SERIES: total +7280 over 124 weeks (64 nonzero weeks; weekly dates contiguous: 1 gaps in the 7-day spacing); the 32 selected weeks +17750; the other 92 weeks -10470
+- CONTIGUOUS 32-WEEK WINDOWS (93 windows, sliding by a week): median -340, 5th-95th percentile -9615 to +12799, min -10885, max +13475; the share of windows with a sum >= +17,750: 0%; windows with a negative sum: 53%; the 32 selected weeks are not contiguous: their sum +17.75k sits at the 100th percentile of the contiguous windows.
+- RANDOM 32-WEEK SUBSETS of the 124 weeks (20,000 draws without replacement): median +2225, 5th-95th -13621 to +16080: the selected 32 weeks (+17.75k) sit at the 97th percentile; share of draws >= the selected sum: 3.2%.
+- 32-WEEK BLOCK BOOTSTRAP of the 124 weeks (circular blocks of 32 weeks, 5,000): 90% interval of the 32-week sum -9515 to +13085; P(32-week sum > 0) 0.57; the other 92 weeks alone sum -10470 (about -3642 per 32 weeks): the selected 32 weeks are about 17750.0 times the per-32-week average of the rest.
+
+READ: the 124-week total is +7.3k, the selected 32 weeks +17.75k: the selected weeks are the high end of what a 32-week window gives (percentiles above); KO-FIB HC60 is positive in the long run but small: about +2k per 32 weeks outside the sample; treat the +17.8k as an upper-end window; the sign test (0.0007 one-sided, 18 of 21) is on the 32 selected weeks only.
