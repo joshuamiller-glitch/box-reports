@@ -25,3 +25,5 @@ LEGEND: DONE = file written and current; OPEN = depends on someone's answer or r
 4. EX-NYPM: NY cases for v005b; SIDECAR_NY_FINAL_SHEET.md now free of the old numbers (he said removed); T2 optional line.
 5. RELAY answers to the questions above, above all clip definition and exit rules of the no-target books.
 6. Josh decisions (JOSH_SUMMARY.md line 5): cap level, KO-FIB, T2 books, M1 live or shadow.
+
+FREEZE RULE (W-OPS $N): from Saturday 18:00Z no file of bundle_v005b_small changes without a new SHA256SUMS line posted in MORNING.md with the reason, the 14-set evaluator result, and a rebuilt bundle named v005c; Sunday 11:00Z final = v005b unless a relay answer changes an input definition (nothing is expected to). See R1_WALKFORWARD.md.

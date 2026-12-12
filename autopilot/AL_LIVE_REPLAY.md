@@ -1,6 +1,6 @@
-# ASIA / LONDON LIVE REPLAY UNDER THE FINAL NO-S3 BUILD (EX-LON, Sat 12 Dec; research only; tape / chain-level, not exact engine)
+# ASIA / LONDON LIVE REPLAY UNDER THE CORE BUILD (EX-LON, Sat 12 Dec; research only; tape / chain-level, not exact engine)
 
-BUILD = cap 10,000 per entry + the fast-market clip (first entry x 0.5 when the 2-minute range is above R/2; KO-FIB, KO-RVWB, AS-RSI, AS-FADE only; definition UNCONFIRMED vs live v157) + one sell-half at half of the stop against (T1 -R/2 on LO-BOND, KO-RVWB, AS-RSI, LO-CRUDE only; 1 lot: stop to price - R/4); NO S3, no S4 (REPLAY REBUILT 04:25Z on the final no-S3 recipe). Applied to the 149 live fills of the 11 table books (23 Nov - 11 Dec; the other Asia / London books are not in the table and not replayed); live_usd = the gross dollars of the fill in the public file; build_usd = live_usd + (the build's result - the live result recomputed at the live lots on the tape path) so the live manager's actual exit is kept for the part of the trade the build does not touch. The sell half is priced at the tape print of the trigger. "what" = the reason for the change. Full list of all fills: autopilot/AL_LIVE_REPLAY.csv. Days are the ET date of the exit.
+BUILD = cap 10,000 per entry + the fast-market clip (first entry x 0.5 when the 2-minute range is above R/2; KO-FIB, KO-RVWB, AS-RSI only; definition UNCONFIRMED vs live v157) + one sell-half at half of the stop against (T1 -R/2 on LO-BOND, AS-RSI, LO-CRUDE only; 1 lot: stop to price - R/4); NO S3, no S4 (REPLAY REBUILT ~05:00Z on the CORE recipe). Applied to the 149 live fills of the 11 table books (23 Nov - 11 Dec; the other Asia / London books are not in the table and not replayed); live_usd = the gross dollars of the fill in the public file; build_usd = live_usd + (the build's result - the live result recomputed at the live lots on the tape path) so the live manager's actual exit is kept for the part of the trade the build does not touch. The sell half is priced at the tape print of the trigger. "what" = the reason for the change. Full list of all fills: autopilot/AL_LIVE_REPLAY.csv. Days are the ET date of the exit.
 
 ## 2026-12-07: live -3.2k -> build +8.0k (change +11.2k; 6 fills, 3 changed)
 
@@ -34,7 +34,7 @@ BUILD = cap 10,000 per entry + the fast-market clip (first entry x 0.5 when the 
 | 09 Dec 20:08:02 | KO-FADE | S | 8 | +19200 | 8 | +19200 | +0 | +120.0 | unchanged |
 | 09 Dec 21:33:23 | KO-FIB | L | 24 | -15525 | 8 | -5099 | +10426 | -32.3 | fast-market clip half |
 
-## 2026-12-10: live +4.5k -> build +10.5k (change +6.0k; 28 fills, 18 changed)
+## 2026-12-10: live +4.5k -> build +10.0k (change +5.5k; 28 fills, 11 changed)
 
 | entry ET | book | side | live lots | live $ | build lots | build $ | change $ | result pts/lot | what |
 |---|---|---|---|---|---|---|---|---|---|
@@ -44,30 +44,30 @@ BUILD = cap 10,000 per entry + the fast-market clip (first entry x 0.5 when the 
 | 10 Dec 04:09:55 | kolnb09 | S | 4 | -4910 | 4 | -4910 | +0 | -61.4 | unchanged |
 | 10 Dec 08:10:24 | kolnb09 | L | 3 | +2400 | 3 | +2400 | +0 | +40.0 | unchanged |
 | 10 Dec 18:15:24 | AS-FADE | L | 3 | -2740 | 3 | -2740 | +0 | -45.7 | unchanged |
-| 10 Dec 18:22:58 | AS-FADE | S | 3 | +430 | 2 | +291 | -139 | +7.2 | fast-market clip half |
+| 10 Dec 18:22:58 | AS-FADE | S | 3 | +430 | 3 | +430 | +0 | +7.2 | unchanged |
 | 10 Dec 18:29:52 | AS-RSI | S | 18 | +10975 | 4 | +2506 | -8469 | +30.5 | fast-market clip half |
 | 10 Dec 18:32:11 | KO-RVWB | S | 18 | -2890 | 8 | -1236 | +1654 | -8.0 | cap 10k |
 | 10 Dec 18:34:08 | AS-PNF | S | 18 | +3840 | 11 | +2380 | -1460 | +10.7 | cap 10k |
 | 10 Dec 18:53:35 | KO-RVWB | S | 9 | +2215 | 4 | +1008 | -1207 | +12.3 | fast-market clip half |
-| 10 Dec 19:22:42 | KO-RVWB | S | 9 | -5490 | 4 | -2426 | +3064 | -30.5 | fast-market clip half |
-| 10 Dec 19:48:35 | AS-FADE | L | 3 | +2320 | 2 | +1551 | -769 | +38.7 | fast-market clip half |
-| 10 Dec 19:53:34 | AS-FADE | L | 3 | -215 | 2 | -139 | +76 | -3.6 | fast-market clip half |
+| 10 Dec 19:22:42 | KO-RVWB | S | 9 | -5490 | 4 | -2416 | +3074 | -30.5 | fast-market clip half |
+| 10 Dec 19:48:35 | AS-FADE | L | 3 | +2320 | 3 | +2320 | +0 | +38.7 | unchanged |
+| 10 Dec 19:53:34 | AS-FADE | L | 3 | -215 | 3 | -215 | +0 | -3.6 | unchanged |
 | 10 Dec 19:56:27 | AS-PNF | L | 9 | -4265 | 9 | -4265 | +0 | -23.7 | unchanged |
-| 10 Dec 20:02:15 | AS-FADE | S | 3 | +2335 | 2 | +1561 | -774 | +38.9 | fast-market clip half |
-| 10 Dec 20:08:00 | AS-FADE | S | 3 | +220 | 2 | +151 | -69 | +3.7 | fast-market clip half |
+| 10 Dec 20:02:15 | AS-FADE | S | 3 | +2335 | 3 | +2335 | +0 | +38.9 | unchanged |
+| 10 Dec 20:08:00 | AS-FADE | S | 3 | +220 | 3 | +220 | +0 | +3.7 | unchanged |
 | 10 Dec 20:20:13 | AS-PNF | S | 9 | +2185 | 9 | +2185 | +0 | +12.1 | unchanged |
 | 10 Dec 20:31:26 | KO-FIB | S | 9 | +11250 | 9 | +11250 | +0 | +62.5 | unchanged |
 | 10 Dec 20:34:59 | KO-RVWB | S | 9 | +8325 | 8 | +7405 | -920 | +46.2 | cap 10k |
 | 10 Dec 21:11:03 | KO-FIB | S | 9 | +1290 | 5 | +736 | -554 | +7.2 | fast-market clip half |
-| 10 Dec 22:00:22 | KO-RVWB | S | 9 | -9910 | 4 | -3387 | +6523 | -55.1 | fast-market clip half |
+| 10 Dec 22:00:22 | KO-RVWB | S | 9 | -9910 | 4 | -4380 | +5530 | -55.1 | fast-market clip half |
 | 10 Dec 22:29:55 | KO-FIB | L | 9 | -225 | 5 | -106 | +119 | -1.2 | fast-market clip half |
-| 10 Dec 22:30:58 | AS-FADE | L | 3 | -965 | 2 | -639 | +326 | -16.1 | fast-market clip half |
-| 10 Dec 22:38:44 | AS-FADE | L | 3 | -2770 | 2 | -1842 | +928 | -46.2 | fast-market clip half |
+| 10 Dec 22:30:58 | AS-FADE | L | 3 | -965 | 3 | -965 | +0 | -16.1 | unchanged |
+| 10 Dec 22:38:44 | AS-FADE | L | 3 | -2770 | 3 | -2770 | +0 | -46.2 | unchanged |
 | 10 Dec 22:45:29 | AS-FADE | S | 3 | -1495 | 3 | -1495 | +0 | -24.9 | unchanged |
 | 10 Dec 23:00:00 | AS-FADE | L | 3 | +395 | 3 | +395 | +0 | +6.6 | unchanged |
 | 10 Dec 23:10:31 | AS-PNF | S | 9 | +4280 | 9 | +4280 | +0 | +23.8 | unchanged |
 
-## 2026-12-11: live +10.4k -> build +10.6k (change +0.2k; 19 fills, 11 changed)
+## 2026-12-11: live +10.4k -> build +8.8k (change -1.5k; 19 fills, 9 changed)
 
 | entry ET | book | side | live lots | live $ | build lots | build $ | change $ | result pts/lot | what |
 |---|---|---|---|---|---|---|---|---|---|
@@ -75,9 +75,9 @@ BUILD = cap 10,000 per entry + the fast-market clip (first entry x 0.5 when the 
 | 10 Dec 23:55:44 | AS-FADE | S | 3 | -1395 | 3 | -1395 | +0 | -23.2 | unchanged |
 | 11 Dec 00:00:12 | AS-PNF | S | 9 | +4200 | 9 | +4200 | +0 | +23.3 | unchanged |
 | 11 Dec 00:00:34 | KO-FIB | S | 9 | +7625 | 9 | +7625 | +0 | +42.4 | unchanged |
-| 11 Dec 00:01:25 | AS-FADE | L | 3 | -2790 | 2 | -1855 | +935 | -46.5 | fast-market clip half |
-| 11 Dec 01:11:59 | KO-RVWB | S | 18 | -13945 | 4 | -2680 | +11265 | -38.7 | fast-market clip half |
-| 11 Dec 01:47:18 | AS-FADE | L | 3 | -1365 | 2 | -905 | +460 | -22.8 | fast-market clip half |
+| 11 Dec 00:01:25 | AS-FADE | L | 3 | -2790 | 3 | -2790 | +0 | -46.5 | unchanged |
+| 11 Dec 01:11:59 | KO-RVWB | S | 18 | -13945 | 4 | -3030 | +10915 | -38.7 | fast-market clip half |
+| 11 Dec 01:47:18 | AS-FADE | L | 3 | -1365 | 3 | -1365 | +0 | -22.8 | unchanged |
 | 11 Dec 02:14:50 | LO-IMB | L | 3 | +835 | 3 | +835 | +0 | +13.9 | unchanged |
 | 11 Dec 03:18:11 | LO-CRUDE | L | 24 | -3215 | 5 | -577 | +2638 | -6.7 | cap 10k |
 | 11 Dec 03:33:24 | LO-CRUDE | L | 24 | +7440 | 5 | +1642 | -5798 | +15.5 | cap 10k |
@@ -91,4 +91,4 @@ BUILD = cap 10,000 per entry + the fast-market clip (first entry x 0.5 when the 
 | 11 Dec 06:55:36 | LO-IMB | L | 1 | -905 | 1 | -905 | +0 | -45.2 | unchanged |
 | 11 Dec 07:42:07 | LO-CRUDE | S | 12 | +3350 | 5 | +1429 | -1921 | +14.0 | cap 10k |
 
-TOTAL over all 149 fills: live +148.6k -> build +125.7k (change -22.8k); the five days above: live +73.3k -> build +77.5k.
+TOTAL over all 149 fills: live +148.6k -> build +125.2k (change -23.3k); the five days above: live +73.3k -> build +75.1k.
