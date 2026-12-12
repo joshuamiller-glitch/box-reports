@@ -1,6 +1,15 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+## FINAL SET (v10b PROVISIONAL, 11:59Z 12 Dec): RELAY_HANDOVER_v10b.md, SUNDAY_BUILD_LIST_FINAL_v10b.md, JOSH_ONE_PAGE_FINAL_v11b.md, FIRST_WEEK_READS_v9b.md, WHIPSAW_LEADS_VERDICT_v2b.md: the AC1 / AC5 / NM exact rows used an EARLY full-stop form; AC1P / NM7P rows about 12:30Z; the rest as v10. NY spec: NY_MORNING_RULE_SPEC_skeleton.md.
+
+
+## FINAL SET (v10b, 11:57Z 12 Dec): as v10 with RELAY_HANDOVER_v10b.md; the ONE NY rule spec is NY_MORNING_RULE_SPEC_skeleton.md (EX-NYPM; NM7 answer sheet NY_RULE_SPEC_NM7.md); NY_RULE_SPEC_TEMPLATE.md is superseded.
+
+
+## FINAL SET (v10, 11:56Z 12 Dec): RELAY_HANDOVER_v10.md, SUNDAY_BUILD_LIST_FINAL_v10.md (THE ONE NEW RULE IN v159: the Asia cluster half after the 3rd full stop, default ON at 3), JOSH_ONE_PAGE_FINAL_v11.md, FIRST_WEEK_READS_v9.md (check 14), FIRST_WEEK_PLAIN_v10.md, CLAIMS_LEDGER_v4.md, SHADOW_LOG_TABLE.md, SCORES_FILE_USE_v2.md, WEEK2_MACHINE_v2.md, V007_VS_V006.md, WHIPSAW_LEADS_VERDICT_v2.md, NY_RULE_SPEC_TEMPLATE.md (NY spec skeleton). Bundles: v007 Sunday's, v006 fallback. v9 block below superseded.
+
+
 ## FINAL SET (v9, 11:38Z 12 Dec): as v8 with RELAY_HANDOVER_v9.md, SUNDAY_BUILD_LIST_FINAL_v9.md (Asia cluster half-size-after-3rd-stop = week-2 / next-build candidate) and WHIPSAW_LEADS_VERDICT_v2.md. v8 block below superseded.
 
 
