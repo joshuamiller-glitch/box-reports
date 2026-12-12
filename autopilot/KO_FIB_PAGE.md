@@ -1,5 +1,39 @@
 # KO-FIB BOOK PAGE (EX-LON, Sat 12 Dec; research only; tape / chain-level, not exact engine): KO-FIB (MX16 in my files; stop 30, target 120; table plan 18 lots; full stop 10.8k at 18 lots)
 
+## THE KO-FIB DECISION TABLE: TRADE IT SMALLER vs SELL EARLY, AT THE SAME INCOME (tape, 12 months, KO-FIB alone, no other rule; plain 18 lots unless the row says; M1 = small 14-input d at 20 s >= 0.3, month-by-month walk-forward; "equal-income lots" = the lots ladder interpolated at the row's income; the verdict compares worst day and max drawdown with a plain lots cut at that income)
+
+| row | largest loss | worst day | max DD | income | KO-FIB runner $ | equal-income lots | vs the lots frontier |
+|---|---|---|---|---|---|---|---|
+| LOTS 18 (stop 30 x 20 x 18 = 10.8k full stop) | -10.9k | -169.2k | 609k | +505k | +5346k | 18.0 | the frontier itself (reference) |
+| LOTS 12 (stop 30 x 20 x 12 = 7.2k full stop) | -7.3k | -112.8k | 406k | +337k | +3564k | 12.0 | the frontier itself (reference) |
+| LOTS 9 (stop 30 x 20 x 9 = 5.4k full stop) | -5.4k | -84.6k | 305k | +253k | +2673k | 9.0 | the frontier itself (reference) |
+| LOTS 6 (stop 30 x 20 x 6 = 3.6k full stop) | -3.6k | -56.4k | 203k | +168k | +1782k | 6.0 | the frontier itself (reference) |
+| M1 CLOSE ALL at 20 s (18 lots) | -10.9k | -106.2k | 346k | +364k | +2479k | 13.0 | ABOVE the lots frontier |
+| M1 SELL HALF at 20 s (18 lots) | -10.9k | -137.7k | 463k | +434k | +3913k | 15.5 | ABOVE the lots frontier |
+| M1 SELL A THIRD at 20 s (18 lots) | -10.9k | -148.2k | 506k | +458k | +4390k | 16.3 | ABOVE the lots frontier |
+| M1 CLOSE ALL with the open <= -R/6 state (18 lots) | -10.9k | -140.0k | 404k | +579k | +4604k | - | outside the ladder (income above the 18-lot book) |
+| M1 SELL HALF with the open <= -R/6 state (18 lots) | -10.9k | -154.6k | 495k | +542k | +4975k | - | outside the ladder (income above the 18-lot book) |
+| plain fast cut at 20 s (best < 1 pt, open <= -R/6) (18 lots) | -10.9k | -157.8k | 486k | +583k | +5109k | - | outside the ladder (income above the 18-lot book) |
+| plain fast-market clip (2-min range > R/2 -> half entry) (18 lots) | -10.9k | -84.6k | 407k | +602k | +3751k | - | outside the ladder (income above the 18-lot book) |
+
+LIVE 19 DAYS, KO-FIB rows only (32 trades, 7 of them +120 winners; live lots as recorded, then a lots cut on top; no other rule):
+
+| row | largest loss | worst day | max DD | income | KO-FIB runner $ |
+|---|---|---|---|---|---|
+| as traded lots, cut to at most 18 lots | -11.7k | -7.7k | 38k | +55.2k | +148.6k |
+| as traded lots, cut to at most 12 lots | -7.8k | -7.7k | 38k | +48.5k | +134.2k |
+| as traded lots, cut to at most 9 lots | -5.9k | -5.8k | 28k | +42.5k | +105.4k |
+| as traded lots, cut to at most 6 lots | -3.9k | -3.9k | 19k | +29.8k | +76.7k |
+| M1 close all at 20 s, d >= 0.3, small 14-input d (trained to 22 Nov) | -15.6k | -25.4k | 25k | +54.4k | +91.5k |
+| M1 sell half at 20 s, d >= 0.3, small 14-input d (trained to 22 Nov) | -15.6k | -13.8k | 28k | +59.1k | +128.5k |
+| M1 sell a third at 20 s, d >= 0.3, small 14-input d (trained to 22 Nov) | -15.6k | -10.0k | 30k | +60.7k | +140.8k |
+| M1 close all at 20 s, d >= 0.3, 46-input bundle d (final) | -7.5k | -10.5k | 25k | +71.8k | +91.5k |
+| M1 sell half at 20 s, d >= 0.3, 46-input bundle d (final) | -7.7k | -3.7k | 28k | +67.8k | +128.5k |
+| M1 sell a third at 20 s, d >= 0.3, 46-input bundle d (final) | -10.2k | -5.0k | 30k | +66.5k | +140.8k |
+
+READ OF THE TABLE: the three M1 sells and the plain clips are compared with simply trading fewer lots at the SAME income. M1 CLOSE ALL at 20 s earns what 13 lots earn (+364k) with a worst day of -106k and a max drawdown of 346k, against -122k and about 440k for 13 plain lots: ABOVE the lots frontier (about +16k on the worst day, +94k on the drawdown), paid with 2.9M of the 5.3M of runner dollars (the runners the lots cut keeps in proportion). M1 SELL HALF earns what 15.5 lots earn (+434k): worst day -138k vs about -146k, max DD 463k vs about 523k: above, by less; SELL A THIRD (16.3 lots equivalent): above, by a little. The plain fast-market clip and the plain fast cut earn MORE than 18 lots (+602k / +583k) with a lower worst day (-85k / -158k) and drawdown (407k / 486k): they sit outside the ladder, i.e. above it. The live 19 days (32 KO-FIB trades, 7 +120 winners) are a window where cutting lots costs income in proportion (+55k at the as-traded lots, +30k at 6 lots) and every M1 sell gives about the same income as the as-traded rows (+54k to +72k) with a worse worst day for close all (-25.4k with the small model, -10.5k with the 46-input model vs -7.7k as traded: the 8 Dec winner): one live row is a draw. The relay's question 'is it above the cap-only frontier?': tape: yes for all three sells (close all most); live: no for the worst day (the winner), yes for the drawdown only at the half / third.
+
+
 ## 1. How it makes money (tape, Dec 2025 - Nov 2026, 849 trades, bare bracket, one position at a time)
 - Outcomes: +120 target 124 trades (14.6%), -30 stop 583 (68.7%), other (bell / session end) 142 (16.7%). Exit points: target winners +120, stops -30, others median +24 (10th / 50th / 90th percentile -10 / 3 / 24 / 52 / 81 / 107). Win rate 1 in 6.8, payoff 4 to 1 before costs (0.242 pt round turn).
 - BEST open profit before the exit (points; percentiles 10 / 25 / 50 / 75 / 90 / 99): all trades 3 / 10 / 29 / 76 / 120 / 120; the stops 2 / 6 / 18 / 39 / 67 / 111 (a stop that had been up first: 79% reached +5 pts, 56% reached +15 pts: the straight stops dominate: 53% never reached T/6 = 20 pts); the runners 120 / 120 / 120 / 120 / 120 / 122.
