@@ -1,6 +1,9 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+## FINAL SET (v8, 10:54Z 12 Dec; READ NY_WHAT_SURVIVED.md AND AL_WHAT_SURVIVED.md FIRST): RELAY_HANDOVER_v8.md, SUNDAY_BUILD_LIST_FINAL_v8.md, JOSH_ONE_PAGE_FINAL_v10.md, FIRST_WEEK_READS_v8.md, FIRST_WEEK_PLAIN_v10.md, CLAIMS_LEDGER_v4.md, SHADOW_LOG_TABLE.md, SCORES_FILE_USE_v2.md, WEEK2_MACHINE_v2.md, V007_VS_V006.md, KONMD03_KONMU10.md, WHIPSAW_LEADS_VERDICT.md. BUNDLES: v007 = SUNDAY'S (bundle_v007_small: /mnt/l2/l2vast/_bundles/bundle_v007_small ; 114 files ; 19,631,160 bytes ; SHA-256 of SHA256SUMS 8f7857380a0e5678f614d76d1bfba82b7cc54d1af22637e3c710525f607fb21d); v006 = FALLBACK (bundle_v006_small (FALLBACK, frozen): 114 files ; 20,392,402 bytes ; SHA-256 of SHA256SUMS 25e64a8583a41e4e504e8c06ee3e7e686ca33bc2896c80a45fd24efa3ac40e94). The v7 block below is superseded.
+
+
 ## FINAL SET (v7, 10:33Z 12 Dec; READ NY_WHAT_SURVIVED.md AND AL_WHAT_SURVIVED.md FIRST): RELAY_HANDOVER_v7.md, SUNDAY_BUILD_LIST_FINAL_v7.md (with SHADOW CANDIDATES FOR WEEK 2), JOSH_ONE_PAGE_FINAL_v10.md, FIRST_WEEK_READS_v8.md, FIRST_WEEK_PLAIN_v10.md, CLAIMS_LEDGER_v4.md, SHADOW_LOG_TABLE.md, SCORES_FILE_USE.md, WEEK2_MACHINE_v2.md, V007_VS_V006.md, KONMD03_KONMU10.md; the rest as v4. v6 block below is superseded. Bundles: v006 release (25e64a85...), v007 candidate (8f785738...).
 
 
