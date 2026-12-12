@@ -1,6 +1,12 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+## FINAL SET (v10k+, 13:29Z 12 Dec): as v10k with FIRST_NIGHT_CHECKLIST_v7.md (links FAIL_LINE_RUNBOOK.md, EX-LON; also top level) replacing v6.
+
+## FINAL SET (v10k, 13:28Z 12 Dec): RELAY_HANDOVER_v10k.md, SUNDAY_BUILD_LIST_FINAL_v10k.md (the chain order in every list), WHIPSAW_LEADS_VERDICT_v8.md (NM7 = week-2 shadow candidate); the rest as v10j (JOSH_ONE_PAGE_FINAL_v11i.md, FIRST_WEEK_READS_v9i.md, FIRST_NIGHT_CHECKLIST_v6.md, SPEC_LINES_RECONCILED_v2.md). NY block: EX-NYPM v3 files pending.
+
+## FINAL SET (v10j, 13:27Z 12 Dec): RELAY_HANDOVER_v10j.md, SUNDAY_BUILD_LIST_FINAL_v10j.md, JOSH_ONE_PAGE_FINAL_v11i.md, FIRST_WEEK_READS_v9i.md, FIRST_NIGHT_CHECKLIST_v6.md (also top level), SPEC_LINES_RECONCILED_v2.md, WHIPSAW_LEADS_VERDICT_v7.md, AL_PAIR_RULE_SPEC_v2.md, PAIR_SPEC_TEST_VECTORS.csv (EX-LON AUDIT v10h applied). v10i block below superseded.
+
 ## FINAL SET (v10i, 13:23Z 12 Dec): RELAY_HANDOVER_v10i.md, SUNDAY_BUILD_LIST_FINAL_v10i.md, JOSH_ONE_PAGE_FINAL_v11h.md, FIRST_WEEK_READS_v9h.md (check 17: week-1 expectation), FIRST_NIGHT_CHECKLIST_v5.md (row 13: reload / roll; also top level), SPEC_LINES_RECONCILED.md, AL_PAIR_RULE_SPEC_v2.md, PAIR_SPEC_TEST_VECTORS.csv, WHIPSAW_LEADS_VERDICT_v6.md. v10h block below superseded.
 
 ## FINAL SET (v10h, 13:11Z 12 Dec): RELAY_HANDOVER_v10h.md, SUNDAY_BUILD_LIST_FINAL_v10h.md (pair block: code against PAIR_SPEC_TEST_VECTORS.csv; spec AL_PAIR_RULE_SPEC_v2.md; the live replay in two honest lines), JOSH_ONE_PAGE_FINAL_v11h.md, FIRST_WEEK_READS_v9g.md (check 16: what a bad first week looks like), FIRST_NIGHT_CHECKLIST_v4.md, SPEC_LINES_RECONCILED.md, AL_PAIR_LIVE_REPLAY.md, WHIPSAW_LEADS_VERDICT_v6.md. v10g block below superseded.
