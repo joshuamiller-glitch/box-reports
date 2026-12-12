@@ -21,3 +21,10 @@ Reading: the sign of V is the sign of the dropped KO-FIB / AS-PNF results, which
 | 4 or fewer | 16 | 7 | 44% | -2232 | -35720 |
 | 5 or more | 11 | 1 | 9% | +8349 | +91841 |
 CAVEAT: the count is the whole night final count (known only at the end), not the count at the moment of the first drop; the number of stops at the time of the third stop is by definition 3 for every armed night, so the final count says only that a night with many stops is a bad night for the clusters and the pause then saves money (the more it keeps losing, the more dropped losers). It is NOT a live predictor.
+## (3) EXACT RESULT (EX-GATE, EXGATE_PV_variants_rows_v1.csv; income delta vs plain PAIR60; dropped signal taken at half instead; live lots >= 8 KO-FIB, >= 6 AS-PNF in his cap-10k cell)
+| variant | last 13 weeks | 32 weeks | 32 weeks without the last 9 weeks | whole history (Jul 2024 - Dec 2026) |
+|---|---|---|---|---|
+| V-A8 KO-FIB >= 8 lots | -29.2k | -52.3k | -18.1k | -28.7k |
+| V-B6 AS-PNF >= 6 lots | +9.1k | +11.2k | +1.8k | -12.6k |
+| V-C86 both | -20.1k | -41.1k | -16.3k | -41.3k |
+The >= 9 versions (PVA, PVB, PVC) un-drop only 9 KO-FIB and 6 AS-PNF signals (rows in the file). CHAIN vs EXACT: signs match on all three (chain V-A -52.8k, V-B +12.3k, V-C -40.6k over 32 weeks; exact -52.3k, +11.2k, -41.1k: same size here). The KO-FIB exemption loses in every window, including the held-out 32 weeks without the last 9 (-18.1k) and the whole history (-28.7k); the AS-PNF gain is in the last 9 weeks only (whole history -12.6k): a recent-regime effect, not a rule. Description only, no recommendation.

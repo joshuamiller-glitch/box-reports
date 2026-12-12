@@ -1,0 +1,2 @@
+# AUDIT OF MANAGER_SPEC_DRAFT22 (0b4h, Asia / London) BY EX-LON, 12 Dec 2026
+VERDICT: 0 errors. Pause 60 MINUTES (header). 0b4h matches my files and the 252-fill file. Re-count of "40 of 252 live trades passed 0.33 T and closed below zero per lot" (T = target_pts of the file): v114 11, v116 9, v119 4 = 24; v124 2; v142 11; plus v135 2 and v127 1 = 40 (the draft names 24 / 2 / 11 = 37; the other 3 are v135 x2 and v127 x1: add them to the sentence). On the 24 books with an engine lock-table row the split is v142 11, v114 4, v116 2, v119 2, v124 2, v135 2, v127 1.
