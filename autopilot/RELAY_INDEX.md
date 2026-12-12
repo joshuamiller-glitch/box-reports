@@ -1,6 +1,10 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+## FINAL SET (v10f, 13:04Z 12 Dec): RELAY_HANDOVER_v10f.md, SUNDAY_BUILD_LIST_FINAL_v10f.md (THE PAIR: RUN THE PAIR), JOSH_ONE_PAGE_FINAL_v11f.md, FIRST_WEEK_READS_v9e.md (check 15 = the pair), FIRST_NIGHT_CHECKLIST_v3.md (row 12 = the pause), WHIPSAW_LEADS_VERDICT_v6.md; NM7 LOG ONLY; the rest as v10. v10e block below superseded.
+
+
+
 ## FINAL SET (v10e, 12:58Z 12 Dec): RELAY_HANDOVER_v10e.md, SUNDAY_BUILD_LIST_FINAL_v10e.md (NM7 LOG ONLY; pause / pair bar), JOSH_ONE_PAGE_FINAL_v11e.md, FIRST_WEEK_READS_v9d.md, WHIPSAW_LEADS_VERDICT_v5.md, FIRST_NIGHT_CHECKLIST.md (new; also at the top level); the rest as v10. v10d block below superseded.
 
 
