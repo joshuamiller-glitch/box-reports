@@ -21,3 +21,14 @@
 | YM (5-second returns, extremes, divergence vs NQ) | 1292 | 0.580 | -0.0182 | -0.0219 to -0.0051 | no |
 | CL (5-second returns, extremes, divergence vs NQ) | 1945 | 0.558 | -0.0089 | -0.0119 to -0.0005 | no |
 | ZN (5-second returns, extremes, divergence vs NQ) | 1858 | 0.551 | -0.0028 | -0.0142 to +0.0005 | no |
+
+## t = 300 s: 2189 trades, never share 0.48
+| group | n with data | alone AUC (best column) | ADD (CV AUC) | shuffle band | outside |
+|---|---|---|---|---|---|
+| NQ_flow (delta15/30/60, pace30, big30) | 2092 | 0.608 | -0.0066 | -0.0064 to -0.0010 | YES |
+| NQ_price (ret15/30/60, up/dn60/300) | 2092 | 0.682 | -0.0093 | -0.0085 to -0.0035 | YES |
+| ES (5-second returns, extremes, divergence vs NQ, flow) | 2088 | 0.666 | -0.0113 | -0.0137 to -0.0070 | no |
+| RTY (5-second returns, extremes, divergence vs NQ, flow) | 2075 | 0.638 | -0.0135 | -0.0115 to -0.0079 | YES |
+| YM (5-second returns, extremes, divergence vs NQ) | 1156 | 0.634 | -0.0242 | -0.0252 to -0.0127 | no |
+| CL (5-second returns, extremes, divergence vs NQ) | 1805 | 0.559 | -0.0121 | -0.0124 to -0.0036 | no |
+| ZN (5-second returns, extremes, divergence vs NQ) | 1716 | 0.547 | -0.0081 | -0.0103 to -0.0007 | no |
