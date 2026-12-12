@@ -1,0 +1,8 @@
+MSIZE_LIVE_LOG_SPEC (EX-LON, 12 Dec 2026): what the live week logs so M-SIZE is scoreable (Asia only)
+One CSV line (or JSON line) per ENTRY DECISION of an Asia trade, written at the decision, before the order; file name MSIZE_LIVE_LOG_<UTC date>.csv, append only. Fields:
+ 1 log_utc_ns (time the line was written), 2 book, 3 side (+1 / -1), 4 signal_second_utc (decision second E, ns), 5 night label (ET date of E minus 18 h), 6 bundle name and SHA-256 of its SHA256SUMS, 7 dial (LOW / MEDIUM / HIGH), 8 threshold used,
+ 9-22 the 14 inputs exactly as passed to the model, in manifest order (S1 er20 ... tobell; write nan for a missing S1 / S2), plus for S1 the bar label and the two closes used, for S2 the two bar highs / lows, for S6-S9 the buy and sell contract counts and the two contracts-per-second values (so a missing or odd value can be recomputed),
+ 23-31 the member outputs z, p, c for lgbm, logit, et, 32 ensemble, 33 flag (1 / 0), 34 reason if no score was made (sidecar down, timeout, missing input, fallback),
+ 35 lots_before_msize (after cap and clip), 36 lots_after_msize, 37 lots_final (after ER half and pair half), 38 order id / fill ns / fill price once known.
+Each night also log a SUMMARY line: entries scored, entries flagged, entries not scored (with reason), counted stops so far (S4 counter used, and which counter: all Asia books or six pair books).
+Next morning EX-LON / W-OPS recompute every input from the raw prints for 5 entries, compare to the logged inputs (tolerance 1e-6), and replay the exact engine on the same night with the logged flags to score worst day, 15 worst days and income against the engine without M-SIZE. No input may use a print or bar at or after E.

@@ -1,4 +1,4 @@
-# NYRUN_SIDECAR_SAMPLE (DRAFT in autopilot/ only; EX-NYPM, 12 Dec 2026; research only; the sample of bundle_wb_nyrun_v002 for the sidecar; W-OPS co-verifies)
+# NYRUN_SIDECAR_SAMPLE (v2: option (a) per the relay's 2200Z order: the model acts on the books other than NY-NODE / NY-OFI and never where WL05 already moved the stop; EX-NYPM, 12 Dec 2026; research only; the sample of bundle_wb_nyrun_v002 for the sidecar; W-OPS co-verifies)
 Bundle: /mnt/l2/l2vast/_bundles/bundle_wb_nyrun_v002 (14 files, 5,475,109 bytes, SHA-256 of SHA256SUMS 7a217c0f995b561d6eab9b38ab2afd61c3063f2b13ad4a879237ceddc9222135). Targets: NYAM_run_stop_entry and NYPM_run_stop_entry (the same layout; the NYPM target has its own thresholds and models). Each target folder: manifest.json, model_et.json, model_lgbm.json, model_ridge.json, test_vectors.csv, SHA256SUMS.
 
 ## 1. THE EXACT manifest.json OF NYAM_run_stop_entry (full text)
