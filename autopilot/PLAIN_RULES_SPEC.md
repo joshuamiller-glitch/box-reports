@@ -43,3 +43,6 @@ Live lots are the base lots times the sizer (0.50 on 64 percent of rows, 1.00 on
 
 ## (e) THE DAY-STATE HALF SIZE (W-OPS: after the day's closed result >= +50k, entries at half size)
 Definition requested from W-OPS in MORNING.md (which results count, from what clock, rounding, which books, stacking with the sizer). Not written here until it is given; I have not tested it.
+
+
+CORRECTION (12 Dec late): the random-control numbers quoted in section (c) (random trades and seconds: +2.81M, +28.2k, +26.3k, -65k) came from a non-tradable control (one uniform second over the trade's whole life). With the tradable hazard control: random sell half at the model's rate +2.83M, +14.5k, +21.8k, -564k; the a >= 0.70 model band +2.82M, +24.3k, +14.0k, -300k (beats random on worst day and income on the tape; fails live); the plain -R/3 trigger +3.2M, +29.4k, +20.3k, -589k. The decision (the action carries most of it; ship the plain rule if a sell half is wanted) is unchanged.
