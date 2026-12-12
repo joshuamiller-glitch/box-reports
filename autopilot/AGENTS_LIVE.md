@@ -106,3 +106,6 @@ W-P2A: finished sub-agent, cron-owned; no restart needed (13:30Z 12 Dec).
 W-NYENG: finished sub-agent, cron-owned; no restart needed (15:06Z 12 Dec).
 W-SHORT: finished sub-agent, cron-owned; no restart needed (15:06Z 12 Dec).
 W-P2A: finished sub-agent, cron-owned; no restart needed (15:06Z 12 Dec).
+W-NYENG: finished sub-agent, cron-owned; no restart needed (18:18Z 12 Dec).
+W-SHORT: finished sub-agent, cron-owned; no restart needed (18:18Z 12 Dec).
+W-P2A: finished sub-agent, cron-owned; no restart needed (18:18Z 12 Dec).

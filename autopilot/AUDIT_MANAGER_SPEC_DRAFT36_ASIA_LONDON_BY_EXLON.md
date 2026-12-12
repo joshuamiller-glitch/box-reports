@@ -1,0 +1,4 @@
+# AUDIT OF MANAGER_SPEC_DRAFT36 (Asia / London: 0a7) BY EX-LON, 12 Dec 2026
+VERDICT: 0 errors. Pause 60 MINUTES (header). 0a7 matches FIRST_HOUR_ASIA_TIMELINE_v4.md and PAIR_ARMED_RATE_BY_MONTH_EXLON.md (first touched entry median 00:39Z / 17:39 MT, 25th 00:10Z, 75th 02:04Z; first hour 17%, two hours 61%, three hours 72%; third stop median 00:41Z / 17:41 MT, 10th-90th 23:49Z-02:11Z; arming 72% / 45% / 18%; month table 22 / 4 / 18% / -13.5k / 167 pts for Sep and the rows after it). The correction of the 'pause not in the first hour' line to v4 is right.
+NOTE: the word 'wide nights arm 3 in 4' in the first draft of my armed-rate file was corrected in the file itself (wide third 57%, correlation 0.31); 0a7 uses the table, not that line.
+NEW: FIRST_NIGHT_COMPARISON_SHEET_EXLON.md (per-book entries per night, lots by ER state, exit words, pair events, London sizer 0.30 vs 0.40; normal / abnormal columns). Suggest cite in 0a7.

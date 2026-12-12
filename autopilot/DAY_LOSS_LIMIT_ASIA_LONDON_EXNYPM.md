@@ -45,6 +45,8 @@
 | konma04 | 7 | +3830 | 6 | 1 |
 | konmc01 | 2 | +6460 | 2 | 0 |
 
-by session: NP 62 trades -33415; NY 13 trades +19335; the removed trades after the first -20k include 0 trades at the HIGH size lots (>= the book max)
+by session: NP 62 trades -33415; NY 13 trades +19335
 
 five largest removed losers: 2025-05-30 NP-DOW -9660; 2025-05-30 NP-DELTA -9640; 2026-10-26 NP-DELTA -9560; 2025-05-30 NP-DOW -9540; 2026-01-14 NP-DELTA -9520; five largest removed winners: 2026-10-01 NP-BOND +9930; 2026-06-26 NP-DELTA +7484; 2026-06-26 NP-DELTA +7467; 2026-10-01 NP-DELTA +7467; 2025-05-30 NP-DELTA +7449
+
+READ (EX-NYPM): (a) PER SESSION, each session limited by its OWN closed P/L: Asia 20k -36.0k income (32 days fire; worst Asia day -62.5k -> -28.0k, 15 worst -569.2k -> -379.8k), 30k -26.9k, 40k +3.6k; London: never fires (the worst London day is -24.1k at the cap; 15 worst -155.3k); NY AM alone 20k: -19.3k (6 days fire; worst day -30.9k -> -32.3k: stopping NY AM entries after -20k removes later winners); NY PM alone 20k: +4.6k (2 days; worst day -29.0k -> -24.9k). (b) WHY THE NY-ONLY (pooled NY AM + NY PM) 20k LIMIT IMPROVES INCOME (+14.1k): it is a CROSS-SESSION effect: after a -20k NY AM day the limit blocks the NY PM trades of that day: 62 NP trades removed, net -33.4k (NP-DOW 12 trades -19.3k, NP-DELTA 25 trades -14.9k, NP-BOND +4.4k, KO-NPA04 -3.7k), against 13 NY AM trades removed, net +19.3k (konmc01 +6.5k, NY-BOLL +5.9k, konma04 +3.8k, NY-EMA +2.0k): net +14.1k on 17 days; the biggest removed losers are NP-DOW / NP-DELTA 9.5-9.7k trades on the 30 May 2025 and 26 Oct 2026 and 14 Jan 2026 days. So the useful rule is NOT a NY AM limit (it loses 19.3k) but 'after a NY AM day of -20k or worse, no NY PM entries': +33.4k path on 62 NP trades, 17 days; out of sample untested.
