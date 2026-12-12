@@ -1,6 +1,3 @@
-2026-12-12 08:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 141880 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-12 08:15Z | box1: busy 11%, load1 2.39, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 26%, load1 42.95, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1188 GB
-2026-12-12 08:15Z | WARNING box1 below 85% busy for 91 readings in a row with jobs pending
 2026-12-12 08:15Z | WARNING serverC below 85% busy for 28 readings in a row with jobs pending
 2026-12-12 08:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 142180 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-12 08:20Z | box1: busy 10%, load1 2.38, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 23%, load1 27.61, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1241 GB
@@ -298,3 +295,6 @@
 2026-12-12 15:50Z | WARNING box1 below 85% busy for 10 readings in a row with jobs pending
 2026-12-12 15:50Z | WARNING serverC below 85% busy for 2 readings in a row with jobs pending
 2026-12-12 15:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 169480 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-12 15:55Z | box1: busy 12%, load1 2.43, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 92%, load1 127.63, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1025 GB
+2026-12-12 15:55Z | WARNING box1 below 85% busy for 11 readings in a row with jobs pending
+2026-12-12 15:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 169780 s; ql_drivers alive before=31 restarted=[]; workers 0
