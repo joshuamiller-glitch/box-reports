@@ -1,6 +1,18 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+
+## READ THE FINAL VERSIONS ONLY (W-OPS, 07:41Z): WHICH FILE FOR EACH TOPIC (older versions stay on the box as derivation; do not quote them)
+- THE BUILD (what to code): SUNDAY_BUILD_LIST_FINAL.md (supersedes SUNDAY_BUILD_LIST.md, _v2, _v3, _v4 and BUILD_ALL.md as the build; BUILD_DELTA.md is history).
+- THE ONE PAGE FOR JOSH: JOSH_ONE_PAGE_FINAL_v7.md (supersedes the _FINAL, _v2 .. _v6 pages and JOSH_SUMMARY.md); JOSH_DECISIONS.md for the decisions.
+- THE CAP DIAL: REAL_BOOK_CAP_DIAL_v3.md (exact first; supersedes REAL_BOOK_CAP_DIAL.md, _v2 and R1_CAP_DIAL.md).
+- THE MODEL INPUTS: SMALL_FEATURE_BOOK_v2.md and SMALL_PARITY_CASES_v2.md (supersede v1: the price at the decision second is the LAST PRINT AT OR BEFORE it).
+- THE FIRST LIVE WEEK: FIRST_WEEK_PLAIN_v2.md (for Josh) and FIRST_WEEK_READS_v2.md (the reads and the fail lines (a)-(i)); NY_OPEN_CHECKLIST.md / NY_MONDAY_WATCH.md / AL_WEEK2_TEMPLATE.md are TAPE templates: counts and bands there are superseded by the exact band in these two.
+- HOW MUCH TO TRUST A TAPE NUMBER: TAPE_TO_EXACT.md.
+- WHAT IS PROVEN: CLAIMS_LEDGER.md (merged) and the exact rows (autopilot/R25_*.csv, RK*_rows*.csv).
+- THE BOOK MIX: BOOK_MIX.md (signs not robust; no book removed). THE LIVE REPLAY: LIVE_REPLAY_REAL_BOOK.md. THE WORST DAYS: WORST_DAYS_ANATOMY.md. THE REDUNDANCY MAP OF THE MANAGER: SUNDAY_BUILD_LIST_FINAL.md (exact map) and REAL_BOOK_REDUNDANCY.md (tape; its partial verdict is WRONG: the exact engine has the partial above the line).
+- SUPERSEDED (do not read for numbers): R1_FINAL_TABLE.md body below its top blocks (bracket-only tape), RELAY_FINAL_PACKAGE.md (earlier recipe), SIZE_RULES_SPEC.md sections on S2 / S3 / S4 / day-state, BUILD_ALL.md archive, JOSH_ONE_PAGE_FINAL.md v1 - v6, FIRST_WEEK_READS.md / FIRST_WEEK_PLAIN.md v1, R1_WALKFORWARD.md / R1_BY_MONTH.md (history of the tape recipe).
+
 ## THREE READING ORDERS
 (a) BUILD THE PLAIN RULES (cap, S3 smaller entry after a loss, T1 sell half, T2 stop to entry, the NY asymmetric cap; S3 / S4 / S2 struck): BUILD_ALL.md (first) -> AL_BUILD_SPEC.md -> NY_BUILD_SPEC.md -> SIZE_RULES_SPEC.md (section 9 and the CHECK block) -> R1_FINAL_TABLE.md -> R1_HARM_PAGE.md -> KO_FIB_PAGE.md -> R1_CAP_DIAL.md -> RELAY_FINAL_PACKAGE.md (block U8) -> EXLON_DESIGN_CANDIDATE_V3.md / SIDECAR_NY_FINAL_SHEET.md for the candidates.
 (b) BUILD THE SIDECAR AND INSTALL: SIDECAR_SAMPLE.md (parse it) -> RELAY_BUNDLE_SPEC.md (section 0, 0.6, 14, 15) -> SMALL_FEATURE_BOOK.md -> SMALL_BUNDLE_BRACKET_CHECK.md (answer its questions) -> SMALL_PARITY_CASES.md + AL_SMALL_PARITY_CASES.md + NY_SMALL_PARITY_CASES.md (+ _AB) -> INSTALL_REHEARSAL_NOTES.md -> INSTALL_KIT_LIST.md -> SHADOW_LOG_SPEC.md + NY_SHADOW_LOG_FIELDS.md -> ROLL_WEEK_PROCEDURE.md -> RETRAIN_PLAN.md -> M1_SIDECAR_SPEC.md (only if M1 is to run).
@@ -11,6 +23,12 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
 | 0000000000000000000 | BOOK_MIX.md | W-OPS | Daily-result correlations of the books, each book's marginal drawdown / worst day at the 10k cap, which books add drawdown without income | The relay's book-mix question | 12 Dec 05:34Z |
+| 000000000000000000000000000 | SMALL_PARITY_CASES_v2.md | W-OPS | Parity cases with the TRAINING price (last print at or before the decision second) | USE THIS, not v1 | 12 Dec 07:44Z |
+| 000000000000000000000000000 | SMALL_FEATURE_BOOK_v2.md | W-OPS | The input definitions with the price at the decision second defined | USE THIS | 12 Dec 07:44Z |
+| 00000000000000000000000000 | FIRST_WEEK_READS_v2.md | W-OPS | The first-week reads v2 (exact count and worst-day bands, fail line (i)) | READ THIS, not v1 | 12 Dec 07:41Z |
+| 00000000000000000000000000 | FIRST_WEEK_PLAIN_v2.md | W-OPS | The first week in plain words v2 (fail line (i)) | For Josh | 12 Dec 07:41Z |
+| 0000000000000000000000000 | SUNDAY_BUILD_LIST_FINAL.md | W-OPS | THE FINAL BUILD LIST: v4 + the 0745Z answers (roll, defaults, shadow logs as the relay can code them) | CODE FROM THIS | 12 Dec 07:41Z |
+| 0000000000000000000000000 | FIRST_WEEK_PLAIN.md | W-OPS | The first live week in plain words for Josh | For Josh | 12 Dec 07:41Z |
 | 000000000000000000000000 | SUNDAY_BUILD_LIST_v4.md | W-OPS | Build list v4: v3 + per-session item table (items 1-5 off by Asia / London / NY AM / NY PM) + shadow N3 (partial on NY PM) | Code from this | 12 Dec 06:05Z |
 | 00000000000000000000000 | SUNDAY_BUILD_LIST_v3.md | W-OPS | The build list v3: exact redundancy map filled, W-OPS vs EX-GATE table, item-2 shadow (N2), DO NOT BUILD, roll line | Code from this | 12 Dec 06:03Z |
 | 0000000000000000000000 | TAPE_TO_EXACT.md | W-OPS | How much to trust a tape number: one line per piece (tape vs exact, ratio, verdict) | Read before quoting any tape number | 12 Dec 06:03Z |
