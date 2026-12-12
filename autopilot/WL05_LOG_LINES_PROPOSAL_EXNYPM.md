@@ -14,3 +14,6 @@ First-night grep: `grep STOPMOVE | grep rule=WL05`, compare to LOCKARM count: eq
 `working_stop=<px> stop_rule=<initial|lock033|WL05|lock067|gb|trail> held=<lots> best=<pts>` appended to the per-second pass line (or every 5 s if the log is 5-second). Read: working_stop is constant between STOPMOVE lines and equals new_stop of the last one; at the exit, exit px is at the working_stop (or worse, with slippage) when the exit word is Stop.
 
 ## How the first-night grep reads it (NODE, one trade): LOCKARM rule=lock033 (best 10) -> STOPMOVE -45 pts below entry... see NODE_WORKED_TRADE_WL05_EXNYPM.md for the ordered sequence. A trade that prints the arm (best_px at or above entry + arm_pts) with no LOCKARM / STOPMOVE line and ends exit word Stop at -0.5 R or worse = WL05 did not act (failure).
+
+
+SUPERSEDED NOTE (EX-NYPM, 12 Dec 19:02Z): relay directive 1915Z closed question 47: the live order is cap first (order B = the exact order). Order-A (relay order) columns in this file are retired; the exact-order columns stand. See the _v3 / _v2 files named in MORNING.md.

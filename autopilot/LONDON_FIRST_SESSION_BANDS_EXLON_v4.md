@@ -1,0 +1,10 @@
+# LONDON FIRST SESSION BANDS v4 (EX-LON, 12 Dec 2026; NEW VERSION; relay 1915Z: LO-CRUDE, LO-BOND, LO-IMB ER half at 0.30 (London layered), kolnb09 and the KO books 0.40; cap first; London 07:00Z-13:30Z = 00:00-06:30 MT in December; no pair; engine tape, last 25 London sessions and the 32 weeks; chain entry counts; questions 37 and 48 CLOSED; supersedes LONDON_FIRST_SESSION_BANDS_EXLON.md for thresholds and lots)
+
+| book | threshold | entries per session mean (p10 - p90), 25 sessions | sessions with none | cap lots | HIGH lots | LOW lots (cap first, ER half round half up) | HIGH share of entries at the live threshold (25 sessions / 32 weeks) | mean lots per entry (32 weeks) | exit words (Stop / Target / UWTime / other, 25 sessions) |
+|---|---|---|---|---|---|---|---|---|---|
+| LO-CRUDE | 0.30 | 1.4 (0 - 2) | 5 of 25 | 5 | 5 | 3 | 18% / 36% | 3.73 | 50 / 21 / 24 / 6% |
+| LO-BOND | 0.30 | 2.2 (0 - 5) | 11 of 25 | 4 | 4 | 2 | 25% / 44% | 2.87 | 35 / 0 / 42 / 24% |
+| kolnb09 | 0.40 | 1.3 (0 - 3) | 10 of 25 | 6 | 6 | 3 | 6% / 20% | 3.59 | 66 / 25 / 6 / 3% |
+| LO-IMB | 0.30 | live only (4 trades on 11 Dec) | | 3 | 3 | 2 (plan 3 -> cap 3 -> ER half 2) | not in the tape | | live words: Stop above entry (lock) 3, full stop 1 |
+
+PREVIOUS TABLE (v1, wrong thresholds): LO-CRUDE and LO-BOND were shown at 0.40 (HIGH share 12 percent and 5 percent) and at 0.30 only in a second column (18 percent, 25 percent): THE LIVE SHARES ARE THE 0.30 ONES (LO-CRUDE about 18 percent, LO-BOND about 25 percent of entries are HIGH); kolnb09 stays at 0.40 (6 percent, exact 3 / 6 lots). WHAT TO EXPECT ON THE SIZE LINE: LO-CRUDE 5 lots on a HIGH entry and 3 on a LOW entry (with the CHOPPY-MARKET SIZER line x < 0.30 -> lots 5 -> 3); LO-BOND 4 and 2; kolnb09 6 and 3 (line x < 0.40 -> lots 6 -> 3); LO-IMB 3 and 2. The tape-fit 99.5 percent agreement with 0.40 on LO-CRUDE / LO-BOND is a statement about the TAPE lots (replay ladder), not the live threshold; the live code threshold 0.30 stands per the relay.

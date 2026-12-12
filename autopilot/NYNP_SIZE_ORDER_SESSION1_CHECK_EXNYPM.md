@@ -17,3 +17,6 @@ Exact order = plan -> cap -> ER half of the capped size (round half up, min 1). 
 | KO-NPA04 | PM | 20 (plan 6) | 6 | 3 | 3 | CANNOT TELL | same (cap never binds) |
 
 How often a session shows it (ER-LOW entries are about 72% of NY / NP entries on the tape): NODE alone makes 5.0 entries a day on average, 2 in 3 of them LOW, so the first NY AM session should show several decisive NODE lines. A session with one or two LOW entries on NODE, OFI, DELTA, DOW, BOND, BOLL, FIB or konmc01 settles it. A HIGH-only session settles nothing. Check on the SIZE line: ER value, plan_lots, cap_lots, cap_bound, lots after the ER step.
+
+
+SUPERSEDED NOTE (EX-NYPM, 12 Dec 19:02Z): relay directive 1915Z closed question 47: the live order is cap first (order B = the exact order). Order-A (relay order) columns in this file are retired; the exact-order columns stand. See the _v3 / _v2 files named in MORNING.md.

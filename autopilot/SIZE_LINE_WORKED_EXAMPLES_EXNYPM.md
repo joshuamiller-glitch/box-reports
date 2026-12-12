@@ -38,3 +38,6 @@ Rule: order at entry = plan lots -> ER half -> other session sizers -> dollar ca
 Any line failing 1-3 or 8: report to the relay with the SIZE line pasted; do not wait for the session to end.
 
 CAUTION: with the cap, per-session dollar bands in NY_SESSION_BANDS_EXNYPM.md apply (NODE keeps about 30% of uncapped income); live-lot dollars in the PM bands file do not.
+
+
+SUPERSEDED NOTE (EX-NYPM, 12 Dec 19:02Z): relay directive 1915Z closed question 47: the live order is cap first (order B = the exact order). Order-A (relay order) columns in this file are retired; the exact-order columns stand. See the _v3 / _v2 files named in MORNING.md.
