@@ -1,0 +1,25 @@
+# EX-LON ASIA RULES ON THE LADDER (box ~13:10Z; chain tape; same standard as job 2: equal-income delta vs the cap ladder OF THE SAME WINDOW; beside the 12-seed random median; exact two-pass rows pending)
+
+EX-LON ASIA RULES ON THE LADDER (chain, real book, live-like lots, cap 10k + clip KO-FIB, AS-RSI; EQUAL-INCOME delta vs the cap ladder OF THE SAME WINDOW (caps 5k..none, base with clip), worst day k / max DD k, + better; beside the 12-seed random median on the same standard; "rule > random" = both deltas better)
+BASE (no rule): history +0.0k / -0.0k | last 13 weeks +0.0k / -0.0k | unselected 6 weeks +0.0k / -0.0k
+half after 3 stops (acting share 35%):
+   history              rule +11.9k / +16.3k | random median +0.3k / -12.7k | rule > random | income vs ladder-interpolated base: rule +3119k vs base +3510k
+   last 13 weeks        rule +16.8k / +67.0k | random median +13.8k / +73.0k | rule > random on worst day only | income vs ladder-interpolated base: rule +196k vs base +216k
+   unselected 6 weeks   rule +10.2k / +3.4k | random median +11.4k / +28.5k | n/a or not above | income vs ladder-interpolated base: rule -17k vs base -38k
+half after 4 stops (acting share 28%):
+   history              rule +11.5k / +3.1k | random median +1.1k / -20.5k | rule > random | income vs ladder-interpolated base: rule +3204k vs base +3510k
+   last 13 weeks        rule +13.5k / +74.3k | random median -1.7k / -18.4k | rule > random | income vs ladder-interpolated base: rule +228k vs base +216k
+   unselected 6 weeks   rule +9.5k / -7.9k | random median +4.7k / +15.4k | rule > random on worst day only | income vs ladder-interpolated base: rule -17k vs base -38k
+pause 30 min after 2 stops (acting share 25%):
+   history              rule +32.3k / +29.0k | random median +0.4k / -30.3k | rule > random | income vs ladder-interpolated base: rule +3327k vs base +3510k
+   last 13 weeks        rule out of range | random median -9.8k / -58.9k | n/a or not above | income vs ladder-interpolated base: rule +292k vs base +216k
+   unselected 6 weeks   rule out of range | random median +13.0k / +34.6k | n/a or not above | income vs ladder-interpolated base: rule +36k vs base -38k
+pause 120 min after 2 stops (acting share 36%):
+   history              rule +22.1k / -10.0k | random median +0.2k / -26.4k | rule > random | income vs ladder-interpolated base: rule +2753k vs base +3510k
+   last 13 weeks        rule out of range | random median +13.8k / +79.6k | n/a or not above | income vs ladder-interpolated base: rule +240k vs base +216k
+   unselected 6 weeks   rule -10.0k / -1.2k | random median +20.9k / +51.7k | n/a or not above | income vs ladder-interpolated base: rule -6k vs base -38k
+pause 30 min after 3 stops (acting share 21%):
+   history              rule +25.0k / +43.6k | random median +0.4k / -14.3k | rule > random | income vs ladder-interpolated base: rule +3390k vs base +3510k
+   last 13 weeks        rule out of range | random median -2.2k / +6.6k | n/a or not above | income vs ladder-interpolated base: rule +300k vs base +216k
+   unselected 6 weeks   rule out of range | random median +8.5k / +33.3k | n/a or not above | income vs ladder-interpolated base: rule +49k vs base -38k
+READ: HISTORY (2.3 years, the ladder is well populated): all five rules sit ABOVE their random control on the ladder standard: pause 30 min after the 2nd stop +32.3k worst day / +29.0k DD (random +0.4k / -30.3k), pause 30 min after the 3rd +25.0k / +43.6k, pause 120 min +22.1k / -10.0k, half after 3 stops +11.9k / +16.3k, half after 4 +11.5k / +3.1k: the random controls sit on or below the ladder (their equal-income deltas are about 0 on the worst day and negative on drawdown). LAST 13 WEEKS: the pause rules earn MORE income than the top of the ladder (income +292k / +240k / +300k vs the base +216k): 'out of range' = above the ladder on income, with the raw columns better (worst day +15.1k / +12.9k / +9.9k, DD +115.6k / +94.3k / +106.3k from the previous table); the half rules are in range: half after 3 stops +16.8k / +67.0k vs random +13.8k / +73.0k (rule > random on the worst day only), half after 4 +13.5k / +74.3k vs random -1.7k / -18.4k (rule > random). UNSELECTED 6 WEEKS: the ladder is short and flat (six weeks, one bad day), the random median itself is +11k..+21k worst day and +15k..+52k DD above it, so the equal-income standard is NOT reliable there: pause rules out of range (income +36k / +49k above the base -38k), half after 3 stops +10.2k / +3.4k vs random +11.4k / +28.5k (not above), half after 4 +9.5k / -7.9k vs +4.7k / +15.4k (worst day only). SO: on the ladder standard the sign holds in the history for all five and in the last 13 weeks for the pauses (income above the ladder) and half after 4 stops; in the six unselected weeks the standard cannot discriminate. Honest summary: the pause after the 2nd / 3rd stop is the one with both the ladder-standard gain (history) and more income than any cap level (recent); half after 3 / 4 stops clears random on the history only.
