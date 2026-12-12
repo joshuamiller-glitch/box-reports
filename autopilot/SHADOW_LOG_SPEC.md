@@ -36,3 +36,5 @@ The baseline for every paired difference is the CORE recipe (cap 10k; clip R/2 x
 NOTE 04:57Z (0440Z answers): the pieces judged in the shadow log are the cap, the clip (KO-FIB, AS-RSI; KO-RVWB shadow) and, as shadow only, T1, S3, the day state and the NY tighten flag; v157 never traded, so every column compares the live v131-v153 book (keys + manager) with the shadow lots under the cap and the clip; the shadow bare result = the trade followed to its original stop or target at the original size (the relay's proposal).
 
 SECTION N2 (06:03Z, W-OPS): the half-stop shadow: see SUNDAY_BUILD_LIST_v3.md 'SHADOW LOG SECTION N2' (virtual continuation after every half-stop exit; saved vs cost per book per week).
+
+SECTION N3 (06:05Z, W-OPS): the partial's virtual continuation on the NY PM books: see SUNDAY_BUILD_LIST_v4.md 'SHADOW LOG SECTION N3'.
