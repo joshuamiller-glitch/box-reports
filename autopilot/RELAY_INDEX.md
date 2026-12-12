@@ -10,6 +10,7 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 | # | file | owner | what it is | one-line verdict | last written (UTC) |
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
+| 000000000000 | ROLL_DAYS.md | W-OPS | The four roll days in the tape, whole book, per recipe; the day AFTER the roll is the risk day; clip / T1 window reset rule; cost of suppressing model bands | One page for 16-17 Dec | 12 Dec $N |
 | 00000000000 | CROSS_AUDIT_NY.md | W-OPS | W-OPS's audit of EX-NYPM's nine relay-facing NY files: matches, mismatches, stale lines, missing caveats, with file and line | Cap and the asymmetric cap re-computed and agree; five worst-day edge values to reduce to two | 12 Dec 04:14Z |
 | 0000000000 | CLAIMS_LEDGER.md | W-OPS | Every claim of the weekend in one file: whole-book (W-OPS) + Asia / London (EX-LON) + NY (EX-NYPM): number, evidence level, survives?, status, what would change it | The relay's source for 'what is proven' | 12 Dec 04:12Z |
 | 000000000 | WORST_DAYS_ANATOMY.md | W-OPS | The six worst bare days: sessions, books, hours, bleed vs cluster, what the cap, CORE and CORE+ do to each | Whole-book bleeds; the cap is the big piece on 5 of 6 | 12 Dec 04:11Z |

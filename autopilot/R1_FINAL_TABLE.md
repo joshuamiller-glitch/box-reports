@@ -1,5 +1,5 @@
 # *** 04:01Z: THE CORE LIST IS THE RECIPE TO BUILD (EX-LON's list analysis; W-OPS re-run, script R1_CORE_RUN.py; tape-level; equal-income deltas worst day / run / max drawdown vs the cap-only ladder of the window) ***
-CORE = cap 10k + clip on KO-FIB, KO-RVWB, AS-RSI + T1 -R/2 on AS-RSI, LO-CRUDE, LO-BOND (AS-PNF cap only; runners exempt from T1; NO AS-FADE clip / T1, NO KO-RVWB T1) + NY asymmetric cap 10k / 5k on the whole NY day (-10k trigger); CORE+ adds T2 on NY-OFI / NY-NODE; no S2 / S3 / S4.
+(CLIP FRONTIER $N: KO-FIB and AS-RSI clips are above the whole-book frontier, KO-RVWB's is below it on the worst day: add KO-RVWB last or in shadow) CORE = cap 10k + clip on KO-FIB, KO-RVWB, AS-RSI + T1 -R/2 on AS-RSI, LO-CRUDE, LO-BOND (AS-PNF cap only; runners exempt from T1; NO AS-FADE clip / T1, NO KO-RVWB T1) + NY asymmetric cap 10k / 5k on the whole NY day (-10k trigger); CORE+ adds T2 on NY-OFI / NY-NODE; no S2 / S3 / S4.
 | design | window | worst day / run / max DD (delta) | income (flat cap 10k) |
 |---|---|---|---|
 | CORE | tape 12 months | +74.4k / +88.6k / +61.3k | 5.81M (6.04M) |
