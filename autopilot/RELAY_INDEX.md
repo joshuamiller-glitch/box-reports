@@ -5,6 +5,8 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 
 ## FINAL SET (v10k+, 13:29Z 12 Dec): as v10k with FIRST_NIGHT_CHECKLIST_v7.md (links FAIL_LINE_RUNBOOK.md, EX-LON; also top level) replacing v6.
 
+## FINAL SET (v10m, 13:48Z 12 Dec): RELAY_HANDOVER_v10m.md, SUNDAY_BUILD_LIST_FINAL_v10m.md (pair length default 60 supported; the word rows), JOSH_ONE_PAGE_FINAL_v11k.md, FIRST_WEEK_READS_v9k.md, FIRST_NIGHT_CHECKLIST_v11.md (also top level), WHIPSAW_LEADS_VERDICT_v9.md; record: code/ex_gate_frozen_20261212/MANIFEST_frozen_20261212.md. v10l block below superseded.
+
 ## FINAL SET (v10l, 13:33Z 12 Dec): RELAY_HANDOVER_v10l.md, SUNDAY_BUILD_LIST_FINAL_v10l.md (first line of the pair block: DEFINITION GAP), JOSH_ONE_PAGE_FINAL_v11j.md, FIRST_WEEK_READS_v9j.md, FIRST_NIGHT_CHECKLIST_v10.md (also top level), FAIL_LINE_RUNBOOK_v2.md, SPEC_LINES_RECONCILED_v2.md, WHIPSAW_LEADS_VERDICT_v8.md; relay questions 25-29 open. v10k blocks below superseded.
 
 ## FINAL SET (v10k, 13:28Z 12 Dec): RELAY_HANDOVER_v10k.md, SUNDAY_BUILD_LIST_FINAL_v10k.md (the chain order in every list), WHIPSAW_LEADS_VERDICT_v8.md (NM7 = week-2 shadow candidate); the rest as v10j (JOSH_ONE_PAGE_FINAL_v11i.md, FIRST_WEEK_READS_v9i.md, FIRST_NIGHT_CHECKLIST_v6.md, SPEC_LINES_RECONCILED_v2.md). NY block: EX-NYPM v3 files pending.
