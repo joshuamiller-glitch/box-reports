@@ -1,6 +1,9 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+## FINAL SET (v10c, 12:03Z 12 Dec): RELAY_HANDOVER_v10c.md, SUNDAY_BUILD_LIST_FINAL_v10c.md (the coded rule = AC1P strict rows; NM7 build candidate), JOSH_ONE_PAGE_FINAL_v11c.md, FIRST_WEEK_READS_v9c.md (check 14: expect 10-25 percent halved), WHIPSAW_LEADS_VERDICT_v3.md; the rest as v10. v10b PROVISIONAL block below is superseded. NY spec: NY_MORNING_RULE_SPEC_skeleton.md.
+
+
 ## FINAL SET (v10b PROVISIONAL, 11:59Z 12 Dec): RELAY_HANDOVER_v10b.md, SUNDAY_BUILD_LIST_FINAL_v10b.md, JOSH_ONE_PAGE_FINAL_v11b.md, FIRST_WEEK_READS_v9b.md, WHIPSAW_LEADS_VERDICT_v2b.md: the AC1 / AC5 / NM exact rows used an EARLY full-stop form; AC1P / NM7P rows about 12:30Z; the rest as v10. NY spec: NY_MORNING_RULE_SPEC_skeleton.md.
 
 
