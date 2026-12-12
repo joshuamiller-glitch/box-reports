@@ -1,0 +1,24 @@
+# SIZER_LIVE_DEF.md vs THE NY / NP TAPE FIT (EX-NYPM, 12 Dec 2026)
+
+SIZER_LIVE_DEF.md (the research-engine code on disk, S4b / T-SIZER prep 2 Nov): feature = Kaufman ER(20) on 5-minute closes, last CLOSED bar, ladder binary: ER >= 0.30 -> x1.5, ER < 0.30 -> x0.5, combined with the zone half (x0.5 when in the 7-line zone set): multipliers 0.25 (zone and low ER), 0.5, 0.75 (zone and high ER), 1.5; lots = floor(session lots x mult + 0.5), min 1: HIGH : LOW = 3 : 1 without zone. The TAPE (EX-LON for Asia / London, me for NY / NP) shows TWO sizes with HIGH : LOW = 2 : 1 and a threshold 0.40 on the Asia / London books and on DELTA / DOW, 0.30 on NODE / OFI / BOLL / konmc01.
+
+## Agreement of each book with HIGH = (ER20 >= threshold), bar variant A (bars labelled by their open, last bar closed at or before the entry minute)
+| book | sizes (trades) | 0.30 | 0.35 | 0.40 | 0.45 |
+|---|---|---|---|---|---|
+| NP-DELTA | {9: 288, 18: 55} | 80.8% | 90.1% | 99.4% | 92.1% |
+| NP-DOW | {5: 14, 9: 135, 18: 26} | 80.0% | 90.9% | 97.7% | 94.3% |
+| NY-NODE | {9: 386, 18: 188} | 99.1% | 92.0% | 84.7% | 81.2% |
+| NY-OFI | {5: 192, 9: 114} | 99.0% | 89.2% | 80.1% | 76.5% |
+| NY-BOLL | {3: 61, 6: 24} | 97.6% | 90.6% | 81.2% | 82.4% |
+| konmc01 | {3: 12, 6: 65, 12: 25} | 94.1% | 88.2% | 88.2% | 83.3% |
+
+## Sizes by ER bucket (three-state test) for the books with more than two sizes: DOW (5 / 9 / 18) and konmc01 (3 / 6 / 12); DELTA (9 / 18), NODE (9 / 18), OFI (5 / 9), BOLL (3 / 6) for reference
+- NP-DELTA: ER (-0.01, 0.2]: {9: 147}; ER (0.2, 0.3]: {9: 75}; ER (0.3, 0.4]: {9: 64}; ER (0.4, 0.5]: {9: 2, 18: 38}; ER (0.5, 1.1]: {18: 17}
+- NP-DOW: ER (-0.01, 0.2]: {5: 10, 9: 74}; ER (0.2, 0.3]: {5: 3, 9: 27}; ER (0.3, 0.4]: {5: 1, 9: 30}; ER (0.4, 0.5]: {9: 3, 18: 20}; ER (0.5, 1.1]: {9: 1, 18: 6}
+- NY-NODE: ER (-0.01, 0.2]: {9: 262}; ER (0.2, 0.3]: {9: 119}; ER (0.3, 0.4]: {18: 83}; ER (0.4, 0.5]: {9: 5, 18: 50}; ER (0.5, 1.1]: {18: 55}
+- NY-OFI: ER (-0.01, 0.2]: {5: 135}; ER (0.2, 0.3]: {5: 54}; ER (0.3, 0.4]: {5: 1, 9: 59}; ER (0.4, 0.5]: {5: 2, 9: 29}; ER (0.5, 1.1]: {9: 26}
+- NY-BOLL: ER (-0.01, 0.2]: {3: 48}; ER (0.2, 0.3]: {3: 11}; ER (0.3, 0.4]: {6: 14}; ER (0.4, 0.5]: {3: 2, 6: 3}; ER (0.5, 1.1]: {6: 7}
+- konmc01: ER (-0.01, 0.2]: {3: 9, 6: 40}; ER (0.2, 0.3]: {3: 3, 6: 19}; ER (0.3, 0.4]: {6: 4, 12: 10}; ER (0.4, 0.5]: {6: 1, 12: 9}; ER (0.5, 1.1]: {6: 1, 12: 6}
+
+READ: (a) the ratio: every NY / NP book shows HIGH : LOW = 2 : 1 (DELTA 18 / 9, NODE 18 / 9, OFI 9 / 5, BOLL 6 / 3, DOW 18 / 9 with a few 5s, konmc01 12 / 6 with some 3s), not the 3 : 1 of SIZER_LIVE_DEF (x1.5 / x0.5): the tape is the x1.0 / x0.5 ladder (EX-LON), i.e. SIZER_LIVE_DEF.md is the older 2 Nov research definition and not what the live engine lots show; (b) the threshold: SIZER_LIVE_DEF.md gives 0.30: it fits NODE / OFI / BOLL / konmc01 (97.6-99.1 percent, konmc01 94.1) and does NOT fit DELTA (80.8 percent at 0.30, 99.4 at 0.40) or DOW (80.0 at 0.30, 97.7 at 0.40); (c) THE ZONE HALF: with the old ladder a zone entry at high ER gives 0.75 = 9 of a 12-lot base, i.e. the HIGH / LOW trades at ER >= 0.30 sitting at 9 lots would be zone cases: on DELTA 61 of 115 ER >= 0.30 trades are at 9 lots (53 percent) and, with the threshold raised to 0.40, 99.4 percent of DELTA trades are explained with NO zone: the zone flag is not needed on the tape; a 3-state ladder (x1.5 / x1 / x0.5) is not visible in DELTA (two sizes only: 9 and 18 across all ER buckets) and in DOW the third size 5 appears only at low ER (see the bucket lines): so the data support a two-step ladder with a book-specific threshold, not a three-state ladder with zone; (d) UNRESOLVED: why the thresholds differ by book; the sizer code itself (EX-GATE / W-OPS) should be read to confirm: this is a tape fit.
+ADDENDUM (the bucket lines are decisive): the switch is sharp: NODE / OFI / BOLL change size between ER 0.2-0.3 and 0.3-0.4 (NODE 119 at 9 lots below 0.3, 83 at 18 above; OFI 54 at 5 then 59 at 9; BOLL 11 at 3 then 14 at 6); DELTA and DOW change between 0.3-0.4 and 0.4-0.5 (DELTA 64 at 9 then 38 at 18; DOW 30 at 9 then 20 at 18). The THIRD size (DOW 5, konmc01 3, plus OFI / BOLL 3 and 5 at ER >= 0.3 and DOW / DELTA 9 at ER >= 0.4) is HALF of the size the ER step selects: DOW 5 = 9 / 2 (14 trades, 8 percent), konmc01 3 = 6 / 2 (12 trades, 12 percent); at high ER DOW 9 instead of 18 (4 trades), DELTA 9 instead of 18 (2), NODE 9 instead of 18 at ER >= 0.4 (5), konmc01 6 instead of 12 (8 at ER >= 0.3), BOLL 3 instead of 6 (2): so a SECOND x0.5 factor exists on 5-12 percent of the trades: THAT IS CONSISTENT WITH THE ZONE HALF (or the pair / clip), acting as a rare multiplicative x0.5 on top of the two-step ER ladder (x1.0 / x0.5), not as an explanation of the 61 DELTA trades at ER 0.3-0.4 (those are simply below DELTA's 0.40 threshold).

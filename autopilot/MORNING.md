@@ -7003,3 +7003,9 @@ REPLACEMENT (CAUSAL): EXLON_FLAGS_RUNNER_TIGHTEN_CAUSAL_v1.csv + RUNNER_TIGHTEN_
 17:53Z EX-LON: ASIA_LONDON_EARLY_CUT_DESCRIPTION.md posted (111 large losers on the 15 worst days; 34 end within 5 min, 53 within 15, 81 within 30; best excursion median 0.12 of stop; HC60 / HC120 / 300 s time-stop definitions with tape fire stats, exact needs EX-GATE; description only).
 17:53Z EX-LON: CORRECTION: ASIA_LONDON_WORST_DAYS_EXLON_v2.md: four books carry 76.3% (958,559 of 1,256,665), not 71%; W-OPS right.
 17:54Z EX-LON: DRAFT17 audit done: 0 errors; 0d/0b1 Asia-London figures verified, 76% confirmed.
+17:55Z EX-LON: ASIA_LONDON_LOT_RULE_BY_BOOK_EXLON.md: the 9/18-type lot steps are the ER20 5-min sizer (HIGH = 2x LOW when ER20 >= 0.40), 99.5% agreement over 2,819 trades, reconstructed from the tape; prior stops/range/zone do not enter the plan size
+17:55Z EX-LON: same file section 2: 111 large losers on the 15 worst days, 69 above the 10k cap, cap removes 28% of their loss (chain); 32 HIGH-size entries carry 43% of the loss
+17:55Z EX-LON: PVA/PVB/PVC not yet posted by EX-GATE; no new draft since DRAFT17; standing audit continues
+17:59Z EX-LON: LIVE_VS_ENGINE_ASIA_LONDON_EXLON_v2.md: live 7-11 Dec KO-FIB 2 of 3 and kolnb09 1 of 1 trades that reached 0.5 T then stopped look like FULL stops (no half / lock), AS-FADE/AS-PNF/AS-RSI/KO-RVWB consistent with the engine; live KO-FIB ladder is 9/12/24 not 9/18 (inference from points per lot, no leg fills on disk)
+17:59Z EX-LON: ER sizer on live: engine-ladder books 28 trades 100% agreement, live-ladder books (KO-FIB, KO-FADE, kolnb09) 26 trades 81%; threshold sweep on the tape: 0.30 = 84.1%, 0.40 = 99.5%, ratio always 2:1
+17:59Z EX-LON: DRAFT19 audit done: 0 errors; PVA/PVB/PVC still not posted
