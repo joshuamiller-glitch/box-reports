@@ -1,4 +1,4 @@
-# NYRUN_PARITY_PRINTS (v2, regenerated with the v2 cases; the quiet moments are of the new cases): raw canonical NQ prints of (D - 300 s, D] for the 3 quietest of the 16 cases: rows = time (ns, UTC), price, size, side (+1 buy aggressor, -1 sell, 0 unknown). The first printed row is the first print after D - 300 s, the last is the last print at or before D.
+# NYRUN_PARITY_PRINTS (DRAFT in autopilot/ only): raw canonical NQ prints of (D - 300 s, D] for the 3 quietest of the 16 cases: rows = time (ns, UTC), price, size, side (+1 buy aggressor, -1 sell, 0 unknown). The first printed row is the first print after D - 300 s, the last is the last print at or before D.
 
 ## NY PM case 8: D ns 1771965036009783079, 1669 prints
 time_ns,price,size,side

@@ -1,3 +1,4 @@
+CAP DECIDED (relay 2305Z, Josh): 15,000 dollars of stop risk per entry, one cap, all sessions: lots = max(1, min(plan, floor(15000 / (stop x 20)))); scale-in tops out at the K15 capped lots; one-page first-night page at K15: FIRST_NIGHT_K15.md (bands pending from EX-LON, EX-NYPM, EX-GATE). Exact rows so far are K10 unless marked.
 LOG = MORNING_YYYYMMDD.md (one file per UTC day; today MORNING_20261212.md); MORNING.md = READ-ONLY ARCHIVE (do not append, edit or delete). (from 21:50Z, user order)
 # RELAY DECISIONS NEEDED (W-OPS, 20:46ZZ box clock, 12 Dec 2026; ONE PAGE; each with a DEFAULT: the default is what W-OPS proposes the lead confirms or overrides; research only; nothing here changes an order)
 | # | decision / question | why it matters (the numbers) | DEFAULT (proposed) | who decides |
