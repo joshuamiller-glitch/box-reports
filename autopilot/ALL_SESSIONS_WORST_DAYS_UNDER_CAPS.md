@@ -1,0 +1,9 @@
+# ALL SESSIONS: WORST DAY AND SUM OF THE 15 WORST DAYS BY CAP (EX-NYPM, 12 Dec 2026; EXACT worst day from EX-GATE EXGATE_R25_ladder_rows_v4_all_sessions.csv (history to 9 Dec, 22 books with their keys, cap on every entry; CANONICAL NOT CONFIRMED by EX-GATE); PATH = my observed legs at live (uncapped) lots, cap lots = max(1, min(live lots, floor(cap / (stop x 20)))), per-lot results unchanged, 32 weeks; the 15 worst days are picked per session on the live path; chain level: path dollars are about 2x the exact set; the Asia / London day lists agree with EX-LON ASIA_LONDON_WORST_DAYS_EXLON_v2.md (see his totals) and are not duplicated here)
+
+| session | days | live worst day (path) | live 15 worst sum (path) | worst day EXACT 15k / 12k / 10k / 8k | worst day PATH 15k / 12k / 10k / 8k | 15 worst sum PATH 15k / 12k / 10k / 8k |
+|---|---|---|---|---|---|---|
+| Asia | 155 | -66470 | -663310 | -66128 / -59364 / -50226 / -41399 | -66470 / -66470 / -62515 / -53444 | -625615 / -611355 / -569202 / -489146 |
+| London | 149 | -37785 | -303115 | -43332 / -34414 / -26751 / -21742 | -30290 / -26990 / -24138 / -21285 | -205880 / -173378 / -155260 / -137788 |
+| NY AM books | 154 | -59035 | -444305 | -41654 / -35755 / -29826 / -23296 | -41485 / -35600 / -30875 / -25555 | -376314 / -321957 / -285268 / -246864 |
+| NY PM books | 155 | -49820 | -451580 | -38322 / -32129 / -25716 / -21538 | -41136 / -34568 / -28989 / -22816 | -380341 / -327727 / -281847 / -222526 |
+| ALL FOUR (day = start date, all books) | 157 | -93291 | -990854 | n/a (ladder has no pooled scope) | -74577 / -74963 / -70246 / -60358 | -802840 / -755405 / -689768 / -597060 |

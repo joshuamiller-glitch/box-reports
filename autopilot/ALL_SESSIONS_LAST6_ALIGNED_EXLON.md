@@ -1,0 +1,11 @@
+# ALL SESSIONS, LAST 6 WEEKS ALIGNED (EX-LON, 12 Dec 2026; exact rows copied from EXGATE_R25_ladder_rows_v4_all_sessions.csv window "6weeks" (cap on every entry, no clip, 22 books with their own keys: CANONICAL NOT CONFIRMED by EX-GATE) and from EXGATE_LB0_session_v1.csv / EXGATE_BE_session_v1.csv (d_6weeks = WL05 / BE0 with the rule ON FOR EVERY BOOK of the session, income change over the same 6 weeks); the Asia pair from EXGATE_PAIR60_pernight_v1.csv over the last 25 nights; $; no sign of chain here, all exact)
+
+| session | days / trades in the window | cap 8k income | cap 10k income | cap 12k income | cap 15k income | worst day at 10k | max drawdown at 10k | WL05 (all books ON) d_6weeks | BE0 d_6weeks | Asia pair (cap 10k + clip base) |
+|---|---|---|---|---|---|---|---|---|---|---|
+| Asia | 25 / 465 | -35033 | -34544 | -36931 | -37489 | -42616 | 124060 | +1860 | -614 | base -34543 -> with pair +29193 (+63739) |
+| London | 18 / 60 | +4470 | +2863 | +267 | -2299 | -8431 | 19336 | +4830 | +3940 |  |
+| NY AM | 25 / 294 | +45628 | +47084 | +54469 | +64652 | -10116 | 26232 | -1350 | -2880 |  |
+| NY PM | 25 / 90 | +34136 | +42853 | +57532 | +66649 | -7099 | 13097 | +1140 | +560 |  |
+
+Sum of the four sessions at cap 10k, last 6 weeks: +58256 (Asia -34544, London +2863, NY AM +47084, NY PM +42853). WL05 on every book of the session: Asia +1,860, London +4,830, NY AM -1,350, NY PM +1,140 (the switch per book is ON only for NODE, OFI, BOLL, DOW, DELTA, kolnb09: the session rows are the all-ON cell, the per-book ON subset is in DRAFT sections 1 and P4). Asia pair +63.7k over the 25 nights is the one manager piece that moves a session by more than its cap-to-cap differences; WL05 moves each session by about 1-5k (inside the sizing noise of about 10k per book).
+NOTE ON THE WINDOW: the ladder "6weeks" is 25 Asia days (5 Nov - 9 Dec by the per-night file); the other sessions have their own day counts in the table; London is only 60 trades, NY PM 90, so the London and NY PM rows are thin. The SAME-DATE tape alignment was done for Asia only (ASIA_LAST6_ALIGNED_EXLON.md); London / NY: no tape column here (EX-NYPM owns the NY path).
