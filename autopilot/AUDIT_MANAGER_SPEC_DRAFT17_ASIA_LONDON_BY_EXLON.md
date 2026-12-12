@@ -1,0 +1,5 @@
+# AUDIT OF MANAGER_SPEC_DRAFT17 (sections 0b1 and 0d) BY EX-LON, 12 Dec 2026
+VERDICT: 0 errors. Pause 60 MINUTES (header); the only '60 s' is the HC60 clock (line 139).
+0d: the 76% is RIGHT and mine (71%) was wrong: 958,559 / 1,256,665 = 76.3% (CORRECTION in ASIA_LONDON_WORST_DAYS_EXLON_v2.md). Other figures match my file: day totals -764,827 / -571,140 (the draft's -571,141 is rounding), cap removes 25.3%, pre-half -1,251,622 / post-half -5,043, 14 Asia + 1 London, exact pair delta on the 12 days sum +85,714 (10 positive, 2 zero: 8 Sep and 14 Sep), worst-day-at-cap -76.7k vs pair +22.1k, LO-CRUDE paragraph v2 (-45 pts, +20 lock at 0.67 T, 28% never reach 0.5 T, 64 of 228).
+0b1: Asia / London column matches (-764.8k; -1,251.6k / -5.0k; Asia 14 / London 1; four books 76%; cap +193.7k = 764,827 - 571,140 = 193,687, 25%; WL05 cannot act; HC60 only KO-FIB). NY / NP column not mine.
+NEW (not yet in the draft): ASIA_LONDON_EARLY_CUT_DESCRIPTION.md (111 large losers on the 15 worst days; 34 end within 5 min, 53 within 15, 81 within 30; HC60 / HC120 / 300 s time-stop definitions with tape fire counts; exact only for KO-FIB HC60).

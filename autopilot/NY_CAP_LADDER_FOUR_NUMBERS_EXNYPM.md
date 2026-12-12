@@ -36,3 +36,5 @@ COLUMN STATUS: worst day, largest loss and days below half the day's peak are in
 | NP | 10k | -9.8 | -9.6 | 56% | 46.9 | 71 |
 | NP | 12k | -11.6 | -12.0 | 56% | 60.4 | 71 |
 | NP | 15k | -13.3 | -14.5 | 56% | 72.9 | 71 |
+
+## PLUS50 COLUMN (EXGATE_R25_ladder_rows_v2_plus50.csv, 17:52Z): trades from +50% of target to a full stop = 0 on NY and NP at 8 / 10 / 12 / 15k in all three windows (history, 13 weeks, 6 weeks); strict full stops: NY 912 / 106 / 44 and NP 331 / 41 / 19 (history / 13 weeks / 6 weeks) at every cap level (the cap changes size, not the count). NOTE: the v2 file's other columns differ from R25_ladder_rows.csv for the same cap (NY history 8k income 1,176k vs 1,377k; worst day -23.3k vs -28.7k; NY 10k 1,388k vs 1,635k, worst day -29.8k vs -32.9k; NP 10k 360k vs 600k, worst day -25.7k vs -31.6k): a different cell definition (ask EX-GATE which one is canonical); the four numbers in this page come from R25_ladder_rows.csv.

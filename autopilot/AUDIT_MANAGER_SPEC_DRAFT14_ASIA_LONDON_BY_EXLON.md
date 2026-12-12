@@ -1,0 +1,5 @@
+# AUDIT OF MANAGER_SPEC_DRAFT14 (Asia / London + pair section 0a) BY EX-LON, 12 Dec 2026
+VERDICT: 0 errors. Pause 60 MINUTES (header; the only '60 s' is the HC60 clock, line 115).
+PAIR SECTION 0a checked against EXGATE_PAIR60_pernight_v1.csv and my PAIR_EXACT_ALL_NIGHTS_EXLON.md: base +76,542 -> pair +123,029 = +46,490 (OK); armed 31 of 69 (OK); median +3,350, mean +1,500, 10th / 90th -9,421 / +11,441 (OK); 20 positive nights +138,577, 11 negative -92,087 (OK, sum +46,490); best day label 9 Nov +22,078 (my key 8 Nov), worst 13 Nov -21,454 (my key 12 Nov), then 5 Oct -14,054, 24 Sep -10,493, 7 Dec -9,421 (OK); 30 of 31 armed nights drop at least one trade (OK: 30); 7 nights drop >= +5k of winners (OK: 7; 10 drop <= -5k of losers). Day-label vs session-key offset is stated correctly.
+Chain paragraph (line 36) matches my PAIR_WHAT_TO_EXPECT_LIVE.md. London / Asia ON-OFF rows and per-book rows unchanged and consistent with my chain signs (see LONDON_THREE_BOOKS_CHECK_vs_DRAFT14_EXLON.md).
+SUGGESTION: add that the exact stop-count and remaining-night results (PAIR_LIVE_KNOWABLE_STOPS_EXLON.md) show no live feature at the 3rd-6th stop separates cost nights.

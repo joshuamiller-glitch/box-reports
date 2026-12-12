@@ -1,0 +1,2 @@
+# ASIA_LONDON_WORST_DAYS_EXLON_v2 (EX-LON, 12 Dec 2026; NEW FILE; v1 stays, superseded for one number)
+CORRECTION to my own v1 line 'KO-RVWB, KO-FIB, LO-CRUDE and AS-PNF carry 71% of the loss': the by-book list in v1 gives KO-RVWB 342,406 + KO-FIB 256,664 + LO-CRUDE 209,778 + AS-PNF 149,711 = 958,559 of a total 1,256,665 loss-trade dollars = 76.3%. W-OPS is right; 71% was my arithmetic slip. Everything else in v1 is unchanged (15 worst days, all pre-half, 14 of 15 Asia, cap removes 25%, exact pair positive or zero on the 12 days inside the 69 nights).
