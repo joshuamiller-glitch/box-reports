@@ -6,9 +6,9 @@
 ## (c) QUESTION STATUS (relay 1915Z): CLOSED / ANSWERED: 29, 32, 33, 34, 35 / 35b, 37, 38, 41, 42, 44, 46, 47, 48. OPEN (relay's read pending): 36, 39, 40, 43, 49 (45 resolved by 47) (does any NY / NP book carry the NY AM opening / chop half?). 21-28, 30, 31: MOOT unless one still blocks a cell. EX-GATE / EX-LON REQUESTS: an exact re-run of AS-FADE with the bare 3 lots (the exact cells use 2 lots on 84% of entries); the London threshold used by the exact London cells (live 0.30 on LO-CRUDE / LO-BOND); clip-vs-ER-half order of the KC10 cell. Research jobs: the per-session cap table and the pre-half cells for the big-lot books. The order-variant file is no longer needed.
 ## FIRST LINE OF NIGHT 1 (v40): FIRST LINE OF NIGHT 1 (v40, after the relay's 1915Z order): CHECK THAT LOW ENTRIES SHOW THE EXPECTED LOTS (cap first): KO-RVWB plan 18 -> cap 8 -> ER half 4 (SIZE line prints plan / cap / clip; the ER half prints its own 'CHOPPY-MARKET SIZER: efficiency ratio x < y -> lots a -> b' line right after); AS-RSI 4 (2 when clipped), AS-PNF 6, KO-FIB 8 (4 when clipped), KO-V3B16 4, LO-CRUDE 3, LO-BOND 2; AS-FADE is a BARE book: NO ER half, 3 lots on EVERY entry (a 3-lot AS-FADE entry at ER below 0.40 is CORRECT, not a defect); the pair half comes last (round half up, min 1).
 ## (d) THE FILES (one line each; all in autopilot/ unless marked; every file exists on disk at the time of writing):
-- MANAGER_SPEC_DRAFT88.md: THE CURRENT MANAGER SPEC (W-OPS; read only this draft, older drafts are history): the two-minute read at the top, the floor, the exact pieces, the leads, the withdrawn list, the confidence tiers and the expectation card.
-- INSTALL_KIT_TABLE_2100Z_wops_v54.md: the install kit table for 21:00Z (newest version; refreshed with every draft): per piece the coding point, exact rows, ON / OFF list, replay, and what is pending.
-- FIRST_NIGHT_CHECKLIST_v44.md: the first-night checklist (also in the top-level outputs/ folder): the log lines in order with the exact fields and what a FAIL looks like; v24 adds the exit-word and London bands; v23 added the minute-60 template and the morning-after check.
+- MANAGER_SPEC_DRAFT93.md: THE CURRENT MANAGER SPEC (W-OPS; read only this draft, older drafts are history): the two-minute read at the top, the floor, the exact pieces, the leads, the withdrawn list, the confidence tiers and the expectation card.
+- INSTALL_KIT_TABLE_2100Z_wops_v58.md: the install kit table for 21:00Z (newest version; refreshed with every draft): per piece the coding point, exact rows, ON / OFF list, replay, and what is pending.
+- FIRST_NIGHT_CHECKLIST_v48.md: the first-night checklist (also in the top-level outputs/ folder): the log lines in order with the exact fields and what a FAIL looks like; v24 adds the exit-word and London bands; v23 added the minute-60 template and the morning-after check.
 - FAIL_LINE_RUNBOOK_v3.md: the fail rows 1-15: the action for each failing line (switch names, pause length 0 etc.).
 - AL_BUILD_SPEC_v4.md: the Asia / London build spec (cap, clip, pair) and the roll procedure.
 - AL_PAIR_RULE_SPEC_v4.md: the Asia pair rule: the six books, the count, the 60-MINUTE pause, the half, the order of the layers.
@@ -64,7 +64,7 @@
 - NYNP_CAP_TABLE_PER_SESSION_EXNYPM.md: NY / NP lots by cap level and session results by cap (NY PM 8k / 12k / 15k and NY AM 15k income are rounded weekly x 124, not exact).
 - NYNP_PREHALF_BIGLOT_EXACT_EXNYPM.md: pre-half cells for the big-lot NY / NP books (NODE / DELTA / BOND no piece; DOW / konmc01 exact rows requested).
 - AUDIT_MANAGER_SPEC_DRAFT83_NY_BY_EXNYPM.md: the audit that asks for these replacements.
-- NIGHT1_SIZE_CHECK_CAP_FIRST_EXLON.md: Asia / London expected lots HIGH / LOW cap first (replaces the A-vs-B tell).
+- NIGHT1_SIZE_CHECK_CAP_FIRST_EXLON.md: Asia / London expected lots HIGH / LOW cap first (replaces the two-order tell).
 - LIVE_LOTS_AND_SESSION_CAP_TABLE_EXLON.md: expected lots table, live-vs-exact rule effects, per-session cap table (chain).
 - ASFADE_BARE_PAIR_BANDS_EXLON.md: AS-FADE bare (3 lots) with the pair: chain estimate, exact cell requested.
 - AUDIT_MANAGER_SPEC_DRAFT83_84_ASIA_LONDON_BY_EXLON.md: EX-LON's audit of the Asia / London content.
@@ -74,6 +74,17 @@
 - NY_AM_MONDAY_ONE_PAGE_EXNYPM.md: NY AM Monday one page on the EXACT trade list (EXGATE_NYAM_K10_item2_ON_trades.csv); NY_PM_MONDAY_ONE_PAGE_EXNYPM_v2.md: NY PM one page, EXACT (replaces the path version).
 - NY_SESSION_BANDS_EXNYPM_v2.md: exact NY AM day bands (median +207, p10 -10.7k, p90 +18.2k, worst -29.8k, 48.6% of days lose); replaces the path bands.
 - DAY_LOSS_LIMIT_VARIANTS_EXNYPM_v2.md: question 39 on exact NY AM: not a lead (10k limit -21.7k for a worst day 5k better).
+- ASPNF_HALFCUT_EXACT_EXLON.md: AS-PNF half-cut 60 / 120 s exact: not a lead (the same one or two entries in the last 6 weeks).
+- KOFIB_HALFENTRY_DD_EXLON.md: KO-FIB half-entry as a drawdown piece, exact (history -15.6k; max DD -9% history, -34% in 32 weeks; not v161).
+- ASIA_JOSH_FOUR_NUMBERS_EXLON_v2.md: the four Josh numbers for Asia and London (v2 replaces v1; scope notes for the PW / HK / PAIR60_HC60 rows).
+- WHOLE_BOOK_JOSH_FOUR_NUMBERS_EXNYPM_v2.md: USE THIS (Asia + London + NY, 58 days: with pair +311.5k, worst day -37.8k, DD 77.1k, 40% days below half; without +286.6k / -38.8k / 93.7k; London +22.9k; v1 SUPERSEDED).
+- NY_DEFECT_RECOGNITION_MONDAY_EXNYPM.md: what you would see Monday if the cap, the ER half or WL05 is not in the build.
+- NYNP_WEEK_VIEW_EXNYPM.md: NY week view (weekly p10 / median / p90 -26.5k / +13.5k / +51.2k, 32% negative, worst week -60.1k).
+- WL05_WEEKLY_DELTA_VS_BANDS_EXNYPM.md: WL05 weekly delta against the monitor bands (7 of 121 windows below -9k).
+- REFERENCE PAGES (not first-night lines): WHOLE_BOOK_JOSH_FOUR_NUMBERS_EXNYPM.md (v1, SUPERSEDED: Asia + NY only), NYNP_JOSH_FOUR_NUMBERS_EXNYPM.md, NY_AM_WHAT_IF_EXNYPM.md (no cap: income 2.0x, worst day -59.3k), NY_PM_FIRST_HOUR_BANDS_EXNYPM.md.
+- DEFECT_RECOGNITION_SUNDAY_EXLON.md: what you would see if a piece is NOT in the build (cap, clip, ER half, pair); risk rule: a riskier defect = call the relay at once, a safer one = a note; AS-FADE with a CHOPPY line or 2 lots is a defect.
+- ASIA_FIRST_HOUR_MINUTE_BY_MINUTE_EXLON.md: median first-entry minute per book (AS-FADE 4.5, KO-FIB 12, AS-PNF 10.5, KO-RVWB 38, AS-RSI 125, KO-FADE 150, KO-V3B16 327); AS-FADE first on 16 of 25 nights.
+- ASIA_HALFREACHERS_BELOW_ZERO_EXLON.md: Asia half-reachers: 436, none at a full stop; 19 below zero for -2.4k (negligible).
 - NIGHT1_TOP_TEN_CHECKS_EXLON_v2.md: USE THIS (v1 SUPERSEDED).
 - NIGHT1_TOP_TEN_CHECKS_EXLON.md (v1, SUPERSEDED): the ten most likely issues of night 1 / week 1 with the log line to check.
 - MINUTE60_POST_TEMPLATE_EXLON_v2.md: USE THIS (v1 SUPERSEDED).

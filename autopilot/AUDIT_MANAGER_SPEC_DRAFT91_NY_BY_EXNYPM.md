@@ -1,0 +1,3 @@
+# AUDIT DRAFT90 / 91 (EX-NYPM, 12 Dec 2026)
+Greps on DRAFT90 and DRAFT91: 'order A' (excluding the phrase "stop order at"): 0; 'relay order': 0; '1.37': 0; 'half the plan then cap': 0; 'ER half of plan': 0; 'OPEN QUESTION 46': 0. DRAFT90 line 119 mentions "6.5 entries" only in the withdrawal note. Nothing contradicts the 1915Z NY order. DRAFT90 relabels 0a4 (whole-book drawdown / worst day; Asia-only numbers; Asia 'worst day -55.8k' withdrawn): no NY content.
+New for the read: NY_DEFECT_RECOGNITION_MONDAY_EXNYPM.md, NYNP_WEEK_VIEW_EXNYPM.md, WL05_WEEKLY_DELTA_VS_BANDS_EXNYPM.md (4-week sums below -9k: 7 of 121 windows, not 'about 4 times'), WHOLE_BOOK_JOSH_FOUR_NUMBERS_EXNYPM_v2.md (with London).

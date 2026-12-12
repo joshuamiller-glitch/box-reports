@@ -1,0 +1,13 @@
+# ASIA SUNDAY 23:00-00:00Z (16:00-17:00 MT), MINUTE BY MINUTE: WHICH BOOK ENTERS FIRST (EX-LON, 12 Dec 2026; exact base KC10 entry times of the last 25 nights, 5 Nov - 9 Dec; minutes after the 23:00Z open; EXGATE_KC10_BASE_TRADES_69N_v1.csv; exact lots of the cell; live lots in NIGHT1_SIZE_CHECK_CAP_FIRST_EXLON.md)
+| book | nights with an entry (of 25) | first-entry minute: median (clock UTC / MT) | p25 - p75 | within 5 min | within 15 | within 30 | within 60 | exact lots seen first |
+|---|---|---|---|---|---|---|---|---|
+| AS-FADE | 24 | 4.5 min (23:04Z / 16:04 MT) | 0.4 - 6.6 | 56% | 80% | 88% | 96% | 2 or 3 (live: 3) |
+| KO-FIB | 24 | 12.2 min (23:12Z / 16:12 MT) | 6.8 - 24.7 | 0% | 56% | 72% | 88% | 4 or 8 (live HIGH 16 / LOW 8, clip 8 / 4) |
+| AS-PNF | 11 | 10.5 min (23:10Z / 16:10 MT) | 3.8 - 23.4 | 16% | 32% | 32% | 36% | 6 or 11 |
+| KO-RVWB | 24 | 38.4 min (23:38Z / 16:38 MT) | 34.3 - 63.7 | 4% | 4% | 4% | 68% | 4 or 8 |
+| AS-RSI | 22 | 124.9 min (01:04Z / 18:04 MT) | 27.7 - 168.1 | 0% | 16% | 24% | 28% | 2 or 4 (8 HIGH) |
+| KO-FADE | 15 | 150 min (01:30Z / 18:30 MT) | 97 - 224 | 0% | 0% | 0% | 0% | 3 or 6 |
+| KO-V3B16 | 13 | 327 min (04:26Z / 21:26 MT) | 288 - 357 | 0% | 0% | 0% | 0% | 4 |
+| ANY BOOK (first entry of the night) | 25 | 4.3 min | 0.5 - 6.2 | 64% | 92% | 92% | 96% | |
+FIRST BOOK OF THE NIGHT (25 nights): AS-FADE 16, AS-PNF 3, KO-FIB 3, AS-RSI 2, KO-RVWB 1. ENTRIES PER 5-MINUTE BLOCK OF THE FIRST HOUR (all books, 25 nights summed): 0-5 min 24, 5-10 28, 10-15 11, 15-20 5, 20-30 11 (two blocks), 30-40 32, 40-50 13, 50-60 8: about 130 entries in 25 hours = 5.3 an hour; two peaks: the first 10 minutes (AS-FADE, KO-FIB, AS-PNF) and 30-40 minutes (KO-RVWB, KO-FIB second signals).
+THE CHECKLIST FOR 23:00-00:00Z: 23:00:00 load line (build v160 / v161, contract_id, counter 0, session key = the ET date of 18:00 ET); 23:00-23:10 the first SIZE line is AS-FADE (16 of 25 nights) at 3 lots (bare, no CHOPPY-MARKET SIZER line), then KO-FIB (the first KO-FIB entry after the load has NO clip window: clip_window_ok = 0, lots at cap 16 or 8 after the ER half) and AS-PNF (6 or 11); 23:10-23:30 KO-FIB, AS-PNF and AS-FADE entries (the counted-stop lines start: a first stop typically at 23:05-23:30Z); 23:30-00:00 KO-RVWB starts (the first LOW KO-RVWB entry shows 4 lots with the 'efficiency ratio x < 0.40 -> lots 8 -> 4' line: median 23:38Z / 16:38 MT); at 00:00Z / 17:00 MT the minute-60 post (MINUTE60_POST_TEMPLATE_EXLON_v2.md): 5.3 entries (median 4, 0-15), counted stops mean 1.2 (3 or more on about 1 night in 8: the pair armed by 00:00Z); AS-RSI, KO-FADE, KO-V3B16 normally have NO entry in the first hour (AS-RSI first about 01:04Z, KO-FADE 01:30Z, KO-V3B16 04:26Z): an early entry of those books is a check, not a failure.
