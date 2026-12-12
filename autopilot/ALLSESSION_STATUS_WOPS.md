@@ -23,3 +23,5 @@ Page 3 (22:10Z, from EX-LON): Asia and London tighten_post and take: EX-GATE exa
 Page 4 (2305Z): column 'exact row at K15?': NY tighten_post v002 (a) +40.2k vs WL05 alone +56.1k = K10 only; NY PM model +12.5k = K10 only; Asia M-SIZE v4 research-team exact rows = K10 only; every other set N (no exact row yet). Rerun order at K15: pair, WL05 NODE / OFI, HC60, M-START / M-ADD, Asia first. Cap = 15,000 dollars per entry, decided (Josh, via the relay 2305Z).
 
 Page 5 (22:12Z): no new landings; waiting on EX-GATE exact action tables (about 00:30Z for step runs / close-all; pre-half cells queued). Trial folder trial_allsession (ASIA_take, pseudo table) passes the verifier: not a set. 02:00Z list is due.
+
+Page 6 (22:30Z): ASIA start_half (M-SIZE v4) increment on top of the pair now exact at K10: research 5 percent +9.3 / +6.4 / +9.9 / +8.0 / +4.8k (2026 / 32w / 13w / 8w / 6w), 10 percent -53.2 / -20.0 / +2.6 / +3.9 / +4.2k; trio 5 percent -65.3 / -23.9 / +1.0 / +0.3 / -0.4k; lead recommends LOW (5 percent) as starting dial. exact row at K15? K10 only. Everything else unchanged; EX-GATE action tables about 00:30Z.
