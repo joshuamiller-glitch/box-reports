@@ -10,6 +10,8 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 | # | file | owner | what it is | one-line verdict | last written (UTC) |
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
+| 00000000000000 | JOSH_ONE_PAGE_FINAL.md | W-OPS | THE ONE PAGE FOR JOSH (12 lines): recommend, effect, cost, three decisions, not built, never live | Read first for Josh | 12 Dec 04:59Z |
+| 00000000000000 | LIVE_REPLAY_REAL_BOOK.md | W-OPS | The 17 live days with the cap + clip applied to the live fills (live exits kept) | The closest live check | 12 Dec 04:59Z |
 | 0000000000000 | SUNDAY_BUILD_LIST.md | W-OPS | THE SUNDAY BUILD LIST per book (keys and manager stay; new: cap, clip KO-FIB / AS-RSI, shadow log; not built list) | Code from this | 12 Dec 04:52Z |
 | 0000000000000 | REAL_BOOK_CAP_DIAL.md | W-OPS | Cap dial 8k..none with the CORE on the real book | For Josh | 12 Dec 04:52Z |
 | 0000000000000 | REAL_BOOK_REDUNDANCY.md | W-OPS | Redundancy map of the manager pieces on top of the keys; the three engines; replacements | The relay's answer E1 | 12 Dec 04:52Z |
