@@ -103,3 +103,6 @@ W-SRVD (server D new Dallas 72.46.85.15 setup; started 18:58Z; id a855ef1f755bfd
 W-NYENG: finished sub-agent, cron-owned; no restart needed (13:30Z 12 Dec).
 W-SHORT: finished sub-agent, cron-owned; no restart needed (13:30Z 12 Dec).
 W-P2A: finished sub-agent, cron-owned; no restart needed (13:30Z 12 Dec).
+W-NYENG: finished sub-agent, cron-owned; no restart needed (15:06Z 12 Dec).
+W-SHORT: finished sub-agent, cron-owned; no restart needed (15:06Z 12 Dec).
+W-P2A: finished sub-agent, cron-owned; no restart needed (15:06Z 12 Dec).
