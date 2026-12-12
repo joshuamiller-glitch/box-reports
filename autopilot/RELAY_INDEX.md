@@ -10,6 +10,9 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 | # | file | owner | what it is | one-line verdict | last written (UTC) |
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
+| 0000000000000000 | JOSH_ONE_PAGE_FINAL_v3.md | W-OPS | The one page v3 (roll dates aligned to CONTRACT_ROLL_DAYS.csv, calendar note) | Read this | 12 Dec 05:04Z |
+| 0000000000000000 | FIRST_WEEK_READS.md | W-OPS | What to read from the shadow log in the first week: Monday evening, Wednesday (roll), Friday; fail-the-build lines | The one page for week one | 12 Dec 05:04Z |
+| 000000000000000 | JOSH_ONE_PAGE_FINAL_v2.md | W-OPS | The one page for Josh v2 (EX-LON's page check applied; old page stays as v1) | Read this, not v1 | 12 Dec 05:03Z |
 | 00000000000000 | JOSH_ONE_PAGE_FINAL.md | W-OPS | THE ONE PAGE FOR JOSH (12 lines): recommend, effect, cost, three decisions, not built, never live | Read first for Josh | 12 Dec 04:59Z |
 | 00000000000000 | LIVE_REPLAY_REAL_BOOK.md | W-OPS | The 17 live days with the cap + clip applied to the live fills (live exits kept) | The closest live check | 12 Dec 04:59Z |
 | 0000000000000 | SUNDAY_BUILD_LIST.md | W-OPS | THE SUNDAY BUILD LIST per book (keys and manager stay; new: cap, clip KO-FIB / AS-RSI, shadow log; not built list) | Code from this | 12 Dec 04:52Z |
