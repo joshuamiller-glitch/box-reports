@@ -1,0 +1,12 @@
+NY MODEL FEATURE BOOK v1 (EX-NYPM, 12 Dec). Order = the "features" list in each model_lgbm.json. All side-signed (positive = with the trade). R = trade stop in points, T = target in points. A decision sample = a 30-s grid second, 30-1800 s after the fill, with best-so-far >= T/6, trade still alive.
+TRADE STATE (the strategy has it): opT open profit/T; pkT best/T; gbT (best - open)/T; opR, pkR in R; age = seconds since fill; T_over_R; word 1=TREND book, 0=FADE; sess 1=NY PM, 0=NY AM; side.
+ORDER FLOW (NQ prints with aggressor side): dfill cumulative signed aggressor contracts since the fill; d60 same over the last 60 s (path file field); dn30/dn60/dn300 = signed delta over the last 30/60/300 s; mv60R/mv300R = open-profit change over the last 60/300 s in R; vol10 contracts in the last 10 s; ssb seconds since the best.
+PRICE vs VWAP (NQ 1-min bars): dvsR = (price - session VWAP from 09:30 ET)*side/R; dvfR = (price - VWAP anchored at the fill)*side/R. VWAP = cumulative typical price x volume over completed 1-min bars.
+LEVELS / STRUCTURE (NQ bars, own level list): ahead_R, behind_R distance to next level ahead / behind in R; struct = structure run length (path file struct_run); er30 efficiency ratio over 30 s; ersess session efficiency ratio.
+OTHER INSTRUMENTS (ES, YM minute bars ARE strategy inputs): es2, ym2 = side-signed change in bps over the last 2 completed minutes; es10, ym10 over 10 minutes. x_ES_1/2/10, x_YM_1/2/10 = same over 1/2/10 minutes (EX-LON's definition).
+OTHER INSTRUMENTS (NOT strategy inputs, marked: only in the FULL model): x_RTY_*, x_NKD_*, x_6J_*, x_CL_*, x_ZN_*, x_ZB_*, x_6E_*, x_GC_* at 1/2/10 minutes (bps, side-signed, last completed minute bars).
+INTERNALS (strategy has TICK/ADD 1-min): tick, add = last completed 1-min close of NYSE TICK and ADD times side (cash hours; NaN outside).
+SESSION CONTEXT (clock): hr = ET minute of day; tobell = minutes to 16:00 ET.
+PORTFOLIO (own orders/results): nsame/nopp = other books open the same side / the opposite side; res_so_far = the NY books' closed result today in k$ (bare bracket points x 1 as in the path trades; live: the day's closed P&L).
+NOT IN v1 (EX-LON's DEC5 has them): the 22 r2_* playbook reads, sess_hi/lo range, plan/pb/M, hr_open, wst (worst before now). Missing here, can be added on request.
+LABELS: a = closing now beats holding (trade result < open profit - 0.25 pt); b = the trade ends at its stop (hold <= -R); e = an add here pays (trade result - open profit - 0.25 > 0).
