@@ -1,10 +1,10 @@
 # SIDECAR SAMPLE (W-OPS, 12 Dec 2026; research only): a SMALL-SET TEXT SAMPLE the relay can parse to prove its reader against the real key names and nesting
-Everything below is the content of real files of bundle_v005_small, cut down: models cut to 2 trees, isotonic tables cut to 8 knots (the real tables have 80-150), 5 test-vector rows scored with THESE cut-down models. Same key names, same nesting, same number formats as the real files (the real LightGBM / XGBoost / CatBoost / logistic files differ only in the number of trees / knots). The real a_rest_worse set (safe_final): see the real files: model_lgbm.json, model_xgb.json, model_cat.json (hundreds of kB each), model_logit.json (about 3 kB), manifest.json (about 1.4 kB), test_vectors.csv (about 300 kB).
+Everything below is the content of real files of bundle_v005b_small, cut down: models cut to 2 trees, isotonic tables cut to 8 knots (the real tables have 80-150), 5 test-vector rows scored with THESE cut-down models. Same key names, same nesting, same number formats as the real files (the real LightGBM / XGBoost / CatBoost / logistic files differ only in the number of trees / knots). The real a_rest_worse set (safe_final): see the real files: model_lgbm.json, model_xgb.json, model_cat.json (hundreds of kB each), model_logit.json (about 3 kB), manifest.json (about 1.4 kB), test_vectors.csv (about 300 kB).
 
 ## 1. manifest.json (the real one of a_rest_worse/safe_final plus the sample note; "models" lists the four files read; the ensemble is the plain mean of the four calibrated probabilities)
 ```json
 {
- "bundle": "SAMPLE_of_bundle_v005_small",
+ "bundle": "SAMPLE_of_bundle_v005b_small",
  "created": "2026-12-12",
  "target": "a_rest_worse",
  "feature_set": "small (trade path, book constants, clock, the day / session closed results; no bar, flow, level or other-market input)",

@@ -1,4 +1,4 @@
-# SMALL BUNDLE BRACKET CHECK (W-OPS, 12 Dec 2026; research only): the constants the bundle_v005_small inputs were TRAINED on against the relay's 25-book table
+# SMALL BUNDLE BRACKET CHECK (W-OPS, 12 Dec 2026; research only): the constants the bundle_v005b_small inputs were TRAINED on against the relay's 25-book table
 WHAT DRIFTS: the inputs that read a book constant are T_over_R (target / stop), R (f_entry only), opT / pkT / gbT (divided by T), opR / pkR / wR (divided by R), age (Asia / London: seconds / (pace M x 60)); NY: opT, pkT, gbT, opR, pkR, T_over_R. If the live strategy feeds a different stop, target or pace than the rows had, the same price path gives different inputs and the score drifts. TRAINING CONSTANTS: Asia / London = EX-LON's engine (DEC5 table); NY = EX-FIT / EX-NYPM path-book metadata (EXNYPM_nyfeatures.md). For the books with 'none (x ref)' in the relay's table the training rows used the REFERENCE distance x as the target T (the bare exit of the research was the stop or the target at x).
 | relay table book | session | table stop / target | TRAINED on stop R / target T (pace M; word; sess) | status | what to feed |
 |---|---|---|---|---|---|
