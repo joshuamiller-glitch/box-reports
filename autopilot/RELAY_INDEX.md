@@ -1,66 +1,22 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
-## FINAL SET (v10k++, 13:31Z 12 Dec): FIRST_NIGHT_CHECKLIST_v9.md (also top level; links FAIL_LINE_RUNBOOK_v2.md; v1 of the runbook retired) replaces v7 / v8; the rest as v10k. NOTE: FAIL_LINE_RUNBOOK.md (v1) is SUPERSEDED by FAIL_LINE_RUNBOOK_v2.md; FIRST_NIGHT_CHECKLIST_v7 / v8 link v1 and are superseded by v9.
-
-## FINAL SET (v10k+, 13:29Z 12 Dec): as v10k with FIRST_NIGHT_CHECKLIST_v7.md (links FAIL_LINE_RUNBOOK.md, EX-LON; also top level) replacing v6.
-
-## FINAL SET (v10p, 13:53Z 12 Dec): RELAY_HANDOVER_v10p.md, SUNDAY_BUILD_LIST_FINAL_v10p.md, JOSH_ONE_PAGE_FINAL_v11m.md, FIRST_WEEK_READS_v9n.md, FIRST_NIGHT_CHECKLIST_v13.md, SPEC_LINES_RECONCILED_v3.md; THE PAIR SPEC FILES (EX-LON): AL_PAIR_RULE_SPEC_v3c.md and PAIR_SPEC_TEST_VECTORS_v3.csv ONLY (also AL_PAIR_LENGTH_PARAGRAPH_v2d.md, AL_PAIR_ROLL_WEEK1_v2b.md); IGNORE AL_PAIR_RULE_SPEC.md / _v2.md / _v3, PAIR_SPEC_TEST_VECTORS.csv, AL_PAIR_LENGTH_PARAGRAPH_v2c.md, AL_PAIR_ROLL_WEEK1.md / _v2.md. v10o block below superseded.
-
-## FINAL SET (v10o, 13:52Z 12 Dec): RELAY_HANDOVER_v10o.md, SUNDAY_BUILD_LIST_FINAL_v10o.md, JOSH_ONE_PAGE_FINAL_v11m.md, FIRST_WEEK_READS_v9m.md, FIRST_NIGHT_CHECKLIST_v13.md (also top level), WHIPSAW_LEADS_VERDICT_v9.md, FAIL_LINE_RUNBOOK_v2.md; pair shares and counts in ENTRIES (PAIR_entries_per_armed_night.csv). v10n block below superseded.
-
-## FINAL SET (v10n, 13:51Z 12 Dec): RELAY_HANDOVER_v10n.md, SUNDAY_BUILD_LIST_FINAL_v10n.md, JOSH_ONE_PAGE_FINAL_v11l.md, FIRST_WEEK_READS_v9l.md (check 17: TWO REGIMES), FIRST_NIGHT_CHECKLIST_v12.md (also top level), WHIPSAW_LEADS_VERDICT_v9.md, FAIL_LINE_RUNBOOK_v2.md. v10m block below superseded.
-
-## FINAL SET (v10m, 13:48Z 12 Dec): RELAY_HANDOVER_v10m.md, SUNDAY_BUILD_LIST_FINAL_v10m.md (pair length default 60 supported; the word rows), JOSH_ONE_PAGE_FINAL_v11k.md, FIRST_WEEK_READS_v9k.md, FIRST_NIGHT_CHECKLIST_v11.md (also top level), WHIPSAW_LEADS_VERDICT_v9.md; record: code/ex_gate_frozen_20261212/MANIFEST_frozen_20261212.md. v10l block below superseded.
-
-## FINAL SET (v10l, 13:33Z 12 Dec): RELAY_HANDOVER_v10l.md, SUNDAY_BUILD_LIST_FINAL_v10l.md (first line of the pair block: DEFINITION GAP), JOSH_ONE_PAGE_FINAL_v11j.md, FIRST_WEEK_READS_v9j.md, FIRST_NIGHT_CHECKLIST_v10.md (also top level), FAIL_LINE_RUNBOOK_v2.md, SPEC_LINES_RECONCILED_v2.md, WHIPSAW_LEADS_VERDICT_v8.md; relay questions 25-29 open. v10k blocks below superseded.
-
-## FINAL SET (v10k, 13:28Z 12 Dec): RELAY_HANDOVER_v10k.md, SUNDAY_BUILD_LIST_FINAL_v10k.md (the chain order in every list), WHIPSAW_LEADS_VERDICT_v8.md (NM7 = week-2 shadow candidate); the rest as v10j (JOSH_ONE_PAGE_FINAL_v11i.md, FIRST_WEEK_READS_v9i.md, FIRST_NIGHT_CHECKLIST_v6.md, SPEC_LINES_RECONCILED_v2.md). NY block: EX-NYPM v3 files pending.
-
-## FINAL SET (v10j, 13:27Z 12 Dec): RELAY_HANDOVER_v10j.md, SUNDAY_BUILD_LIST_FINAL_v10j.md, JOSH_ONE_PAGE_FINAL_v11i.md, FIRST_WEEK_READS_v9i.md, FIRST_NIGHT_CHECKLIST_v6.md (also top level), SPEC_LINES_RECONCILED_v2.md, WHIPSAW_LEADS_VERDICT_v7.md, AL_PAIR_RULE_SPEC_v2.md, PAIR_SPEC_TEST_VECTORS.csv (EX-LON AUDIT v10h applied). v10i block below superseded.
-
-## FINAL SET (v10i, 13:23Z 12 Dec): RELAY_HANDOVER_v10i.md, SUNDAY_BUILD_LIST_FINAL_v10i.md, JOSH_ONE_PAGE_FINAL_v11h.md, FIRST_WEEK_READS_v9h.md (check 17: week-1 expectation), FIRST_NIGHT_CHECKLIST_v5.md (row 13: reload / roll; also top level), SPEC_LINES_RECONCILED.md, AL_PAIR_RULE_SPEC_v2.md, PAIR_SPEC_TEST_VECTORS.csv, WHIPSAW_LEADS_VERDICT_v6.md. v10h block below superseded.
-
-## FINAL SET (v10h, 13:11Z 12 Dec): RELAY_HANDOVER_v10h.md, SUNDAY_BUILD_LIST_FINAL_v10h.md (pair block: code against PAIR_SPEC_TEST_VECTORS.csv; spec AL_PAIR_RULE_SPEC_v2.md; the live replay in two honest lines), JOSH_ONE_PAGE_FINAL_v11h.md, FIRST_WEEK_READS_v9g.md (check 16: what a bad first week looks like), FIRST_NIGHT_CHECKLIST_v4.md, SPEC_LINES_RECONCILED.md, AL_PAIR_LIVE_REPLAY.md, WHIPSAW_LEADS_VERDICT_v6.md. v10g block below superseded.
-
-## FINAL SET (v10g, 13:07Z 12 Dec): as v10f with RELAY_HANDOVER_v10g.md, SUNDAY_BUILD_LIST_FINAL_v10g.md, JOSH_ONE_PAGE_FINAL_v11g.md, FIRST_WEEK_READS_v9f.md, FIRST_NIGHT_CHECKLIST_v4.md (also top level), SPEC_LINES_RECONCILED.md (ONE set of fail lines p1-p5 / f1-f6, the order, the same-second rule, the three log lines), AL_PAIR_RULE_SPEC.md (EX-LON), WHIPSAW_LEADS_VERDICT_v6.md. v10f block below superseded.
-
-## FINAL SET (v10f, 13:04Z 12 Dec): RELAY_HANDOVER_v10f.md, SUNDAY_BUILD_LIST_FINAL_v10f.md (THE PAIR: RUN THE PAIR), JOSH_ONE_PAGE_FINAL_v11f.md, FIRST_WEEK_READS_v9e.md (check 15 = the pair), FIRST_NIGHT_CHECKLIST_v3.md (row 12 = the pause), WHIPSAW_LEADS_VERDICT_v6.md; NM7 LOG ONLY; the rest as v10. v10e block below superseded.
+## FINAL SET (THE ONLY CURRENT BLOCK; 13:59Z 12 Dec; consolidated; FROZEN unless an exact row changes a number or the relay answers a question): RELAY_HANDOVER_v10r.md, SUNDAY_BUILD_LIST_FINAL_v10r.md, JOSH_ONE_PAGE_FINAL_v11o.md, FIRST_WEEK_READS_v9p.md, FIRST_NIGHT_CHECKLIST_v15.md (also top level), SPEC_LINES_RECONCILED_v4.md, WHIPSAW_LEADS_VERDICT_v9.md, FAIL_LINE_RUNBOOK_v2.md, SCORES_FILE_USE_v2.md, SHADOW_LOG_TABLE.md, V007_VS_V006.md, WEEK2_MACHINE_v2.md, KONMD03_KONMU10.md, AUDIT_RUNBOOK_BY_WOPS.md; pair spec (EX-LON): AL_PAIR_RULE_SPEC_v3c.md, PAIR_SPEC_TEST_VECTORS_v3.csv, AL_PAIR_LENGTH_PARAGRAPH_v2d.md, AL_PAIR_ROLL_WEEK1_v3.md; NY: NY_MORNING_RULE_SPEC_skeleton_v2.md (NM7 log only). BUNDLES: v007 = Sunday's (114 files, 19,631,160 bytes, 8f785738...), v006 = fallback (25e64a85...).
+SUPERSEDED IN ONE LINE (do not read): SUNDAY_BUILD_LIST_FINAL_v1-v10q; RELAY_HANDOVER_v1-v10q; JOSH_ONE_PAGE_FINAL_v1-v11n; FIRST_WEEK_READS_v1-v9o; FIRST_WEEK_PLAIN_v1-v10; FIRST_NIGHT_CHECKLIST_v1-v14; CLAIMS_LEDGER_v1-v4 (v4 stays the ledger); SPEC_LINES_RECONCILED v1-v3; WHIPSAW_LEADS_VERDICT v1-v8; SCORES_FILE_USE v1; FAIL_LINE_RUNBOOK v1; AL_PAIR_RULE_SPEC / _v2 / _v3, PAIR_SPEC_TEST_VECTORS.csv, AL_PAIR_LENGTH_PARAGRAPH_v2c, AL_PAIR_ROLL_WEEK1 / _v2 / _v2b, NY_RULE_SPEC_TEMPLATE, NY_MORNING_RULE_SPEC_skeleton, AL_PAUSE_RULE_SPEC; FIRST_WEEK_PLAIN_v10 and CLAIMS_LEDGER_v4 are unchanged by the pair work. (The old per-version blocks are in RELAY_INDEX_before_v10r.md.)
 
 
 
-## FINAL SET (v10e, 12:58Z 12 Dec): RELAY_HANDOVER_v10e.md, SUNDAY_BUILD_LIST_FINAL_v10e.md (NM7 LOG ONLY; pause / pair bar), JOSH_ONE_PAGE_FINAL_v11e.md, FIRST_WEEK_READS_v9d.md, WHIPSAW_LEADS_VERDICT_v5.md, FIRST_NIGHT_CHECKLIST.md (new; also at the top level); the rest as v10. v10d block below superseded.
-
-
-## FINAL SET (v10d, 12:47Z 12 Dec): RELAY_HANDOVER_v10d.md, SUNDAY_BUILD_LIST_FINAL_v10d.md (AC1P BUILD at count 3 with the random bar; AC5P second candidate with spec / fail lines p1-p5; NM7 un-provisional), JOSH_ONE_PAGE_FINAL_v11d.md, FIRST_WEEK_READS_v9d.md (checks 14, 15), WHIPSAW_LEADS_VERDICT_v4.md; the rest as v10. v10c block below superseded.
-
-
-## FINAL SET (v10c, 12:03Z 12 Dec): RELAY_HANDOVER_v10c.md, SUNDAY_BUILD_LIST_FINAL_v10c.md (the coded rule = AC1P strict rows; NM7 build candidate), JOSH_ONE_PAGE_FINAL_v11c.md, FIRST_WEEK_READS_v9c.md (check 14: expect 10-25 percent halved), WHIPSAW_LEADS_VERDICT_v3.md; the rest as v10. v10b PROVISIONAL block below is superseded. NY spec: NY_MORNING_RULE_SPEC_skeleton.md.
-
-
-## FINAL SET (v10b PROVISIONAL, 11:59Z 12 Dec): RELAY_HANDOVER_v10b.md, SUNDAY_BUILD_LIST_FINAL_v10b.md, JOSH_ONE_PAGE_FINAL_v11b.md, FIRST_WEEK_READS_v9b.md, WHIPSAW_LEADS_VERDICT_v2b.md: the AC1 / AC5 / NM exact rows used an EARLY full-stop form; AC1P / NM7P rows about 12:30Z; the rest as v10. NY spec: NY_MORNING_RULE_SPEC_skeleton.md.
-
-
-## FINAL SET (v10b, 11:57Z 12 Dec): as v10 with RELAY_HANDOVER_v10b.md; the ONE NY rule spec is NY_MORNING_RULE_SPEC_skeleton.md (EX-NYPM; NM7 answer sheet NY_RULE_SPEC_NM7.md); NY_RULE_SPEC_TEMPLATE.md is superseded.
-
-
-## FINAL SET (v10, 11:56Z 12 Dec): RELAY_HANDOVER_v10.md, SUNDAY_BUILD_LIST_FINAL_v10.md (THE ONE NEW RULE IN v159: the Asia cluster half after the 3rd full stop, default ON at 3), JOSH_ONE_PAGE_FINAL_v11.md, FIRST_WEEK_READS_v9.md (check 14), FIRST_WEEK_PLAIN_v10.md, CLAIMS_LEDGER_v4.md, SHADOW_LOG_TABLE.md, SCORES_FILE_USE_v2.md, WEEK2_MACHINE_v2.md, V007_VS_V006.md, WHIPSAW_LEADS_VERDICT_v2.md, NY_RULE_SPEC_TEMPLATE.md (NY spec skeleton). Bundles: v007 Sunday's, v006 fallback. v9 block below superseded.
-
-
-## FINAL SET (v9, 11:38Z 12 Dec): as v8 with RELAY_HANDOVER_v9.md, SUNDAY_BUILD_LIST_FINAL_v9.md (Asia cluster half-size-after-3rd-stop = week-2 / next-build candidate) and WHIPSAW_LEADS_VERDICT_v2.md. v8 block below superseded.
-
-
-## FINAL SET (v8, 10:54Z 12 Dec; READ NY_WHAT_SURVIVED.md AND AL_WHAT_SURVIVED.md FIRST): RELAY_HANDOVER_v8.md, SUNDAY_BUILD_LIST_FINAL_v8.md, JOSH_ONE_PAGE_FINAL_v10.md, FIRST_WEEK_READS_v8.md, FIRST_WEEK_PLAIN_v10.md, CLAIMS_LEDGER_v4.md, SHADOW_LOG_TABLE.md, SCORES_FILE_USE_v2.md, WEEK2_MACHINE_v2.md, V007_VS_V006.md, KONMD03_KONMU10.md, WHIPSAW_LEADS_VERDICT.md. BUNDLES: v007 = SUNDAY'S (bundle_v007_small: /mnt/l2/l2vast/_bundles/bundle_v007_small ; 114 files ; 19,631,160 bytes ; SHA-256 of SHA256SUMS 8f7857380a0e5678f614d76d1bfba82b7cc54d1af22637e3c710525f607fb21d); v006 = FALLBACK (bundle_v006_small (FALLBACK, frozen): 114 files ; 20,392,402 bytes ; SHA-256 of SHA256SUMS 25e64a8583a41e4e504e8c06ee3e7e686ca33bc2896c80a45fd24efa3ac40e94). The v7 block below is superseded.
-
-
-## FINAL SET (v7, 10:33Z 12 Dec; READ NY_WHAT_SURVIVED.md AND AL_WHAT_SURVIVED.md FIRST): RELAY_HANDOVER_v7.md, SUNDAY_BUILD_LIST_FINAL_v7.md (with SHADOW CANDIDATES FOR WEEK 2), JOSH_ONE_PAGE_FINAL_v10.md, FIRST_WEEK_READS_v8.md, FIRST_WEEK_PLAIN_v10.md, CLAIMS_LEDGER_v4.md, SHADOW_LOG_TABLE.md, SCORES_FILE_USE.md, WEEK2_MACHINE_v2.md, V007_VS_V006.md, KONMD03_KONMU10.md; the rest as v4. v6 block below is superseded. Bundles: v006 release (25e64a85...), v007 candidate (8f785738...).
-
-
-## FINAL SET (v6, 10:31Z 12 Dec; READ NY_WHAT_SURVIVED.md FIRST for NY claims): RELAY_HANDOVER_v6.md, SUNDAY_BUILD_LIST_FINAL_v6.md, JOSH_ONE_PAGE_FINAL_v9.md, FIRST_WEEK_READS_v7.md, FIRST_WEEK_PLAIN_v9.md, CLAIMS_LEDGER_v3.md, SCORES_FILE_USE.md, WEEK2_MACHINE_v2.md, V007_VS_V006.md, KONMD03_KONMU10.md; the rest as v4 (SHADOW_LOG_SPEC_v2, DAYS_BELOW_HALF_v3, SMALL_FEATURE_BOOK_v4, SMALL_PARITY_CASES_v3 / v4). Bundles: v006 = the release (25e64a85...), v007 = the candidate (8f785738...). Earlier FINAL SET blocks below are superseded.
 
 
 
-## FINAL SET (v4 08:10Z: RELAY_HANDOVER_v4.md, FIRST_WEEK_PLAIN_v7.md, FIRST_WEEK_READS_v5.md carry the exact weekly bands; the rest as in v3) ## FINAL SET (v3, 08:09Z): RELAY_HANDOVER_v3.md, SUNDAY_BUILD_LIST_FINAL_v5.md, FIRST_WEEK_PLAIN_v6.md, DAYS_BELOW_HALF_v3.md (JOSH_ONE_PAGE_FINAL_v8.md, FIRST_WEEK_READS_v4.md, CLAIMS_LEDGER_v2.md, SHADOW_LOG_SPEC_v2.md unchanged)
+
+
+
+
+
+
+
+
 ## HOUSEKEEPING (08:08Z): THE CURRENT FINAL FILES: RELAY_HANDOVER_v2.md, SUNDAY_BUILD_LIST_FINAL_v4.md, FIRST_WEEK_PLAIN_v5.md, FIRST_WEEK_READS_v4.md (ONE entry band); JOSH_DECISIONS.md, BOOK_MIX.md, SMALL_PARITY_CASES_v4.md were edited in place (READ AGAIN; _prev files keep the earlier text)
 ## FINAL FIXES (08:06Z): ALSO CLAIMS_LEDGER_v2.md, SHADOW_LOG_SPEC_v2.md, FIRST_WEEK_READS_v3.md (EX-LON / EX-NYPM / EX-GATE final audits applied; RELAY_HANDOVER.md names them)
 ## FINAL-CHECK UPDATE (08:05Z, EX-GATE's check of every exact number): THE LATEST FINAL FILES ARE SUNDAY_BUILD_LIST_FINAL_v3.md, JOSH_ONE_PAGE_FINAL_v8.md, FIRST_WEEK_PLAIN_v4.md, DAYS_BELOW_HALF_v2.md (fixes: S2 1.7-3.4 times the flat cap; the S3 / S4 median forms act on 3-10 percent; 130 of the 226 days below half peaked under 10k; 15 of the 20 biggest give-backs peaked in Asia; entries last 6 weeks 163 a week; down days 42 / 49 / 56 percent); read these instead of the versions named in the block below.
@@ -182,5 +138,5 @@ COLD READ (W-OPS 03:45Z): every file named in the index exists as a top-level .m
 
 EXACT-ENGINE FINDINGS (EX-GATE, MORNING.md 03:41Z / 03:46Z; W-OPS 03:48Z 12 Dec): (1) S3 at 8k and S4 at +50k BARELY ACT in the exact engine (they halve 0-5% of entries; change columns under 3%): treat them as NEAR NO-OPS EXACTLY; the 'median full stop' forms act on 7-10% and are the real size rules (London S4_M3 day state: drawdown -14%, income -1%; NY PM S3_M1: drawdown -26%, worst day -31%, income -12%; NY AM and Asia: on the size frontier). W-OPS's tape engine DISAGREES on the rate: S3 8k halves 25% of tape entries (Asia 23%, London 7.6%, NY AM 34.8%, NY PM 15.9%) and S4 +50k 26.7%, because the tape lots / losses are at plan size; the median-full-stop S3 (10.8k) never fires after a 10k cap in my engine (0%): the tape S3 / S4 results of this file are NOT confirmed by the exact engine and the rates must be taken from the exact engine. (2) S2 (first clip with the total-capped floor, the relay's PM step-in) is NOT CONFIRMED IN THE EXACT ENGINE: not cheaper than the flat cap (max drawdown 1.5-2.4 x the flat cap's: NY PM 216 vs 63, NY AM 153 vs 81, Asia 191 vs 115, London 267 vs 113: floor stops come in large numbers); it holds the largest loss at the cap and buys back income (+0 to +56%) with more lots. W-OPS FLOOR-FILL TEST (S2_SLIP_TEST.py, NY PM books, equal income vs the flat-cap ladder, slip = points per lot worse on every stop exit of BOTH designs): S2 with the cap-risk floor is BELOW the frontier at EVERY slip including 0 (slip 0: worst day -4.0k / run -21.9k / max drawdown -47.5k; 0.5: -4.5k / -22.6k / -51.2k; 1: -5.0k / -23.4k / -54.7k; 2: -6.2k / -25.5k / -63.8k; 3: -8.1k / -28.4k / -77.1k); it does not flip: it never was above it in my engine; the exact engine marks stops 1-2 ticks (0.25-0.5 pt) conservative. VERDICT: S2 IS NOT SUPPORTED BY EITHER ENGINE; DO NOT BUILD IT unless Josh wants the largest loss held at the cap (it does: -10.0k vs -9.6k) at a drawdown cost (+0% to +56% income for 1.5-2.4x the drawdown in the exact engine).
 RELAY_INDEX: SCORES_FILE_USE.md (top-level, 12 Dec) = how scores_NQ.csv / events_NQ.csv are read; bundle_v006_small release line posted in MORNING.md (W-OPS RELEASE LINE v006).
-FINAL SET v5: FIRST_WEEK_READS_v6.md, FIRST_WEEK_PLAIN_v8.md, RELAY_HANDOVER_v5.md (konmd03 table, gap-through wording, which-bundle paragraph).
-FINAL SET v6 (10:30Z): SUNDAY_BUILD_LIST_FINAL_v6, JOSH_ONE_PAGE_FINAL_v9, FIRST_WEEK_READS_v7, FIRST_WEEK_PLAIN_v9, CLAIMS_LEDGER_v3, RELAY_HANDOVER_v6 (EX-NYPM FINAL AUDIT 2 applied).
+(SUPERSEDED, see the one block at the top) FINAL SET v5: FIRST_WEEK_READS_v6.md, FIRST_WEEK_PLAIN_v8.md, RELAY_HANDOVER_v5.md (konmd03 table, gap-through wording, which-bundle paragraph).
+(SUPERSEDED, see the one block at the top) FINAL SET v6 (10:30Z): SUNDAY_BUILD_LIST_FINAL_v6, JOSH_ONE_PAGE_FINAL_v9, FIRST_WEEK_READS_v7, FIRST_WEEK_PLAIN_v9, CLAIMS_LEDGER_v3, RELAY_HANDOVER_v6 (EX-NYPM FINAL AUDIT 2 applied).
