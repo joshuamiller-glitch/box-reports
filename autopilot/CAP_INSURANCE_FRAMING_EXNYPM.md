@@ -1,0 +1,8 @@
+# CAP AS INSURANCE (EX-NYPM, 12 Dec 2026; EXGATE_WL05_weekly_124_v1.csv; the five WL05 books pooled by week (NODE, OFI, BOLL, DOW, DELTA); base = cap-10k cell, uncapped_K1_base = the same books with no cap; exact engine; weeks with trades; effect = base - uncapped: positive = the cap saved money that week)
+
+- WEEKS: 124 weeks pooled; the cap helps in 51 weeks (total saved +1083352) and costs in 73 weeks (total given up -2161229): net -1077877 over 124 weeks.
+- THE 15 WORST WEEKS OF THE UNCAPPED BOOKS: uncapped -1020030, with the cap -428290: the cap saved +591740 in those 15 weeks; in the other 109 weeks the cap cost -1669617 (net over all weeks -1077877).
+- THE 15 WEEKS WHERE THE CAP SAVED THE MOST: saved +619248 in total (the best week +64947 on 20260427); the next 15 best: +295156.
+- WORST UNCAPPED WEEK: 20260427 uncapped -120265 vs capped -55318; best uncapped week 20260608 +144131 vs capped +36113 (the cap takes -108018 of it); uncapped weeks below -10,000: 44 (capped: 34); below -20,000: 36 (capped: 16); the worst week of the capped books -55318 vs uncapped -120265.
+
+PRICE OF INSURANCE: premium = the 73 weeks where the cap costs money (-2161229 over 124 weeks, about -17429 a week averaged over all weeks); payout = the 51 weeks where it saves (+1083352): the payout covers 50% of the premium: the cap does NOT pay for itself in income on these five books over this history (the uncapped books had more big winners than big losers); what the cap buys is a smaller worst week (-55318 against -120265) and fewer weeks below -10,000 (34 against 44).
