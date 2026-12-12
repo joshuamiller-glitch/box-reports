@@ -23,6 +23,8 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
 | 0000000000000000000 | BOOK_MIX.md | W-OPS | Daily-result correlations of the books, each book's marginal drawdown / worst day at the 10k cap, which books add drawdown without income | The relay's book-mix question | 12 Dec 05:34Z |
+| 0000000000000000000000000000000 | RELAY_HANDOVER.md | W-OPS | ONE PAGE: the final file per item for the 21:00Z kit and the Sunday final, what each rests on, what is the relay's decision, open questions | START HERE | 12 Dec 07:55Z |
+| 0000000000000000000000000000000 | SMALL_FEATURE_BOOK_v4.md | W-OPS | ONE price / time rule for all sessions (26 of 28 cases exact) | USE THIS | 12 Dec 07:55Z |
 | 000000000000000000000000000000 | SMALL_PARITY_CASES_v4.md | W-OPS | NY parity cases on the unified rule (14 of 14) and the release line for BOTH candidate bundles | NY inputs | 12 Dec 07:54Z |
 | 00000000000000000000000000000 | DAYS_BELOW_HALF.md | W-OPS | The merge of the four engines on days below half of the peak: ~half, nothing moves it; GA optional shadow flag | For Josh | 12 Dec 07:52Z |
 | 00000000000000000000000000000 | SUNDAY_BUILD_LIST_FINAL_v2.md | W-OPS | FINAL + the optional GA shadow flag | CODE FROM THIS | 12 Dec 07:52Z |
