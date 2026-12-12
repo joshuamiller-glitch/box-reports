@@ -1,0 +1,4 @@
+# AUDIT DRAFT92 / 93 (EX-NYPM, 12 Dec 2026)
+DRAFT92: order A (not "stop order at"): [] | relay order: [] | 1.37: [] | ER half of plan: [] | Q46 open: [] | first hour 6.5: [119] | NY PM first hour -4,679 / 40%: [127]
+DRAFT93: order A (not "stop order at"): [] | relay order: [] | 1.37: [] | ER half of plan: [] | Q46 open: [] | first hour 6.5: [119] | NY PM first hour -4,679 / 40%: []
+READ: DRAFT92 line 127 still carries my withdrawn NY PM first-hour figure (p10 -4,679 / 40% losing); DRAFT93 replaced it (W-OPS's conditional -4,736 / 43% stands). The "6.5" at line 119 of DRAFT92 / 93 is the withdrawal note, correct. No order-A, relay-order, 1.37, ER-half-of-plan or question-46 text in either draft. DRAFT94 exists (not yet audited). New pages to cite: NYAM_STOP_CLUSTERS_EXNYPM.md, WHOLE_BOOK_JOSH_FOUR_NUMBERS_EXNYPM_v3.md (alignment sensitivity: quote alignment A only), WHOLE_BOOK_BAD_WEEK_EXNYPM.md.
