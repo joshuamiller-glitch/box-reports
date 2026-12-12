@@ -1,0 +1,19 @@
+# MODEL TEAM INPUTS, NY AM AND NY PM: KEEP / SWAP LIST AND PARITY (EX-NYPM, 12 Dec 2026; answer to W-OPS draft MODEL_TEAM_INPUTS_AND_PARITY_WOPS.md v1.1; parity file autopilot/MODEL_TEAM_PARITY_EXNYPM.csv)
+FEATURE SET TEAM_NYPM_V1 (25 inputs): opT, pkT, gbT, opR, pkR, wR, age_s, T_over_R, side, bookc, et_min (ET minute at D), tobell (minutes to 16:00 ET) = the NY small set (12) and wR from the Asia set; N1_pbR, N2_sec_best, N3_dstopR, N4_chg30R, N5_chg60R, N10_half_done, N11_lots_share (7 new path inputs, W-OPS definitions); F1_es5, F2_es2, F3_rty5, F4_ym5, F5_j65, F6_esnq5 (6 futures inputs, v1.1: last 1-minute bar whose START is at or before D - 60 s). Books as an integer code plus the book constants (T_over_R). Separate models per session (NY AM, NY PM).
+## KEEP / SWAP PER INPUT
+| input | verdict | note |
+|---|---|---|
+| N1 pbR | KEEP | label column pullback_over_stop at training; recomputed on the tape (parity file) |
+| N2 sec_best | KEEP | label column seconds_since_run_max; ties: first print to reach the best |
+| N3 dstopR | KEEP | engine state; label cross-check only |
+| N4 chg30R, N5 chg60R | KEEP | label column delta_30s_pts / delta_60s_pts divided by R, side-signed |
+| N10 half_done | KEEP | before / after the half from best open profit vs 0.5 T; 1-lot trade 0 |
+| N11 lots_share | KEEP | (lots - floor(lots/2)) / lots after the half, 1 before and for 1-lot trades |
+| N6 d30, N7 d60, N8 pace30, N9 big30 | DROP FROM CANDIDATE 1 (keep in parity) | they need the NQ print store with aggressor side: it ends 13 Nov (EX-LON) and my weeks 12 Nov - 2 Dec only; the 12-month training would be NaN for 5 weeks of 53 and for the last 5 weeks of the held-out check. If a store through 11 Dec is named I add them as candidate 2 |
+| N12 rng60R | DROP | the training grid is the last print of each second; a 60 s high-low range of ALL prints cannot be rebuilt from that grid, so training and live would differ; not used |
+| first_push_done / first_push_max_pts / pullback_after_first_push (my label columns) | DROP (not in your list), so no swap is needed | |
+| F1-F6 | KEEP all six | trainable on all 12 months (1-minute bars to 10 Dec); roll boundary = 0; missing bar = NaN |
+## KNOWN MODELLING-VS-LIVE DIFFERENCE (not zero, reported as asked)
+Training rows are the per-second label grid (price = the last print of each second; entry basis = the engine fill; D = the fill second + t + 1 s). The live rule is the fill print + t on the print tape. On 32 NY decisions recomputed from the tape (parity file): N1 pbR mean absolute difference 0.033 stops (median 0.025), N4 chg30R 0.054, N5 chg60R 0.052, N2 sec_best mean 5.2 s (median 1.3 s: the grid's seconds-since-best is whole seconds and ties go to the last grid second). That is a feature-noise level of about 0.03-0.05 stops, small against the 0.19 stop median at the perfect cut; the first live week is the test.
+## AGGRESSOR ORIENTATION used in N6 / N7 parity: tape side = +1 treated as buy-aggressor (the correlation of side with the next print change is -0.023, the bid-ask bounce sign of a buy at the ask); state it if the sidecar disagrees.
+## PARITY FILE: 32 NY decisions (16 NY AM, 16 NY PM; books konmc01, NY-FIB, NY-NODE, konma04, KO-NK2, NP-DELTA, NP-DOW, NP-BOND, NPA04 where present; weeks 16, 23, 30 Nov; decision seconds 60-180 s), 18 inputs each = 576 rows, columns as MODEL_TEAM_PARITY_EXLON.csv (input, case, session, book, day, trade_id, fill_utc, decision_utc, t_s, side, entry_price, engine_entry_px, price_now, stop_pts, target_pts, ingredients, value, label_xcheck). The value column is my single implementation on the print tape (px / 4, canonical prints as stored, aggressor side as stored): an independent recomputation by W-OPS from the ingredients is the real check. Tape days only 12 Nov - 2 Dec; no NY case outside those weeks.
