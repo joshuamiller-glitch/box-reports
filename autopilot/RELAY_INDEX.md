@@ -5,6 +5,12 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 
 ## FINAL SET (v10k+, 13:29Z 12 Dec): as v10k with FIRST_NIGHT_CHECKLIST_v7.md (links FAIL_LINE_RUNBOOK.md, EX-LON; also top level) replacing v6.
 
+## FINAL SET (v10p, 13:53Z 12 Dec): RELAY_HANDOVER_v10p.md, SUNDAY_BUILD_LIST_FINAL_v10p.md, JOSH_ONE_PAGE_FINAL_v11m.md, FIRST_WEEK_READS_v9n.md, FIRST_NIGHT_CHECKLIST_v13.md, SPEC_LINES_RECONCILED_v3.md; THE PAIR SPEC FILES (EX-LON): AL_PAIR_RULE_SPEC_v3c.md and PAIR_SPEC_TEST_VECTORS_v3.csv ONLY (also AL_PAIR_LENGTH_PARAGRAPH_v2d.md, AL_PAIR_ROLL_WEEK1_v2b.md); IGNORE AL_PAIR_RULE_SPEC.md / _v2.md / _v3, PAIR_SPEC_TEST_VECTORS.csv, AL_PAIR_LENGTH_PARAGRAPH_v2c.md, AL_PAIR_ROLL_WEEK1.md / _v2.md. v10o block below superseded.
+
+## FINAL SET (v10o, 13:52Z 12 Dec): RELAY_HANDOVER_v10o.md, SUNDAY_BUILD_LIST_FINAL_v10o.md, JOSH_ONE_PAGE_FINAL_v11m.md, FIRST_WEEK_READS_v9m.md, FIRST_NIGHT_CHECKLIST_v13.md (also top level), WHIPSAW_LEADS_VERDICT_v9.md, FAIL_LINE_RUNBOOK_v2.md; pair shares and counts in ENTRIES (PAIR_entries_per_armed_night.csv). v10n block below superseded.
+
+## FINAL SET (v10n, 13:51Z 12 Dec): RELAY_HANDOVER_v10n.md, SUNDAY_BUILD_LIST_FINAL_v10n.md, JOSH_ONE_PAGE_FINAL_v11l.md, FIRST_WEEK_READS_v9l.md (check 17: TWO REGIMES), FIRST_NIGHT_CHECKLIST_v12.md (also top level), WHIPSAW_LEADS_VERDICT_v9.md, FAIL_LINE_RUNBOOK_v2.md. v10m block below superseded.
+
 ## FINAL SET (v10m, 13:48Z 12 Dec): RELAY_HANDOVER_v10m.md, SUNDAY_BUILD_LIST_FINAL_v10m.md (pair length default 60 supported; the word rows), JOSH_ONE_PAGE_FINAL_v11k.md, FIRST_WEEK_READS_v9k.md, FIRST_NIGHT_CHECKLIST_v11.md (also top level), WHIPSAW_LEADS_VERDICT_v9.md; record: code/ex_gate_frozen_20261212/MANIFEST_frozen_20261212.md. v10l block below superseded.
 
 ## FINAL SET (v10l, 13:33Z 12 Dec): RELAY_HANDOVER_v10l.md, SUNDAY_BUILD_LIST_FINAL_v10l.md (first line of the pair block: DEFINITION GAP), JOSH_ONE_PAGE_FINAL_v11j.md, FIRST_WEEK_READS_v9j.md, FIRST_NIGHT_CHECKLIST_v10.md (also top level), FAIL_LINE_RUNBOOK_v2.md, SPEC_LINES_RECONCILED_v2.md, WHIPSAW_LEADS_VERDICT_v8.md; relay questions 25-29 open. v10k blocks below superseded.

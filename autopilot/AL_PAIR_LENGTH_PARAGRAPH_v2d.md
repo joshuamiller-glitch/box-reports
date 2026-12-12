@@ -1,0 +1,24 @@
+# AL PAIR LENGTH PARAGRAPH v2d (NEW FILE: v2c had a muddled chain-versus-exact paragraph; this one supersedes it) (earlier header: EX-LON, 12 Dec 2026; NEW FILE: supersedes v2b on the shares and the week-1 lines; the drawdown / income cells and the recommendation of v2b stand: default 60, never beyond; v2 and v2b stay as written). CORRECTION: v2b gave my chain's shares (18.5% blocked / 12.0% halved, about 30% of nights armed) as if they were the book's; they are TAPE numbers and the exact shares are lower in the history and similar recently.
+EXACT SHARES OF CLUSTER SIGNALS (EX-GATE, PAIR_shares_by_pause_length.csv; 14,790 cluster signals / 585 Asia days in the history, 2,619 / 61 in the last 13 weeks, 1,407 / 25 in the last 6 weeks):
+PAUSE 30: history blocked 6.53 / halved 8.42 (acted 14.96) | last 13 weeks blocked 15.96 / halved 23.6 (acted 39.56) | last 6 weeks blocked 23.88 / halved 33.69 (acted 57.57)
+PAUSE 45: history blocked 8.01 / halved 6.95 (acted 14.96) | last 13 weeks blocked 21.19 / halved 18.37 (acted 39.56) | last 6 weeks blocked 31.77 / halved 25.8 (acted 57.57)
+PAUSE 60: history blocked 9.11 / halved 5.84 (acted 14.96) | last 13 weeks blocked 24.86 / halved 14.7 (acted 39.56) | last 6 weeks blocked 36.74 / halved 20.82 (acted 57.57)
+PAUSE 90: history blocked 10.59 / halved 4.37 (acted 14.96) | last 13 weeks blocked 29.52 / halved 10.04 (acted 39.56) | last 6 weeks blocked 43.57 / halved 14.0 (acted 57.57)
+The acted share (blocked + halved) does not depend on the length: 14.96% | 39.56% | 57.57%; the length only moves signals from halved to blocked. Nights armed (3 or more strict stops, any word, same at every length): history: 88 of 585 nights armed (15.0 per 100) | last 13 weeks: 32 of 61 nights armed (52.5 per 100) | last 6 weeks: 20 of 25 nights armed (80.0 per 100).
+PER ARMED NIGHT AT 60 (exact, signals the book would have taken): history: 15 blocked and 10 halved cluster signals per armed night; last 13 weeks: 20 blocked and 12 halved cluster signals per armed night; last 6 weeks: 26 blocked and 15 halved cluster signals per armed night.
+WHY MY CHAIN DIFFERS (chain numbers are TAPE, upper bound, any-word count; use the exact numbers). The relay's note expected the chain to show fewer armed nights; the chain shows MORE in the history and similar recently. History: chain 31.6 armed nights per 100 vs exact 15.0, acted 30.5% vs 15.0%. Last 13 weeks: chain 65.5 and 51.6% vs exact 52.5 and 39.6%. Last 6 weeks: chain 84.2 and 70.5% vs exact 80.0 and 57.6%. At 30 minutes the chain blocks 14.1% / 23.2% / 33.3% and halves 16.5% / 28.3% / 37.3% (history / 13 weeks / 6 weeks), against exact blocked 6.5 / 16.0 / 23.9 and halved 8.4 / 23.6 / 33.7: the chain blocks more in all three windows and halves more in the history and 13 weeks (the 6-week halved shares are close). Likely reason (not proven): the chain holds 7,913 cluster trades in the history against 14,790 exact cluster signals, and 19% of its trades end at the strict stop against 6.4% of exact signals (953), so a tape night reaches three stops more easily; the exact engine has many more signals per night (25 per night in the history, 43 and 56 recently) and a smaller stop share per signal. The pattern by length agrees in both: the acted share does not move with the length (chain 30.5% / 51.6% / 70.5%; exact 14.96% / 39.56% / 57.57%); the longer pause only turns halved signals into blocked ones. 
+CHAIN SHARES TABLE (tape):
+CHAIN pair shares per window (tape, any-word count, strict 0.9R): pause | window | cluster trades in base | % blocked | % halved | % acted | Asia nights with cluster trades | nights armed | armed per 100
+30 | history | 7913 | 14.1 | 16.5 | 30.5 | 626 | 198 | 31.6
+30 | last 13 weeks | 1129 | 23.2 | 28.3 | 51.6 | 55 | 36 | 65.5
+30 | unselected 6 weeks | 526 | 33.3 | 37.3 | 70.5 | 19 | 16 | 84.2
+45 | history | 7913 | 16.7 | 13.8 | 30.5 | 626 | 198 | 31.6
+45 | last 13 weeks | 1129 | 29.7 | 21.9 | 51.6 | 55 | 36 | 65.5
+45 | unselected 6 weeks | 526 | 43.3 | 27.2 | 70.5 | 19 | 16 | 84.2
+60 | history | 7913 | 18.5 | 12.0 | 30.5 | 626 | 198 | 31.6
+60 | last 13 weeks | 1129 | 32.2 | 19.3 | 51.6 | 55 | 36 | 65.5
+60 | unselected 6 weeks | 526 | 46.4 | 24.1 | 70.5 | 19 | 16 | 84.2
+90 | history | 7913 | 21.4 | 9.1 | 30.5 | 626 | 198 | 31.6
+90 | last 13 weeks | 1129 | 36.4 | 15.1 | 51.6 | 55 | 36 | 65.5
+90 | unselected 6 weeks | 526 | 51.5 | 19.0 | 70.5 | 19 | 16 | 84.2
+THE PRICE AND THE REST: drawdown / income cells, the 90-minute and the 45-minute remarks and the recommendation are in AL_PAIR_LENGTH_PARAGRAPH_v2b.md and stand. The exit word (Stop only tested, any word in v159) stays with the relay (question 29): the exact armed-night counts above are the any-word counts (EX-GATE: 132 3rd-stop nights on the any-word count vs 108 Stop only; which count the csv carries is a question for EX-GATE).
