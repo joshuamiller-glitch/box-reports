@@ -4,7 +4,7 @@
 
 Ten books run TOGETHER at the relay table plan lots (so S3 reads the loss of any table book), 12 months Dec 2025 - Nov 2026; each row is that book's trades inside the ten-book run. Cells: largest loss / full-stop$ / worst day / max drawdown / income (all in k, tape). Cap 10k; clip = R/2 at 0.5 (my 2-minute-bar definition); S3 = 0.5x after a same-side loss >= 8k within 1 h; T1 = sell half at open <= -R/3 or -R/2 (runner books KO-FIB and KO-FADE exempt). Max drawdown and worst day are the book's own share of the ten-book run (they do not add up to the book total).
 
-| book | bare | cap | cap+clip | cap+clip+S3 | cap+clip+S3+T1(-R/3) | cap+clip+S3+T1(-R/2) | cap+S3+T1(-R/3), no clip |
+| book | bare | cap | cap+clip (CLIP ON ALL TEN BOOKS: NOT the CORE; the CORE is clip on 3 books: -81.0k / 326k / +3,512k) | cap+clip+S3 | cap+clip+S3+T1(-R/3) | cap+clip+S3+T1(-R/2) | cap+S3+T1(-R/3), no clip |
 |---|---|---|---|---|---|---|---|
 | AS-RSI | -21.7 / -1930 / -65.2 / 168 / +1102 | -9.6 / -858 / -29.0 / 75 / +490 | -9.6 / -694 / -19.3 / 63 / +493 | -9.6 / -629 / -19.3 / 68 / +439 | -6.5 / -447 / -13.0 / 46 / +288 | -7.3 / -502 / -14.5 / 51 / +389 | -6.5 / -510 / -21.1 / 52 / +307 |
 | LO-CRUDE | -43.3 / -2599 / -101.4 / 248 / +1163 | -9.0 / -541 / -21.1 / 52 / +242 | -9.0 / -516 / -21.1 / 49 / +231 | -9.0 / -505 / -17.5 / 48 / +223 | -6.7 / -381 / -13.9 / 40 / +202 | -7.3 / -415 / -15.7 / 41 / +197 | -6.7 / -398 / -13.9 / 43 / +214 |
@@ -16,7 +16,7 @@ Ten books run TOGETHER at the relay table plan lots (so S3 reads the loss of any
 | KO-FADE | -7.2 / -535 / -42.2 / 44 / +371 | -7.2 / -535 / -42.2 / 44 / +371 | -7.2 / -513 / -42.2 / 44 / +372 | -7.2 / -488 / -34.9 / 45 / +362 | -7.2 / -510 / -42.2 / 45 / +364 | -7.2 / -510 / -42.2 / 45 / +362 | -7.2 / -484 / -34.9 / 45 / +363 |
 | kolnb09 | -7.2 / -680 / -34.7 / 59 / +286 | -7.2 / -680 / -34.7 / 59 / +286 | -7.2 / -640 / -31.8 / 58 / +264 | -7.2 / -635 / -30.9 / 57 / +264 | -4.9 / -433 / -21.7 / 40 / +170 | -5.5 / -484 / -24.3 / 45 / +210 | -5.0 / -455 / -23.4 / 42 / +184 |
 | KO-V3B16 | -10.8 / -423 / -13.2 / 38 / +238 | -9.6 / -376 / -11.8 / 33 / +212 | -9.6 / -361 / -11.8 / 30 / +216 | -9.6 / -354 / -11.8 / 30 / +216 | -6.5 / -239 / -9.1 / 24 / +154 | -7.3 / -268 / -10.4 / 27 / +163 | -6.5 / -236 / -9.1 / 32 / +146 |
-| ALL TEN | -43.3 / -26515 / -220.5 / 805 / +6244 | -10.0 / -16770 / -131.3 / 539 / +3523 | -10.0 / -13926 / -87.1 / 316 / +3471 | -10.0 / -13144 / -92.4 / 302 / +3206 | -10.0 / -10757 / -72.6 / 268 / +2665 | -10.0 / -11479 / -75.8 / 294 / +2861 | -10.0 / -12483 / -109.8 / 412 / +2782 |
+| ALL TEN (the cap+clip column = clip on all ten, NOT the CORE; the CORE row is in the header: -81.0k / 326k / +3,512k) | -43.3 / -26515 / -220.5 / 805 / +6244 | -10.0 / -16770 / -131.3 / 539 / +3523 | -10.0 / -13926 / -87.1 / 316 / +3471 | -10.0 / -13144 / -92.4 / 302 / +3206 | -10.0 / -10757 / -72.6 / 268 / +2665 | -10.0 / -11479 / -75.8 / 294 / +2861 | -10.0 / -12483 / -109.8 / 412 / +2782 |
 
 ## T1 per book: -R/3 vs -R/2 vs none, and the equal-income delta vs the book's own lots ladder (worst day k / max DD k / full-stop M; + = better than a plain lots cut at the same income; "above/below" = outside the ladder)
 

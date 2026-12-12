@@ -160,6 +160,7 @@ D. DEAD LOSER UNTOUCHED (never more than 1 point in profit, then the full stop; 
 | 13 Jul 09:33 | NY-FIB | L | 6 -> 4 | -14400 | -9600 | +4800 |  |
 
 ## 3. THE 20 WORST NY DAYS (12 months, trading day = exit minus 23 h; plan lots; ranked by the bare day)
+NOTE: drawdown beyond the flat cap = upper bound (tape); the exact engine does not confirm piece-on-top-of-the-cap drawdown gains on NY.
 
 | day | bare $ | flat cap 10k $ | base build $ | entries |
 |---|---|---|---|---|
@@ -187,6 +188,7 @@ D. DEAD LOSER UNTOUCHED (never more than 1 point in profit, then the full stop; 
 The 20 days together: bare -2470568, flat cap -1121584, base -697322. Worst day: bare -203869, flat -85571, base -60239.
 
 ## 4. 9, 10 AND 11 DEC HOUR BY HOUR UNDER THE BASE BUILD (the live fills at their real lots and real exits; hour = ET entry hour)
+NOTE: drawdown beyond the flat cap = upper bound (tape); the exact engine does not confirm piece-on-top-of-the-cap drawdown gains on NY.
 
 ### 2026-12-09: live +13387 | base build +5499 | change -7888 | 9 fills, 5 change lots
 
@@ -222,6 +224,7 @@ The 20 days together: bare -2470568, flat cap -1121584, base -697322. Worst day:
 | 15:00 | 3 | +1822 | +405 | -1417 | 54 -> 12 |
 
 ## 5. AFTER-SELECTION PER-BOOK TABLE (each book's period after its bracket date, 31 Oct: 1 Nov - 9 Dec; plan lots; income / worst day / max drawdown, base build vs flat cap 10k vs bare; NY-NODE etc. from the same run as the whole set)
+NOTE: drawdown beyond the flat cap = upper bound (tape); the exact engine does not confirm piece-on-top-of-the-cap drawdown gains on NY.
 
 | book | entries | bare income | bare worst day | bare DD | flat cap income | flat worst day | flat DD | base income | base worst day | base DD |
 |---|---|---|---|---|---|---|---|---|---|---|

@@ -15,3 +15,20 @@ BOOKS OUTSIDE THE TEN (public file, all older builds, for reference): AS-NR7 (33
 HOW MUCH OF THE LIVE ROW IS NEW-BUILD: 28% of the 149 table-book fills and 24% of the dollars (KO-RVWB 86%, AS-FADE 62%, LO-CRUDE 50%, LO-IMB 31%, AS-PNF 21%, KO-FADE 17%, KO-FIB 12%, AS-RSI 10%). So the live test of the recipe is 72% old builds: the live 19-day agreement or disagreement with the tape says little about the v142+ strategy; on the v142+ fills AS-FADE (-8.0k) and KO-RVWB (-21.7k) lose, LO-CRUDE (+17.5k), KO-FIB (+19.9k) and AS-PNF (+10.2k) win.
 ## FOR THE SIDECAR (item 2): THE d / f LABELS AND THE v142 EXIT
 The d label (d_straight_stop) = 'the trade goes to the full stop without having been up by T/6'; the f label = same at the entry second. Both were trained on the BARE bracket (stop at -R). On the OLD builds this is the live event. On v142+: (1) LO-CRUDE: the live stop is ~-20 not -90 and the trade trails after +15: the 'straight to the -90 stop' event essentially never happens live (worst point in the eight v142 fills is -32), so the d / f bands for LO-CRUDE (and the T/R input 30/90) describe an event the live book no longer has; M1 on LO-CRUDE fired about 0 a week on the tape anyway, so no loss in the CORE; the relay must NOT read a d score for LO-CRUDE on v142+. (2) AS-FADE, KO-RVWB, KO-FADE, KO-FIB, AS-RSI, LO-IMB: the stop moves into profit after a gain, but the INITIAL stop is still at -R (KO-FIB first stops -30, KO-RVWB -30 / -8, AS-FADE -46): the straight-to-stop event is still the live event for the first minutes (d at 20 s asks exactly that); what changes is the later part: 'GiveBack' exits and positive stops mean a trade up by T/6 is no longer a 'not-straight' that later runs to -R. The d / M1 numbers for KO-FIB therefore stand for the first-minutes event, while its runner dollars (the cost side of M1) may be smaller if the new trail already scratches or locks profit. (3) the T1 / clip tape rows assume the plain stop; with a ratchet and manager exits live, the live gain of T1 may be smaller (the manager already acts on the same trades): NOT TESTED. WHAT THE RELAY MUST KNOW: the v142+ exits of each book (trail arm and give-back, tightened stops, ReadsTake / ReadsOut / NeverWorked rules): RELAY_QUESTIONS_ALL.md line 17b is widened to all of these.
+
+## d / f LABEL BASE RATE ON v142+ vs OLDER BUILDS (EX-LON, ~07:05Z; public file; label proxy = exit at or below -0.9 R, i.e. a full stop; n is small: read as direction only)
+
+| book | R / T | older: n, full stops (exit <= -0.9 R), share | v142+: n, full stops, share | v142+ exits that end between -0.9 R and +0 (tightened stops / cuts) | v142+ exits above 0 labelled Stop / Trail / ReadsTake |
+|---|---|---|---|---|---|
+| AS-FADE | 45 / 45 | 8, 3, 38% | 13, 3, 23% | 5 | 3 |
+| KO-RVWB | 60 / 60 | 1, 0, 0% | 6, 1, 17% | 3 | 1 |
+| KO-FIB | 30 / 120 | 28, 20, 71% | 4, 0, 0% | 1 | 3 |
+| AS-RSI | 60 / 60 | 9, 0, 0% | 1, 0, 0% | 0 | 1 |
+| LO-CRUDE | 90 / 30 | 8, 2, 25% | 8, 0, 0% | 2 | 6 |
+| AS-PNF | 45 / 45 | 19, 1, 5% | 5, 0, 0% | 1 | 4 |
+| LO-IMB | 45 / 45 | 9, 5, 56% | 4, 1, 25% | 0 | 3 |
+| KO-FADE | 60 / 120 | 5, 3, 60% | 1, 0, 0% | 1 | 0 |
+| LO-BOND | 120 / 60 | 6, 2, 33% | 0, 0, - | 0 | 0 |
+| kolnb09 | 60 / 40 | 12, 4, 33% | 0, 0, - | 0 | 0 |
+| KO-V3B16 | 60 / 60 | 2, 0, 0% | 0, 0, - | 0 | 0 |
+READ: the full-stop share falls on every book that has v142+ fills: KO-FIB 71% -> 0 of 4, LO-CRUDE 25% -> 0 of 8, AS-FADE 38% -> 23% (3 of 13; 5 more exit between -0.9 R and 0: tightened stops or cuts), KO-RVWB 0 of 1 -> 1 of 6 (3 between), LO-IMB 56% -> 1 of 4; AS-PNF 5% -> 0 of 5. On the old builds a d / f event (straight to the full stop) is 25-70% of entries on KO-FIB, LO-IMB, KO-FADE; on v142+ the same event is 0-25%: the d / f labels, the M1 bands (which fire on a high straight-to-stop chance) and the gains priced on full stops are for the OLD exits. If the v142+ stops stay tightened, the straight-to-full-stop base rate is lower and M1 / T1 / clip have fewer full stops to remove: their value on the live strategy is probably smaller than the tape shows.
