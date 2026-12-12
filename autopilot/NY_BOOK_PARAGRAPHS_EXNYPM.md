@@ -1,0 +1,12 @@
+# NY BOOK PARAGRAPHS FOR MANAGER_SPEC (EX-NYPM, 12 Dec 2026; chain level / path lots, signs only; status tags: exact = EX-GATE exact cell exists, chain-lead = path result awaiting exact BE0 cells (about 18:30Z), description only = no action)
+Share never reaching 0.5 T = trades without an engine partial in the 32-week legs files (NY AM + NY PM and NP).
+- NY-NODE: engine stop after the half -45; 18 percent of trades never reach 0.5 T (105 of 574; they lose -1.34M path vs +1.71M for those that do); runner: 13 percent reach T, 12 percent back through entry; mechanical tighten (gated) +44.5k path, both week sets positive; APPLY candidate, chain-lead (BE0 exact pending); models add nothing.
+- NY-OFI: stop -30; 44 percent never reach 0.5 T (134 of 306); runner 8 percent reach T, 18 percent back through entry; tighten +32.3k, both sets positive; APPLY candidate, chain-lead.
+- NY-BOLL: stop -60; 33 percent never reach (28 of 85); runner 55 percent reach T, 21 percent back through entry; tighten +23.0k (56 legs); APPLY candidate, chain-lead; runner target at 0.5 T and the weak-runner flag file go to EX-GATE's exact cells.
+- NP-DELTA: stop -30; 44 percent never reach (150 of 343); runner 54 percent reach T, 21 percent back through entry; tighten +7.3k (13 of 32 weeks): description only.
+- NP-DOW: stop -40; 32 percent never reach (56 of 175); tighten +27.4k, mostly the recent weeks (+23.1k vs +4.4k): chain-lead, weak.
+- NY-EMA: stop -40; 22 percent never reach (25 of 113); tighten -8.5k in both sets: DO NOT APPLY.
+- konmc01: stop -60; 30 percent never reach; tighten -12.7k (sign flips by set): DO NOT APPLY. KO-NK2: stop -40; 20 percent never reach; tighten -11.3k: DO NOT APPLY. konma04: stop -30; 46 percent never reach (131 of 282); tighten -8.3k: DO NOT APPLY.
+- NY-FIB: stop already +45 above entry; 91 percent never reach 0.5 T (444 of 487; they average -137 per trade, the 43 that do average +4.7k): the KO-FIB-like book (target at 120 pts); no after-half change available (tighten -6.4k): leave. No other NY book looks like it (next highest KO-NPA04 53 percent, konma04 46 percent, OFI 44 percent).
+- KO-NPA04: stop at entry; 53 percent never reach; tighten -1.5k: leave. NP-BOND: stop +20; 43 percent never reach; nothing changes: leave.
+- All books: take-the-rest-now is negative on NY PM; the only 5-second input with a signal is the NQ/ES/RTY x5 reading on NY AM take-now (one cell, +31k vs band up to +4k): lead only. Hazard, quantile, boosted trees, forests, logistic, kNN, MLP-window, mixes: none beat the mechanical tighten (gated).
