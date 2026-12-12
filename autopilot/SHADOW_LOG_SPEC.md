@@ -38,3 +38,4 @@ NOTE 04:57Z (0440Z answers): the pieces judged in the shadow log are the cap, th
 SECTION N2 (06:03Z, W-OPS): the half-stop shadow: see SUNDAY_BUILD_LIST_v3.md 'SHADOW LOG SECTION N2' (virtual continuation after every half-stop exit; saved vs cost per book per week).
 
 SECTION N3 (06:05Z, W-OPS): the partial's virtual continuation on the NY PM books: see SUNDAY_BUILD_LIST_v4.md 'SHADOW LOG SECTION N3'.
+NOTE (08:05Z, EX-LON FINAL AUDIT): sections L / M2 above list S3, T1 and the pre-exact CORE (clip on KO-RVWB, T1 on three books): SUPERSEDED: THE BUILD IS cap 10k + clip on KO-FIB and AS-RSI (KO-RVWB logged only); S3 / S4 / T1 are not built (S3_M1 NY PM and S4_M3 London optional); the judged pieces are the cap, the clip and the shadow rules N1-N3 + GA + the NY low leg (SUNDAY_BUILD_LIST_FINAL_v3.md).

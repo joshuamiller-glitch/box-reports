@@ -2,6 +2,10 @@
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
 
+## FINAL SET (v3, 08:09Z): RELAY_HANDOVER_v3.md, SUNDAY_BUILD_LIST_FINAL_v5.md, FIRST_WEEK_PLAIN_v6.md, DAYS_BELOW_HALF_v3.md (JOSH_ONE_PAGE_FINAL_v8.md, FIRST_WEEK_READS_v4.md, CLAIMS_LEDGER_v2.md, SHADOW_LOG_SPEC_v2.md unchanged)
+## HOUSEKEEPING (08:08Z): THE CURRENT FINAL FILES: RELAY_HANDOVER_v2.md, SUNDAY_BUILD_LIST_FINAL_v4.md, FIRST_WEEK_PLAIN_v5.md, FIRST_WEEK_READS_v4.md (ONE entry band); JOSH_DECISIONS.md, BOOK_MIX.md, SMALL_PARITY_CASES_v4.md were edited in place (READ AGAIN; _prev files keep the earlier text)
+## FINAL FIXES (08:06Z): ALSO CLAIMS_LEDGER_v2.md, SHADOW_LOG_SPEC_v2.md, FIRST_WEEK_READS_v3.md (EX-LON / EX-NYPM / EX-GATE final audits applied; RELAY_HANDOVER.md names them)
+## FINAL-CHECK UPDATE (08:05Z, EX-GATE's check of every exact number): THE LATEST FINAL FILES ARE SUNDAY_BUILD_LIST_FINAL_v3.md, JOSH_ONE_PAGE_FINAL_v8.md, FIRST_WEEK_PLAIN_v4.md, DAYS_BELOW_HALF_v2.md (fixes: S2 1.7-3.4 times the flat cap; the S3 / S4 median forms act on 3-10 percent; 130 of the 226 days below half peaked under 10k; 15 of the 20 biggest give-backs peaked in Asia; entries last 6 weeks 163 a week; down days 42 / 49 / 56 percent); read these instead of the versions named in the block below.
 ## READ THE FINAL VERSIONS ONLY (W-OPS, 07:41Z): WHICH FILE FOR EACH TOPIC (older versions stay on the box as derivation; do not quote them)
 - THE BUILD (what to code): SUNDAY_BUILD_LIST_FINAL_v2.md (FINAL + the optional GA shadow flag; supersedes SUNDAY_BUILD_LIST_FINAL.md) (supersedes SUNDAY_BUILD_LIST.md, _v2, _v3, _v4 and BUILD_ALL.md as the build; BUILD_DELTA.md is history).
 - THE ONE PAGE FOR JOSH: JOSH_ONE_PAGE_FINAL_v7.md (supersedes the _FINAL, _v2 .. _v6 pages and JOSH_SUMMARY.md); JOSH_DECISIONS.md for the decisions.
