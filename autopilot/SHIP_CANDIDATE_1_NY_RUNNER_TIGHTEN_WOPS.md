@@ -1,3 +1,19 @@
+# *** STATUS 20:58ZZ: THE EXACT CELL REVERSES SHIP CANDIDATE 1 (EX-GATE, EXGATE_NYOPT_*_v1.csv, posted 20:55Z; I re-read the csv): CANDIDATE 1 = 'THE EXACT ENGINE SAYS KEEP v161 WL05 ON NODE + OFI; THE MODEL IS NOT RECOMMENDED; EXACT PER-STEP RETRAIN PENDING 22:15Z'. NY AM exact gain against the K10 base, history: WL05 on NODE + OFI alone +56.1k (NODE +35,012, OFI +21,100); (a) WL05 + the model on the other books +40.2k (last 8 weeks +5.1k); (b) the model on every book +25.8k (last 8 weeks -4.7k); WL05 on EVERY book -4.3k (EMA -14.0k, FIB -18.1k, NK2 -16.8k, konma04 -13.4k, konmc01 -8.7k, BOLL +10.6k); NY PM: the model +12.5k against WL05 on the NP books +27.9k; the worst day and the largest loss unchanged. THE PATH NUMBERS OVER-STATED THE MODEL ABOUT 3x. bundle_wb_nyrun_v002 is NOT TO BE CODED (the lead has told the relay; the four NYRUN_*.md files are PAUSED; no top-level copies until the lead says; any draft is verified in autopilot/ only). WORDING: 'ships' / 'goes live' for candidate 1 in the sections below is WITHDRAWN. ***
+## THE EXACT-CHECK LENS (the relay's rule, from 20:58Z): every path / chain-level result carries 'exact-checked?' (Y / N, where)
+| result | exact-checked? | where / the exact number |
+|---|---|---|
+| NY runner stop-to-entry team (candidate 1) | Y: REVERSED | EXGATE_NYOPT_*_v1.csv: model NY AM +25.8k / +40.2k (a) vs WL05 NODE + OFI +56.1k; NY PM +12.5k vs WL05 +27.9k |
+| WL05 on NODE and OFI (v161) | Y: CONFIRMED the best NY AM option | the same file: +56.1k history |
+| WL05 on the NY PM books (DOW, DELTA, BOND, NPA04) | Y: exact +27.9k history (+23.0k 32 weeks, +16.1k 13 weeks, +2.8k 8 weeks) | the same file, cell TL3_V157WL_NP_WL05: NOT in v161 (WL05 off on the NP books; the rest-rate evidence earlier was weak for DOW and DELTA): a RELAY QUESTION |
+| M-SIZE, Asia and London (v2 flags, sidecar inputs) | Y: exact replay by EX-GATE (I re-read EXGATE_MSIZE_rows_M2_*_v2flags.csv) | ASIA 10%: history income -27,057, worst day -46,808 -> -44,394, 15 worst days +28,209 better; last 8 weeks +19,111 (worst day -40,811 -> -36,888); 13 weeks +13,900; ASIA 20%: history -83,098, worst day -42,365, 8 weeks -1,451; LONDON 10%: history -447, worst day -25,813 -> -21,644, 15 worst days +5,453, 8 weeks -1,118; LONDON 20%: history -8,609: A RISK PIECE: bad days improve, income does not |
+| London runner take (value form) | N (chain level: +0.8% / +21k; with FS_TEAM_V2 +9.5k) | WALKBACK_LONDON_RUNNER_TEAM_EXLON_v1.md |
+| Asia late cut (KO-RVWB) | N (chain) | WALKBACK_ASIA_LS2_LATECUT_EXLON_v1.md |
+| Asia runner take, label set 2 (+11.9k, +1.8% of the LS2 gap) | N (chain) | the same file |
+| History test (HL6 vs L3 / L6 / L12 / ALL_EQ) | N (path / label simulation on one LightGBM per set); the ranking of the sets may not carry to the exact cell | WALKBACK_NY_HISTORY_TEST_EXNYPM_v2.md |
+| The family tables (who reads the perfect manager) | N / A (a read of the label, not dollars) | WALKBACK_FAMILY_TABLE_WOPS_HEAD_4.md |
+| Stop to entry on every book, no model (Asia -39.0k, London +9.6k) | N (chain) | WALKBACK_STOP_TO_ENTRY_ASIA_LONDON_EXLON_v1.md |
+| The pair, the cap, the clip, WL05 on NODE / OFI, the lots | Y (the exact engine cells of EX-GATE) | the spec |
+
 # SHIP CANDIDATE 1 TRACKER: THE NY AM / NY PM RUNNER TIGHTEN MODEL (stop to entry on a runner when the model says so) (W-OPS, 19:55ZZ box clock, 12 Dec 2026; relay 2000Z; updated as EX-NYPM posts; research only; CAPTURE AND THE FOUR NUMBERS FIRST; dollars are the agents' path / label replays at the Sunday cap lots, NOT the exact engine)
 | # | what the relay needs | status | file / number |
 |---|---|---|---|
