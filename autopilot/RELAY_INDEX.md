@@ -10,6 +10,7 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 | # | file | owner | what it is | one-line verdict | last written (UTC) |
 |---|---|---|---|---|---|
 | 0 | BUILD_ALL.md | W-OPS | THE WHOLE-BOOK DESIGN IN ONE FILE: order of operations, the day-state form, the runner line, S3 / T1 / T2, M1 shadow, the roll rule, and where W-OPS / EX-LON / EX-NYPM differ | Read first for 'what to build' | 12 Dec 03:23Z |
+| 0b | R1_BY_MONTH.md | W-OPS | Equal-income delta by calendar month (13 months) for each headline piece + the plain fast-market clip in the whole-book engine on three windows | Month by month the pieces are lumpy, not decaying; the clip holds on tape and after selection | 12 Dec 03:29Z |
 | 1 | R1_FINAL_TABLE.md | W-OPS | ONE PAGE: bare / cap / R1-core / T2 AM / R1-full / asymmetric cap alone / V3 + R1' on tape, after selection, live; equal-income deltas | The cap is the lever; the asymmetric day-state cap is above the frontier on the tape; R1-core on the line; live confirms nothing | 12 Dec 03:03Z |
 | 2 | NY_ONE_PAGE_FOR_JOSH.md | EX-NYPM | NY in plain words for Josh | Read first for the NY side | 12 Dec 03:13Z |
 | 3 | R1_CAP_DIAL.md | W-OPS | The dial: asymmetric cap base 8k to 21.6k (low leg half): objective columns first, income last, tape / after selection / live | Pick the level; 12k / 6k keeps the income of a flat 10k with a worst day -141k vs -207k | 12 Dec 03:13Z |
@@ -53,3 +54,5 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 10. THE LIVE WINDOW AS EVIDENCE FOR ANY PIECE: 17 days, three days carry the set's live gain; every R1 design is below the live cap-only frontier.
 
 11. THE FIRST KO-FIB READING OF THE ASYMMETRIC CAP: the tightening costs the KO-FIB runners -135k against cap-only 10k; exempting the runner books (target >= 2 x stop: KO-FIB, KO-FADE) from the TIGHTENING fixes that cost (KO-FIB +40k) but takes the frontier gain down from +65k / +83k / +91k to +31k / +11k / +15k on the tape and below the frontier after selection: the gain and the cost come from the same KO-FIB tightening (R4_runner_exempt.py, MORNING.md).
+
+LAST WRITTEN 03:29Z 12 Dec: NY numbers corrected for EX-NYPM's 03:28Z bracket finding (relay-bracket R1': 50% | +24.7k | +82.1k on 12 months; 65% | +66.6k | +64.5k after selection; entry 27 SIDECAR_NY_FINAL_SHEET.md quotes the old ones until he updates it); W-OPS files unaffected (BT table 25 of 25 identical to the relay table).

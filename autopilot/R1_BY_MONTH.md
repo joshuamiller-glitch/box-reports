@@ -1,0 +1,72 @@
+# R1 BY MONTH (W-OPS, 12 Dec 2026; research only; tape-level, 22 books at the relay table's plan lots, costs 0.242 pt/lot, NOT the exact engine)
+QUESTION: is the 'tape-positive, after-selection / live negative' pattern of every size piece a REGIME SHIFT (Oct-Dec 2026 differs) or a TREND OF DECAY? METHOD: each piece is run once over the whole tape (states, S3, day state carry across days as live); trades are then split by EXIT month; for each month the piece's worst day and max drawdown (closed-trade equity restarted at the month start) are compared at EQUAL MONTH INCOME with the cap-only frontier of THAT month (caps 3k..20k interpolated). Each cell = worst-day delta / max-drawdown delta in thousands of dollars, positive = better than the cap-only frontier. '*' = the piece's month income is outside the month's cap ladder (clamped). The tape holds 13 calendar months (Dec 2025 - Dec 2026; Dec 2026 = 9 trading days to 11 Dec), not 14. The flat cap column is against the BARE book (not a frontier): it is mechanical and positive every month. The run column is not defined month by month and is left out. Months are small samples: one bad day moves a cell by 50-100k.
+## THE TABLE (k dollars; worst day / max drawdown)
+| month | bare income | flat cap 10k vs bare | asym 12k/6k | asym 15k/7.5k runner-exempt | S3 8k (cap 10k) | T1 (cap 10k) | clip R/2 x0.5 Asia/London (cap 10k) | clip R/2 x0.5 all 22 books (cap 10k) |
+|---|---|---|---|---|---|---|---|---|
+| 2025-12 | +236k | +121 / +172 | +94 / +130* | +71 / +65* | -64 / -133 | -16 / -62 | +43 / +73 | +8 / +14 |
+| 2026-01 | +833k | +57 / +263 | +19 / +25 | +20 / +26 | +29 / +48 | -10 / +1 | +16 / +67 | +41 / +102 |
+| 2026-02 | +353k | +155 / +280 | +12 / +5 | +5 / -15 | -20 / +68 | -14 / -28 | +47 / +115 | +28 / +101 |
+| 2026-03 | +584k | +142 / +400 | +98 / +291 | +90 / +266 | +30 / +110 | -1 / +17 | +1 / -12 | +23 / +123 |
+| 2026-04 | +703k | +65 / +222 | +8 / +4 | +22 / +42 | -12 / -18 | -17 / -50 | -12 / -46 | +2 / +5 |
+| 2026-05 | +1656k | +25 / +45 | +18 / +20 | +8 / +28 | +17 / +2 | -18 / -26 | +16 / +21 | +23 / +19 |
+| 2026-06 | +2209k | +198 / +216 | +35 / +7 | +66 / +68 | -53 / -63 | -2 / -2 | +0 / -4 | -45 / -56 |
+| 2026-07 | +1142k | +106 / +173 | -27 / -162 | -8 / -88 | +4 / +4 | -33 / -104 | -6 / +15 | -32 / -40 |
+| 2026-08 | +795k | +77 / +218 | +19 / +44 | +25 / +59 | +13 / +15 | -24 / -94 | +19 / +29 | +18 / +76 |
+| 2026-09 | +776k | +76 / +164 | +19 / -26 | +30 / -4 | -21 / -49 | -8 / -7 | -6 / -9 | -21 / -43 |
+| 2026-10 | +1312k | +47 / +121 | +3 / -8 | -13 / -11 | +18 / +16 | -24 / -49 | -14 / +34 | -3 / +13 |
+| 2026-11 | +602k | +40 / +131 | +78 / +130 | +54 / +60 | +108 / +243 | -14 / -5 | +51 / +170 | +82 / +195 |
+| 2026-12 | -286k | +158 / +357 | +48 / +83 | +75 / +96 | -17 / -30 | +50 / +97 | -3 / +37 | +16 / +70 |
+
+
+## ONE LINE PER PIECE
+- flat cap 10k vs bare: worst day positive in 13 of 13 months, max DD positive in 13 of 13, both in 13; last 3 months (2026-10,2026-11,2026-12): worst day +47/+40/+158, max DD +121/+131/+357 (k$); first 10 months mean worst day +102.3k, max DD +215.4k; last 3 mean +81.7k / +202.9k
+- asym 12k/6k: worst day positive in 12 of 13 months, max DD positive in 10 of 13, both in 10; last 3 months (2026-10,2026-11,2026-12): worst day +3/+78/+48, max DD -8/+130/+83 (k$); first 10 months mean worst day +29.6k, max DD +33.8k; last 3 mean +42.9k / +68.1k
+- asym 15k/7.5k runner-exempt: worst day positive in 11 of 13 months, max DD positive in 9 of 13, both in 9; last 3 months (2026-10,2026-11,2026-12): worst day -13/+54/+75, max DD -11/+60/+96 (k$); first 10 months mean worst day +33.0k, max DD +45.0k; last 3 mean +38.7k / +48.3k
+- S3 8k (cap 10k): worst day positive in 7 of 13 months, max DD positive in 8 of 13, both in 7; last 3 months (2026-10,2026-11,2026-12): worst day +18/+108/-17, max DD +16/+243/-30 (k$); first 10 months mean worst day -7.7k, max DD -1.7k; last 3 mean +36.5k / +76.5k
+- T1 (cap 10k): worst day positive in 1 of 13 months, max DD positive in 3 of 13, both in 1; last 3 months (2026-10,2026-11,2026-12): worst day -24/-14/+50, max DD -49/-5/+97 (k$); first 10 months mean worst day -14.4k, max DD -35.5k; last 3 mean +3.7k / +14.5k
+- clip R/2 x0.5 Asia/London (cap 10k): worst day positive in 8 of 13 months, max DD positive in 9 of 13, both in 6; last 3 months (2026-10,2026-11,2026-12): worst day -14/+51/-3, max DD +34/+170/+37 (k$); first 10 months mean worst day +11.9k, max DD +25.0k; last 3 mean +11.3k / +80.2k
+- clip R/2 x0.5 all 22 books (cap 10k): worst day positive in 9 of 13 months, max DD positive in 10 of 13, both in 9; last 3 months (2026-10,2026-11,2026-12): worst day -3/+82/+16, max DD +13/+195/+70 (k$); first 10 months mean worst day +4.6k, max DD +30.2k; last 3 mean +31.7k / +92.7k
+
+## MONTH FACTS (bare book)
+- 2025-12 trades 549 bare income 236k worst day -255k; down days 9 of 16; KO-FIB bare 2k
+- 2026-01 trades 826 bare income 833k worst day -135k; down days 7 of 21; KO-FIB bare 183k
+- 2026-02 trades 1038 bare income 353k worst day -239k; down days 11 of 20; KO-FIB bare -218k
+- 2026-03 trades 1241 bare income 584k worst day -277k; down days 12 of 27; KO-FIB bare 148k
+- 2026-04 trades 821 bare income 703k worst day -156k; down days 9 of 27; KO-FIB bare 295k
+- 2026-05 trades 1081 bare income 1656k worst day -137k; down days 9 of 26; KO-FIB bare 57k
+- 2026-06 trades 1520 bare income 2209k worst day -363k; down days 5 of 26; KO-FIB bare 32k
+- 2026-07 trades 1458 bare income 1142k worst day -219k; down days 11 of 27; KO-FIB bare -8k
+- 2026-08 trades 903 bare income 795k worst day -172k; down days 10 of 25; KO-FIB bare 44k
+- 2026-09 trades 939 bare income 776k worst day -170k; down days 10 of 26; KO-FIB bare -58k
+- 2026-10 trades 1104 bare income 1312k worst day -106k; down days 9 of 26; KO-FIB bare -115k
+- 2026-11 trades 972 bare income 602k worst day -247k; down days 8 of 19; KO-FIB bare 113k
+- 2026-12 trades 314 bare income -286k worst day -216k; down days 6 of 9; KO-FIB bare -110k
+
+## READING (regime or decay?)
+- NO MONOTONE DECAY. The asymmetric caps are positive on the worst day in 12 / 11 of 13 months and their last-3-months mean (+43k / +39k worst day) is no lower than the first-10 mean (+30k / +33k); their max-drawdown cells are negative in Jul and Oct 2026 (-162k / -8k for 12k/6k) and positive in Nov and Dec. The pieces' monthly signs flip month to month: that is NOISE PLUS A FEW BIG DAYS, not a trend. S3 is positive in 7 of 13 months and its Nov 2026 cell (+108k / +243k) carries it; without Nov it is about zero. T1 is NEGATIVE on this month-by-month view in 12 of 13 months on the worst day (the full-stop dollars gain it shows elsewhere is not a worst-day / drawdown gain at equal income).
+- REGIME LIGHT: Oct 2026 is the month where the day-state pieces fail (asym 12k/6k +3 / -8, runner-exempt -13 / -11) and the KO-FIB runner bare income is -115k (a runner streak, also Sep -58k, Dec -110k; Feb -218k); Oct has the lowest bare worst day of the year (-106k: few big stop days), so a worst-day cut has little to cut. Nov has the largest worst day outside Jun / Mar (-247k) and every piece but T1 gains there. So the recent-window negative is a MATTER OF WHICH MONTHS ARE IN IT: Oct (little to cut, KO-FIB streak) is against the pieces, Nov / Dec for the most part are for them.
+- THE AFTER-SELECTION WINDOW (31 Oct - 11 Dec) AND THE MONTH CUTS DISAGREE (asym 12k/6k: window -17k..-63k.. vs Nov +78k / +130k, Dec +48k / +83k by month): I have NOT reconciled this; two differences are known: the window is ONE equity path with a cap ladder whose income is +0.25M (small base, flat ladder), the month cut restarts drawdown each month; and the window joins the Oct 31 - Nov 12 stretch. Treat the window verdict (below frontier) and the month verdict (no decay) as BOTH uncertain: the sample is 6 weeks.
+## BOTTOM LINE: the size pieces are not decaying; they are lumpy (a handful of days per piece), so a 6-week negative is inside the month-to-month spread of every piece. What would show decay is a run of 3+ consecutive negative months: only T1 (worst day) and the runner-exempt cap (Sep-Oct: -4/-11 on max DD) show a short one; none lasts beyond 2 months.
+
+## THE PLAIN FAST-MARKET CLIP IN THE WHOLE-BOOK ENGINE (22 books, equal income vs the cap-only frontier of the window; code R1_CLIP_WINDOWS.py; the clip = after the cap, lots x factor (round half up, min 1) when range2 > R / div, range2 = high - low of the two COMPLETED 1-minute NQ bars before the fill's minute; EX-LON's definition; the live v157 definition is NOT confirmed)
+Cell = EQ delta worst day / run / max drawdown in dollars (positive = better), then acts-on share. All with the cap 10k as base unless marked.
+- TAPE 12 MONTHS | cap 10k + clip R/2 x0.5 (Asia/London) | acts 14% | worst day -165896 (cap10k -207492) run -267023 (-336507) maxDD 481481 (528316) income 5919916 (6037917) fullstop$ -31441604 (-34538979) | EQ +36894 / +62432 / +34307
+- TAPE 12 MONTHS | cap 10k + clip R/2 x0.5 (all 22) | acts 37% | worst day -148223 (cap10k -207492) run -234632 (-336507) maxDD 407552 (528316) income 5472609 (6037917) fullstop$ -27760651 (-34538979) | EQ +36745 / +68094 / +60748
+- TAPE 12 MONTHS | cap 10k + clip R/3 x0.5 (Asia/London) | acts 23% | worst day -166685 (cap10k -207492) run -264343 (-336507) maxDD 478005 (528316) income 5475435 (6037917) fullstop$ -29695969 (-34538979) | EQ +18396 / +38552 / -9404
+- TAPE 12 MONTHS | cap 10k + clip R/2 x0.33 (Asia/London) | acts 14% | worst day -149184 (cap10k -207492) run -262992 (-336507) maxDD 463282 (528316) income 5849867 (6037917) fullstop$ -30146816 (-34538979) | EQ +50815 / +62277 / +45069
+- TAPE 12 MONTHS | cap 10k + clip R/2 x0.5 (Asia/London, runners exempt) | acts 10% | worst day -218383 (cap10k -207492) run -317800 (-336507) maxDD 502506 (528316) income 5783142 (6037917) fullstop$ -33234263 (-34538979) | EQ -21041 / +3482 / -1238
+- TAPE 12 MONTHS | asym 12k/6k + clip R/2 (Asia/London) | acts 14% | worst day -111792 (cap10k -207492) run -204365 (-336507) maxDD 388534 (528316) income 6094785 (6037917) fullstop$ -31214462 (-34538979) | EQ +97544 / +135055 / +145146
+- AFTER SELECTION | cap 10k + clip R/2 x0.5 (Asia/London) | acts 36% | worst day -180122 (cap10k -245582) run -183579 (-326094) maxDD 277952 (417297) income 265598 (264939) fullstop$ -3311839 (-4104862) | EQ +66091 / +143239 / +140272
+- AFTER SELECTION | cap 10k + clip R/2 x0.5 (all 22) | acts 64% | worst day -130967 (cap10k -245582) run -187957 (-326094) maxDD 236482 (417297) income 226644 (264939) fullstop$ -2850734 (-4104862) | EQ +63785 / +77736 / +102466
+- AFTER SELECTION | cap 10k + clip R/3 x0.5 (Asia/London) | acts 47% | worst day -185730 (cap10k -245582) run -185832 (-326094) maxDD 283222 (417297) income 283538 (264939) fullstop$ -3078483 (-4104862) | EQ +77671 / +160712 / +160250
+- AFTER SELECTION | cap 10k + clip R/2 x0.33 (Asia/London) | acts 36% | worst day -157443 (cap10k -245582) run -192177 (-326094) maxDD 242847 (417297) income 264808 (264939) fullstop$ -2970328 (-4104862) | EQ +87965 / +133710 / +174181
+- AFTER SELECTION | cap 10k + clip R/2 x0.5 (Asia/London, runners exempt) | acts 25% | worst day -232609 (cap10k -245582) run -302839 (-326094) maxDD 375261 (417297) income 265328 (264939) fullstop$ -3796878 (-4104862) | EQ +13345 / +23682 / +42583
+- AFTER SELECTION | asym 12k/6k + clip R/2 (Asia/London) | acts 36% | worst day -133208 (cap10k -245582) run -204365 (-326094) maxDD 248514 (417297) income 313031 (264939) fullstop$ -3102999 (-4104862) | EQ +155833 / +160017 / +232528
+- LIVE 333 | cap 10k + clip R/2 x0.5 (Asia/London) | acts 21% | worst day -6443 (cap10k -13737) run -6443 (-13737) maxDD 43872 (45682) income 182181 (192577) fullstop$ -325150 (-381144) | EQ +2340 / +2340 / -4401
+- LIVE 333 | cap 10k + clip R/2 x0.5 (all 22) | acts 51% | worst day -5570 (cap10k -13737) run -5570 (-13737) maxDD 33611 (45682) income 167351 (192577) fullstop$ -281197 (-381144) | EQ +1827 / +1827 / +3580
+- LIVE 333 | cap 10k + clip R/3 x0.5 (Asia/London) | acts 34% | worst day -16980 (cap10k -13737) run -16980 (-13737) maxDD 43872 (45682) income 155652 (192577) fullstop$ -305402 (-381144) | EQ -10675 / -10675 / -8478
+- LIVE 333 | cap 10k + clip R/2 x0.33 (Asia/London) | acts 21% | worst day -5570 (cap10k -13737) run -6378 (-13737) maxDD 43872 (45682) income 170282 (192577) fullstop$ -303483 (-381144) | EQ +2101 / +1293 / -6229
+- LIVE 333 | cap 10k + clip R/2 x0.5 (Asia/London, runners exempt) | acts 14% | worst day -6195 (cap10k -13737) run -6195 (-13737) maxDD 43872 (45682) income 193814 (192577) fullstop$ -372095 (-381144) | EQ +12340 / +12340 / +9115
+- LIVE 333 | asym 12k/6k + clip R/2 (Asia/London) | acts 21% | worst day -14182 (cap10k -13737) run -14182 (-13737) maxDD 51275 (45682) income 174212 (192577) fullstop$ -355438 (-381144) | EQ -6142 / -6142 / -13028
+
+READ (clip): IT HOLDS IN MY ENGINE. Asia / London only, R/2, x0.5: tape +36.9k worst day / +62.4k run / +34.3k max DD at EQUAL income (acts on 14% of entries; EX-LON's 27% is on his ten books only, mine is 22 books' entries with the NY books left out); after selection +66.1k / +143.2k / +140.3k (acts on 36%); live (333 fills, which already contain v157) +2.3k / +2.3k / -4.4k: neutral, as expected when the live baseline already has the clip. Extended to ALL 22 books (NY too): tape +36.7k / +68.1k / +60.7k, after selection +63.8k / +77.7k / +102.5k, live +1.8k / +1.8k / +3.6k: the NY books carry extra drawdown gain (+26k on the tape). A smaller factor (x0.33) gives +50.8k / +62.3k / +45.1k on the tape and +88.0k / +133.7k / +174.2k after selection (costs 70k income more than x0.5 on the tape; live -). R/3 is worse on the tape (income -0.56M, max DD -9.4k). RUNNERS EXEMPT (no clip on KO-FIB / KO-FADE): the gain is gone on the tape (-21.0k / +3.5k / -1.2k): AS EX-LON SAID, THE CLIP'S VALUE IS KO-FIB (the book that most often enters a fast market). The clip on top of the asymmetric 12k/6k cap: +97.5k / +135.1k / +145.1k on the tape (best of anything tested), +155.8k / +160.0k / +232.5k after selection, live -6.1k / -6.1k / -13.0k (the clip acts twice on top of the live v157 clip). So the clip IS the one piece positive on tape AND after selection in my engine too; it needs the exact live definition to re-run the live rows; the month table above for 'clip' shows 8 of 13 (Asia / London) and 9 of 13 (all 22) months positive on the worst day, 9 / 10 on max drawdown, last 3 months: max drawdown +34 / +170 / +37k (Asia / London).

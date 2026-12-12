@@ -1,0 +1,17 @@
+# RELAY QUESTIONS, ALL IN ONE LIST (EX-LON merge of AL_RELAY_QUESTIONS.md, EX-NYPM's NY questions and W-OPS's bracket / sidecar questions; 12 Dec; W-OPS: add as RELAY_INDEX.md entry 1). Format: Q | why | who needs it | assumed meanwhile
+1. CLIP DEFINITION (Asia / London, v157): range of what, which window (last-print high-low over 120 s before the fill, or 1-minute bars), threshold (R/2?), factor (0.5?), and per fill lots before / after | the 149 live fills (v22-v153) match every variant only at chance | EX-LON, W-OPS | 2 completed 1-minute bars, range > R/2, x 0.5 after the cap
+2. AS-PNF EXIT RULE (stop 45, no target): trail distance and arm point | live fills look like a trailing 45; stop-only vs trailing differ in income and full stops | EX-LON | stop-only base, trailing shown
+3. LO-BOND BRACKET: live shows +60 Target and -120 stop, the table says none | the book's T drives T1, the half at T/2 and the bundle inputs | EX-LON, W-OPS | 120 / 60
+4. LO-IMB BRACKET: live shows +45 Target fills | same; plus no tape list | EX-LON | 45 target, stop as table
+5. EVENT FILES for LO-IMB, NP-WICK, NY-RSI (no training rows, per-trade bracket for NP-WICK) | the books cannot be scored or replayed without entries | EX-LON, EX-NYPM, W-OPS | left out of every number
+6. RUNNER LINE: KO-FIB and KO-FADE exempt from T1 (line A), not "sell half on the runner too" (line C) | line C cost more on the tape | EX-LON, W-OPS | line A
+7. PACE M FOR AGE: the value the strategy uses (trained KO-RVWB 35, KO-FIB 35, KO-V3B16 64, others = table) | age input of the small bundle | W-OPS, EX-LON, EX-NYPM | trained values
+8. hr / TOBELL: ET clock hour at the decision second counted from the fill print; tobell (26-hr)x60 Asia evening, (2-hr)x60 Asia after midnight, (8.5-hr)x60 London, NY 960 - minute; confirm live uses these | parity cases matched to 0.0 on research side | EX-LON, EX-NYPM, EX-GATE | as written
+9. LIVE DAY KEY: trading day from 23:00Z, closed trades with exit before the entry, whole book (SIZE_RULES_SPEC section 9); one key for Asia / London and NY | S3, S4 and the day-state cap read it | EX-LON, EX-NYPM, W-OPS | 23:00Z key
+10. NP-BOND LIVE BRACKET: stop 120 or 60, target none or 60 | the small bundle was trained at 60 / 60; table 120 / ref 120 | EX-NYPM, W-OPS | 60 / 60 fed, table R for sizing
+11. NP-DOW LIVE STOP: 80 or 40 | trained at 40 / 40; cap, sell half and scores all read R | EX-NYPM, W-OPS | R = 80 (table), bundle fed 40 only if live is 40
+12. T FOR 'NONE' BOOKS (NY-OFI, NP-DOW, NP-BOND, AS-PNF, NY-NODE, LO-IMB, LO-BOND): which reference distance the strategy feeds as T | the bundle wants T = table reference distance; T/2 and T/6 rules depend on it | W-OPS, EX-LON, EX-NYPM | table reference distance
+13. SIDECAR ROLL AND WINDOWS: confirm the ROLL_RESET rows and contract id on every row (SHADOW_LOG_SPEC section 1e) | the bar runs on live rows | W-OPS | as specced
+14. SHADOW LOG: can the strategy write the Asia / London section L (SHADOW_LOG_SPEC.md) and the NY section K, including the shadow bare result after M1 / T1 / clip actions | week-2 tests need the paired bare result | W-OPS, EX-LON, EX-NYPM | not available until confirmed; tests wait
+15. LIVE S3 READING: same-side closed loss >= 8k of any table book within 1 h, build's own result; cap then half order | live vs tape ordering mismatch was found once | EX-LON, W-OPS | as written
+16. EXACT ROWS (EX-GATE R1 rows ~04:30Z) | every number here is tape / chain-level | all | tape numbers stand until rows land

@@ -1,0 +1,11 @@
+# ASIA / LONDON QUESTIONS FOR THE RELAY, IN ONE PLACE (EX-LON, Sat 12 Dec; ten lines; W-OPS merges with EX-NYPM's list)
+1. CLIP DEFINITION: I found that the 149 live fills (builds v22-v153, none on v157) cannot identify it: every variant I tried matches live halving 42-59 percent (chance). NEED: the range window and source (last-print high-low over 120 s before the fill, or 1-minute bars), the threshold (R/2?), the factor (0.5?), and per fill the lots before and after the clip for v157 onward.
+2. AS-PNF EXIT: live fills look like a trailing stop 45 points behind the best, the table says no target. Found: stop-only and trailing 45 both run, stop-only is my base. NEED: the live exit rule in one line (trail distance, arm point).
+3. LO-BOND BRACKET: live has +60 Target and -120 stop, the table says none. Found: tape list uses 120/60. NEED: confirm 120 stop / 60 target is the live bracket.
+4. LO-IMB BRACKET: live shows +45 Target fills, no tape list in my chain. Found: only 13 live fills. NEED: the live stop and target, and the signal times.
+5. LO-IMB / NP-WICK EVENT DATA: I have no event list for either. NEED: the entry-event list (time, side) for 12 months, or say they stay out of my numbers.
+6. RUNNER LINE (A vs C): KO-FIB and KO-FADE are exempt from T1 (line A); line C (sell half on the runner too) was worse on the tape. NEED: confirm A is what the live strategy does.
+7. PACE M FOR AGE: I did not test an age-based pace; NEED the definition of pace M and the age field you want it read on, or drop it.
+8. hr / TOBELL: I use ET clock hour at the decision second counted from the fill print, tobell = (26-hr)x60 Asia evening, (2-hr)x60 Asia after midnight, (8.5-hr)x60 London; parity cases in AL_SMALL_PARITY_CASES_200.csv matched to 0.0. NEED: confirm these are the live definitions.
+9. LIVE DAY KEY: my day state runs from 23:00Z, closed trades with exit before the entry, whole book (SIZE_RULES_SPEC section 9); W-OPS ranks UTC exit days. NEED: the live day key that S4 and the daily cap use.
+10. EXACT ROWS: EX-GATE's exact R1 rows are pending (~04:30Z); my numbers are tape / chain-level until they land. NEED: the row files when ready, and the live S3 reading (same-side loss of any table book, 8k, 1 h).

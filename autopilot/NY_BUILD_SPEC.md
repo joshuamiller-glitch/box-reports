@@ -1,5 +1,7 @@
 # NY BUILD SPEC R1' (EX-NYPM, 12 Dec 2026): what the strategy does on the NY books, in code order. Research only. Path-level (tape) evidence, not exact: every number is in MORNING.md and autopilot/EXNYPM_*_lines.txt.
 
+CORRECTION 12 Dec: all numbers below are on my path brackets for NP-DOW (stop 40) and NP-BOND (stop 60). With the relay's brackets (NP-DOW 80 / ref 40, NP-BOND 120 / ref 120) R1' recommended: 12 months 50 percent of bare income, worst day +24.7k and drawdown +82.1k better than the flat cap-only frontier (not +61.9k / +136.6k); after selection 65 percent, +66.6k / +64.5k. Still above the frontier in every window. Table autopilot/EXNYPM_dow80_lines.txt.
+
 Books covered: AM = NY-NODE, NY-FIB, NMC01 / konmc01, NY-BOLL, NK2 / KO-NK2, NY-EMA, NMA04 / konma04, NY-OFI. PM = NP-DELTA, NP-DOW, NP-BOND, NPA04 / KO-NPA04. Plan lots (relay table): NY-OFI 9, NP-DOW 18, NP-DELTA 18, NP-BOND 12, NY-FIB 6, NY-BOLL 6, NY-NODE 18, NY-EMA 6, NMC01 12, NMA04 3, NPA04 6, NK2 3. Dollars = points x lots x 20.
 
 ## (a) S1, the asymmetric cap, at every entry
