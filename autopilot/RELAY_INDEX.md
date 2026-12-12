@@ -11,6 +11,8 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
 | 0000000000000000000 | BOOK_MIX.md | W-OPS | Daily-result correlations of the books, each book's marginal drawdown / worst day at the 10k cap, which books add drawdown without income | The relay's book-mix question | 12 Dec 05:34Z |
+| 00000000000000000000000 | SUNDAY_BUILD_LIST_v3.md | W-OPS | The build list v3: exact redundancy map filled, W-OPS vs EX-GATE table, item-2 shadow (N2), DO NOT BUILD, roll line | Code from this | 12 Dec 06:03Z |
+| 0000000000000000000000 | TAPE_TO_EXACT.md | W-OPS | How much to trust a tape number: one line per piece (tape vs exact, ratio, verdict) | Read before quoting any tape number | 12 Dec 06:03Z |
 | 000000000000000000000 | SUNDAY_BUILD_LIST_v2.md | W-OPS | The build list v2 DRAFT: answers to v158, do-not-build block, exact-pending markers, roll line | Code from this (after the exact rows land) | 12 Dec {N} |
 | 00000000000000000000 | JOSH_ONE_PAGE_FINAL_v7.md | W-OPS | The one page v7 (exact clip frontier, clip on real keys) | READ THIS ONE | 12 Dec 05:47Z |
 | 00000000000000000000 | REAL_BOOK_CAP_DIAL_v3.md | W-OPS | Exact ladder (5 caps) beside the exact real-book dial and the clip rows | The dial for Josh | 12 Dec 05:47Z |
