@@ -1,3 +1,57 @@
-# RERUN TABLE 13:40Z: universe 5824 | landed 5821 | running 0 | pending 3 | LOST-suspect 0
+# RERUN TABLE 13:45Z: universe 5824 | landed 5821 | running 0 | pending 3 | LOST-suspect 0
 
 LOST = 0
+
+SIG CHECK all landed: sig-not-current/no-lease 90, run<60s 2; sample30: sig current 30/30, run time min/median/max 92/190/247 s
+TL3_ASI_Mac97d189_RA7 202608 lease-sig-not-current
+TL3_ASI_Mac97d189_RA7 202609 lease-sig-not-current
+TL3_ASI_Mac97d189_RA7 202610 lease-sig-not-current
+TL3_ASI_Le2c8f026_RA7 202605 lease-sig-not-current
+TL3_ASI_Le2c8f026_RA7 202606 lease-sig-not-current
+TL3_ASI_Le2c8f026_RA7 202607 lease-sig-not-current
+TL3_ASI_Le2c8f026_RA7 202608 lease-sig-not-current
+TL3_ASI_Le2c8f026_RA7 202609 lease-sig-not-current
+TL3_ASI_Le2c8f026_RA7 202610 lease-sig-not-current
+TL3_ASI_L9e7d6c04_RA7 202605 lease-sig-not-current
+TL3_ASI_L9e7d6c04_RA7 202606 lease-sig-not-current
+TL3_ASI_L9e7d6c04_RA7 202607 lease-sig-not-current
+TL3_ASI_M218a296d_RA7 202605 lease-sig-not-current
+TL3_ASI_M218a296d_RA7 202606 lease-sig-not-current
+TL3_ASI_M218a296d_RA7 202607 lease-sig-not-current
+TL3_ASI_M218a296d_RA7 202608 lease-sig-not-current
+TL3_ASI_M218a296d_RA7 202609 lease-sig-not-current
+TL3_ASI_M218a296d_RA7 202610 lease-sig-not-current
+TL3_ASI_M29388e71_RA7 202605 lease-sig-not-current
+TL3_ASI_M29388e71_RA7 202606 lease-sig-not-current
+TL3_ASI_M29388e71_RA7 202607 lease-sig-not-current
+TL3_ASI_M9f2dbd8d_RA7 202605 lease-sig-not-current
+TL3_ASI_M9f2dbd8d_RA7 202606 lease-sig-not-current
+TL3_ASI_M9f2dbd8d_RA7 202607 lease-sig-not-current
+TL3_ASI_M9f2dbd8d_RA7 202608 lease-sig-not-current
+TL3_ASI_M9f2dbd8d_RA7 202609 lease-sig-not-current
+TL3_ASI_L64ac848a_RA7 202605 lease-sig-not-current
+TL3_ASI_L64ac848a_RA7 202606 lease-sig-not-current
+TL3_ASI_L64ac848a_RA7 202607 lease-sig-not-current
+TL3_ASI_L64ac848a_RA7 202608 lease-sig-not-current
+TL3_ASI_L64ac848a_RA7 202609 lease-sig-not-current
+TL3_ASI_L64ac848a_RA7 202610 lease-sig-not-current
+TL3_ASI_M8ee9c7bb_RA7 202605 lease-sig-not-current
+TL3_ASI_M8ee9c7bb_RA7 202606 lease-sig-not-current
+TL3_ASI_M8ee9c7bb_RA7 202607 lease-sig-not-current
+TL3_ASI_M8ee9c7bb_RA7 202608 lease-sig-not-current
+TL3_ASI_M8ee9c7bb_RA7 202609 lease-sig-not-current
+TL3_ASI_Lf307db8d_RA7 202605 lease-sig-not-current
+TL3_ASI_Mee906eae_RA7 202605 lease-sig-not-current
+TL3_ASI_Mee906eae_RA7 202606 lease-sig-not-current
+TL3_ASI_Mee906eae_RA7 202607 lease-sig-not-current
+TL3_ASI_Mc02f379a_RA7 202605 lease-sig-not-current
+TL3_ASI_Mc02f379a_RA7 202606 lease-sig-not-current
+TL3_ASI_Mc02f379a_RA7 202607 lease-sig-not-current
+TL3_ASI_Mc02f379a_RA7 202608 lease-sig-not-current
+TL3_ASI_Mc02f379a_RA7 202609 lease-sig-not-current
+TL3_ASI_Mc02f379a_RA7 202610 lease-sig-not-current
+TL3_ASI_M7d3db615_RA7 202605 lease-sig-not-current
+TL3_ASI_M7d3db615_RA7 202606 lease-sig-not-current
+TL3_ASI_M7d3db615_RA7 202607 lease-sig-not-current
+TL3_NYE_L772485df_RK7 202610 26s
+TL3_NYE_L1a2c2c00_RK7 202606 17s
