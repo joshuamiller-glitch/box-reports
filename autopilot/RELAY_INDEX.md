@@ -1,6 +1,8 @@
 # RELAY INDEX (W-OPS, 12 Dec 2026; research only): every top-level file the relay should read, in order of importance
 Times are the file modification times on the lead box (UTC). The relay cannot open folders or .csv / .json: Josh moves the bundle himself (/mnt/l2/l2vast/_bundles/bundle_v005b_small is the install; v002-v004 are reference). Owner: W-OPS = the box analyst; EX-LON = Asia / London; EX-NYPM = NY.
 
+## FINAL SET (v10h, 13:11Z 12 Dec): RELAY_HANDOVER_v10h.md, SUNDAY_BUILD_LIST_FINAL_v10h.md (pair block: code against PAIR_SPEC_TEST_VECTORS.csv; spec AL_PAIR_RULE_SPEC_v2.md; the live replay in two honest lines), JOSH_ONE_PAGE_FINAL_v11h.md, FIRST_WEEK_READS_v9g.md (check 16: what a bad first week looks like), FIRST_NIGHT_CHECKLIST_v4.md, SPEC_LINES_RECONCILED.md, AL_PAIR_LIVE_REPLAY.md, WHIPSAW_LEADS_VERDICT_v6.md. v10g block below superseded.
+
 ## FINAL SET (v10g, 13:07Z 12 Dec): as v10f with RELAY_HANDOVER_v10g.md, SUNDAY_BUILD_LIST_FINAL_v10g.md, JOSH_ONE_PAGE_FINAL_v11g.md, FIRST_WEEK_READS_v9f.md, FIRST_NIGHT_CHECKLIST_v4.md (also top level), SPEC_LINES_RECONCILED.md (ONE set of fail lines p1-p5 / f1-f6, the order, the same-second rule, the three log lines), AL_PAIR_RULE_SPEC.md (EX-LON), WHIPSAW_LEADS_VERDICT_v6.md. v10f block below superseded.
 
 ## FINAL SET (v10f, 13:04Z 12 Dec): RELAY_HANDOVER_v10f.md, SUNDAY_BUILD_LIST_FINAL_v10f.md (THE PAIR: RUN THE PAIR), JOSH_ONE_PAGE_FINAL_v11f.md, FIRST_WEEK_READS_v9e.md (check 15 = the pair), FIRST_NIGHT_CHECKLIST_v3.md (row 12 = the pause), WHIPSAW_LEADS_VERDICT_v6.md; NM7 LOG ONLY; the rest as v10. v10e block below superseded.
