@@ -1,0 +1,8 @@
+# KO-RVWB LATE CUT-ALL: DIAL TABLE AND M-ROOM VETO (EX-LON, v1, chain level, 12 Dec 2026)
+LEAD WITH THE RESULT. KO-RVWB, trade older than 300 s and not at the half, cut all at the next print when the v8G cut-loser hazard score is in the top 5 % of training per-trade maxima (dial LOW). Unseen months Jan-Dec 2026 (714 KO-RVWB trades). Chain level (about 0.2-0.7 of exact). Book-level numbers (days and worst day are KO-RVWB only):
+| model | veto | d_income (12 mo) | acts per week | worst day (book) engine -> rule | 15 worst days | largest loss |
+|---|---|---|---|---|---|---|
+| RF | none | +55,879 | 0.6 | -21,914 -> -21,914 | +11.5k | -9,839 (same) |
+| XGB | none | +43,269 | 0.6 | -21,914 -> -24,274 | +14.0k | -9,839 (same) |
+| RF or XGB | M-ROOM veto (cut only if the predicted 5-minute room up, q80, is below the 70th or 50th percentile) | 0 | 0.0 | unchanged | 0 | unchanged |
+Reading: (1) the lead is small in frequency (0.6 acts a week on KO-RVWB; +56k / +43k over 12 months of chain dollars, 8 / 7 of 12 months positive) and it does not move the worst KO-RVWB day or the largest loss (XGB makes the worst day 2.4k worse). (2) THE M-ROOM VETO KILLS IT: the quantile model of room up (q80, LightGBM) marks every one of the cuts the hazard picks as a high-room situation, so a veto at the 30 % or 50 % level removes all 714-trade-year cuts (0 acts). The cuts that carry are cuts of volatile losers, not of quiet ones; a "let the runner go" veto is incompatible with this lead. (3) Per-session dial: only the 5 % dial was fitted; 10 / 20 % acts would add other books (negative on income, see the per-book table). TAG: LEAD (chain only); exact check via LATECUT_KORVWB_FLAGS_ASIA_{RF,XGB}_EXLON.csv pending at EX-GATE.
