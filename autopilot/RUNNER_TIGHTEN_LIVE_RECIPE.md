@@ -1,0 +1,21 @@
+# RUNNER TIGHTEN, LIVE RECIPE (EX-LON, 12 Dec 2026): CAUSAL VERSION ONLY. THE FLAG FILE EXLON_FLAGS_RUNNER_TIGHTEN_GATE_v1.csv HAS A LOOK-AHEAD (see MORNING.md 'EX-LON FLAG LEAK AUDIT') AND MUST NOT BE USED AS A RECIPE: this page is the rebuilt rule that uses only what is known at the decision second. Chain-level results: RUNNER_TIGHTEN_CAUSAL_GATE.md. Model parameters: RUNNER_TIGHTEN_CAUSAL_GATE_model.json. Flags: EXLON_FLAGS_RUNNER_TIGHTEN_CAUSAL_v1.csv (columns flag_lowo = leave-one-week-out weights; flag_forward_fixed = weights fitted on the 20 weeks before 14 Sep 2026 applied forward).
+## THE RULE
+DECISION SECOND = the first 1-second row after the engine sells its half at 0.5 T (partial_second + 1 seconds after the fill). ONE decision per trade. ACTION if score >= THRESHOLD: move the stop of the REMAINING (runner) lots to ENTRY (entry price, tick-rounded; only if it tightens: price still above entry for a long, below for a short; once). Else: nothing (the engine's -0.5 R stop stays, entry from 0.67 T as before). Books in the fit: all Asia / London / NY AM / NP books of the 22-book mix; the book enters the score as a dummy: apply live only to the books the exact BE rows keep ON, or to all, as EX-GATE's exact cell decides (below).
+## THE FEATURES (12 numbers + book dummies; all computed at the decision second from the NQ print path and the trade's own state; EX-GATE LABELS definitions; update rate: 1 second)
+| name | definition | source |
+|---|---|---|
+| exc_over_stop | (last price - entry price) x side / stop points | NQ prints, trade state |
+| run_max_over_stop | best favourable excursion since the fill / stop points | NQ prints, trade state |
+| pullback_over_stop | (best excursion - current excursion) / stop points | NQ prints |
+| progress_to_target | current excursion / target points | NQ prints, book constant |
+| delta_30s_pts | current excursion minus the excursion 30 seconds ago, points (a PRICE change, not order flow) | NQ prints |
+| delta_60s_pts | the same over 60 seconds | NQ prints |
+| first_push_max_pts | the size in points of the first favourable push after the fill (EX-GATE's label definition; the value at the decision second) | NQ prints |
+| pullback_after_first_push_pts | the retracement in points after that first push (EX-GATE's definition; at the decision second) | NQ prints |
+| seconds_since_run_max | seconds since the best excursion was set | NQ prints |
+| partial_second | seconds from the fill to the engine's half | trade state |
+| stop_pts, target_pts | the book's stop and target in points | book constants |
+| b_<book> | 1 for the trade's book, else 0 | book table |
+NO futures, no order flow, no internals: tested at 1-minute and 5-second and the L2 flow arrays: they add nothing (MANAGER_FEEDS_ADD_*.md).
+## THE MODEL: logistic regression, standardized features: score = 1 / (1 + exp(-(intercept + sum_i coef_i x (feature_i - mean_i) / scale_i))); fit on all 32 weeks of Asia / London / NY legs at the first row after the half, label = 'tighten to entry beats holding on that leg' (11% of legs); class_weight balanced, C = 0.3. The mean, scale and coefficient of every input and the intercept (-0.7978) are in the table of RUNNER_TIGHTEN_CAUSAL_GATE.md section C and in the json. THRESHOLD = 0.6166 (the 80th percentile of the fit legs' scores = the top 20% of legs). The strongest terms: progress_to_target -1.03 (a runner that is only just at the half scores HIGH: low progress => tighten), target_pts -0.41, pullback_over_stop +0.38, pullback_after_first_push_pts -0.61, then the book dummies.
+## WHAT IT DID (chain level; W-OPS price_tight pricing): see RUNNER_TIGHTEN_CAUSAL_GATE.md: leave-one-week-out Asia -4.8k, London +15.4k (19 of 32 weeks positive); weights fitted on the 20 weeks before 14 Sep applied forward to the 12 recent weeks: Asia +29.4k, London +13.9k, 9 of 12 weeks; the mechanical tighten on EVERY leg is +119.1k over 32 weeks across the sessions (all sessions) and +172.1k in the 12 recent weeks: the gate is NOT better than tightening every leg in the books where the stop sits below entry: THE MODEL ADDS NOTHING OVER 'TIGHTEN EVERY RUNNER IN THE BELOW-ENTRY BOOKS' (which is the WL05 rule): the exact engine decides.

@@ -1,0 +1,5 @@
+# KO-RVWB SMALL-FIRST-PUSH RULE, NESTED FORWARD vs ALWAYS-TAKE (EX-LON, 12 Dec 2026; chain; the rule: take the rest at the half when the first push was SMALL (first_push_max_pts <= threshold); threshold = the quantile (0.5 / 0.6 / 0.7 / 0.8 / 0.9 of -push, i.e. the smallest pushes) that maximised take-now gain on the TRAINING blocks only; blocks of 8 weeks, expanding window; take-now priced at the next print less a tick on the implied runner exit; the exact always-take cell (A) was -20.8k: the chain sign is NOT reliable for take-now on this book)
+block 2 (weeks 20250602 .. 20260406): training choice q=0.5 (first push <= 30.2 points); flagged 20 of 43 legs; rule gain -8076; ALWAYS-TAKE gain +628; tighten-to-entry on every leg -9932
+block 3 (weeks 20260622 .. 20261005): training choice q=0.5 (first push <= 30.2 points); flagged 43 of 66 legs; rule gain -4668; ALWAYS-TAKE gain -2600; tighten-to-entry on every leg -10260
+block 4 (weeks 20261012 .. 20261130): training choice q=0.5 (first push <= 30.2 points); flagged 54 of 92 legs; rule gain +40104; ALWAYS-TAKE gain +41884; tighten-to-entry on every leg +16920
+THREE BLOCKS: rule +27360 vs always-take +39912
