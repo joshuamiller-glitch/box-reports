@@ -1,0 +1,13 @@
+# ASIA PER-BOOK ENTRY RULES FROM THE M-SIZE SCORE (half size or skip on the riskiest entries of one book) (EX-LON, v1, chain level, 12 Dec 2026)
+LEAD WITH THE RESULT. Same score as M-SIZE (sidecar inputs S1-S9 + entry inputs; three-family team; fit on the months before; Jan-Dec 2026 unseen), thresholds taken INSIDE each book (top q of that book's scored 2026 entries; a live rule would take them from training scores). Action on a flagged entry: HALF (round half up, min 1) or SKIP (no trade). Chain level, per-lot (about 0.2-0.7 of exact).
+
+Combined rule R = AS-FADE top 20 % + KO-RVWB top 10 % + KO-FIB top 10 % (340 of 3,341 entries = 10.2 %):
+| action | period | d_income | worst day (engine -> rule) | 15 worst days | largest loss | hit rate flagged vs all |
+|---|---|---|---|---|---|---|
+| HALF | rolling 2026 | +28.4k | -46,809 -> -42,895 | +40.2k | -10,063 (same) | 16.5 % vs 11.0 % |
+| HALF | last 8 weeks | +24.6k | -40,814 -> -29,961 | +23.9k | -10,008 (same) | 16.0 % vs 15.3 % |
+| SKIP | rolling 2026 | +65.8k | -46,809 -> -40,125 | +78.2k | same | same |
+| SKIP | last 8 weeks | +55.5k | -40,814 -> -25,265 | +51.0k | same | same |
+
+By book (income / 15 worst days, rolling | last 8 weeks): AS-FADE HALF 20 % +9.1k / +12.0k | +6.2k / +6.0k, SKIP 20 % +27.2k / +35.7k | +18.6k / +18.1k; KO-RVWB HALF 10 % +12.2k / +21.0k | +4.4k / +5.8k, SKIP 10 % +24.4k / +42.0k | +8.8k / +7.8k; KO-FIB HALF 10 % +7.1k / +7.3k | +14.1k / +10.6k, SKIP 10 % +14.2k / +12.8k | +28.1k / +21.2k. AS-PNF is NEGATIVE on income at every dial (HALF -5.5k to -16k, SKIP -12k to -33k last 8 weeks / rolling) although its 15 worst days improve a little: no AS-PNF rule. Pooling all books at 10 % HALF: income -16.9k rolling, +16.6k last 8 weeks, 15 worst +30.4k / +14.1k (the book-specific rule beats the pooled one on income).
+CAVEATS (read before use): (1) books and dials were picked after seeing these same unseen months (6 scopes x 3 dials x 2 actions): the last 8 weeks are part of the rolling months, not an independent test; the exact engine on a fresh window is the real check. (2) SKIP changes the trade count and interacts with the pair (a skipped entry cannot be a counted stop and can change which signals the pair drops): the exact cell with the pair on is needed. (3) Same entry inputs as M-SIZE v2 (sidecar-definable), so the same bundle scores it; per-book thresholds would be added to the manifest. TAG: LEAD (chain), flag list for EX-GATE: MSIZE_BOOK_FLAGS_ASIA_EXLON.csv (columns book, entry_ns, R1_ASFADE_top20, R2_KORVWB_top10, R3_KOFIB_top10, flag_any; 3,341 scored entries, 340 flagged; apply HALF and SKIP as two cells, with and without the pair).
