@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-12 01:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-12 01:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-12 01:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 116980 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-12 01:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 117880 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-12 01:15Z
+2026-12-12 01:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-12 01:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 151.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 12.26, 11.77, 13.05
+Server 1 (this box): MemAvail 147.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 6.97, 9.84, 12.20
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261211_2145Z_Josh-v157-form-and-pricing.md 20261211_2350Z_Josh-idle-agents-next-work.md 20261212_0005Z_Josh-weekend-program-trade-manager.md 20261212_0020Z_Josh-weekend-program-amendment.md 20261212_0030Z_Josh-models-and-sidecar.md
+20261211_2350Z_Josh-idle-agents-next-work.md 20261212_0005Z_Josh-weekend-program-trade-manager.md 20261212_0020Z_Josh-weekend-program-amendment.md 20261212_0030Z_Josh-models-and-sidecar.md 20261212_0125Z_Josh-answers-and-the-bar-for-a-band.md
