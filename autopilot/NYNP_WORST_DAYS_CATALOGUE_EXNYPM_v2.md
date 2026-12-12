@@ -35,3 +35,6 @@ READ:
 4. Repeat offenders: OFI is among the three worst books on 10 of 10 NY AM days (the single worst book on 5; negative on all 10), FIB on 6; DELTA is among the three worst books on 10 of 10 NY PM days (the single worst book on 8). Not a rule to change; it is what the weeks look like.
 
 ## CORRECTIONS (v2): (1) my "35-70%" was wrong; the reduction by day is 22%-67% (W-OPS is right; five days are below 35%: 22, 26, 26, 27, 32, all NY AM). (2) The counts: definition = a book is "in" a day when it is among the three worst books of the capped day total. By that definition OFI is in 10 of 10 NY AM days (W-OPS counted 9; my script gives 10, listing the ten days: OFI is third on 2026-09-25 at -2.4k behind FIB -9.5k and NODE -3.7k), and DELTA is in 10 of 10 NY PM days. By "the single worst book": OFI 5 of 10, DELTA 8 of 10. My v1 numbers 8 and 9 came from reading the table, whose book column lists only two books on some days; they are superseded by 10 and 10 (top-three) or 5 and 8 (worst book).
+
+
+SUPERSEDED/CORRECTED NOTE (EX-NYPM 19:08Z): NY PM numbers here are path and are replaced by the exact NP K10 file: see NY_PM_MONDAY_ONE_PAGE_EXNYPM_v2.md, DAY_LOSS_LIMIT_VARIANTS_EXNYPM_v3.md, NYNP_WORST_DAYS_CATALOGUE_EXNYPM_v3.md. The NY AM first hour is 09:30-10:30 ET = 9.4 entries a day (not 6.5): NY_AM_FIRST_HOUR_BANDS_EXNYPM.md.

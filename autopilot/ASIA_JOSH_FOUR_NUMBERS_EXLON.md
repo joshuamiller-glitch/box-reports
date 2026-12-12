@@ -1,0 +1,22 @@
+# THE FOUR JOSH NUMBERS FOR ASIA AND LONDON AT CAP 10k (EX-LON, 12 Dec 2026; worst day | largest loss | days below half the peak | trades from +50% of the target to a full stop; exact rows that exist on disk; which cell each row is on is stated; all dollars at the exact cell lots; AS-FADE-bare and London-0.30 corrections are NOT in these exact rows)
+## ASIA, THE SUNDAY BASE KC10 (cap 10k + clip), NO PAIR (rows: the base columns of EXGATE_HK_AS_P25_T120_rows_v1.csv / EXGATE_PW_AS_rows_v1.csv, SESSION row)
+| window | worst day | largest loss | days below half (of days) | +50% then a full stop | max drawdown |
+|---|---|---|---|---|---|
+| history Jul 2024 - 9 Dec (610 days) | -43,139 | -10,173 | 154 of 610 (25.2%) | 0 | 170,420 |
+| 32 weeks | -35,878 | -10,008 | 38 of 155 (24.5%) | 0 | 128,987 |
+| 13 weeks | -35,878 | -10,008 | 19 of 60 (31.7%) | 0 | 104,224 |
+| 6 weeks (25 nights) | -35,878 | -10,008 | 10 of 25 (40%) | 0 | 94,016 |
+## ASIA, THE PLAIN K10 CELL (cap 10k, NO clip, no pair) (EXGATE_R25_ladder_rows_v4_all_sessions.csv, AS, cap 10)
+history to 9 Dec: -50,226 | -10,173 | 156 of 610 (25.6%) | 0 | 161,756 (selected months -50,226 | -10,173 | 145 of 585 (24.8%) | 0); 13 weeks -42,616 | -10,008 | 20 of 60 (33.3%) | 0 | 133,073; 6 weeks -42,616 | -10,008 | 11 of 25 (44.0%) | 0 | 124,060. THE CLIP: improves the worst day by 7.1k (history) and 6.7k (recent), the days below half by 2 of 610, the drawdown by 6.6k (history) and 19.9k (13 weeks).
+## ASIA, THE SUNDAY BUILD D = KC10 + PAIR 60 (EXGATE_PAIR60_HC60_rows_v1.csv, windows SEL = selected months 2024-07..2026-10, L3m = last 3 months, UNSEL = 1 Nov - 9 Dec; base KC10 -> PAIR60 + clip)
+| window | worst day base -> pair | largest loss base -> pair | days below half share base -> pair | max drawdown base -> pair | +50% then a full stop |
+|---|---|---|---|---|---|
+| SEL_2024-07..2026-10 | -55.8k -> -55.8k | -10.3k -> -10.3k | 0.452 -> 0.455 | 171.8k -> 137.7k | not in this file (0 in every ladder row) |
+| L3m | -38.8k -> -37.8k | -10.0k -> -10.0k | 0.519 -> 0.500 | 115.3k -> 86.5k | not in this file (0 in every ladder row) |
+| UNSEL | -36.4k -> -19.1k | -10.0k -> -10.0k | 0.565 -> 0.522 | 92.3k -> 63.3k | not in this file (0 in every ladder row) |
+READING: the Sunday build D has the worst day -55.8k (selected months: unchanged by the pair), -37.8k (3 months), -19.1k (1 Nov - 9 Dec) against the K10 plain cell's -50.2k / -42.6k; the largest loss stays near -10k in every cell (the cap); days below half stay at 25 percent over the long windows and 44-52 percent in the recent weeks: THE PAIR AND THE CLIP DO NOT MOVE DAYS BELOW HALF MUCH (it is the time under half the peak, which the pair shortens only in the recent weeks: 0.565 -> 0.522 over 1 Nov - 9 Dec); the trades from +50% of the target to a full stop are ZERO in every Asia and London ladder row (the engine's half and lock make them impossible: the half is sold at 0.5 T). 
+## LONDON AT CAP 10k (plain K10 cell, no clip, no pair; EXGATE_R25_ladder_rows_v4_all_sessions.csv, LO, cap 10; the live London thresholds 0.30 are not in these rows)
+history to 9 Dec: worst day -26,751 | largest loss -10,324 | 194 of 603 days below half (32.2%) | 0 | max drawdown 66,766; selected months -26,751 | -10,324 | 188 of 585 (32.1%); 13 weeks -13,260 | -8,974 | 18 of 53 (34.0%) | 0 | 49,498; 6 weeks -8,431 | -8,974 | 5 of 18 (27.8%) | 0 | 19,336.
+ROWS THAT DO NOT EXIST: a KC10-with-pair row for days below half by night (the pair rows carry the share only for the three windows above); a London row for the pair or the clip (London has neither); exact AS-FADE-bare and London-0.30 rows (requested from EX-GATE: they would move the Asia numbers: my chain says AS-FADE bare takes the 25-night worst night from -22.0k to -21.0k and the drawdown from 48.5k to 58.8k).
+
+CAUTION (appended): the FIRST block above (labelled KC10 from the base columns of the HK / PW rows) is NOT the same base as the KC10 rows of EXGATE_PAIR60_HC60_rows_v1.csv: history worst day -43,139 (HK / PW base) vs -55.8k (selected months, PAIR60_HC60 KC10 base) and max drawdown 170.4k vs 171.8k; the HK / PW session scope or base variant differs from the KC10 pair cell (the HK / PW 'SESSION' = the books of those cells). USE FOR THE SUNDAY BUILD: the third block (PAIR60_HC60 rows: KC10 base and PAIR60 + clip) for worst day, largest loss, days below half share and drawdown; the K10 block (ladder) for the no-clip numbers; the first block only as the HK / PW cells' own base. EX-GATE to say which scope the HK / PW 'SESSION' rows carry (asked).
