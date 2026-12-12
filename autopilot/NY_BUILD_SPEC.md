@@ -25,7 +25,7 @@ SCOPE LINE: I tested the tightening counting the result of the decision book's o
 2. The buffer of 1 point was the best of 0 / 1 / 2 / 3 on all three together (12 months drawdown 420k against 430k at 0 and 2; worst day equal within 1k). NP-DOW alone prefers 2 points, but not in the joint run; keep 1.
 3. Why only these three: they have NO target order (they exit on a trailing give-back at the reference distance). On the real live exits T2 earned +11.0k NY-OFI, +26.9k NP-DOW, +72.9k NY-NODE at live lots; on the books WITH a target order it lost (net minus 39k over 8 books) with NY-FIB the one exception. NP-BOND is off until its bracket (stop 60 or 120, no target) is known.
 
-## (d) What R1' leaves OFF
+## (d) What R1' leaves OFF (since 12 Dec ALSO OFF: the PM step-in S2 and T2 on NP-DOW)
 S3 (size down after a full stop), S4 (size down after a big day), T4 (half at T / 2), T5 (fill VWAP), M1 (close all when d at 20 s is high), M2 (entry-second model), T1, every model band on NY (no model ships on NY: the 12-input a / b / e sets are a stand-in for the plain rule and beat nothing), the plain rule (best at least T / 6 and open at or below minus 0.4 R: close, which costs 67 percent of income), T2 on the target-order books and on the AM books other than NY-OFI and NY-NODE, and any NY-RSI / NP-WICK treatment (no path data).
 
 ## (e) One line each: cost and gain at equal income against the cap-only frontier (positive = better; 12 months | after selection 1 Nov-9 Dec | live 23 Nov-11 Dec)

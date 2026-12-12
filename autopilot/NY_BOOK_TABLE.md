@@ -1,4 +1,5 @@
 # NY BOOK TABLE (EX-NYPM, 12 Dec 2026; path level on the tape, NOT exact; 12 NY path books at the live median lots; last 12 months, and 1 Nov - 9 Dec 2026 where stated)
+> STALE-CHECK 12 Dec: the per-book rows for NP-DOW (40/40) and NP-BOND (60/60) below are on my PATH brackets; the relay's are NP-DOW 80 / ref 40 and NP-BOND 120 / ref 120 (lots, price per piece and caps for those two books differ); the exits are the nominal reference exit; the rest of the table is unchanged. Current NY numbers: SIDECAR_NY_FINAL_SHEET.md top block.
 
 R = stop, T = target (points); lots = live median lots (base lots in brackets); full stops = trades that ended at the stop; slow = share of those full stops that had been up T/6 first. Income kept = the book income with the tool / bare. Target $ given up = bare winners that reached the target, bare minus managed dollars; winners shrunk $ = the same for the cap.
 

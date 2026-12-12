@@ -1,7 +1,7 @@
-# NY LIVE REPLAY 10 and 11 Dec 2026 under the final NY build (EX-NYPM; research only; path-level replay of the live fills at their REAL lots and real exits, not exact)
-The live fills of the 12 NY books on 10 Dec and 11 Dec (ET dates). Columns: ET entry time, book, side, lots the live book traded, dollars it made, lots under R1' (cap 10,000 tightening to 5,000 after the NY day closed <= -10,000, PM step-in, T2 on NY-OFI / NP-DOW / NY-NODE), dollars under R1', difference, flags (floor = the step-in stop floor was hit, T2 = the stop-to-entry exit, add = the PM add went in), then the same with the optional NY-NODE step-in: lots, dollars, change vs R1'. The day state carries from 23 Nov (the whole live window) so the tightening reads the real closed results.
+# NY LIVE REPLAY 10 and 11 Dec 2026 under the BASE NY build (asymmetric cap + optional T2 on NY-OFI and NY-NODE; the PM step-in is OFF) (EX-NYPM; research only; path-level replay of the live fills at their REAL lots and real exits, not exact)
+The live fills of the 12 NY books on 10 Dec and 11 Dec (ET dates). Columns: ET entry time, book, side, lots the live book traded, dollars it made, lots under the base build (cap 10,000 tightening to 5,000 after the NY day closed <= -10,000; T2 on NY-OFI / NY-NODE; no PM step-in), dollars under the base build, difference, flags (floor = the step-in stop floor was hit, T2 = the stop-to-entry exit, add = the PM add went in), then the same with the optional NY-NODE step-in: lots, dollars, change vs base. The day state carries from 23 Nov (the whole live window) so the tightening reads the real closed results.
 
-## 2026-12-10: live +95060 | R1' +49077 (change -45983) | with the NY-NODE step-in +39129 (change vs R1' -9949) | 53 fills, 46 change lots
+## 2026-12-10: live +95060 | base +57363 (change -37698) | with the NY-NODE step-in +47414 (change vs base -9949) | 53 fills, 46 change lots
 
 | ET | book | side | lots live | live $ | lots R1p | R1p $ | change | flags | lots +NODE | +NODE $ | change |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -49,19 +49,19 @@ The live fills of the 12 NY books on 10 Dec and 11 Dec (ET dates). Columns: ET e
 | 11:37 | NY-NODE | S | 18 | +7974 | 5 | +2215 | -5759 |  | 5 | +2005 | -210 |
 | 11:45 | konma04 | S | 3 | +1420 | 3 | +1420 | +0 |  | 3 | +1420 | +0 |
 | 11:56 | NY-NODE | L | 18 | -15534 | 5 | +75 | +15609 | T2  | 5 | -135 | -210 |
-| 12:00 | NP-DOW | L | 18 | +8129 | 6 | +2295 | -5834 | add | 6 | +2295 | +0 |
-| 13:01 | NP-DELTA | S | 18 | +21622 | 8 | +8790 | -12832 | add | 8 | +8790 | +0 |
-| 13:30 | NP-DOW | L | 18 | +7081 | 6 | -325 | -7406 | T2 add | 6 | -325 | +0 |
-| 14:01 | NP-DELTA | S | 18 | -389 | 8 | -993 | -604 | add | 8 | -993 | +0 |
-| 14:37 | NP-DELTA | S | 18 | +3751 | 8 | +847 | -2904 | add | 8 | +847 | +0 |
-| 14:55 | NP-DELTA | S | 18 | +5159 | 8 | +1473 | -3686 | add | 8 | +1473 | +0 |
-| 15:33 | KO-NPA04 | L | 6 | -1650 | 6 | -1915 | -265 | add | 6 | -1915 | +0 |
-| 15:39 | NP-DELTA | L | 18 | -2178 | 8 | -1788 | +390 | add | 8 | -1788 | +0 |
-| 15:48 | NP-DELTA | L | 18 | -11160 | 8 | -5780 | +5380 | add | 8 | -5780 | +0 |
+| 12:00 | NP-DOW | L | 18 | +8129 | 6 | +2710 | -5419 |  | 6 | +2710 | +0 |
+| 13:01 | NP-DELTA | S | 18 | +21622 | 8 | +9610 | -12012 |  | 8 | +9610 | +0 |
+| 13:30 | NP-DOW | L | 18 | +7081 | 6 | +2360 | -4721 |  | 6 | +2360 | +0 |
+| 14:01 | NP-DELTA | S | 18 | -389 | 8 | -173 | +216 |  | 8 | -173 | +0 |
+| 14:37 | NP-DELTA | S | 18 | +3751 | 8 | +1667 | -2084 |  | 8 | +1667 | +0 |
+| 14:55 | NP-DELTA | S | 18 | +5159 | 8 | +2293 | -2866 |  | 8 | +2293 | +0 |
+| 15:33 | KO-NPA04 | L | 6 | -1650 | 6 | -1650 | +0 |  | 6 | -1650 | +0 |
+| 15:39 | NP-DELTA | L | 18 | -2178 | 8 | -968 | +1210 |  | 8 | -968 | +0 |
+| 15:48 | NP-DELTA | L | 18 | -11160 | 8 | -4960 | +6200 |  | 8 | -4960 | +0 |
 
-Hour by hour (ET): 09:00: live +74373 -> R1p +25813; 10:00: live -41173 -> R1p +14968; 11:00: live +31496 -> R1p +5693; 12:00: live +8129 -> R1p +2295; 13:00: live +28703 -> R1p +8465; 14:00: live +8521 -> R1p +1327; 15:00: live -14988 -> R1p -9483
+Hour by hour (ET): 09:00: live +74373 -> R1p +25813; 10:00: live -41173 -> R1p +14968; 11:00: live +31496 -> R1p +5693; 12:00: live +8129 -> R1p +2710; 13:00: live +28703 -> R1p +11970; 14:00: live +8521 -> R1p +3787; 15:00: live -14988 -> R1p -7578
 
-## 2026-12-11: live -59145 | R1' -27729 (change +31416) | with the NY-NODE step-in -25200 (change vs R1' +2529) | 27 fills, 24 change lots
+## 2026-12-11: live -59145 | base -25541 (change +33604) | with the NY-NODE step-in -23012 (change vs base +2529) | 27 fills, 24 change lots
 
 | ET | book | side | lots live | live $ | lots R1p | R1p $ | change | flags | lots +NODE | +NODE $ | change |
 |---|---|---|---|---|---|---|---|---|---|---|---|
@@ -86,14 +86,14 @@ Hour by hour (ET): 09:00: live +74373 -> R1p +25813; 10:00: live -41173 -> R1p +
 | 11:35 | NY-NODE | L | 18 | -12701 | 2 | -1411 | +11290 |  | 2 | -1516 | -105 |
 | 11:37 | NY-FIB | L | 6 | -8500 | 2 | -2833 | +5666 |  | 2 | -2833 | +0 |
 | 11:50 | NY-NODE | S | 18 | +6030 | 2 | +670 | -5360 |  | 2 | +565 | -105 |
-| 13:15 | NP-DELTA | S | 18 | +5789 | 4 | +876 | -4912 | add | 4 | +876 | +0 |
-| 14:01 | NP-DELTA | S | 18 | +18450 | 4 | +3690 | -14760 | add | 4 | +3690 | +0 |
-| 14:30 | NP-DOW | S | 18 | -5580 | 3 | -1068 | +4512 | add | 3 | -1068 | +0 |
-| 15:15 | NP-DELTA | L | 18 | -2970 | 4 | -1070 | +1900 | add | 4 | -1070 | +0 |
-| 15:31 | NP-DELTA | L | 18 | +12352 | 4 | +2335 | -10017 | add | 4 | +2335 | +0 |
-| 15:39 | NP-DELTA | L | 18 | -7560 | 4 | -2090 | +5470 | add | 4 | -2090 | +0 |
+| 13:15 | NP-DELTA | S | 18 | +5789 | 4 | +1286 | -4502 |  | 4 | +1286 | +0 |
+| 14:01 | NP-DELTA | S | 18 | +18450 | 4 | +4100 | -14350 |  | 4 | +4100 | +0 |
+| 14:30 | NP-DOW | S | 18 | -5580 | 3 | -930 | +4650 |  | 3 | -930 | +0 |
+| 15:15 | NP-DELTA | L | 18 | -2970 | 4 | -660 | +2310 |  | 4 | -660 | +0 |
+| 15:31 | NP-DELTA | L | 18 | +12352 | 4 | +2745 | -9607 |  | 4 | +2745 | +0 |
+| 15:39 | NP-DELTA | L | 18 | -7560 | 4 | -1680 | +5880 |  | 4 | -1680 | +0 |
 
-Hour by hour (ET): 09:00: live -51441 -> R1p -20048; 10:00: live +8960 -> R1p +2987; 11:00: live -37145 -> R1p -13341; 13:00: live +5789 -> R1p +876; 14:00: live +12870 -> R1p +2622; 15:00: live +1822 -> R1p -825
+Hour by hour (ET): 09:00: live -51441 -> R1p -20048; 10:00: live +8960 -> R1p +2987; 11:00: live -37145 -> R1p -13341; 13:00: live +5789 -> R1p +1286; 14:00: live +12870 -> R1p +3170; 15:00: live +1822 -> R1p +405
 
 Largest changes: 2026-12-10 10:05 NY-NODE 18 -> 5 lots (+32914); 2026-12-10 10:11 NY-NODE 18 -> 5 lots (+32475); 2026-12-11 09:57 konmc01 12 -> 2 lots (+24150); 2026-12-10 10:13 NY-NODE 18 -> 5 lots (+23660); 2026-12-10 10:39 NY-NODE 18 -> 5 lots (+23574); 2026-12-11 09:34 NY-NODE 18 -> 5 lots (+23551)
 Note: the path replay uses my per-second paths rebuilt from the tape for the live fills; the live exits are the real ones; the lots in R1p are min(live lots, cap lots) then the PM step-in split; the exact engine (EX-GATE) may differ on limit fills and rounding.
