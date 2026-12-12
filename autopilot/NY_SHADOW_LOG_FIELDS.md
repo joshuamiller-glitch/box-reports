@@ -22,3 +22,18 @@ cap lots = min(plan, floor(cap / (stop x 20)), at least 1) and the cap level in 
 ## H. for the day shape: the closed-trade day curve by exit time (running closed P&L) at every trade end, the day peak and its time, and the portfolio state at each entry (open same-side books).
 
 ## I. data quality: the NQ print source and the contract (instrument id) at entry and exit; roll-day flag; the TICK / TICKQ / ADD / TRIN last 1-minute value at each decision (NaN allowed; the research tape has none after 27 Nov).
+
+
+## J. THE WEEK-2 TEST OF THE STOP TO ENTRY (exact quantity, sample size, stopping rule; EX-NYPM, 12 Dec)
+(3) THE STOP-TO-ENTRY QUANTITY OF INTEREST AND THE WEEK-2 TEST . Data: 12 NY path books, last 12 months, the stop to entry (T/3, +1 pt) on the flat cap vs the cap alone with the same trades (this is exactly the pairing the shadow bracket gives live).
+   per trade d_i = (result with the stop to entry) - (virtual bare bracket result), dollars at lots: mean -55.3, SD 2953, 3165 of 6654 trades changed (48%); among the changed trades: mean -116, SD 4281; saves (d > 0) 1236, total +5579215; winners cut (d < 0) 1929, total -5947342
+   per week W = sum of the d_i of the week: mean -6817, SD 37813 over 54 weeks; per ET day: mean -1405, SD 16787; trades per week 123, per day 25
+   to tell a MEAN per-trade difference of -20 \$ from 0 (paired, 5 % two-sided, 80 % power): n = 170893 trades = 1386.9 weeks at 123 trades a week
+   to tell a MEAN per-trade difference of -50 \$ from 0 (paired, 5 % two-sided, 80 % power): n = 27343 trades = 221.9 weeks at 123 trades a week
+   to tell a MEAN per-trade difference of -100 \$ from 0 (paired, 5 % two-sided, 80 % power): n = 6836 trades = 55.5 weeks at 123 trades a week
+   to tell a MEAN per-trade difference of -200 \$ from 0 (paired, 5 % two-sided, 80 % power): n = 1709 trades = 13.9 weeks at 123 trades a week
+   to tell a WEEKLY difference of -2000 \$ from 0 (weekly SD 37813): 2803 weeks
+   to tell a WEEKLY difference of -5000 \$ from 0 (weekly SD 37813): 449 weeks
+   to tell a WEEKLY difference of -10000 \$ from 0 (weekly SD 37813): 113 weeks
+   THE QUANTITY OF INTEREST (the one to decide week 2): the objective is the TAIL, not the mean income. Primary: Q = the sum over the live trades of d_i = (stop-to-entry result - shadow-bracket result) split into SAVES S = sum of d_i > 0 (stops converted to scratches: dollars of loss avoided) and CUTS C = sum of d_i < 0 (winners / V-turns scratched: dollars given up): report S, C and the ratio C / S per week; the 12-month value is C / S = 1.07 (S +5579215, C -5947342); the live 6 weeks and the unselected window are 0.9-1.4. Secondary: the paired difference of the DAY totals (stop-to-entry day minus shadow-bracket day) on the days that are the worst third by the shadow day: the worst-day shape.
+   STOPPING RULE (fixed beforehand): look at the cumulative S, C and sum d every Friday close; STOP AND ACCEPT the stop to entry if after >= 2 weeks (>= 150 trades) the cumulative C / S <= 1.0 and the cumulative sum d >= -0.5 x 6,817 \$ x (weeks so far: the 12-month weekly mean cost is -6,817 \$) ; STOP AND REJECT if after >= 2 weeks the cumulative sum d is below -2 x the weekly SD x sqrt(weeks so far) (weekly SD 37,813 \$) or C / S >= 1.5; otherwise continue to week 6, then decide by the sign of the cumulative sum d and the tail columns. The mean-income test alone cannot be decided in weeks: a -50 \$ per trade difference needs 27343 trades (222 weeks); the test is on S, C and the worst-day paired difference, not on the mean.
