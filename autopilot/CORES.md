@@ -1,7 +1,3 @@
-2026-12-11 19:55Z | WARNING box1 below 85% busy for 308 readings in a row with jobs pending
-2026-12-11 19:55Z | WARNING serverC below 85% busy for 9 readings in a row with jobs pending
-2026-12-11 19:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 97780 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-11 20:00Z | box1: busy 9%, load1 2.29, workers 0, MemAvail 156 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 62%, load1 80.27, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1236 GB
 2026-12-11 20:00Z | WARNING box1 below 85% busy for 309 readings in a row with jobs pending
 2026-12-11 20:00Z | WARNING serverC below 85% busy for 10 readings in a row with jobs pending
 2026-12-11 20:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 98080 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -299,3 +295,6 @@
 2026-12-12 02:30Z | WARNING box1 below 85% busy for 22 readings in a row with jobs pending
 2026-12-12 02:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 121480 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-12 02:30Z | HOST SLOT_HEAL PRODUCING NOTHING (02:28Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 49988, supervisor restarts it (once per 30 min per host)
+2026-12-12 02:35Z | box1: busy 21%, load1 3.49, workers 0, MemAvail 157 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 310.56, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1053 GB
+2026-12-12 02:35Z | WARNING box1 below 85% busy for 23 readings in a row with jobs pending
+2026-12-12 02:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 121780 s; ql_drivers alive before=31 restarted=[]; workers 0
