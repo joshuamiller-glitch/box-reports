@@ -1,3 +1,5 @@
+LEAD DECISION 12 Dec: THE WHOLE-BOOK ASYMMETRIC DAY CAP (12k / 6k at -20k, state across all books) IN THIS FILE IS RESEARCH ONLY: NOT IN THE BUILD. THE BUILD HAS NO DAY-STATE CAP FOR ASIA / LONDON; FOR NY THE OPTION IS EX-NYPM'S NY-DAY CAP 10k / 5k AT -10k (worst-day option). CAP-DIAL LABEL: this file = the whole-book asymmetric cap, plan lots, nominal exits, 22 books (10k / 5k keeps 47 percent of bare income); JOSH_DECISIONS.md = the CORE recipe (flat 10k for Asia / London + NY day cap 10k / 5k + clip + T1 on three books; 10k keeps 53 percent; with LO-CRUDE on its inferred live exit 59 percent). The two tables are different designs, not different engines.
+
 # R1 CAP DIAL (W-OPS, 12 Dec 2026; research only)
 
 ## (2) THE CAP DIAL FOR JOSH: the asymmetric cap (base cap, the low leg = half the base once the trading day's closed result is -20k or worse), objective columns first, income last
