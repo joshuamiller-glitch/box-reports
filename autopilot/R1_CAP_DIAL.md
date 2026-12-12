@@ -1,0 +1,40 @@
+# R1 CAP DIAL (W-OPS, 12 Dec 2026; research only)
+
+## (2) THE CAP DIAL FOR JOSH: the asymmetric cap (base cap, the low leg = half the base once the trading day's closed result is -20k or worse), objective columns first, income last
+
+
+### TAPE 12 MONTHS (22 books, plan lots)
+
+| design | largest loss | full-stop $ | days below half | worst day | longest run (days) | max drawdown | income | income kept vs bare |
+|---|---|---|---|---|---|---|---|---|
+| BARE | -43316 | -61826890 | 44.4% | -363450 | -829037 | 928149 | 10914694 | 100% |
+| flat cap 10k | -9953 | -34538979 | 40.6% | -207492 | -336507 | 528316 | 6037917 | 55% |
+| asym 8.0k / 4.0k at -20k | -8024 | -23641370 | 42.9% | -90540 | -175719 | 303246 | 4149547 | 38% |
+| asym 10.0k / 5.0k at -20k | -9953 | -29237969 | 43.8% | -120132 | -219333 | 379216 | 5083914 | 47% |
+| asym 12.0k / 6.0k at -20k | -12048 | -33649221 | 45.1% | -141272 | -251444 | 432970 | 5996112 | 55% |
+| asym 15.0k / 7.5k at -20k | -14477 | -39116430 | 45.1% | -163572 | -292826 | 517273 | 6995611 | 64% |
+| asym 21.6k / 10.8k at -20k | -21687 | -49078900 | 45.6% | -219629 | -412191 | 673168 | 8746972 | 80% |
+
+### AFTER SELECTION (entries from 31 Oct 2026, KO-RVWB from 13 Nov)
+
+| design | largest loss | full-stop $ | days below half | worst day | longest run (days) | max drawdown | income | income kept vs bare |
+|---|---|---|---|---|---|---|---|---|
+| BARE | -43316 | -7330736 | 56.0% | -332991 | -460492 | 587628 | 347250 | 100% |
+| flat cap 10k | -9953 | -4104862 | 47.8% | -245582 | -326094 | 417297 | 264939 | 76% |
+| asym 8.0k / 4.0k at -20k | -8024 | -2686028 | 50.0% | -115551 | -175284 | 232781 | 197119 | 57% |
+| asym 10.0k / 5.0k at -20k | -9953 | -3292877 | 54.5% | -153480 | -221353 | 296249 | 219795 | 63% |
+| asym 12.0k / 6.0k at -20k | -12048 | -3796619 | 63.6% | -182958 | -262766 | 339732 | 213546 | 61% |
+| asym 15.0k / 7.5k at -20k | -14477 | -4403970 | 65.2% | -213595 | -306413 | 404407 | 206417 | 59% |
+| asym 21.6k / 10.8k at -20k | -21687 | -5706054 | 65.2% | -305419 | -432571 | 575895 | 188961 | 54% |
+
+### LIVE 23 Nov - 11 Dec 2026 (the 333 live fills of the table books; live lots; gross dollars)
+
+| design | largest loss | full-stop $ | days below half | worst day | longest run (days) | max drawdown | income | income kept vs bare |
+|---|---|---|---|---|---|---|---|---|
+| BARE (live as traded) | -16420 | -454650 | 28.6% | -19945 | -19945 | 68495 | 214695 | 100% |
+| flat cap 10k | -10349 | -381144 | 35.7% | -13737 | -13737 | 45682 | 192577 | 90% |
+| asym 8.0k / 4.0k at -20k | -8408 | -346095 | 35.7% | -8882 | -8882 | 39632 | 180832 | 84% |
+| asym 10.0k / 5.0k at -20k | -10349 | -381144 | 35.7% | -18773 | -18773 | 45682 | 187540 | 87% |
+| asym 12.0k / 6.0k at -20k | -12936 | -412726 | 28.6% | -23077 | -23077 | 54311 | 187117 | 87% |
+| asym 15.0k / 7.5k at -20k | -15523 | -445583 | 28.6% | -27893 | -27893 | 61533 | 191517 | 89% |
+| asym 21.6k / 10.8k at -20k | -16420 | -454653 | 28.6% | -26783 | -26783 | 66618 | 205903 | 96% |
