@@ -1,0 +1,11 @@
+# THE PAIR AND THE LOSING RUNS, PER NIGHT SERIES (EX-LON, 12 Dec 2026; exact nightly series from EX-GATE EXGATE_PAIR60KC10_pernight_v1.csv (Sunday base KC10) and EXGATE_PAIR60_pernight_v1.csv (plain K10); max drawdown = peak-to-trough of the cumulative nightly sum starting from 0; "under water" = nights below the running peak; longest losing streak = consecutive nights with a negative result; same numbers as EX-NYPM's PAIR_DRAWDOWN_BOOTSTRAP_EXNYPM.md (83,128 -> 48,498 and 104,494 -> 108,029 re-found); description only)
+| cell | period | max DD base | max DD with pair | longest time under water base / pair (nights) | nights under water base / pair | longest consecutive losing nights base / pair |
+|---|---|---|---|---|---|---|
+| KC10 (Sunday) | last 25 nights | 83,128 | 48,498 (-34.6k) | 22 / 14 | 24 / 20 | 3 / 3 |
+| KC10 (Sunday) | first 44 nights | 104,494 | 108,029 (+3.5k WORSE) | 14 / 17 | 36 / 38 | 4 / 4 |
+| KC10 (Sunday) | last 44 nights | 96,379 | 86,842 (-9.5k) | 28 / 19 | 41 / 37 | 4 / 4 |
+| KC10 (Sunday) | all 69 nights | 104,494 | 108,029 (+3.5k WORSE) | 28 / 19 | 61 / 59 | 4 / 4 |
+| K10 (no clip) | last 25 nights | 113,368 | 50,096 (-63.3k) | 25 / 13 | 25 / 19 | 4 / 3 |
+| K10 (no clip) | first 44 nights | 111,869 | 115,405 (+3.5k WORSE) | 14 / 16 | 36 / 37 | 4 / 4 |
+| K10 (no clip) | all 69 nights | 123,901 | 115,405 (-8.5k) | 28 / 19 | 61 / 58 | 4 / 4 |
+READING: (1) over ALL 69 nights on the Sunday base the pair does NOT cut the max drawdown (104.5k -> 108.0k): the drawdown that sets the max sits in the first 44 nights (Sep-Oct), where the pair adds 3.5k; the pair cuts it only in the last 25 nights (83.1k -> 48.5k) and the last 44 (96.4k -> 86.8k). The long-window drawdown cuts quoted elsewhere (171.8k -> 137.7k history, 115.3k -> 86.5k, 92.3k -> 63.3k) are EX-GATE's exact windows, not these nights. (2) In the recent 25 the pair SHORTENS the longest stretch under water on KC10 from 22 nights to 14 (K10 25 -> 13) and by two to four nights the number of nights under water (24 -> 20); it does NOT shorten the longest run of consecutive losing nights (3 -> 3 on KC10; 4 -> 3 on K10): the pair does not stop a run of bad nights, it makes the recovery faster by trimming the big losing nights' continuation and lifting the winners' share. (3) Over all 69 nights the longest time under water falls from 28 to 19 nights.
