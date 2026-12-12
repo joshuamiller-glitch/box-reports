@@ -1,0 +1,49 @@
+# MANAGER SPEC: THE WIDENED TABLES, W-OPS SKELETON v1 (14:17Z 12 Dec 2026; research only; relay 1423Z; goes into MANAGER_SPEC.md at the 18:00Z draft; cells are filled as EX-GATE's LASTWEEK_ACTION_FAMILIES.csv and the models of EX-LON / EX-NYPM land)
+## 1. ACTION FAMILIES (per book and per session): what each is worth in the REALISTIC PERFECT and what a MODEL could read of it at the knowable second
+Columns: family | needs an entry change? | what it was worth in the realistic perfect (EX-GATE; dollars and the four report numbers) | what a model could read at the knowable second (AUC / agreement; EX-LON, EX-NYPM) | readings it uses (glossary ids) | codable Sunday? | status (DESCRIBED ON PATHS (dates) / PLAYBOOK ONLY) | tag (STABLE / RECENT / ADAPTIVE)
+| # | family | needs an entry change | worth in the realistic perfect | what a model could read | readings | codable Sunday | status | tag |
+|---|---|---|---|---|---|---|---|---|
+| F1 | SCALING IN (enter a third or half, add on proof) | YES (a different entry: the cap / clip floor changes; relay decision) | [EX-GATE] | [models] | R1, R3, proof of life | only with an entry change | PLAYBOOK ONLY | |
+| F2 | PARTIALS (book n of the lots at a fraction of the target / stop; at most two) | no | [EX-GATE] | [models] | open / best, R1, R12 | yes (lots scale, min 1) | DESCRIBED (the live NY PM partial; the sell-half rows) | |
+| F3a | STOP: to ENTRY after the first profit | no | | | open / best | yes | DESCRIBED (K10 keys) | |
+| F3b | STOP: behind SWING STRUCTURE (the lowest low / highest high of the last N completed 1-minute NQ bars) | no | | | R6 | yes (NQ prints) | PLAYBOOK ONLY | |
+| F3c | STOP: ATR distance / CHANDELIER (highest high since fill minus k x ATR) | no | | | ATR from 1-minute NQ | yes | PLAYBOOK ONLY | |
+| F3d | STOP: STEP (stepped tightening at fractions of the target) | no | | | best / target | yes | DESCRIBED (give-back keys on the live book) | |
+| F3e | STOP: TIME-BASED tightening (the stop moves toward the price as the trade ages without proof) | no | | | age | yes | DESCRIBED (the live time rules N1: UNDER2M / NEVERWORKED / SLOW3M) | |
+| F3f | STOP: behind a MOVING AVERAGE or VWAP BAND | no | | | VWAP, 1-minute MA from NQ | yes | PLAYBOOK ONLY | |
+| F3g | STOP: on a DELTA FLIP (cumulative delta turns against the trade) | no | | | R1, cum-delta | yes | PLAYBOOK ONLY | |
+| F4 | TARGET MANAGEMENT (lift or remove the target in a trend; pull it in on a stall) | no | | | R1, R7, R8, R10 | yes | PLAYBOOK ONLY | |
+| F5 | EARLY CUT (all or part, at proof-of-life failure or on a turn-against combination) | no | | | readings of decision 5; R12 | yes | DESCRIBED (the model b: out of sample 43% full stops at b >= 0.30; the combination table of MANAGER_SPEC_SECTIONS_WOPS_v1.md section 4) | |
+| F6 | RE-ENTRY ONCE (after a stop-out with the same-side reading reversing) | YES (a new signal path) | | | | needs an entry change | PLAYBOOK ONLY | |
+| F7 | DO NOTHING (the baseline) | no | | | | yes | the actual | |
+ONE ROW SET PER BOOK AND SESSION: the same table with the book's numbers (EX-GATE's LASTWEEK_ACTION_FAMILIES.csv has the per-family worth by book and session; the profiles of EX-LON / EX-NYPM hold the model reads); a family that needs an entry change is listed as an option for the relay, never as part of the Sunday manager.
+## 2. MODEL AND MIX TABLE (per decision per session): the single model that read the perfect manager best, and the mix
+Columns: decision | session | single model that read the perfect manager best (family, held-out-by-day AUC / agreement) | the mix (averaging / stacking / voting k of n / regime switch / one model per decision / model + hard-rule combination) | held-out result of the mix | which is shipped in the bundle
+| decision | session | best single model | mix tried | mix result | shipped |
+|---|---|---|---|---|---|
+| 1 proof of life | Asia / London / NY AM / NY PM | [EX-LON / EX-NYPM] | | | |
+| 2 first profit (book part) | each | | | | |
+| 3 stop after first profit (tighten) | each | | | | |
+| 4 runner (lift / hold) | each | | | | |
+| 5 turn-against exit (exit all) | each | | | | |
+| 6 giveback floor | each | | | | |
+EVIDENCE ALREADY ON THE BOX FOR THE MIX (real-book labels of the v007 bundle, entries from 1 Jul 2026, AUC on the real labels): Asia / London a: LightGBM 0.610, XGBoost 0.611, CatBoost 0.611, logistic 0.574, MLP 0.592, MEAN OF FOUR 0.616; b: 0.828 / 0.825 / 0.829 / 0.790 / 0.825, mean of four 0.827; NY_b: 0.870 / 0.871 / 0.882 / 0.888 / 0.852, mean of four 0.887; NY_a mean of four 0.644: the plain AVERAGE of the four calibrated models is at or within 0.005 of the best single model in every set (the averaging is the safe mix); the sequence model on the first 60 seconds (d) did not beat the 14-input snapshot (0.814-0.817 against 0.838); the fitted-Q policy and the regime model added nothing to the real-trained a classifier (REAL_BOOK_MODELS_v2.md / _v3.md). A 'model + hard rule' mix is the form of decision 5 (model AND flow AND internals).
+## 3. THE INPUTS GLOSSARY, EXTENDED (adds to MANAGER_SPEC_SECTIONS_WOPS_v1.md section 3; one definition per reading AS THE STRATEGY COMPUTES IT at the decision second; the status column says what has been DESCRIBED on paths (dates) and what is PLAYBOOK ONLY)
+| id | reading | definition | status |
+|---|---|---|---|
+| R13 | CUMULATIVE-DELTA DIVERGENCE | the session's cumulative NQ delta (from the session open, aggressor sign x size) makes a new extreme in the trade's favour while the last print does not (or the reverse): yes / no over the last 5 minutes | PLAYBOOK ONLY |
+| R14 | LARGE PRINTS | the count and the net direction of prints with size at least the 99th percentile of the last 60 minutes in the last 60 s | PLAYBOOK ONLY |
+| R15 | PULLBACK DEPTH | since the best open profit: (best - open) in points and as a fraction of the stop and of the best; the maximum pullback so far in the trade | DESCRIBED (gbT, the give-back; K10 paths) |
+| R16 | TIME AND DISTANCE SINCE FILL | seconds since the fill; the open profit as a fraction of the stop and the target | DESCRIBED (age, opT, opR in every row; 2023-06 to 2026-12) |
+| R17 | VWAP AND SESSION LEVELS | NQ VWAP from the session open; the session high / low so far; the prior day's high / low / close; the signed distance from the last print in points and in stops | DESCRIBED PARTLY (dvs, dvf, sess_hi, sess_lo, sess_rng in the Asia / London rows, 2023-06 to 2026-12); the prior day levels PLAYBOOK ONLY |
+| R18 | VOLUME-PROFILE NODES | the high-volume node and the point of control of the session and of the prior day from the prints; the signed distance | PARTLY DESCRIBED (r2_at_poc, r2_va_rej, r2_va_acc, r2_va_near in the rows); NODE reading PLAYBOOK ONLY |
+| R19 | OPENING RANGE | the high and low of the first 30 minutes after the book's session open (09:30 ET for NY; 18:00 ET for Asia; 03:00 ET for London), and whether the last print is outside it | PLAYBOOK ONLY |
+| R20 | REGIME: VOLATILITY | the last 5 completed 1-minute NQ ranges against their 60-minute median (expansion above 1.5, contraction below 0.7) | DESCRIBED (r2_exp, r2_con in the rows) |
+| R21 | REGIME: TREND DAY | efficiency ratio of the session so far (net move over the sum of 1-minute moves) and the trade's side against it | DESCRIBED (r2_er, r2_trend_with, r2_trend_against) |
+| R22 | REGIME: TIME OF DAY / DAY OF WEEK | the ET minute of the day and the day of the week as inputs (the bundle already carries hr and tobell) | DESCRIBED (hr, tobell) |
+| R23 | NEWS WINDOWS | minutes to the next scheduled release (CPI, NFP, FOMC, 08:30 / 10:00 / 14:00 ET data) from a calendar the strategy loads | PLAYBOOK ONLY: no calendar is on the box (the strict benchmark of the UW work had none) |
+| R24 | TICK / TICKQ / ADD / TRIN WINDOW | US CASH HOURS ONLY: 14:30 to 21:00 UTC in winter (09:30 to 16:00 ET); before and after: MISSING | PLAYBOOK ONLY |
+## 4. THE BUNDLE FOR THE MANAGER (if any decision needs a live score)
+THE MODEL NAME: the manager scores are NEW TARGETS in a NEW FOLDER: bundle_v008_manager_small (or the name EX-LON / EX-NYPM agree; NO 'holdout' in the folder name; v007 STAYS FROZEN AND UNTOUCHED: nobody writes into it; this builder loads a COPY of the evaluator from /tmp). Proposed targets (one folder each, safe_final only for the shipped set; the bundle layout, manifest, test_vectors.csv and SHA256SUMS of v006 / v007): manager_book_part (decision 2), manager_tighten (decision 3), manager_exit_all (decision 5), manager_hold_runner (decision 4), per session group (Asia / London, NY AM, NY PM) where the data allow. INPUTS: the small 14 / 12 inputs plus the NQ-flow and other-instrument readings the model needs, each with a definition, a worked parity case and a test vector from the print tape (the same discipline as SMALL_FEATURE_BOOK_v4.md; a reading with no parity case is NOT shipped as a model input). FREEZE: 02:00Z 13 Dec: post FOLDER, FILE COUNT, BYTES, SHA-256 OF SHA256SUMS; the lead re-checks the folder; the models of EX-LON and EX-NYPM go in; I assemble. TOOLING READY: code/ (bundle_build_small_d.py is the v007 builder; the labels come from the LASTWEEK_LABELS and the many-week labels; the evaluator check passes at the relay tolerances z 2e-5, p 1e-5, calibrated 1e-3, ensemble 3e-4). IF NO DECISION NEEDS A LIVE SCORE the bundle is v007 unchanged and this section says so.
+## 5. TAGS PER NUMBER: STABLE / RECENT / ADAPTIVE (from the overlap tables)
+STABLE = the number falls in the same band in at least 60 percent of the weeks; RECENT = it holds in the last 6 weeks and not before (use the recent number, flag it); ADAPTIVE = it moves with the regime and is refit (the weekly retrain). Every setting in the profile tables carries one tag; the first table comes with the 18:00Z draft when the weeks come in (owner: W-OPS assembles from EX-GATE's weekly rows).
