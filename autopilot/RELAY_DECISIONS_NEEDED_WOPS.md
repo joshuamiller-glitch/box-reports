@@ -1,3 +1,4 @@
+LOG = MORNING_YYYYMMDD.md (one file per UTC day; today MORNING_20261212.md); MORNING.md = READ-ONLY ARCHIVE (do not append, edit or delete). (from 21:50Z, user order)
 # RELAY DECISIONS NEEDED (W-OPS, 20:46ZZ box clock, 12 Dec 2026; ONE PAGE; each with a DEFAULT: the default is what W-OPS proposes the lead confirms or overrides; research only; nothing here changes an order)
 | # | decision / question | why it matters (the numbers) | DEFAULT (proposed) | who decides |
 |---|---|---|---|---|

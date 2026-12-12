@@ -1,0 +1,6 @@
+PW (HIGH-size-only half cut: at 30/60/120 s after the fill, if best < 0.10 stop and open loss >= 0.25 or 0.333 stop, sell half, only on the book's high lot size). Exact engine, d_income vs base, history (Jul 2024-Dec 2026); rows EXGATE_PW_*_rows_v1.csv and EXGATE_PW2_rows_*_v1.csv:
+1. NY NODE: negative in every cell (history -22k to -42k, last 13 weeks -1.5k to -11.7k); worst day -11.8k improves at best to -10.8k. Do not ship.
+2. NY PM: DELTA +4.5k (C60 T25) to +17.1k (C120 T25) history but 13 weeks 0 to +3.5k and 6 weeks 0; BOND +1k to +5k; NP-DOW +7.3k (C60 T25) but -4.1k in the last 13 weeks; mixed sign, worst day -12.5k / -15.9k / -16.5k unchanged except DOW -16.5k -> -13.2k.
+3. Asia: AS-PNF +3k to +7k history and +2k to +5.8k in the last 13 weeks (the only consistently positive book, worst day -23.9k -> -22.4k); KO-FIB -9k to +3k and KO-RVWB -20k to +3k, sign flips with the clock.
+4. London LO-CRUDE: +0.5k to +2.2k history, 0 in the last 13 weeks (fires almost never); NY konmc01 fires about never (0 to +2k).
+5. Verdict: only AS-PNF (C60 T25, +7.1k history, +5.8k last 13 weeks) is a candidate and it moves the worst day by -1.4k; days below half barely change anywhere; no cell fixes the worst days.
