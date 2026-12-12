@@ -1,0 +1,48 @@
+# SIDECAR v1 FINAL SHEET (EX-LON, Sat 12 Dec; research only; replaces the shipping list of SIDECAR_V1_RECOMMENDATION.md, which stays as the long form)
+
+Everything below is TAPE / chain-level (not the exact engine) unless it says LIVE. Unselected window = 12 months Dec 2025 - Nov 2026, every score month-by-month walk-forward; LIVE = 189 Asia / London rows 23 Nov - 11 Dec (hold-out models); LIVE whole book = the 550 public rows where covered. Bar of the relay (0125Z note): a band ships only if its timing beats random seconds at the same rate AND the plain trigger on the unselected window AND on the live record.
+
+## 1. Shipping list
+| piece | what it is | bar verdict | decision for v1 |
+|---|---|---|---|
+| CAP | lots = min(base, floor(cap / (stop x 20))), per trade | a plain rule: the action alone carries it (no model) | SHIP as a rule. Sizes are Josh's: table below (7.5k / 10k / 15k / none). Cheaper form: cap only the FIRST clip and add to the plan on proof at T/6 with the stop floor after the add (price 63k of income per 1k of largest loss removed vs 85k for the flat cap; keeps 68 percent at 10k vs 56 percent; less shape: full-stop$ -21.7M vs -18.1M, worst day -159k vs -148k) |
+| F entry half size (f_entry_straight_stop >= x) | half the first clip (round, min 1); multiplies the sizer lots (sizer x 0.5), never replaces the sizer | TAPE: beats all 12 random seeds on full-stop$ (+2.23M vs +0.60M), worst day (+29.8k vs -0.3k), run (+16.9k vs +3.0k) and the constant clip of the same average size (+0.20M, -1.3k) and the plain trigger (1-min range top 13 percent: +1.69M, +12.8k). LIVE: beats random on full-stop$ (12 of 12), loses on worst day (1 of 12) and run (0 of 12): it halved 120-pt KO-FIB winners (the four +120 winners lose 22-29k each to F half size plus the A sell half) | SHIP f >= 0.35 (the conservative threshold: live worst day -10.7k and income +45.5k vs -16.1k and +22.4k at 0.25; tape ship set at 0.35: full-stop$ -14.2M, worst day -122.5k, income +3.26M vs 0.25: -13.7M, -102.6k, +3.29M). Switch to 0.25 only after more live days. Acts on about 13 percent of entries at 0.25 (fewer at 0.35) |
+| A sell half (a_rest_worse >= 0.70) | sell floor(N/2) at the first grid second (30 s ... 2 h) | FAILS: the action alone carries it. TAPE vs random trades and seconds at the same rate: equal on full-stop$ (6 of 12 seeds), worse on worst day (4 of 12) and run (0 of 12) at 5 times the income price (300k vs 65k); LIVE equal on full-stop$ (9 of 12), worse worst day (1 of 12). Plain trigger "sell half when a third of the stop is against" does at least as well (tape +3.2M / +29k / +20k for 589k; live better on every column) | DO NOT SHIP the model band. If a sell half is wanted, build the PLAIN rule (open <= -R/3 -> sell half; the N = 1 form pulls the stop to open - R/4). The model stays log-only. The "only if not under water" variant turns A into F + CAP (acts on 2.7 percent: +0.6M of 18M) |
+| SD stand-down (60 min after a straight stop, either side, per book) | no entries of that book for 60 min after a stop with best < T/6, same session | tape: 12 of 12 months positive, worst day -103k -> -82k, run -116k -> -89k, full-stop$ -13.7M -> -11.8M for 81k of income (same side only is worse than none: worst day -134k). LIVE: skipped 9 entries (net +95.5k, two KO-FIB winners 57.5k and 28.8k): income +22k -> -25k | SHADOW ONLY (log the skips and their outcome). The runner-exempt form (no stand-down when one of the last 3 trades of the book reached T/2) is the live-safe version but removes about 90 percent of the effect |
+| D close at 20 s (d_straight_stop >= 0.50) | close all at sec = 20 | TAPE: beats all 12 random seeds on full-stop$ (+1.38M vs +0.52M) and worst day (+29.7k vs +1.7k), 10 of 12 on run and income; beats the plain fast cut (+0.93M, +13.5k, 5.4 percent). 60 s: fails. 98 percent of its closes are MX16; live: no 20 s grid, the 60 s version closed a 120-pt KO-FIB winner | NOT in v1; keep as the first LOG-ONLY candidate (it is the only model timing that passed the bar on the tape besides F) |
+| c1 (c_best_next_h1 >= 0.30 sell half at best) | optional | not re-run against the bar | LOG-ONLY |
+| b (stop_before_target >= 0.80 close) | optional | not re-run | LOG-ONLY |
+
+## 2. CAP table (ten Asia / London books, 12 months, base lots, bare brackets; NY = 19 NY books with NMD03 at 16 lots)
+| cap | largest loss (A/L) | full-stop$ | worst day | losing run | income kept | NY largest loss / worst day / income kept |
+|---|---|---|---|---|---|---|
+| none | -43.3k | -28.6M | -264k | -225k | 100 % (+6.49M) | -32.5k / -189k / 100 % (+5.50M) |
+| 15k | -14.5k | -23.1M | -199k | -188k | 73 % | -14.6k / -109k / 78 % |
+| 10k | -10.0k | -18.1M | -148k | -143k | 56 % | -9.8k / -78k / 63 % |
+| 7.5k | -7.3k | -14.4M | -110k | -112k | 46 % | -9.8k / -63k / 54 % |
+| 5k | -4.8k | -10.2M | -73k | -78k | 32 % | -9.8k / -43k / 42 % |
+Group cap (same-side, per session, not per trade) is the dearest per dollar of largest loss (157-179k per 1k) but strongest on worst day (10k: -92k): not in the list.
+
+## 3. Ship set = CAP + F (>= 0.35) [+ SD shadow], objective columns (tape / live)
+Tape 12 months, CAP 10k + F 0.35: largest loss -10.0k, full-stop$ -14.2M (bare -28.6M, cap alone -18.1M), worst day -122.5k, losing run -129k, best-before-red 11.8M, days below half-peak 87/222 (not improved), income +3.26M (bare +6.49M). Half years since 2025H1 (ship = CAP 10k + F 0.25 + A, half-year walk-forward): worst day -326k -> -165k, -141k -> -80k, -195k -> -85k, -264k -> -101k; income kept 53 / 58 / 52 / 47 percent. The cap carries about two thirds of the worst-day gain in each half. LIVE (189): CAP 10k alone: largest loss -10.4k, worst day -7.7k, income +56.9k (as traded +58.9k); F 0.35 alone live (no cap): full-stop$ -313k (as traded -320k), worst day -7.7k (unchanged), income +65.6k; F 0.35 + A + CAP 10k: full-stop$ -227k, worst day -10.7k, income +45.5k. Whole live book (550 rows, A/L F + A + CAP and NY band + CAP, 10k): largest loss -24.5k -> -12.0k, full-stop$ -1,020k -> -771k, worst day -86.6k -> -64.2k, income unchanged (-126.7k -> -126.4k). Days below half-peak is not moved by any piece.
+
+## 4. Inputs and bands (bundle_v003 = /mnt/l2/l2vast/_bundles/bundle_v003, 28 MB: strategy's own prints / bars / positions / results only; no ES, no YM, no div)
+- a_rest_worse, d_straight_stop, c_best_next_h1, b_stop_before_target: 46 inputs: opT, pkT, gbT, wR, opR, pkR, age, t, T_over_R, side, word, sess, dfill, d60, d300, r60, r300, rfill, mv60R, mv300R, v60, v300, dvsR, dvfR, ahead_R, behind_R, sess_rng_R, hr, er, trend_with, trend_against, va_rej, va_acc, va_near, at_poc, sweep, exp, con, tsb_age, pushes, retests, ema_ag, macd_turn, strongbar, nsame, closed_usd_k (definitions: FEATURE_BOOK.md).
+- f_entry_straight_stop (42 inputs, at the fill): T_over_R, R, word, sess, side, hr, flow_r60, flow_r300, flow_d60, flow_d300, v60, v300, mv60R, mv300R, dvsR, ahead_R, behind_R, sess_rng_R, er, trend_with, trend_against, va_rej, va_acc, va_near, at_poc, sweep, exp, con, ema_ag, macd_turn, strongbar, range1m_R, clip_factor, sr, peak, dd_from_peak, n_closed, streak, n_open, n_same, last, n_loss.
+- Family: the bundle's ensemble field (mean of the calibrated families; my recommendation is lgbm + xgb + cat + logit, no MLP; AUC difference below 0.002 on a, b, c1, d and 0.002 on f). Bands: f >= 0.35 half size (0.25 alternative); a >= 0.70 (log-only), d >= 0.50 at sec 20 (log-only), c1 >= 0.30 (log-only).
+- v003 check (tape): ship set retrained without ES / YM / div: full-stop$ -13.5M (v002 -13.7M), worst day -117.7k (v002 -102.6k), income +3.22M (+3.29M): the safe bundle keeps the shape and gives back about 15k of worst day. Live was not re-scored on v003.
+- Score files for the exact engine: /mnt/l2/l2vast/_scores/{a_rest_worse,c_best_next_h1,d_straight_stop,f_entry_straight_stop}.parquet (key tag, ent, sec; column score = walk-forward); spec: autopilot/EXLON_BANDS_SPEC.md.
+
+## 5. NY side (EX-NYPM, autopilot/SIDECAR_NY_RECOMMENDATION.md) and ONE combined list
+| session | pieces |
+|---|---|
+| Asia / London | CAP (plain rule) + F at f >= 0.35 (bundle_v003 f_entry_straight_stop) ; A, D, c1, b, SD log-only / shadow |
+| NY AM / NY PM | CAP (plain rule; NY cap table above: NY-NODE 18 lots x 90 pts = 32.4k per stop is the largest) ; EX-NYPM's 14-input a model (a_rest_worse_ensemble_NY_tape14, band e >= 0.527 = SELL HALF or CLOSE ALL) : by the bar it beat 300 random draws on the live fills (26 touched trades) but not date-shifted scores, so LOG-ONLY; no NY entry model (f) exists |
+Whole-live-book effect of the combined list at cap 10k (NY band included as sell half): see section 3. The NY gain in that table is mostly the cap (cap alone -60.6k vs the band alone -102.7k income on the 260 NY rows).
+
+## 6. NOT tested (say plainly)
+- The five pieces together in the exact engine (EX-GATE's run is pending; my numbers are tape).
+- Live: F at 0.35 and the combined list on more than 19 days; the live record is a 120-pt-target book run (KO-FIB) that the tape does not show; NY has no band models of mine and a 26-trade live test.
+- c1 and b against the bar; the five bands in one trade at slippage worse than 8 ticks / 10 s (done: benefit holds on the tape; the gap model on stops flatters the bands); queue / partial fills; interaction with the live manager's own cuts (the live baseline already contains it); the 10 / 11 Dec ES / YM gaps (v003 has no ES / YM).
+- Per-book retrain dates and the weekly retrain gates (autopilot SIDECAR_V1_RECOMMENDATION.md section "retrain gates").
+- A's plain-trigger form and the first-clip cap form in the exact engine.
