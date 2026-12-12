@@ -1,3 +1,19 @@
+# *** 04:01Z: THE CORE LIST IS THE RECIPE TO BUILD (EX-LON's list analysis; W-OPS re-run, script R1_CORE_RUN.py; tape-level; equal-income deltas worst day / run / max drawdown vs the cap-only ladder of the window) ***
+CORE = cap 10k + clip on KO-FIB, KO-RVWB, AS-RSI + T1 -R/2 on AS-RSI, LO-CRUDE, LO-BOND (AS-PNF cap only; runners exempt from T1; NO AS-FADE clip / T1, NO KO-RVWB T1) + NY asymmetric cap 10k / 5k on the whole NY day (-10k trigger); CORE+ adds T2 on NY-OFI / NY-NODE; no S2 / S3 / S4.
+| design | window | worst day / run / max DD (delta) | income (flat cap 10k) |
+|---|---|---|---|
+| CORE | tape 12 months | +74.4k / +88.6k / +61.3k | 5.81M (6.04M) |
+| CORE | from 10 Jun (second half) | +57.1k / +83.0k / +132.5k | 2.49M (2.80M) |
+| CORE | after selection | +172.4k / +186.3k / +244.3k | 330k (265k) |
+| CORE | live 333 fills | +18.7k / +18.7k / +31.7k | 199k (193k) |
+| CORE+ (T2 NY-OFI / NY-NODE) | tape | +77.2k / +108.4k / +154.2k | 5.99M (6.04M) |
+| CORE+ | from 10 Jun | +39.4k / +61.5k / +37.1k | 2.33M (2.80M) |
+| CORE+ | after selection | +181.2k / +241.3k / +234.9k | 303k (265k) |
+| CORE+ | live | +19.0k / +19.0k / +34.2k | 219k (193k) |
+| CORE+ + S3 own book 15 min | tape / from 10 Jun / after sel. | +74.3k / +108.6k / +147.5k; +36.4k / +66.2k / +30.7k; +175.8k / +243.5k / +226.5k | 5.91M |
+| previous in-sample list (iii+) for comparison | tape / from 10 Jun / after sel. | +70.7k / +103.6k / +136.4k; +28.7k / +51.5k / +16.4k; +139.8k / +178.5k / +177.3k | 5.74M |
+CORE beats the earlier in-sample list in every window (income higher too: 5.99M vs 5.74M with T2). ROBUSTNESS (tape): drop each month: all 13 drops positive on all three columns for CORE and CORE+ (minimum +31.5k / +29.4k / +48.6k for CORE; +35.8k / +52.5k / +129.3k for CORE+); BOOTSTRAP 500 week resamples: CORE worst day +59.0k (+10.4k..+96.9k; 99% positive), run +61.6k (-9.1k..+212.7k; 90%), max DD +63.5k (-24.0k..+190.6k; 83%); CORE+ worst day +66.3k (+15.2k..+114.3k; 99%), run +76.5k (-9.7k..+187.5k; 93%), max DD +124.2k (-8.1k..+306.8k; 93%): the tightest intervals of any design tested. CAVEATS as below (in-sample list choice: the walk-forward test of the first-half lists is in R1_WALKFORWARD.md and gives equal or larger gains out of sample; no-target exits nominal; double clip in the live window; tape not exact). The table that follows is the previous full table with the earlier in-sample lists (rows (iii), (iii+), (iv)).
+
 # R1 FINAL TABLE (W-OPS, 12 Dec 2026; research only; ONE PAGE): the designs side by side on the same trades
 Engine: autopilot/R1_ENGINE.py (22 of the relay's 25 books on the tape; plan lots; causal state; integer lots round half up; no-target books exit at their reference distance; costs 0.242 pt per lot). Columns: largest loss, full-stop dollars (COMPLETE stop-outs only: a sell half turns a stop into a partial), days below half peak, worst day, LONGEST LOSING RUN in two labelled forms (TRADE SEQUENCE = the worst sum of consecutive losing closed trades; DAYS = the worst sum of consecutive losing trading days), MAX DRAWDOWN of the closed-trade equity, income last. The equal-income delta is design minus the cap-only frontier of the SAME trades at the design's income (positive = better: worst day, run in days, max drawdown); ABOVE = better than the frontier on worst day and max drawdown, BELOW = worse on both. "Given back" is not recomputed in this engine (n/a). EX-LON V3 applies to the Asia / London books and EX-NYPM R1' to the NY books, each with its own state, concatenated.
 

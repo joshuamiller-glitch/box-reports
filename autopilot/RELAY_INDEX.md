@@ -10,6 +10,8 @@ Times are the file modification times on the lead box (UTC). The relay cannot op
 | # | file | owner | what it is | one-line verdict | last written (UTC) |
 |---|---|---|---|---|---|
 | 000 | LIVE_BIG_DAYS.md | W-OPS | 7-11 Dec live days: live vs the build, per day and the biggest fills each way (EX-LON, EX-NYPM, W-OPS replays merged) | Smaller swings both ways: gives back part of the big win days, saves part of the loss days | 12 Dec 04:05Z |
+| 0000000 | JOSH_DECISIONS.md | W-OPS | Josh's decisions in plain words: cap level with the dial, KO-FIB, M1, T1, T2, PM half size, with our recommendation | The relay quotes it to Josh | 12 Dec 04:04Z |
+| 000000 | BUILD_DELTA.md | W-OPS | What is new vs already live for the CORE recipe, with the increment of each piece over what v157 runs (tape / after selection / live, no second clip) | Cap and NY day cap are the build; T1 small; clip extension small; T2 optional | 12 Dec 04:02Z |
 | 00000 | R1_WALKFORWARD.md | W-OPS | The settled recipe's clip and T1 lists picked on the first 6 months and scored out of sample; the all-books version; the bundle freeze rule | The gains survive; build the all-books form if the lists feel fitted, never exempt KO-FIB from the clip | 12 Dec 03:57Z |
 | 0000 | SATURDAY_1800Z_CHECKLIST.md | W-OPS | Every deliverable due Saturday 18:00Z with status and who owes what | One glance for the lead's status | 12 Dec 03:51Z |
 | 00 | JOSH_SUMMARY.md | W-OPS | WHAT TO TELL JOSH: 8 numbered lines, plain words | The relay's source for its hourly report | 12 Dec 03:50Z |
