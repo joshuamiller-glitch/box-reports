@@ -38,3 +38,11 @@
 | asym 12.0k / 6.0k at -20k | -12936 | -412726 | 28.6% | -23077 | -23077 | 54311 | 187117 | 87% |
 | asym 15.0k / 7.5k at -20k | -15523 | -445583 | 28.6% | -27893 | -27893 | 61533 | 191517 | 89% |
 | asym 21.6k / 10.8k at -20k | -16420 | -454653 | 28.6% | -26783 | -26783 | 66618 | 205903 | 96% |
+
+## (2b) THE RUNNER LINE ROW: asymmetric cap 15k / 7.5k at -20k with the runner books (target >= 2 x stop: KO-FIB, KO-FADE) NEVER tightened (held at the base cap)
+| window | largest loss | full-stop $ | days below half | worst day | longest run (days) | max drawdown | income | income kept vs bare | equal-income delta vs cap-only (worst day / run / max DD) |
+|---|---|---|---|---|---|---|---|---|---|
+| TAPE 12 MONTHS | -14477 | n/a | 44.4% | -190954 | -349531 | 538477 | 7236831 | 66% | +51156 / +39881 / +102553 |
+| AFTER SELECTION | -14477 | n/a | 63.6% | -240977 | -363118 | 474847 | 248575 | 72% | -17115 / -62834 / -91029 |
+| LIVE 333 | -15523 | n/a | 28.6% | -27893 | -27893 | 61533 | 191517 | 89% | -10388 / -10388 / -9829 |
+Round 4 of this row (R4_runner15.py): date-shifted states k = 1 / 2 / 5 / 10 / 20 lose the tape gain (+/-8k on the worst day, run -265k at k = 20); random tightening at the same 31% rate: the design better in 99% / 90% / 99% of 100 draws; bootstrap (500 week resamples) worst day +56k (+38k..+86k, positive in 100%), run +54k (-17k..+122k, 89%), max drawdown +61k (-43k..+188k, 81%): the tightest interval of the forms tested; AFTER SELECTION and LIVE it is BELOW the frontier.

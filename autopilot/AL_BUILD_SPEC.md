@@ -1,3 +1,5 @@
+**PLAIN-WORDS SUMMARY FOR JOSH: autopilot/AL_ONE_PAGE_FOR_JOSH.md (13 numbered lines); per-book pages: KO_FIB_PAGE.md, KO_FADE_PAGE.md.**
+
 # ASIA / LONDON BUILD SPEC (EX-LON, Sat 12 Dec; research only; plain words, one document to code from)
 
 What it is: the Asia / London manager as a build recipe: three plain rules (a cap on the size of an entry, a smaller entry after a same-side loss, and one sell-half when a trade is a third of the stop against), each priced at equal income against simply trading a lower cap; one optional model band (M1) as a variant. Evidence: tape 12 months Dec 2025 - Nov 2026 on ten of the eleven Asia / London table books (LO-IMB has no tape list), the table plan lots, the after-selection window (31 Oct; RDO6 13 Nov; to 11 Dec) and the 149 live rows of the table books (23 Nov - 11 Dec). Everything is tape / chain-level, NOT the exact engine. Cost per lot 0.242 point; 1 point = 20 dollars per lot.
@@ -21,3 +23,32 @@ d_straight_stop at 20 seconds after the fill: score the 14-input small bundle (n
 
 ## 6. What the recipe gives (tape 12 months | after selection | live rows) and what is NOT tested
 Recipe = cap 10k + S3 8k + T1 at -R/3, line A (no S4): TAPE: largest loss -10.0k, full-stop dollars -13.8M (cap alone -18.8M), worst day -125k (-159k), longest run -98k trade-sequence (-143k), max drawdown 466k (694k), income +3,095k (+3,748k); AFTER SELECTION: worst day -103k (-130k), max drawdown 290k (434k), income +72k (+61k); LIVE (149 rows): the same as the cap alone on largest loss, worst day and run (-10.4k, -7.7k, -47k), income +99k vs +124k: the live window does not confirm any management piece. NOT TESTED: the exact engine (EX-GATE's R1 rows pending), per-print triggering with partial fills and slippage beyond 2 points, the no-target exits of AS-PNF (trailing 45 behind the best inferred from live fills; the tape list with it has 1,232 entries vs 612 stop-only: the trade count is not settled), LO-BOND and LO-IMB have live target fills (the table says none), the interaction with the live manager's own cuts (the live baseline already contains them), the day clock for any S4-type rule.
+
+## THE PLAIN FAST-MARKET CLIP (added 12 Dec ~04:00Z; EX-LON; tape / chain-level)
+
+EXACT DEFINITION USED IN MY TESTS: at the fill, range2 = the highest high minus the lowest low of the TWO COMPLETED 1-MINUTE NQ BARS before the minute that contains the fill (bars [m-2, m-1]; the forming minute is excluded; prices from the prints of each minute). If range2 > R / 2 (R = the book stop in points), the first clip = max(1, round half up(0.5 x the lots left after the cap)); otherwise unchanged. All ten Asia / London books, one rule. The live clip (v157) may use the last-print high - low over the 120 seconds before the fill: that differs from mine by the bar alignment (up to 60 s): PLEASE CONFIRM THE LIVE DEFINITION AND I RE-RUN.
+
+TAPE 12 MONTHS (ten books, table plan lots, cap 10k alone as the base, no other rule): base cap 10k alone: worst day -158.8k, max DD 694k, full-stop$ -18.77M, income +3748k
+   range > R/2, factor 0.5 (the live clip)      (27% of entries): worst day -110.7k (+48.1), max DD 400k (+294), full-stop$ -15.53M, RUN -99.2k, income +3756k (+8) | EQ +48.5k / +296.0k / +3.28M / run +44.4k
+   range > R/3, factor 0.5                      (46% of entries): worst day -98.6k (+60.2), max DD 346k (+348), full-stop$ -13.79M, RUN -89.2k, income +3131k (-617) | EQ +21.5k / +191.1k / +1.39M / run +25.7k
+   range > R, factor 0.5                        (8% of entries): worst day -132.3k (+26.5), max DD 560k (+135), full-stop$ -17.68M, RUN -137.6k, income +3952k (+204) | EQ +37.6k / +176.3k / +2.15M / run +14.0k
+   range > R/2, factor 0.33                     (27% of entries): worst day -110.7k (+48.1), max DD 291k (+403), full-stop$ -14.19M, RUN -89.0k, income +3737k (-11) | EQ +47.4k / +400.6k / +4.52M / run +53.8k
+   range > 2R/3, factor 0.5                     (17% of entries): worst day -115.9k (+42.9), max DD 440k (+254), full-stop$ -16.60M, RUN -117.0k, income +4013k (+265) | EQ +57.3k / +308.5k / +3.54M / run +37.0k
+AFTER SELECTION (1 Nov - 11 Dec): base cap 10k alone: worst day -129.7k, max DD 434k, full-stop$ -2.68M, income +61k
+   range > R/2, factor 0.5 (the live clip)      (60% of entries): worst day -73.9k (+55.8), max DD 250k (+185), full-stop$ -1.86M, RUN -61.9k, income +88k (+27) | income above every plain cap on the ladder
+   range > R/3, factor 0.5                      (79% of entries): worst day -73.6k (+56.1), max DD 238k (+196), full-stop$ -1.64M, RUN -56.2k, income +105k (+45) | income above every plain cap on the ladder
+   range > R, factor 0.5                        (26% of entries): worst day -102.0k (+27.7), max DD 312k (+122), full-stop$ -2.28M, RUN -79.2k, income +153k (+92) | income above every plain cap on the ladder
+   range > R/2, factor 0.33                     (60% of entries): worst day -53.0k (+76.7), max DD 187k (+247), full-stop$ -1.51M, RUN -52.0k, income +97k (+36) | income above every plain cap on the ladder
+   range > 2R/3, factor 0.5                     (44% of entries): worst day -91.7k (+38.0), max DD 259k (+175), full-stop$ -2.01M, RUN -67.7k, income +203k (+142) | income above every plain cap on the ladder
+
+PER BOOK (each book alone, tape 12 months, table plan lots; "+clip" = cap 10k + the R/2 clip; EQ = equal-income delta vs that book's own lots ladder; income / worst day / max DD):
+   ASRSI    clip acts on 23% of entries: cap alone +490k / -29.0k / 75k -> +clip +493k / -19.3k / 63k | EQ worst day +9.9k, max DD +11.9k, fs +0.17M
+   LOCRUDE  clip acts on 12% of entries: cap alone +242k / -21.1k / 52k -> +clip +231k / -21.1k / 49k | EQ worst day -1.0k, max DD -0.0k, fs -0.00M
+   ASPNF    clip acts on 32% of entries: cap alone +504k / -75.1k / 212k -> +clip +474k / -57.0k / 200k | EQ worst day +13.5k, max DD -0.9k, fs +0.41M
+   ASFADE   clip acts on 43% of entries: cap alone +330k / -19.4k / 33k -> +clip +306k / -16.4k / 26k | EQ worst day +1.6k, max DD +4.0k, fs +0.15M
+   LOBOND   clip acts on  5% of entries: cap alone +202k / -25.1k / 76k -> +clip +187k / -25.1k / 90k | EQ worst day -1.9k, max DD -19.7k, fs -0.06M
+   RDO6     clip acts on 16% of entries: cap alone +662k / -48.5k / 177k -> +clip +680k / -36.1k / 138k | EQ worst day +13.7k, max DD +43.9k, fs +0.44M
+   MX16     clip acts on 53% of entries: cap alone +449k / -150.4k / 541k -> +clip +535k / -75.2k / 362k | income above the whole lots ladder
+   N0122    clip acts on  4% of entries: cap alone +371k / -42.2k / 44k -> +clip +372k / -42.2k / 44k | income above the whole lots ladder
+   LNB09    clip acts on 12% of entries: cap alone +286k / -34.7k / 59k -> +clip +264k / -31.8k / 58k | EQ worst day +0.2k, max DD -3.1k, fs -0.01M
+   V3B16    clip acts on  4% of entries: cap alone +212k / -11.8k / 33k -> +clip +216k / -11.8k / 30k | EQ worst day +0.2k, max DD +4.6k, fs +0.02M
