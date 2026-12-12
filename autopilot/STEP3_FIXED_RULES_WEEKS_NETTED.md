@@ -1,0 +1,35 @@
+# EX-LON FIXED RULES NETTED OF THE ENGINE OWN PARTIALS AND AT THE LIVE CAPPED LOTS (KO-RVWB 8, KO-FIB 16, AS-RSI 8, AS-PNF 11, AS-FADE 3, KO-FADE 6, KO-V3B16 8, LO-CRUDE 5, LO-BOND 4, kolnb09 6, LO-IMB 3; whole lots, half = round half up, minimum 1, one lot no partial). NETTING RULE: a trade whose engine average points differ from its final exit points by more than 0.75 (the engine scaled out earlier) gets NO overlay; the overlay acts only on trades the engine held whole to one exit: conservative. LEAVE-ONE-WEEK-OUT OVER THE 32 WEEKS (Asia / London; EX-GATE EXGATE_WEEKS_<week>_LABELS_v5 + PERFECT_v4: the CURRENT 22-book mix replayed on each week's tape, no cap; reference = the engine's own manager result per trade; my simulator: fixed rules, NOT the learned models). GRID: first partial at 0.5 / 0.75 / 1.0 / 1.5 x T (T = the book's target points in the engine trade; first print at or above the level, one tick against, fee 4.84 a lot) x fraction 1/3 or 1/2 of the lots (whole lots, minimum 1; 1-lot trades: no partial) x stop to entry after the partial (the rest exits at entry less a tick if the path returns to entry before the live exit) or not = 16 settings; PROOF-OF-LIFE CUT at 60 / 120 / 300 s if best price < 0.10 stop and down >= 0.25 or 0.5 stop (cut half the lots at the next print less a tick) = 6 settings; 22 settings per book over 32 weeks: MULTIPLE-COMPARISON NOTE: the chosen setting is the best of 16 (partial) or 6 (cut); each held-out week uses the choice made on the other 31 weeks only.
+
+## FIRST-PARTIAL RULES (grid 16)
+| book | session | trades | chosen setting (level xT, fraction, stop-to-entry) | fits that chose it (of 32) | held-out gain over the engine, dollars | positive weeks / weeks traded | engine worst day / rule worst day | engine largest loss / rule | days below half engine / rule | +50% to full stop engine / rule |
+|---|---|---|---|---|---|---|---|---|---|---|
+| KO-FIB | Asia | 365 | [0.75, [1, 2], false] | 32 | +13016 | 6 / 32 | -37193 / -37193 | -10078 / -10078 | 17/85 / 17/85 | 0 of 74 / 0 of 74 |
+| KO-RVWB | Asia | 390 | [0.75, [1, 2], false] | 32 | +120201 | 30 / 32 | -33042 / -32784 | -9919 / -9919 | 26/104 / 25/105 | 0 of 234 / 0 of 234 |
+| AS-FADE | Asia | 615 | [0.75, [1, 2], false] | 32 | +67130 | 31 / 32 | -15060 / -13509 | -2835 / -2835 | 47/103 / 43/105 | 0 of 333 / 0 of 333 |
+| AS-PNF | Asia | 299 | [1.5, [1, 2], false] | 32 | +68377 | 16 / 31 | -26632 / -26632 | -10394 / -10394 | 13/90 / 12/92 | 0 of 165 / 0 of 165 |
+| AS-RSI | Asia | 150 | [0.75, [1, 2], false] | 32 | +13410 | 14 / 32 | -24867 / -24867 | -9759 / -9759 | 5/72 / 5/72 | 0 of 78 / 0 of 78 |
+| KO-FADE | Asia | 109 | [0.75, [1, 2], false] | 32 | +27984 | 14 / 32 | -11040 / -11040 | -7380 / -7380 | 1/46 / 1/47 | 0 of 41 / 0 of 41 |
+| KO-V3B16 | Asia | 102 | [0.75, [1, 2], false] | 32 | +3964 | 5 / 31 | -13598 / -13598 | -9679 / -9679 | 0/65 / 0/65 | 0 of 45 / 0 of 45 |
+| LO-CRUDE | London | 228 | [0.75, [1, 2], false] | 32 | +36103 | 28 / 31 | -8283 / -7391 | -9074 / -9074 | 18/82 / 16/84 | 0 of 164 / 0 of 164 |
+| kolnb09 | London | 179 | [0.75, [1, 2], false] | 30 | +9131 | 17 / 28 | -18180 / -18180 | -7350 / -7350 | 14/50 / 12/50 | 0 of 110 / 0 of 110 |
+| LO-BOND | London | 373 | [0.75, [1, 2], false] | 32 | +38833 | 24 / 31 | -19585 / -19791 | -9680 / -9680 | 34/90 / 32/92 | 0 of 215 / 0 of 215 |
+
+## PROOF-OF-LIFE CUT RULES (grid 6)
+| book | session | trades | chosen setting (level xT, fraction, stop-to-entry) | fits that chose it (of 32) | held-out gain over the engine, dollars | positive weeks / weeks traded | engine worst day / rule worst day | engine largest loss / rule | days below half engine / rule | +50% to full stop engine / rule |
+|---|---|---|---|---|---|---|---|---|---|---|
+| KO-FIB | Asia | 365 | [60, 0.25] | 32 | +79896 | 20 / 32 | -37193 / -37193 | -10078 / -10078 | 17/85 / 15/86 | 0 of 74 / 0 of 74 |
+| KO-RVWB | Asia | 390 | [120, 0.5] | 25 | -22251 | 2 / 32 | -33042 / -33042 | -9919 / -9919 | 26/104 / 27/104 | 0 of 234 / 0 of 234 |
+| AS-FADE | Asia | 615 | [60, 0.25] | 32 | +5809 | 15 / 32 | -15060 / -15060 | -2835 / -2820 | 47/103 / 47/104 | 0 of 333 / 0 of 333 |
+| AS-PNF | Asia | 299 | [60, 0.5] | 29 | -7304 | 1 / 31 | -26632 / -26632 | -10394 / -10394 | 13/90 / 13/89 | 0 of 165 / 0 of 165 |
+| AS-RSI | Asia | 150 | [60, 0.25] | 32 | +11912 | 5 / 32 | -24867 / -23647 | -9759 / -9719 | 5/72 / 5/71 | 0 of 78 / 0 of 78 |
+| KO-FADE | Asia | 109 | [300, 0.5] | 31 | -4553 | 3 / 32 | -11040 / -11040 | -7380 / -7380 | 1/46 / 1/46 | 0 of 41 / 0 of 41 |
+| KO-V3B16 | Asia | 102 | [300, 0.5] | 29 | -8131 | 0 / 31 | -13598 / -13598 | -9679 / -9679 | 0/65 / 0/65 | 0 of 45 / 0 of 45 |
+| LO-CRUDE | London | 228 | [120, 0.25] | 32 | +3865 | 3 / 31 | -8283 / -9016 | -9074 / -9049 | 18/82 / 17/81 | 0 of 164 / 0 of 164 |
+| kolnb09 | London | 179 | [120, 0.25] | 31 | +5107 | 4 / 28 | -18180 / -15690 | -7350 / -7350 | 14/50 / 14/50 | 0 of 110 / 0 of 110 |
+| LO-BOND | London | 373 | [300, 0.5] | 31 | +0 | 0 / 31 | -19585 / -19585 | -9680 / -9680 | 34/90 / 34/90 | 0 of 215 / 0 of 215 |
+
+## IN-SAMPLE GAIN OF EVERY SETTING (all 32 weeks, dollars; for the grid size and the shape: not a result)
+- KO-FIB partial: [0.75, [1, 2], true] +13016; [0.75, [1, 2], false] +13016; [0.75, [1, 3], true] +8135; [0.75, [1, 3], false] +8135; [1.0, [1, 3], true] +0; [1.0, [1, 3], false] +0; [1.0, [1, 2], true] +0; [1.0, [1, 2], false] +0; [1.5, [1, 2], false] +0; [1.5, [1, 2], true] +0; [1.5, [1, 3], false] +0; [1.5, [1, 3], true] +0; [0.5, [1, 3], true] -677; [0.5, [1, 3], false] -677; [0.5, [1, 2], true] -1084; [0.5, [1, 2], false] -1084
+- KO-RVWB partial: [0.75, [1, 2], true] +120201; [0.75, [1, 2], false] +120201; [0.75, [1, 3], true] +90151; [0.75, [1, 3], false] +90151; [0.5, [1, 2], false] +43270; [0.5, [1, 3], false] +32453; [1.0, [1, 2], true] +10045; [1.0, [1, 2], false] +10045; [1.0, [1, 3], false] +7533; [1.0, [1, 3], true] +7533; [1.5, [1, 2], false] +0; [1.5, [1, 2], true] +0; [1.5, [1, 3], false] +0; [1.5, [1, 3], true] +0; [0.5, [1, 2], true] -4317; [0.5, [1, 3], true] -27031
+- AS-FADE partial: [0.75, [1, 2], true] +67130; [0.75, [1, 2], false] +67130; [0.75, [1, 3], true] +33565; [0.75, [1, 3], false] +33565; [0.5, [1, 2], false] +7999; [0.5, [1, 3], false] +3999; [1.0, [1, 2], true] +3484; [1.0, [1, 2], false] +3484; [1.0, [1, 3], false] +1742; [1.0, [1, 3], true] +1742; [1.5, [1, 2], false] +1410; [1.5, [1, 2], true] +1410; [1.5, [1, 3], false] +705; [1.5, [1, 3], true] +705; [0.5, [1, 2], true] -3543; [0.5, [1, 3], true] -19085
+- AS-PNF partial: [1.5, [1, 2], false] +68377; [1.5, [1, 2], true] +68377; [1.0, [1, 2], true] +48756; [1.0, [1, 2], false] +48756; [1.5, [1, 3], true] +45585; [1.5, [1, 3], false] +45585; [1.0, [1, 3], false] +32504; [1.0, [1, 3], true] +32504; [0.75, [1, 2], false] +15868; [0.75, [1, 2], true] +15868; [0.75, [1, 3], false] +10579; [0.75, [1, 3], true] +10579; [0.5, [1, 3], false] -17409; [0.5, [1, 2], false] -26114; [0.5, [1, 2], true] -69225; [0.5, [1, 3], true] -77765
