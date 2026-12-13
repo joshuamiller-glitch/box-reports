@@ -98291,3 +98291,13 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 09:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 09:30Z WATCHDOG fired: B/E/F
+- lead 09:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 233080 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 09:30Z W-COMBO RESELECT-ASIA [loop asia-stay-w] HB asia-stay-w | step done/1 | waiting_on 30 sets | last_progress 03:29Z | pid 997867 | basis b [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 09:30Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
+- 09:31Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 09:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 09:31Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] HB asia-own-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997421
+- 09:31Z W-COMBO RESELECT-ASIA [loop asia-own-recent-w] HB asia-own-recent-w | step done/1 | waiting_on 30 sets | last_progress 03:29Z | pid 997453 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 09:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 09:32Z WATCHDOG L3: restart FAILED
+- 09:32Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
