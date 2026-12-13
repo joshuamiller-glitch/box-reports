@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-13 22:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-13 22:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-13 22:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 278080 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-13 22:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 278980 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-13 22:00Z
+2026-12-13 22:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,7 +22,7 @@ LATEST CORES.md LINE: 2026-12-13 22:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 123.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.41, 5.86, 6.47
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.34, 3.70, 5.09
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261213_1512Z_Josh-before-the-half-many-more-models.md 20261213_1518Z_Josh-combined-open-risk-ceiling-test.md 20261213_1555Z_Josh-kit-v161g-windows-notes.md 20261213_1705Z_Josh-N3-live-answer-v162.md 20261213_1810Z_Josh-R-table-confirmed-range-inputs-yes.md
+20261213_1518Z_Josh-combined-open-risk-ceiling-test.md 20261213_1555Z_Josh-kit-v161g-windows-notes.md 20261213_1705Z_Josh-N3-live-answer-v162.md 20261213_1810Z_Josh-R-table-confirmed-range-inputs-yes.md 20261213_2215Z_Josh-v9mono-before-NYAM-open-questions.md
