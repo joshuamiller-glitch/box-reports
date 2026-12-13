@@ -11,3 +11,8 @@ Boosted full-stop classifier on the 30 inputs ("base") and with the 13 desk-stat
 | NYAM cut two thirds | -44.9k / -107.5k | +35.9k (8/12) / -14.6k (+11.0k, +15.6k) |
 | NYAM time stop | -91.6k / -160.9k | +14.1k (8/12) / -33.8k (+27.0k, +54.8k) |
 Reading: the milder actions (stop -0.75R, cut a third, cut two thirds) turn positive with the desk-state / range inputs on NY AM; NY PM is positive in several cells with small last-8-week costs. NY AM cells exceed 10,000 rows (seed matters): 3-seed averages and flag files for EX-GATE K15 replay follow (worst day first). Cells looked at: about 8 actions x 2 sessions x 2 input sets here, about 150 in all.
+
+## 3-seed checks (exact K10 rolling 2026 incl Dec; LOW / MEDIUM per seed 0 / 1 / 2; last 8 weeks)
+- NYAM cut a third (+DR): LOW +13.9k / +16.3k / +1.5k, MEDIUM +10.3k / +4.4k / +0.4k (last 8 weeks +1.4k..+10.8k LOW, +10.1k..+15.3k MEDIUM): positive in every seed at both dials, small in seed 2; average LOW +14.7k / MEDIUM +8.6k: LEAD.
+- NYAM stop -0.75R (+DR): LOW -27.4k / +47.2k / +13.7k, MEDIUM +1.8k / +9.3k / -0.8k: seed-unstable (the average +19.7k / +6.0k hides it); last 8 weeks positive in every seed (+16.9k..+33.0k LOW). NOT offered on the table alone; flag file filed for the replay with that label.
+- NYPM cells are deterministic below 10,000 training rows (seed identical until December): cut a third LOW +21.4k, cut two thirds LOW +36.2k, +DR 3-seed average.
