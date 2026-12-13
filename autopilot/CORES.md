@@ -1,5 +1,3 @@
-2026-12-13 04:25Z | box1: busy 57%, load1 8.57, workers 0, MemAvail 119 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 22%, load1 28.25, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1250 GB
-2026-12-13 04:25Z | WARNING box1 below 85% busy for 100 readings in a row with jobs pending
 2026-12-13 04:25Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
 2026-12-13 04:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 214780 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-13 04:30Z | box1: busy 22%, load1 10.80, workers 0, MemAvail 115 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 28%, load1 41.77, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1249 GB
@@ -298,3 +296,5 @@
 2026-12-13 10:20Z | HOST SLOT_HEAL PRODUCING NOTHING (10:16Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1835404, supervisor restarts it (once per 30 min per ho)
 2026-12-13 10:25Z | box1: busy 96%, load1 85.97, workers 0, MemAvail 107 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 22%, load1 27.88, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1261 GB
 2026-12-13 10:25Z | WARNING serverC below 85% busy for 75 readings in a row with jobs pending
+2026-12-13 10:30Z | box1: busy 55%, load1 13.13, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 23%, load1 31.83, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1253 GB
+2026-12-13 10:30Z | WARNING serverC below 85% busy for 76 readings in a row with jobs pending
