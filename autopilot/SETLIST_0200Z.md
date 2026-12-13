@@ -1,11 +1,11 @@
 # SET LIST (W-OPS, draft for 02:00Z, written 01:05Z box clock; research only; the relay reports, Josh decides). 22 built sets in two bundles + the sets not built. Evidence = exact-trained on EX-GATE K10 per-step tables, rolling unseen months (K10 dollars); 'no exact flag row' = EX-GATE has not replayed this set's flags in the exact engine. Exact row at K15: none except Asia start_half (K10 and K15 rows).
-Bundles: bundle_allsession_ny_v3 (EX-NYPM; 61 files + ID, 10,190,620 B, SHA256SUMS a3cf310776e11b79b93ac21cdfcb87a9e019a66590c887299300acb3ec7ecd3e; BUNDLE_B64 2 parts), bundle_allsession_al_v2 (EX-LON; 73 files + ID, 12,167,950 B, SHA256SUMS 7bb1c9211be03bc64314f071dd85443716d9d46f1867573c11187e9afc1eb1dc; 2 parts). Both pass the verifier; manifest nit: the two start_half manifests inside al_v2 still carry bundle = bundle_exlon_msize_v6.
+Bundles: bundle_allsession_ny_v4 (EX-NYPM; supersedes ny_v3; 61 files + ID, 10,192,345 B, SHA256SUMS 73962ea5ac9b4165f68a1d9624b71341b8aaa70528ffa40b16ccc82e4f72de85; BUNDLE_B64 2 parts), bundle_allsession_al_v2 (EX-LON; 73 files + ID, 12,167,950 B, SHA256SUMS 7bb1c9211be03bc64314f071dd85443716d9d46f1867573c11187e9afc1eb1dc; 2 parts). Both pass the verifier; manifest nit: the two start_half manifests inside al_v2 still carry bundle = bundle_exlon_msize_v6.
 | folder | dial default | evidence | exact row | recommendation |
 |---|---|---|---|---|
 | NYAM_tighten_post | LOW | MEDIUM +20.2k over 23 months vs WL05 alone +93.1k; last 8w MEDIUM +2.4k | no exact flag row | ship LOW; WL05 stays the NY stop-to-entry action; one stop-to-entry set per stage |
 | NYPM_tighten_post | LOW | MEDIUM +8.3k (86 acts); last 8w 0 | no exact flag row | ship LOW |
-| NYAM_take | MEDIUM | MEDIUM +12.6k (62 acts, 14 of 23 months positive), LOW +11.5k, last 8w +2.9k | no exact flag row | default MEDIUM only after EX-GATE's flag row; LOW is the cautious start |
-| NYPM_take | MEDIUM | MEDIUM +25.6k (47 acts; DOW +19.3k, DELTA +7.0k), last 8w -0.3k | no exact flag row | default MEDIUM only after the flag row; LOW is the cautious start |
+| NYAM_take | LOW (ny_v4) | EXACT take row (EX-GATE 02:03Z): K10 +17.7k history / +8.1k 32w / +4.5k 13w / +0.6k 8w, K15 +19.3k; WL05 NODE+OFI alone +56.1k; combined cell pending | YES (take cell, K10 and K15) | ship at the set's default LOW |
+| NYPM_take | MEDIUM (ny_v4) | EXACT take row: K10 +22.1k history / +7.1k 32w / +3.3k 13w / -0.3k 8w, K15 +31.4k (DOW +19.3k); beats WL05 on DOW and on the session at K15 | YES (take cell, K10 and K15) | ship at the set's default MEDIUM |
 | NYAM_tighten_pre / _025 | LOW | mixed or negative at every dial | no exact flag row | ship LOW (reads nothing) |
 | NYPM_tighten_pre / _025 | LOW | mixed or negative at every dial | no exact flag row | ship LOW (reads nothing) |
 | NYAM_cut_half / NYPM_cut_half | LOW | mixed or negative at every dial | no exact flag row | ship LOW or OFF (every dial loses on the path read) |
