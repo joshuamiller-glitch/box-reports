@@ -60,3 +60,6 @@ Variants: shallow (ET depth 5, LGBM 4 leaves, ridge 100), deep (ET depth 12, LGB
 - NYPM tighten_post small @ MEDIUM: gain 10635 vs 730, months+ 6/10 vs 6/11, last8 0 vs 0
 
 Caution: 10-50 acts per cell, so differences of a few thousand dollars are within noise; the cells to carry to the weekly retrain list are those above. Nothing here is bundled (no bundle before the 06:00Z freeze); exact rows at K15 are still required before any ship.
+
+## Pass-1 challenger lead (before the half, NYPM; EX-GATE K15 replay, EXGATE_REPLAY_NYPM_pre_challengers_v1.txt)
+- NYPM cut_half x boosted classifier on "ends in a full stop" at LOW: K15 income +14.7k (2026) / +21.3k (32w) / +8.6k (13w) / -6.9k (8w); full stops before the half 156 -> 80; worst day -25.3k -> about -24k, largest loss unchanged. LEAD: carry to the weekly retrain with its own last-8-weeks fit replay. Other three cells (stop -0.25R classifier, stop -0.5R kNN, cut_half kNN): no read.
