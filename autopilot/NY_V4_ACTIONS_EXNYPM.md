@@ -1,3 +1,5 @@
+**RETRACTED NY AM ROWS (13 Dec): the NY AM results in this file used the opening-range input built from bars AFTER the entry (look-ahead for entries 09:30-10:00). With a causal rebuild the NYAM tighten_pre -0.5R desk-state cell is LOW -96.1k / MEDIUM -65.2k (K10 table) instead of +22.5k / +55.0k. Do NOT use any NYAM desk-state / range row in this file or its K15 replays. NY PM rows are unaffected by the leak (entries at or after 12:00).**
+
 # v4 before-the-half actions, NY AM and NY PM (EX-NYPM, 13 Dec 2026; exact K10 per-step tables EXGATE_STEPS_NY_{AM,PM}_v4, rolling 2026 incl Dec; LOW / MEDIUM gain, months positive, last 8 weeks; one run each; K15 chain replay pending)
 Boosted full-stop classifier on the 30 inputs ("base") and with the 13 desk-state / session-range inputs ("+DR"). Actions: stop to -0.75R, cut a third, cut two thirds (2+ lots), time stop (close all at 120 / 600 s before the half).
 | session action | base LOW / MEDIUM (last8 L,M) | +DR LOW / MEDIUM (last8 L,M) |
