@@ -1,7 +1,3 @@
-2026-12-12 22:05Z | WARNING serverC below 85% busy for 33 readings in a row with jobs pending
-2026-12-12 22:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 191980 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-12 22:10Z | box1: busy 18%, load1 4.36, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 76%, load1 99.19, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1125 GB
-2026-12-12 22:10Z | WARNING box1 below 85% busy for 25 readings in a row with jobs pending
 2026-12-12 22:10Z | WARNING serverC below 85% busy for 34 readings in a row with jobs pending
 2026-12-12 22:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 192280 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-12 22:15Z | box1: busy 13%, load1 2.65, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 70%, load1 96.35, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1130 GB
@@ -298,3 +294,7 @@
 2026-12-13 04:15Z | box1: busy 40%, load1 24.48, workers 0, MemAvail 104 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 40%, load1 33.55, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1157 GB
 2026-12-13 04:15Z | WARNING box1 below 85% busy for 98 readings in a row with jobs pending
 2026-12-13 04:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 214180 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-13 04:20Z | box1: busy 75%, load1 25.19, workers 0, MemAvail 100 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 25%, load1 33.11, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1251 GB
+2026-12-13 04:20Z | WARNING box1 below 85% busy for 99 readings in a row with jobs pending
+2026-12-13 04:20Z | WARNING serverC below 85% busy for 2 readings in a row with jobs pending
+2026-12-13 04:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 214480 s; ql_drivers alive before=31 restarted=[]; workers 0
