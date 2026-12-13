@@ -110,3 +110,8 @@ Positive in all three draws at both dials. Files: NY_CHALLENGER_FLAGS_NYAM_take_
 - end 2026-03: LOW +7.9k / +5.8k / +3.3k / -1.2k (19); MEDIUM +11.1k / +8.4k / +5.1k / +0.9k (55).
 - end 2026-06: LOW +4.6k / +4.6k / +3.3k / -1.2k (12); MEDIUM +3.5k / +3.5k / +3.1k / +1.9k (28).
 MEDIUM is positive in every draw and window; LOW is positive in 2026, 32w and 13w (8w -1.1k to -1.2k). Test spans differ across draws. Live take baseline LOW +2.0k / +1.2k / +1.2k / 0. Verdict: the best NY AM take lead; weekly retrain item with the recipe CHANGEPOINT_TAKE_RECIPE_EXNYPM_v1.md; MEDIUM looks the safer dial.
+
+## NYAM tighten_pre -0.5R + desk-state / session-range inputs, 3-seed average: EX-GATE K15 replay (EXGATE_REPLAY_NYAM_tighten_pre_deskrange3seeds_v1.txt; NY AM on top of WL05; income 2026 / 32w / 13w / 8w)
+- LOW (372 acts): +61.6k / +108.2k / +90.9k / +109.3k; MEDIUM (660): -23.1k / +28.7k / +89.4k / +89.9k. Full stops before the half 469 -> 335 (LOW) / 269 (MEDIUM); days below half 166 -> 156 / 153.
+- Worst day gets WORSE over 2026 (-38.3k -> -54.6k at both dials) and over 13w (-26.9k -> -37.3k LOW, -47.1k MEDIUM); 8w improves (-21.8k -> -15.6k LOW, -19.1k MEDIUM); largest loss unchanged. K10 full-engine check: LOW +55.0k / +91.7k / +60.1k / +71.3k, worst day -28.1k -> -39.4k.
+- Reading: the one-act step-table sum (K10 LOW +22.5k) is not additive in the full engine (day halts and loss budgets change what the other books do): the exact replay row is the one to quote, WITH the worse worst day beside the income. LOW is the stronger dial in the replay (MEDIUM -23.1k over 2026). Drawdown-first reading: fewer full stops (469 -> 335) but a deeper worst day: LEAD, not a seat; worst-night trace requested.
