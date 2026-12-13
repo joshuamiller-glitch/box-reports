@@ -97,3 +97,10 @@ Both live take sets are not a single-seed artefact.
 - NYAM take change-point on top of WL05: LOW +20.9k / +5.3k / +3.3k / -1.2k; MEDIUM +28.8k / +6.2k / +2.2k / +0.9k (baseline NYAM take LOW +2.0k / +1.2k / +1.2k / 0). Better than the live take in every window except 8w. Lead for the weekly retrain: needs a fixed-form scoring recipe (per-step winner-path mean and covariance tables).
 - NYAM tighten_post change-point: LOW +3.9k / +3.4k / +3.3k / -0.7k; MEDIUM +7.9k / +7.4k / +3.3k / -0.7k. Small, positive. NYAM offline RL: LOW +2.0k / +2.0k / +1.0k / 0, MEDIUM -1.7k / +2.5k / +3.7k / -0.7k: no read.
 - NYPM tighten_pre tape (3-seed file equals the single-seed file): -0.25R LOW +18.3k / +16.0k / +2.8k / -24.6k, MEDIUM +34.1k / +21.5k / -44.1k / -75.3k; -0.5R negative at both dials: no seat.
+
+## NY AM change-point take, 3-draw check (fixed training ends; EX-NYPM, 13 Dec 2026)
+Basis: EXACT per-step engine table, K10 (K15 chain replay is EX-GATE's). Setting picked on: dial quantiles on TRAINING scores only; the cell itself was one of about 100 looked at on the 2026 months (selection effect possible). Each draw fits the winner-path model and thresholds once on rows up to its end and flags only later months (different test spans, not comparable to each other):
+- end 2025-12 (test 2026-01..12): LOW +18.5k (8/10 months positive), MEDIUM +13.5k.
+- end 2026-03 (test 2026-04..12): LOW +20.1k (7/7), MEDIUM +29.1k.
+- end 2026-06 (test 2026-07..12): LOW +13.0k (4/4), MEDIUM +12.6k.
+Positive in all three draws at both dials. Files: NY_CHALLENGER_FLAGS_NYAM_take_changepoint_end{2025-12,2026-03,2026-06}_EXNYPM_v1.csv.
