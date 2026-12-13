@@ -14,7 +14,7 @@ All tape-built inputs and all start_half entry inputs read nothing after D (max 
 | age_s | seconds since fill | - | D | yes | exact |
 | N1_pbR | peak minus open, R | fill to D | <= D | yes | derived (0) |
 | N2_sec_best | seconds since the best print | fill to D | <= D | yes | derived |
-| N3_dstopR | distance to the current stop / stop | engine state at D | engine state at D | yes (engine) | not recomputable here: taken from the engine row at D |
+| N3_dstopR | TRAINING definition = dist_to_stop_over_stop = 1 + exc_over_stop (engine excursion over the ORIGINAL stop R, NOT the working stop; follows no moved stop / lock / WL05); equals 1 + exc_over_stop on 100 percent of rows (within 0.02; Asia 7.03M, London 2.28M); against tape 1 + opR within 0.02 on 63 percent (AS) / 87 percent (LO) of rows, difference is print-vs-5 s-row timing | fill to D | engine row at D | yes (causal) but the live input must be 1 + (price - entry) x side / R_original, not the distance to the working stop (NYRUN_INPUTS_FINAL row 14 wording differs) | 0.40 (AS) / 0.03 (LO) vs tape 1 + opR on 200 rows |
 | N4 / N5 chg30R / chg60R | price now minus price 30 / 60 s ago, side signed, / R | (D-30, D] / (D-60, D] | <= D | yes | 0 / 0 |
 | N6 / N7 d30 / d60 | signed volume imbalance | (D-30, D] / (D-60, D] | <= D | yes | 0 / 0 |
 | N8_pace30 | print rate 30 s over 300 s (cap 10) | (D-30, D], (D-300, D] | <= D | yes | 0 / 0 |
@@ -46,4 +46,7 @@ Fix: team_feats_c.py rebuilds the three-year feature files with the cross-market
 Affected cells (everything with F1-F6 among its inputs): shipped ASIA_take (3-seed average, MEDIUM) and all in-trade sets. Re-run results are in the section below.
 
 ## Re-run on the causal files (rolling 2026 unseen months, chain exact K10)
-RESULTS_PENDING (filled by the next version of this file).
+N3 drop test (ASIA_take and LONDON_take, 3-seed average deep GBM, rolling 2026 unseen months, chain exact K10, LOW / MEDIUM; N3 share of gain from a seed-0 fit):
+- ASIA_take: with N3 +0.7k / -5.0k; N3 zeroed -3.9k / -3.9k; N3 = 5.4 percent of gain, rank 4 of 30.
+- LONDON_take: with N3 +11.1k / +5.8k; N3 zeroed +7.2k / +17.3k; N3 = 3.6 percent of gain, rank 16 of 30.
+Reading: N3 is a modest input (4 to 5 percent of gain in Asia, less in London); dropping it moves the chain rows by a few k either way with no consistent sign, and the chain is not a sign predictor for take anyway (exact replay of the same flags was MEDIUM +18.8k vs chain -5.0k). The live side should send N3 as trained (1 + (price - entry) x side / R_original). Causal re-run for the F1-F6 minute-edge defect: PENDING (causal feature rebuild still running).
