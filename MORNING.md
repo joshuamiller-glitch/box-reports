@@ -99568,3 +99568,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 22:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 22:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE: 
 - 22:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 22:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 22:31Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 22:32Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 22:33Z W-COMBO RESELECT-ASIA [loop asia-own] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 22:33Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
