@@ -97908,3 +97908,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 05:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 3715 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 05:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 05:30Z WATCHDOG fired: B/E/F/G
+- 05:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 05:31Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 05:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 05:32Z WATCHDOG L3: restart FAILED
+- 05:32Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
+- 05:32Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 05:32Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check

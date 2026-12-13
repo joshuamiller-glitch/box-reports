@@ -114,3 +114,6 @@ W-P2A: finished sub-agent, cron-owned; no restart needed (18:18Z 12 Dec).
 21:50Z G ANSWER W-NYENG / W-SHORT / W-P2A: finished sub-agents, cron-owned; no restart needed
 23:54Z G ANSWER W-NYENG / W-SHORT / W-P2A: finished sub-agents, cron-owned; no restart needed
 01:30Z G ANSWER W-NYENG / W-SHORT / W-P2A: finished sub-agents, cron-owned; no restart needed
+- 05:30Z LEAD: W-NYENG = finished sub-agent, cron-owned; no restart needed (WATCHDOG paste answered).
+- 05:30Z LEAD: W-SHORT = finished sub-agent, cron-owned; no restart needed (WATCHDOG paste answered).
+- 05:30Z LEAD: W-P2A = finished sub-agent, cron-owned; no restart needed (WATCHDOG paste answered).
