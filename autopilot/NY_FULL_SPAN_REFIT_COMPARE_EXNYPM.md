@@ -29,3 +29,5 @@ NYPM cut_half        MEDIUM  v4: 2026 134/-14518  L3M 50/-24970  last8 31/-16605
 ```
 Verdict NY PM: take at MEDIUM (shipped dial): refit 2026 +15.1k vs +19.8k (L3M and last8 equal): worse, keep v4 training span (2024-07 on). tighten_post LOW equal (+5.5k vs +5.6k): refit shipped. tighten_pre -0.5R and -0.25R LOW: refit worse: keep v4. cut_half LOW: refit better (+9.3k vs -8.6k): refit shipped (still LOW, reads nothing).
 bundle_allsession_ny_v5 = refit: NYAM take/tighten_post/tighten_pre_025, NYPM tighten_post/cut_half; v4 span kept: NYPM take, NYAM tighten_pre/cut_half, NYPM tighten_pre/tighten_pre_025. Kept folders were rebuilt by the same script; the LightGBM member differs from the v4 file by thread nondeterminism (retrained), thresholds recomputed, folder verified. Dial defaults unchanged (NYAM_take LOW, NYPM_take MEDIUM, rest LOW).
+
+Take note (EX-GATE verdict, 13 Dec ~03:05Z): WL05 on NODE and OFI plus take adds +0.3k to +2.5k on top of WL05 alone (small positive, harmless). NYAM_take stays LOW, NYPM_take MEDIUM. ny_v4 is the install; ny_v5 stays a candidate (relay re-proves).

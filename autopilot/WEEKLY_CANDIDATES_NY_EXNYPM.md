@@ -1,0 +1,62 @@
+# NY widening pass (EX-NYPM, 13 Dec 2026): exact K10 step tables v3H+v3, rolling 2026 months + last 8 weeks, HL6, vote 2 of 3. Per action: base (the ny_v5-type team re-run in this script) vs widened variants; gain = exact $ over the rolling 2026 months; months+ = months with a gain > 0 / months with an act; last8 = acts/exact $ (fit without the last 8 weeks).
+Variants: shallow (ET depth 5, LGBM 4 leaves, ridge 100), deep (ET depth 12, LGBM 15 leaves), seeds3 (3 seeds each of ET and LGBM averaged), mono (LGBM monotone: up in opT/opR/pkT/pkR, down in wR/gbT), logit (ridge member replaced by regularised logistic on gain>0), small (14 inputs: opT pkT gbT opR pkR wR age_s T_over_R N1 N3 N10 et_min N4 N8), small_shallow. Rule: a candidate counts only if gain >= base AND last8 gain >= base AND months+ ratio better than base at the same dial.
+
+## NYAM take
+| variant | LOW gain | LOW months+ | LOW last8 | MEDIUM gain | MEDIUM months+ | MEDIUM last8 | acts L/M |
+|---|---|---|---|---|---|---|---|
+| base | 14975 | 9/9 | 3/4495 | 15960 | 8/11 | 7/2925 | 26/55 |
+| shallow | 4455 | 6/8 | 3/1625 | 11355 | 7/10 | 5/755 | 22/48 |
+| deep | 5475 | 6/8 | 3/-1680 | 8380 | 6/10 | 5/3075 | 21/45 |
+| seeds3 | 11600 | 8/9 | 4/1300 | 14785 | 8/11 | 7/2925 | 26/56 |
+| mono | 12675 | 9/9 | 2/2170 | 14745 | 8/11 | 6/600 | 24/56 |
+| logit | 7760 | 8/8 | 2/1145 | 21210 | 9/9 | 6/1935 | 17/48 |
+| small | 15490 | 9/11 | 3/4495 | 11985 | 9/11 | 5/7015 | 32/50 |
+| small_shallow | 9265 | 6/10 | 2/3555 | 4670 | 5/11 | 6/4255 | 26/46 |
+
+## NYAM tighten_post
+| variant | LOW gain | LOW months+ | LOW last8 | MEDIUM gain | MEDIUM months+ | MEDIUM last8 | acts L/M |
+|---|---|---|---|---|---|---|---|
+| base | 1425 | 6/11 | 1/300 | 16605 | 8/11 | 4/1920 | 33/77 |
+| shallow | 9245 | 7/11 | 2/670 | 15950 | 7/11 | 7/135 | 49/79 |
+| deep | 7175 | 6/10 | 1/300 | 19060 | 7/11 | 4/2760 | 37/72 |
+| seeds3 | 5025 | 7/11 | 1/300 | 15855 | 8/11 | 5/2350 | 40/75 |
+| mono | 5310 | 6/11 | 1/300 | 17415 | 8/11 | 4/1530 | 37/73 |
+| logit | -3470 | 6/10 | 0/0 | 4455 | 6/11 | 4/1395 | 35/76 |
+| small | 5290 | 6/11 | 3/670 | 5460 | 5/11 | 4/840 | 42/79 |
+| small_shallow | 6070 | 5/11 | 3/315 | 13900 | 6/11 | 6/-1315 | 48/79 |
+
+## NYPM take
+| variant | LOW gain | LOW months+ | LOW last8 | MEDIUM gain | MEDIUM months+ | MEDIUM last8 | acts L/M |
+|---|---|---|---|---|---|---|---|
+| base | 4770 | 6/7 | 1/-300 | 16405 | 7/10 | 1/-300 | 13/26 |
+| shallow | 2395 | 5/9 | 0/0 | 12935 | 7/11 | 1/-300 | 17/29 |
+| deep | 1890 | 4/6 | 0/0 | 5120 | 7/11 | 1/-300 | 7/22 |
+| seeds3 | 7475 | 7/9 | 0/0 | 13530 | 6/10 | 2/-330 | 16/26 |
+| mono | 3355 | 7/9 | 1/-300 | 18160 | 8/10 | 1/-300 | 14/24 |
+| logit | 4210 | 5/6 | 0/0 | 15770 | 7/10 | 0/0 | 12/25 |
+| small | 3130 | 4/5 | 0/0 | 6615 | 6/10 | 1/-300 | 10/24 |
+| small_shallow | 2425 | 5/8 | 0/0 | 7555 | 5/10 | 0/0 | 15/29 |
+
+## NYPM tighten_post
+| variant | LOW gain | LOW months+ | LOW last8 | MEDIUM gain | MEDIUM months+ | MEDIUM last8 | acts L/M |
+|---|---|---|---|---|---|---|---|
+| base | 6770 | 5/9 | 0/0 | 730 | 6/11 | 0/0 | 18/35 |
+| shallow | 9940 | 5/7 | 0/0 | 6095 | 5/10 | 1/0 | 16/32 |
+| deep | 6430 | 4/8 | 0/0 | 2435 | 6/10 | 0/0 | 16/33 |
+| seeds3 | 6040 | 5/10 | 0/0 | 3970 | 6/11 | 2/1200 | 19/36 |
+| mono | 6920 | 5/9 | 0/0 | 840 | 6/10 | 1/0 | 18/33 |
+| logit | 4290 | 6/9 | 0/0 | 1920 | 6/11 | 0/0 | 23/34 |
+| small | 4575 | 3/7 | 0/0 | 10635 | 6/10 | 1/0 | 12/30 |
+| small_shallow | 4105 | 4/9 | 0/0 | 5495 | 4/10 | 1/0 | 17/32 |
+
+## Candidates under the rule (variant vs base at the same dial)
+- NYAM tighten_post shallow @ LOW: gain 9245 vs 1425, months+ 7/11 vs 6/11, last8 670 vs 300
+- NYAM tighten_post deep @ LOW: gain 7175 vs 1425, months+ 6/10 vs 6/11, last8 300 vs 300
+- NYAM tighten_post seeds3 @ LOW: gain 5025 vs 1425, months+ 7/11 vs 6/11, last8 300 vs 300
+- NYPM take mono @ MEDIUM: gain 18160 vs 16405, months+ 8/10 vs 7/10, last8 -300 vs -300
+- NYPM tighten_post shallow @ LOW: gain 9940 vs 6770, months+ 5/7 vs 5/9, last8 0 vs 0
+- NYPM tighten_post deep @ MEDIUM: gain 2435 vs 730, months+ 6/10 vs 6/11, last8 0 vs 0
+- NYPM tighten_post mono @ MEDIUM: gain 840 vs 730, months+ 6/10 vs 6/11, last8 0 vs 0
+- NYPM tighten_post small @ MEDIUM: gain 10635 vs 730, months+ 6/10 vs 6/11, last8 0 vs 0
+
+Caution: 10-50 acts per cell, so differences of a few thousand dollars are within noise; the cells to carry to the weekly retrain list are those above. Nothing here is bundled (no bundle before the 06:00Z freeze); exact rows at K15 are still required before any ship.
