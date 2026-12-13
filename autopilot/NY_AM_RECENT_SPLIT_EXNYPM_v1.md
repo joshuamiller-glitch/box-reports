@@ -1,0 +1,11 @@
+# NY AM stop -0.75R: is the recent positive just the last month? (EX-NYPM, 13 Dec 2026 ~00:10Z; causal 43 inputs, exact K10, LOW, by calendar month of the entry; flags per month, luck band = top 3 flags removed; last 4 weeks = entries after 2026-11-11, data end 2026-12-09; chain)
+Months are after the last fixed training end (2026-06), so Jul and Aug are also out-of-sample for the fixed ends; the 13w window starts 2026-09-07 and the 8w window 2026-10-19.
+| row | Jul | Aug | Sep | Oct | Nov | Dec (to 9th) | 13w minus last 4w | 8w minus last 4w |
+|---|---|---|---|---|---|---|---|---|
+| regime end 2025-12 | n55 -9.8k | n45 -5.2k | n22 +4.6k | n38 +7.6k | n19 +9.2k | n8 +4.7k | +14.0k | +17.5k |
+| regime end 2026-03 | n52 -14.4k | n29 +3.9k | n26 +12.2k | n33 +1.0k | n18 +14.4k | n8 -1.9k | +18.6k | +16.8k |
+| regime end 2026-06 | n52 -12.6k | n35 -1.5k | n23 +21.6k | n31 +1.5k | n21 +15.9k | n7 +4.7k | +24.7k | +18.4k |
+| walk-forward HL 3m | n51 +4.4k | n33 -2.5k | n25 +19.2k | n36 +8.1k | n24 +13.2k | n4 +3.2k | +30.7k | +20.8k |
+| mono end 2026-06 (base) | n51 -9.5k | n34 -1.9k | n20 +20.4k | n30 -9.5k | n24 +13.5k | n6 +3.2k | +16.1k | +19.4k |
+Top-3-removed (per month, regime end 2026-06): Sep +14.2k, Oct -6.0k, Nov +11.8k, Dec 0; walk-forward: Sep +11.9k, Oct +0.9k, Nov +8.2k, Dec 0. Removing the 3 largest flags from the 13w minus last 4w total: regime +6.5k / +11.0k / +16.8k by end (all positive), walk-forward +23.1k; from the 8w minus last 4w: regime +10.5k / +9.7k / +11.1k, walk-forward +13.7k.
+Reading: it is NOT just the last month. With the last 4 weeks removed the 13w and 8w sums stay positive for regime in all three ends (+14k to +25k, +17k to +18k) and for the walk-forward row (+30.7k, +20.8k), and they survive the top-3 removal. But it is a four-month pattern, not a stable edge: September and November carry most of the money, October is about zero (regime +1.0k / +1.5k, mono -9.5k) and July and August (before the 13w window) are negative for the fixed-end regime rows (-9.8k / -14.4k / -12.6k in July). The walk-forward row is the only one not negative in July (+4.4k). So: recent, broad over Sep-Dec, absent in Jan-Aug for fixed ends; the walk-forward refit adapts to it fastest. Offer to the relay only as a candidate for exact K15, not as an installed set.
