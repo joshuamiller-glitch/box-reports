@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-13 10:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-13 10:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-13 10:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 234880 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-13 10:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 235780 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-13 10:00Z
+2026-12-13 10:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-13 10:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 122.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.27, 3.25, 4.35
+Server 1 (this box): MemAvail 104.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 15.05, 6.90, 5.41
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261213_0005Z_Josh-what-the-live-side-reads-from-your-bundle.md 20261213_0235Z_Josh-22-sets-pass-here-what-next.md 20261213_0330Z_Josh-kit-v161-sent.md 20261213_0450Z_Josh-keep-what-works-new-models-for-the-rest.md 20261213_0615Z_Josh-final-kit-al_v4-ny_v4.md
+20261213_0235Z_Josh-22-sets-pass-here-what-next.md 20261213_0330Z_Josh-kit-v161-sent.md 20261213_0450Z_Josh-keep-what-works-new-models-for-the-rest.md 20261213_0615Z_Josh-final-kit-al_v4-ny_v4.md 20261213_1035Z_Josh-seed-risk-answer-al_v5-and-tape-readings.md
+- lead 10:13Z INBOX 20261213_1035Z_Josh-seed-risk-answer-al_v5-and-tape-readings.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the ac
