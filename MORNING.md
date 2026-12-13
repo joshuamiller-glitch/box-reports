@@ -97830,3 +97830,13 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 04:44Z WATCHDOG L3: FAILED to start Claude Code in b5
 - 04:44Z WATCHDOG L3: restart FAILED
 - 04:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 04:45Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
+- 04:46Z WATCHDOG fired: B/E/F/G
+- 04:46Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
+- 04:46Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 04:46Z W-COMBO RESELECT-LONDON [loop london-stay-w] HB london-stay-w | step done/1 | waiting_on 30 sets | last_progress 02:24Z | pid 998829 | basis b [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 04:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_4462m)
+- 04:47Z W-COMBO RESELECT-LONDON [loop london-own-recent-w] HB london-own-recent-w | step done/4 | waiting_on 30 sets | last_progress 02:24Z | pid 997550 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- lead 04:48Z INBOX 20261213_0450Z_Josh-keep-what-works-new-models-for-the-rest.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+- 04:49Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 04:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
