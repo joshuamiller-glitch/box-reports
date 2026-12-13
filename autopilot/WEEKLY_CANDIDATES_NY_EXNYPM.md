@@ -63,3 +63,15 @@ Caution: 10-50 acts per cell, so differences of a few thousand dollars are withi
 
 ## Pass-1 challenger lead (before the half, NYPM; EX-GATE K15 replay, EXGATE_REPLAY_NYPM_pre_challengers_v1.txt)
 - NYPM cut_half x boosted classifier on "ends in a full stop" at LOW: K15 income +14.7k (2026) / +21.3k (32w) / +8.6k (13w) / -6.9k (8w); full stops before the half 156 -> 80; worst day -25.3k -> about -24k, largest loss unchanged. LEAD: carry to the weekly retrain with its own last-8-weeks fit replay. Other three cells (stop -0.25R classifier, stop -0.5R kNN, cut_half kNN): no read.
+
+## Pass-2 leads (EX-NYPM, 13 Dec 2026; exact K10, rolling 2026; every one is negative or thin on the last 8 weeks, none has a K15 replay yet except where noted)
+- NYPM tighten_pre -0.25R, per-book boosted classifier "ends in a full stop": LOW +31.8k / MEDIUM +30.9k (months+ 8/11, 7/11); flag file NY_CHALLENGER_FLAGS_NYPM_tighten_pre_025_stopclf_perbook_EXNYPM_v1.csv; K15 replay requested from EX-GATE.
+- NYPM cut_half per-book classifier +18.3k / +4.3k; NYPM tighten_pre -0.5R per-book classifier +13.1k / +6.8k; NYAM tighten_pre -0.5R per-book kNN +16.5k / +1.5k (replays requested).
+- NYPM tighten_post per-book kNN "does acting beat holding": LOW +12.7k / MEDIUM +8.4k vs v5 +5.5k / +1.5k; last 8 weeks +1.2k.
+
+## NYPM cut_half classifier, OPTION bundle_allsession_ny_v6 (13 Dec 2026)
+Built as an option, not the default: see NYPM_CUT_HALF_OPTION_V6_EXNYPM.md. Final-fit classifier (three identical copies), LOW, panel OFF unless Josh turns it on. EX-GATE K15 replay of the rolling-month models: +14.7k / +21.3k / +8.6k / -6.9k; the final fit has no replay of its own: first weekly-retrain item to replay it.
+
+## EX-GATE K15 replay of the per-book pre-half leads (EXGATE_REPLAY_NY_perbook_challengers_v1.txt; income 2026 / 32w / 13w / 8w; largest loss unchanged)
+- NYAM stop -0.5R, per-book kNN: LOW +2.6k / +44.9k / +18.5k / +20.1k (full stops before the half 469 -> 420; 2026 worst day -39.0k -> -44.1k); MEDIUM -59.1k / +12.2k / +41.3k / +2.7k. Only cell positive in both recent windows, but 2026 and worst day are worse: LEAD, no seat.
+- NYPM stop -0.25R per-book classifier: LOW +61.1k / +51.7k / -8.7k / -18.6k (156 -> 102); MEDIUM +46.6k / +16.8k / -25.6k / -24.7k. NYPM cut_half per-book: LOW +29.9k / +23.5k / -12.8k / -20.4k. NYPM stop -0.5R per-book: LOW +28.9k / +48.4k / -10.6k / -21.1k. All NY PM per-book cells are negative over 13w and 8w: no seat; weekly-retrain items.
