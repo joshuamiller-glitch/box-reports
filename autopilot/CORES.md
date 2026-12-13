@@ -1,6 +1,3 @@
-2026-12-13 09:15Z | WARNING box1 below 85% busy for 158 readings in a row with jobs pending
-2026-12-13 09:15Z | WARNING serverC below 85% busy for 61 readings in a row with jobs pending
-2026-12-13 09:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 232180 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-13 09:20Z | box1: busy 11%, load1 3.10, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 23%, load1 31.76, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1247 GB
 2026-12-13 09:20Z | WARNING box1 below 85% busy for 159 readings in a row with jobs pending
 2026-12-13 09:20Z | WARNING serverC below 85% busy for 62 readings in a row with jobs pending
@@ -298,3 +295,6 @@
 2026-12-13 15:20Z | box1: busy 37%, load1 10.20, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 190.28, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1108 GB
 2026-12-13 15:20Z | WARNING box1 below 85% busy for 59 readings in a row with jobs pending
 2026-12-13 15:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 254080 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-13 15:25Z | box1: busy 19%, load1 4.42, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 178.43, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1146 GB
+2026-12-13 15:25Z | WARNING box1 below 85% busy for 60 readings in a row with jobs pending
+2026-12-13 15:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 254380 s; ql_drivers alive before=31 restarted=[]; workers 0

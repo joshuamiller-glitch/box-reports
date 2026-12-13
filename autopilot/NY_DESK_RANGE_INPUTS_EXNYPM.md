@@ -9,3 +9,8 @@ New inputs (entry-time, from data on the box): DS_n_before, DS_stops_before, DS_
 | NYPM tighten_pre -0.25R | +20.2k / +36.8k / +0.3k, -29.1k | +34.1k (7/11) / +32.7k / -5.0k, -22.0k |
 | NYPM tighten_pre -0.5R | -11.7k / +32.7k / -18.9k, -24.5k | +19.3k (7/11) / +3.9k / -11.7k, -22.2k |
 Reading: the first NY AM before-the-half cell that is positive in both recent windows is tighten_pre -0.5R at MEDIUM (+55.5k, 9/12 months, last 8 weeks +33.7k) with these inputs; NY AM LOW stays negative. NY PM LOW improves, MEDIUM mixed. Seed check and EX-GATE K15 replay pending: a LEAD, not a seat.
+
+## 3-seed check of the NYAM cells with the desk-state / range inputs (exact K10 rolling 2026 incl Dec; LOW / MEDIUM per seed 0 / 1 / 2; last 8 weeks)
+- tighten_pre -0.5R: LOW -10.9k / +32.3k / +35.0k; MEDIUM +15.1k / +39.0k / +18.7k (7/12, 9/12, 8/12 months positive; last 8 weeks +41.2k / +31.7k / +27.5k). The 3-seed AVERAGE: LOW +22.5k (7/11, last8 +23.9k), MEDIUM +55.0k (8/12, last8 +35.1k). MEDIUM positive in every seed: LEAD. Flag file NY_CHALLENGER_FLAGS_NYAM_tighten_pre_deskrange3seeds_EXNYPM_v1.csv.
+- tighten_pre -0.25R: LOW +71.0k / +38.5k / -0.8k, MEDIUM -25.1k / +6.1k / +34.6k: seed-unstable, not offered.
+- cut_half: LOW +15.8k / +14.0k / -5.4k, MEDIUM -6.8k / -19.2k / -19.8k: not offered.
