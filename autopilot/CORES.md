@@ -1,7 +1,3 @@
-2026-12-12 20:00Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
-2026-12-12 20:05Z | box1: busy 90%, load1 42.43, workers 0, MemAvail 93 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 32%, load1 47.85, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1131 GB
-2026-12-12 20:05Z | WARNING serverC below 85% busy for 9 readings in a row with jobs pending
-2026-12-12 20:10Z | box1: busy 40%, load1 7.52, workers 0, MemAvail 117 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 38%, load1 36.68, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1152 GB
 2026-12-12 20:10Z | WARNING serverC below 85% busy for 10 readings in a row with jobs pending
 2026-12-12 20:15Z | box1: busy 22%, load1 7.93, workers 0, MemAvail 115 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 23%, load1 28.57, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1248 GB
 2026-12-12 20:15Z | WARNING box1 below 85% busy for 2 readings in a row with jobs pending
@@ -298,3 +294,7 @@
 2026-12-13 02:05Z | WARNING box1 below 85% busy for 72 readings in a row with jobs pending
 2026-12-13 02:05Z | WARNING serverC below 85% busy for 13 readings in a row with jobs pending
 2026-12-13 02:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 206380 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-13 02:10Z | box1: busy 20%, load1 3.86, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 33%, load1 33.83, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1151 GB
+2026-12-13 02:10Z | WARNING box1 below 85% busy for 73 readings in a row with jobs pending
+2026-12-13 02:10Z | WARNING serverC below 85% busy for 14 readings in a row with jobs pending
+2026-12-13 02:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 206680 s; ql_drivers alive before=31 restarted=[]; workers 0
