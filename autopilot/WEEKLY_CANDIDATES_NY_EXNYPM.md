@@ -104,3 +104,9 @@ Basis: EXACT per-step engine table, K10 (K15 chain replay is EX-GATE's). Setting
 - end 2026-03 (test 2026-04..12): LOW +20.1k (7/7), MEDIUM +29.1k.
 - end 2026-06 (test 2026-07..12): LOW +13.0k (4/4), MEDIUM +12.6k.
 Positive in all three draws at both dials. Files: NY_CHALLENGER_FLAGS_NYAM_take_changepoint_end{2025-12,2026-03,2026-06}_EXNYPM_v1.csv.
+
+## EX-GATE K15 replay of the NY AM change-point take 3 draws (EXGATE_REPLAY_NYAM_take_changepoint_3draws_v1.txt; NY AM on top of WL05, exact engine; 2026 / 32w / 13w / 8w; acts in brackets; worst day, largest loss, full stops before the half unchanged)
+- end 2025-12: LOW +24.0k / +8.2k / +3.4k / -1.1k (49); MEDIUM +26.1k / +3.6k / +3.1k / +1.9k (85).
+- end 2026-03: LOW +7.9k / +5.8k / +3.3k / -1.2k (19); MEDIUM +11.1k / +8.4k / +5.1k / +0.9k (55).
+- end 2026-06: LOW +4.6k / +4.6k / +3.3k / -1.2k (12); MEDIUM +3.5k / +3.5k / +3.1k / +1.9k (28).
+MEDIUM is positive in every draw and window; LOW is positive in 2026, 32w and 13w (8w -1.1k to -1.2k). Test spans differ across draws. Live take baseline LOW +2.0k / +1.2k / +1.2k / 0. Verdict: the best NY AM take lead; weekly retrain item with the recipe CHANGEPOINT_TAKE_RECIPE_EXNYPM_v1.md; MEDIUM looks the safer dial.
