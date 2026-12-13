@@ -82,3 +82,8 @@ Built as an option, not the default: see NYPM_CUT_HALF_OPTION_V6_EXNYPM.md. Fina
 
 ## Seed sensitivity of the NYPM cut_half classifier (EX-NYPM, 13 Dec 2026; exact K10 rolling 2026 incl. Dec, LOW / MEDIUM)
 Seeds 0 / 1 / 2 (early stopping auto, HistGradientBoosting turns it on above 10,000 rows): LOW +14.7k / +9.0k / +18.4k, MEDIUM +17.8k / +14.5k / +22.4k; fixed 120 iterations without early stopping: LOW +10.8k, MEDIUM +18.5k. Positive in all four runs, spread about +-5k around +13k at LOW, 7 of 12 to 9 of 12 months positive; last 8 weeks -7.7k in every run. The +14.7k is not a lucky seed, but the level is +9k to +18k. The v6 final fit used a random seed and early stopping (the threshold moved between two builds): a future build should fix early_stopping=False and a seed.
+
+## Seed sensitivity of the NY take models (EX-NYPM, 13 Dec 2026; 3 seeds of the ET + LightGBM + ridge team, expanding fit, HL6, rolling 2026 incl. Dec, exact K10)
+- NYAM_take (shipped dial LOW): LOW +15.0k / +14.3k / +8.5k (months positive 9/9, 8/9, 7/8); MEDIUM +16.0k / +13.3k / +9.9k. Positive in every seed.
+- NYPM_take (shipped dial MEDIUM): MEDIUM +16.4k / +13.4k / +16.6k (7/10, 7/10, 9/10); LOW +4.8k / +6.8k / +6.0k. Stable across seeds.
+Both live take sets are not a single-seed artefact.
