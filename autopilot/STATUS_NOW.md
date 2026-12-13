@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-13 02:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-13 02:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-13 02:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 206080 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-13 02:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 206980 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-13 02:00Z
+2026-12-13 02:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,7 +22,7 @@ LATEST CORES.md LINE: 2026-12-13 02:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 122.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.57, 2.87, 3.46
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.64, 4.06, 4.30
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261212_2232Z_Josh-scale-in-models.md 20261212_2305Z_Josh-cap-is-15k.md 20261212_2300Z_Josh-send-me-the-bundles-to-test.md 20261213_0005Z_Josh-what-the-live-side-reads-from-your-bundle.md 20261213_0235Z_Josh-22-sets-pass-here-what-next.md
-- lead 01:59Z INBOX 20261213_0235Z_Josh-22-sets-pass-here-what-next.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
