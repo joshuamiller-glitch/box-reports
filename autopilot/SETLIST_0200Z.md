@@ -1,0 +1,24 @@
+# SET LIST (W-OPS, draft for 02:00Z, written 01:05Z box clock; research only; the relay reports, Josh decides). 22 built sets in two bundles + the sets not built. Evidence = exact-trained on EX-GATE K10 per-step tables, rolling unseen months (K10 dollars); 'no exact flag row' = EX-GATE has not replayed this set's flags in the exact engine. Exact row at K15: none except Asia start_half (K10 and K15 rows).
+Bundles: bundle_allsession_ny_v3 (EX-NYPM; 61 files + ID, 10,190,620 B, SHA256SUMS a3cf310776e11b79b93ac21cdfcb87a9e019a66590c887299300acb3ec7ecd3e; BUNDLE_B64 2 parts), bundle_allsession_al_v2 (EX-LON; 73 files + ID, 12,167,950 B, SHA256SUMS 7bb1c9211be03bc64314f071dd85443716d9d46f1867573c11187e9afc1eb1dc; 2 parts). Both pass the verifier; manifest nit: the two start_half manifests inside al_v2 still carry bundle = bundle_exlon_msize_v6.
+| folder | dial default | evidence | exact row | recommendation |
+|---|---|---|---|---|
+| NYAM_tighten_post | LOW | MEDIUM +20.2k over 23 months vs WL05 alone +93.1k; last 8w MEDIUM +2.4k | no exact flag row | ship LOW; WL05 stays the NY stop-to-entry action; one stop-to-entry set per stage |
+| NYPM_tighten_post | LOW | MEDIUM +8.3k (86 acts); last 8w 0 | no exact flag row | ship LOW |
+| NYAM_take | MEDIUM | MEDIUM +12.6k (62 acts, 14 of 23 months positive), LOW +11.5k, last 8w +2.9k | no exact flag row | default MEDIUM only after EX-GATE's flag row; LOW is the cautious start |
+| NYPM_take | MEDIUM | MEDIUM +25.6k (47 acts; DOW +19.3k, DELTA +7.0k), last 8w -0.3k | no exact flag row | default MEDIUM only after the flag row; LOW is the cautious start |
+| NYAM_tighten_pre / _025 | LOW | mixed or negative at every dial | no exact flag row | ship LOW (reads nothing) |
+| NYPM_tighten_pre / _025 | LOW | mixed or negative at every dial | no exact flag row | ship LOW (reads nothing) |
+| NYAM_cut_half / NYPM_cut_half | LOW | mixed or negative at every dial | no exact flag row | ship LOW or OFF (every dial loses on the path read) |
+| ASIA_tighten_post | LOW | LOW +0.5k 2026, 6 of 12 months, 24 acts, 8w +0.2k | none | ship LOW (about 0) |
+| ASIA_take | LOW | LOW -1.5k 2026, 3 of 12 months, 13 acts | none | ship LOW (small negative) |
+| ASIA_cut_half | LOW | LOW -4.6k 2026, 6 of 12 months, 177 acts, 8w -4.1k | none | ship LOW or OFF (small negative) |
+| ASIA_tighten_pre | LOW | LOW -47.6k 2026, 171 acts | none | OMIT |
+| ASIA_tighten_pre_025 | LOW | LOW -19.1k 2026, 134 acts | none | OMIT |
+| ASIA_start_half | LOW (5%) | exact on top of the pair, research flags: +9.3 / +6.4 / +9.9 / +8.0 / +4.8k (K10), +10.6 / +6.3 / +9.7 / +7.8 / +4.6k (K15) | YES (K10 and K15; research-team flags, not the sidecar trio) | ship LOW (5%) |
+| LONDON_tighten_post | LOW | 0 acts in 2026 months scored | none | ship LOW (about 0) |
+| LONDON_take | LOW | +1.7k, 1 act | none | ship LOW (about 0) |
+| LONDON_cut_half | LOW | -9.4k 2026, 39 acts | none | ship LOW or OFF (small negative) |
+| LONDON_tighten_pre | LOW | -8.8k 2026, 26 acts | none | ship LOW or OFF (small negative) |
+| LONDON_tighten_pre_025 | LOW | -13.8k 2026, 22 acts | none | OMIT |
+| LONDON_start_half | OFF | no exact row for the 5% flags | none | OFF (default) |
+NOT BUILT: NYAM_start_half, NYPM_start_half (trained path-scaled; NY AM 5% exact +9.7k, 10% -6.9k, 20% -37.1k on EX-GATE's start-half table), all four _add sets (EX-GATE add tables not landed), v002 NYAM/NYPM_run_stop_entry (built, path-trained, does not beat WL05; do not install together with a tighten_post set). OMIT list: ASIA_tighten_pre, ASIA_tighten_pre_025, LONDON_tighten_pre_025.
