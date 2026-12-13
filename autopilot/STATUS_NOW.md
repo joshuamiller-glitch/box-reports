@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-13 17:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-13 17:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-13 17:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 260080 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-13 17:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 260981 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-13 17:00Z
+2026-12-13 17:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-13 17:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 122.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.75, 10.05, 26.04
+Server 1 (this box): MemAvail 122.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.61, 4.04, 12.65
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261213_1500Z_Josh-kit-v161e-proved.md 20261213_1512Z_Josh-before-the-half-many-more-models.md 20261213_1518Z_Josh-combined-open-risk-ceiling-test.md 20261213_1555Z_Josh-kit-v161g-windows-notes.md 20261213_1705Z_Josh-N3-live-answer-v162.md
-- lead 16:56Z INBOX 20261213_1705Z_Josh-N3-live-answer-v162.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
