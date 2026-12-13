@@ -1,6 +1,3 @@
-2026-12-13 09:40Z | WARNING serverC below 85% busy for 66 readings in a row with jobs pending
-2026-12-13 09:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 233680 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-13 09:45Z | box1: busy 13%, load1 2.82, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 21%, load1 28.04, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1258 GB
 2026-12-13 09:45Z | WARNING box1 below 85% busy for 164 readings in a row with jobs pending
 2026-12-13 09:45Z | WARNING serverC below 85% busy for 67 readings in a row with jobs pending
 2026-12-13 09:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 233980 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +295,7 @@
 2026-12-13 15:55Z | box1: busy 11%, load1 1.60, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 98%, load1 135.84, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1189 GB
 2026-12-13 15:55Z | WARNING box1 below 85% busy for 66 readings in a row with jobs pending
 2026-12-13 15:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 256180 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-13 16:00Z | box1: busy 6%, load1 1.70, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 98%, load1 144.97, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1037 GB
+2026-12-13 16:00Z | WARNING box1 below 85% busy for 67 readings in a row with jobs pending
+2026-12-13 16:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 256481 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-13 16:00Z | HOST SLOT_HEAL PRODUCING NOTHING (16:00Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 2739742, supervisor restarts it (once per 30 min per ho)
