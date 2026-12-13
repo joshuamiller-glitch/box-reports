@@ -1,4 +1,4 @@
-# JOSH, SUNDAY MORNING (W-OPS draft 06:12Z box clock, 13 Dec 2026; final by 13:30Z; one short page; research only: the relay reports, you decide)
+# JOSH, SUNDAY MORNING (W-OPS draft 06:12Z, HC60 and NY tighten_post K15 rows added 06:30Z, 13 Dec 2026; final by 13:30Z; one short page; research only: the relay reports, you decide)
 ## WHAT IS INSTALLED
 Kit v161c: strategy v161 + sidecar 0.3 + bundle_allsession_al_v4 (Asia + London, SHA256SUMS 35b78d90faaeb0553771c8682fa6625c9a3892579f272d04b1c78b22c667aefa) + bundle_allsession_ny_v4 (NY AM + NY PM, 73962ea5ac9b4165f68a1d9624b71341b8aaa70528ffa40b16ccc82e4f72de85); 22 sets, all proved by the relay. Cap 15,000 dollars per entry (lots = max(1, min(plan, floor(15000 / (stop x 20))))), clip, Asia pair (60 min + half), WL05 on NY NODE and OFI, HC60 on KO-FIB.
 ## WHAT EACH LIVE PIECE SHOULD DO ON A NORMAL NIGHT (EX-GATE exact engine at K15; windows labelled)
@@ -9,8 +9,8 @@ Kit v161c: strategy v161 + sidecar 0.3 + bundle_allsession_al_v4 (Asia + London,
 | WL05 on NODE and OFI | stop to entry after the half on those two books | +112.4k history, +44.4k 13w, +17.0k 8w; worst day unchanged |
 | Asia take (al_v4, LOW) | about 0.3 take lines a night (77 trades in 2026), most nights none | +30.0k 2026 / +37.7k 32w consecutive / +11.0k 13w / +9.7k 8w (pair on); worst day and largest loss unchanged; income-only; the shipped model is one final fit |
 | NY take: NYAM LOW, NYPM MEDIUM | about 0.05 a day (AM), 0.1 a day (PM) | NY AM +19.3k history, NY PM +31.4k history (K15); worst day and largest loss unchanged |
-| tighten_post (all sessions, LOW) | rare, about nothing | Asia K15 LOW +2.1k history (8w -1.3k); London 0 (no acts); NY K15 row NOT AVAILABLE YET (K10: NY AM MEDIUM +20.2k vs WL05 alone +93.1k) |
-| HC60 (KO-FIB) | K15 row NOT AVAILABLE YET (asked of EX-GATE) | |
+| tighten_post (all sessions, LOW) | rare, about nothing | Asia K15 LOW +2.1k history (8w -1.3k); London 0 (no acts); NY K15 (STAND-IN: EX-NYPM's ny_v5 refit flags, because no ny_v4 flag files exist; 2026 / 32w consecutive / 13w / 8w vs the same cell without the set): NY AM on top of WL05 LOW -1.0k / +1.9k / +6.4k / +0.4k, MEDIUM +3.4k / +1.7k / +7.9k / +0.4k; NY PM (WL05 off) LOW +7.5k / -3.1k / -2.3k / 0, MEDIUM +1.3k / -11.0k / -2.8k / +1.8k; worst day, largest loss and full stops unchanged: about neutral, no income |
+| HC60 (KO-FIB) | cuts full-size stops before the half by about 8 percent (454 -> 416 over 2026) | K15, pair on, 2026 / 32w consecutive / 13w / 8w: +12.0k / +7.6k / -1.8k / -7.2k: positive in 2026 and 32w, NEGATIVE over the last 13 and 8 weeks; worst day unchanged -46.7k (8w -28.6k -> -27.7k); largest loss unchanged -14.6k; full-size stops before the half 454 -> 416 (8w 109 -> 101); days below half 156 -> 156 |
 | cap 15k | lots per book as in FIRST_NIGHT_K15.md (KO-RVWB 12 / 6, AS-PNF 16 / 8, KO-FIB 18 / 9, NY-NODE 8 / 4 ...) | |
 OFF but scored and logged: tighten_pre, tighten_pre_025, cut_half (all sessions), LONDON_start_half; scale-in ADD sets and NY start_half are not built (held).
 ## FAIL LINES (K15, exact base; a night worse than these is a flag, not a verdict)
