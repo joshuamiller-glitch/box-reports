@@ -99079,3 +99079,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 17:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 17:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 17:30Z WATCHDOG fired: B/E/F/G
+- 17:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- 17:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 17:32Z WATCHDOG L3: restart FAILED
+17:34Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3035059, supervisor restarts it (once per 30 min per host)
