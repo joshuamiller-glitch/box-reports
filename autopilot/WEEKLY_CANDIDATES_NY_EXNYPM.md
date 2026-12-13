@@ -87,3 +87,8 @@ Seeds 0 / 1 / 2 (early stopping auto, HistGradientBoosting turns it on above 10,
 - NYAM_take (shipped dial LOW): LOW +15.0k / +14.3k / +8.5k (months positive 9/9, 8/9, 7/8); MEDIUM +16.0k / +13.3k / +9.9k. Positive in every seed.
 - NYPM_take (shipped dial MEDIUM): MEDIUM +16.4k / +13.4k / +16.6k (7/10, 7/10, 9/10); LOW +4.8k / +6.8k / +6.0k. Stable across seeds.
 Both live take sets are not a single-seed artefact.
+
+## NYPM cut_half + tape readings, 3-seed average score: EX-GATE K15 replay (EXGATE_REPLAY_NYPM_TX3seeds_cut_half_v1.txt; 2026 / 32w / 13w / 8w; largest loss unchanged)
+- LOW (171 acts): +35.6k / +30.7k / +5.9k / -2.1k; full stops before the half 156 -> 79; worst day -25.3k -> -23.7k; days below half stay 165.
+- MEDIUM (295 acts): +43.6k / +43.5k / -4.4k / -13.7k; full stops 156 -> 52; 13w worst day -18.4k -> -13.4k; days below half 165 -> 159.
+- Better than the single seed in every window at both dials. Strongest pre-half candidate so far; the only one positive over 2026, 32w and 13w at LOW with a small 8w row (-2.1k). Needs the 10 tape inputs live (TAPE_RECIPE_EXNYPM_v1.md) and a fixed-seed, 3-copy-average build; no bundle until the relay decides it can compute the readings.
