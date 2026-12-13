@@ -92,3 +92,8 @@ Both live take sets are not a single-seed artefact.
 - LOW (171 acts): +35.6k / +30.7k / +5.9k / -2.1k; full stops before the half 156 -> 79; worst day -25.3k -> -23.7k; days below half stay 165.
 - MEDIUM (295 acts): +43.6k / +43.5k / -4.4k / -13.7k; full stops 156 -> 52; 13w worst day -18.4k -> -13.4k; days below half 165 -> 159.
 - Better than the single seed in every window at both dials. Strongest pre-half candidate so far; the only one positive over 2026, 32w and 13w at LOW with a small 8w row (-2.1k). Needs the 10 tape inputs live (TAPE_RECIPE_EXNYPM_v1.md) and a fixed-seed, 3-copy-average build; no bundle until the relay decides it can compute the readings.
+
+## EX-GATE K15 replay of the pass-4 files (EXGATE_REPLAY_NYAM_newkinds_NYPM_TX3s_v1.txt; 2026 / 32w / 13w / 8w; worst day, largest loss and full stops before the half unchanged)
+- NYAM take change-point on top of WL05: LOW +20.9k / +5.3k / +3.3k / -1.2k; MEDIUM +28.8k / +6.2k / +2.2k / +0.9k (baseline NYAM take LOW +2.0k / +1.2k / +1.2k / 0). Better than the live take in every window except 8w. Lead for the weekly retrain: needs a fixed-form scoring recipe (per-step winner-path mean and covariance tables).
+- NYAM tighten_post change-point: LOW +3.9k / +3.4k / +3.3k / -0.7k; MEDIUM +7.9k / +7.4k / +3.3k / -0.7k. Small, positive. NYAM offline RL: LOW +2.0k / +2.0k / +1.0k / 0, MEDIUM -1.7k / +2.5k / +3.7k / -0.7k: no read.
+- NYPM tighten_pre tape (3-seed file equals the single-seed file): -0.25R LOW +18.3k / +16.0k / +2.8k / -24.6k, MEDIUM +34.1k / +21.5k / -44.1k / -75.3k; -0.5R negative at both dials: no seat.
