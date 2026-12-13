@@ -1,0 +1,20 @@
+# COMBINED OPEN-RISK BOARD (W-OPS; 15:15Z box clock, 13 Dec 2026; one page for Josh; plain words; research only; source EX-GATE's EXGATE_OPENRISK_CEILING_v1.txt / .md / .csv)
+## 1. YOUR QUESTION
+Today the 15,000 dollars is a limit PER ENTRY, PER BOOK. Nothing limits the SUM of what is open across books at the same time: several books can be open together, each up to 15,000 of stop risk, and the total can be several times 15,000.
+## 2. WHAT WAS TESTED (chain, NOT exact)
+A cap on the total open stop risk across books ("ceiling"): 6 levels, 20k / 25k / 30k / 37.5k / 45k / 60k (1.33x to 4x the per-entry cap). When a new entry would push the open total over the ceiling, either SIZE IT DOWN to fit (minimum 1 lot, otherwise skip) or SKIP it. Each with and without counting only the open trades on the same side. Per session (Asia, London, NY AM, NY PM) and for the whole stack together: 125 cells looked at. Replayed on the exact K15 live-stack trade lists, 2024-07..2026-12 without 2025-11 (Asia with the pair; NY AM with WL05 on NODE and OFI): shrunk P&L = net x new lots / old lots, skipped = removed. Open risk of a trade = open lots x stop points x 20, the INITIAL stop kept until exit (conservative: a stop moved to entry is not counted as zero). The model sets and HC60 are NOT carried. This is a chain replay, not an engine run: the exact version needs an entry-gate hook in the engine.
+## 3. VERDICT PER SESSION (change versus no ceiling; drawdown columns first, then income; windows 8w / 13w / 32w consecutive / 2026 / all history)
+| session, setting | worst night | worst week | nights below -20k | income | reading |
+|---|---|---|---|---|---|
+| ASIA 20k, size-down | +0 / +5.0k / +5.0k / +5.0k / +3.9k | -7.9k / +21.3k / +21.3k / +21.3k / +20.1k | -1 / -2 / -3 / -5 / -13 | -27k / -75k / -95k / -204k / -404k | risk better in all but the last 8 weeks (week -7.9k), costs about 17 percent of the Asia income; the 979 entries cut or shrunk earned +613k in the reference |
+| NY AM 20k, size-down | +5.0k / +6.8k / +4.1k / +13.7k / +9.8k | +5.8k in every window | -1 / -2 / -4 / -1 / -6 | -5k / -45k / -154k / -276k / -486k | modest risk help, large income cost (about 23 percent) |
+| LONDON 20k, size-down | +4.8k / +4.8k / +11.8k / +7.1k / 0 | +4.5k / +4.5k / +7.5k / +9.1k / -0.8k | -1 / -1 / -1 / -2 / -3 | +4k / +3k / -11k / -23k / -73k | helps the last 8 and 13 weeks; loses over 2026 and all history; 25k: -4k / -13k / -42k |
+| NY PM 25k, size-down (closest to neutral) | +0 / +3.3k / +3.6k / +3.1k / +2.4k | +0 / +0 / +2.7k / -1.2k / +4.7k | +0 / +0 / +0 / +0 / -1 | +0 / -4k / -4k / +0k / +7k | worst night +2.4k to +3.3k on a 41k worst night: too small to matter; income about 0 |
+| WHOLE STACK 20k, size-down | +4.9k / +1.8k / +6.9k / +10.8k / +19.5k | -1.4k / -1.4k / -1.4k / +18.9k / +20.9k | -2 / -1 / -1 / -5 / -13 | -30k / -126k / -277k / -511k / -972k | worst night 75.6k -> about 56k and worst week 94.2k -> about 73k over all history, at -972k of 5.3M income (about 18 percent) |
+Reference (no ceiling), all history: Asia worst night -54.1k / worst week -91.8k; NY AM -41.7k / -65.1k; London -41.4k / -37.2k; NY PM -41.0k / -48.5k; whole stack -75.6k / -94.2k.
+## 4. JOSH'S RULE
+No ceiling test is better than what runs now (the risk gain is smaller than the income given up, and the last 8 weeks do not show it in Asia): so it does NOT go in. Nothing was changed in the live strategy.
+## 5. WHAT AN EXACT VERSION WOULD NEED (not run)
+An entry-gate hook in the engine so a new entry sees the open risk of all books (per session only: about 2,200 runs; the whole-stack scope can only be done in the chain). Not run.
+## CHECK
+W-OPS recomputed three cells from EXGATE_OPENRISK_CEILING_v1.csv (change versus the no-ceiling row of the same window): Asia 20k size-down all history worst night +3,909 / worst week +20,066 / income -404,244 (matches the .md line); whole stack 20k size-down all history +19,460 / +20,903 / -972k; NY AM 20k size-down all history +9,836 / +5,847 / -486k (EX-GATE's summary quotes -485k); and NY PM 25k size-down all history +2,360 / +4,719 / +7k. Also London 20k and 25k as in the table.
