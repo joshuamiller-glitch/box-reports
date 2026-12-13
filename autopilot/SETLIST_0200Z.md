@@ -9,14 +9,14 @@ Bundles: bundle_allsession_ny_v4 (EX-NYPM; supersedes ny_v3; 61 files + ID, 10,1
 | NYAM_tighten_pre / _025 | LOW | mixed or negative at every dial | no exact flag row | ship LOW (reads nothing) |
 | NYPM_tighten_pre / _025 | LOW | mixed or negative at every dial | no exact flag row | ship LOW (reads nothing) |
 | NYAM_cut_half / NYPM_cut_half | LOW | mixed or negative at every dial | no exact flag row | ship LOW or OFF (every dial loses on the path read) |
-| ASIA_tighten_post | LOW | LOW +0.5k 2026, 6 of 12 months, 24 acts, 8w +0.2k | none | ship LOW (about 0) |
-| ASIA_take | LOW | LOW -1.5k 2026, 3 of 12 months, 13 acts | none | ship LOW (small negative) |
+| ASIA_tighten_post | LOW | EXACT K15: LOW +2.1k / +1.3k / +1.1k / -1.3k, MEDIUM -2.8k; 15 worst days 1.4k-2.4k worse | YES (K15 cell) | LOW or OFF (about zero) |
+| ASIA_take | LOW | EXACT K15: LOW -4.8k history / -4.1k 32w / -3.1k 13w / -2.8k 8w, MEDIUM -11.1k | YES (K15 cell, negative) | OFF (exact negative) |
 | ASIA_cut_half | LOW | LOW -4.6k 2026, 6 of 12 months, 177 acts, 8w -4.1k | none | ship LOW or OFF (small negative) |
 | ASIA_tighten_pre | LOW | LOW -47.6k 2026, 171 acts | none | OMIT |
 | ASIA_tighten_pre_025 | LOW | LOW -19.1k 2026, 134 acts | none | OMIT |
 | ASIA_start_half | LOW (5%) | exact on top of the pair, research flags: +9.3 / +6.4 / +9.9 / +8.0 / +4.8k (K10), +10.6 / +6.3 / +9.7 / +7.8 / +4.6k (K15) | YES (K10 and K15; research-team flags, not the sidecar trio) | ship LOW (5%) |
-| LONDON_tighten_post | LOW | 0 acts in 2026 months scored | none | ship LOW (about 0) |
-| LONDON_take | LOW | +1.7k, 1 act | none | ship LOW (about 0) |
+| LONDON_tighten_post | LOW | EXACT K15: 0, no acts | YES (K15 cell) | ship LOW (nothing happens) |
+| LONDON_take | LOW | EXACT K15: +1.7k, 1 act | YES (K15 cell) | ship LOW (one act) |
 | LONDON_cut_half | LOW | -9.4k 2026, 39 acts | none | ship LOW or OFF (small negative) |
 | LONDON_tighten_pre | LOW | -8.8k 2026, 26 acts | none | ship LOW or OFF (small negative) |
 | LONDON_tighten_pre_025 | LOW | -13.8k 2026, 22 acts | none | OMIT |
