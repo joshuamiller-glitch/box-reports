@@ -1,0 +1,16 @@
+# TRAINING SPANS OF THE SHIPPED SETS (W-OPS; 15:11Z box clock, 13 Dec 2026; read from the manifests of bundle_allsession_al_v5 and bundle_allsession_ny_v7cp2; EX-LON / EX-NYPM asked to confirm; research only). Josh's question: 'trained on years of data, not just 12 months?'
+PLAIN ANSWER IN SIX LINES:
+1. NOT everything is years. Most Asia and London sets in al_v5 (tighten_post, tighten_pre, tighten_pre_025, cut_half, take for London; and both start_half sets) are fitted on about 12 to 13 months: 2025-12-01 .. 2026-12-07 (about 12.2 months), because the exact-engine step tables for them were built on those months only (the start-half sets use all 3,757 Asia / London entries of the 13 months of v7 labels, weighted equally).
+2. ASIA_take is the exception in al_v5: 2,720 rows from 2023-04-03 to 2026-12-07 (about 44 months, 3.7 years), half-life weighted.
+3. All NY sets in ny_v7cp2 except the take are 2.4 years: 2024-07-01 .. 2026-12-07 (about 29 months), half-life 6 months (recent months count more): NYAM cut_half 12,897 rows, tighten_post 3,016, tighten_pre 12,786, tighten_pre_025 12,200; NYPM cut_half 7,532, take 1,416, tighten_post 2,301, tighten_pre 7,495, tighten_pre_025 7,449.
+4. The NY AM take (change-point) is 1,734 rows from 2023-04-03 to 2026-12-07 (about 44 months), unweighted.
+5. So the Asia and London before-the-half sets that fail are the SHORT ones (13 months). EX-LON's three-year (2023-04 on) before-the-half runs exist and gave no stable read either: Asia cut_half three-year LOW +9.6k / +10.9k / +6.2k / -5.2k (exact K15; a lead only, last 8 weeks negative); KO-RVWB tighten_pre_025 three-year exact K15 negative in every window. (This is my reading of the posted rows, not a confirmed statement from EX-LON.)
+6. Next: refit all Asia / London sets on the three-year tables where EX-GATE has built them (the first weekly update), and report each set's rows and span in its manifest.
+| bundle | set | training rows | span | months | weighting |
+|---|---|---|---|---|---|
+| al_v5 | ASIA / LONDON tighten_post, tighten_pre, tighten_pre_025, cut_half; LONDON take | ASIA_tighten_post 2,525; ASIA_tighten_pre 15,545; ASIA_tighten_pre_025 15,429; ASIA_cut_half 17,200; LONDON_cut_half 3,529; LONDON_take 887; LONDON_tighten_post 885; LONDON_tighten_pre 3,524; LONDON_tighten_pre_025 3,517 | 2025-12-01 .. 2026-12-07 | about 12 (13 with the partial month) | half-life 6 months |
+| al_v5 | ASIA_start_half, LONDON_start_half | all entries of the 13 months of v7 labels (3,757 Asia entries) | the 13 months of v7 labels | about 13 | equal |
+| al_v5 | ASIA_take | 2,720 | 2023-04-03 .. 2026-12-07 | about 44 (3.7 years) | half-life 6 months (3-seed average) |
+| ny_v7cp2 | NYAM cut_half 12,897; tighten_post 3,016; tighten_pre 12,786; tighten_pre_025 12,200; NYPM cut_half 7,532; take 1,416; tighten_post 2,301; tighten_pre 7,495; tighten_pre_025 7,449 | as listed | 2024-07-01 .. 2026-12-07 | about 29 (2.4 years) | half-life 6 months |
+| ny_v7cp2 | NYAM_take (change-point) | 1,734 | 2023-04-03 .. 2026-12-07 | about 44 (3.7 years) | unweighted |
+Source: the 'training' blocks of each manifest (label_set, train_set, weeks, rows). Not yet confirmed by EX-LON / EX-NYPM: any set whose manifest span differs from what they know.
