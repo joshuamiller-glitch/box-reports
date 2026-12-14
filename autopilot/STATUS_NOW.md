@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-14 20:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-14 20:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-14 20:30Z | WARNING serverC below 85% busy for 10 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-14 20:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 359980 s; ql_drivers alive before=31 restarted=[]; workers 1
 
 ## UTC TIME WRITTEN
-2026-12-14 20:30Z
+2026-12-14 20:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-14 20:30Z | WARNING serverC below 85% busy for 10 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 102.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 32.34, 34.07, 39.07
-  by tag: 
+Server 1 (this box): MemAvail 116.0 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 6.6 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.79, 8.14, 20.95
+  by tag: REST quota 0 running 1 hungry False RSS 6.6 GB PSS 6.6 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261214_1945Z_Josh-giveback-before-the-half-committee.md 20261214_1950Z_Josh-V2-IS-THE-WHOLE-TRADE-MANAGER-with-voting.md 20261214_1955Z_Josh-STOP-evaluation-runs-cores-to-training.md 20261214_2000Z_Josh-V2b-entry-sizing-committee-and-end-state.md 20261214_2030Z_Josh-ALL-OF-THE-BOX-ON-V2-now.md
-- lead 20:28Z INBOX 20261214_2030Z_Josh-ALL-OF-THE-BOX-ON-V2-now.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
