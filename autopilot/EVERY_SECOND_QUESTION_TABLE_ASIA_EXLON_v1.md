@@ -22,3 +22,14 @@ VOTER RULE (five conditions, common to all authors): (1) calibration slope on th
 - NOT ANSWERABLE FROM THESE INPUTS (no member passes the five rules): none of the ten questions is fully unanswerable; B3 (all three windows) is answered by the state alone, not by the members.
 - C questions (pressure flip, absorbed, pulled): not yet read (labels posted later; second page).
 - Honest limits: question labels A2 / A3 / A4 are asked on 21 % / 3.6 % / 6.2 % of rows; the calibration slope of trees_b4 is 0.55 (edge of rule 1); the 14 Dec fits trained on 2024-07 .. 2026-12 with 5 folds, no separate holdout week.
+
+## A4 CHECK BY PHASE (lead order 2250Z: is the gain a definition read-back?)
+Refit of the A4 heads WITHOUT the inputs that carry the best / low timing and extremes (N2_sec_best, dist_to_low_s, closes_against, N1_pbR, gbT, pkT, pkR, wR, N9_big30, N3_dstopR); same folds, same 1 in 4 rows. AUC of A4 out of fold (state baseline 0.520 over all rows):
+| phase | rows | base rate | trees (all inputs) | logistic (all inputs) | trees WITHOUT | logistic WITHOUT |
+|---|---|---|---|---|---|---|
+| all rows | 969,440 | 0.501 | 0.719 | 0.719 | 0.699 | 0.695 |
+| first 60 s | 53,868 | 0.558 | 0.748 | 0.743 | 0.737 | 0.720 |
+| before 0.25 of the target | 264,961 | 0.494 | 0.718 | 0.712 | 0.703 | 0.692 |
+| 0.25 to 0.5 of the target | 211,419 | 0.502 | 0.720 | 0.720 | 0.700 | 0.694 |
+| 0.5 of the target and beyond | 439,192 | 0.498 | 0.714 | 0.719 | 0.692 | 0.694 |
+READ: removing the best / low timing and extreme inputs costs only 0.02 to 0.03 AUC and the skill is the same in every phase (0.69 to 0.75): the A4 gain is NOT mostly those inputs read back. It may still be partly the label definition (a pullback that holds is a path property and the remaining inputs carry recent path: chg10R, N4 / N5 changes over 30 / 60 s, uw_s, N6 / N7 / N8 changes and paces), so A4 is the question where 'the members see the recent path and the state alone does not' (state AUC 0.52). Not a result about money.
