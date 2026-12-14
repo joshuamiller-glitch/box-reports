@@ -101298,3 +101298,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 16:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 16:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 16:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 5815 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
+- 16:30Z W-COMBO CHAIN HOURLY STATUS | AS: loops alive 4 (+2 weighted loops), pool 87 (new-pool members 45), step-2 chosen 92, loop phase done, equal FINALs 4, weighted 2, fits released 87 | NY: loops alive 2 (+1 weighted loops), pool 42 (new-pool members 31), step-2 chosen 27, loop phase done, equal FINALs 2, weighted 1, fits released 42 | LO: loops alive 2 (+2 weighted loops), pool 4 (new-pool members 4), step-2 chosen 4, loop phase done, equal FINALs 2, weighted 2, fits released 4 | NP: loops alive 2 (+2 weighted loops), pool 7 (new-pool members 7), step-2 chosen 8, loop phase final, equal FINALs 0, weighted 1, fits released 6 | London / NY PM loops built (survivors via r0br_chosen_london / nypm)
+- 16:30Z W-COMBO RESELECT-NYPM [loop nypm-stay] HB nypm-stay | step done/0 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997677
+- 16:31Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
+- 16:32Z WATCHDOG fired: E/F
+- 16:32Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 16:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 5715 min old (limit 20): re-running its cron command -> rc 1, file age now 5715 min
