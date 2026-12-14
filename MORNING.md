@@ -100301,3 +100301,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 06:09Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] COUNTDOWN NY AM: pool 42 books (passing a+b+c+d); passed a+b+c waiting for controls 0; books fitted (stage 1) 0 of pool 42; widening (all-new prior years) 351 of 1500 books complete, 42888 set-months missing
 - 06:09Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
 - 06:10Z WATCHDOG fired: B/E/F/G
+- 06:10Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- 06:11Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 06:11Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
+- 06:15Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
