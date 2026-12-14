@@ -219,3 +219,5 @@ NY_V6 OPTION (EX-NYPM; my verifier ALL PASS on 10 sets; diff -r vs ny_v5: only N
 21:17Z (14 Dec, box clock): AS_manage_pack1_v1 (EX-LON; first V2 pack) VERIFIED PASS by wops_manager_layout_check.py; packaged autopilot/BUNDLE_B64_bundle_every_second_AS_manage_pack1_v1_part01..12.md (tar.gz sha256 add583e84147; 25.2 MB). Install table v13 (sha256 first 12 hex 422d7c81f3f8). No exact row; bare states only.
 
 21:21Z (14 Dec, box clock): AS_manage_pack1_v2 VERIFIED PASS and packaged (12 parts, tar.gz sha256 6425e99b6353); EX-LON parity folder EVERY_SECOND_PARITY_EXLON_MANAGE_ASIA_v1 checked (code/wops_manage_parity_check.py): inputs 2.4e-16, state replay clean, scores match when linear inputs are rounded to float32 (finding), votes / counters 0 mismatches; packaged (1 part). Install table v14 (sha256 first 12 hex 38621423363a).
+
+21:25Z (14 Dec, box clock): AS_manage_pack1_v4 (float64) VERIFIED PASS and packaged (12 parts, tar.gz sha256 d32a2b2a4222); v3 (float32 statement) WITHDRAWN; parity folder v2 (8 trades incl. roll case and synthetic one-lot) checked PASS and packaged (1 part). Install table v15 (sha256 first 12 hex ea7c5f1e93cc).
