@@ -101599,3 +101599,10 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 19:44Z WATCHDOG fired: B/E/F/G
 - 19:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
 - 19:45Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 5905 min old (limit 20): re-running its cron command -> rc 1, file age now 5905 min
+- 19:46Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- lead 19:46Z INBOX 20261214_2000Z_Josh-V2b-entry-sizing-committee-and-end-state.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+- 19:46Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 19:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_6802m)
+- 19:47Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 19:49Z W-COMBO RESELECT-ASIA [loop asia-own] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 19:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.

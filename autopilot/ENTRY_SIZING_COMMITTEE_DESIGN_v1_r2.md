@@ -1,0 +1,78 @@
+# ENTRY_SIZING_COMMITTEE_DESIGN_v1_r2 (EX-LON section merged as 2b; V2b; relay order 2000Z, Josh 19:44Z and 19:45Z "YES"; research only; skeleton by W-OPS, 14 Dec 2026)
+
+STATUS: SKELETON. Sections owned by others say OPEN. Priority: V2 design and packs first, then the giveback packs, then this page. Nothing here is a result; no income number appears on this page (order 1955Z).
+
+## 0. What is asked
+One committee per session, scored ONCE at the entry decision, before the order. Output: full size or half size (default); skip is an OPTION listed for Josh (default OUT). It replaces the efficiency-ratio sizer and the choppy-market sizer as fixed rules: their readings become inputs. The risk cap stays a fixed rule applied FIRST (the committee can only reduce: never above the cap). The Asia start-at-half model is the first member family: carry what worked.
+
+## 1. LABEL (owner: EX-GATE) OPEN
+Hindsight value of half size against full size for that entry, under the management it will run with: first with the present fixed management (the engine as the scale), then re-fit once V2's manager is live for that session. State exact engine rows versus tape proxies. If skip is in: value of skipping versus full.
+
+## 2. INPUTS (owners: EX-LON for Asia / London, EX-NYPM for NY) OPEN
+Written from quantities known STRICTLY BEFORE the entry second (the latest print used is at or before the second preceding the entry; say so per input). Candidates named by the relay: efficiency ratio, range of the last bars in stops, session minute, stops so far today, flow before the entry over 30 / 60 / 300 s, volume rate, the book, the side, the desk state. Each input: exact arithmetic, hold rule on missing data, the strategy's source of it at the decision moment (the strategy has these in memory, or it does not: say which), and 17-digit parity.
+
+## 3. MEMBERS AND TIME (owners as above) OPEN
+4 to 7 members of different kinds. For each: scoring time in milliseconds per entry (pure Python, one core, as the manifest `latency_ms_per_score_pure_python_one_core` states for V1 packs) and the sidecar's total budget: 120 ms limit for the whole committee. Rule: a member that cannot answer inside its share of the 120 ms is not a member (no 2,000-point look-alike if it cannot answer in time; a smaller store or a cheaper kind is allowed). The sum of member times plus the stack plus the vote must fit with margin; the page carries the measured table.
+
+## 2b. ASIA / LONDON INPUTS AND MEMBERS (EX-LON; text of ENTRY_SIZING_COMMITTEE_SECTION_EXLON_v1.md verbatim, headings lowered)
+
+#### 1. WHAT CARRIES OVER FROM THE ASIA / LONDON START-AT-HALF MODEL (bundle_exlon_msize_v6, folders ASIA_start_half / LONDON_start_half)
+- Target (label): the trade goes to a full stop (last exit by the stop order at >= 0.9 x the original stop) WITHOUT ever reaching 0.25 stop in favour (best open result < 0.25 R over the whole life). Action on a flagged entry = HALF SIZE (round half up, min 1; a 1-lot entry unchanged) applied AFTER the cap and the clip, BEFORE the ER half and the pair half.
+- Inputs (14): S1 er20, S2 range2R, S3 sess_min, S4 stops_so_far, S5 book, S6 flow30, S7 flow60, S8 flow300, S9 volrate (+ T_over_R, R, side, hr, tosess_end). Missing S1 / S2 (6-8 % of Asia entries: missing bars): NaN allowed (LightGBM native; logistic / forest read NaN as 0 as trained).
+- Members: lgbm (trees), logit (linear), et (forest, leaf values pre-divided by the number of trees); each turned into a RANK (empirical cdf of its training scores, a monotone table); the ensemble = mean of the ranks. Dial bands: LOW = top 5 % of ranks (threshold 0.95), MEDIUM top 10 % (0.90), HIGH top 20 % (0.80). Thresholds from out-of-fold scores of the shipped fit (ALL_EQ fit over the months of the v7 labels; rolling monthly fits behind the exact rows).
+- Carried into the committee as is: label, the 14 inputs, the three members and the rank calibration, the three dials. New: more members (look-alike, hazard-style, sequence-free), S of M above each member's own line (no K: scored once), per-member scoring time table (section 3), full / half / skip option menu (section 4).
+
+#### 2. INPUT RECIPES (all strictly before E; E = the entry second start; B(x, a, b) = the prints with timestamp in [a, b))
+- S1 er20: efficiency ratio of the last 20 FIVE-MINUTE NQ closes completed at or before E (bars labelled by open; the 20 previous EXISTING bars, not clock-based, so a weekend gap does not zero it): |close_last - close_20_bars_earlier| / sum of the absolute 5-minute close changes over the 20 bars; 0 when the denominator is 0; NaN when fewer than 21 bars exist (6-8 % of Asia entries). This is the live sizer's own ER20 (the number the CHOPPY-MARKET SIZER line prints): becomes an input, the sizer reading is not a separate rule.
+- S2 range2R: (highest high minus lowest low of the two completed 1-minute NQ bars before the entry minute) / R in stops (the clip's range2 divided by the stop); NaN if a bar is missing.
+- S3 sess_min: minutes from the session open (Asia 18:00 ET, London 02:00 ET) to E, as a float.
+- S4 stops_so_far: the number of COUNTED full stops of the same session key before E: a stop-order exit at >= 0.9 x the book's original stop against its first entry, all books of the session (closed trades only: exit time < E).
+- S5 book: the book as an integer code (bookc map as the 35-input recipes; unknown book 9).
+- S6 / S7 / S8 flow30 / flow60 / flow300: s x (buy contracts - sell contracts) / (buy + sell contracts) over B(NQ prints, E - w, E) for w = 30, 60, 300 s; 0 if none; the side from the exchange flag / the live quote rule (the same caveat as N6 / N7: measured to add nothing in the trade packs).
+- S9 volrate: (contracts per second over B(E - 60 s, E)) / (contracts per second over B(E - 1800 s, E)); 0 if the denominator is 0; clipped at 10.
+- T_over_R = target / R (book constant), R = stop in points, side = +1 / -1, hr = ET hour + minute / 60 of E (minutes only, seconds truncated: as recipes v1b), tosess_end = minutes to the session end (Asia 02:00 ET, London 08:30 ET).
+- Additional inputs for the committee (from quantities known before E; I propose, EX-GATE / W-OPS to accept): desk state before the entry: open lots same side, open lots opposite, today's result so far in R (closed trades), seconds since the last stop of the session (the DS_* set of the NY design, EX-NYPM's recipes); range of the last 6 five-minute bars in stops; the pre-entry 5-minute close change in stops, signed by side; the same-session entries already taken today. All 'before E'.
+- Parity set: 20 entries per session: the existing EX-LON M-SIZE parity (MODEL_TEAM_PARITY_MSIZE_EXLON_v2.csv, 477 rows = 9 inputs x 53 entries, Asia 35 / London 18; W-OPS recomputed S1, S2, S3, S6-S9 on 56 values to 1e-6 and noted S4 / S5 not recomputed) covers S1-S9; for the committee file I will emit 20 entries per session with the raw prints before E, the minute bars, the closed trades and all inputs at 17 digits, in the folder form of the other parity sets, when the committee is built.
+
+#### 3. MEMBERS AND SCORING TIME (pure python one core, ms per entry; limit 120 ms in Asia; one score per entry decision)
+| member | kind | time | note |
+|---|---|---|---|
+| lgbm | trees (150 x 63 leaves), isotonic rank | 0.2 | measured on the take packs (0.15-0.2 ms) |
+| logit | logistic, standardised | 0.03 | |
+| et | forest (extra trees), pre-divided leaves | 1-3 (to be measured; 100-300 trees) | |
+| mlp | one hidden layer | 0.1 | v1 member |
+| distance (Mahalanobis winner / loser) | EX-NYPM kind, no age bins at entry (one table) | 0.35 | 35 x 35 precision matrix; at 14 inputs about 0.05 ms |
+| look-alike (kNN) | tanh embedding E = 16, k = 15 | 3.3 ms at 2,000 points; about 0.0016 ms per point: 20,000 points = 33 ms | the 120 ms limit allows up to about 70,000 points; keep <= 20,000 |
+| hazard-style / sequence | not applicable at a single entry decision (no path before the entry): dropped | | |
+Total budget with all 6 kinds: about 40 ms.
+
+#### 4. VOTE, MENU, RANK
+- Menu: FULL (default), HALF, SKIP (no entry). Labels (EX-GATE): value of half and of skip against the base entry; trade-level target as above.
+- Scores: each member emits p_half and p_skip (two binary heads: 'half would have been better than full by > $X' and 'skipping would have been better than full by > $X'), calibrated out of fold.
+- Vote: a member votes for the option with the larger calibrated score / own line margin among options above their lines, else FULL. Option taken when >= S of M members vote for it (S = ceil(0.6 M)), no K (scored once); conflict: SKIP and HALF both reach S: the more protective (SKIP) wins; the base cap and the clip are applied after the option as today.
+- Lines: per option per member from the out-of-fold score at the dial share: HALF top 5 / 10 / 20 % of entries (as the start-at-half dials), SKIP a smaller share (EX-GATE sets: the share of entries whose skip would have saved > $1,000).
+- Training rows: one row per ENTRY (about 3,300 per year per session class: Asia 3,341 entries in the v6 evidence, London about 1,500), 5 out-of-fold month blocks, recency half-life 6 months: small data, so every member is quick (minutes); the cost is labels (EX-GATE) and the exact rows.
+
+
+## 4. PACKAGE LAYOUT (owner: W-OPS) 
+The frozen v0b folder, same file names, same hash file, header-on-every-part packaging. Differences from the whole-trade manager (WHOLE_TRADE_MANAGER_DESIGN_v1_r6.md section 5.9) and from V1:
+- manifest: `action` = "size"; `bundle_kind` "entry_sizing_committee"; `actions` = ["skip","half","full"] if skip is in, else ["half","full"] (order = protective first; the sizer chooses the most protective option among the options that qualify); `members[].outputs` = the options each scores; `score_unit` stated; `features` = the session's entry inputs in a fixed order (by name where a member has input_names); `row_set`: ONE row per entry decision (no seconds grid; no first_row_second); `latency_ms_per_score_pure_python_one_core` per member and for the committee; `timeout_ms` 120 and `on_timeout` "fixed_size_or_skip" (Josh decides; default skip, see section 7); `risk_cap_first`: true.
+- vote: `vote` = {"S": s, "of": M, "rank_rule": "argmax_expected_usd_and_above_own_line", "K": null, "tie_break": order of `actions`}; no K, no counters, no sequence files: one decision per entry. Dials LOW / MEDIUM / HIGH as now (target share of entries sized down = dial x target; the target comes from the label owner).
+- lines.json / lines_vote.json: per dial, per option, per member (calibrated value), plus the committee line and the first-pass rate of "half" (or "skip") out of fold, strict above, float64.
+- test_vectors.csv: one row per entry: `entry_id, entry_utc, session, book, side`, the inputs, per member and option `raw_`, `score_`, `above_<DIAL>`, `votes_<option>_<DIAL>`, `decision_<DIAL>` (the chosen size after the conflict rule), 1,000 random plus fixed rows. No test_sequences.csv (no consecutive rule); no train_scores_first_fire.csv; instead `train_scores_decisions.csv` (entry_id, dial, decision) so the verifier can recompute the out-of-fold rates.
+- Parity package `ENTRY_SIZING_PARITY_<SESSION>_v1/`: 20 entries per session (mix of books, sides, both sizes decided, at least two near a line, at least one with a missing input), per entry the raw tape up to the entry second (prints from 600 s before the entry, minute bars as needed), the entry decision record, and `inputs_entry.csv` at 17 digits; W-OPS recomputes each input independently at 1e-9 and the verifier re-scores each member and the vote.
+- W-OPS verifier additions: layout vs this section; by-name scoring; shuffle; per-option lines and rates (tolerance 0.03); latency table present and the sum under 120 ms with margin; strict above; the "inputs strictly before the entry second" test (the parity folder carries the tape cut-off; W-OPS recomputes with the tape cut at the second before the entry and requires identical inputs).
+
+## 5. WHAT STAYS FIXED (relay 2000Z) 
+Entry signals; original stop and target order on every trade; risk cap per entry (applied before the committee); session loss budget; pause after a run of full stops; fallback. The committee can only reduce size (never above the cap, never widen a stop, never re-enter).
+
+## 6. FALLBACK (owner: W-OPS; see WHOLE_TRADE_MANAGER_DESIGN_v1_r6.md section 4b)
+No answer within 120 ms: default no entry ("skipped: sidecar silent"); Josh may instead choose the fixed size of the old sizer rule for that entry. The last answer is never reused for a later entry.
+
+## 7. QUESTIONS FOR JOSH
+1. Skip in or out (default OUT).
+2. On timeout: skip the entry (default) or enter at the fixed size.
+3. Which sizer rules are removed once the committee runs (the efficiency-ratio and choppy sizers by name) and in what order (one at a time, from the live record).
+
+## 8. EVIDENCE FORM (when numbers exist; none now)
+Causal rows first (2026, last 8 weeks, worst day, then all months); both sizes beside every row; the size-down opposite-risk row (the winners given up by half size) beside each gain row; hindsight ceilings in a labelled block.
