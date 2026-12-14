@@ -99858,3 +99858,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z WATCHDOG L3: restart of the lead in b5: no Claude Code process / session gone
 - 01:30Z WATCHDOG fired: B/E/F
+- 01:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- 01:31Z WATCHDOG L3: start command did not hold; fallback `claude`
+- LEAD TO JOSH (2026-12-14T01:31:58Z) daily data top-up STOPPED rc=2 (guard: run <= $25, per request <= $25, disk reserve 60 GB); nothing further bought; see <tmp>
+- 01:32Z WATCHDOG L3: FAILED to start Claude Code in b5
+- 01:32Z WATCHDOG L3: restart FAILED
+- 01:33Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
