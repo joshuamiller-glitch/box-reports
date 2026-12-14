@@ -1,7 +1,3 @@
-2026-12-14 13:05Z | WARNING box1 below 85% busy for 244 readings in a row with jobs pending
-2026-12-14 13:05Z | WARNING serverC below 85% busy for 210 readings in a row with jobs pending
-2026-12-14 13:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 332380 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-14 13:10Z | box1: busy 18%, load1 3.45, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 25%, load1 31.27, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1085 GB
 2026-12-14 13:10Z | WARNING box1 below 85% busy for 245 readings in a row with jobs pending
 2026-12-14 13:10Z | WARNING serverC below 85% busy for 211 readings in a row with jobs pending
 2026-12-14 13:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 332680 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +294,7 @@
 2026-12-14 22:25Z | WARNING box1 below 85% busy for 24 readings in a row with jobs pending
 2026-12-14 22:25Z | WARNING serverC below 85% busy for 33 readings in a row with jobs pending
 2026-12-14 22:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 365980 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-14 22:30Z | box1: busy 62%, load1 17.82, workers 1, MemAvail 117 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 55%, load1 70.04, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1132 GB
+2026-12-14 22:30Z | WARNING box1 below 85% busy for 25 readings in a row with jobs pending
+2026-12-14 22:30Z | WARNING serverC below 85% busy for 34 readings in a row with jobs pending
+2026-12-14 22:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 366280 s; ql_drivers alive before=31 restarted=[]; workers 1
