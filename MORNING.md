@@ -100337,3 +100337,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 06:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 5215 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 06:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 06:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 06:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 308680 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 06:30Z W-COMBO RESELECT-NYPM [loop nypm-stay] HB nypm-stay | step done/0 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997677
+- 06:30Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 06:33Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
+- 06:33Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 06:34Z WATCHDOG fired: A/B/E/F/G
