@@ -99761,3 +99761,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 00:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 4855 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 00:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 00:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 00:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 287080 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 00:32Z WATCHDOG fired: B/E/F/G
+- 00:33Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 00:34Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 00:34Z W-COMBO RESELECT-ASIA [loop asia-own] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 00:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 4755 min old (limit 20): re-running its cron command -> rc 1, file age now 4755 min
