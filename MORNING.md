@@ -100433,3 +100433,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 07:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 5275 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 07:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 07:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 07:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 312280 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 07:30Z W-COMBO RESELECT-NYPM [loop nypm-stay] HB nypm-stay | step done/0 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997677
+- 07:32Z WATCHDOG fired: B/E/F
+- 07:32Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
