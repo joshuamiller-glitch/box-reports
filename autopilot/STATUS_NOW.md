@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-14 20:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-14 20:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-14 20:15Z | WARNING serverC below 85% busy for 7 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-14 20:30Z | WARNING serverC below 85% busy for 10 readings in a row with jobs pending
 
 ## UTC TIME WRITTEN
-2026-12-14 20:15Z
+2026-12-14 20:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-14 20:15Z | WARNING serverC below 85% busy for 7 r
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 60.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 68.36, 59.43, 39.58
+Server 1 (this box): MemAvail 102.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 32.34, 34.07, 39.07
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261214_1950Z_Josh-v166-shipped-all-sessions-roll-tonight.md 20261214_1945Z_Josh-giveback-before-the-half-committee.md 20261214_1950Z_Josh-V2-IS-THE-WHOLE-TRADE-MANAGER-with-voting.md 20261214_1955Z_Josh-STOP-evaluation-runs-cores-to-training.md 20261214_2000Z_Josh-V2b-entry-sizing-committee-and-end-state.md
+20261214_1945Z_Josh-giveback-before-the-half-committee.md 20261214_1950Z_Josh-V2-IS-THE-WHOLE-TRADE-MANAGER-with-voting.md 20261214_1955Z_Josh-STOP-evaluation-runs-cores-to-training.md 20261214_2000Z_Josh-V2b-entry-sizing-committee-and-end-state.md 20261214_2030Z_Josh-ALL-OF-THE-BOX-ON-V2-now.md
+- lead 20:28Z INBOX 20261214_2030Z_Josh-ALL-OF-THE-BOX-ON-V2-now.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
