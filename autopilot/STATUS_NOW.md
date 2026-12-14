@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-14 22:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-14 22:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-14 22:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 364480 s; ql_drivers alive before=31 restarted=[]; workers 1
+LATEST CORES.md LINE: 2026-12-14 22:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 365380 s; ql_drivers alive before=31 restarted=[]; workers 1
 
 ## UTC TIME WRITTEN
-2026-12-14 22:00Z
+2026-12-14 22:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-14 22:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 98.0 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 9.2 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 21.22, 24.26, 19.73
-  by tag: REST quota 0 running 1 hungry False RSS 9.2 GB PSS 9.1 GB
+Server 1 (this box): MemAvail 112.2 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 9.1 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 5.67, 8.93, 13.80
+  by tag: REST quota 0 running 1 hungry False RSS 9.1 GB PSS 9.1 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,5 +35,6 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261214_2000Z_Josh-V2b-entry-sizing-committee-and-end-state.md 20261214_2030Z_Josh-ALL-OF-THE-BOX-ON-V2-now.md 20261214_2135Z_Josh-v167-giveback-stopgap-shipping.md 20261214_2200Z_Josh-V2-vote-design-scale-out-like-a-trader.md 20261214_2205Z_Josh-V2-add-10-level-book-and-ES-RTY-inputs.md
-- lead 21:57Z INBOX 20261214_2205Z_Josh-V2-add-10-level-book-and-ES-RTY-inputs.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the acti
+20261214_2135Z_Josh-v167-giveback-stopgap-shipping.md 20261214_2200Z_Josh-V2-vote-design-scale-out-like-a-trader.md 20261214_2205Z_Josh-V2-add-10-level-book-and-ES-RTY-inputs.md 20261214_2215Z_Josh-V2-the-questions-asked-each-second.md 20261214_2220Z_Josh-V2-every-instrument-owned-not-only-ES-RTY.md
+- lead 22:08Z INBOX 20261214_2215Z_Josh-V2-the-questions-asked-each-second.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+- lead 22:11Z INBOX 20261214_2220Z_Josh-V2-every-instrument-owned-not-only-ES-RTY.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the a
