@@ -1,15 +1,17 @@
-# NY_V9MONO_SCORE_CHECK_EXNYPM_v1 (EX-NYPM, 14 Dec 2026): are the live NYPM_cut_two_thirds_mono scores in line with training?
-Paste the live 'MODEL INPUTS' / 'CUT' lines for NYPM_cut_two_thirds_mono into a text file and run the script below (stdlib python 3, nothing to install; the reference quantiles are inside the script). It prints, per row, the step, book, score and the PERCENTILE of that score in (a) the training rows up to 2026-06 and (b) the clean Jul-Dec 2026 rows at the same step (60 / 180 / 600 s), whether it fires (score >= LOW threshold -0.49315), and the share of rows at or above LOW. If the lines carry the 43 inputs as name=value pairs and you pass --model model_et.json (from bundle_allsession_ny_v9mono/NYPM_cut_two_thirds_mono/, manifest.json next to it), it recomputes the score from the shipped JSON and prints the difference (parity; tolerance 1e-9).
-Paste the MODEL INPUTS lines for the distribution (a CUT line repeats the score of its MODEL INPUTS line and would be counted twice). Line format: I do not know the exact live line text; the script finds score=, margin= or cut_score: followed by a number, step= / step_s= / age_s= / t= with 60, 180 or 600, and the book name. If your lines look different, send me one example and I adapt the regular expressions.
+# NY_V9MONO_SCORE_CHECK_EXNYPM_v1 (EX-NYPM, 14 Dec 2026, parser v2): are the live NYPM_cut_two_thirds_mono scores in line with training?
+Paste the live 'MODEL INPUTS' / 'CUT' lines into a text file and run: python3 cut_score_check.py lines.txt [--model model_et.json] [--any]  (stdlib python 3; the reference quantiles are inside the script). For every line with a score it prints the parsed fields (kind, set, book, trade id, step second, score, missing count, vote, the three end-model scores if printed) and, for NYPM_cut_two_thirds_mono at step 60 / 180 / 600, the PERCENTILE of the score in the training rows (to 2026-06) and in the clean Jul-Dec 2026 rows, whether it fires (>= LOW -0.49315), the mean of the three end scores against the printed score (parity, about 1e-5 if the line is rounded to 4 decimals), and at the end the share of rows at or above LOW. With --model (model_et.json beside its manifest.json) and the 43 inputs on the line as name=value it recomputes the score from the shipped JSON. --any parses the lines of any set (Asia take, start half) and prints the fields without a percentile.
+Parsing rules (the live line format is only described in prose in FIRST_NIGHT_MODEL_LINES_V163_2333Z_r2.md and DIRECTIVE_20261214_0030Z.md, so the parser is tolerant): score = 'score=', 'margin=', 'cut_score:' or 'member score X'; step = step= / step_s= / age_s= / age= / t= / 't = 252 s' / 'at 60 s'; trade id = trade= / tid= / id= / trade_id=; missing = 'missing=N'; vote = votes_LOW=N or 'vote N of 3'; end scores = e1= e2= e3= or end_scores=a/b/c; kind = MODEL INPUTS / MODEL START / CUT / ACT. A line that mentions MODEL INPUTS / CUT / ACT / a _mono or _take set but has no readable score prints 'PARSE ERROR no score found: <line>'; a cut line whose step is not 60 / 180 / 600 prints 'PARSE ERROR step is not 60/180/600'. Lines that do not mention the model are ignored. Tested on four synthetic lines and on the two Asia take sentences of the 0030Z note ('take at t = 252 s; member score 0.14450' and 'take at t = 510 s; score 0.12514', parsed with --any): fields read correctly, both error cases flagged.
+Paste only the MODEL INPUTS lines for the distribution (a CUT line repeats the score and would be counted twice).
 ## What to expect (research rows: NY PM books DELTA, DOW, BOND, KO-NPA04; pre-half; 2 or more lots)
-Share of step rows at or above LOW: training (to 2026-06) 3.9 percent at 60 s, 6.1 percent at 180 s, 5.2 percent at 600 s; clean Jul-Dec 2026 8.6 / 8.5 / 7.8 percent (the score distribution has drifted up since the training ends, which is why the replay has 76 flags in six months, about 15 percent of trades). A live distribution with the median percentile far from 50 against the clean window, or more than 20 percent of rows above LOW over 30 or more rows, means the live inputs differ from the training inputs (look first at the roll-day inputs, the desk-state counts, the frozen-at-fill range inputs and the NY PM books outside the four).
+Share of step rows at or above LOW: training 3.9 percent at 60 s, 6.1 percent at 180 s, 5.2 percent at 600 s; clean Jul-Dec 2026 8.6 / 8.5 / 7.8 percent (about 15 percent of trades have a flag; 76 flags in six months). More than 20 percent of live rows above LOW over 30 or more rows, or the median percentile far from 50 against the clean window, means the live inputs differ from training (look first at roll-day inputs, the desk-state counts, the range inputs frozen at the fill and the NY PM books outside the four).
 ## The script (cut_score_check.py)
 ```python
 #!/usr/bin/env python3
-"""cut_score_check.py (EX-NYPM, 14 Dec 2026): percentile of the live NYPM_cut_two_thirds_mono scores in the training distribution. stdlib only.
-usage: python3 cut_score_check.py live_lines.txt [--model model_et.json]
-Reads text lines that contain a score for the set; recognises  score=-0.31 | margin=-0.31 | cut_score: -0.31 ,  step=60 | step_s=60 | age_s=60 | t=60 ,  the book name,  and the words MODEL INPUTS / CUT.
-With --model and a line that also carries the 43 inputs as name=value pairs, recomputes the score from the shipped JSON and prints the difference (parity)."""
+"""cut_score_check.py v2 (EX-NYPM, 14 Dec 2026): reads live model log lines and prints, for every line that carries a score, the parsed fields and (for NYPM_cut_two_thirds_mono at step 60/180/600) the percentile of the score in the training distribution. stdlib only.
+usage: python3 cut_score_check.py lines.txt [--model model_et.json] [--any]
+Parsed per line (every field optional except the score): set name (NY...[_]cut..., ASIA_take, ...), kind (MODEL INPUTS / CUT / ACT / MODEL START), book (NP-DELTA, AS-PNF, ...), trade id (trade=, tid=, id=, trade_id=), step second (step=, step_s=, age_s=, age=, t=, 't = 252 s', 'at 60 s'), score ('score=', 'member score 0.14450', 'margin=', 'cut_score:'), the three end-model scores (e1= e2= e3= or end_scores=a/b/c or 'scores a b c'), votes (votes_LOW=1 or 'vote 3 of 3' or 'LOW line X'), missing (missing=N).
+A line that mentions MODEL / CUT / ACT but has no readable score prints 'PARSE ERROR <reason>: <line>' (never skipped silently). Lines that do not mention the model at all are ignored.
+--any parses lines of any set (Asia take, start half...) and prints the fields without a percentile."""
 import sys, re, bisect, json
 LOW = -0.4931510772588338
 REF = """window,step_s,n,p0,p1,p2,p3,p4,p5,p6,p7,p8,p9,p10,p11,p12,p13,p14,p15,p16,p17,p18,p19,p20,p21,p22,p23,p24,p25,p26,p27,p28,p29,p30,p31,p32,p33,p34,p35,p36,p37,p38,p39,p40,p41,p42,p43,p44,p45,p46,p47,p48,p49,p50,p51,p52,p53,p54,p55,p56,p57,p58,p59,p60,p61,p62,p63,p64,p65,p66,p67,p68,p69,p70,p71,p72,p73,p74,p75,p76,p77,p78,p79,p80,p81,p82,p83,p84,p85,p86,p87,p88,p89,p90,p91,p92,p93,p94,p95,p96,p97,p98,p99,p100
@@ -19,6 +21,7 @@ train_to_2026-06,600,2204,-5.303926747525768,-5.141300859405188,-5.0805462706006
 clean_after_2026-06,60,510,-5.372417630129657,-5.021590207727183,-4.936949332705788,-4.840512732794616,-4.723446673676236,-4.488733456393567,-4.265971865495525,-4.126225520804671,-3.9830006593455103,-3.814478414222782,-3.605011123974102,-3.4394657970896145,-3.37317998678956,-3.331271781771708,-3.24478927609785,-3.1808636416818215,-3.151752417198158,-3.0702278338016304,-3.0349174331594244,-3.006379703888754,-2.9902590895870644,-2.9559674866777033,-2.9406458994158267,-2.9135131605673252,-2.8773946183192822,-2.8164071227976164,-2.7990602529740403,-2.7629470120073982,-2.7241924208824213,-2.6959359766648245,-2.6544235662672646,-2.6036440308215845,-2.590391229096061,-2.5810816345446845,-2.5521664592954516,-2.5291852484320443,-2.4911760248392385,-2.4648174235658513,-2.4423528652754105,-2.4286538272401095,-2.412383702322979,-2.3929464427240865,-2.374633069012799,-2.3379594388245124,-2.3298479471176505,-2.3186530078202705,-2.270340306482627,-2.2606647884120594,-2.242226994610984,-2.2256465069581877,-2.2100156955603776,-2.188995572717414,-2.1711993877929774,-2.147220014076015,-2.123997043212507,-2.1056131362160735,-2.0826682032044785,-2.05023341578369,-2.0200850776451063,-1.9938190049876283,-1.978297014813725,-1.966659986126559,-1.945347845857078,-1.9028126487794956,-1.8592684770907835,-1.8405864593591743,-1.8049665553800691,-1.7840348694992183,-1.761899792770099,-1.7440468799035571,-1.6983636164936884,-1.6670754708444657,-1.633900073277282,-1.601312304114721,-1.5621720204890435,-1.5288337420489002,-1.4878280176821872,-1.4587131798673134,-1.4238181602401971,-1.3793920093054473,-1.3372819310997446,-1.2385459293192953,-1.2160869055051289,-1.121370230585032,-1.0579527063925283,-0.9846063684097612,-0.9565601046870194,-0.9267230393004005,-0.8493601508606584,-0.7831470810710314,-0.6667390790234426,-0.5581263478841206,-0.423271054421875,-0.3286261205893824,-0.2560788738680692,-0.16408388388027667,-0.03861035805687413,0.0659770504142279,0.14787847701529436,0.23351557378309126,0.8144560130276395
 clean_after_2026-06,180,410,-5.233121154041933,-4.950502847710541,-4.818588479909435,-4.76029779593063,-4.685000984875504,-4.652184397495289,-4.58763118923565,-4.5456288880531845,-4.413104453900067,-4.387122559416554,-4.300233970971391,-4.259874277333393,-4.144797410161869,-4.094025565916307,-4.007898408545111,-3.9060596363102356,-3.6245984640339577,-3.501117137086615,-3.4394446938851027,-3.4183710013027775,-3.3400329916376954,-3.3167560426101255,-3.2493387924050854,-3.2037739641014964,-3.138972810718387,-3.1220611206885787,-3.0964000140845327,-3.0337293180705043,-3.005677935094848,-2.9617840725311453,-2.910879392482944,-2.840243610235586,-2.814039747160249,-2.788702585328815,-2.7429380051203327,-2.7233475204402815,-2.665617548603544,-2.650414499705293,-2.592063997101588,-2.56623931452266,-2.554998962708993,-2.5090700447212813,-2.472238368296284,-2.436943510725459,-2.4188441845188438,-2.401103426551662,-2.37897767507736,-2.348274774090944,-2.3245981272452605,-2.2976071994455567,-2.261318244701971,-2.2522734486744125,-2.2188329916720195,-2.19974145226758,-2.194054716799996,-2.1667581444207977,-2.146782806334278,-2.1330174056678612,-2.0899913919875885,-2.0758672809857863,-2.0208196059611225,-1.9869708635571366,-1.9577399814672802,-1.9293358432690126,-1.9138587435559642,-1.892356863763517,-1.8411261389437834,-1.7818479383918466,-1.763723996548537,-1.7185789463831034,-1.6976275576497295,-1.6665034346923397,-1.6068392606932096,-1.5749767320391723,-1.5369793140367074,-1.4906754692803137,-1.4525126561998314,-1.4139922537299123,-1.3023752058092517,-1.2391790086788763,-1.2135045248687475,-1.1776792129942881,-1.0838887008265838,-1.0611293417454677,-1.04009577101593,-0.9521080662940048,-0.8859000206652802,-0.8242440018623459,-0.7982072668296145,-0.7302385614762658,-0.708930809361347,-0.6482741481298097,-0.3990260689866361,-0.34205640156374206,-0.3105923598175674,-0.21934420201439914,-0.1070065995504171,0.05036097983755642,0.14520407676089803,0.47680600298556486,1.0116861370976433
 clean_after_2026-06,600,255,-5.288618087491669,-5.025000889543476,-4.905320703877947,-4.812719013219874,-4.785811953967752,-4.725385757346444,-4.688314781212767,-4.625853391160019,-4.590220117405521,-4.493758505431791,-4.438497494039543,-4.4001162890538525,-4.286489395296673,-4.161889212085761,-4.074643986188325,-3.9714269099288004,-3.7778428235933226,-3.6224679494532452,-3.5545229585603924,-3.515598531696094,-3.4177018549999545,-3.371849502440975,-3.3350000253344296,-3.287713437031038,-3.25535033652094,-3.2229006036087426,-3.188863163443609,-3.126798003546982,-3.027161056416601,-3.0128341507855456,-2.9959247879346704,-2.9383421158724796,-2.9178612655612484,-2.8858344710438937,-2.8579561679399896,-2.8439888870111205,-2.819923540411147,-2.807206071317007,-2.795669063410535,-2.739801047383675,-2.6866469957980623,-2.647181292010242,-2.6168139536525854,-2.6117547139302038,-2.588714166815558,-2.5460209408543557,-2.5023301847674784,-2.4929708350966604,-2.4856187284884523,-2.4481652097649795,-2.4354933120008124,-2.4042983802575773,-2.3839630639534692,-2.354675875778105,-2.335872386911287,-2.2732866678246393,-2.2560424228645957,-2.2308901893456152,-2.223167816163237,-2.194701774853076,-2.147997218684908,-2.130277461363249,-2.068034451754011,-2.040348073798842,-2.005026618926776,-1.9498397387793474,-1.9147403164465455,-1.8840101588958884,-1.7956410481717104,-1.7166416244943419,-1.659795261452512,-1.635006816159591,-1.5598405447509762,-1.5377988520425225,-1.4533930743114658,-1.4194307218754219,-1.3563221243975674,-1.292475987908732,-1.2754665529790428,-1.2354457711803586,-1.2003728471419508,-1.1437158741444708,-1.0711933132272966,-0.9578579149456566,-0.9415102405476967,-0.8664946598834817,-0.8452512821523196,-0.8199865041178224,-0.7420235368875765,-0.7121473556424038,-0.6153332756695374,-0.5560772309530263,-0.5054216902177305,-0.3803634414886672,-0.31135961301958137,-0.2783056068530487,-0.19394258791087854,-0.13714381690354918,-0.08490832703672246,0.002163488853235321,0.3667486621837395"""
+NUM = r'(-?\d+(?:\.\d+)?(?:[eE]-?\d+)?)'
 def load_ref():
     ref = {}
     rows = REF.strip().split('\n')
@@ -39,34 +42,56 @@ def walk(T, x):
         v = x[f]
         if v != v: v = 0.0
         n = T['left'][n] if v <= T['threshold'][n] else T['right'][n]
+def parse(line):
+    d = {}
+    m = re.search(r'\b((?:NY|NYAM|NYPM|ASIA|LONDON|LON)_[A-Za-z0-9_]+)\b', line); d['set'] = m.group(1) if m else None
+    for k in ('MODEL INPUTS', 'MODEL START', 'CUT', 'ACT'):
+        if k in line: d['kind'] = k; break
+    m = re.search(r'\b(NP-[A-Z0-9]+|NY-[A-Z0-9]+|KO-[A-Z0-9]+|AS-[A-Z0-9]+|LO-[A-Z0-9]+|kol[a-z]+\d+|kon[a-z]+\d+)\b', line); d['book'] = m.group(1) if m else None
+    m = re.search(r'(?:trade_id|trade|tid|id)\s*[=:]\s*([A-Za-z0-9_.|-]+)', line); d['trade'] = m.group(1) if m else None
+    m = re.search(r'(?:step_s|step|age_s|age)\s*[=:]\s*(\d+)', line) or re.search(r'\bt\s*[=:]\s*(\d+)\s*s?\b', line) or re.search(r'\bat\s+(\d+)\s*s\b', line)
+    d['step'] = int(m.group(1)) if m else None
+    m = re.search(r'(?:member score|cut_score|score|margin)\s*[=:]?\s*' + NUM, line, re.I); d['score'] = float(m.group(1)) if m else None
+    m = re.search(r'(?:end_scores|e123|scores)\s*[=:]\s*' + NUM + r'\s*[/, ]\s*' + NUM + r'\s*[/, ]\s*' + NUM, line)
+    if m: d['ends'] = [float(m.group(i)) for i in (1, 2, 3)]
+    else:
+        e = [re.search(r'\be%d\s*[=:]\s*' % i + NUM, line) for i in (1, 2, 3)]
+        d['ends'] = [float(x.group(1)) for x in e] if all(e) else None
+    v = re.search(r'votes?[_ ]LOW\s*[=:]\s*(\d)', line) or re.search(r'vote\s*[=:]?\s*(\d)\s*of\s*3', line); d['votes'] = int(v.group(1)) if v else None
+    m = re.search(r'missing\s*[=:]\s*(\d+)', line); d['missing'] = int(m.group(1)) if m else None
+    return d
 def main():
-    ref = load_ref(); path = sys.argv[1]
+    ref = load_ref(); path = sys.argv[1]; anyset = '--any' in sys.argv
     mpath = sys.argv[sys.argv.index('--model')+1] if '--model' in sys.argv else None
     model = json.load(open(mpath)) if mpath else None
     feats = json.load(open(mpath.replace('model_et.json', 'manifest.json')))['features'] if mpath else None
-    n = 0; above = 0; per = {}
+    n = 0; above = 0; errs = 0; per = {}
     for line in open(path, errors='replace'):
-        if 'cut_two_thirds_mono' not in line and 'MODEL INPUTS' not in line and 'CUT' not in line: continue
-        ms = re.search(r'(?:score|margin|cut_score)\s*[=:]\s*(-?\d+(?:\.\d+)?(?:e-?\d+)?)', line, re.I)
-        st = re.search(r'(?:step_s|step|age_s|age|t)\s*[=:]\s*(\d+)', line)
-        bk = re.search(r'(NP-DELTA|NP-DOW|NP-BOND|KO-NPA04|NP-[A-Z]+|KO-NPA\d+)', line)
-        if not ms: continue
-        s = float(ms.group(1)); step = int(st.group(1)) if st else None
-        if step not in (60, 180, 600): print('SKIP (step not 60/180/600):', line.strip()[:120]); continue
-        pt = pct(ref[('train_to_2026-06', step)], s); pc = pct(ref[('clean_after_2026-06', step)], s)
-        extra = ''
-        if model and feats:
-            vals = dict(re.findall(r'([A-Za-z0-9_]+)\s*=\s*(-?\d+(?:\.\d+)?(?:e-?\d+)?)', line))
-            if all(f in vals for f in feats):
-                x = [float(vals[f]) for f in feats]; sc = sum(walk(T, x) for T in model['trees']) + model.get('base', 0.0)
-                extra = '  recomputed %.6f diff %.2e' % (sc, sc - s)
-        n += 1; above += s >= LOW; per.setdefault(step, []).append(s)
-        print('%-9s step %3d score %9.4f  percentile in training %5.1f  in clean Jul-Dec %5.1f  %s%s' % (bk.group(1) if bk else '?', step, s, pt, pc, ('FIRES (>= LOW %.4f)' % LOW) if s >= LOW else 'no fire', extra))
-    print('rows scored', n, 'at or above LOW', above, ('(%.1f percent)' % (100.0*above/n)) if n else '')
-    print('EXPECTED share of rows at or above LOW: training 3.9 / 6.1 / 5.2 percent at steps 60 / 180 / 600, clean Jul-Dec 8.6 / 8.5 / 7.8 percent. FLAG: more than 20 percent of live rows above LOW, or the median percentile of live scores far from 50 against the clean window, over 30 or more rows.')
+        if not re.search(r'MODEL|CUT|ACT\b|cut_two_thirds|take|score', line): continue
+        d = parse(line)
+        if d['score'] is None:
+            if re.search(r'MODEL INPUTS|MODEL START|\bCUT\b|\bACT\b|_mono|_take', line): errs += 1; print('PARSE ERROR no score found: ' + line.strip()[:200])
+            continue
+        cut = (d['set'] and 'cut_two_thirds_mono' in d['set']) or ('cut_two_thirds_mono' in line)
+        if not cut and not anyset:
+            continue
+        out = 'kind=%s set=%s book=%s trade=%s step=%s score=%.5f missing=%s votes=%s ends=%s' % (d.get('kind'), d['set'], d['book'], d['trade'], d['step'], d['score'], d['missing'], d['votes'], d['ends'])
+        if cut:
+            if d['step'] not in (60, 180, 600): errs += 1; print('PARSE ERROR step is not 60/180/600 (%s): %s' % (d['step'], line.strip()[:160])); continue
+            pt = pct(ref[('train_to_2026-06', d['step'])], d['score']); pc = pct(ref[('clean_after_2026-06', d['step'])], d['score'])
+            out += '  | percentile training %5.1f  clean Jul-Dec %5.1f  %s' % (pt, pc, ('FIRES (>= LOW %.4f)' % LOW) if d['score'] >= LOW else 'no fire')
+            if d['ends']: out += '  | mean of the 3 end scores %.5f diff vs score %.1e' % (sum(d['ends'])/3, sum(d['ends'])/3 - d['score'])
+            if model and feats:
+                vals = dict(re.findall(r'([A-Za-z0-9_]+)\s*=\s*' + NUM, line))
+                if all(f in vals for f in feats):
+                    x = [float(vals[f]) for f in feats]; sc = sum(walk(T, x) for T in model['trees']) + model.get('base', 0.0); out += '  | recomputed %.6f diff %.2e' % (sc, sc - d['score'])
+            n += 1; above += d['score'] >= LOW; per.setdefault(d['step'], []).append(d['score'])
+        else: out += '  | (not a cut_two_thirds_mono line: no percentile)'
+        print(out)
+    print('cut rows scored', n, 'at or above LOW', above, ('(%.1f percent)' % (100.0*above/n)) if n else '', 'parse errors', errs)
+    print('EXPECTED share at or above LOW: training 3.9 / 6.1 / 5.2 percent at steps 60 / 180 / 600, clean Jul-Dec 8.6 / 8.5 / 7.8 percent. FLAG: more than 20 percent above LOW over 30 or more rows, or median percentile far from 50 against the clean window.')
     for st, v in sorted(per.items()):
         v = sorted(v); print('step', st, 'n', len(v), 'median score %.3f' % v[len(v)//2], 'median percentile in clean %.1f' % pct(ref[('clean_after_2026-06', st)], v[len(v)//2]))
 main()
 ```
-## How the reference quantiles were made
-Scores of the shipped ensemble (model_et.json, 360 trees) on the research rows at steps 60 / 180 / 600 for NP-DELTA, NP-DOW, NP-BOND, KO-NPA04 (pre-half, 2 or more lots; 9,009 rows to 2026-06, 1,175 rows after): script ref_dist.py in code/ex_nypm_bundle/.
+Reference quantiles: scores of the shipped ensemble (360 trees) on 9,009 research rows to 2026-06 and 1,175 rows after, at steps 60 / 180 / 600 (script ref_dist.py in code/ex_nypm_bundle/).
