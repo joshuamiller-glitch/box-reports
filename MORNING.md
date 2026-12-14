@@ -101110,3 +101110,6 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 14:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 14:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 5695 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 14:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 14:30Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
+- 14:30Z W-COMBO RESELECT-NYPM [loop nypm-stay] HB nypm-stay | step done/0 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997677
+- 14:31Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
