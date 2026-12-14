@@ -1,0 +1,19 @@
+# NY_ODDS_PACK_BEHAVIOUR_NYPM_EXNYPM_v1 (EX-NYPM, 15 Dec 2026): what the stop side of bundle_every_second_NP_manage_odds_v2 does on the bare NY PM training trades (description only; no income rows; tape labels; out-of-fold odds)
+THE PACK: keep side DISABLED (no skilled-voter majority on m_rest: only the state member passes, S = 3 of 5); stop side ACTS (voters: state, linear, stack; S = 3; each voter takes the tightest level whose p(stop hit then new best) < 0.25 among the levels the open result is above; the committee level = the S-th loosest; K = 5 s). Dials act through lambda only, so the stop side is the same at LOW / MEDIUM / HIGH. POOLED-THRESHOLD NOTE: the v_rest and m_rest targets use pooled state-bucket means and all calibrations are pooled over the five folds; EX-GATE's per-fold thresholds are not in yet (the label drift between 2024 and 2026 is material).
+## 1. When and where the first stop order comes
+- trades in the table: 2608 bare trades. Trades with a stop_entry order: 787 (30%); with a tighten_2 order (as the FIRST stop order): 1083 (42%); with a tighten_1 order: 734 (28%). A trade can carry the first order at one level and a later order at a tighter level (the table counts the FIRST order of the trade).
+- Second of the first order: median 5 s, p25 5, p75 5 for stop_entry (the earliest second the rule allows: K = 5 consecutive seconds from the first row); same for tighten_2 and tighten_1. Open result at the order: median +0.04 R (share of the target +0.044) for stop_entry; tighten_2 median +0.00 R; tighten_1 median -0.03 R.
+- Share of the orders that come BEFORE the fixed half level (the trade has not yet reached it): stop_entry 99%, tighten_2 100%, tighten_1 100%.
+So the committee moves the stop to a level a few seconds after the fill on a third to nearly half of the trades, at an open result close to zero: the stop rule reads 'the odds that this level is hit AND the trade then makes a new best are below 25 percent' and, near the fill, the answer is yes on many trades.
+## 2. AVAILABILITY (checked): the order is never produced on a row where it would not tighten
+The manifest carries stop.availability (a level is available only while the open result is strictly above it) and the share of orders on red rows (open result at or below the level) is 0% for stop_entry, 0% for tighten_2 and 0% for tighten_1.
+## 3. THE OPPOSITE-RISK ROW (bare path after the order)
+| order | trades with the order | returned to the level afterwards (the order was hit) | scratch that would otherwise have REACHED THE HALF LEVEL | scratch that would otherwise have REACHED THE TARGET | the order PROTECTED (bare trade ended at the original stop) | never returned (order never touched) |
+|---|---|---|---|---|---|---|
+| stop_entry | 787 | 92% | 55% | 31% | 35% | 8% |
+| tighten_2 | 1083 | 64% | 18% | 8% | 15% | 36% |
+| tighten_1 | 734 | 56% | 11% | 8% | 31% | 44% |
+For reference: 27% of all bare trades end at the original stop and 26% reach the Target.
+## 4. PLAIN READING (Josh decides)
+- stop_entry: of the trades that receive the order, 92% later come back to entry, so the order is hit on most of them. 55% of the ordered trades are scratches that the bare path would have taken to the HALF LEVEL and 31% to the TARGET; only 35% are trades the order protected (they went on to the original stop). So the stop_entry order mostly turns trades that would have worked into scratches (about three scratches that lose a winner for every two that avoid a stop-out), and it comes within seconds of the fill. The rule is applied to the tape labels with no cost model; the engine's cost and the fixed rules above (half sale, stop to entry after the half) are not in this description.
+- tighten_2 and tighten_1 orders are hit less often (64% and 56%) and cost fewer winners; they also protect less.
