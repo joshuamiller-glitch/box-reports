@@ -99783,3 +99783,10 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 00:44Z WATCHDOG L3: FAILED to start Claude Code in b5
 - 00:44Z WATCHDOG L3: restart FAILED
 - 00:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- lead 00:45Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 287980 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 00:46Z W-COMBO RESELECT-NYPM [loop nypm-own-recent-w] HB nypm-own-recent-w | step final/6 | waiting_on 30 sets | last_progress 02:24Z | pid 997614 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 00:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_5662m)
+- 00:47Z W-COMBO RESELECT-NYAM [loop ny-own-recent-w] HB ny-own-recent-w | step done/5 | waiting_on 30 sets | last_progress 03:29Z | pid 997487 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 00:47Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
+- 00:47Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 00:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
