@@ -1,10 +1,10 @@
 # LEAD WATCHDOG STATUS (rewritten every 5 min by code/lead_watchdog/lead_silence_wake.py, cron */5)
 
-last run: 2026-12-14 21:35Z
+last run: 2026-12-14 21:45Z
 - daily log: MORNING_20261214.md
-- minutes since the last LEAD line: 9 (fires at > 30)
+- minutes since the last LEAD line: 1 (fires at > 30)
 - Claude Code alive in tmux b5: True
-- agents (minutes since their newest file): EX-GATE 26, EX-LON 10, EX-NYPM 11, W-OPS 9 (fires at > 30)
-- load 3.8 on 32 cores = 12% busy
-- last resume message typed: 2026-12-14 21:05Z
+- agents (minutes since their newest file): EX-GATE 0, EX-LON 1, EX-NYPM 4, W-OPS 19 (fires at > 30)
+- load 7.6 on 32 cores = 24% busy
+- last resume message typed: 2026-12-14 21:40Z
 - see also: wd_levels2.py (L2/L3 dead-man restart, cron */2) and wake_watchdog.py (L1 wake line): `tail code/lead_watchdog/lead_silence_wake.log`, `crontab -l | grep -E "lead_silence|wd_levels"`.
