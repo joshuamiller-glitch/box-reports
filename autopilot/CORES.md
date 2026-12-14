@@ -1,6 +1,3 @@
-2026-12-14 09:15Z | WARNING box1 below 85% busy for 198 readings in a row with jobs pending
-2026-12-14 09:15Z | WARNING serverC below 85% busy for 164 readings in a row with jobs pending
-2026-12-14 09:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 318580 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-14 09:20Z | box1: busy 11%, load1 2.40, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 25%, load1 30.98, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1158 GB
 2026-12-14 09:20Z | WARNING box1 below 85% busy for 199 readings in a row with jobs pending
 2026-12-14 09:20Z | WARNING serverC below 85% busy for 165 readings in a row with jobs pending
@@ -298,3 +295,6 @@
 2026-12-14 17:45Z | box1: busy 59%, load1 42.89, workers 0, MemAvail 79 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 301.08, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1004 GB
 2026-12-14 17:45Z | WARNING box1 below 85% busy for 3 readings in a row with jobs pending
 2026-12-14 17:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 349180 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-14 17:50Z | box1: busy 68%, load1 40.47, workers 0, MemAvail 82 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 100%, load1 251.73, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1081 GB
+2026-12-14 17:50Z | WARNING box1 below 85% busy for 4 readings in a row with jobs pending
+2026-12-14 17:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 349480 s; ql_drivers alive before=31 restarted=[]; workers 0
