@@ -1,6 +1,3 @@
-2026-12-14 07:35Z | WARNING serverC below 85% busy for 144 readings in a row with jobs pending
-2026-12-14 07:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 312580 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-14 07:40Z | box1: busy 17%, load1 3.84, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 21%, load1 25.26, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1254 GB
 2026-12-14 07:40Z | WARNING box1 below 85% busy for 179 readings in a row with jobs pending
 2026-12-14 07:40Z | WARNING serverC below 85% busy for 145 readings in a row with jobs pending
 2026-12-14 07:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 312880 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -299,3 +296,5 @@
 2026-12-14 13:35Z | box1: busy 99%, load1 38.66, workers 0, MemAvail 103 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 93%, load1 115.40, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1228 GB
 2026-12-14 13:40Z | box1: busy 74%, load1 23.49, workers 0, MemAvail 42 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 82%, load1 107.51, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1194 GB
 2026-12-14 13:40Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-14 13:45Z | box1: busy 94%, load1 39.88, workers 0, MemAvail 72 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 57%, load1 68.95, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1206 GB
+2026-12-14 13:45Z | WARNING serverC below 85% busy for 2 readings in a row with jobs pending
