@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-14 03:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-14 03:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-14 03:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 296980 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-14 03:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 297881 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-14 03:15Z
+2026-12-14 03:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-14 03:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 123.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.06, 4.39, 4.19
+Server 1 (this box): MemAvail 122.4 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.10, 4.31, 4.18
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261213_2300Z_Josh-v9mono-live-panel-and-parity-files.md 20261214_0035Z_Josh-kit-v163-sent-ny_v9mono-proved.md 20261214_0030Z_Josh-first-live-hour-model-lines.md 20261214_0145Z_Josh-which-seconds-each-live-set-was-replayed-at.md 20261214_0235Z_Josh-v163c-grid-rule-coded.md
+20261214_0035Z_Josh-kit-v163-sent-ny_v9mono-proved.md 20261214_0030Z_Josh-first-live-hour-model-lines.md 20261214_0145Z_Josh-which-seconds-each-live-set-was-replayed-at.md 20261214_0235Z_Josh-v163c-grid-rule-coded.md 20261214_0340Z_Josh-v163d-logged-only-list-and-answers.md
