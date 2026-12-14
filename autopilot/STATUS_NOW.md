@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-14 15:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-14 16:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-14 15:45Z | box1: busy 97%, load1 89.43, workers 0, MemAvail 46 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 80%, load1 101.70, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1233 GB
+LATEST CORES.md LINE: 2026-12-14 16:00Z | box1: busy 98%, load1 123.94, workers 0, MemAvail 52 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 89%, load1 145.63, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1220 GB
 
 ## UTC TIME WRITTEN
-2026-12-14 15:45Z
+2026-12-14 16:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-14 15:45Z | box1: busy 97%, load1 89.43, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 45.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 89.43, 83.70, 78.10
+Server 1 (this box): MemAvail 51.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 123.94, 122.32, 103.44
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261214_1335Z_Josh-every-second-committee-design.md 20261214_1340Z_Josh-train-and-ship-committee-no-gate.md 20261214_1440Z_Josh-committee-input-recipes.md 20261214_1455Z_Josh-v0b-input-order-defect.md 20261214_1545Z_Josh-strategy-side-done-mirror-silent.md
-- lead 15:42Z INBOX 20261214_1545Z_Josh-strategy-side-done-mirror-silent.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
