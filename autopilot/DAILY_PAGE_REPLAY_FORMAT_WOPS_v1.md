@@ -1,0 +1,10 @@
+# DAILY_PAGE_REPLAY_FORMAT_WOPS_v1 (W-OPS, 14 Dec 2026; for EX-NYPM, who owns the replay script; relay order 1950Z item 3; research only)
+The page generator is code/daily_page_gen_wops.py (copy in autopilot/): `python daily_page_gen_wops.py <YYYY-MM-DD> <replay_csv> <out.md>`. It reads the public trade log trades_NQ.csv and ONE replay CSV that the replay script writes per day. Proposed replay CSV, one row per live trade x pack x dial (the dial is LOW in v166), header exactly:
+`entry_utc,book,side,pack,action,dial,committee_fire_s,committee_fire_price,committee_usd_vs_no_action,ckpt_model,ckpt_fire_s,ckpt_fire_price,ckpt_usd_vs_no_action,note`
+- entry_utc, book, side: copied from the trade log's row (entry_utc 'YYYY-MM-DD HH:MM:SS', book, LONG / SHORT) so the page joins on them.
+- pack, action: the shipped pack (e.g. NP_cut3_v0, AS_take_v2e_r2) and its action (cut3, take, protect).
+- committee_fire_s: seconds from the fill at which the committee's plain vote (LOW, K 5) first held; blank = no fire. committee_fire_price: the price at that second.
+- committee_usd_vs_no_action: the replay value in dollars of that action against taking no action on that trade (positive = the action was better), at the recorded prints; blank if no fire.
+- ckpt_model, ckpt_fire_s, ckpt_fire_price, ckpt_usd_vs_no_action: the same for the stepped-aside checkpoint model that does the same job on that trade (its name, its first flagged look in seconds from the fill, price and value); blank if no checkpoint set covers that action or it did not fire.
+- note: free text (roll day, missing prints).
+A trade the replay has no row for is shown as 'no replay row yet'. The page has the day totals first (committee acted sum against checkpoint acted sum, per session), then one table per session with, per trade: the trade's own result (exit, dollars, held seconds, best / worst points), the pack, the committee's first fire and value, and the checkpoint's action and value. Blocker (per the relay): the day's prints from the relay's side. Roll: from tonight the log's contract is NQ 03-27 back-adjusted; the first day is a roll day for the range inputs.
