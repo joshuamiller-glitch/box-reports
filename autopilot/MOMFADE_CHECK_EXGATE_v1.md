@@ -1,0 +1,21 @@
+# MOMFADE_CHECK_EXGATE_v1 (EX-GATE, 1620Z order, THE ONE CHECK; London and Asia; NY not possible yet; no profit tables, no with / without, no window search)
+Recipes: MOMFADE_RECIPES_EXGATE_v1.md. Raw numbers: MOMFADE_CHECK_LONDON_EXGATE_v1.csv, MOMFADE_CHECK_ASIA_EXGATE_v1.csv.
+## What was done (and is not a full retrain)
+The ladder members' out-of-fold calibrated odds (EX-LON r6 files, OOF_CALIBRATED_ODDS_LW / AW) are the 'old' answer. The 'new' answer = the same odds as the starting point (log-odds) plus a small tree model (200 trees, 15 leaves) fitted on the six input groups, trained on four folds' rows and scored on the fifth (EX-LON's own folds; trade weights; every 5th decision row; roll days out). A CONTROL row refits the same model with NO new inputs (recalibration only), so any gain from merely re-fitting the old odds is not counted: all gains below are against the control. This stands in for retraining the members themselves (EX-LON / EX-NYPM do that after r6d / r3); it says whether the groups carry information the current members lack. Questions: p_new_best_300 (a new best within 300 s; rows not cut off by the trade end) and p_back (open result returns to entry before a new best; rows where defined). p_is_high and p_hold_level were NOT checked (no label table keyed to the ladder rows; PAY's p_is_high is the question the members are asked most; open item). NY: not checked (the NY row files carry the conditions, not the per-row odds).
+## Result: gain over the control (log-loss gain, AUC gain; pooled out-of-fold / last six months from 2026-06-14; folds with a positive gain)
+| session | question | all six groups | carried by (alone, pooled) |
+|---|---|---|---|
+| London | p_back | +0.0143 / +0.0130 log-loss; AUC +0.0125 / +0.0136; 5 of 5 folds | G2 effort vs result (+0.0140 / +0.0141), G3 push structure (+0.0140 / +0.0128), G4 acceleration (+0.0129 / +0.0120); G5 +0.0108, G6 +0.0084, G1 +0.0012 |
+| London | p_new_best_300 | +0.0069 / +0.0038; AUC +0.0033 / +0.0014; 5 of 5 | G3 (+0.0044 / +0.0015), G2 (+0.0033 / +0.0016), G4, G6; G1 and G5 no gain in six months |
+| Asia | p_new_best_300 | +0.0098 / +0.0066; AUC +0.0056 / +0.0030; 5 of 5 | G3 (+0.0064 / +0.0035), G2 (+0.0044 / +0.0038), G4, G6; G5 nil |
+| Asia | p_back | +0.0045 / +0.0008; AUC +0.0045 / +0.0007; 5 of 5 | G3 (+0.0039 / +0.0020), G2 (+0.0033 / +0.0017); G1, G6 negative in six months |
+Old (not recalibrated) odds for scale, London p_back: log-loss 0.529 / 0.541 (six months), AUC 0.813 / 0.799; the control alone moves log-loss to 0.470 / 0.485 (the old odds are miscalibrated for this label) with AUC 0.809 / 0.790, so the real gain is the table above, not the old-against-new difference.
+## Verdict per question (rule: new beats control on log-loss and AUC both pooled and in the last six months, and at least 4 of 5 folds)
+- London p_back: YES, clear (about +0.013 AUC in both scopes); carried by G2 and G3 (push structure, effort vs result), G4 close behind.
+- London p_new_best_300: yes but small (six-month AUC gain +0.0014): carried by G3 / G2.
+- Asia p_new_best_300: yes, modest (+0.0066 log-loss, +0.0030 AUC six months): carried by G3 and G2.
+- Asia p_back: passes the letter of the rule but the six-month gain is negligible (+0.0008): leave the members as they are.
+- p_is_high, p_hold_level, NY: not checked: members left as they are until a row file with their odds exists.
+Group read: G3 (push structure) and G2 (effort vs result) carry the gains in every row; G4 (acceleration) next; G6 (squeeze) helps London p_back a little and is nil elsewhere; G1 (delta divergence) and G5 (tape-speed decay) add almost nothing once the others are in. G7 (ES) not built.
+## What is measured and what is not
+Measured: out-of-fold ranking / calibration gain of the six groups over EX-LON's current odds on two questions, London and Asia. NOT measured: any dial cell (precision at the 0.70 / 0.80 / 0.85 floors) with the new members; money effect; the full retrain with the groups inside the members (they may use them differently); p_is_high / p_hold_level; NY. The gains are small in log-loss terms except London p_back; whether any of them moves a PAY / PROTECT cell is for the retrained members' own interval tables.
