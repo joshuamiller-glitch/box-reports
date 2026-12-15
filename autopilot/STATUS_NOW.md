@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-15 05:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-15 06:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-15 05:45Z | WARNING serverC below 85% busy for 84 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-15 06:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 393280 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-15 05:45Z
+2026-12-15 06:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-15 05:45Z | WARNING serverC below 85% busy for 84 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 101.4 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 20.90, 37.51, 36.75
+Server 1 (this box): MemAvail 121.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.60, 5.52, 16.59
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261215_0155Z_Josh-V2-no-backtesting-beat-random-then-forward-test.md 20261215_0240Z_Josh-V2-all-cores-on-the-L2-and-other-instrument-members-now.md 20261215_0245Z_Josh-V2-try-checking-every-30-45-60-seconds.md 20261215_0310Z_Josh-V2-first-packs-profit-taking-on-a-60-second-hold.md 20261215_0520Z_Josh-relay-proved-LO-and-AS-pack-v1-60s-r2-three-notes.md
+20261215_0240Z_Josh-V2-all-cores-on-the-L2-and-other-instrument-members-now.md 20261215_0245Z_Josh-V2-try-checking-every-30-45-60-seconds.md 20261215_0310Z_Josh-V2-first-packs-profit-taking-on-a-60-second-hold.md 20261215_0520Z_Josh-relay-proved-LO-and-AS-pack-v1-60s-r2-three-notes.md 20261215_0625Z_Josh-relay-r3-packs-proved-need-parity-folders-as-pages.md
+- lead 05:59Z INBOX 20261215_0625Z_Josh-relay-r3-packs-proved-need-parity-folders-as-pages.md received (auto-ack by inbox_watch.sh; the lead reads it next and l
