@@ -1,0 +1,16 @@
+# ASIA_NONKOFIB_5MIN_ENTRY_EXGATE_v1 (EX-GATE, 21:25Z; the 5-minute-stop head as an ENTRY question on the six Asia books other than KO-FIB; research only)
+Label: the bare trade hits its original stop within 300 s of the entry (V2b full stop with V2 exit second <= 300). Scope: the 4,686 Asia entries of AS-FADE, AS-PNF, AS-RSI, KO-FADE, KO-RVWB and KO-V3B16: 77 such trades (base 0.0164; temporal test base 0.0249 on 1,767 entries with 44 trades; last six months 1,218 entries, 24 trades, base 0.0197). Model: the pack's pair (LightGBM + logistic, the pack's 79 inputs without the KO-FIB flag), trained on these six books only; temporal = trained before 2026-03-30, tested after; entry-month = 5 folds by month; 5 seeds (mean shown; right min-max in the csv ASIA_NONKOFIB_5MIN_EXGATE_v1.csv). Flags = the top 5 / 10 per 100 of the evaluated entries (the floor is 5 per 100); right = share of flagged entries that are 5-minute stops; shrunk k = 25 toward the base; lift = right / base; caught = share of all 5-minute-stop trades flagged. Rule row = the 3-minute trail rule's own flags measured on the same label.
+| fold | period | row | entries | flags | hits (of trades) | right | shrunk k=25 | lift | caught | AUC |
+|---|---|---|---|---|---|---|---|---|---|---|
+| temporal | test pooled | model at 5 per 100 | 1,767 | 88 | 13.4 of 44 | 0.152 | 0.124 | 6.1 | 0.305 | 0.831 |
+| temporal | test pooled | model at 10 per 100 | 1,767 | 177 | 22.6 of 44 | 0.128 | 0.115 | 5.1 | 0.514 | 0.831 |
+| temporal | test pooled | 3-minute rule (252 flags) | 1,767 | 252 | 13 of 44 | 0.052 | 0.049 | 2.1 | 0.295 | |
+| temporal | last six months | model at 5 per 100 | 1,218 | 61 | 8.2 of 24 | 0.134 | 0.101 | 6.8 | 0.342 | 0.834 |
+| temporal | last six months | model at 10 per 100 | 1,218 | 122 | 11.6 of 24 | 0.095 | 0.082 | 4.8 | 0.483 | 0.834 |
+| temporal | last six months | 3-minute rule (156 flags) | 1,218 | 156 | 4 of 24 | 0.026 | 0.025 | 1.3 | 0.167 | |
+| entry-month | pooled | model at 5 per 100 | 4,686 | 234 | 28.8 of 77 | 0.123 | 0.113 | 7.5 | 0.374 | 0.878 |
+| entry-month | pooled | model at 10 per 100 | 4,686 | 469 | 42.8 of 77 | 0.091 | 0.087 | 5.6 | 0.556 | 0.878 |
+| entry-month | pooled | 3-minute rule (754 flags) | 4,686 | 754 | 27 of 77 | 0.036 | 0.035 | 2.2 | 0.351 | |
+| entry-month | last six months | model at 5 per 100 | 1,218 | 61 | 8.4 of 24 | 0.138 | 0.103 | 7.0 | 0.350 | 0.821 |
+| entry-month | last six months | model at 10 per 100 | 1,218 | 122 | 10.0 of 24 | 0.082 | 0.071 | 4.2 | 0.417 | 0.821 |
+READING: at the 5-per-100 floor the head flags entries that are 5-minute stops 12-15% of the time (shrunk 0.10-0.12) against a base of 1.6-2.5%: lift 6-7x, 30-37% of the 5-minute-stop trades caught; the 3-minute rule's own flags reach only 2.6-5.2% (lift 1.3-2.2x). AUC 0.82-0.88. So the label ranks (as the lead noted), but the right share is low in absolute terms: about 7 in 8 flagged entries still do NOT stop out within 5 minutes; the 5-per-100 line flags 61-88 entries to touch 8-13 stop trades, with 24-44 such trades in the test. What it would cost (target trades flagged, other outcomes of the flagged) is NOT measured here; no profit table. Samples are small (hits 8 of 61 in the last six months): the shrunk figure is the one to read.
