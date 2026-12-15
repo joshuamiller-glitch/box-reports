@@ -62,3 +62,45 @@ Reproduced. The only difference is the denominator: EX-LON's fire counts include
 | LOW PAY 0.60 | 82.6% / 626 / 21.9 | 517 of 626 = 0.8259, 21.95 per 100 (2,852 trades) | 81.3% on 107 (18.4 per 100, 580 trades) | 0.8131 on 107, 18.51 per 100 (578 trades) |
 | MEDIUM PAY 0.70 | 88.5% / 494 / 17.3 | 437 of 494 = 0.8846, 17.32 per 100 | 86.7% on 83 | 0.8675 on 83, 14.36 per 100 |
 Reproduced exactly. Roll-day handling: none of the 1,120 fires is on a roll-day trade (0 of 626 and 0 of 494), so no fire was dropped; my right counts (517 and 437) equal the sums of his own `right` flags. The per-100 differences (21.95 against 21.9, 18.51 against 18.4) are the trade denominators (2,852 against 2,856 trades; 578 against 580). Both nostate cells reach 0.80 pooled and in the last six months (0.813 for LOW, a margin of 0.013; 0.867 for MEDIUM).
+
+## ADDENDUM 9 (EX-GATE): the live NY V1 sets (EX-NYPM's V1_LIVE_SETS_READOUT_NY_EXNYPM_v1.md) re-run independently
+Method (script /tmp/job1chk.py, plain loops, my helper columns only; not his V1H copy): the bundles' own *_trainscores.parquet out-of-fold scores, the manifest vote rule (plain: at least S of the members at or above their LOW member lines for K = 5 consecutive wall seconds, first fire per trade) and lines_vote.json; the tix -> (book, entry_ns) map is EX-NYPM's TIXMAP file (the one input I cannot check); right from EXGATE_V1_RIGHT_HELPERS_AND_WINDOWS_<NYPM|NYAM> at the last decision row at or before the fire second; roll-day trades are OUT of my tables (his counts include their fires: that is why my fire counts are 5-10% lower and my denominators 2,678 / 4,393 trades against his 2,659 / 4,291). Last six months = entry date from 2026-06-14 (his).
+| session | set | right definition | EX-NYPM: fires, right pooled (last six) | mine: fires, right pooled (last six) |
+|---|---|---|---|---|
+| NY PM | take_v1 | take_right | 236, 0.386 (0.302) | 211, 0.389 (0.273) |
+| NY PM | protect_v0c | protect_right (asked only above entry) | 24 asked, 0.250 (0.167) | 23 asked, 0.217 (0.167) |
+| NY PM | cut3_v0b | cut_right / cut_right_cost | 455, 0.703 (0.681) | 435, 0.715 (0.681) / 0.710 (0.672) |
+| NY PM | giveback_v1 | set's own label = take_right_nocost (rest < 0) / giveback_right | 197, 0.680 (0.723) / 9, 0.444 | 188, 0.686 (0.733) / 9 asked, 0.444 |
+| NY AM | take_v1 | take_right | 226, 0.478 (0.433) | 211, 0.488 (0.448) |
+| NY AM | protect_v0c | protect_right | 23 asked, 0.174 (0.000) | 23 asked, 0.217 (0.000 on 1) |
+| NY AM | cut3_v0b | cut_right / cut_right_cost | 485, 0.823 (0.788) | 466, 0.826 (0.792) / 0.822 (0.785) |
+| NY AM | giveback_v1 | take_right_nocost / giveback_right | 242, 0.698 (0.828) / 2, 1.000 | 232, 0.703 (0.833) / 3 asked, 0.667 |
+REPRODUCED: the NY AM early cut, the only live NY V1 cell at or above 0.80 pooled: 0.826 on 466 fires (his 0.823 on 485); it is at 0.80 pooled and 0.79 in the last six months (just below the bar), on 10.6 fires per 100 trades with 1.0 Target trades touched per 100 (his 11.3 and 1.0). All other cells agree to within 0.02 on the pooled right share (the differences are the 19-25 fires per set on roll-day trades that I drop, and one asked fire of 23 in the protect cells: 0.217 against 0.174 in NY AM, 5 of 23 against 4 of 23). Conclusion: the page's reading stands: take and protect are below the base rate of a random second in both NY sessions; the NY PM cut (0.715) and give-back (0.686) are above the base rate and below 0.80; only the NY AM cut clears 0.80 pooled (0.826), and not in the last six months (0.792).
+
+## ADDENDUM 10 (EX-GATE): EX-LON's Asia / London V1 sets (V1_LIVE_SETS_READOUT_ASIA_LONDON_EXLON_v1.md) re-run on my right columns
+Method: EX-LON's fire lists /mnt/l2/l2vast/_work_exlon/V1FIRES_<AW|LW>_<set>_<ver>_<committee|state_only>.parquet (book, entry_ns, t_wall, night); the right of every fire from MY helper columns EXGATE_V1_RIGHT_HELPERS_AND_WINDOWS_<ASIA|LONDON> at the last decision row at or before t_wall (exit counted; take = take_right; protect = protect_right; cut = cut_right, the strict cut_right_cost beside it in the data); roll-day trades are out of my tables (the few dropped fires are in the last column); last six months = night from 2026-07-01 (his). LIMIT: I took his FIRES as given: I could not re-derive them from the out-of-fold odds because the tix of the oof_*_v1* files (1,217 .. 8,110: a rank in each set's own table) has no map to (book, entry_ns) that I hold (secin_meta's tix are 500000+ / 600000+ and match nothing); I asked EX-LON for that map.
+| session | set | committee or state-only | EX-LON: fires, right pooled (last six months: fires, right) | mine (my helper columns on his fire lists): fires, right pooled (last six: fires, right) | fires dropped (roll day) |
+|---|---|---|---|---|---|
+| ASIA | cut23 v1b | committee | 1634, 0.668 (262, 0.775) | 1632, 0.669 (262, 0.775) | 2 |
+| ASIA | cut23 v1b | state_only | 1513, 0.730 (521, 0.766) | 1509, 0.730 (521, 0.766) | 4 |
+| ASIA | cut2 v1b | committee | 1354, 0.664 (208, 0.779) | 1352, 0.664 (208, 0.779) | 2 |
+| ASIA | cut2 v1b | state_only | 1125, 0.747 (386, 0.764) | 1121, 0.747 (386, 0.764) | 4 |
+| ASIA | cut3 v1b | committee | 978, 0.675 (133, 0.797) | 976, 0.675 (133, 0.797) | 2 |
+| ASIA | cut3 v1b | state_only | 702, 0.788 (271, 0.808) | 698, 0.788 (271, 0.808) | 4 |
+| ASIA | protect v1 | committee | 60, 0.383 (17, 0.235) | 60, 0.383 (17, 0.235) | 0 |
+| ASIA | protect v1 | state_only | 73, 0.521 (15, 0.333) | 73, 0.521 (15, 0.333) | 0 |
+| ASIA | take v1h | committee | 628, 0.532 (182, 0.527) | 626, 0.532 (182, 0.527) | 2 |
+| ASIA | take v1h | state_only | 661, 0.546 (166, 0.542) | 660, 0.545 (166, 0.542) | 1 |
+| ASIA | take v1i | committee | 631, 0.542 (158, 0.525) | 629, 0.542 (158, 0.525) | 2 |
+| ASIA | take v1i | state_only | 661, 0.546 (166, 0.542) | 660, 0.545 (166, 0.542) | 1 |
+| LONDON | cut23 v1b | committee | 767, 0.558 (106, 0.585) | 767, 0.558 (106, 0.585) | 0 |
+| LONDON | cut23 v1b | state_only | 758, 0.375 (173, 0.335) | 758, 0.375 (173, 0.335) | 0 |
+| LONDON | cut2 v1b | committee | 635, 0.537 (77, 0.506) | 635, 0.537 (77, 0.506) | 0 |
+| LONDON | cut2 v1b | state_only | 639, 0.358 (148, 0.331) | 639, 0.358 (148, 0.331) | 0 |
+| LONDON | cut3 v1b | committee | 468, 0.545 (50, 0.560) | 468, 0.545 (50, 0.560) | 0 |
+| LONDON | cut3 v1b | state_only | 446, 0.276 (111, 0.234) | 446, 0.276 (111, 0.234) | 0 |
+| LONDON | protect v1 | committee | 71, 0.479 (9, 0.222) | 71, 0.479 (9, 0.222) | 0 |
+| LONDON | protect v1 | state_only | 0, n/a (0, n/a) | 0, n/a (0, n/a) | 0 |
+| LONDON | take v1h | committee | 394, 0.490 (84, 0.500) | 394, 0.490 (84, 0.500) | 0 |
+| LONDON | take v1h | state_only | 399, 0.461 (87, 0.471) | 399, 0.461 (87, 0.471) | 0 |
+RESULT: every right share reproduces to 3 decimals (the few fires on roll-day trades that my tables drop move nothing): Asia cut3 0.675 pooled and 0.797 on 133 fires in the last six months (state-only 0.788 / 0.808); cut2 0.664 / 0.779; cut23 0.669 / 0.775; take 0.532 (v1h) and 0.542 (v1i); protect 0.383 on 60 fires (last six months 0.235 on 17); London take 0.490, protect 0.479 on 71 fires, cut3 0.545, cut2 0.537, cut23 0.558. NONE reaches 0.80 pooled; the closest, the Asia cut3 in the last six months, is 0.797 (just under) on 133 fires and its state-only baseline is higher (0.808 on 271 fires, 0.788 pooled), so the committee adds nothing over the open-result / progress / age table there; in London the committees beat their state-only baselines on the cuts (0.545 against 0.276 cut3) at about 0.55. The reading of EX-LON's page stands.
