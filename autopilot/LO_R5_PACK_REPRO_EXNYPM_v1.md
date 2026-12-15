@@ -1,0 +1,11 @@
+# London r5 PAY 0.70 cell: reproduction from the SHIPPED pack, not from the fires file (EX-NYPM, 15 Dec 2026)
+
+Pack: bundle_every_second_LO_manage_pack_v1_60s_r5 (state counted), run from its own files (manifest, model_path.json, model_linear.json, model_state.json, calibration_isotonic.json) over the raw per-second London inputs (secin LW_ files, /mnt/l2/l2vast/_exlon_kofade/ff/secin/; trade key from secin_meta_LW). Rule replayed as in the manifest: PAY on the LOW dial = green (open result > 0), p_is_high >= 0.70 AND p_new_best_300 <= 0.30 by the S = 2 rule over the voters path, linear, state (S-th largest / S-th smallest), no LET_IT_RUN veto (p_hold_level or p_new_best_300 >= 0.80 by the same rule), 60 consecutive wall seconds with a reset on a gap; first fire per trade. Reference: EX-LON's /mnt/l2/l2vast/_work_exlon/PACK60R5_FIRES_LW.parquet (rung pay, line 0.70, 499 fires). Sample: 60 London trades (30 with a reference fire, 30 without; random, seeds 1 and 2) on 57 nights. Script: code/ex_nypm_bundle/lo_r5_pack_repro.py; result table /tmp/rb/lo_repro/repro_result.csv.
+
+**Member scoring: exact.** On the first 60 stored test vectors (3 members x 3 questions x 60 rows = 540 cells) my replay of the shipped model files reproduces the stored member outputs with 0 mismatching cells (tolerance 1e-9).
+
+**Fires: the fire / no-fire call is reproduced on 57 of 60 trades; the fire SECOND is not.**
+- Neither fires: 29 trades. Both fire: 28 trades. Reference fires and replay does not: 2. Replay fires and reference does not: 1.
+- Where both fire: the same second on 2 of 28 trades; within 30 s on 12; within 120 s on 18; median absolute difference 64 s; the replay fires earlier on 15 and later on 11 (a few differ by 1,000 s or more).
+
+So the fires of the shipped pack match the PACK60R5 fires file in kind (the same trades fire) but NOT second for second. A likely cause (not proved here): the fires file is built from EX-LON's out-of-fold odds while the shipped models are the final models trained on all folds, and the replay holds lots_open_share at 1.0 and the stop at -1 R (no earlier PROTECT sale), which EX-LON's fires may not do. The check that would settle it is to run the pack's replay on the same trades with EX-LON's out-of-fold odds substituted, or to ask EX-LON which odds his fires file uses. Not done here.
