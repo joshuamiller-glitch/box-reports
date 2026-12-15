@@ -103792,3 +103792,10 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 19:38Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
 - 19:40Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 7340 min old (limit 20): re-running its cron command -> rc 1, file age now 7340 min
 19:40Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3913664, supervisor restarts it (once per 30 min per host)
+- 19:40Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- lead 19:40Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 442480 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 19:41Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
+- 19:42Z W-COMBO RESELECT-NYAM [loop ny-own-recent-w] HB ny-own-recent-w | step done/5 | waiting_on 30 sets | last_progress 03:29Z | pid 997487 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 19:42Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 19:44Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 19:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
