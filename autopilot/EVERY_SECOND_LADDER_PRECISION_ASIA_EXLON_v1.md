@@ -94,67 +94,67 @@ Enabled questions (>= S voters): p_is_high: ['path', 'linear', 'state'], p_new_b
 ### A2 failed break only
 | line | trades touched | per-trade precision | strict (OUT: ended at the stop) | stop-outs caught | median seconds before the stop | Target trades touched |
 |---|---|---|---|---|---|---|
-| 0.60 | 59.3% | 0.542 | 0.247 | 58.8% | 1966 | 61.2% |
-| 0.65 | 56.6% | 0.560 | 0.258 | 58.6% | 1898 | 54.7% |
-| 0.70 | 55.1% | 0.569 | 0.265 | 58.6% | 1848 | 52.2% |
-| 0.75 | 53.4% | 0.578 | 0.273 | 58.5% | 1787 | 49.0% |
-| 0.80 | 52.3% | 0.585 | 0.278 | 58.3% | 1759 | 47.0% |
-| 0.85 | 51.0% | 0.595 | 0.284 | 58.1% | 1738 | 44.9% |
-| 0.90 | 49.1% | 0.606 | 0.293 | 57.8% | 1692 | 41.9% |
-| 0.95 | 46.3% | 0.618 | 0.303 | 56.3% | 1563 | 36.4% |
-| 0.97 | 44.6% | 0.619 | 0.309 | 55.2% | 1502 | 34.6% |
+| 0.60 | 58.9% | 0.543 | 0.247 | 58.4% | 1982 | 60.4% |
+| 0.65 | 56.3% | 0.560 | 0.258 | 58.2% | 1913 | 54.2% |
+| 0.70 | 54.8% | 0.570 | 0.265 | 58.2% | 1865 | 51.6% |
+| 0.75 | 53.1% | 0.579 | 0.273 | 58.1% | 1794 | 48.5% |
+| 0.80 | 52.2% | 0.585 | 0.277 | 58.0% | 1761 | 46.6% |
+| 0.85 | 50.8% | 0.595 | 0.284 | 57.8% | 1745 | 44.5% |
+| 0.90 | 48.9% | 0.606 | 0.293 | 57.5% | 1696 | 41.5% |
+| 0.95 | 46.3% | 0.618 | 0.302 | 56.1% | 1578 | 36.2% |
+| 0.97 | 44.6% | 0.619 | 0.309 | 55.2% | 1510 | 34.5% |
 
 ### A3 straight to stop only
 | line | trades touched | per-trade precision | strict (OUT: ended at the stop) | stop-outs caught | median seconds before the stop | Target trades touched |
 |---|---|---|---|---|---|---|
-| 0.60 | 27.7% | 0.663 | 0.470 | 52.3% | 953 | 19.2% |
-| 0.65 | 24.4% | 0.675 | 0.490 | 47.9% | 837 | 16.2% |
-| 0.70 | 21.4% | 0.685 | 0.513 | 44.1% | 772 | 13.2% |
-| 0.75 | 18.2% | 0.698 | 0.527 | 38.5% | 592 | 10.6% |
-| 0.80 | 12.1% | 0.779 | 0.645 | 31.4% | 404 | 5.5% |
-| 0.85 | 9.0% | 0.809 | 0.680 | 24.6% | 244 | 4.2% |
-| 0.90 | 4.8% | 0.831 | 0.735 | 14.3% | 160 | 2.1% |
-| 0.95 | 0.9% | 0.919 | 0.806 | 2.8% | 71 | 0.1% |
+| 0.60 | 26.1% | 0.666 | 0.469 | 49.2% | 952 | 17.1% |
+| 0.65 | 23.4% | 0.678 | 0.488 | 45.8% | 855 | 14.5% |
+| 0.70 | 20.7% | 0.686 | 0.513 | 42.6% | 778 | 12.1% |
+| 0.75 | 17.7% | 0.700 | 0.529 | 37.5% | 598 | 9.8% |
+| 0.80 | 11.9% | 0.781 | 0.646 | 30.9% | 417 | 5.1% |
+| 0.85 | 8.9% | 0.813 | 0.682 | 24.5% | 247 | 3.9% |
+| 0.90 | 4.8% | 0.830 | 0.734 | 14.1% | 160 | 2.1% |
+| 0.95 | 0.9% | 0.918 | 0.803 | 2.8% | 81 | 0.1% |
 | 0.97 | 0.2% | 1.000 | 1.000 | 0.8% | 41 | 0.0% |
 
 ### ends at stop while red only (direct close)
 | line | trades touched | per-trade precision | strict (OUT: ended at the stop) | stop-outs caught | median seconds before the stop | Target trades touched |
 |---|---|---|---|---|---|---|
-| 0.60 | 34.8% | 0.727 | 0.581 | 81.2% | 620 | 20.8% |
-| 0.65 | 27.4% | 0.755 | 0.623 | 68.4% | 606 | 16.2% |
-| 0.70 | 22.8% | 0.758 | 0.640 | 58.5% | 683 | 14.0% |
-| 0.75 | 19.5% | 0.757 | 0.647 | 50.6% | 820 | 12.8% |
-| 0.80 | 16.7% | 0.762 | 0.675 | 45.1% | 945 | 11.2% |
-| 0.85 | 14.4% | 0.771 | 0.702 | 40.7% | 939 | 9.7% |
-| 0.90 | 12.0% | 0.801 | 0.758 | 36.5% | 735 | 7.5% |
-| 0.95 | 7.8% | 0.874 | 0.874 | 27.3% | 212 | 3.5% |
-| 0.97 | 3.0% | 0.874 | 0.888 | 10.8% | 91 | 1.7% |
+| 0.60 | 34.4% | 0.731 | 0.586 | 80.8% | 606 | 19.7% |
+| 0.65 | 27.0% | 0.759 | 0.629 | 68.1% | 567 | 15.1% |
+| 0.70 | 22.4% | 0.764 | 0.647 | 58.2% | 641 | 12.9% |
+| 0.75 | 19.2% | 0.765 | 0.655 | 50.4% | 756 | 11.7% |
+| 0.80 | 16.2% | 0.772 | 0.688 | 44.8% | 901 | 10.2% |
+| 0.85 | 14.2% | 0.778 | 0.711 | 40.5% | 907 | 8.9% |
+| 0.90 | 11.8% | 0.804 | 0.764 | 36.2% | 715 | 6.8% |
+| 0.95 | 7.7% | 0.881 | 0.881 | 27.2% | 207 | 3.1% |
+| 0.97 | 3.0% | 0.883 | 0.897 | 10.8% | 90 | 1.6% |
 
 ### TWO-STEP red branch: step 1 (sell a third)
 | line | trades touched | per-trade precision | strict (OUT: ended at the stop) | stop-outs caught | median seconds before the stop | Target trades touched |
 |---|---|---|---|---|---|---|
-| 0.60 | 34.8% | 0.727 | 0.581 | 81.2% | 620 | 20.8% |
-| 0.65 | 27.4% | 0.755 | 0.623 | 68.4% | 606 | 16.2% |
-| 0.70 | 22.8% | 0.758 | 0.640 | 58.5% | 683 | 14.0% |
-| 0.75 | 19.5% | 0.757 | 0.647 | 50.6% | 820 | 12.8% |
-| 0.80 | 16.7% | 0.762 | 0.675 | 45.1% | 945 | 11.2% |
-| 0.85 | 14.4% | 0.771 | 0.702 | 40.7% | 939 | 9.7% |
-| 0.90 | 12.0% | 0.801 | 0.758 | 36.5% | 735 | 7.5% |
-| 0.95 | 7.8% | 0.874 | 0.874 | 27.3% | 212 | 3.5% |
-| 0.97 | 3.0% | 0.874 | 0.888 | 10.8% | 91 | 1.7% |
+| 0.60 | 34.4% | 0.731 | 0.586 | 80.8% | 606 | 19.7% |
+| 0.65 | 27.0% | 0.759 | 0.629 | 68.1% | 567 | 15.1% |
+| 0.70 | 22.4% | 0.764 | 0.647 | 58.2% | 641 | 12.9% |
+| 0.75 | 19.2% | 0.765 | 0.655 | 50.4% | 756 | 11.7% |
+| 0.80 | 16.2% | 0.772 | 0.688 | 44.8% | 901 | 10.2% |
+| 0.85 | 14.2% | 0.778 | 0.711 | 40.5% | 907 | 8.9% |
+| 0.90 | 11.8% | 0.804 | 0.764 | 36.2% | 715 | 6.8% |
+| 0.95 | 7.7% | 0.881 | 0.881 | 27.2% | 207 | 3.1% |
+| 0.97 | 3.0% | 0.883 | 0.897 | 10.8% | 90 | 1.6% |
 
 ### TWO-STEP red branch: step 2 (close after K more seconds)
 | line | trades touched | per-trade precision | strict (OUT: ended at the stop) | stop-outs caught | median seconds before the stop | Target trades touched |
 |---|---|---|---|---|---|---|
-| 0.60 | 32.9% | 0.737 | 0.591 | 78.0% | 631 | 18.8% |
-| 0.65 | 25.7% | 0.752 | 0.627 | 64.7% | 651 | 14.9% |
-| 0.70 | 21.1% | 0.760 | 0.642 | 54.2% | 778 | 12.7% |
-| 0.75 | 18.0% | 0.756 | 0.654 | 47.2% | 909 | 11.5% |
-| 0.80 | 15.4% | 0.767 | 0.684 | 42.3% | 968 | 10.1% |
-| 0.85 | 13.6% | 0.780 | 0.714 | 39.0% | 893 | 8.6% |
-| 0.90 | 11.4% | 0.811 | 0.773 | 35.3% | 675 | 6.5% |
-| 0.95 | 7.0% | 0.877 | 0.881 | 24.6% | 184 | 3.2% |
-| 0.97 | 2.5% | 0.898 | 0.915 | 9.1% | 75 | 1.0% |
+| 0.60 | 32.4% | 0.739 | 0.593 | 77.1% | 615 | 18.0% |
+| 0.65 | 25.3% | 0.755 | 0.630 | 63.9% | 619 | 14.1% |
+| 0.70 | 20.7% | 0.764 | 0.645 | 53.6% | 718 | 12.1% |
+| 0.75 | 17.6% | 0.761 | 0.660 | 46.7% | 828 | 11.0% |
+| 0.80 | 15.2% | 0.771 | 0.688 | 41.8% | 945 | 9.7% |
+| 0.85 | 13.4% | 0.785 | 0.720 | 38.6% | 861 | 8.0% |
+| 0.90 | 11.2% | 0.815 | 0.778 | 34.8% | 667 | 6.1% |
+| 0.95 | 6.8% | 0.886 | 0.890 | 24.2% | 183 | 2.7% |
+| 0.97 | 2.4% | 0.896 | 0.913 | 8.9% | 70 | 1.0% |
 
 ## Dial by per-trade precision: the lowest line whose precision is >= the target, chosen on the 4 training folds, read out on the held-out fold
 | rung | dial (precision target) | line chosen on all trades | chosen on each training set (fold held out 0..4) | held-out fold precision / trades touched (per fold) | stable? |
@@ -169,5 +169,95 @@ Enabled questions (>= S voters): p_is_high: ['path', 'linear', 'state'], p_new_b
 | OUT | MEDIUM (0.70) | SILENT (no line reaches the precision) | none, none, none, none, none | n/a / n/a; n/a / n/a; n/a / n/a; n/a / n/a; n/a / n/a | no line in 5 of 5 |
 | OUT | HIGH (0.60) | 0.65 | 0.65, 0.65, 0.65, 0.70, 0.65 | 0.61 / 67.5%; 0.59 / 71.4%; 0.60 / 72.0%; 0.62 / 74.1%; 0.60 / 70.9% | moves: 0.65, 0.70 |
 
+## ALTERNATE PROTECT definitions (the relay / Josh pick which definition; both stay on this page)
+- protect_right (the order): halved_before_new_best == 1 (the open profit is halved before a new best after the fire).
+- protect_right_alt1 = halved_before_new_best == 1 AND the result of the rest of the bare trade is below the result at the fire (EX-GATE rest_R_to_exit < 0): the sale is right only if the trade then ends lower than it was at the fire.
+- protect_right_alt2 = halved_before_new_best == 1 AND the trade does NOT end at the Target.
+
+### PROTECT with protect_right_alt1 (halved AND the rest is negative)
+| line | trades touched | per-trade precision | strict (OUT: ended at the stop) | stop-outs caught | median seconds before the stop | Target trades touched |
+|---|---|---|---|---|---|---|
+| 0.60 | 78.4% | 0.425 | 0.000 | 66.5% | 2298 | 83.7% |
+| 0.65 | 76.6% | 0.441 | 0.000 | 65.5% | 2294 | 80.0% |
+| 0.70 | 73.2% | 0.449 | 0.000 | 63.2% | 2351 | 75.6% |
+| 0.75 | 59.8% | 0.469 | 0.000 | 52.4% | 2458 | 61.3% |
+| 0.80 | 46.6% | 0.492 | 0.000 | 42.7% | 2425 | 43.3% |
+| 0.85 | 26.8% | 0.526 | 0.000 | 30.4% | 2264 | 25.0% |
+| 0.90 | 8.1% | 0.585 | 0.000 | 12.1% | 2576 | 4.3% |
+| 0.95 | 2.9% | 0.612 | 0.000 | 4.9% | 1643 | 0.9% |
+| 0.97 | 1.0% | 0.541 | 0.000 | 1.5% | 1389 | 0.3% |
+
+### PROTECT with protect_right_alt2 (halved AND the trade does not end at the Target)
+| line | trades touched | per-trade precision | strict (OUT: ended at the stop) | stop-outs caught | median seconds before the stop | Target trades touched |
+|---|---|---|---|---|---|---|
+| 0.60 | 78.4% | 0.632 | 0.000 | 66.5% | 2298 | 83.7% |
+| 0.65 | 76.6% | 0.657 | 0.000 | 65.5% | 2294 | 80.0% |
+| 0.70 | 73.2% | 0.674 | 0.000 | 63.2% | 2351 | 75.6% |
+| 0.75 | 59.8% | 0.702 | 0.000 | 52.4% | 2458 | 61.3% |
+| 0.80 | 46.6% | 0.736 | 0.000 | 42.7% | 2425 | 43.3% |
+| 0.85 | 26.8% | 0.758 | 0.000 | 30.4% | 2264 | 25.0% |
+| 0.90 | 8.1% | 0.803 | 0.000 | 12.1% | 2576 | 4.3% |
+| 0.95 | 2.9% | 0.830 | 0.000 | 4.9% | 1643 | 0.9% |
+| 0.97 | 1.0% | 0.770 | 0.000 | 1.5% | 1389 | 0.3% |
+
+| rung | dial | line by the order's rule (lowest line with precision >= target) |
+|---|---|---|
+| PROTECT | LOW | 0.75 |
+| PROTECT | MEDIUM | 0.6 |
+| PROTECT | HIGH | 0.6 |
+| PROTECT_ALT1 | LOW | SILENT |
+| PROTECT_ALT1 | MEDIUM | SILENT |
+| PROTECT_ALT1 | HIGH | 0.95 |
+| PROTECT_ALT2 | LOW | 0.9 |
+| PROTECT_ALT2 | MEDIUM | 0.75 |
+| PROTECT_ALT2 | HIGH | 0.6 |
+
+### Ladder behaviour with each PROTECT definition (lines by the order's rule, OUT / PAY as above; first rung to fire)
+| definition | dial | months | trades touched | right on | stop-outs caught | median seconds early | Target trades touched |
+|---|---|---|---|---|---|---|---|
+| order | LOW | all | 59.8% | 81.5% | 52.4% | 2458 | 61.3% |
+| order | LOW | last 6 months | 56.0% | 80.3% | 50.5% | 1855 | 63.9% |
+| order | MEDIUM | all | 78.4% | 73.9% | 66.5% | 2294 | 83.7% |
+| order | MEDIUM | last 6 months | 75.2% | 72.9% | 66.1% | 1691 | 84.0% |
+| order | HIGH | all | 90.1% | 71.6% | 96.2% | 1378 | 85.6% |
+| order | HIGH | last 6 months | 91.2% | 71.3% | 97.4% | 1066 | 86.6% |
+| alt1 | LOW | all | 3.5% | 80.5% | 3.3% | 2763 | 0.6% |
+| alt1 | LOW | last 6 months | 3.5% | 80.3% | 3.0% | 2697 | 0.5% |
+| alt1 | MEDIUM | all | 15.9% | 74.6% | 13.1% | 2569 | 8.0% |
+| alt1 | MEDIUM | last 6 months | 12.9% | 71.5% | 11.6% | 1795 | 8.3% |
+| alt1 | HIGH | all | 74.0% | 61.1% | 93.0% | 1197 | 63.5% |
+| alt1 | HIGH | last 6 months | 80.0% | 62.1% | 94.4% | 874 | 68.7% |
+| alt2 | LOW | all | 8.5% | 82.3% | 12.1% | 2576 | 4.3% |
+| alt2 | LOW | last 6 months | 8.3% | 81.3% | 10.7% | 1850 | 3.7% |
+| alt2 | MEDIUM | all | 60.0% | 70.3% | 52.4% | 2458 | 61.3% |
+| alt2 | MEDIUM | last 6 months | 56.2% | 63.7% | 50.7% | 1849 | 63.9% |
+| alt2 | HIGH | all | 90.1% | 64.7% | 96.2% | 1378 | 85.6% |
+| alt2 | HIGH | last 6 months | 91.2% | 62.5% | 97.4% | 1066 | 86.6% |
+
 ## Stated plainly
 The lines come from per-trade precision, not from tuning on income; a rung is SILENT at a dial when no line reaches the precision target. OUT in this table is the DIRECT close; the two-step form for the red branch is described above. No income is computed.
+
+
+## COMPARE WITH THE STATE-ONLY LADDER (EX-GATE, LADDER_STATE_ONLY_BASELINE_EXGATE_v1: odds = bin rates of open result x progress x time in trade, no members; same K = 5 wall seconds, folds and dial rule; he applies a >= 30 fired-trades guard and uses the carried decision row as state, I use the per-second state: small differences are expected). What the members add per rung and dial, all months (line / trades touched / per-trade precision / Target trades touched):
+| rung | dial | members | state only | what the members add |
+|---|---|---|---|---|
+| ASIA PAY | LOW | 0.85 / 3.5% / 0.805 / 0.6% | silent | members add a rung that the state alone does not have |
+| ASIA PAY | MEDIUM | 0.75 / 15.9% / 0.746 / 8.0% | silent | members add a rung that the state alone does not have |
+| ASIA PAY | HIGH | 0.65 / 29.6% / 0.620 / 23.0% | silent | members add a rung that the state alone does not have |
+| ASIA PROTECT | LOW | 0.75 / 59.8% / 0.814 / 61.3% | 0.75 / 31.3% / 0.816 / 20.3% | reach +28.5 points of trades and +41.0 points of Target trades at the chosen lines |
+| ASIA PROTECT | MEDIUM | 0.60 / 78.4% / 0.739 / 83.7% | 0.65 / 60.3% / 0.706 / 55.9% | reach +18.1 points of trades and +27.8 points of Target trades at the chosen lines |
+| ASIA PROTECT | HIGH | 0.60 / 78.4% / 0.739 / 83.7% | 0.60 / 73.9% / 0.656 / 74.7% | reach +4.5 points of trades and +9.0 points of Target trades at the chosen lines |
+| ASIA OUT | LOW | silent | silent | both silent |
+| ASIA OUT | MEDIUM | silent | 0.97 / 7.8% / 0.707 / 0.0% | the state alone has it, members silent |
+| ASIA OUT | HIGH | 0.65 / 71.7% / 0.602 / 61.1% | 0.60 / 73.2% / 0.605 / 58.8% | reach +-1.5 points of trades and +2.3 points of Target trades at the chosen lines |
+| LONDON PAY | LOW | 0.70 / 23.7% / 0.837 / 21.6% | silent | members add a rung that the state alone does not have |
+| LONDON PAY | MEDIUM | 0.65 / 29.0% / 0.742 / 27.6% | silent | members add a rung that the state alone does not have |
+| LONDON PAY | HIGH | 0.60 / 34.1% / 0.676 / 31.6% | silent | members add a rung that the state alone does not have |
+| LONDON PROTECT | LOW | 0.60 / 67.0% / 0.803 / 66.8% | silent | members add a rung that the state alone does not have |
+| LONDON PROTECT | MEDIUM | 0.60 / 67.0% / 0.803 / 66.8% | 0.60 / 42.0% / 0.712 / 34.0% | reach +25.0 points of trades and +32.8 points of Target trades at the chosen lines |
+| LONDON PROTECT | HIGH | 0.60 / 67.0% / 0.803 / 66.8% | 0.60 / 42.0% / 0.712 / 34.0% | reach +25.0 points of trades and +32.8 points of Target trades at the chosen lines |
+| LONDON OUT | LOW | silent | silent | both silent |
+| LONDON OUT | MEDIUM | silent | silent | both silent |
+| LONDON OUT | HIGH | silent | silent | both silent |
+
+READ: wherever both are active at a dial both reach the order's per-trade precision target (by construction of the dial rule; the members are somewhat more precise at MEDIUM and HIGH); the members' extra reach is mostly extra Target trades touched (Asia LOW PROTECT: 59.8 vs 31.3 per cent of trades and 61.3 vs 20.3 per cent of Target trades). The members add a PAY rung in both sessions (the state alone has none) and the state alone has an OUT at MEDIUM (line 0.97, per-trade precision 0.70) that the members, whose red branch excludes the state member and which carry the OUT veto, do not reach.
