@@ -1,0 +1,13 @@
+# FIRST_PASSAGE_RECIPE_EXGATE_v1 (EX-GATE, 1710Z family 14; closed form, no training; ONE setting; feature recipe for EX-LON / EX-NYPM, job C)
+Status: formula and setting fixed; feature file and check follow after the pack checks (see the check page when posted).
+Quantities at second t of the open trade (points; side +1 long / -1 short; favourable = in the trade's direction):
+- U = distance from the current mid to the Target (favourable), U = (target_R - openR) x risk0 (books with no Target: not defined, the Target features are missing); D = distance from the current mid to the working stop (adverse) = stop_dist_now; H = distance to the half-sale level (per-book level table HALF_SALE_LEVELS_PER_BOOK_EXGATE_v1.csv): H = (half level in R - openR) x risk0.
+- sigma = volatility of the mid in points per minute = fast EWMA volatility of 1-minute log returns (half-life 10 bars, lambda = 0.5^(1/10), bars of the trail recipe, last completed bar; at least 10 bars since a 3-hour gap) x mid.
+- mu = drift in points per minute = side x Kalman slope (ATR units per bar) x ATR(20 bars) of the last completed bar, from the 1650Z Kalman (local linear trend, observation sd 0.3 ATR, slope process sd 0.03 ATR per bar). Without drift: mu = 0.
+Formulas (Brownian motion, absorbing barriers at +U and -D, infinite horizon):
+- zero drift: P(Target before stop) = D / (U + D); P(half level before stop) = D / (H + D).
+- with drift: theta = 2 mu / sigma^2; P(up first) = (1 - exp(-theta D)) / (exp(theta U) - exp(-theta D)); the limit theta -> 0 is D / (U + D); theta x distance is clipped to +/-30.
+- survive-to-bell: with time left T minutes and no drift, P(neither barrier hit by the bell) = sum over odd k of (4 / (k pi)) sin(k pi D / (U + D)) exp(-k^2 pi^2 sigma^2 T / (2 (U + D)^2)), first 15 odd terms. NOT BUILT in the first feature file (the per-session bell time table is not on the box in one place; the relay to supply the bell minute per session).
+- hold-against-lock (job C input, not an action): hold edge in R = (P x U - (1 - P) x D) / risk0 with P from the zero-drift and the drift formula; close-now value is 0 against holding, because the open result is already in the price; costs not included.
+Window and setting: the volatility window is the EWMA above (half-life 10 one-minute bars); the drift comes from the single Kalman setting of 1650Z; no other setting is tried. Causality: only completed 1-minute bars up to the row's second; U, D, H from the row's own open result and working stop.
+Feature names (for the manifests): fp_p_target0, fp_p_target_drift, fp_p_half0, fp_p_half_drift, fp_hold_edge0_R, fp_hold_edge_drift_R, fp_sigma_pts_min, fp_mu_pts_min.
