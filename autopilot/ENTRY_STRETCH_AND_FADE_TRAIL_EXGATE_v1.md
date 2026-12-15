@@ -1,3 +1,4 @@
+NOTE 1730Zb: section (2) below (the fade-against-trail split on the box's fade trades) is WITHDRAWN by the relay ('not a backtesting parade'); it was already computed when the withdrawal arrived and is kept only as a reference, not to be extended or acted on. Section (1) (stretch inputs as model inputs) stands as an input check.
 # ENTRY_STRETCH_AND_FADE_TRAIL_EXGATE_v1 (EX-GATE, 1725Zb pointer; jobs A and B; DRAFT book types, relay to confirm; no profit tables; research only)
 Numbers: STRETCH_CHECK_EXGATE_v1.csv, FADE_TRAIL_SPLIT_EXGATE_v1.csv. Inputs for the model rows are the 3-minute-baseline set (four trail sizes + agree count, MODEL_OOF2).
 ## (1) STRETCH inputs: do they add over the trail side?
