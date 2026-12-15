@@ -1,7 +1,3 @@
-2026-12-14 20:25Z | box1: busy 94%, load1 35.68, workers 0, MemAvail 94 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 26%, load1 30.62, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1249 GB
-2026-12-14 20:25Z | WARNING serverC below 85% busy for 9 readings in a row with jobs pending
-2026-12-14 20:30Z | box1: busy 71%, load1 32.34, workers 0, MemAvail 103 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 22%, load1 28.12, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1262 GB
-2026-12-14 20:30Z | WARNING serverC below 85% busy for 10 readings in a row with jobs pending
 2026-12-14 20:35Z | box1: busy 58%, load1 11.53, workers 0, MemAvail 120 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 27%, load1 40.37, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1158 GB
 2026-12-14 20:35Z | WARNING box1 below 85% busy for 2 readings in a row with jobs pending
 2026-12-14 20:35Z | WARNING serverC below 85% busy for 11 readings in a row with jobs pending
@@ -300,3 +296,5 @@
 2026-12-15 04:00Z | WARNING serverC below 85% busy for 63 readings in a row with jobs pending
 2026-12-15 04:00Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
 2026-12-15 04:00Z | HOST SLOT_HEAL PRODUCING NOTHING (03:58Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 638846, supervisor restarts it (once per 30 min per hos)
+2026-12-15 04:05Z | box1: busy 99%, load1 88.81, workers 0, MemAvail 44 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 26%, load1 31.10, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1212 GB
+2026-12-15 04:05Z | WARNING serverC below 85% busy for 64 readings in a row with jobs pending
