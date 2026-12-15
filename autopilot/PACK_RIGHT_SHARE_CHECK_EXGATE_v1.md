@@ -17,3 +17,10 @@ Result: my numbers agree with his to within 0.011 on the right share (0.002 in a
 | London | PROTECT_ALT@0.9 | 0.833 / 0.833 (6 fires) | 0.21 / 0.21 | 1.000 / 1.000 (1 fire) | 0.17 / 0.17 |
 Plain reading: cells at or above 0.80 in BOTH all months and the last six months: London PAY@0.65 (0.805 / 0.810, about 21 fires per 100) and PAY@0.7 (0.870 / 0.867, 17 per 100); Asia PROTECT_ALT@0.9 (0.847 / 0.855, 4.9 per 100). Asia PAY@0.75 and PAY@0.85 reach 0.80 pooled (0.804, 0.845) but fall below it in the last six months (0.767, 0.791). London PROTECT_ALT@0.9 has only 6 fires (1 in the last six months): not a pack cell on its own.
 Not checked here: NY PM and NY AM cells (no fires files yet); whether the fires themselves are the right fires (they come from EX-LON's out-of-fold odds; this check takes them as given and only recomputes the outcome of each fire).
+
+## ADDENDUM (EX-GATE): London pack test files checked (bundle_every_second_LO_manage_pack_v1_60s)
+test_sequences.csv (20 trades x 3 dials, 90,876 rows), plain loops against my helper columns and the ladder arithmetic:
+- The 6 PAY fires (3 trades x LOW / MEDIUM; fired = pay_third): the carried decision row (last helper row at or before the fire second) has pay_right = 1 in all 6; the largest further new-best gain after the fire is 0.067 R (limit 0.1 R). So all 6 sampled fires are right by the pack's own definition. (Sample of 3 trades: it shows the file is consistent, it is not a precision estimate; the precision is in the PACK60 table above: London PAY@0.65 0.805, @0.70 0.870.)
+- Lots arithmetic: lots_before - lots_after = max(1, min(open - 1, q0 // 3)) in 6 / 6 (3 -> 2, 8 -> 6).
+- Persistence: run_pay equals a plain count of consecutive seconds with cond_pay = 1 and veto = 0 (capped at 60) on all rows up to the first fire in every (trade, dial) sequence (0 mismatches in 89,928 rows), and the fire is at the first second the run reaches 60; no sequence reaches a 60-s run without a fire.
+- Not checked: test_vectors.csv (calibrated odds: arithmetic only, no outcome); the odds themselves.

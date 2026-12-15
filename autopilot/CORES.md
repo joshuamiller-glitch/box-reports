@@ -1,5 +1,3 @@
-2026-12-14 20:05Z | WARNING serverC below 85% busy for 5 readings in a row with jobs pending
-2026-12-14 20:10Z | box1: busy 98%, load1 69.33, workers 0, MemAvail 101 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 22%, load1 28.50, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1236 GB
 2026-12-14 20:10Z | WARNING serverC below 85% busy for 6 readings in a row with jobs pending
 2026-12-14 20:10Z | HOST SLOT_HEAL PRODUCING NOTHING (20:10Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 3224480, supervisor restarts it (once per 30 min per ho)
 2026-12-14 20:15Z | box1: busy 97%, load1 68.36, workers 0, MemAvail 61 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 34%, load1 52.95, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1218 GB
@@ -298,3 +296,5 @@
 2026-12-15 03:40Z | WARNING serverC below 85% busy for 59 readings in a row with jobs pending
 2026-12-15 03:45Z | box1: busy 93%, load1 34.50, workers 0, MemAvail 86 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 27%, load1 33.05, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1082 GB
 2026-12-15 03:45Z | WARNING serverC below 85% busy for 60 readings in a row with jobs pending
+2026-12-15 03:50Z | box1: busy 33%, load1 11.36, workers 0, MemAvail 84 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 24%, load1 28.96, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1126 GB
+2026-12-15 03:50Z | WARNING serverC below 85% busy for 61 readings in a row with jobs pending
