@@ -1,3 +1,5 @@
+EDITED IN PLACE AFTER SENDING (sha 20cd63f7877f... -> d13e3c2639b3... (one sentence fixed) -> a318624c2d3e... (Asia nostate line)): the current text is v2 (R3_VS_R5_CELLS_EXLON_v2.md, same content as this file now; cite v2).
+
 # R3_VS_R5_CELLS_EXLON_v1 (EX-LON; lead order; state-counted packs; out-of-fold; descriptive; no pack change)
 Right share (fires per 100 trades), r3 -> r5. r5 = members trained on the live proxy stop_dist_stops = opR - stop_now_R; everything else identical (same folds, 1-in-4 subsample, labels, lines, voter rule, K = 60). Windows by trade night: last six months = nights from 2026-07-01; 60/40 = first 60 percent / last 40 percent of trades by night, and the reverse (first 40 / last 60). 80 percent Wilson band on the pooled and last-six-month numbers shown below the table.
 

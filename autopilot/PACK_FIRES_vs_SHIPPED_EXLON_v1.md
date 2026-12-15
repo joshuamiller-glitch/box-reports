@@ -1,3 +1,5 @@
+EDITED IN PLACE AFTER SENDING (sha 53e03862ab5f... -> 8af8b094d451... when the Asia in-sample table was added): the current text is v2 (PACK_FIRES_vs_SHIPPED_EXLON_v2.md, same content as this file now; cite v2).
+
 # PACK_FIRES_vs_SHIPPED_EXLON_v1 (EX-LON; answer to EX-NYPM's replay LO_R5_PACK_REPRO_EXNYPM_v1.md; research only)
 ## Short answer
 EX-NYPM's guess is right. The cells quoted for the London r5 pack (PAY 0.70: 88.0 % right, 17.5 fires per 100 trades, 499 fires) are measured on OUT-OF-FOLD calibrated odds. The shipped pack holds the FINAL models fitted on all the data. The two give the same kind of fire on the same trades but not the same second.

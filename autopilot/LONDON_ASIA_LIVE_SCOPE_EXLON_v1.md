@@ -1,3 +1,5 @@
+EDITED IN PLACE AFTER SENDING (sha 157190321b56... -> 4c5392b3397d... when the FIT-DERIVED BOOK CUTS section was appended): the current text is v2 (LONDON_ASIA_LIVE_SCOPE_EXLON_v2.md, same content as this file now; cite v2).
+
 # LONDON_ASIA_LIVE_SCOPE_EXLON_v1 (EX-LON, answers to relay note 0625Z via the lead; descriptive; no pack change)
 ## Answers first
 (1) By book: the tables below. London PAY without LO-BOND: line 0.65 = 262 fires, 17.0 per 100 trades of the other two books, right 80.2 % pooled, 79.4 % in the last six months (34 fires); line 0.70 = 211 fires, 13.7 per 100, right 86.7 % pooled, 85.7 % last six months (28 fires). With LO-BOND the cells are 80.5 / 81.0 and 87.0 / 86.7 percent, so dropping LO-BOND removes 57 % of the 0.65 fires; pooled the cell stays at about 80 %, but the six-month number slips just under 0.80 on 34 fires. ASIA: AS-PNF is the WEAK book of Asia PAY 0.75: 307 fires, right 73.9 % pooled and 67.7 % last six months (65 fires); without AS-PNF the cell is 418 fires, 84.9 % pooled and 87.5 % last six months (56 fires). Asia PROTECT_ALT 0.90 is fine in AS-PNF (82.6 % pooled, 83.3 % last six months, 48 fires).
