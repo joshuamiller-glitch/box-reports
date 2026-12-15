@@ -1,0 +1,17 @@
+# NY AM PAY with a book-level gate chosen on training folds, read on held-out folds (EX-NYPM, 15 Dec 2026; corrected 15 Dec)
+
+Relay rule applied to book exclusion with no peeking. Fires: the corrected NY AM persistence-60-s PAY fires (line 0.60, K = 60 wall seconds, state counted as one voter, LOW dial; 310 fires on 4,245 trades). Outcome: EX-GATE pay_right (exit price counted). Folds: the five month-index folds of every other table: months in chronological order (0 = 2024-07), fold = month index mod 5, so each fold is an interleaved set of 5 to 6 months, not one contiguous block; fold ids 0 to 4 are used throughout (the "fifth fold" is fold id 4). In each fold f: per-book right share learned on the fires of the OTHER four folds only; a book is switched OFF when it has >= 15 train fires and a train right share below 0.65; the held-out fold is read with those books off. Nothing is built from this page; it goes to the relay.
+
+**Result: CLEARS 0.80 held-out, narrowly.** Pooled over the five held-out folds: 209 fires kept of 310, right share 0.828 (80% binomial interval 0.790 to 0.861; probability of that many rights or more if the true share were 0.80: 0.18); fires per 100 trades 4.9 (without the gate: 7.3 per 100, right share 0.735). Null: 1,000 random subsets of the same size from all 310 fires average 0.735 and none reaches 0.828 (p 0.000). Last six months (2026-06-14 on): 43 kept fires, right share 0.837 (without the gate: 62 fires, 0.742).
+
+| held-out fold id | months in the fold (ET entry month) | books switched off (learned on the other four folds) | train fires | held-out fires (all) | right (all) | held-out fires kept | right (kept) | below 0.80? |
+|---|---|---|---|---|---|---|---|---|
+| 0 | 2024-07, 2024-12, 2025-05, 2025-10, 2026-04, 2026-09 | NY-NODE, NY-OFI | 227 | 83 | 0.759 | 55 | 0.836 | no |
+| 1 | 2024-08, 2025-01, 2025-06, 2025-12, 2026-05, 2026-10 | NY-NODE, NY-OFI | 250 | 60 | 0.717 | 38 | 0.789 | yes |
+| 2 | 2024-09, 2025-02, 2025-07, 2026-01, 2026-06, 2026-11 | NY-NODE, NY-OFI | 236 | 74 | 0.743 | 50 | 0.880 | no |
+| 3 | 2024-10, 2025-03, 2025-08, 2026-02, 2026-07, 2026-12 | NY-NODE, NY-OFI | 265 | 45 | 0.778 | 32 | 0.844 | no |
+| 4 | 2024-11, 2025-04, 2025-09, 2026-03, 2026-08 | NY-NODE, NY-OFI | 262 | 48 | 0.667 | 34 | 0.765 | yes |
+
+**Reading.** The learned list is {NY-NODE, NY-OFI} in every fold, so the book selection is stable. The pooled held-out share clears 0.80 (0.828), but not in every fold: the folds under 0.80 are fold id 1 (0.789 on 38 kept fires) and fold id 4 (0.765 on 34 kept fires); folds 0, 2 and 3 are at or above it (0.836 on 55, 0.880 on 50, 0.844 on 32 kept fires). With 32 to 55 kept fires per fold one fire moves the share by 2 to 3 points, so 0.789 and 0.765 are inside the noise of an 0.83 true rate; the lower end of the pooled 80% interval (0.79) is just under the bar and, if the true share were exactly 0.80, 0.83 or better would occur about 18% of the time. So: clears 0.80 pooled held-out, narrowly, on about 4.9 fires per 100 trades; the live forward record is the real test.
+
+**Caveat.** The fire rule itself (line 0.60, persistence 60 s, state counted as one voter) was fixed on the pooled data, not re-learned per fold; only the book list was learned on the training folds. So this is "book gate held-out GIVEN A FIXED FIRE RULE", not a fully nested out-of-sample result. Source: /tmp/rb/wb/book_gate.py, book_gate_NY.json, fold_months_NY.json.
