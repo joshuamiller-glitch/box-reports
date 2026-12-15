@@ -1,5 +1,70 @@
 # JOB2_NY_STOP_TO_ENTRY_TEMPORAL_EXNYPM_v1: stop-to-entry (protect) retrain, walk-forward check (EX-NYPM, 15 Dec 2026)
 
+## RESEARCH FINDING (not a change request): the live NY stop-to-entry set does not beat a random second on the unseen months
+
+NY AM: the live set's right share among asked fires is 0.22-0.30 on the test months after the cuts 2026-02-19 and 2026-06-15, against about 0.46 for a RANDOM SECOND fired at the same rate (spread 0.24-0.58 over 5 draws): the live set sits below random. Two caveats: (1) "right" is measured only on asked fires, which have a high base rate (a random green second is right about 45% of the time), so the random row is high; (2) only 22-27 asked fires on NY AM (28-53 on the longer cut): small. At its own LOW rate (1.1 per 100 NY AM, 3.65 per 100 NY PM) the set is below the 5-per-100 firing floor, so there is nothing to compare at that rate. The retrained members (xgboost, lgbm_all, lgbm_ctrl, catboost) land inside the random-second spread: no retrain is built. Test period, per cut:
+
+| session | cut | row | fire rate | asked fires | right (min-max over seeds / draws) |
+|---|---|---|---|---|---|
+| NY AM | 2026-02-19 | live protect set (stored out-of-fold) | live own rate (1.1 per 100) | 16 | 0.000 (0.00-0.00) |
+| NY AM | 2026-02-19 | state_only | live own rate (1.1 per 100) | 6 | 0.000 (0.00-0.00) |
+| NY AM | 2026-02-19 | random second | live own rate (1.1 per 100) | 4 | 0.383 (0.17-0.50) |
+| NY AM | 2026-02-19 | lgbm_ctrl | live own rate (1.1 per 100) | 5 | 0.269 (0.00-0.67) |
+| NY AM | 2026-02-19 | lgbm_all | live own rate (1.1 per 100) | 5 | 0.383 (0.17-0.75) |
+| NY AM | 2026-02-19 | xgboost | live own rate (1.1 per 100) | 4 | 0.703 (0.50-0.80) |
+| NY AM | 2026-02-19 | catboost | live own rate (1.1 per 100) | 4 | 0.467 (0.33-0.50) |
+| NY AM | 2026-02-19 | live protect set (stored out-of-fold) | 10 per 100 (10.0 per 100) | 53 | 0.302 (0.30-0.30) |
+| NY AM | 2026-02-19 | state_only | 10 per 100 (10.0 per 100) | 51 | 0.338 (0.30-0.37) |
+| NY AM | 2026-02-19 | random second | 10 per 100 (10.0 per 100) | 35 | 0.463 (0.32-0.54) |
+| NY AM | 2026-02-19 | lgbm_ctrl | 10 per 100 (10.0 per 100) | 35 | 0.315 (0.28-0.39) |
+| NY AM | 2026-02-19 | lgbm_all | 10 per 100 (10.0 per 100) | 39 | 0.439 (0.40-0.47) |
+| NY AM | 2026-02-19 | xgboost | 10 per 100 (10.0 per 100) | 38 | 0.464 (0.40-0.49) |
+| NY AM | 2026-02-19 | catboost | 10 per 100 (10.0 per 100) | 39 | 0.522 (0.44-0.60) |
+| NY AM | 2026-06-15 | live protect set (stored out-of-fold) | live own rate (1.1 per 100) | 8 | 0.125 (0.12-0.12) |
+| NY AM | 2026-06-15 | state_only | live own rate (1.1 per 100) | 5 | 0.237 (0.17-0.40) |
+| NY AM | 2026-06-15 | random second | live own rate (1.1 per 100) | 2 | 0.850 (0.25-1.00) |
+| NY AM | 2026-06-15 | lgbm_ctrl | live own rate (1.1 per 100) | 4 | 0.340 (0.20-0.67) |
+| NY AM | 2026-06-15 | lgbm_all | live own rate (1.1 per 100) | 3 | 0.550 (0.25-1.00) |
+| NY AM | 2026-06-15 | xgboost | live own rate (1.1 per 100) | 3 | 0.330 (0.00-0.50) |
+| NY AM | 2026-06-15 | catboost | live own rate (1.1 per 100) | 4 | 0.440 (0.20-0.67) |
+| NY AM | 2026-06-15 | live protect set (stored out-of-fold) | 10 per 100 (10.0 per 100) | 27 | 0.222 (0.22-0.22) |
+| NY AM | 2026-06-15 | state_only | 10 per 100 (10.0 per 100) | 32 | 0.289 (0.26-0.32) |
+| NY AM | 2026-06-15 | random second | 10 per 100 (10.0 per 100) | 22 | 0.470 (0.24-0.58) |
+| NY AM | 2026-06-15 | lgbm_ctrl | 10 per 100 (10.0 per 100) | 17 | 0.437 (0.35-0.56) |
+| NY AM | 2026-06-15 | lgbm_all | 10 per 100 (10.0 per 100) | 21 | 0.457 (0.42-0.50) |
+| NY AM | 2026-06-15 | xgboost | 10 per 100 (10.0 per 100) | 18 | 0.493 (0.42-0.62) |
+| NY AM | 2026-06-15 | catboost | 10 per 100 (10.0 per 100) | 22 | 0.500 (0.39-0.64) |
+| NY PM | 2026-02-19 | live protect set (stored out-of-fold) | live own rate (3.6 per 100) | 11 | 0.455 (0.45-0.45) |
+| NY PM | 2026-02-19 | state_only | live own rate (3.6 per 100) | 16 | 0.205 (0.19-0.25) |
+| NY PM | 2026-02-19 | random second | live own rate (3.6 per 100) | 7 | 0.541 (0.40-0.83) |
+| NY PM | 2026-02-19 | lgbm_ctrl | live own rate (3.6 per 100) | 12 | 0.428 (0.36-0.55) |
+| NY PM | 2026-02-19 | lgbm_all | live own rate (3.6 per 100) | 12 | 0.573 (0.40-0.64) |
+| NY PM | 2026-02-19 | xgboost | live own rate (3.6 per 100) | 11 | 0.401 (0.25-0.64) |
+| NY PM | 2026-02-19 | catboost | live own rate (3.6 per 100) | 15 | 0.467 (0.38-0.53) |
+| NY PM | 2026-02-19 | live protect set (stored out-of-fold) | 10 per 100 (9.9 per 100) | 28 | 0.464 (0.46-0.46) |
+| NY PM | 2026-02-19 | state_only | 10 per 100 (9.9 per 100) | 35 | 0.402 (0.38-0.42) |
+| NY PM | 2026-02-19 | random second | 10 per 100 (9.9 per 100) | 18 | 0.621 (0.44-0.84) |
+| NY PM | 2026-02-19 | lgbm_ctrl | 10 per 100 (9.9 per 100) | 23 | 0.699 (0.59-0.82) |
+| NY PM | 2026-02-19 | lgbm_all | 10 per 100 (9.9 per 100) | 25 | 0.519 (0.46-0.58) |
+| NY PM | 2026-02-19 | xgboost | 10 per 100 (9.9 per 100) | 25 | 0.509 (0.42-0.58) |
+| NY PM | 2026-02-19 | catboost | 10 per 100 (9.9 per 100) | 30 | 0.508 (0.45-0.62) |
+| NY PM | 2026-06-15 | live protect set (stored out-of-fold) | live own rate (3.6 per 100) | 4 | 0.250 (0.25-0.25) |
+| NY PM | 2026-06-15 | state_only | live own rate (3.6 per 100) | 11 | 0.192 (0.17-0.25) |
+| NY PM | 2026-06-15 | random second | live own rate (3.6 per 100) | 3 | 0.580 (0.40-0.67) |
+| NY PM | 2026-06-15 | lgbm_ctrl | live own rate (3.6 per 100) | 5 | 0.447 (0.25-0.75) |
+| NY PM | 2026-06-15 | lgbm_all | live own rate (3.6 per 100) | 8 | 0.368 (0.30-0.50) |
+| NY PM | 2026-06-15 | xgboost | live own rate (3.6 per 100) | 7 | 0.386 (0.22-0.50) |
+| NY PM | 2026-06-15 | catboost | live own rate (3.6 per 100) | 8 | 0.388 (0.25-0.44) |
+| NY PM | 2026-06-15 | live protect set (stored out-of-fold) | 10 per 100 (9.7 per 100) | 15 | 0.333 (0.33-0.33) |
+| NY PM | 2026-06-15 | state_only | 10 per 100 (9.7 per 100) | 20 | 0.379 (0.32-0.44) |
+| NY PM | 2026-06-15 | random second | 10 per 100 (9.7 per 100) | 8 | 0.614 (0.33-0.80) |
+| NY PM | 2026-06-15 | lgbm_ctrl | 10 per 100 (9.7 per 100) | 12 | 0.679 (0.64-0.75) |
+| NY PM | 2026-06-15 | lgbm_all | 10 per 100 (9.7 per 100) | 14 | 0.475 (0.36-0.75) |
+| NY PM | 2026-06-15 | xgboost | 10 per 100 (9.7 per 100) | 15 | 0.470 (0.35-0.67) |
+| NY PM | 2026-06-15 | catboost | 10 per 100 (9.7 per 100) | 16 | 0.493 (0.33-0.60) |
+
+Details per scope (last six months, since 2026-11-01), cost / benefit and median second follow below. The same random-second check for the other live NY sets is in JOB2_NY_LIVE_SETS_VS_RANDOM_EXNYPM_v1.md.
+
 Set: NY stop-to-entry (V1 protect_v0c layout: ask at a green second, K = 5 consecutive seconds, once per trade). Walk-forward: train on trades with entry night before the cut, test on nights from the cut; cuts 2026-02-19 and 2026-06-15. Models trained on the live label (ygb) on every 25th second of the training trades. Families on this page: xgboost, lgbm_all (live inputs + momentum G + first-passage F), lgbm_ctrl (live inputs only), catboost, state_only (path state only), 5 seeds each = 5 model families here, 14 over the whole JOB2 grid. Fire rate matched in the test period to (a) the live set's own LOW rate (NY AM 1.1 per 100, NY PM 3.65 per 100: BELOW the 5-per-100 floor) and (b) 10 per 100. Reference rows: the LIVE set (its stored out-of-fold scores: month folds, not walk-forward, a mild advantage to live) and RANDOM SECOND (random scores at the same rate, 5 draws). Right = protect_right share among ASKED fires (n shown; fires with one lot open are not asked). Shrunk k = 25 toward 0.45 (approx. asked-second base rate). Cost = fired trades that were later target trades; benefit = fired trades that were later full stops (bare replay). Median second after the fill. Spread = min-max over seeds. No profit tables.
 
 ### NY AM, cut 2026-02-19, fire rate: live own rate, scope: test period (1506 test trades)
@@ -293,3 +358,4 @@ Set: NY stop-to-entry (V1 protect_v0c layout: ask at a green second, K = 5 conse
 ## Verdict
 
 The retrained members do NOT beat the RANDOM-SECOND row on the walk-forward split (see the 10-per-100 test-period tables): the random-second right share is about the base rate of an asked second (0.45 +- 0.10 over draws) and the models land at the same level (NY AM 0.40-0.50; the best NY PM control model 0.65-0.82 on only 12-23 asked fires, against random draws of 0.33-0.84). The earlier gain over the live set came from the live set being BELOW random second (NY AM 0.22-0.30 vs about 0.45): no scorer beats picking a random green second here. No retrained stop-to-entry set is built; the live set at its own rate is below the 5-per-100 floor. Script /mnt/l2/l2vast/_exnypm_box1/q/stop_temporal.py, results in results_temporal/.
+
