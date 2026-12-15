@@ -1,5 +1,3 @@
-2026-12-14 19:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 356680 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-14 19:55Z | box1: busy 21%, load1 4.95, workers 0, MemAvail 119 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 31%, load1 42.47, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1221 GB
 2026-12-14 19:55Z | WARNING box1 below 85% busy for 21 readings in a row with jobs pending
 2026-12-14 19:55Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
 2026-12-14 19:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 356980 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +296,7 @@
 2026-12-15 03:20Z | WARNING serverC below 85% busy for 55 readings in a row with jobs pending
 2026-12-15 03:25Z | box1: busy 99%, load1 60.98, workers 0, MemAvail 79 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 26%, load1 31.79, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1182 GB
 2026-12-15 03:25Z | WARNING serverC below 85% busy for 56 readings in a row with jobs pending
+2026-12-15 03:30Z | box1: busy 97%, load1 56.73, workers 0, MemAvail 65 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 25%, load1 31.64, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1167 GB
+2026-12-15 03:30Z | WARNING serverC below 85% busy for 57 readings in a row with jobs pending
+2026-12-15 03:30Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-15 03:30Z | HOST SLOT_HEAL PRODUCING NOTHING (03:28Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 525503, supervisor restarts it (once per 30 min per hos)
