@@ -1,0 +1,12 @@
+# ENTRY_DIRECTION_OTHER_SESSIONS_EXGATE_v1 (EX-GATE, NY PM, London, Asia; same fit, labels, folds, gate and inputs as ENTRY_DIRECTION_NYAM_EXGATE_v1.md; DRAFT book types, relay to confirm)
+Gate tables per session: ENTRY_DIRECTION_<SESSION>_GATE_EXGATE_v1.csv. Same limits: out-of-fold rows with a trail reading only (NY PM 2,614, London 2,800, Asia 6,207 of the entries; the rest are warm-up or after 2026-11-05), pooled fit with a book input, raw (not calibrated) odds, no ES/RTY/YM trail readings yet, no per-book fits yet. The move-since-open input exists only for NY AM.
+| session | group (DRAFT) | label | gate passes (pooled / last six months) | best right share at a line (last six months) | flags per 100 there | target trades flagged there |
+|---|---|---|---|---|---|---|
+| NY PM | non-fade (all 4 books, vs RULE) | A2 | trees and linear pooled; linear only in the last six months (trees 2 of 5 folds) | 0.345 at line 0.40 (0.30) | 7.5 | 88 of 197 flagged |
+| NY PM | non-fade | A1 | none | below base | - | - |
+| London | non-fade (all 3 books, vs RULE) | A2 | trees pooled only; last six months fails (1 of 5 folds) | 0.23 at line 0.20 (0.26) | 7.9 | 142 of 221 flagged |
+| London | non-fade | A1 | none | - | - | - |
+| Asia | fade / level (6 cluster books, vs state-only) | A2 | trees and linear, pooled and last six months (4 of 5 folds each) | 0.41 at line 0.40 (0.51 on 39 flags) | 2.3 | 21 of 136 flagged |
+| Asia | fade / level | A1 | pooled yes, last six months no | 0.31 at line 0.30 (0.42 on 24) | 1.4 | 10 of 83 |
+| Asia | non-fade (KO-V3B16 only, 383 entries, vs RULE) | A1, A2 | pooled yes; too few for the last six months (62) | 0.11-0.33 on 3-27 flags | 0.8-7 | - |
+READ: models rank better than the rule in all four sessions on A2 (AUC 0.70-0.78 against 0.62-0.70 pooled), but in no session and for no book does any line reach right share 0.70, 0.80 or 0.85; the highest is Asia fade A2 at 0.41 pooled (0.51 on 39 flags in six months), so no dial cell and no entry pack for any session. The rule's own flags: NY PM 43.9 per 100 (right 0.16 on A2), London 35.5 per 100 (right 0.05), Asia fade rows are not governed by the rule (the rule would flag 20 per 100 with right 0.15, shown as reference). For NY PM and London the rule flag has no lift on the full-stop share (see TRAIL_RULE_RECIPE_EXGATE_v1.md), so for those sessions the rule 'ships' only as a stated rule with weak evidence, and the relay may reasonably leave it off. NOT MEASURED: as in the NY AM page, plus money effects.
