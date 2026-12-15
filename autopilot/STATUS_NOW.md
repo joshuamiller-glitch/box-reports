@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-15 23:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-15 23:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-15 23:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 454480 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-15 23:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 455380 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-15 23:00Z
+2026-12-15 23:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,7 +22,7 @@ LATEST CORES.md LINE: 2026-12-15 23:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 121.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 6.43, 7.54, 8.08
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 5.90, 7.69, 8.33
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261215_1922Z_Josh-entry-pack-LEAN-version-so-it-can-ship-fast.md 20261215_1931Z_Josh-CANCEL-lean-pack-full-Asia-entry-model-is-the-one.md 20261215_1950Z_Josh-relay-needs-the-entry-builder-code-and-raw-data-to-code-79-inputs.md 20261215_2220Z_Josh-box-is-idle-again-refill-queue-and-bring-tables-to-today.md 20261215_2240Z_Josh-box-writes-the-live-input-code-for-the-entry-models.md
+20261215_1931Z_Josh-CANCEL-lean-pack-full-Asia-entry-model-is-the-one.md 20261215_1950Z_Josh-relay-needs-the-entry-builder-code-and-raw-data-to-code-79-inputs.md 20261215_2220Z_Josh-box-is-idle-again-refill-queue-and-bring-tables-to-today.md 20261215_2240Z_Josh-box-writes-the-live-input-code-for-the-entry-models.md 20261215_2302Z_Josh-relay-compiles-the-csharp.md
