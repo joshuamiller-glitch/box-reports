@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-15 03:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-15 04:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-15 03:45Z | WARNING serverC below 85% busy for 60 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-15 04:00Z | WARNING serverC below 85% busy for 63 readings in a row with jobs pending
 
 ## UTC TIME WRITTEN
-2026-12-15 03:45Z
+2026-12-15 04:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-15 03:45Z | WARNING serverC below 85% busy for 60 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 85.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 34.50, 49.03, 52.10
+Server 1 (this box): MemAvail 58.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 66.70, 46.44, 41.29
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
