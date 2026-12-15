@@ -83,6 +83,86 @@ DESCRIPTIVE ONLY. The fires are the corrected persistence-60-s PAY fires (line 0
 
 Reading: a cell at 0.80 would need a subset that keeps ~20 to 60 of the fires; the cuts that reach it do not hold in the last six months (few fires there) and are of the size expected by chance among the many cuts above.
 
-## NY AM
-not available yet
+## NY AM: 310 fires, right share 0.735 pooled; last six months 0.742 on 62 fires
+
+**by how the bare trade ended**
+
+| bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|
+| Stop | 34 | 0.882 | 7 | 1.000 |
+| Target | 104 | 0.721 | 21 | 0.762 |
+| time limit | 172 | 0.715 | 34 | 0.676 |
+
+**by minutes into the trade at the fire**
+
+| bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|
+| <10 | 4 | 0.500 | 0 |  |
+| 10-20 | 56 | 0.821 | 20 | 0.750 |
+| 20-30 | 73 | 0.795 | 14 | 0.929 |
+| 30-45 | 68 | 0.721 | 11 | 0.636 |
+| 45-60 | 109 | 0.670 | 17 | 0.647 |
+
+**by progress to the Target at the fire (open result / Target)**
+
+| bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|
+| <25% | 138 | 0.725 | 25 | 0.760 |
+| 25-50% | 94 | 0.798 | 19 | 0.789 |
+| 50-75% | 52 | 0.750 | 13 | 0.692 |
+| >75% | 26 | 0.538 | 5 | 0.600 |
+
+**by day of week (0 = Monday, ET entry date)**
+
+| bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|
+| 0 | 75 | 0.720 | 17 | 0.706 |
+| 1 | 58 | 0.759 | 15 | 0.800 |
+| 2 | 64 | 0.750 | 9 | 0.556 |
+| 3 | 58 | 0.741 | 8 | 0.750 |
+| 4 | 55 | 0.709 | 13 | 0.846 |
+
+**by hour of day at the fire (ET; news hours 08:30, 10:00, 14:00 are in 8, 10, 14)**
+
+| bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|
+| 9 | 28 | 0.750 | 6 | 1.000 |
+| 10 | 180 | 0.683 | 33 | 0.636 |
+| 11 | 101 | 0.822 | 23 | 0.826 |
+| 12 | 1 | 1.000 | 0 |  |
+
+**by book**
+
+| bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|
+| KO-NK2 | 28 | 0.929 | 4 | 1.000 |
+| NY-BOLL | 35 | 0.829 | 13 | 0.769 |
+| NY-EMA | 7 | 1.000 | 4 | 1.000 |
+| NY-FIB | 67 | 0.821 | 16 | 0.812 |
+| NY-NODE | 54 | 0.574 | 8 | 0.375 |
+| NY-OFI | 47 | 0.511 | 11 | 0.636 |
+| konma04 | 25 | 0.720 | 2 | 1.000 |
+| konmc01 | 47 | 0.809 | 4 | 0.750 |
+
+**by side**
+
+| bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|
+| -1 | 149 | 0.711 | 29 | 0.690 |
+| 1 | 161 | 0.758 | 33 | 0.788 |
+
+**Clustering of failures**: 82 failed fires on 78 different days (top five days hold 11% of the failures: no clustering in a few days); top three books hold 71% of the failures out of 7 books: {'NY-NODE': 23, 'NY-OFI': 23, 'NY-FIB': 12, 'konmc01': 9, 'konma04': 7}.
+
+**What a 0.80 cell would need (descriptive subset, not a pack; single cuts with at least 15 fires and pooled right share >= 0.80)**
+
+| cut | bin | fires | right (pooled) | fires, last six months | right (last six months) |
+|---|---|---|---|---|---|
+| minutes_into_trade | 10-20 | 56 | 0.821 | 20 | 0.750 |
+| hour_ET | 11 | 101 | 0.822 | 23 | 0.826 |
+| book | KO-NK2 | 28 | 0.929 | 4 | 1.000 |
+| book | NY-BOLL | 35 | 0.829 | 13 | 0.769 |
+| book | NY-FIB | 67 | 0.821 | 16 | 0.812 |
+| book | konmc01 | 47 | 0.809 | 4 | 0.750 |
+
+Reading: a cell at 0.80 would need a subset that keeps ~20 to 60 of the fires; the cuts that reach it do not hold in the last six months (few fires there) and are of the size expected by chance among the many cuts above.
 
