@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-15 04:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-15 05:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-15 04:45Z | WARNING serverC below 85% busy for 72 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-15 05:00Z | WARNING serverC below 85% busy for 75 readings in a row with jobs pending
 
 ## UTC TIME WRITTEN
-2026-12-15 04:45Z
+2026-12-15 05:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-15 04:45Z | WARNING serverC below 85% busy for 72 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 67.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 23.80, 42.14, 56.35
+Server 1 (this box): MemAvail 79.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 59.85, 39.81, 39.64
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261215_0150Z_Josh-V2-book-and-other-instrument-members-now-not-spare-cores.md 20261215_0155Z_Josh-V2-no-backtesting-beat-random-then-forward-test.md 20261215_0240Z_Josh-V2-all-cores-on-the-L2-and-other-instrument-members-now.md 20261215_0245Z_Josh-V2-try-checking-every-30-45-60-seconds.md 20261215_0310Z_Josh-V2-first-packs-profit-taking-on-a-60-second-hold.md
+20261215_0155Z_Josh-V2-no-backtesting-beat-random-then-forward-test.md 20261215_0240Z_Josh-V2-all-cores-on-the-L2-and-other-instrument-members-now.md 20261215_0245Z_Josh-V2-try-checking-every-30-45-60-seconds.md 20261215_0310Z_Josh-V2-first-packs-profit-taking-on-a-60-second-hold.md 20261215_0520Z_Josh-relay-proved-LO-and-AS-pack-v1-60s-r2-three-notes.md
