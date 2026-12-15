@@ -1,31 +1,31 @@
 # NY AM interval and persistence table (EX-NYPM, order 0245Z / 0310Z, 15 Dec 2026)
 
-**WARNING (15 Dec, EX-NYPM): the PAY "share right" column on this page is SUPERSEDED. It did not count the exit price as a final row (Target exits reached after the last decision row were scored right) and overstates PAY. EX-GATE helper pay_right (exit counted) gives NY PM PAY persist 60 s 0.734 pooled / 0.524 last six months. Corrected tables follow; the PROTECT_ALT and TIGHTEN columns and fires per 100 are unaffected.**
+Corrected version (supersedes the earlier page): PAY outcome from EX-GATE helper pay_right (exit price counted as a final row), the same definition as EX-LON. NY AM: NO PAY cell reaches 0.80 pooled in any form (best pooled 0.735 at persistence 60 s, 0.742 in the last six months on 62 fires; persistence 30 s 0.724 / 0.767); PROTECT_ALT never above 0.68: no NY AM profit-taking pack.
 
 Saved out-of-fold calibrated odds expanded to wall seconds (carry-forward), lines as already chosen (PAY 0.60, PROTECT_ALT 0.65; TIGHTEN has no chosen line so plain 0.70 is shown for information only, and TIGHTEN is not in the pack), veto kept, no new training, no line search. Check-interval form: decide only at t = 30 / 45 / 60 s multiples after the fill, a rung acts if its vote holds at that second. Persistence form: every second, the vote must hold for 30 / 45 / 60 consecutive wall seconds (gap resets). Per cell: fires per 100 trades; Target trades touched per 100 trades; share of fires where the rung was right (PAY: no new best by more than 0.1 R afterwards; PROTECT_ALT: halved before a new best AND the trade does not end at the Target; TIGHTEN: the tightened stop is hit and the bare trade makes no new best afterwards). Odds above the state baseline; no income claim. Book / cross column: blank for NY PM (the book and other markets did not pass the gate on the profit questions); for NY AM the book adds about 0.002 log-loss on new best (not yet in a pack).
 
-## STATE EXCLUDED from the voters (S = 3 of path, flow, linear, stack)
+## CORRECTED (PAY outcome = EX-GATE helper pay_right, exit price counted; state counted as one voter, S = 3 of state + 4)
 
 ### NY AM PAY, LAST SIX MONTHS (2026-06-14 on) (line 0.6)
 
 | form | fires per 100 trades | Target trades touched per 100 | share right | fires | + book / cross |
 |---|---|---|---|---|---|
-| run K = 5 s | 16.4 | 5.0 | 0.772 | 158 | |
-| check every 30 s | 15.8 | 4.8 | 0.791 | 153 | |
-| check every 45 s | 14.3 | 4.2 | 0.819 | 138 | |
-| check every 60 s | 14.0 | 4.2 | 0.807 | 135 | |
-| persist 30 s | 8.9 | 2.6 | 0.884 | 86 | |
-| persist 45 s | 7.1 | 2.3 | 0.899 | 69 | |
-| persist 60 s | 6.3 | 2.2 | 0.902 | 61 | |
+| run K = 5 s | 16.6 | 5.0 | 0.662 | 160 | |
+| check every 30 s | 15.9 | 4.8 | 0.675 | 154 | |
+| check every 45 s | 14.5 | 4.2 | 0.693 | 140 | |
+| check every 60 s | 14.1 | 4.2 | 0.684 | 136 | |
+| persist 30 s | 9.3 | 2.6 | 0.767 | 90 | |
+| persist 45 s | 7.3 | 2.3 | 0.746 | 71 | |
+| persist 60 s | 6.4 | 2.2 | 0.742 | 62 | |
 
 ### NY AM PROTECT_ALT, LAST SIX MONTHS (2026-06-14 on) (line 0.65)
 
 | form | fires per 100 trades | Target trades touched per 100 | share right | fires | + book / cross |
 |---|---|---|---|---|---|
-| run K = 5 s | 49.0 | 19.5 | 0.486 | 473 | |
-| check every 30 s | 45.7 | 17.2 | 0.512 | 441 | |
+| run K = 5 s | 48.8 | 19.3 | 0.490 | 471 | |
+| check every 30 s | 45.5 | 17.1 | 0.514 | 440 | |
 | check every 45 s | 43.6 | 16.1 | 0.532 | 421 | |
-| check every 60 s | 40.4 | 14.6 | 0.526 | 390 | |
+| check every 60 s | 40.3 | 14.5 | 0.524 | 389 | |
 | persist 30 s | 27.5 | 7.6 | 0.602 | 266 | |
 | persist 45 s | 21.1 | 4.8 | 0.623 | 204 | |
 | persist 60 s | 16.8 | 3.0 | 0.673 | 162 | |
@@ -34,35 +34,35 @@ Saved out-of-fold calibrated odds expanded to wall seconds (carry-forward), line
 
 | form | fires per 100 trades | Target trades touched per 100 | share right | fires | + book / cross |
 |---|---|---|---|---|---|
-| run K = 5 s | 50.1 | 16.4 | 0.452 | 484 | |
+| run K = 5 s | 49.7 | 16.1 | 0.460 | 480 | |
 | check every 30 s | 45.5 | 14.0 | 0.464 | 440 | |
-| check every 45 s | 43.7 | 12.9 | 0.472 | 422 | |
-| check every 60 s | 41.3 | 12.4 | 0.471 | 399 | |
-| persist 30 s | 34.3 | 9.5 | 0.480 | 331 | |
-| persist 45 s | 29.3 | 7.8 | 0.484 | 283 | |
-| persist 60 s | 25.4 | 6.3 | 0.510 | 245 | |
+| check every 45 s | 43.9 | 13.1 | 0.469 | 424 | |
+| check every 60 s | 41.5 | 12.5 | 0.471 | 401 | |
+| persist 30 s | 34.4 | 9.6 | 0.479 | 332 | |
+| persist 45 s | 29.6 | 7.9 | 0.486 | 286 | |
+| persist 60 s | 25.6 | 6.4 | 0.506 | 247 | |
 
 ### NY AM PAY, ALL MONTHS (line 0.6)
 
 | form | fires per 100 trades | Target trades touched per 100 | share right | fires | + book / cross |
 |---|---|---|---|---|---|
-| run K = 5 s | 17.1 | 5.1 | 0.803 | 725 | |
-| check every 30 s | 16.3 | 4.8 | 0.812 | 690 | |
-| check every 45 s | 14.9 | 4.5 | 0.834 | 631 | |
-| check every 60 s | 14.6 | 4.5 | 0.825 | 618 | |
-| persist 30 s | 9.9 | 3.4 | 0.891 | 422 | |
-| persist 45 s | 8.3 | 2.9 | 0.912 | 352 | |
-| persist 60 s | 7.0 | 2.4 | 0.909 | 298 | |
+| run K = 5 s | 17.4 | 5.1 | 0.642 | 737 | |
+| check every 30 s | 16.5 | 4.8 | 0.651 | 702 | |
+| check every 45 s | 15.1 | 4.5 | 0.675 | 640 | |
+| check every 60 s | 14.7 | 4.5 | 0.665 | 626 | |
+| persist 30 s | 10.2 | 3.4 | 0.724 | 435 | |
+| persist 45 s | 8.5 | 2.9 | 0.726 | 361 | |
+| persist 60 s | 7.3 | 2.4 | 0.735 | 310 | |
 
 ### NY AM PROTECT_ALT, ALL MONTHS (line 0.65)
 
 | form | fires per 100 trades | Target trades touched per 100 | share right | fires | + book / cross |
 |---|---|---|---|---|---|
-| run K = 5 s | 56.4 | 19.4 | 0.531 | 2394 | |
-| check every 30 s | 53.7 | 18.1 | 0.533 | 2279 | |
-| check every 45 s | 51.2 | 16.9 | 0.555 | 2173 | |
-| check every 60 s | 48.2 | 15.7 | 0.546 | 2047 | |
-| persist 30 s | 35.2 | 9.2 | 0.610 | 1496 | |
+| run K = 5 s | 56.3 | 19.4 | 0.532 | 2390 | |
+| check every 30 s | 53.6 | 18.0 | 0.535 | 2275 | |
+| check every 45 s | 51.2 | 16.9 | 0.556 | 2172 | |
+| check every 60 s | 48.2 | 15.6 | 0.547 | 2045 | |
+| persist 30 s | 35.2 | 9.2 | 0.611 | 1494 | |
 | persist 45 s | 28.4 | 6.4 | 0.646 | 1207 | |
 | persist 60 s | 23.6 | 4.7 | 0.677 | 1000 | |
 
@@ -70,14 +70,11 @@ Saved out-of-fold calibrated odds expanded to wall seconds (carry-forward), line
 
 | form | fires per 100 trades | Target trades touched per 100 | share right | fires | + book / cross |
 |---|---|---|---|---|---|
-| run K = 5 s | 51.0 | 12.9 | 0.461 | 2167 | |
-| check every 30 s | 47.1 | 11.1 | 0.473 | 2001 | |
-| check every 45 s | 46.0 | 10.7 | 0.480 | 1952 | |
-| check every 60 s | 43.9 | 9.9 | 0.486 | 1863 | |
-| persist 30 s | 38.3 | 7.9 | 0.498 | 1624 | |
-| persist 45 s | 33.8 | 6.5 | 0.501 | 1436 | |
-| persist 60 s | 29.9 | 5.2 | 0.509 | 1269 | |
-
-## STATE COUNTED AS ONE VOTER (S = 3 of state + 4)
-not yet computed
+| run K = 5 s | 50.8 | 12.8 | 0.464 | 2156 | |
+| check every 30 s | 47.4 | 11.4 | 0.472 | 2014 | |
+| check every 45 s | 46.2 | 11.0 | 0.478 | 1963 | |
+| check every 60 s | 44.2 | 10.2 | 0.485 | 1876 | |
+| persist 30 s | 38.4 | 8.1 | 0.496 | 1630 | |
+| persist 45 s | 34.1 | 6.6 | 0.502 | 1447 | |
+| persist 60 s | 30.2 | 5.4 | 0.506 | 1283 | |
 
