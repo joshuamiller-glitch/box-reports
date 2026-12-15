@@ -1,0 +1,21 @@
+# R3_VS_R5_CELLS_EXLON_v1 (EX-LON; lead order; state-counted packs; out-of-fold; descriptive; no pack change)
+Right share (fires per 100 trades), r3 -> r5. r5 = members trained on the live proxy stop_dist_stops = opR - stop_now_R; everything else identical (same folds, 1-in-4 subsample, labels, lines, voter rule, K = 60). Windows by trade night: last six months = nights from 2026-07-01; 60/40 = first 60 percent / last 40 percent of trades by night, and the reverse (first 40 / last 60). 80 percent Wilson band on the pooled and last-six-month numbers shown below the table.
+
+| cell | pooled | last six months | first 60% | last 40% | first 40% | last 60% |
+|---|---|---|---|---|---|---|
+| London PAY 0.65 (r3 LOW dial; r5 below floor, not a dial cell) | 80.5 % (21.1) -> 79.2 % (21.1) | 81.0 % (17.2) -> 79.4 % (17.6) | 81.0 % (24.0) -> 79.0 % (23.9) | 79.4 % (16.9) -> 79.8 % (16.9) | 77.7 % (23.6) -> 75.7 % (23.8) | 82.7 % (19.5) -> 82.1 % (19.3) |
+| London PAY 0.70 (r3 MEDIUM; r5 LOW and MEDIUM) | 87.0 % (17.3) -> 88.0 % (17.5) | 86.7 % (14.3) -> 87.1 % (14.7) | 87.2 % (20.0) -> 88.4 % (20.2) | 86.8 % (13.2) -> 87.0 % (13.4) | 84.8 % (19.6) -> 85.8 % (19.7) | 88.9 % (15.8) -> 89.8 % (16.0) |
+| Asia PAY 0.75 (r3 LOW dial; r5 below floor, SILENT) | 80.3 % (10.1) -> 79.6 % (7.8) | 76.9 % (6.4) -> 76.2 % (5.6) | 80.4 % (11.9) -> 80.4 % (8.6) | 80.1 % (7.5) -> 78.0 % (6.5) | 82.6 % (11.2) -> 83.0 % (7.8) | 78.5 % (9.4) -> 77.3 % (7.7) |
+| Asia PAY 0.85 (r3 silent; r5 LOW dial) | 83.4 % (2.2) -> 83.5 % (1.9) | 79.5 % (2.3) -> 78.0 % (2.2) | 82.4 % (2.0) -> 81.8 % (1.5) | 84.7 % (2.5) -> 85.1 % (2.3) | 82.7 % (1.8) -> 85.4 % (1.4) | 83.8 % (2.4) -> 82.6 % (2.1) |
+| Asia PROTECT_ALT 0.90 (LOW dial in both) | 84.5 % (4.9) -> 83.3 % (3.6) | 84.5 % (4.5) -> 83.8 % (3.6) | 84.2 % (4.9) -> 80.6 % (3.4) | 85.0 % (4.9) -> 86.7 % (3.9) | 86.4 % (4.6) -> 82.8 % (3.3) | 83.4 % (5.1) -> 83.5 % (3.8) |
+
+Bands (80 %), pooled r5: London PAY 0.65 77 to 81 %; London PAY 0.70 86 to 90 %; Asia PAY 0.75 77 to 82 %; Asia PAY 0.85 79 to 87 %; Asia PROTECT_ALT 0.90 80 to 86 %. Last six months r5: London 0.70 82 to 91 %; Asia PAY 0.75 70 to 81 %; Asia PAY 0.85 69 to 85 %; Asia PROTECT_ALT 0.90 77 to 89 %.
+London PAY 0.60, nostate r5 (path and linear voters only; London nostate LOW dial): 82.6 % pooled (21.9 per 100), last six months 81.3 %, first 60 / last 40 83.0 / 81.7 %, first 40 / last 60 81.4 / 83.5 %. London PAY 0.70 nostate (MEDIUM dial): 88.5 % (17.3), last six months 86.7 %, 89.2 / 86.8 %, 86.5 / 90.0 %.
+
+## Do the cells move outside noise?
+- LONDON: no. The largest move is 2 points (PAY 0.65 first 40 %: 77.7 -> 75.7 %) on 200 to 600 fires, a standard error of about 1.6 to 3 points; every r5 number sits inside the r3 band. Because PAY 0.65 pooled falls from 80.5 to 79.2 %, it drops below the 0.80 floor, and the dial rule moves London LOW and MEDIUM to line 0.70 (88.0 %, 17.5 per 100). London r5 is the 0.70 cell.
+- ASIA PAY 0.75: pooled 80.3 -> 79.6 % (a move inside noise) but it crosses under the 0.80 floor, so the r5 dial rule makes it SILENT. Last six months 76.9 -> 76.2 %; last 40 % 80.1 -> 78.0 %. This is the cell flagged weak out of time on the r3 page; r5 does not repair it. The r5 LOW PAY dial becomes line 0.85: 83.5 % pooled, only 1.9 fires per 100 trades (133 fires), last six months 78.0 % on 41 fires, MEDIUM and HIGH silent. Asia PAY in r5 is therefore a rare cell (about 1 or 2 orders per 100 trades) whose six-month share is below 0.80 on a small count.
+- ASIA PROTECT_ALT 0.90: 84.5 -> 83.3 % pooled (3.6 per 100 against 4.9, 257 fires), last six months 83.8 %; first 60 % is 80.6 %, last 40 % 86.7 %. Inside noise; every window is at or above 0.80 (lowest 80.6 % in the first 60 %), though the pooled 80 % band reaches down to 0.80. MEDIUM and HIGH silent.
+- Asia nostate r5: same dials (PAY LOW 0.85 at 83.5 %, PROTECT LOW 0.90 at 83.3 %); windowed nostate numbers for Asia follow if asked.
+
+Honest summary: the retrain on the exact live input moves no London cell outside noise; it moves Asia PAY 0.75 from a borderline-at-0.80 cell to just below the floor, which silences it, and leaves Asia PROTECT_ALT 0.90 and London PAY 0.70 as the cells the r5 packs carry. Source: /mnt/l2/l2vast/_work_exlon/CMP_R3_R5.json (cmp_r3_r5.py).
