@@ -1,4 +1,4 @@
-# STALE_RESULTS 2026-12-15T00:33:20Z: 0 of 0 done leases (48 h) have inputs newer than their launch / signature changed
+# STALE_RESULTS 2026-12-15T01:03:34Z: 0 of 0 done leases (48 h) have inputs newer than their launch / signature changed
 by basis (sig = content hash differs, reliable; mtime = lease without signature, only a file newer than the launch): {}
 by family: {}
 full list: autopilot/stale_results.csv
