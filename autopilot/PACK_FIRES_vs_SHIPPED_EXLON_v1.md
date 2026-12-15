@@ -24,5 +24,13 @@ The line 0.70 was chosen on the OUT-OF-FOLD cells: the r5 dial rule takes, per d
 ## (4) The sentence for the pack page and the install rows (edited: it now says the lines were chosen on the same history)
 "The right shares are out-of-fold estimates on the training history (the lines were chosen on those same fires); the shipped pack is the final fit on all the data, so its fires on that history are in-sample and score higher and can fall a few seconds or minutes away from the out-of-fold fires; the live forward test is the only direct measurement of the shipped pack."
 
-## Asia
-The Asia in-sample table is added to this page after the Asia r5 packs are built (the evaluator needs the shipped Asia manifest).
+## Asia (added after the Asia r5 packs were built; same method, script pack60_cells_final.py, data PACK60R5FIN_CELLS_AW.json and PACK60R5FIN_FIRES_AW.parquet)
+Right share (fires per 100 trades; fires), out-of-fold (quoted) against the shipped final models scoring their own history:
+| cell | out-of-fold (quoted) | shipped final models, in-sample | last six months OOF | last six months in-sample |
+|---|---|---|---|---|
+| PAY 0.75 (not a dial cell in r5) | 79.6 % (7.8; 554) | 85.4 % (7.7; 547) | 76.2 % | 87.3 % |
+| PAY 0.85 (LOW dial) | 83.5 % (1.9; 133) | 96.1 % (1.8; 129) | 78.0 % | 97.2 % |
+| PROTECT_ALT 0.90 (LOW dial) | 83.3 % (3.6; 257) | 84.6 % (3.9; 280) | 83.8 % | 91.8 % |
+Fire rates are about the same; the in-sample right share is higher (most of all for the rare PAY 0.85 cell: 96 % in-sample against 83.5 % out-of-fold; do not read 96 % as an expected hit rate).
+Fire-second agreement, out-of-fold against final fit, same trade: PAY 0.85: 113 trades fire under both, 20 only out-of-fold, 16 only in the final fit; same second on 8, within 10 s on 17, median absolute difference 487 s, upper quartile 2,517 s. PROTECT_ALT 0.90: 235 trades fire under both, 22 only out-of-fold, 45 only in the final fit; same second on 16, within 10 s on 43, median 327 s, upper quartile 1,456 s. Asia fire seconds therefore differ far more between the two fits than London (median 12 s): the Asia ladder fires on slow drifts, and a small change in the fit moves the persistence window by minutes. The test_sequences in the r5b packs are chosen from the shipped pack's own fires for this reason.
+Asia state vs nostate note: on the Asia profit questions the state odds sit near the base rate, so with S = 2 of (path, linear, state) the second-largest (or second-smallest) equals the weaker of path and linear; the state-counted and nostate Asia r5 cells are therefore the same fires (554 of 554 fires and 553 same fire rows at PAY 0.75; windowed numbers identical).
