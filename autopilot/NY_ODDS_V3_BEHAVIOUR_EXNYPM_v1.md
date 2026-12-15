@@ -24,3 +24,17 @@ Reading: stop_entry is the expensive one (it would scratch about 55% of trades t
 Stop-outs reduced or closed first: not separable here (the order is at second 5 on every trade); see the ladder pages for per-rung timing before the stop.
 Target trades: touched by an order on all of them (the stop moves on every trade); the Target is lost only where the tightened stop is hit first (rows above).
 Source: /tmp/rb/wb/beh_stop_NP.json (full numbers); pack /tmp/rb/bundles/bundle_every_second_NP_manage_odds_v3b/.
+
+## SANITY LINE (order 0155Z): firings per 100 TRADES (first order per trade, wall-second counters, K = 5)
+
+| pack | action | per 100 trades |
+|---|---|---|
+| NY PM odds v3 (stop side) | stop_entry / tighten_2 / tighten_1 | 29 / 42 / 28 = 100 of 100 trades get a stop order, at second 5 |
+| NY AM odds v3 (stop side, keep ignored) | stop_entry / tighten_2 / tighten_1 | 2 / 65 / 33 = 100 of 100 trades, at second 5 |
+| NY AM odds v3b (keep ACTING, formula mode) LOW | any reduction / CLOSE | 100 / 96 per 100 trades; first close at median second 3 |
+| NY AM odds v3b MEDIUM | any reduction / CLOSE | 100 / 98 per 100 trades |
+| NY AM odds v3b HIGH | any reduction / CLOSE | 100 / 99 per 100 trades |
+
+Verdict: the NY AM formula keep acts on nearly every trade (closes 96 to 99 per 100 at median second 3, including 92 to 99% of Target trades before the Target): it is the broken-pack signature. It is the formula CANDIDATE only and stays OUT of the ship list. The stop-side orders in both sessions are a state-driven opening posture on every trade (a stop tighter than the original from second 5); that is how the stop side works in these packs, not a per-trade warning, and the live record will show whether it earns its place.
+Recent six months (966 trades) read the same as pooled (4,245). NY AM stop side, opposite risk (information, not extended): stop_entry 2.2% of trades (65% returned to entry); tighten_2 64.6% (62% returned to -0.25 R; 26.5% of ordered would have reached half); tighten_1 33.1% (57% returned; 18% would have reached half).
+Source: /tmp/rb/wb/beh_stop_NP.json, beh_stop_NY.json, beh_keep_NY.json.
