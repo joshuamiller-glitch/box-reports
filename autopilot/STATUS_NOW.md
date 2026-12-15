@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-15 00:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-15 00:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-15 00:30Z | WARNING serverC below 85% busy for 21 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-15 00:45Z | WARNING serverC below 85% busy for 24 readings in a row with jobs pending
 
 ## UTC TIME WRITTEN
-2026-12-15 00:30Z
+2026-12-15 00:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-15 00:30Z | WARNING serverC below 85% busy for 21 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 71.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 60.14, 58.81, 51.26
+Server 1 (this box): MemAvail 107.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 31.27, 43.44, 46.27
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261214_2235Z_Josh-relay-answers-live-log-items.md 20261214_2240Z_Josh-V2-widen-what-works.md 20261214_2250Z_Josh-readout-for-the-live-giveback-packs.md 20261214_2330Z_Josh-V2-keep-side-from-the-questions-that-work.md 20261215_0035Z_Josh-V2-ladder-acts-too-much-set-lines-by-per-trade-precision.md
-- lead 00:29Z INBOX 20261215_0035Z_Josh-V2-ladder-acts-too-much-set-lines-by-per-trade-precision.md received (auto-ack by inbox_watch.sh; the lead reads it next
