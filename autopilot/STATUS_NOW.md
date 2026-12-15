@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-15 16:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-15 16:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-15 16:15Z | WARNING serverC below 85% busy for 210 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-15 16:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 431080 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-15 16:15Z
+2026-12-15 16:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-15 16:15Z | WARNING serverC below 85% busy for 210
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 80.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 67.58, 65.21, 46.63
+Server 1 (this box): MemAvail 95.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 8.31, 22.01, 36.35
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261215_1415Z_Josh-STOP-the-tables-build-packs-and-ship.md 20261215_1545Z_Josh-entry-direction-read-model.md 20261215_1600Z_Josh-relay-note-r6b-proved-NY-pack-form-disk.md 20261215_1610Z_Josh-AMEND-1545Z-trail-rule-is-the-baseline-ship-fast.md 20261215_1620Z_Josh-momentum-fade-inputs-for-the-next-ladder-round.md
-- lead 16:13Z INBOX 20261215_1620Z_Josh-momentum-fade-inputs-for-the-next-ladder-round.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs
