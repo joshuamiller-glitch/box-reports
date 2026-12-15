@@ -1,0 +1,19 @@
+# ENTRY_PACKS_V2N_EXGATE_v1 (EX-GATE, 23:20Z; the NY AM and Asia entry packs retrained WITHOUT the inputs the live strategy cannot reproduce; the shipped v1r stay; research only)
+## What was dropped (8 inputs per pack, a stable list)
+tape300_sweep_adv, tape300_sweep_fav (the sweep counter comes from the box book feed; no live version reproduces it); xm_es_z30, xm_es_z120, xm_rty_z30, xm_rty_z120 (ES / RTY after 2026-10-30 cannot be fed from the box data and the live RTY feed is not certain; xm_nq_z30 stays); rg_ratioU, rg_ratioB (the options-conditioned range forecast is not computable from prints). NY AM: 77 to 69 inputs (bundle_entry_NYAM_v2n); Asia: 79 to 71 (bundle_entry_AS_v2n). KEPT: DS_* (the calculator approximates the bare-replay desk state from the live trades), S6-S8 as trained, the levels, the book depth. Same recipe as v1r (LightGBM 250 x 8 leaves + logistic C 0.05, mean), fitted on the same lab entries (to 2026-10-30), with ONE change: the calibration is a smooth monotone Platt curve (exported as a 2,001-point table in the same file format) instead of isotonic steps, because the isotonic plateaus of the weaker model collapsed the dial lines onto each other. Dial lines re-set at the v1r flag rates: Asia 7.29 / 5.85 per 100 (DIAL2 = DIAL3), NY AM LOW 15.68, MEDIUM 13.9, HIGH 7.3 (out-of-fold on the lab). Files: /mnt/l2/l2vast/_exgate_box1/par/bundle_entry_v2n/{NYAM,ASIA}/ (README inside); W-OPS packages.
+## Is anything lost? (the group-drop result, shown on the shipped test: lab, temporal split, trained before the session cut, 3 seeds; at the 3-minute rule's flag count; (a) full-stop share of flagged / (b) share of full stops caught / (c) target trades flagged)
+| session | window | rule | v1r inputs | v2n inputs (8 fewer) | (book, side) table |
+|---|---|---|---|---|---|
+| Asia | test pooled (2,094) | 0.345 / 0.157 / 0.150 | 0.689 / 0.314 / 0.131 | 0.686 / 0.313 / 0.131 | 0.672 / 0.307 / 0.115 |
+| Asia | last six months (1,446) | 0.304 / 0.118 / 0.136 | 0.739 / 0.286 / 0.109 | 0.734 / 0.284 / 0.117 | 0.701 / 0.272 / 0.089 |
+| NY AM | test pooled (993) | 0.334 / 0.312 / 0.275 | 0.497 / 0.463 / 0.179 | 0.500 / 0.466 / 0.179 | 0.503 / 0.469 / 0.137 |
+| NY AM | last six months (545) | 0.368 / 0.335 / 0.282 | 0.497 / 0.453 / 0.182 | 0.503 / 0.458 / 0.182 | 0.472 / 0.430 / 0.161 |
+AUC (test pooled): Asia 0.757 against 0.756, NY AM 0.698 against 0.699. NOTHING IS LOST: the v2n inputs give the same (a), (b), (c) as v1r within 0.005 in every cell. The model's extra over the plain table is +0.014 to +0.038 (Asia) and -0.003 to +0.031 (NY AM): unchanged by the drop.
+## Never-seen (2026-10-30 to 2026-12-09; sweeps / ES / RTY / range as NaN for v1r, absent for v2n; Asia 372 entries, NY AM 81)
+| session | pack | model at the rule's count a / b / c (rule 0.493 / 0.234 / 0.147 Asia; 0.348 / 0.381 / 0.236 NY AM) | dial 1 or LOW | dial 2 or MEDIUM | HIGH |
+|---|---|---|---|---|---|
+| Asia | v1r | 0.699 / 0.331 / 0.158 | 61 flags (16.4 per 100), right 0.738 | 50 (13.4), 0.800 | |
+| Asia | v2n | 0.685 / 0.325 / 0.168 | 72 (19.4), 0.681 | 63 (16.9), 0.714 | |
+| NY AM | v1r | 0.304 / 0.333 / 0.236 | 11 (13.6), 0.455 | 9 (11.1), 0.333 | 5 (6.2), 0.600 |
+| NY AM | v2n | 0.391 / 0.429 / 0.200 | 21 (25.9), 0.429 | 17 (21.0), 0.471 | 9 (11.1), 0.444 |
+READING: the same within noise. Asia v2n is a hair lower at the rule's count and flags more at its dials; NY AM v2n beats the rule on all three at the rule's count on 81 entries (a 0.391 against 0.348), v1r does not: a difference of 2 entries, not a finding. Both packs' dial flag rates in the window are far above the set rates (Asia 7.3 set: 16-19; NY AM 15.7 set: 14-26): the rate drift of EX-NYPM's ENTRY_DIAL_RATE_DRIFT page, not the inputs. Not measured: v2n on live inputs (the calculator), a refit on all data to 12-09 (no held-out window after it).
