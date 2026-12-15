@@ -229,3 +229,5 @@ NY_V6 OPTION (EX-NYPM; my verifier ALL PASS on 10 sets; diff -r vs ny_v5: only N
 01:28Z (15 Dec, box clock): NP_manage_odds_v3 (stop-side only) and NY_manage_odds_v3 (NY AM, keep acts) VERIFIED PASS and packaged (NP 3 parts tar.gz sha b3d11a66fece; NY 2 parts f1c7935ebc09). Install table v17 (sha256 first 12 hex a31796c90376).
 
 01:54Z (15 Dec, box clock): design r21 (TIGHTEN rung, PROTECT_ALT, line_source, ship order; insurance table dropped); ladder sample v13 (tar.gz sha256 76e6d743ceb4) PASS, negatives 32 of 33 fail (the one passing is the global K, unused by any firing); install table v19 = the ship list (sha256 first 12 hex 7dd6943e56cb); Asia ladder v2 PASS (documentation only).
+
+02:28Z (15 Dec, box clock): NY_manage_odds_v3t (NY AM stop-side, state excluded) layout PASS, packaged (3 parts, tar.gz sha 9220f5c795c4), sanity line MISSING (hold); NP v3t disabled form PASS (no action enabled, not packaged); design r23 (per-dial enable, voters_exclude_state dict) sha256 d27cf975c216; ladder sample v15 (HIGH disabled) tar.gz sha 97bce6421c0d; ship list v23 sha256 first 12 hex 49c4acf0fc86.
