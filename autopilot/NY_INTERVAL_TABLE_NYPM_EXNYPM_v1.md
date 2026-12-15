@@ -1,3 +1,4 @@
+VOID for the earlier PAY columns (inflated PAY outcome, exit price not counted): do not install any pack built from the earlier version of this page; the corrected table below supersedes it.
 # NY PM interval and persistence table (EX-NYPM, order 0245Z / 0310Z, 15 Dec 2026)
 
 Corrected version (supersedes the earlier page): PAY outcome from EX-GATE helper pay_right (exit price counted as a final row), the same definition as EX-LON. NY PM: NO PAY cell reaches 0.80 in any form (best pooled 0.734 at persistence 60 s, 0.524 in the last six months; K = 5 0.662), PROTECT_ALT never above 0.69: no NY PM profit-taking pack.
