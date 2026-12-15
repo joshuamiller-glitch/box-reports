@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-15 10:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-15 10:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-15 10:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 408580 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-15 10:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 409480 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-15 10:15Z
+2026-12-15 10:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-15 10:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 122.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.07, 4.03, 4.34
+Server 1 (this box): MemAvail 122.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.68, 4.45, 4.42
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261215_0245Z_Josh-V2-try-checking-every-30-45-60-seconds.md 20261215_0310Z_Josh-V2-first-packs-profit-taking-on-a-60-second-hold.md 20261215_0520Z_Josh-relay-proved-LO-and-AS-pack-v1-60s-r2-three-notes.md 20261215_0625Z_Josh-relay-r3-packs-proved-need-parity-folders-as-pages.md 20261215_0705Z_Josh-relay-inputs-proved-and-a-live-London-clock-defect-found.md
+20261215_0310Z_Josh-V2-first-packs-profit-taking-on-a-60-second-hold.md 20261215_0520Z_Josh-relay-proved-LO-and-AS-pack-v1-60s-r2-three-notes.md 20261215_0625Z_Josh-relay-r3-packs-proved-need-parity-folders-as-pages.md 20261215_0705Z_Josh-relay-inputs-proved-and-a-live-London-clock-defect-found.md 20261215_1030Z_Josh-box-idle-start-V2b-entry-questions.md
+- lead 10:28Z INBOX 20261215_1030Z_Josh-box-idle-start-V2b-entry-questions.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
