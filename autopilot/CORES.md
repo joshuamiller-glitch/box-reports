@@ -1,5 +1,3 @@
-2026-12-14 18:00Z | box1: busy 87%, load1 78.16, workers 0, MemAvail 87 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 79%, load1 124.09, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1173 GB
-2026-12-14 18:05Z | box1: busy 85%, load1 60.34, workers 0, MemAvail 84 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 81%, load1 117.78, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1230 GB
 2026-12-14 18:05Z | WARNING serverC below 85% busy for 2 readings in a row with jobs pending
 2026-12-14 18:10Z | box1: busy 86%, load1 62.89, workers 0, MemAvail 90 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 78%, load1 103.62, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1240 GB
 2026-12-14 18:10Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
@@ -298,3 +296,6 @@
 2026-12-15 01:35Z | WARNING box1 below 85% busy for 2 readings in a row with jobs pending
 2026-12-15 01:35Z | WARNING serverC below 85% busy for 34 readings in a row with jobs pending
 2026-12-15 01:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 377380 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-15 01:40Z | box1: busy 97%, load1 57.60, workers 0, MemAvail 85 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 25%, load1 32.07, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1196 GB
+2026-12-15 01:40Z | WARNING serverC below 85% busy for 35 readings in a row with jobs pending
+2026-12-15 01:40Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
