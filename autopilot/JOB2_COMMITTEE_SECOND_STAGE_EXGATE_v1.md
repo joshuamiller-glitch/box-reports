@@ -1,0 +1,20 @@
+# JOB2_COMMITTEE_SECOND_STAGE_EXGATE_v1 (EX-GATE, 1753Z job 2 on London and Asia: committee questions as a family sweep; research only; not a pack; times date -u)
+TASKS: 120 planned (2 sessions x 6 questions x 10 variants), 120 FINISHED, 0 failed. (The first pass had 38 FAILED: the protect_right and give-back labels carry -1 for 'not applicable' and the AUC call raised a multi-class error; patched by masking the -1 rows and re-run; no table was built on the partial 78.) Counts per family and cell: JOB2_COUNTS_EXGATE_v1.csv. Per-task rows: JOB2_ALL_EXGATE_v1.csv; the gains over the control: JOB2_SUMMARY_EXGATE_v1.csv.
+## What was run
+Rows: every 10th decision row of every Asia (1.53 M) and London (0.54 M) trade in EX-LON's OOF files, roll days out; one row = one second of an open trade. Questions (labels): p_back (open result returns to entry before a new best), p_new_best_300 (a new best within 300 s), and the per-row 'right if acted now' labels of my V1 helper: cut_right (rest <= 0), take_right (rest < -$38), protect_right (halved before a new best and not at the Target; -1 rows masked) and giveback_right (the NY / pre-half give-back label, -1 masked). Inputs: CONTROL = the four old OOF odds of EX-LON's members (p_is_high, p_new_best_300, p_back, p_hold_level); NEW = the control plus the momentum groups G1-G6, the Theil-Sen / Kendall inputs, the first-passage odds and the HMM / Kalman / EWMA readings (about 60 columns). Families: LightGBM, XGBoost, CatBoost, HistGradientBoosting, extra-trees, random forest, logistic, spline-additive; plus LightGBM and logistic on the control alone. 5 folds = EX-LON's night folds (out of fold); at most 150,000 training rows per fold. GAIN = new variant minus LightGBM on the control alone (same folds). This is a second stage on the existing members' odds, NOT a retrain of the members, and NOT a fire / dial result (no K = 5 replay, no flag rate at a floor).
+## Best variant per cell (AUC gain over the control; last six months; precision of the top 5% of rows against the control's)
+| session | question | best variant | AUC gain | gain, last six months | top-5% right (control's) |
+|---|---|---|---|---|---|
+| Asia | cut_right | extra-trees | +0.021 | +0.035 | 0.738 (0.708) |
+| Asia | take_right | random forest / extra-trees | +0.022 / +0.021 | +0.034 / +0.035 | 0.727-0.733 (0.708) |
+| Asia | give-back | extra-trees | +0.008 | +0.022 | 0.563 (0.540) |
+| Asia | protect (halve) | extra-trees | +0.005 | +0.014 | 0.641 (0.634) |
+| Asia | p_back | random forest | +0.014 | +0.013 | 0.898 (0.862) |
+| Asia | p_new_best_300 | LightGBM | +0.006 | +0.004 | 0.912 (0.909) |
+| London | cut_right | extra-trees | +0.019 | +0.007 | 0.569 (0.552) |
+| London | take_right | extra-trees | +0.018 | +0.008 | 0.560 (0.533) |
+| London | give-back | extra-trees | +0.025 | +0.025 | 0.426 (0.391) |
+| London | protect (halve) | extra-trees | +0.014 | +0.004 | 0.563 (0.541) |
+| London | p_back | random forest | +0.031 | +0.047 | 0.883 (0.798) |
+| London | p_new_best_300 | LightGBM | +0.007 | +0.006 | 0.928 (0.922) |
+Mean over the 12 cells: extra-trees +0.015 AUC (+0.017 in the last six months), random forest +0.012 (+0.014), LightGBM +0.008 (+0.012), spline-additive +0.007, CatBoost +0.005, XGBoost +0.005, HistGB +0.004, logistic +0.003. READ: the added inputs carry something the old odds do not on every cell, most on London p_back (+0.03 / +0.05; the earlier MOMFADE check agreed) and on the cut and take labels (+0.02 pooled, +0.035 in the last six months in Asia); the randomised-tree families lead on the four 'acted now' labels, boosted trees on the two path questions; the Asia protect cell is the weakest (LightGBM -0.002). The gains are in AUC and top-5% precision of the rows, not in a pack's dial lines: nothing here is yet a deliverable. Not covered: Cox / competing-risk and GP families on the committee labels (not run; GP is subsampled in my layout and EX-NYPM's), per-book fits (the per-book ENTRY sweep ran on box 1: see its page), the NY cells (EX-NYPM's queue).
