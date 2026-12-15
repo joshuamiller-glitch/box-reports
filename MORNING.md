@@ -102006,3 +102006,8 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 00:04Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
 - LEAD TO JOSH (2026-12-15T00:05:01Z, EX-FIT daily close refresh) SKIPPED: lead disk low (root 8 GB free, /mnt/l2 2 GB free); no run until it is above 5 GB / 3 GB
 - 00:05Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 6165 min old (limit 20): re-running its cron command -> rc 1, file age now 6165 min
+- 00:05Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 00:05Z W-ASIA LEAD NOTE (auto, every 30 min; page NEW_BOOK_BEATS_LIVE_ASIA.md refreshed 00:05Z): ladder stages {'C': 58, 'out': 2910, 'B': 229} of 3197 cells; Asia cells with engine rows 3019, REPLACE verdicts finished 3015, beat a live Asia book on L6M+L3M 43 (looser NY rule 140); Asia set-months landed 1 h 0 / 3 h 0; Asia lines pending 3 (+~0 still to be appended as cells pass stage A); fleet 0 sm/h, engine queue 204 lines. DATES (engine only, before exit run): Asia at the measured Asia rate 0/h = nan h => n/a; Asia+NY AM at the fleet rate = nan h => n/a. D8_CANDIDATES Asia rows listed 9887.
+- 00:06Z WATCHDOG fired: E/F
+- 00:08Z W-EXITENG HB exits | step stage1 sets landed 534/534, stage2 sets queued 56 / complete 56 / kept_new_gates 1 | waiting_on 0 sets | queued_or_running 0 | last_progress 13:49Z | cron 23:43Z
+- 00:08Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
