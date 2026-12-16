@@ -1,0 +1,17 @@
+# NY_AM_TODAY_EXGATE_v1 (EX-GATE; NY AM only; what runs, first-day checks, log, default; research only)
+## 1. What runs
+- STATE TABLE (cell = book, side; flag if the cell has >= 30 entries and full-stop share >= X = 0.477): flags NY-OFI, both sides (SHORT 0.6244, LONG 0.5123; next cell NY-NODE 0.4417: margin 0.035). 12.9 flags per 100 NY AM entries of all books; NY-OFI is about 1 entry a day (557 in 580 days), so about ONE table flag a day, on a NY-OFI entry.
+- MODEL v2n (bundle_entry_NYAM_v2n, 69 inputs; no sweeps, no ES / RTY z, no range ratios; calculator v3, SweepsExact false). Dial lines on the calibrated odds: LOW 0.4818 (15.68 flags per 100 entries), MEDIUM 0.5062 (13.90), HIGH 0.6112 (7.30). At 4.65 non-fade entries a day (2,697 in 580 days): about 0.73 / 0.65 / 0.34 flags a day. Right share (full stop among flagged, out of fold): LOW 0.60, MEDIUM 0.59, HIGH 0.68 (last six months 0.55 / 0.54 / 0.70; base 0.27 / 0.33).
+- What silence means: at HIGH the chance of NO flag in 14 entries (about 3 days) is 0.35; in 23 entries (5 days) 0.17; in 32 (a week) 0.09 (more, because flags cluster in high-volatility days). LOW: 0.09 / 0.01 / 0.003. Three days without a HIGH flag is normal; a week without a LOW flag is suspect. No table flag in 5 days when NY-OFI entries occurred = suspect (every NY-OFI entry flags).
+## 2. First-day checks (after the first session; compare 5 numbers)
+1. NaN count per entry among the 69 inputs: expect 0 except these by design: target_R (NaN in 21% of entries: books without a target), with_trail_15 / dist_15 / flip_15 (together NaN in 16%: no 15-minute trail reading yet), lv_d_pdh / pdl (1.5%: after a holiday / no prior session), S1_er20 / S2_range2R (under 0.5%: not enough 1-minute bars). Any other NaN = a wiring gap: log which.
+2. Odds distribution over the first entries (training: mean 0.27; 5% 0.05; 25% 0.11; median 0.23; 75% 0.37; 95% 0.65; range 0.014-0.87): a single day has 4-5 entries, so look at the range: all odds in 0.01-0.9 and spread out.
+3. Flags against the dial lines: the flag must equal (odds >= line) for each of the three dials, entry by entry.
+4. Table: cell n, share and flag per entry equal to lookup_ALL (NY-OFI flagged both sides; every other book / side not).
+5. Inputs of the entry against the replica calculator's values for the same second if available (W-OPS parity page); at least the clock, tape30 / 60 / 300, bk_imb, DS_n_before, risk0_pts, side, the seven book dummies.
+WIRING BUG looks like: odds all about 0.5 or all identical (inputs constant / all NaN: the calibration is a table, so a constant input vector gives one value); odds near 0.01 or 0.9 on every entry; a flag on every entry (dial line mis-set, or odds scaled 0-100); no flags in a week at LOW; book dummies all zero; clock inputs wrong by the time zone (S3_sess_min counts from 08:30 ET; the calculator takes order time = signal + 1 s).
+## 3. Log per entry
+Per EX-NYPM's spec LIVE_LOG_SPEC_EXNYPM_v1.md (autopilot): the signal time, book, side, all 69 inputs (NaN as empty), the three odds / flags, the table cell n, share and flag, and the action taken. Log even when the entry is skipped.
+## 4. Default
+If any input errors or is missing: feed NaN for it, log the name and the entry, and NEVER block or delay the entry; if the whole calculator fails, no flag (trade as the desk rule says) and log the failure.
+Not measured: the numbers above are lab (out-of-fold) numbers; the model has no forward live record.
