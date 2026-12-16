@@ -104329,3 +104329,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 01:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 7795 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 01:31Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 01:32Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 01:32Z W-COMBO RESELECT-NYPM [loop nypm-stay] HB nypm-stay | step done/0 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997677
+- 01:32Z W-COMBO CHAIN HOURLY STATUS | AS: loops alive 4 (+2 weighted loops), pool 87 (new-pool members 45), step-2 chosen 92, loop phase done, equal FINALs 4, weighted 2, fits released 87 | NY: loops alive 2 (+1 weighted loops), pool 42 (new-pool members 31), step-2 chosen 27, loop phase done, equal FINALs 2, weighted 1, fits released 42 | LO: loops alive 2 (+2 weighted loops), pool 4 (new-pool members 4), step-2 chosen 4, loop phase done, equal FINALs 2, weighted 2, fits released 4 | NP: loops alive 2 (+2 weighted loops), pool 7 (new-pool members 7), step-2 chosen 8, loop phase final, equal FINALs 0, weighted 1, fits released 6 | London / NY PM loops built (survivors via r0br_chosen_london / nypm)
+- LEAD TO JOSH (2026-12-16T01:32:37Z) daily data top-up STOPPED rc=2 (guard: run <= $25, per request <= $25, disk reserve 60 GB); nothing further bought; see <tmp>
+- 01:34Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
