@@ -1,0 +1,94 @@
+# CONSOLIDATED_VERDICTS_EXGATE_v2 (EX-GATE; one row per session and lever; v1 stays; research only, no profit table)
+Read this first. Drawdown is the judging number (largest fall of cumulative R, exit order); the mean-R cost is in each cell. Every number below is copied from a page posted this month; nothing here is new data. 3M = last 3 months from 2026-09-16, 6M = from 2026-06-16, cells = change in largest drawdown in R [90% week-block bootstrap interval]. Negative = less drawdown. 'oof-only' = rows scored out-of-fold. IN-SAMPLE RISK = rows scored by the final models (the 'oof = 0' re-entries / walked events); I do not count them as evidence.
+## WHAT IS NEW IN v2 (against v1, 07:58Z)
+1. ASIA matched base, ALL 666 rows out of fold (EX-LON MANAGED_REPLAY_ASIA_MXRE0_OOF_EXLON_v1; DIAL_MATCHED_BASE_ASIA_OOFALL_EXGATE_v1): rescoring the 343 re-entry rows out of fold did NOT remove the effect: cut dial 1 -7.6 R [-13.1,-1.9]; give-back alone dial 3 -8.8 [-17.8,-1.2], mean +1.5; packs dial 3 -9.1 [-18.7,-0.9], mean +1.7; take, stop-to-entry, cut dial 3 nothing. The 323 stored-OOF rows alone: only the guarded cut dial 1 (-2.3 [-6.7,-0.3]). ROBUSTNESS (DIAL_MATCHED_BASE_ASIA_ROBUST_EXGATE_v1): the gain sits in ONE drawdown stretch (11-06 to 11-23, weeks 45-47) and mainly two books: leaving KO-FIB out leaves cut dial 1 -3.2, give-back -1.3, packs -1.9; leaving week 47 out leaves give-back -2.0 and packs -5.0. So Asia give-back / packs stay WATCH: one 5-week base, one stretch, KO-FIB-driven; the K15-engine and event bases still do not show it.
+2. NY out-of-fold v4 (EX-NYPM v4_OOF event base, NY AM 4,255 / NY PM 801 rows, all oof = 1; DIAL_EVENT_BASE_NY_V4OOF_EXGATE_v1): no v3 verdict changes. NY PM early cut dial 3 HOLDS ON EVERY BASE INCLUDING OUT-OF-FOLD: K15 engine, event v3, matched, and v4 OOF (3M -3.8 [-8.5,-2.0]; 6M -1.6 [-8.2,-1.2]); it costs about 0.8-1.3 R per 100 of mean R, and NY PM coverage is 2-7% of live entries. NY AM cut dial 3: v4 OOF -3.2 [-7.2,+0.7] (3M), -0.7 [-5.5,+2.6] (6M): WATCH; NY AM cut dial 3 + packs dial 1 passes in 3M on v4 OOF (-2.9 [-6.7,-0.5]) but not 6M (-1.6 [-5.5,+1.6]). Take, stop-to-entry, give-back, 30-s guard: nothing in NY on v4 OOF.
+3. NY-OFI (relay / lead status, not measured by me): the lab cell for NY-OFI reproduces 0 of 5 live entries, so the +11.8 / +40.6 R rule gain quoted for NY-OFI is UNCONFIRMED; it does not appear in any row of this page as support. The NY AM '3-minute rule NY-OFI + NY-NODE' WATCH row therefore rests on NY-NODE only until the live NY-OFI signal is rebuilt.
+4. REGISTRY STATUS (lead / relay, 07:58Z): for AS-DEPTH, LO-IMB and NY-OFI the registry cell is NOT the live signal (the live book's signal differs from the lab cell); see LIVE_ID_TO_LAB_MAP_EXGATE_v1. Any lab result on those three books (layers, rules, flags) does not describe the live book. In the 0725Z slot test (SLOT_TEST_ALL_BOOKS_EXGATE_v1) NY-OFI had no live entries inside the file window (its file ends 11-13).
+5. UPDATED COVERAGE TABLE (share of live entries reproduced, fair window from 2026-11-23 23:00):
+| base | Asia | London | NY AM | NY PM |
+|---|---|---|---|---|
+| K15 engine cells (TL3_V157K_*_K15_N) | 21% | 32% | 41% | 2% |
+| event files (signals before cap) | 31% | 32% | 45% | 6% |
+| engine copies with the named rules removed (matched bases; Asia mxre off, NY dcap off) | 28% | none | 43.5% | 6.7% |
+| v4 OOF NY event base | - | - | 44.8% | 5.8% |
+
+Verdict words: SUPPORTED = interval below zero on more than one base and in the recent windows; WATCH = a lead that holds on one base or one window only, or whose interval touches zero; NOT SUPPORTED = no drawdown gain, or the gain is only in-sample, or it costs more than it saves; UNTESTED = no number yet.
+
+## Bases and what share of live entries each covers (fair window from 2026-11-23 23:00; MATCH_RATE_HARNESS_EXGATE_v5)
+| base | what it is | Asia | London | NY AM | NY PM |
+|---|---|---|---|---|---|
+| K15 engine trades | EX-NYPM / EX-LON managed replay of engine trades with out-of-fold scores (NY: K15 trade with the fixed manager; Asia / London: EX-LON lots-model on the bare path) | 21.4% | 31.5% | 40.9% | 2.4% |
+| event base | the engine trades plus every walked event since 06-16 (new events scored by final models: in-sample risk) | 30.6% | 31.5% | 44.8% | 5.8% |
+| matched base | engine copy without the cap that blocks live-like entries (NY: dcap off; Asia: mxre off), Nov-Dec only, about 5 weeks, so 3M = 6M = all | 28.3% | none yet | 43.5% | 6.7% |
+Matched-base windows are one 5-week block, so its 'PASS' flags are unreliable; use it as a consistency check. NY PM is covered by 2 to 7% of live entries on every base: its rows say little about the live book.
+
+## ASIA
+| lever | verdict | base judged on | 3M | 6M | oof-only | walk-forward | pages |
+|---|---|---|---|---|---|---|---|
+| early cut dial 1 | NOT SUPPORTED | K15 engine; event; matched | engine -2.2 [-6.6,+3.1], mean -1.7; event -0.3 [-7.6,+9.0] | engine -2.2 [-4.3,+10.0], mean -2.3; event -0.3 [-6.3,+14.8] | matched oof-only -2.5 [-9.0,+1.2] | none | JUDGE_DRAWDOWN_MANAGED_AL, DIAL_EVENT_BASE_ASIA_LONDON, DIAL_MATCHED_BASE_ASIA |
+| early cut dial 2 | NOT SUPPORTED | K15 engine | -0.4 [-4.9,+0.9], mean -0.7 | -0.4 [-3.1,+7.1], mean -1.3 | not run | none | JUDGE_DRAWDOWN_MANAGED_AL |
+| early cut dial 3 | NOT SUPPORTED | K15 engine; event; matched | +0.9 [-1.9,+2.3] (raises); event +1.0 | +0.9 [-1.4,+4.2]; event +1.0 | matched oof-only -1.4 [-2.8,+0.5] | none | same three pages |
+| cut dial 1 + 60-s guard | WATCH | K15 engine; matched | engine -2.6 [-5.1,+2.6]; event -1.1 [-5.0,+6.2] | engine -2.6 [-3.2,+9.6] | matched oof-only -2.3 [-6.7,-0.3], mean +0.08 (the only oof-only pass row; 5 weeks) | none | DIAL_MATCHED_BASE_ASIA |
+| take (dial 3) | NOT SUPPORTED | K15 engine; event; matched; retrain | engine -3.2 [-6.0,+0.9]; event -3.4 [-5.6,+1.4] | engine published -3.2 [-5.0,+2.4]; whole history +3.3 / +2.2 (raises) | matched oof-only -2.8 [-6.1,+0.4] | retrained take: no consistent drawdown change, mean +0.1..+0.8 vs published | JUDGE_TAKE_RETRAIN_ASIA, JUDGE_DRAWDOWN_MANAGED_AL |
+| stop-to-entry (dial 3) | WATCH (small) | K15 engine; event; matched | event -1.3 [-1.7,+0.3], mean +0.2 | event -1.3 [-3.6,+0.5] | matched oof-only -0.9 [-2.5,+0.0], mean +0.5 | none; protect not retrained | DIAL_EVENT_BASE_ASIA_LONDON, DIAL_MATCHED_BASE_ASIA |
+| give-back (dial 3 alone) | WATCH (v2: all-rows OOF matched -8.8 [-17.8,-1.2], mean +1.5; rests on KO-FIB and week 47) | K15 engine; event; matched; retrains | event -2.8 [-7.2,+8.3]; retrained (35 inputs / momentum) passes 3M and 6M on the engine base | event -2.8 [-17.7,+3.4], mean +0.5 | matched oof-only -1.8 [-5.8,+3.6] (matched all rows -10.6 [-20.7,-1.6]: mostly IN-SAMPLE RISK) | whole history: published -5.3 [-23.4,-3.1], retrained -7.3, momentum retrain -11.1; momentum over published: drawdown a point estimate, mean R +0.65 supported; gain depends on fold design (time folds yes, random-month marginal, pseudo-forward no) | JUDGE_GIVEBACK_RETRAIN_ASIA, REPLICA_GIVEBACK_MOMENTUM_ASIA v1/v2, DIAL_MATCHED_BASE_ASIA |
+| all packs dial 3 (take + give-back + protect) | WATCH (v2: all-rows OOF matched -9.1 [-18.7,-0.9], mean +1.7; rests on KO-FIB and weeks 45-47) | K15 engine; event; matched | engine -6.4 [-16.0,+2.6]; event -2.2 [-7.0,+12.6] | engine -6.4 [-19.0,+0.9]; event -2.2 [-17.4,+8.3] | matched oof-only -4.3 [-8.0,+1.3] (all rows -12.7 [-22.9,-1.7]: IN-SAMPLE RISK) | whole history -8.3 [-23.9,-3.2], mean +0.57 (passes) | JUDGE_DRAWDOWN_MANAGED_AL, DIAL_MATCHED_BASE_ASIA |
+| 3-minute trail rule per book | WATCH (KO-FIB only) | exact engine with slot (EX-NYPM runs 2026-05..10) | KO-FIB gated 28.2 -> 24.4, interval touches zero | engine window 32.7 -> 26.6 R, mean +0.9; gating every book raises it | n/a (bare) | right share: rule 0.31 against table 0.59 and committee 0.61 over 23 months | JUDGE_DRAWDOWN_SLOT, JUDGE_DRAWDOWN_BARE, WALK_FORWARD_BOOTSTRAP / MODEL_VS_RULE_VS_TABLE v2 |
+| fades 15-min trail gate (AS-FADE, KO-FADE) | NOT SUPPORTED | event; slot engine | event -0.2 [-3.7,-0.1] (neutral); engine rows -1.3 [-2.6,+0.9] | event +2.4 [-6.6,+8.1]; engine rows +1.5 [-3.1,+4.7]; mean down | engine rows above | trail data end 11-05 | FADES_EVENT_BASE_ASIA, FADES_SLOW_TRAIL v1/v2, JUDGE_DRAWDOWN_SLOT |
+| entry flag skip / halve, 5 per 100 | NOT SUPPORTED | bare R; managed R | bare skip +2.1 [-3.8,+7.3], mean -1.6 | bare: raises | managed: skip +6.3, halve +2.0 on the managed Asia trade | none positive in R | JUDGE_DRAWDOWN_BARE, JUDGE_DRAWDOWN_MANAGED_AL, FLAG_ACTION_R |
+| entry flag skip / halve, 10 per 100 | WATCH (bare R only) | bare R (no slot); managed R | bare skip -13.5 [-26.8,-4.7], halve -6.8 [-13.9,-2.5] | passes | managed: skip +1.8, halve +0.2 (no gain); in R the flagged entries carry positive summed R in 19 of 24 cells | walk-forward period 52.3 -> 38.8 skip, 45.5 halve (bare) | same pages, FLAG_CHEAPER_ACTIONS_R |
+| committee vs table (flag quality, right share) | SUPPORTED as classifier (not a trading lever) | walk-forward, 23 test months | n/a | last six months: committee - table +0.023 [+0.005,+0.042] | n/a | committee - rule +0.30 [+0.25,+0.35]; - (book,side) table +0.02 [0.00,+0.04]; tight counts +0.08..+0.16 over 6 seeds | WALK_FORWARD_BOOTSTRAP, WALK_FORWARD_SEEDS2, WALK_FORWARD_R |
+
+## LONDON
+| lever | verdict | base | 3M | 6M | oof-only | walk-forward | pages |
+|---|---|---|---|---|---|---|---|
+| early cut dial 1 / 2 / 3 | NOT SUPPORTED | K15 engine (EX-LON); event pooled | dial 1 +0.1 [-0.1,+0.8] (inactive); dial 3 +0.9 [-0.4,+2.6], mean -1.4 | dial 1 +0.1; dial 3 +0.9 [-0.4,+4.6], mean -1.2 | event pooled: +0.4 / +1.7 (raises) | none | JUDGE_DRAWDOWN_MANAGED_AL, DIAL_EVENT_BASE_ASIA_LONDON |
+| 60-s guard | NOT SUPPORTED | K15 engine | no change | no change | n/a | none | JUDGE_DRAWDOWN_MANAGED_AL |
+| take, stop-to-entry, give-back alone | UNTESTED | none (London replay has no one-layer-alone columns; 28 events too few) | - | - | - | London give-back momentum replica done, see page | REPLICA_GIVEBACK_MOMENTUM_LONDON |
+| all packs dial 1 / 2 / 3 | NOT SUPPORTED | K15 engine; event pooled | +1.7 / +0.6 / -0.6 [-3.8,+1.5] | +1.7 / +0.6 / -0.6 [-4.8,+2.6] | event pooled -1.5 [-4.5,+0.7] | none | same |
+| 3-minute trail rule | NOT SUPPORTED | exact engine; bare | gating every book hurts mean (-2.9 per 100), no drawdown cut | bare walk-forward +1.7..+4.9 R drawdown | n/a | right share rule far below committee | JUDGE_DRAWDOWN_SLOT, JUDGE_DRAWDOWN_BARE |
+| fades 15-min gate | UNTESTED | no London fade book measured | - | - | - | - | - |
+| entry flag skip / halve, 5 and 10 per 100 | NOT SUPPORTED | bare; managed | -0.1 to -0.4 R drawdown, mean -0.1..-0.6 | same | n/a | none | JUDGE_DRAWDOWN_BARE, JUDGE_DRAWDOWN_MANAGED_AL |
+| committee vs table | NOT SUPPORTED (level) | walk-forward | n/a | n/a | n/a | committee - table -0.02..+0.02 | WALK_FORWARD_SEEDS2 |
+
+## NY AM
+| lever | verdict | base | 3M | 6M | oof-only | walk-forward | pages |
+|---|---|---|---|---|---|---|---|
+| early cut dial 1 | NOT SUPPORTED | K15 engine; event v3; matched | -0.6 [-4.8,+0.4] | +1.3 [-3.8,+1.2] | matched oof=1 -1.6 [-2.6,+0.2] | whole history -0.8 [-3.0,+1.9] | JUDGE_DRAWDOWN_MANAGED_NY, DIAL_EVENT_BASE_NY_V3, DIAL_MATCHED_BASE_NY |
+| early cut dial 2 | WATCH | K15 engine | -1.3 [-7.0,+0.5] | -1.6 [-6.7,-0.2], mean -0.6 | not run | whole history -1.1 [-5.6,+1.8] | JUDGE_DRAWDOWN_MANAGED_NY |
+| early cut dial 3 | WATCH | K15 engine; event v3; matched | engine -2.8 [-7.5,-0.4], mean -0.74 (45% of the reference mean: fails the cost test); event v3 -4.0 [-7.6,+0.6] | engine -3.4 [-9.3,-1.4], mean -0.5; event v3 -0.7 [-6.0,+2.7] | matched oof=1 -2.3 [-4.4,-0.6]; matched all -2.6 [-5.7,+0.7]; event oof=0 3M -3.0 [-4.8,-0.3] (IN-SAMPLE RISK) | whole history -0.1 [-8.2,+0.2]; the gain is recent only | same three pages |
+| cut dial 3 + 30-s guard | NOT SUPPORTED (no better than unguarded) | event v3; matched | -3.4 [-6.7,+1.0] | -0.5 [-4.7,+3.3] | matched oof=1 -1.4 [-3.4,-0.2] | none | DIAL_EVENT_BASE_NY_V3, DIAL_MATCHED_BASE_NY |
+| take (dial 3) | NOT SUPPORTED | K15 engine; event; matched | +0.2 [-0.4,+1.6] | +0.2 [-0.5,+1.1] | matched +0.4 [-0.4,+0.7] | none | JUDGE_JOB3_NY, DIAL_MATCHED_BASE_NY |
+| stop-to-entry | NOT SUPPORTED | event; matched | change under 0.2 R | same | matched +0.0 | none | DIAL_MATCHED_BASE_NY |
+| give-back (dials 1-3) | NOT SUPPORTED | K15 engine; event; matched; retrains | -1.6 / -2.0 / -3.1, intervals reach above zero | flat to worse at dials 2-3 (+0.1 / +1.8) | matched oof=1 -1.0 [-3.5,-0.4], mean +2.45 (engine-trade subset only); matched all +0.1 [-2.2,+1.1] | whole history +0.0 / +2.4 / +6.5 (worse) | JUDGE_JOB3_NY, DIAL_MATCHED_BASE_NY |
+| all packs dial 3 | NOT SUPPORTED | K15 engine | alone -2.7 [-8.3,+0.3]; with cut 3: -4.5 [-12.0,-0.8] (YES) | alone +1.2 [-7.0,+4.8]; with cut 3 -2.4 [-11.8,+0.8] | not run | whole history +2.9..+4.2 (worse) | JUDGE_DRAWDOWN_MANAGED_NY |
+| 3-minute trail rule per book | WATCH (NY-OFI + NY-NODE, recent weeks) | exact engine with slot | 13.2 -> 9.8, mean +8.7 per 100 | engine window 21.2 -> 21.7 (no gain); gating every book 21.2 -> 32.4 | n/a | right share: committee - rule +0.3, - table level | JUDGE_DRAWDOWN_SLOT, JUDGE_DRAWDOWN_BARE |
+| fades 15-min trail gate (NY-FIB / NODE / BOLL) | NOT SUPPORTED | event (06-16..11-05); slot engine | all rows +0.8 [-0.3,+10.3] | +0.1..+3.8; blocked entries are the better ones | engine rows +3.8 [+0.5,+10.1] (raises) | trail data end 11-05 | FADES_EVENT_BASE_NY, FADES_SLOW_TRAIL v1/v2 |
+| entry flag skip / halve, 5 per 100 | NOT SUPPORTED | bare | no gain | no gain | n/a | none | JUDGE_DRAWDOWN_BARE |
+| entry flag skip / halve, 10 per 100 | WATCH (bare R only) | bare R, no slot | no pass | no pass | n/a | walk-forward 31.9 -> 22.3 skip / 25.6 halve, mean unchanged; in R skipping is not positive (FLAG_ACTION_R) | JUDGE_DRAWDOWN_BARE, FLAG_ACTION_R |
+| committee vs table | NOT SUPPORTED (level at the rule's count; bucket table 0.63-0.68 above committee 0.60-0.66 at tight counts) | walk-forward | n/a | n/a | n/a | committee - rule SUPPORTED | WALK_FORWARD_SEEDS2 |
+
+## NY PM  (live coverage 2 to 7%: read with care)
+| lever | verdict | base | 3M | 6M | oof-only | walk-forward | pages |
+|---|---|---|---|---|---|---|---|
+| early cut dial 1 | WATCH | K15 engine; event; matched | -0.9 [-2.1,-0.2], mean +0.2 | -0.3 [-2.0,+0.3] | matched oof=1 -0.0 [-0.6,+0.1]; matched all -1.9 [-2.1,-0.2] | whole history +1.2 [-3.4,+1.9] | JUDGE_DRAWDOWN_MANAGED_NY, DIAL_MATCHED_BASE_NY |
+| early cut dial 2 | WATCH | K15 engine | -1.2 [-3.6,-0.3], mean -1.4 | -1.1 [-3.2,+0.2] | not run | whole history -2.4 [-5.9,+1.1] | JUDGE_DRAWDOWN_MANAGED_NY |
+| early cut dial 3 | SUPPORTED on every base incl. v4 OOF (3M -3.8 [-8.5,-2.0], 6M -1.6 [-8.2,-1.2]); costs mean R; 2-7% live coverage | K15 engine; event v3; matched | engine -2.0 [-5.0,-1.2]; event v3 -3.7 [-8.0,-1.7] | engine -1.7 [-5.0,-0.9], mean -1.3; event v3 -1.9 [-8.3,-1.2] | matched oof=1 -1.6 [-2.9,-1.0]; matched all -3.8 [-5.6,-1.2]; event oof=0 -3.1 [-6.9,-0.8] (IN-SAMPLE RISK) | whole history -0.6 [-8.1,+0.5] (not established over the long run) | same pages |
+| cut dial 3 + 30-s guard | WATCH (no better than unguarded) | event v3; matched | -2.8 [-6.7,-0.8] | -1.3 [-7.2,-0.4] | matched oof=1 -1.0 [-1.9,-0.4] | none | DIAL_EVENT_BASE_NY_V3, DIAL_MATCHED_BASE_NY |
+| take | NOT SUPPORTED | K15 engine; matched | +0.1 [-3.0,+3.0] | +0.9 [-2.1,+3.7] | matched -0.3 | none | JUDGE_JOB3_NY, DIAL_MATCHED_BASE_NY |
+| stop-to-entry | NOT SUPPORTED | matched | +0.0 | +0.0 | matched -0.2 | none | DIAL_MATCHED_BASE_NY |
+| give-back | NOT SUPPORTED (raises drawdown) | K15 engine; matched | +1.2 [-4.7,+1.7] (dial 3) | +3.3 [-3.1,+6.8] (dial 3) | matched oof=1 +1.6 [-0.7,+4.2] | whole history dials 2-3 +3.5 / +5.8; dial 1 -0.5 [-4.2,+1.9] | JUDGE_JOB3_NY, DIAL_MATCHED_BASE_NY |
+| all packs dial 3 | NOT SUPPORTED | K15 engine | alone -0.8 [-4.5,+2.2] | alone +2.7 [-2.4,+5.3] | not run | whole history +2.4 [-6.8,+5.2] | JUDGE_DRAWDOWN_MANAGED_NY |
+| 3-minute trail rule | NOT SUPPORTED | exact engine; bare | gating every book mean -6.4 per 100, no drawdown cut | bare walk-forward -8.4 R drawdown at -3.2 mean (a cost, not a free gain) | n/a | none | JUDGE_DRAWDOWN_SLOT, JUDGE_DRAWDOWN_BARE |
+| fades 15-min gate | UNTESTED | no NY PM fade book measured | - | - | - | - | - |
+| entry flag skip / halve, 5 and 10 per 100 | NOT SUPPORTED | bare | raises or leaves drawdown | same | n/a | none | JUDGE_DRAWDOWN_BARE |
+| committee vs table | WATCH | walk-forward | n/a | n/a | n/a | committee beats the table by +0.10..+0.12 at tight counts, +0.02..+0.05 at the rule's count (6 seeds) | WALK_FORWARD_SEEDS2 |
+
+## Five things the relay and Josh should take from this
+1. One lever holds across bases: the NY PM early cut dial 3 (drawdown down on K15, event, matched and v4 out-of-fold bases, interval below zero), at a cost of 1.3 R per 100 of mean R and on a book the live desk reproduces in only 2 to 7% of entries.
+2. The NY AM early cut dial 3 lowers the drawdown on the K15 engine rows but not over the whole history and not on the wider 6-month event base: WATCH.
+3. Asia: give-back, packs and the 60-s-guard cut dial 1 are leads. On the matched base their size is mostly from in-sample re-entry rows; on out-of-fold rows the intervals touch or include zero. The out-of-fold Asia matched base (666 rows) now exists: the effect survives (-7.6 / -8.8 / -9.1 R) but one stretch (weeks 45-47) and KO-FIB carry it (see new items 1 above).
+4. London: nothing in the managed layers lowers drawdown; take / stop-to-entry / give-back alone are untested there.
+5. Rules and flags: the 3-minute rule, the 15-minute fade gate and skip / halve on the entry flag lose or are flat in R on the exact engine and the managed base; only NY AM NY-OFI + NY-NODE (recent weeks) and Asia KO-FIB (engine window) are leads. The model classifies better than the rule and (on Asia, NY PM) slightly better than the tables, but that is a right-share result, not an R result.
+Not measured anywhere on this page: live-versus-engine exit gap, the slot effect for the managed layers, windows after 11-05 for the trail rules (trail data end), a London matched base, books of the live Asia list that the engine does not trade (AS-PIV, AS-DEPTH, AS-NR7).
