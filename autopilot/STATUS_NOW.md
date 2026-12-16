@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-16 16:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-16 16:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-16 16:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 517480 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-16 16:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 518380 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-16 16:30Z
+2026-12-16 16:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-16 16:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 121.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.15, 3.99, 4.52
+Server 1 (this box): MemAvail 111.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 8.36, 5.68, 5.13
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261216_1046Z_Josh-relay-answers-part6-per-build-table-clocks-X1.md 20261216_1142Z_Josh-relay-answers-part7-ASDEPTH-Z2.md 20261216_1335Z_Josh-relay-answers-part8-exit-key-meanings.md 20261216_1417Z_Josh-relay-answers-part9-fixed-trade-manager.md 20261216_1508Z_Josh-relay-answers-part10-manager-by-build.md
+20261216_1142Z_Josh-relay-answers-part7-ASDEPTH-Z2.md 20261216_1335Z_Josh-relay-answers-part8-exit-key-meanings.md 20261216_1417Z_Josh-relay-answers-part9-fixed-trade-manager.md 20261216_1508Z_Josh-relay-answers-part10-manager-by-build.md 20261216_1639Z_Josh-asia-giveback-pack-and-trend-on-matched-base.md
+- lead 16:39Z INBOX 20261216_1639Z_Josh-asia-giveback-pack-and-trend-on-matched-base.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs th
