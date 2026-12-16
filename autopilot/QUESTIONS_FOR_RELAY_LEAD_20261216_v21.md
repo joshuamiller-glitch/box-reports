@@ -1,0 +1,4 @@
+# Questions for the relay, lead, 16 Dec ~16:55Z (v21; research only)
+To extend the KO streams to the window end we need the nightly chain's generator: the streams are written by the chain (_nightly_fixed_20261209/streams/R870_AS_MF2_x4.parquet = KO-FIB, R870_AS_MF3 = KO-FADE, per-book outputs in chain/*_events_d0_full_lots1.parquet) but no chain script is in the lab directory, and a text search finds nothing for the pack filter masks (FM_S070).
+1. Which script / module writes the chain streams and the pack filter masks (FM_S070, KO-V3C18, KO-VW15 masks)? A path or a copy of the code (research only) lets us run it to the end of the data in hand.
+2. The trade tape on serverC has 12-10 (complete to 23:59) and 12-11 (to 21:59) but nothing for 12-12..12-16 and no MBP-10 after 12-09 16:19: is a pull of 12-12..12-16 wanted (Josh decision, spend only if he approves)?

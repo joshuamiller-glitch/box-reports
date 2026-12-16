@@ -1,0 +1,4 @@
+# Questions for the relay, lead, 16 Dec ~16:40Z (v20; research only)
+NY streams regenerated from our stores do not reproduce live entries: NY-VA engine 45 entries in 11-23..12-09 vs 6 live (0 of 6 within 61 s); NY-OFI engine 20 vs 5 live (0 of 5). Our signal definitions for these two books differ from the live ones.
+1. NY-VA and NY-OFI: the live entry rule in full (indicator, bar size, thresholds, side logic, filters, one-per-day or more), so the stream can be regenerated; the seven fields owed for NY-OFI / NY-NODE / NP-BOND / NY-BOLL / NY-EMA would answer this.
+2. For the 6 NY AM entries where our stream has no signal within 30 min (NY-FIB x2, NY-BOLL, konma04, NY-VWAP, konmd03): the live signal bar and inputs at the fill second (a log line with the indicator values would be enough; research only).
