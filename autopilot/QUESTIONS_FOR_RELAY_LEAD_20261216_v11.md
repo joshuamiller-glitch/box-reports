@@ -1,0 +1,4 @@
+# Questions for the relay: lead, 16 Dec ~09:20Z (v11; v1-v10 stay). Research only. Prose is fine.
+W1. KO books kolnb07 (KO_LNB07) and kolnb09 (KO_LNB09): the lab has no pack row for their cooldown and open delay. What are the live cooldown (range bars from the live exit) and the own open delay for each?
+W2. For every KO book that went live 2-4 Dec (KO-VW10, kolnb07, kolnh07, kolnb04, kolna03, kolnc08, kolnb09, KO-VW15, KO-V3C18, KO-LNG03, KO-NFA, konma06, konmd03, ...): please confirm the go-live build and date per book (the lab uses 12-02 KO-VW10; 12-03 kol* books and KO-VW15; 12-04 KO-V3C18 from the first live trade).
+W3. Dollars: for the live-dollar translation of the levers: what is the point value used for NQ in the live P&L ($20 per point per contract?) and are live lots in contracts of NQ or MNQ? Which books have stops >= 100 points (the lab assumed 100 for eight NY books with no stop in our files)?
