@@ -104599,3 +104599,13 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 04:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 04:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 7975 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 04:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 04:30Z SUPERVISOR restarted 1 dead loop(s): box1: START_DISPATCH 67.213.127.157 C
+- lead 04:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 474281 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 04:31Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
+- 04:31Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 04:32Z WATCHDOG fired: B/E/F
+- 04:32Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] HB asia-own-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997421
+- 04:32Z W-COMBO RESELECT-NYPM [loop nypm-stay] HB nypm-stay | step done/0 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997677
+- 04:32Z W-COMBO CHAIN HOURLY STATUS | AS: loops alive 4 (+2 weighted loops), pool 87 (new-pool members 45), step-2 chosen 92, loop phase done, equal FINALs 4, weighted 2, fits released 87 | NY: loops alive 2 (+1 weighted loops), pool 42 (new-pool members 31), step-2 chosen 27, loop phase done, equal FINALs 2, weighted 1, fits released 42 | LO: loops alive 2 (+2 weighted loops), pool 4 (new-pool members 4), step-2 chosen 4, loop phase done, equal FINALs 2, weighted 2, fits released 4 | NP: loops alive 2 (+2 weighted loops), pool 7 (new-pool members 7), step-2 chosen 8, loop phase final, equal FINALs 0, weighted 1, fits released 6 | London / NY PM loops built (survivors via r0br_chosen_london / nypm)
+- 04:33Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 04:34Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
