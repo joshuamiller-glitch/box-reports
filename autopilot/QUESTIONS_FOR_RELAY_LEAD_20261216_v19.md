@@ -1,0 +1,6 @@
+# Questions for the relay, lead, 16 Dec ~16:05Z (v19; research only)
+Entry-gap anatomy (ASIA_LONDON_ENTRY_GAP_ANATOMY_EXLON_v1, NY_ENTRY_GAP_ANATOMY_EXNYPM_v1): most missing live entries are books with no stream in our stores.
+1. Signal rules (entry definition, bar, thresholds, timeframe) for: AS-PIV (7 live trades), LO-IMB (9), KO-LNG03 (5-6), KO-VW30B (4), AS-VBAND (1), KO-V2PNF (1), NY-RSI (8), NP-WICK (1), NY-YEN (1; our registry cell does not produce the live entry). Stops known: 60 / 45.
+2. AS-DEPTH (23 live trades): our depth snapshot gives 141 engine trades vs 23 live. Which depth feed and which condition gate the live entry (NinjaTrader depth x)? Can the live depth log for 11-23..12-09 be exported (research only)?
+3. KO streams: 28 live KO entries 12-03..12-07 lie after our KO stream file ends: confirm that the KO books' key strings in builds v94-v119 equal the table of part 6 (so extending the KO streams with the same keys is right).
+4. Signal timing: 12 Asia / London entries fire 1-12 minutes from the stream bar (offsets -675..+738 s) and NY has 12 more (69-684 s): is the live signal evaluated on a bar CLOSE (confirmation bar) or on the OPEN, and is there a per-book entry delay key (DL/ED) other than the Asia 15-minute delay?
