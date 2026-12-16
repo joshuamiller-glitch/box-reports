@@ -1,5 +1,3 @@
-2026-12-15 22:00Z | box1: busy 11%, load1 2.80, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 51%, load1 323.17, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1198 GB
-2026-12-15 22:00Z | WARNING box1 below 85% busy for 33 readings in a row with jobs pending
 2026-12-15 22:00Z | WARNING serverC below 85% busy for 28 readings in a row with jobs pending
 2026-12-15 22:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 450880 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-15 22:05Z | box1: busy 29%, load1 19.52, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 52%, load1 314.21, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1223 GB
@@ -298,3 +296,5 @@
 2026-12-16 04:00Z | HOST SLOT_HEAL PRODUCING NOTHING (03:58Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1554385, supervisor restarts it (once per 30 min per ho)
 2026-12-16 04:05Z | box1: busy 93%, load1 38.63, workers 0, MemAvail 116 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 50%, load1 126.32, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1120 GB
 2026-12-16 04:05Z | WARNING serverC below 85% busy for 101 readings in a row with jobs pending
+2026-12-16 04:10Z | box1: busy 65%, load1 25.47, workers 0, MemAvail 119 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 49%, load1 120.88, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1132 GB
+2026-12-16 04:10Z | WARNING serverC below 85% busy for 102 readings in a row with jobs pending
