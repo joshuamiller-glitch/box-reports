@@ -1,0 +1,7 @@
+# Lead note for the relay on ASIA_giveback_es (16 Dec; research only)
+The pack (autopilot/ASIA_giveback_es_PART_1.md; part sha256 f31063a0b7675a3e6b17636e7d5931250d688c590f56c32a85c2027876deccaa; decoded tar.gz sha256 7031d4ea3c055947223506b3fe87935546d8b29eb8a2e60b53a3d841a0aecc4a, both recomputed by the lead) and its page (ASIA_GIVEBACK_PACK_EXLON_v1.md, sha256 37f47f4e3fe5a9b88cff9034b1a9ca2642b9bab926b516a8852873a9b54cfbcb) are delivered. Before wiring it, read these:
+1. Out-of-fold AUC of both members is 0.52: the score barely ranks trades. The drawdown gain (-6.8 / -18.4 / -24.2 R by base) may be a mechanical effect of the action and its timing, not of the score. A NULL TEST (random / shuffled firing at the same fire rate, and a time-only rule) is running (EX-GATE, ASIA_GIVEBACK_NULL_EXGATE_v1.md): wait for it, or install in SHADOW only.
+2. Right share at dial 3 is below half (40-48%): the gain is a few large saves; fire rate per 100 trades in the last 6 months: 33.5 (M1), 42.3 (no-manager), 28.2 (lab manager). Dial 2 (22-29 per 100) is the fallback.
+3. The tested mask is looser than the training floor for KO-FADE and KO-FIB (the book that carries the effect).
+4. The effect is carried by KO-FIB and AS-PNF (without KO-FIB -2.7 R) and covers under a third of live Asia entries; the bases lack the v136+ winner lock, v135+ time rules and momentum fade.
+5. Recommendation: SHADOW FIRST.
