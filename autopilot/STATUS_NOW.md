@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-16 08:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-16 08:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-16 08:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 486880 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-16 08:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 487780 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-16 08:00Z
+2026-12-16 08:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-16 08:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 122.4 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 18.74, 21.74, 42.64
+Server 1 (this box): MemAvail 122.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.61, 5.04, 19.17
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261216_0220Z_Josh-managed-replay-drawdown-and-live-entry-list.md 20261216_0440Z_Josh-engine-must-reproduce-live-entries.md 20261216_0532Z_Josh-relay-cannot-see-question-list.md 20261216_0630Z_Josh-relay-answers-to-question-list-part1.md 20261216_0725Z_Josh-relay-answers-part2-names-specs-KOFIB.md
+20261216_0532Z_Josh-relay-cannot-see-question-list.md 20261216_0630Z_Josh-relay-answers-to-question-list-part1.md 20261216_0725Z_Josh-relay-answers-part2-names-specs-KOFIB.md 20261216_0820Z_Josh-relay-answers-part3-reentry-caps-halts.md 20261216_0828Z_Josh-relay-correction-to-part3.md
