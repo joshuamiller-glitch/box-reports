@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-16 04:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-16 05:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-16 04:45Z | WARNING serverC below 85% busy for 109 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-16 05:00Z | WARNING serverC below 85% busy for 112 readings in a row with jobs pending
 
 ## UTC TIME WRITTEN
-2026-12-16 04:45Z
+2026-12-16 05:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-16 04:45Z | WARNING serverC below 85% busy for 109
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 108.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 56.67, 53.49, 38.00
+Server 1 (this box): MemAvail 120.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 25.26, 33.16, 38.00
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261215_2352Z_Josh-relay-csharp-compile-and-parity-results.md 20261216_0042Z_Josh-refill-queue-early-cut-fades-walkforward.md 20261216_0130Z_Josh-relay-answers-and-next-jobs.md 20261216_0220Z_Josh-managed-replay-drawdown-and-live-entry-list.md 20261216_0440Z_Josh-engine-must-reproduce-live-entries.md
-- lead 04:38Z INBOX 20261216_0440Z_Josh-engine-must-reproduce-live-entries.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
