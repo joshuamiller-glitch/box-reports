@@ -1,4 +1,4 @@
-# D8_EXIT_SCREEN - 68 exit recipes on the D8 candidates (W-D8EXIT, orders 0213Z / 0220Z / 0224Z), refreshed 2026-12-16 07:15Z
+# D8_EXIT_SCREEN - 68 exit recipes on the D8 candidates (W-D8EXIT, orders 0213Z / 0220Z / 0224Z), refreshed 2026-12-16 07:30Z
 Research only. Screen = points per lot (base lots), 68 recipes (7 families) on the candidate cell's OWN entries, run on real entries and on 2 random-entry draws (same count / side mix). Pick rule (PREREG_D8EXIT.md sha in DECISIONS.md): eligible = L6M>0, L3M>0, trades L6M>=20, no prior year (2023-25) >30% worse; best = lowest ulcer then highest L6M. A cell BEATS-NULL when its best eligible recipe L6M exceeds the best eligible recipe of BOTH null draws (2 draws = screen only; finalists get more draws). Data week index 189 (as EXIT_YIELD). Fixed reference = best fixed bracket of the cell from pass-1 (p1real).
 Engine support per family and build dates: autopilot/D8_EXIT_ENGINE_SUPPORT.md. Until a family is built, a recipe of that family cannot be the best TESTED exit in the D8 spec (screen result stands).
 
@@ -1141,22 +1141,7 @@ Screen stream = module signal_fn on the screen context (part_ok, session code 0)
 
 | cell id | cell mode | screen entries | event entries | matched (ts, side) | only in screen | only in events | stop / target mismatches | note |
 |---|---|---|---|---|---|---|---|---|
-| Lda55d973 | long | 7595 | 7595 | 7595 | 0 | 0 | 0 | exact |
-| La5b5d03a | long | 7738 | 7738 | 7738 | 0 | 0 | 0 | exact |
-| Lcb276f27 | long | 7738 | 7738 | 7738 | 0 | 0 | 0 | exact |
-| L0a809c2e | long | 4007 | 4007 | 4001 | 0 | 0 | 0 | 6 duplicate (ts, side) pairs in both files; sets equal |
-| L7c368a4f | long | 21533 | 21533 | 21533 | 0 | 0 | 0 | exact |
-| L5c9e11b3 | long | 5767 | 5767 | 5767 | 0 | 0 | 0 | exact |
-| L1edb9fab | long | 21529 | 21529 | 21529 | 0 | 0 | 0 | exact |
-| Ledfbf4d2 | long | 8021 | 8020 | 8020 | 1 | 0 | 0 | 1 screen entry not in events (end-of-session cut ts >= exit_ts expected) |
-| L17ce266f | long | 11909 | 11909 | 11909 | 0 | 0 | 0 | exact |
-| L5d9e7166 | long | 11909 | 11909 | 11909 | 0 | 0 | 0 | exact |
-| Lf77e374b | long | 11825 | 11825 | 11825 | 0 | 0 | 0 | exact |
-| L05222ff9 | long | 11906 | 11906 | 11906 | 0 | 0 | 0 | exact |
-| L63ff9ae8 | long | 11906 | 11906 | 11906 | 0 | 0 | 0 | exact |
-| L0b1d7882 | long | 26122 | 26122 | 26122 | 0 | 0 | 0 | exact |
-| L34e2c5ab | both | 659 | 659 | 659 | 0 | 0 | 0 | exact |
-| Lb5e883f6 | both | 6317 | 6317 | 6317 | 0 | 0 | 0 | exact |
+| Lb0e6dfa3 | long | 11058 | 11058 | 11058 | 0 | 0 | 0 | exact |
 
 Reading: the both-side screen rows describe the same entries the engine traded; 14 of 16 ids match exactly, 1 has duplicate (ts, side) pairs, 1 has a single end-of-session entry only in the screen. No stop / target mismatch.
 
