@@ -1,0 +1,19 @@
+# WALKFORWARD_PICK_EXGATE_v1 (EX-GATE; relay order 2219Z item 7: the walk-forward of the pick itself; rule-based over delivered trade lists; no model; first block: NY AM)
+Script /mnt/l2/l2vast/_exgate_box1/walkfwd/walkforward.py (serverC; the definitions are in its header and were fixed BEFORE any result was looked at; the lead accepted the 'loser' definition as written). Trade lists: runs_rf of EX-NYPM's engrun (R = gross / (stop x 20 x lots) with nt_tables.py's stops; entries on 2026-11-25 excluded; a trade belongs to its entry time). Files in relay_export: PICKWF_NYAM_<trend|filter>_<periods|summary|fixed_top8>_v1.csv.
+RULE: every 14 days (decision dates from 2025-07-03 to 2026-11-19: 37 periods), over the ENTIRE set of gates run so far with all 30 months done: window W = the last 183 days; delta_W = the gate's total R minus the reference's in W; a gate is a LOSER if its total R against the reference is negative in ANY calendar half-year that ended before the window start (main definition; 2024H2 is the first earlier half-year, hence the first decision on 2025-07-03); SENSITIVITY: loser only if negative in the PREVIOUS half-year alone; pick = the non-loser with the largest delta_W (a pick can have a negative delta_W: 'no gate' is a reference row and never a pick); if every gate is a loser the chain holds no gate that period (FALLBACK, counted); the pick's trades with entry in the next 14 days are the chain; compared with no gate on the same periods and the live gate held fixed.
+## NY AM, trend gates on 17 books (reference no gate = S1B-COMB_NY_LL5_EXNYPM; live gate = GA1, ST 70 x 1.5 3m; candidates GA1 to GA5)
+| row | trades | total R | worst drawdown R | worst week R | switches | fallback periods (no gate held) |
+|---|---|---|---|---|---|---|
+| CHAIN, main definition | 9,991 | +506.78 | 41.74 | -19.72 | 5 | 24 of 37 |
+| CHAIN, sensitivity (previous half-year only) | 9,991 | +506.78 | 41.74 | -19.72 | 5 | 24 of 37 |
+| NO GATE, same periods | 10,782 | +595.46 | 34.29 | -16.57 | | |
+| LIVE gate (GA1) fixed, same periods | 8,255 | +457.70 | 74.36 | -25.38 | | |
+Fixed in hindsight (for scale, not a pick): GA5 +501.31 / 45.05, GA2 +492.48 / 51.79, GA3 +480.57 / 47.41, GA4 +472.50 / 37.07, GA1 +457.70 / 74.36.
+## NY AM, no-chase gates on the filter book set (no konma06, konmd03; reference no gate = C0; candidates C1 Hull 12 5m, F1 to F8, X1, X2; no ST 70 run exists on this book set so no live row)
+| row | trades | total R | worst drawdown R | worst week R | switches | fallback periods |
+|---|---|---|---|---|---|---|
+| CHAIN, main definition | 9,522 | +400.09 | 35.98 | -16.47 | 3 | 24 of 37 |
+| CHAIN, sensitivity (previous half-year only) | 9,163 | +396.96 | 35.98 | -16.47 | 4 | 14 of 37 |
+| NO GATE (C0), same periods | 10,310 | +451.78 | 35.98 | -16.47 | | |
+Fixed in hindsight (scale only): F1 +444.21 / 30.58, F2 +404.23 / 24.41, F8 +397.20 / 32.80, F6 +394.67 / 31.45, F7 +381.96 / 35.50.
+READING (what is measured, not a recommendation): with this rule the chain is BELOW no gate on total R in both NY AM families (-88.7 R and -51.7 R over the 37 periods) and no better on drawdown; in 24 of 37 periods no gate passed the 'no loser in an earlier half-year' test (a gate that lost against no gate in any earlier half-year is excluded), so the chain held no gate then and followed the picks in the other 13 periods. The reference column has NO action in the periods the rule falls back. Every hindsight-fixed gate also earns less R than no gate in the trend family and in the no-chase family; some lower the drawdown (F2 24.4 and F1 30.6 against 36.0 for no gate in the no-chase family) at lower R. Not covered yet: NY PM (every gate run there has fewer than 30 months: not eligible), Asia and London (I need EX-LON's run catalogue), and the near-target rules (the NY AM G / L / W / K runs are at 7 of 30 months; the pick runs on them when they complete).
