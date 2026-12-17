@@ -1,9 +1,3 @@
-2026-12-16 18:55Z | box1: busy 13%, load1 3.17, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 26%, load1 35.37, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1061 GB
-2026-12-16 18:55Z | WARNING box1 below 85% busy for 6 readings in a row with jobs pending
-2026-12-16 18:55Z | WARNING serverC below 85% busy for 279 readings in a row with jobs pending
-2026-12-16 18:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 526180 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-16 19:00Z | box1: busy 11%, load1 3.18, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 25%, load1 31.69, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1121 GB
-2026-12-16 19:00Z | WARNING box1 below 85% busy for 7 readings in a row with jobs pending
 2026-12-16 19:00Z | WARNING serverC below 85% busy for 280 readings in a row with jobs pending
 2026-12-16 19:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 526480 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-16 19:05Z | box1: busy 17%, load1 3.44, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 26%, load1 36.68, workers 41 (grid) + 16 (engine), 128 threads, MemAvail 1121 GB
@@ -301,3 +295,6 @@
 2026-12-17 00:20Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
 2026-12-17 00:20Z | HOST serverC PRODUCING NOTHING (97 engine workers but 0 set-months finished in 30 min (2 samples))
 2026-12-17 00:20Z | HOST SLOT_HEAL PRODUCING NOTHING (00:20Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1504212, supervisor restarts it (once per 30 min per ho)
+2026-12-17 00:25Z | box1: busy 62%, load1 17.52, workers 7, MemAvail 63 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 94%, load1 139.26, workers 41 (grid) + 110 (engine), 128 threads, MemAvail 1169 GB
+2026-12-17 00:25Z | WARNING box1 below 85% busy for 72 readings in a row with jobs pending
+2026-12-17 00:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 545980 s; ql_drivers alive before=31 restarted=[]; workers 7
