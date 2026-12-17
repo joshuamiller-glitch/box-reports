@@ -1,7 +1,3 @@
-2026-12-16 20:30Z | WARNING box1 below 85% busy for 25 readings in a row with jobs pending
-2026-12-16 20:30Z | WARNING serverC below 85% busy for 298 readings in a row with jobs pending
-2026-12-16 20:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 531880 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-16 20:35Z | box1: busy 19%, load1 3.96, workers 0, MemAvail 79 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 23%, load1 35.26, workers 41 (grid) + 0 (engine), 128 threads, MemAvail 1225 GB
 2026-12-16 20:35Z | WARNING box1 below 85% busy for 26 readings in a row with jobs pending
 2026-12-16 20:35Z | WARNING serverC below 85% busy for 299 readings in a row with jobs pending
 2026-12-16 20:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 532180 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +294,8 @@
 2026-12-17 02:15Z | WARNING box1 below 85% busy for 94 readings in a row with jobs pending
 2026-12-17 02:15Z | WARNING serverC below 85% busy for 3 readings in a row with jobs pending
 2026-12-17 02:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 552580 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-17 02:20Z | box1: busy 14%, load1 4.26, workers 0, MemAvail 118 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 63%, load1 63.90, workers 41 (grid) + 58 (engine), 128 threads, MemAvail 1203 GB
+2026-12-17 02:20Z | WARNING box1 below 85% busy for 95 readings in a row with jobs pending
+2026-12-17 02:20Z | WARNING serverC below 85% busy for 4 readings in a row with jobs pending
+2026-12-17 02:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 552880 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-17 02:20Z | HOST serverC PRODUCING NOTHING (58 engine workers but 0 set-months finished in 30 min (2 samples))
