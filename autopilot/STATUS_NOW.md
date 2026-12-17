@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-17 14:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-17 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-17 14:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 597580 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-17 15:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 598480 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-17 14:45Z
+2026-12-17 15:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,7 +22,7 @@ LATEST CORES.md LINE: 2026-12-17 14:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 122.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.55, 4.77, 4.81
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.50, 3.40, 4.13
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
