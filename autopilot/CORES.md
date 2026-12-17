@@ -1,7 +1,3 @@
-2026-12-16 22:40Z | WARNING serverC below 85% busy for 324 readings in a row with jobs pending
-2026-12-16 22:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 539680 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-16 22:40Z | HOST serverC PRODUCING NOTHING (62 engine workers but 0 set-months finished in 30 min (2 samples))
-2026-12-16 22:45Z | box1: busy 15%, load1 2.64, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 63%, load1 88.37, workers 41 (grid) + 54 (engine), 128 threads, MemAvail 1205 GB
 2026-12-16 22:45Z | WARNING box1 below 85% busy for 52 readings in a row with jobs pending
 2026-12-16 22:45Z | WARNING serverC below 85% busy for 325 readings in a row with jobs pending
 2026-12-16 22:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 539980 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -299,3 +295,6 @@
 2026-12-17 04:30Z | WARNING box1 below 85% busy for 121 readings in a row with jobs pending
 2026-12-17 04:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 560680 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-17 04:30Z | HOST serverC PRODUCING NOTHING (92 engine workers but 0 set-months finished in 30 min (2 samples))
+2026-12-17 04:35Z | box1: busy 14%, load1 3.04, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 90%, load1 118.78, workers 41 (grid) + 90 (engine), 128 threads, MemAvail 1030 GB
+2026-12-17 04:35Z | WARNING box1 below 85% busy for 122 readings in a row with jobs pending
+2026-12-17 04:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 560980 s; ql_drivers alive before=31 restarted=[]; workers 0
