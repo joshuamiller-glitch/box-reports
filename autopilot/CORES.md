@@ -1,7 +1,3 @@
-2026-12-16 23:20Z | WARNING serverC below 85% busy for 332 readings in a row with jobs pending
-2026-12-16 23:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 542080 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-16 23:20Z | HOST serverC PRODUCING NOTHING (54 engine workers but 0 set-months finished in 30 min (2 samples))
-2026-12-16 23:20Z | HOST SLOT_HEAL PRODUCING NOTHING (23:16Z W-GRIDOPS SELF-HEAL: serverC engine slots 89 of 90 (or dispatcher log silent) for >=10 min with runnable lines: killing dispatcher pid(s) 1311730, supervisor restarts it (once per 30 min per ho)
 2026-12-16 23:25Z | box1: busy 15%, load1 2.56, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 59%, load1 77.73, workers 41 (grid) + 47 (engine), 128 threads, MemAvail 1207 GB
 2026-12-16 23:25Z | WARNING box1 below 85% busy for 60 readings in a row with jobs pending
 2026-12-16 23:25Z | WARNING serverC below 85% busy for 333 readings in a row with jobs pending
@@ -299,3 +295,6 @@
 2026-12-17 05:20Z | WARNING box1 below 85% busy for 131 readings in a row with jobs pending
 2026-12-17 05:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 563680 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-17 05:20Z | HOST serverC PRODUCING NOTHING (86 engine workers but 0 set-months finished in 30 min (2 samples))
+2026-12-17 05:25Z | box1: busy 15%, load1 2.78, workers 0, MemAvail 123 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 87%, load1 120.86, workers 41 (grid) + 91 (engine), 128 threads, MemAvail 1158 GB
+2026-12-17 05:25Z | WARNING box1 below 85% busy for 132 readings in a row with jobs pending
+2026-12-17 05:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 563980 s; ql_drivers alive before=31 restarted=[]; workers 0
