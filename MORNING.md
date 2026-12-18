@@ -109591,3 +109591,10 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 10:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 1016 min old (limit 8): re-running its cron command -> rc 0, file age now 1016 min
 - 10:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 11215 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 10:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 10:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 668680 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 10:31Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 10:31Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
+- 10:31Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 10:32Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 10:34Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
+- 10:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 11115 min old (limit 20): re-running its cron command -> rc 1, file age now 11115 min
