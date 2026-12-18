@@ -110429,3 +110429,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 19:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 11755 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 19:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 19:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 1556 min old (limit 8): re-running its cron command -> rc 0, file age now 1556 min
+- lead 19:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 701081 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 19:30Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 19:33Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
+- 19:34Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
