@@ -1,7 +1,3 @@
-2026-12-18 02:45Z | WARNING serverC below 85% busy for 233 readings in a row with jobs pending
-2026-12-18 02:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 640780 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-18 02:50Z | box1: busy 12%, load1 2.69, workers 0, MemAvail 121 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.02, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1429 GB
-2026-12-18 02:50Z | WARNING box1 below 85% busy for 389 readings in a row with jobs pending
 2026-12-18 02:50Z | WARNING serverC below 85% busy for 234 readings in a row with jobs pending
 2026-12-18 02:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 641080 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-18 02:55Z | box1: busy 13%, load1 2.66, workers 0, MemAvail 121 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.12, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1429 GB
@@ -298,3 +294,7 @@
 2026-12-18 09:10Z | WARNING box1 below 85% busy for 20 readings in a row with jobs pending
 2026-12-18 09:10Z | WARNING serverC below 85% busy for 310 readings in a row with jobs pending
 2026-12-18 09:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 663880 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-18 09:15Z | box1: busy 13%, load1 2.88, workers 0, MemAvail 122 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.06, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1429 GB
+2026-12-18 09:15Z | WARNING box1 below 85% busy for 21 readings in a row with jobs pending
+2026-12-18 09:15Z | WARNING serverC below 85% busy for 311 readings in a row with jobs pending
+2026-12-18 09:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 664180 s; ql_drivers alive before=31 restarted=[]; workers 0
