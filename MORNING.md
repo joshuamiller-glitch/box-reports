@@ -109059,3 +109059,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 04:39Z W-COMBO RESELECT-NYAM [loop ny-own-recent-w] HB ny-own-recent-w | step done/5 | waiting_on 30 sets | last_progress 03:29Z | pid 997487 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
 - 04:40Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 10760 min old (limit 20): re-running its cron command -> rc 1, file age now 10760 min
 - 04:40Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 666 min old (limit 8): re-running its cron command -> rc 0, file age now 666 min
+- lead 04:40Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 647680 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 04:44Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 04:45Z W-COMBO RESELECT-ASIA [loop asia-own] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 04:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
