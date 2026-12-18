@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-18 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-18 15:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-18 15:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 684880 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-18 15:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 685780 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-18 15:00Z
+2026-12-18 15:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-18 15:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 118.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 17.61, 12.98, 8.83
+Server 1 (this box): MemAvail 118.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 14.04, 11.32, 9.82
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,5 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261218_0445Z_Josh-not-idle-next-round.md 20261218_0657Z_Josh-long-record-per-book.md 20261218_1101Z_Josh-ny-trend-day-tape-entries.md 20261218_1434Z_Josh-trend-on-other-bar-types.md 20261218_1455Z_Josh-small-range-reads.md
-- lead 14:56Z INBOX 20261218_1455Z_Josh-small-range-reads.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+20261218_1101Z_Josh-ny-trend-day-tape-entries.md 20261218_1434Z_Josh-trend-on-other-bar-types.md 20261218_1455Z_Josh-small-range-reads.md 20261218_1502Z_Josh-balance-then-break.md 20261218_1510Z_Josh-aspnf-not-chasing.md
+- lead 15:10Z INBOX 20261218_1510Z_Josh-aspnf-not-chasing.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
