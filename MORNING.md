@@ -109984,3 +109984,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 14:45Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 11365 min old (limit 20): re-running its cron command -> rc 1, file age now 11365 min
 - 14:45Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 1271 min old (limit 8): re-running its cron command -> rc 0, file age now 1271 min
 - lead 14:45Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 683980 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 14:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_12262m)
+- 14:47Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 14:48Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
+- 14:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
