@@ -109500,3 +109500,10 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 09:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 09:30Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 09:30Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 09:32Z WATCHDOG fired: B/F/G
+- 09:32Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 09:33Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
+- 09:34Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
+- 09:34Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 09:34Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check
+- 09:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 961 min old (limit 8): re-running its cron command -> rc 0, file age now 961 min
