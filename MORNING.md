@@ -110243,3 +110243,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 17:30Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 11530 min old (limit 20): re-running its cron command -> rc 1, file age now 11530 min
 - 17:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 17:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 11635 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
+- 17:32Z WATCHDOG fired: B/F/G
+- 17:32Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
+- 17:33Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 17:35Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
