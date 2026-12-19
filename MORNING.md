@@ -112171,3 +112171,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 14:44Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
 - 14:44Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
 - 14:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 14:46Z WATCHDOG fired: B/F
+- 14:47Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_13702m)
+- 14:50Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 2716 min old (limit 8): re-running its cron command -> rc 0, file age now 2716 min
+- 14:50Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
