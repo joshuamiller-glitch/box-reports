@@ -112212,3 +112212,8 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 15:09Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] HB asia-own-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997421
 - 15:10Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 2736 min old (limit 8): re-running its cron command -> rc 0, file age now 2736 min
 - 15:10Z WATCHDOG fired: B/F
+- lead 15:10Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 771880 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 15:11Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 15:11Z W-COMBO RESELECT-ASIA [loop asia-own] COUNTDOWN Asia: pool 87 books (passing a+b+c+d); passed a+b+c waiting for controls 28; books fitted (stage 1) 1 of pool 87; widening (all-new prior years) 911 of 1374 books complete, 16680 set-months missing
+- 15:13Z W-COMBO RESELECT-NYPM [loop nypm-own-recent-w] HB nypm-own-recent-w | step final/6 | waiting_on 30 sets | last_progress 02:24Z | pid 997614 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 15:15Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
