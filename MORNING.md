@@ -112687,3 +112687,6 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 20:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 20:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 20:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 13255 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
+- 20:34Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 20:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 1575 min old (limit 20): re-running its cron command -> rc 1, file age now 1575 min
+- 20:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 3061 min old (limit 8): re-running its cron command -> rc 0, file age now 3061 min
