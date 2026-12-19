@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-19 12:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-19 12:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-19 12:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 762280 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-19 12:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 763180 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-19 12:30Z
+2026-12-19 12:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,7 +22,7 @@ LATEST CORES.md LINE: 2026-12-19 12:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 109.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.45, 3.79, 4.07
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.75, 4.48, 4.50
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261218_2335Z_Josh-coding-pack-for-the-voter-books.md 20261219_0015Z_Josh-parity-data-for-activity-bars.md 20261219_0053Z_Josh-rebuild-scope-books-on-corrected-rows.md 20261219_0611Z_Josh-ny-london-parity-data.md 20261219_1226Z_Josh-asia-level-books-live-table.md
-- lead 12:27Z INBOX 20261219_1226Z_Josh-asia-level-books-live-table.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
