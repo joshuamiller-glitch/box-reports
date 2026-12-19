@@ -111408,3 +111408,8 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - lead 06:12Z INBOX 20261219_0611Z_Josh-ny-london-parity-data.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
 - 06:12Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
 - 06:15Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
+- 06:17Z W-P2P (auto) fleet 0 sm/h (HEALTH), queue 204 lines, fast share 0%; PASS2_COMBINER.md present (mtime 21:29Z; last status line: The GRID's fixed-bracket tape walk (gcore2.walk1, identical rules to gcore2.sim_slice / build_chunk / run_tabl) | PASS2_HOOKS.md present (mtime 23:06Z; last status line: | 4d entry: order-book confirmed | bookconf wait_s, min_imb, levels | BUILT, RUNNING (BC1, BC2; BC inert insid); FAST_KINDS pass-2 related lines 7; Asia first look end ~23:20Z (order 1850Z; recheck W-ASIA), NY AM first looks end ?; dates (Asia/NY AM done, top N per session, base 1,214 sm/book): 50: >120d/>120d; 100
+- 06:17Z LEAD AUTO CHECK STALLED (order 2205Z): pool-complete flag set but stack finals not on the new pool: nypm(new_pool=False,finals_age_13192m)
+- 06:18Z WATCHDOG fired: B/F
+- 06:20Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 2206 min old (limit 8): re-running its cron command -> rc 0, file age now 2206 min
+- 06:20Z W-FASTLADDER (auto): identity rev B 217 of 217 sample set-months identical, 0 FAIL (rev A 52/52 identical); FAST SLOTS / ALL ENGINE SLOTS: box1 0/0 (0%) | EXACT-path slots by kind: ; fast path ON for the kinds in FAST_KINDS.txt (109 kinds); details autopilot/FAST_LADDER.md section 7.
