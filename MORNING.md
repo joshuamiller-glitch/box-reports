@@ -111432,3 +111432,8 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 06:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 06:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 12415 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 06:30Z WATCHDOG fired: B/F/G
+- 06:30Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
+- 06:30Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 06:35Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
+- 06:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 735 min old (limit 20): re-running its cron command -> rc 1, file age now 735 min
+- 06:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 2221 min old (limit 8): re-running its cron command -> rc 0, file age now 2221 min
