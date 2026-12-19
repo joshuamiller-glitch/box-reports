@@ -111073,3 +111073,4 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 02:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 02:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 02:30Z WATCHDOG fired: B/F/G
+- 02:33Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
