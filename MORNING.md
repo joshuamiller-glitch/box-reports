@@ -112779,3 +112779,4 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 21:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 21:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 3116 min old (limit 8): re-running its cron command -> rc 0, file age now 3116 min
 - 21:30Z WATCHDOG fired: B/F
+- lead 21:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 794680 s; ql_drivers alive before=31 restarted=[]; workers 0
