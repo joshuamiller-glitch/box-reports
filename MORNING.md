@@ -113968,3 +113968,8 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 10:38Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
 - 10:39Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 10:39Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check
 - 10:40Z WATCHDOG fired: B/F/G
+- 10:42Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
+- 10:43Z W-COMBO RESELECT-NYPM [loop nypm-own-recent] HB nypm-own-recent | step final/2 | waiting_on 7 sets | queued_or_running 7 | last_progress 02:24Z | pid 997389
+- 10:44Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] HB asia-own-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997421
+- 10:45Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 3911 min old (limit 8): re-running its cron command -> rc 0, file age now 3911 min
+- 10:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
