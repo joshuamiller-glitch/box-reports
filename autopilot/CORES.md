@@ -1,6 +1,3 @@
-2026-12-20 11:00Z | box1: busy 11%, load1 2.41, workers 0, MemAvail 110 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.16, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
-2026-12-20 11:00Z | WARNING box1 below 85% busy for 560 readings in a row with jobs pending
-2026-12-20 11:00Z | WARNING serverC below 85% busy for 908 readings in a row with jobs pending
 2026-12-20 11:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 843280 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-20 11:05Z | box1: busy 16%, load1 2.70, workers 0, MemAvail 110 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.01, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-20 11:05Z | WARNING box1 below 85% busy for 561 readings in a row with jobs pending
@@ -299,3 +296,5 @@
 2026-12-20 17:10Z | box1: busy 100%, load1 49.44, workers 12, MemAvail 96 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.08, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-20 17:10Z | WARNING serverC below 85% busy for 982 readings in a row with jobs pending
 2026-12-20 17:10Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-20 17:15Z | box1: busy 92%, load1 25.69, workers 2, MemAvail 107 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.06, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-20 17:15Z | WARNING serverC below 85% busy for 983 readings in a row with jobs pending
