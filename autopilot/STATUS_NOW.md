@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-20 16:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-20 16:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-20 16:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 863080 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-20 16:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 863980 s; ql_drivers alive before=31 restarted=[]; workers 10
 
 ## UTC TIME WRITTEN
-2026-12-20 16:30Z
+2026-12-20 16:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-20 16:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 108.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.52, 3.45, 4.54
-  by tag: 
+Server 1 (this box): MemAvail 96.3 GB; live reservations 0 (0 GB); workers 10, of which TP-adopted 10 (RSS 10.9 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 21.74, 19.19, 11.79
+  by tag: REST quota 0 running 10 hungry False RSS 10.9 GB PSS 9.5 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261220_0306Z_Josh-asia-seven-voter-adds.md 20261220_0400Z_Josh-as-of-pools.md 20261220_1348Z_Josh-b9e46f23a-one-entry-per-session.md 20261220_1359Z_Josh-bar-row-definitions-for-pool-books.md 20261220_1542Z_Josh-parity-data-for-price-rows.md
+20261220_0400Z_Josh-as-of-pools.md 20261220_1348Z_Josh-b9e46f23a-one-entry-per-session.md 20261220_1359Z_Josh-bar-row-definitions-for-pool-books.md 20261220_1542Z_Josh-parity-data-for-price-rows.md 20261220_1630Z_Josh-live-books-without-each-filter.md
