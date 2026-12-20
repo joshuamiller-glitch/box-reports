@@ -114712,3 +114712,5 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 18:39Z W-COMBO RESELECT-NYAM [loop ny-own-recent-w] HB ny-own-recent-w | step done/5 | waiting_on 30 sets | last_progress 03:29Z | pid 997487 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
 - 18:39Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
 - 18:40Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 2900 min old (limit 20): re-running its cron command -> rc 1, file age now 2900 min
+- 18:44Z WATCHDOG fired: B/F
+- 18:45Z W-EXITENG (auto): n/a | EXE set-months DONE 885, queued lines 13922 | identity: n/a | next: n/a
