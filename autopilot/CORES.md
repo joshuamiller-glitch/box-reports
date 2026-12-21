@@ -298,3 +298,4 @@
 2026-12-21 16:10Z | WARNING box1 below 85% busy for 275 readings in a row with jobs pending
 2026-12-21 16:10Z | WARNING serverC below 85% busy for 1258 readings in a row with jobs pending
 2026-12-21 16:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 948280 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-21 16:10Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
