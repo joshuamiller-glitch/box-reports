@@ -115777,3 +115777,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 06:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 15295 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 06:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 06:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 06:32Z W-COMBO RESELECT-ASIA [loop asia-stay-w] HB asia-stay-w | step done/1 | waiting_on 30 sets | last_progress 03:29Z | pid 997867 | basis b [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 06:33Z W-COMBO RESELECT-ASIA [loop asia-own-recent-w] HB asia-own-recent-w | step done/1 | waiting_on 30 sets | last_progress 03:29Z | pid 997453 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 06:34Z WATCHDOG fired: B/F/G
+- 06:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 5101 min old (limit 8): re-running its cron command -> rc 0, file age now 5101 min
