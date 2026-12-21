@@ -1,7 +1,3 @@
-2026-12-21 11:55Z | WARNING box1 below 85% busy for 224 readings in a row with jobs pending
-2026-12-21 11:55Z | WARNING serverC below 85% busy for 1207 readings in a row with jobs pending
-2026-12-21 11:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 932980 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-21 12:00Z | box1: busy 16%, load1 5.76, workers 0, MemAvail 99 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.08, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-21 12:00Z | WARNING box1 below 85% busy for 225 readings in a row with jobs pending
 2026-12-21 12:00Z | WARNING serverC below 85% busy for 1208 readings in a row with jobs pending
 2026-12-21 12:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 933280 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +294,8 @@
 2026-12-21 18:05Z | WARNING box1 below 85% busy for 298 readings in a row with jobs pending
 2026-12-21 18:05Z | WARNING serverC below 85% busy for 1281 readings in a row with jobs pending
 2026-12-21 18:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 955181 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-21 18:10Z | box1: busy 27%, load1 7.88, workers 0, MemAvail 88 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.15, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-21 18:10Z | WARNING box1 below 85% busy for 299 readings in a row with jobs pending
+2026-12-21 18:10Z | WARNING serverC below 85% busy for 1282 readings in a row with jobs pending
+2026-12-21 18:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 955480 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-21 18:10Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
