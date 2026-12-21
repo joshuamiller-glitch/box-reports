@@ -115327,3 +115327,6 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 01:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 14995 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 01:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 01:32Z WATCHDOG fired: B/F
+- LEAD TO JOSH (2026-12-21T01:32:03Z) daily data top-up STOPPED rc=2 (guard: run <= $25, per request <= $25, disk reserve 60 GB); nothing further bought; see <tmp>
+- 01:34Z W-COMBO RESELECT-LONDON [loop london-stay-w] HB london-stay-w | step done/1 | waiting_on 30 sets | last_progress 02:24Z | pid 998829 | basis b [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
