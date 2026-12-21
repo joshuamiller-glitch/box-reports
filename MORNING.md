@@ -117054,3 +117054,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 20:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 20:20Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE: 
 - 20:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 20:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 20:31Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
+- 20:32Z WATCHDOG fired: B/F
+- 20:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 4455 min old (limit 20): re-running its cron command -> rc 1, file age now 4455 min
+- 20:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 5941 min old (limit 8): re-running its cron command -> rc 0, file age now 5941 min
