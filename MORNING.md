@@ -117518,3 +117518,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 01:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 01:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 16435 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 01:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 01:32Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 01:32Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 01:34Z WATCHDOG fired: B/F/G
+- 01:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 6241 min old (limit 8): re-running its cron command -> rc 0, file age now 6241 min
