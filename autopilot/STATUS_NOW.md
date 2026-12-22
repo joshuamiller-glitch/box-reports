@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-22 17:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-22 17:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-22 17:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1039480 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-22 17:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1040380 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-22 17:30Z
+2026-12-22 17:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-22 17:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 56.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 10.69, 9.34, 8.55
+Server 1 (this box): MemAvail 67.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 13.08, 19.20, 16.68
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,5 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261222_1507Z_Josh-wide-sets-300.md 20261222_1722Z_Josh-cross-product-votes.md 20261222_1724Z_Josh-index-books-as-voters.md 20261222_1724Z_Josh-add-crude-bond-books.md 20261222_1725Z_Josh-product-books-trade-own-micros.md
-- lead 17:25Z INBOX 20261222_1724Z_Josh-add-crude-bond-books.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-- lead 17:26Z INBOX 20261222_1725Z_Josh-product-books-trade-own-micros.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
