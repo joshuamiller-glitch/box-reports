@@ -117427,3 +117427,8 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 00:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 00:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 00:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 6176 min old (limit 8): re-running its cron command -> rc 0, file age now 6176 min
+- lead 00:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 978280 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 00:31Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
+- 00:31Z W-COMBO RESELECT-NYAM [loop ny-own-recent] HB ny-own-recent | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997355
+- 00:31Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 00:31Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 00:31Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check
