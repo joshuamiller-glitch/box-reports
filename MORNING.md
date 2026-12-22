@@ -118690,3 +118690,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 14:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 17215 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
 - 14:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 7016 min old (limit 8): re-running its cron command -> rc 0, file age now 7016 min
 - 14:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 14:30Z W-COMBO RESELECT-NYAM [loop ny-own-recent-w] HB ny-own-recent-w | step done/5 | waiting_on 30 sets | last_progress 03:29Z | pid 997487 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 14:32Z WATCHDOG fired: B/F
+- 14:32Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 14:33Z W-BRKT BA settling run: 40541 of 510 set-months landed (page autopilot/BRACKET_SHAPES... BRACKET_SETTLING_BA.md refreshed)
+- 14:34Z HB brackets | step screen 9600/9792 sm landed, stage-2 winners queued/complete/passed 26/24/3 | waiting_on 192 sets | queued_or_running 0 | last_progress 12:34Z | driver pid 3902940 cycle pid 1146732 | 14:34Z | walk-forward winner books: shape set-months landed 14976 / 14976 | WARNING waiting_on > 0 with nothing queued: driver check
+- 14:34Z W-COMBO RESELECT-ASIA [loop asia-own-recent] HB asia-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997353
