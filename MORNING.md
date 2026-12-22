@@ -118418,3 +118418,7 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 11:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 11:30Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 6836 min old (limit 8): re-running its cron command -> rc 0, file age now 6836 min
 - 11:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- lead 11:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1017880 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 11:31Z W-COMBO RESELECT-ASIA [loop asia-own-l3g] HB asia-own-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997421
+- 11:31Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 11:35Z W-PROOF feeder_rerun: ny_refill file refill_state.json is 5355 min old (limit 20): re-running its cron command -> rc 1, file age now 5355 min
