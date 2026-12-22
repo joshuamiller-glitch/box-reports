@@ -118148,3 +118148,9 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 08:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 08:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE: 
 - 08:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 08:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 08:30Z W-COMBO RESELECT-LONDON [loop london-stay] HB london-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997551
+- 08:33Z W-COMBO RESELECT-ASIA [loop asia-own] HB asia-own | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997354
+- 08:33Z W-COMBO RESELECT-ASIA [loop asia-own] HB widening | step as 735 of 735 unaffected books complete; ny 321 of 1037 unaffected books complete; fitted proposals seen 3 merged 1 rejected 0; pool 87, waiting controls 28 | waiting_on 26700 set-months | queued_or_running 0 | last_progress 04:30Z | pid 997354
+- 08:35Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 08:35Z W-COMBO RESELECT-LONDON [loop london-own-recent] HB london-own-recent | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 02:24Z | pid 997357
+- 08:35Z W-PROOF feeder_rerun: PLUMBING slot_heal.py file slot_heal_state.json is 6661 min old (limit 8): re-running its cron command -> rc 0, file age now 6661 min
