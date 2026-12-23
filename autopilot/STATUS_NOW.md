@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-23 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-23 15:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-23 15:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1116880 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-23 15:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1117780 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-23 15:00Z
+2026-12-23 15:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-23 15:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 64.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 10.45, 12.22, 12.72
+Server 1 (this box): MemAvail 57.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 9.36, 14.29, 14.62
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,5 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261222_2202Z_Josh-extend-ny-xmarket-lists.md 20261223_0201Z_Josh-zn-london-top10-definitions.md 20261223_1447Z_Josh-nikkei-books-asia-voters.md 20261223_1455Z_Josh-delta-order-flow-book-each-session.md 20261223_1455Z_Josh-note-6J-pack-reads-fine.md
-- lead 14:56Z INBOX 20261223_1455Z_Josh-delta-order-flow-book-each-session.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
-- lead 14:56Z INBOX 20261223_1455Z_Josh-note-6J-pack-reads-fine.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
