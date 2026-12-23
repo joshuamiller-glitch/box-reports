@@ -1,7 +1,3 @@
-2026-12-22 18:00Z | WARNING box1 below 85% busy for 33 readings in a row with jobs pending
-2026-12-22 18:00Z | WARNING serverC below 85% busy for 1568 readings in a row with jobs pending
-2026-12-22 18:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1041281 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-22 18:00Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
 2026-12-22 18:05Z | box1: busy 37%, load1 7.92, workers 0, MemAvail 72 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-22 18:05Z | WARNING box1 below 85% busy for 34 readings in a row with jobs pending
 2026-12-22 18:05Z | WARNING serverC below 85% busy for 1569 readings in a row with jobs pending
@@ -298,3 +294,7 @@
 2026-12-23 00:30Z | WARNING box1 below 85% busy for 16 readings in a row with jobs pending
 2026-12-23 00:30Z | WARNING serverC below 85% busy for 1646 readings in a row with jobs pending
 2026-12-23 00:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1064680 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-23 00:35Z | box1: busy 60%, load1 13.17, workers 0, MemAvail 61 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.01, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-23 00:35Z | WARNING box1 below 85% busy for 17 readings in a row with jobs pending
+2026-12-23 00:35Z | WARNING serverC below 85% busy for 1647 readings in a row with jobs pending
+2026-12-23 00:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1064980 s; ql_drivers alive before=31 restarted=[]; workers 0
