@@ -1,12 +1,3 @@
-2026-12-22 19:10Z | box1: busy 67%, load1 23.16, workers 0, MemAvail 48 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.08, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
-2026-12-22 19:10Z | WARNING box1 below 85% busy for 47 readings in a row with jobs pending
-2026-12-22 19:10Z | WARNING serverC below 85% busy for 1582 readings in a row with jobs pending
-2026-12-22 19:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1045480 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-22 19:10Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
-2026-12-22 19:15Z | box1: busy 50%, load1 16.72, workers 0, MemAvail 47 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
-2026-12-22 19:15Z | WARNING box1 below 85% busy for 48 readings in a row with jobs pending
-2026-12-22 19:15Z | WARNING serverC below 85% busy for 1583 readings in a row with jobs pending
-2026-12-22 19:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1045780 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-22 19:20Z | box1: busy 58%, load1 20.50, workers 0, MemAvail 38 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.18, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-22 19:20Z | WARNING box1 below 85% busy for 49 readings in a row with jobs pending
 2026-12-22 19:20Z | WARNING serverC below 85% busy for 1584 readings in a row with jobs pending
@@ -299,3 +290,11 @@
 2026-12-23 01:40Z | WARNING serverC below 85% busy for 1660 readings in a row with jobs pending
 2026-12-23 01:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1068880 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-23 01:40Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-23 01:45Z | box1: busy 29%, load1 7.71, workers 0, MemAvail 50 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-23 01:45Z | WARNING box1 below 85% busy for 31 readings in a row with jobs pending
+2026-12-23 01:45Z | WARNING serverC below 85% busy for 1661 readings in a row with jobs pending
+2026-12-23 01:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1069180 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-23 01:50Z | box1: busy 25%, load1 7.04, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-23 01:50Z | WARNING box1 below 85% busy for 32 readings in a row with jobs pending
+2026-12-23 01:50Z | WARNING serverC below 85% busy for 1662 readings in a row with jobs pending
+2026-12-23 01:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1069480 s; ql_drivers alive before=31 restarted=[]; workers 0
