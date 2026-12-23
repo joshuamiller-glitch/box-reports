@@ -1,7 +1,3 @@
-2026-12-23 13:30Z | WARNING box1 below 85% busy for 172 readings in a row with jobs pending
-2026-12-23 13:30Z | WARNING serverC below 85% busy for 1802 readings in a row with jobs pending
-2026-12-23 13:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1111480 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-23 13:35Z | box1: busy 31%, load1 7.48, workers 0, MemAvail 63 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-23 13:35Z | WARNING box1 below 85% busy for 173 readings in a row with jobs pending
 2026-12-23 13:35Z | WARNING serverC below 85% busy for 1803 readings in a row with jobs pending
 2026-12-23 13:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1111780 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +294,7 @@
 2026-12-23 19:35Z | WARNING box1 below 85% busy for 245 readings in a row with jobs pending
 2026-12-23 19:35Z | WARNING serverC below 85% busy for 1875 readings in a row with jobs pending
 2026-12-23 19:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1133380 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-23 19:40Z | box1: busy 18%, load1 3.75, workers 0, MemAvail 69 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.08, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-23 19:40Z | WARNING box1 below 85% busy for 246 readings in a row with jobs pending
+2026-12-23 19:40Z | WARNING serverC below 85% busy for 1876 readings in a row with jobs pending
+2026-12-23 19:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1133680 s; ql_drivers alive before=31 restarted=[]; workers 0
