@@ -121472,3 +121472,6 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 20:30Z W-SHORT status (cron): deeper rungs (3,340 cell-stages issued Asia+NY AM): SURVIVOR_COUNTS.md refreshed 20:21Z; stale-level re-run: Dallas stale real 12 null1 0; Frankfurt stale real 1660 null1 1396; Singapore stale real 1657 null1 776;  ENGINE_RATE: 
 - 20:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 20:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
+- 20:32Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] COUNTDOWN NY AM: pool 42 books (passing a+b+c+d); passed a+b+c waiting for controls 0; books fitted (stage 1) 0 of pool 42; widening (all-new prior years) 351 of 1500 books complete, 42888 set-months missing
+- 20:33Z W-COMBO RESELECT-NYPM [loop nypm-own-recent-w] HB nypm-own-recent-w | step final/6 | waiting_on 30 sets | last_progress 02:24Z | pid 997614 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 20:34Z WATCHDOG fired: B/F/G
