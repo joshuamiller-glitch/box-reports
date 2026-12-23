@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-23 22:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-23 22:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-23 22:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1143880 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-23 22:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1144780 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-23 22:30Z
+2026-12-23 22:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-23 22:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 61.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 5.78, 6.22, 6.54
+Server 1 (this box): MemAvail 62.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.14, 6.61, 7.24
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261223_1928Z_Josh-walk-three-flow-books-full-tape.md 20261223_2057Z_Josh-yen-asia-top30-definitions.md 20261223_2057Z_Josh-yen-definitions-FIRST-now.md 20261223_2153Z_Josh-extend-6J-series-weekly.md 20261223_2209Z_Josh-what-makes-NP-DELTA-steady-port-to-all-sessions.md
+20261223_2057Z_Josh-yen-asia-top30-definitions.md 20261223_2057Z_Josh-yen-definitions-FIRST-now.md 20261223_2153Z_Josh-extend-6J-series-weekly.md 20261223_2209Z_Josh-what-makes-NP-DELTA-steady-port-to-all-sessions.md 20261223_2230Z_Josh-answer-NP-DELTA-live-bracket-is-60-60.md
