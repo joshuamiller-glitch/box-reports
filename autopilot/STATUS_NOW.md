@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-24 04:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-24 05:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-24 04:45Z | WARNING serverC below 85% busy for 1985 readings in a row with jobs pending
+LATEST CORES.md LINE: 2026-12-24 05:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1167280 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-24 04:45Z
+2026-12-24 05:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-24 04:45Z | WARNING serverC below 85% busy for 198
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 61.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 7.21, 17.75, 15.34
+Server 1 (this box): MemAvail 62.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 6.99, 14.23, 15.33
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261223_2301Z_Josh-up20-first-raw-vs-live-filtered.md 20261224_0058Z_Josh-sizers-do-they-size-the-right-trades.md 20261224_0126Z_Josh-asia-books-agree-size-and-late-entry.md 20261224_0234Z_Josh-profit-trail-on-wide-target-asia-books.md 20261224_0427Z_Josh-NP-DELTA-idea-per-session-windows-and-bar-types.md
+20261224_0126Z_Josh-asia-books-agree-size-and-late-entry.md 20261224_0234Z_Josh-profit-trail-on-wide-target-asia-books.md 20261224_0427Z_Josh-NP-DELTA-idea-per-session-windows-and-bar-types.md 20261224_0449Z_Josh-trend-line-per-BOOK-not-per-session.md 20261224_0452Z_Josh-session-level-settings-tested-per-BOOK.md
