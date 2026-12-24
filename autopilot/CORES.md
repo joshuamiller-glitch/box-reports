@@ -1,7 +1,3 @@
-2026-12-24 05:35Z | WARNING box1 below 85% busy for 2 readings in a row with jobs pending
-2026-12-24 05:35Z | WARNING serverC below 85% busy for 1995 readings in a row with jobs pending
-2026-12-24 05:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1169380 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-24 05:40Z | box1: busy 19%, load1 3.62, workers 0, MemAvail 63 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-24 05:40Z | WARNING box1 below 85% busy for 3 readings in a row with jobs pending
 2026-12-24 05:40Z | WARNING serverC below 85% busy for 1996 readings in a row with jobs pending
 2026-12-24 05:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1169680 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +294,7 @@
 2026-12-24 12:15Z | WARNING box1 below 85% busy for 47 readings in a row with jobs pending
 2026-12-24 12:15Z | WARNING serverC below 85% busy for 2075 readings in a row with jobs pending
 2026-12-24 12:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1193380 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-24 12:20Z | box1: busy 12%, load1 2.11, workers 0, MemAvail 63 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.01, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-24 12:20Z | WARNING box1 below 85% busy for 48 readings in a row with jobs pending
+2026-12-24 12:20Z | WARNING serverC below 85% busy for 2076 readings in a row with jobs pending
+2026-12-24 12:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1193680 s; ql_drivers alive before=31 restarted=[]; workers 0
