@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-24 00:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-24 01:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-24 00:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1151980 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-24 01:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1152880 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-24 00:45Z
+2026-12-24 01:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -22,7 +22,7 @@ LATEST CORES.md LINE: 2026-12-24 00:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 
 ## EACH SERVER
 Server 1 (this box): MemAvail 64.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 1.90, 3.82, 5.40
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 3.17, 3.05, 3.89
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261223_2057Z_Josh-yen-definitions-FIRST-now.md 20261223_2153Z_Josh-extend-6J-series-weekly.md 20261223_2209Z_Josh-what-makes-NP-DELTA-steady-port-to-all-sessions.md 20261223_2230Z_Josh-answer-NP-DELTA-live-bracket-is-60-60.md 20261223_2301Z_Josh-up20-first-raw-vs-live-filtered.md
+20261223_2153Z_Josh-extend-6J-series-weekly.md 20261223_2209Z_Josh-what-makes-NP-DELTA-steady-port-to-all-sessions.md 20261223_2230Z_Josh-answer-NP-DELTA-live-bracket-is-60-60.md 20261223_2301Z_Josh-up20-first-raw-vs-live-filtered.md 20261224_0058Z_Josh-sizers-do-they-size-the-right-trades.md
+- lead 00:59Z INBOX 20261224_0058Z_Josh-sizers-do-they-size-the-right-trades.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action
