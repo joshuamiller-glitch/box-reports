@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-24 04:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-24 04:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-24 04:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1165480 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-24 04:45Z | WARNING serverC below 85% busy for 1985 readings in a row with jobs pending
 
 ## UTC TIME WRITTEN
-2026-12-24 04:30Z
+2026-12-24 04:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-24 04:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 60.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.53, 3.99, 4.19
+Server 1 (this box): MemAvail 61.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 7.21, 17.75, 15.34
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261223_2301Z_Josh-up20-first-raw-vs-live-filtered.md 20261224_0058Z_Josh-sizers-do-they-size-the-right-trades.md 20261224_0126Z_Josh-asia-books-agree-size-and-late-entry.md 20261224_0234Z_Josh-profit-trail-on-wide-target-asia-books.md 20261224_0427Z_Josh-NP-DELTA-idea-per-session-windows-and-bar-types.md
-- lead 04:27Z INBOX 20261224_0427Z_Josh-NP-DELTA-idea-per-session-windows-and-bar-types.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs
