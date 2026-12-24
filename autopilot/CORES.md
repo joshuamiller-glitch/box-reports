@@ -1,6 +1,3 @@
-2026-12-24 10:25Z | WARNING box1 below 85% busy for 25 readings in a row with jobs pending
-2026-12-24 10:25Z | WARNING serverC below 85% busy for 2053 readings in a row with jobs pending
-2026-12-24 10:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1186780 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-24 10:30Z | box1: busy 11%, load1 2.59, workers 0, MemAvail 63 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.08, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-24 10:30Z | WARNING box1 below 85% busy for 26 readings in a row with jobs pending
 2026-12-24 10:30Z | WARNING serverC below 85% busy for 2054 readings in a row with jobs pending
@@ -298,3 +295,6 @@
 2026-12-24 20:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1222480 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-24 20:25Z | box1: busy 96%, load1 34.86, workers 0, MemAvail 45 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 20:30Z | box1: busy 89%, load1 34.26, workers 0, MemAvail 34 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-24 20:35Z | box1: busy 95%, load1 36.25, workers 0, MemAvail 44 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-24 20:40Z | box1: busy 90%, load1 29.98, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-24 20:45Z | box1: busy 70%, load1 20.22, workers 0, MemAvail 48 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
