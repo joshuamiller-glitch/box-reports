@@ -122023,3 +122023,13 @@ LEAD 21:50Z 12 Dec: *** THIS IS THE LAST POST IN MORNING.md: THE NEW DAILY LOG I
 - 02:30Z W-SHORT table landed/refreshed: calb_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 02:30Z W-SHORT table landed/refreshed: family_block.md (see SURVIVOR_COUNTS.md CALIBRATION sections)
 - 02:30Z W-NYENG (cron status line, every 30 min) NY AM D8 page 19375 min old (D8_SPEC_STATUS.md); ; ladder pending_r5 lines 509914
+- lead 02:30Z box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1158280 s; ql_drivers alive before=31 restarted=[]; workers 0
+- 02:32Z W-COMBO RESELECT-ASIA [loop asia-stay-w] HB asia-stay-w | step done/1 | waiting_on 30 sets | last_progress 03:29Z | pid 997867 | basis b [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 02:33Z W-COMBO RESELECT-ASIA [loop asia-own-recent-w] HB asia-own-recent-w | step done/1 | waiting_on 30 sets | last_progress 03:29Z | pid 997453 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- 02:33Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] COUNTDOWN NY AM: pool 42 books (passing a+b+c+d); passed a+b+c waiting for controls 0; books fitted (stage 1) 0 of pool 42; widening (all-new prior years) 351 of 1500 books complete, 42888 set-months missing
+- 02:33Z W-COMBO RESELECT-NYAM [loop ny-own-l3g] HB ny-own-l3g | step done/5 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997486
+- 02:34Z WATCHDOG fired: B/F/G
+- 02:34Z W-COMBO RESELECT-ASIA [loop asia-stay-l3g] HB asia-stay-l3g | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997454
+- 02:34Z W-COMBO RESELECT-ASIA [loop asia-stay] HB asia-stay | step done/1 | waiting_on 0 sets | queued_or_running 0 | last_progress 03:29Z | pid 997356
+- 02:34Z W-COMBO RESELECT-NYPM [loop nypm-own-recent-w] HB nypm-own-recent-w | step final/6 | waiting_on 30 sets | last_progress 02:24Z | pid 997614 | basis a [x4-LOTS ENGINE RUNS ARE NOT LINEAR vs the 1-lot sets (calibration 2, 15:08Z: size-dependent fills, L6M -14%, prior years -21..-31% per lot-unit); compare weighted engine runs with the equal-weight x4-lots calibration set, not with the lot-1 set]
+- lead 02:34Z INBOX 20261224_0234Z_Josh-profit-trail-on-wide-target-asia-books.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
