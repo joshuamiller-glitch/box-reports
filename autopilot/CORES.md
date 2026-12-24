@@ -1,5 +1,3 @@
-2026-12-24 07:45Z | box1: busy 97%, load1 30.47, workers 0, MemAvail 59 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.06, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
-2026-12-24 07:45Z | WARNING serverC below 85% busy for 2021 readings in a row with jobs pending
 2026-12-24 07:50Z | box1: busy 63%, load1 25.87, workers 0, MemAvail 57 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.12, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-24 07:50Z | WARNING serverC below 85% busy for 2022 readings in a row with jobs pending
 2026-12-24 07:55Z | box1: busy 36%, load1 4.80, workers 0, MemAvail 63 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
@@ -298,3 +296,5 @@
 2026-12-24 14:20Z | WARNING box1 below 85% busy for 72 readings in a row with jobs pending
 2026-12-24 14:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1200880 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-24 14:25Z | box1: busy 97%, load1 31.74, workers 0, MemAvail 59 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-24 14:30Z | box1: busy 40%, load1 8.09, workers 0, MemAvail 59 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-24 14:35Z | box1: busy 88%, load1 51.10, workers 0, MemAvail 55 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
