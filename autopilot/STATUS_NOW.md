@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-24 04:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-24 04:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-24 04:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1164580 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-24 04:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1165480 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-24 04:15Z
+2026-12-24 04:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-24 04:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 63.7 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 2.66, 3.95, 4.23
+Server 1 (this box): MemAvail 60.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.53, 3.99, 4.19
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261223_2230Z_Josh-answer-NP-DELTA-live-bracket-is-60-60.md 20261223_2301Z_Josh-up20-first-raw-vs-live-filtered.md 20261224_0058Z_Josh-sizers-do-they-size-the-right-trades.md 20261224_0126Z_Josh-asia-books-agree-size-and-late-entry.md 20261224_0234Z_Josh-profit-trail-on-wide-target-asia-books.md
+20261223_2301Z_Josh-up20-first-raw-vs-live-filtered.md 20261224_0058Z_Josh-sizers-do-they-size-the-right-trades.md 20261224_0126Z_Josh-asia-books-agree-size-and-late-entry.md 20261224_0234Z_Josh-profit-trail-on-wide-target-asia-books.md 20261224_0427Z_Josh-NP-DELTA-idea-per-session-windows-and-bar-types.md
+- lead 04:27Z INBOX 20261224_0427Z_Josh-NP-DELTA-idea-per-session-windows-and-bar-types.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs
