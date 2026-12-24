@@ -1,7 +1,3 @@
-2026-12-23 18:20Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
-2026-12-23 18:25Z | box1: busy 24%, load1 6.92, workers 0, MemAvail 51 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.01, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
-2026-12-23 18:25Z | WARNING box1 below 85% busy for 231 readings in a row with jobs pending
-2026-12-23 18:25Z | WARNING serverC below 85% busy for 1861 readings in a row with jobs pending
 2026-12-23 18:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1129180 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-23 18:30Z | box1: busy 18%, load1 5.08, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
 2026-12-23 18:30Z | WARNING box1 below 85% busy for 232 readings in a row with jobs pending
@@ -298,3 +294,7 @@
 2026-12-24 00:30Z | WARNING box1 below 85% busy for 304 readings in a row with jobs pending
 2026-12-24 00:30Z | WARNING serverC below 85% busy for 1934 readings in a row with jobs pending
 2026-12-24 00:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1151081 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-24 00:35Z | box1: busy 14%, load1 3.14, workers 0, MemAvail 64 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: busy 0%, load1 0.00, workers 1 (grid) + 0 (engine), 128 threads, MemAvail 1428 GB
+2026-12-24 00:35Z | WARNING box1 below 85% busy for 305 readings in a row with jobs pending
+2026-12-24 00:35Z | WARNING serverC below 85% busy for 1935 readings in a row with jobs pending
+2026-12-24 00:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1151380 s; ql_drivers alive before=31 restarted=[]; workers 0
