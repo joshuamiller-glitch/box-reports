@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-24 18:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-24 18:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-24 18:00Z | box1: busy 93%, load1 29.48, workers 0, MemAvail 44 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-24 18:15Z | box1: busy 77%, load1 22.34, workers 0, MemAvail 45 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-24 18:00Z
+2026-12-24 18:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-24 18:00Z | box1: busy 93%, load1 29.48, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 43.4 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 29.48, 35.47, 38.58
+Server 1 (this box): MemAvail 44.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 22.34, 28.85, 33.99
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261224_1529Z_Josh-asia-book-agreement-with-more-streams.md 20261224_1533Z_Josh-addendum-asia-voters-picked-like-live-books.md 20261224_1535Z_Josh-asia-voters-picked-as-voters-TOP-PRIORITY.md 20261224_1537Z_Josh-note-deliver-a-pick-per-item-not-a-no.md 20261224_1607Z_Josh-answer-which-asia-copy-and-restate.md
+20261224_1533Z_Josh-addendum-asia-voters-picked-like-live-books.md 20261224_1535Z_Josh-asia-voters-picked-as-voters-TOP-PRIORITY.md 20261224_1537Z_Josh-note-deliver-a-pick-per-item-not-a-no.md 20261224_1607Z_Josh-answer-which-asia-copy-and-restate.md 20261224_1814Z_Josh-answers-and-next-after-voter-result.md
+- lead 18:15Z INBOX 20261224_1814Z_Josh-answers-and-next-after-voter-result.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
