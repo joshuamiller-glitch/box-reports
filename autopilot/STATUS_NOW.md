@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-24 23:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-24 23:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-24 23:15Z | box1: busy 100%, load1 55.55, workers 0, MemAvail 41 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-24 23:30Z | box1: busy 52%, load1 11.64, workers 0, MemAvail 61 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-24 23:15Z
+2026-12-24 23:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-24 23:15Z | box1: busy 100%, load1 55.55, workers 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 41.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 55.55, 51.56, 36.94
+Server 1 (this box): MemAvail 61.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 11.64, 34.17, 39.59
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261224_1537Z_Josh-note-deliver-a-pick-per-item-not-a-no.md 20261224_1607Z_Josh-answer-which-asia-copy-and-restate.md 20261224_1814Z_Josh-answers-and-next-after-voter-result.md 20261224_2036Z_Josh-asia-weed-out-bad-entries-what-a-trader-would-check.md 20261224_2039Z_Josh-nyam-order-flow-setup-find-it-safety-stop-and-opening-drive.md
+20261224_1814Z_Josh-answers-and-next-after-voter-result.md 20261224_2036Z_Josh-asia-weed-out-bad-entries-what-a-trader-would-check.md 20261224_2039Z_Josh-nyam-order-flow-setup-find-it-safety-stop-and-opening-drive.md 20261224_2317Z_Josh-answers-brackets-lab-results-and-next.md 20261224_2325Z_Josh-fix-the-data-problem-first-then-order-flow-books.md
