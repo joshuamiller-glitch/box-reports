@@ -1,7 +1,3 @@
-2026-12-24 17:30Z | box1: busy 100%, load1 44.45, workers 0, MemAvail 42 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-24 17:35Z | box1: busy 100%, load1 47.42, workers 0, MemAvail 40 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-24 17:40Z | box1: busy 100%, load1 45.96, workers 0, MemAvail 41 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-24 17:45Z | box1: busy 100%, load1 38.29, workers 0, MemAvail 40 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 17:50Z | box1: busy 98%, load1 30.88, workers 0, MemAvail 41 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 17:55Z | box1: busy 98%, load1 45.16, workers 0, MemAvail 39 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 18:00Z | box1: busy 93%, load1 29.48, workers 0, MemAvail 44 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -299,3 +295,6 @@
 2026-12-25 05:30Z | WARNING box1 below 85% busy for 3 readings in a row with jobs pending
 2026-12-25 05:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1255480 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-25 05:30Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-25 05:35Z | box1: busy 46%, load1 11.10, workers 0, MemAvail 50 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-25 05:35Z | WARNING box1 below 85% busy for 4 readings in a row with jobs pending
+2026-12-25 05:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1255780 s; ql_drivers alive before=31 restarted=[]; workers 0
