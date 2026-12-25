@@ -1,6 +1,3 @@
-2026-12-24 21:25Z | box1: busy 82%, load1 32.26, workers 0, MemAvail 44 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-24 21:25Z | WARNING box1 below 85% busy for 2 readings in a row with jobs pending
-2026-12-24 21:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1226380 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-24 21:30Z | box1: busy 86%, load1 42.84, workers 0, MemAvail 46 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 21:35Z | box1: busy 84%, load1 32.02, workers 0, MemAvail 46 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 21:40Z | box1: busy 79%, load1 29.41, workers 0, MemAvail 45 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -298,3 +295,6 @@
 2026-12-25 07:20Z | box1: busy 70%, load1 21.55, workers 0, MemAvail 33 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-25 07:20Z | WARNING box1 below 85% busy for 15 readings in a row with jobs pending
 2026-12-25 07:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1262080 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-25 07:25Z | box1: busy 68%, load1 24.71, workers 0, MemAvail 32 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-25 07:25Z | WARNING box1 below 85% busy for 16 readings in a row with jobs pending
+2026-12-25 07:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1262380 s; ql_drivers alive before=31 restarted=[]; workers 0
