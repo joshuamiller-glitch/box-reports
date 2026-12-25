@@ -1,6 +1,3 @@
-2026-12-24 23:15Z | box1: busy 100%, load1 55.55, workers 0, MemAvail 41 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-24 23:20Z | box1: busy 98%, load1 41.30, workers 0, MemAvail 39 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-24 23:25Z | box1: busy 97%, load1 67.38, workers 0, MemAvail 42 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 23:30Z | box1: busy 52%, load1 11.64, workers 0, MemAvail 61 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 23:35Z | box1: busy 34%, load1 8.80, workers 0, MemAvail 61 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 23:35Z | WARNING box1 below 85% busy for 2 readings in a row with jobs pending
@@ -298,3 +295,6 @@
 2026-12-25 09:35Z | box1: busy 36%, load1 11.22, workers 0, MemAvail 30 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-25 09:35Z | WARNING box1 below 85% busy for 14 readings in a row with jobs pending
 2026-12-25 09:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1270180 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-25 09:40Z | box1: busy 40%, load1 11.66, workers 0, MemAvail 31 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-25 09:40Z | WARNING box1 below 85% busy for 15 readings in a row with jobs pending
+2026-12-25 09:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1270480 s; ql_drivers alive before=31 restarted=[]; workers 0
