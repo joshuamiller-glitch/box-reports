@@ -1,6 +1,3 @@
-2026-12-24 15:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1204180 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-24 15:20Z | box1: busy 76%, load1 33.01, workers 0, MemAvail 55 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-24 15:20Z | WARNING box1 below 85% busy for 6 readings in a row with jobs pending
 2026-12-24 15:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1204480 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-24 15:25Z | box1: busy 100%, load1 38.25, workers 0, MemAvail 56 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-24 15:30Z | box1: busy 99%, load1 33.82, workers 0, MemAvail 56 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -298,3 +295,7 @@
 2026-12-25 03:55Z | box1: busy 16%, load1 5.00, workers 0, MemAvail 51 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-25 03:55Z | WARNING box1 below 85% busy for 3 readings in a row with jobs pending
 2026-12-25 03:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1249780 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-25 04:00Z | box1: busy 11%, load1 2.82, workers 0, MemAvail 50 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-25 04:00Z | WARNING box1 below 85% busy for 4 readings in a row with jobs pending
+2026-12-25 04:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1250080 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-25 04:00Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
