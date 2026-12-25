@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-25 03:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-25 03:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-25 03:30Z | box1: busy 27%, load1 6.71, workers 1, MemAvail 47 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-25 03:45Z | box1: busy 60%, load1 11.03, workers 1, MemAvail 46 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-25 03:30Z
+2026-12-25 03:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-25 03:30Z | box1: busy 27%, load1 6.71, workers 1,
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 46.6 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 2.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 6.71, 17.61, 24.25
-  by tag: REST quota 0 running 1 hungry False RSS 2.0 GB PSS 1.5 GB
+Server 1 (this box): MemAvail 45.6 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 2.5 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 11.03, 27.77, 29.44
+  by tag: REST quota 0 running 1 hungry False RSS 2.5 GB PSS 2.5 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261224_2036Z_Josh-asia-weed-out-bad-entries-what-a-trader-would-check.md 20261224_2039Z_Josh-nyam-order-flow-setup-find-it-safety-stop-and-opening-drive.md 20261224_2317Z_Josh-answers-brackets-lab-results-and-next.md 20261224_2325Z_Josh-fix-the-data-problem-first-then-order-flow-books.md 20261225_0325Z_Josh-asia-volume-bar-book-bracket-scaled-to-range.md
-- lead 03:26Z INBOX 20261225_0325Z_Josh-asia-volume-bar-book-bracket-scaled-to-range.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs th
