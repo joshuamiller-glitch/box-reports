@@ -1,6 +1,3 @@
-2026-12-25 16:35Z | WARNING box1 below 85% busy for 98 readings in a row with jobs pending
-2026-12-25 16:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1295380 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-25 16:40Z | box1: busy 18%, load1 3.42, workers 0, MemAvail 62 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-25 16:40Z | WARNING box1 below 85% busy for 99 readings in a row with jobs pending
 2026-12-25 16:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1295680 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-25 16:45Z | box1: busy 15%, load1 2.89, workers 0, MemAvail 62 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -298,3 +295,6 @@
 2026-12-26 03:05Z | box1: busy 43%, load1 19.23, workers 0, MemAvail 50 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-26 03:05Z | WARNING box1 below 85% busy for 14 readings in a row with jobs pending
 2026-12-26 03:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1333180 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-26 03:10Z | box1: busy 87%, load1 44.14, workers 0, MemAvail 42 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-26 03:10Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-26 03:15Z | box1: busy 99%, load1 42.29, workers 0, MemAvail 32 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
