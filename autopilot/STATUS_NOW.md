@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-26 14:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-26 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-26 14:45Z | box1: busy 100%, load1 92.42, workers 0, MemAvail 51 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-26 15:00Z | box1: busy 96%, load1 37.29, workers 0, MemAvail 46 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-26 14:45Z
+2026-12-26 15:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-26 14:45Z | box1: busy 100%, load1 92.42, workers 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 50.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 92.42, 70.42, 44.24
+Server 1 (this box): MemAvail 45.9 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 37.29, 54.62, 55.05
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261226_0821Z_Josh-overnight-order-2-management-and-payout-shape.md 20261226_1023Z_Josh-overnight-order-3-cheaper-protection.md 20261226_1225Z_Josh-order-4-forecast-scaled-protection-buildable.md 20261226_1427Z_Josh-order-5-refit-method-and-per-book-lock.md 20261226_1444Z_Josh-D8-PHASE-III-directive.md
-- lead 14:45Z INBOX 20261226_1444Z_Josh-D8-PHASE-III-directive.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
