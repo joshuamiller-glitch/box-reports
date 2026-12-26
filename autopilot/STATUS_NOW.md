@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-26 17:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-26 17:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-26 17:15Z | box1: busy 88%, load1 31.26, workers 0, MemAvail 18 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-26 17:30Z | box1: busy 60%, load1 18.41, workers 0, MemAvail 36 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-26 17:15Z
+2026-12-26 17:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-26 17:15Z | box1: busy 88%, load1 31.26, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 17.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 31.26, 30.94, 32.56
+Server 1 (this box): MemAvail 35.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 18.41, 25.27, 29.80
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261226_1656Z_Josh-ADDITION-to-directional-edge-order.md 20261226_1659Z_Josh-REVISED-CONTROLS-and-retrospective-rescoring.md 20261226_1701Z_Josh-D8-FULL-CELL-UNIVERSE-REASSESSMENT.md 20261226_1705Z_Josh-CLARIFICATION-no-drift-rule-and-four-portfolio-families.md 20261226_1710Z_Josh-PORTFOLIO-SCALABILITY-OBJECTIVE.md
-- lead 17:10Z INBOX 20261226_1710Z_Josh-PORTFOLIO-SCALABILITY-OBJECTIVE.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
