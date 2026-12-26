@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-26 04:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-26 04:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-26 04:15Z | box1: busy 51%, load1 8.98, workers 0, MemAvail 66 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-26 04:30Z | box1: busy 90%, load1 36.88, workers 1, MemAvail 40 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-26 04:15Z
+2026-12-26 04:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-26 04:15Z | box1: busy 51%, load1 8.98, workers 0,
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 66.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 8.98, 20.62, 24.86
-  by tag: 
+Server 1 (this box): MemAvail 40.1 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 1.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 36.88, 29.92, 25.30
+  by tag: REST quota 0 running 1 hungry False RSS 1.0 GB PSS 0.9 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261225_2214Z_Josh-other-markets-as-inputs-to-the-NQ-probabilities.md 20261226_0014Z_Josh-steer-after-first-D8-PROB-results.md 20261226_0215Z_Josh-answer-NYPM-and-NP-DELTA-entry-files.md 20261226_0400Z_Josh-answers-live-protection-rules-NP-DELTA-bracket.md 20261226_0412Z_Josh-D8-PHASE-II-EXPANDED-ALPHA-DISCOVERY-DIRECTIVE.md
-- lead 04:13Z INBOX 20261226_0412Z_Josh-D8-PHASE-II-EXPANDED-ALPHA-DISCOVERY-DIRECTIVE.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs
