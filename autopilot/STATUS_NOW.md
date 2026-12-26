@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-26 08:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-26 08:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-26 08:15Z | box1: busy 96%, load1 88.47, workers 0, MemAvail 47 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-26 08:30Z | box1: busy 96%, load1 81.89, workers 0, MemAvail 48 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-26 08:15Z
+2026-12-26 08:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-26 08:15Z | box1: busy 96%, load1 88.47, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 46.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 88.47, 87.16, 85.51
+Server 1 (this box): MemAvail 47.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 81.89, 89.23, 90.82
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261226_0014Z_Josh-steer-after-first-D8-PROB-results.md 20261226_0215Z_Josh-answer-NYPM-and-NP-DELTA-entry-files.md 20261226_0400Z_Josh-answers-live-protection-rules-NP-DELTA-bracket.md 20261226_0412Z_Josh-D8-PHASE-II-EXPANDED-ALPHA-DISCOVERY-DIRECTIVE.md 20261226_0619Z_Josh-overnight-order-after-phase-II-first-results.md
+20261226_0215Z_Josh-answer-NYPM-and-NP-DELTA-entry-files.md 20261226_0400Z_Josh-answers-live-protection-rules-NP-DELTA-bracket.md 20261226_0412Z_Josh-D8-PHASE-II-EXPANDED-ALPHA-DISCOVERY-DIRECTIVE.md 20261226_0619Z_Josh-overnight-order-after-phase-II-first-results.md 20261226_0821Z_Josh-overnight-order-2-management-and-payout-shape.md
