@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-26 14:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-26 14:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-26 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1373380 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-26 14:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1374280 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-26 14:15Z
+2026-12-26 14:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-26 14:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 59.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 4.63, 8.11, 7.52
+Server 1 (this box): MemAvail 57.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 29.96, 17.30, 11.74
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,5 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261226_0412Z_Josh-D8-PHASE-II-EXPANDED-ALPHA-DISCOVERY-DIRECTIVE.md 20261226_0619Z_Josh-overnight-order-after-phase-II-first-results.md 20261226_0821Z_Josh-overnight-order-2-management-and-payout-shape.md 20261226_1023Z_Josh-overnight-order-3-cheaper-protection.md 20261226_1225Z_Josh-order-4-forecast-scaled-protection-buildable.md
+20261226_0619Z_Josh-overnight-order-after-phase-II-first-results.md 20261226_0821Z_Josh-overnight-order-2-management-and-payout-shape.md 20261226_1023Z_Josh-overnight-order-3-cheaper-protection.md 20261226_1225Z_Josh-order-4-forecast-scaled-protection-buildable.md 20261226_1427Z_Josh-order-5-refit-method-and-per-book-lock.md
+- lead 14:27Z INBOX 20261226_1427Z_Josh-order-5-refit-method-and-per-book-lock.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the acti
