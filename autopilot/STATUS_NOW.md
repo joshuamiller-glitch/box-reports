@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-26 16:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-26 16:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-26 16:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1380581 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-26 16:30Z | box1: busy 88%, load1 31.11, workers 0, MemAvail 31 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-26 16:15Z
+2026-12-26 16:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-26 16:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 44.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 20.26, 34.39, 46.06
+Server 1 (this box): MemAvail 31.1 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 31.11, 33.41, 38.15
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261226_0821Z_Josh-overnight-order-2-management-and-payout-shape.md 20261226_1023Z_Josh-overnight-order-3-cheaper-protection.md 20261226_1225Z_Josh-order-4-forecast-scaled-protection-buildable.md 20261226_1427Z_Josh-order-5-refit-method-and-per-book-lock.md 20261226_1444Z_Josh-D8-PHASE-III-directive.md
+20261226_1023Z_Josh-overnight-order-3-cheaper-protection.md 20261226_1225Z_Josh-order-4-forecast-scaled-protection-buildable.md 20261226_1427Z_Josh-order-5-refit-method-and-per-book-lock.md 20261226_1444Z_Josh-D8-PHASE-III-directive.md 20261226_1618Z_Josh-D8-PHASE-III-ADDENDUM.md
