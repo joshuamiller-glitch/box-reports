@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-26 16:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-26 17:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-26 16:45Z | box1: busy 96%, load1 39.92, workers 0, MemAvail 20 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-26 17:00Z | box1: busy 84%, load1 29.44, workers 0, MemAvail 28 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-26 16:45Z
+2026-12-26 17:00Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-26 16:45Z | box1: busy 96%, load1 39.92, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 18.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 39.92, 37.83, 37.59
+Server 1 (this box): MemAvail 28.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 29.44, 32.56, 35.89
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,5 +35,6 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261226_1225Z_Josh-order-4-forecast-scaled-protection-buildable.md 20261226_1427Z_Josh-order-5-refit-method-and-per-book-lock.md 20261226_1444Z_Josh-D8-PHASE-III-directive.md 20261226_1618Z_Josh-D8-PHASE-III-ADDENDUM.md 20261226_1642Z_Josh-PRIORITY-directional-edge-investigation.md
-- lead 16:43Z INBOX 20261226_1642Z_Josh-PRIORITY-directional-edge-investigation.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the act
+20261226_1444Z_Josh-D8-PHASE-III-directive.md 20261226_1618Z_Josh-D8-PHASE-III-ADDENDUM.md 20261226_1642Z_Josh-PRIORITY-directional-edge-investigation.md 20261226_1656Z_Josh-ADDITION-to-directional-edge-order.md 20261226_1659Z_Josh-REVISED-CONTROLS-and-retrospective-rescoring.md
+- lead 16:57Z INBOX 20261226_1656Z_Josh-ADDITION-to-directional-edge-order.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs the action)
+- lead 16:59Z INBOX 20261226_1659Z_Josh-REVISED-CONTROLS-and-retrospective-rescoring.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs th
