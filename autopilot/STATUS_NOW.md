@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-27 15:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-27 15:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-27 15:30Z | box1: busy 90%, load1 32.69, workers 0, MemAvail 30 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-27 15:45Z | box1: busy 100%, load1 77.96, workers 1, MemAvail 36 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-27 15:30Z
+2026-12-27 15:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-27 15:30Z | box1: busy 90%, load1 32.69, workers 0
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 30.0 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 32.69, 39.02, 40.94
-  by tag: 
+Server 1 (this box): MemAvail 36.3 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 0.6 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 77.96, 70.05, 57.13
+  by tag: REST quota 0 running 1 hungry False RSS 0.6 GB PSS 0.5 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,5 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261227_1453Z_Josh-status-reconciliation-adaptive-management-directive.md 20261227_1500Z_Josh-PRIORITY-CLARIFICATION-adaptive-management.md 20261227_1509Z_Josh-relay-answers-live-inputs-fills-order-delay.md 20261227_1524Z_Josh-relay-breadth-inputs-available-live.md 20261227_1527Z_Josh-use-measured-execution-curves-not-the-ceiling.md
-- lead 15:27Z INBOX 20261227_1527Z_Josh-use-measured-execution-curves-not-the-ceiling.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs t
+20261227_1527Z_Josh-use-measured-execution-curves-not-the-ceiling.md 20261227_1533Z_Josh-execution-model-clarification-order-types.md 20261227_1536Z_Josh-V227-V228-adaptive-trade-intelligence-priority.md 20261227_1539Z_Josh-CRITICAL-objective-income-smoothness.md 20261227_1540Z_Josh-ADDENDUM-income-first-target-architecture.md
