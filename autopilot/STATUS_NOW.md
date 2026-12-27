@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-27 23:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-27 23:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-27 23:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1491280 s; ql_drivers alive before=31 restarted=[]; workers 1
+LATEST CORES.md LINE: 2026-12-27 23:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1492180 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-27 23:00Z
+2026-12-27 23:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-27 23:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 50.9 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 1.3 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 7.62, 10.79, 10.04
-  by tag: REST quota 0 running 1 hungry False RSS 1.3 GB PSS 0.9 GB
+Server 1 (this box): MemAvail 39.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 16.21, 14.06, 11.49
+  by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261227_1925Z_Josh-relay-answers-LO-CRUDE-lock-live-record-size-cap-order-stack-stops.md 20261227_2016Z_Josh-relay-adaptive-track-is-NOT-closed-idle-analysts-and-guard-answer.md 20261227_2103Z_Josh-V228-FINAL-VALIDATION-E4-and-income-stability.md 20261227_2236Z_Josh-relay-answers-E4-definition-and-near-target-lock.md 20261227_2247Z_Josh-OVERNIGHT-DIRECTIVE-v228-income-stability.md
+20261227_2103Z_Josh-V228-FINAL-VALIDATION-E4-and-income-stability.md 20261227_2236Z_Josh-relay-answers-E4-definition-and-near-target-lock.md 20261227_2247Z_Josh-OVERNIGHT-DIRECTIVE-v228-income-stability.md 20261227_2302Z_Josh-PRIORITY-OVERRIDE-adaptive-trade-management-engine.md 20261227_2307Z_Josh-V228-ADDENDUM-automatic-contingency-research-programme.md
