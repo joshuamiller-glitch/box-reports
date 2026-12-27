@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-27 19:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-27 19:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-27 19:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1478681 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-27 19:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1479580 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-27 19:30Z
+2026-12-27 19:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-27 19:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 51.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 9.80, 11.15, 12.13
+Server 1 (this box): MemAvail 50.8 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 11.31, 14.70, 14.35
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261227_1709Z_Josh-relay-live-TICK-feed-is-real-time.md 20261227_1726Z_Josh-smaller-position-sizes-approved-v228.md 20261227_1743Z_Josh-relay-specs-entry-eligibility-and-day-controls.md 20261227_1834Z_Josh-relay-specs-LK-arming-Cut-NFT-and-which-keys-act-where.md 20261227_1925Z_Josh-relay-answers-LO-CRUDE-lock-live-record-size-cap-order-stack-stops.md
-- lead 19:26Z INBOX 20261227_1925Z_Josh-relay-answers-LO-CRUDE-lock-live-record-size-cap-order-stack-stops.md received (auto-ack by inbox_watch.sh; the lead rea
