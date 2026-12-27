@@ -1,7 +1,3 @@
-2026-12-27 11:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1451080 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-27 11:55Z | box1: busy 13%, load1 2.79, workers 0, MemAvail 54 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-27 11:55Z | WARNING box1 below 85% busy for 213 readings in a row with jobs pending
-2026-12-27 11:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1451380 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-27 12:00Z | box1: busy 13%, load1 3.66, workers 0, MemAvail 54 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-27 12:00Z | WARNING box1 below 85% busy for 214 readings in a row with jobs pending
 2026-12-27 12:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1451680 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -299,3 +295,6 @@
 2026-12-27 21:00Z | WARNING box1 below 85% busy for 58 readings in a row with jobs pending
 2026-12-27 21:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1484080 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-27 21:00Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-27 21:05Z | box1: busy 39%, load1 10.06, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-27 21:05Z | WARNING box1 below 85% busy for 59 readings in a row with jobs pending
+2026-12-27 21:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1484380 s; ql_drivers alive before=31 restarted=[]; workers 0
