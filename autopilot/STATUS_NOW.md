@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-27 15:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-27 15:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-27 15:00Z | box1: busy 100%, load1 41.41, workers 7, MemAvail 30 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+LATEST CORES.md LINE: 2026-12-27 15:15Z | box1: busy 93%, load1 35.11, workers 0, MemAvail 33 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-27 15:00Z
+2026-12-27 15:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-27 15:00Z | box1: busy 100%, load1 41.41, workers 
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 29.3 GB; live reservations 0 (0 GB); workers 7, of which TP-adopted 0 (RSS 0.0 GB) vs others 7 (RSS 4.9 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 41.41, 41.41, 33.35
-  by tag: REST quota 0 running 7 hungry False RSS 4.9 GB PSS 3.2 GB
+Server 1 (this box): MemAvail 32.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 35.11, 43.82, 41.01
+  by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261227_1420Z_Josh-PRIORITY-execution-capacity-validation.md 20261227_1423Z_Josh-permanent-research-integrity-audit.md 20261227_1436Z_Josh-relay-corrections-voter-cap-and-lane-close.md 20261227_1437Z_Josh-PRIORITY-ORDER-v227-production-upgrade.md 20261227_1453Z_Josh-status-reconciliation-adaptive-management-directive.md
+20261227_1436Z_Josh-relay-corrections-voter-cap-and-lane-close.md 20261227_1437Z_Josh-PRIORITY-ORDER-v227-production-upgrade.md 20261227_1453Z_Josh-status-reconciliation-adaptive-management-directive.md 20261227_1500Z_Josh-PRIORITY-CLARIFICATION-adaptive-management.md 20261227_1509Z_Josh-relay-answers-live-inputs-fills-order-delay.md
