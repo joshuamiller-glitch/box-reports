@@ -1,7 +1,3 @@
-2026-12-28 05:45Z | WARNING box1 below 85% busy for 58 readings in a row with jobs pending
-2026-12-28 05:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1515580 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-28 05:50Z | box1: busy 14%, load1 3.87, workers 0, MemAvail 51 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-28 05:50Z | WARNING box1 below 85% busy for 59 readings in a row with jobs pending
 2026-12-28 05:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1515880 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-28 05:55Z | box1: busy 15%, load1 3.28, workers 0, MemAvail 51 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-28 05:55Z | WARNING box1 below 85% busy for 60 readings in a row with jobs pending
@@ -299,3 +295,6 @@
 2026-12-28 13:40Z | WARNING box1 below 85% busy for 153 readings in a row with jobs pending
 2026-12-28 13:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1544080 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-28 13:40Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-28 13:45Z | box1: busy 16%, load1 3.66, workers 0, MemAvail 50 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-28 13:45Z | WARNING box1 below 85% busy for 154 readings in a row with jobs pending
+2026-12-28 13:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1544380 s; ql_drivers alive before=31 restarted=[]; workers 0
