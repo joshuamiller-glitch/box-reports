@@ -1,0 +1,29 @@
+omitted: 12 of the 33 ON books without a per-signal ledger; benchmark B incomplete (no model components, no checklist); off-book voters kolnb07 / kolnh07 / kolnb04 missing
+
+# PHASE 8 CORRECTION NOTE 1 (version 1; research only; points and contracts only; WEAK; new file; the first frontier files stay as published and are labelled by this note)
+Refers to V228_PORT_PHASE8_FIRST_FRONTIER_SUMMARY_v1.md (91f54585e4283b55d81a5ab0035ffc0a6244addd4143710dce3f1f9a92af9df0), the pre-registration (368d2fed7cffa8437cd26ed218fd1fa1a5caa3da57109696e17ec993a5588293) and the independent auditor's reproduction.
+
+## 1. Registration deviation: the grid of fixed fractions
+The pre-registration lists F1 fractions {0.25, 0.35, 0.5, 0.7, 1.0}. The first frontier used a DENSER grid of ten fractions {0.2, 0.25, 0.3, 0.35, 0.4, 0.5, 0.6, 0.7, 0.85, 1.0} for F1 and for every family that has a scale parameter (F3, F4, F5a, F5b, F9a, F9b); F6 used the fine grid (0.15 to 1.0 in steps of 0.05) as registered; F8 used scales {0.35, 0.5, 0.7, 1.0}, which the pre-registration did not list; F7 used the base fraction 0.5 as registered. This was a deviation from the registration and was not recorded at the time. The results stay as published and are labelled "grid deviation". F1 on the registered list against the grid used, pooled test windows (points x contracts):
+
+| budget | F1 on the registered list | F1 on the grid used | difference |
+|---|---|---|---|
+| 2000 | n/a | n/a | n/a |
+| 3000 | 88,336 | 88,336 | 0 |
+| 4000 | 98,147 | 118,214 | 20,067 |
+| 5000 | 152,228 | 153,101 | 874 |
+| 6000 | 165,838 | 165,838 | 0 |
+| 8000 | 178,913 | 208,490 | 29,576 |
+
+At budgets 3,000 and 6,000 the two lists give the same result; at 4,000 the denser grid gives 20,067 more net, at 5,000 874 more, at 8,000 29,577 more. The comparisons of the other families with F1 at the same budget used an F1 selected from the richer grid. Against the REGISTERED F1 the differences at 4,000 and 8,000 would be larger in the other families' favour (for F7: 138,082 less 98,147 = +39,935 at 4,000, and 199,062 less 178,913 = +20,149 at 8,000, instead of +19,868 and -9,428); the bootstrap interval and the minimum detectable difference were NOT recomputed against the registered F1, so whether F7 exceeds its minimum detectable difference at 4,000 and 8,000 against the registered F1 is open. The statement "no family beats uniform sizing beyond its minimum detectable difference, except F7 at 3,000" is therefore valid against the dense-grid F1 and labelled so; it is not shown for the registered list. File: V228_PORT_PHASE8_F1_REGISTERED_GRID_v1.csv.
+
+## 2. The equal-risk 25 percent comparison (+14.7 percent here against +20.7 and +26.2 percent in the audit)
+Two readings are now reported side by side (V228_PORT_PHASE8_UNIFORM_COMPARATORS_BOTH_READINGS_v2.csv): reading A (the allocation rebuilt by the simplified method on the production trade set) and reading B (the benchmark ledger of the dataset, with the day controls; each allocation has its own trade set). Reading B gives +26.0 percent for equal-risk 25 (the audit: +26.2 percent on the equal-risk ledger); reading A gives +14.7 percent (the audit on the production trade set: +20.7 percent). E4 f50 agrees (reading A +1.3 percent, the audit +1.0 percent). The audit's training budgets for the equal-risk row (1,447 / 3,063 / 3,063 / 3,855) are not reproduced by reading A (1,446 / 2,818 / 2,818 / 3,897). Conventions of reading A, stated exactly:
+(a) Chain multiplier: for every trade of the E4 production-lots ledger, m = contracts traded after the chain (the dataset column lots_after_chain) divided by the largest contracts traded by that book over the window (taken as the book's base contracts; for example 22 for KO-NPA04, 18 for KO-FIB). m pools the halving steps and eligibility rules of the chain into one ratio between 0 and 1.
+(b) New contracts for an allocation: the new base contracts of the book times m, rounded half up, minimum one contract (one rounding after the product; the production chain rounds down at each halving step).
+(c) Equal-risk base: floor(140.6 divided by the book's bracket stop in points), at least 1, with the v226 bracket stops from the decision database (KO-NK2 120, KO-NPA04 25, NP-BOND 120; the other books as in the ledger); R = 140 and 141 give identical results.
+(d) Cost repricing by size: net(q) = q x r minus extras(q), where r = (dataset costed net plus extras at the dataset contracts) divided by the dataset contracts, per trade (so the per-contract touch, shortfall and fee stay as costed), and extras(q) = entry size extra q x c(q) plus the exit size term (stop exits q x stop-market extra(q); target exits none; other exits q x c(q)), c = the session size curve of the cost study (extra per contract against a one-contract fill). Contract-independent costs are not repriced.
+Under-specified: (a), (b), (c). Tests: on the common trades my equal-risk contracts equal the dataset's equal-risk ledger on 98.0 percent of trades (mean 1.320 against 1.334 contracts). Changing the three sizing stops (the open question on the stop used by production equal-risk sizing) moves the four training budgets within 1,446 to 1,939, 2,818 to 3,249, 2,818 to 3,249 and 3,664 to 3,921; none of the four stop variants tested gives the audit's 1,447 / 3,063 / 3,063 / 3,855. Rounding each halving step down instead of once half up lowers the budgets (1,408 / 2,597 / 2,597 / 3,601); rounding up raises them (1,678 / 3,113 / 3,113 / 3,941). I cannot decide which convention the audit used: the CAUSE IS NOT IDENTIFIED, and both readings are issued. The equal-risk comparison is labelled "reading dependent: +14.7 to +26.0 percent".
+
+## 3. Labels
+The F7 result at budget 3,000 and the results of F2 to F9, the controls and the scalability are NOT independently reproduced (the audit reproduced the F1 frontier, its worst week, and the E4 f50 comparator).
