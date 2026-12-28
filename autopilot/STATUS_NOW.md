@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-28 17:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-28 17:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-28 17:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1557880 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-28 17:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1558780 s; ql_drivers alive before=31 restarted=[]; workers 1
 
 ## UTC TIME WRITTEN
-2026-12-28 17:30Z
+2026-12-28 17:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-28 17:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 47.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 7.41, 8.49, 9.78
-  by tag: 
+Server 1 (this box): MemAvail 47.3 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 0.6 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 11.15, 12.49, 11.61
+  by tag: REST quota 0 running 1 hungry False RSS 0.6 GB PSS 0.6 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261228_0313Z_Josh-APPROVED-market-state-recognition-three-approaches.md 20261228_0446Z_Josh-relay-note-shadow-artifacts-paging-and-repack-not-relays.md 20261228_0646Z_Josh-relay-answers-four-day-rules-for-the-benchmark.md 20261228_1524Z_Josh-MORNING-PRIORITY-CORRECTION-v228.md 20261228_1532Z_Josh-PRIORITIES-utilization-storage-engine-00A2e-E4-506day.md
+20261228_0446Z_Josh-relay-note-shadow-artifacts-paging-and-repack-not-relays.md 20261228_0646Z_Josh-relay-answers-four-day-rules-for-the-benchmark.md 20261228_1524Z_Josh-MORNING-PRIORITY-CORRECTION-v228.md 20261228_1532Z_Josh-PRIORITIES-utilization-storage-engine-00A2e-E4-506day.md 20261228_1733Z_Josh-v228r-source-audit-and-trend-review.md
