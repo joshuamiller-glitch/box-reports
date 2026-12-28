@@ -1,6 +1,3 @@
-2026-12-28 03:40Z | box1: busy 60%, load1 18.75, workers 0, MemAvail 40 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-28 03:40Z | WARNING box1 below 85% busy for 33 readings in a row with jobs pending
-2026-12-28 03:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1508081 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-28 03:45Z | box1: busy 59%, load1 19.25, workers 0, MemAvail 44 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-28 03:45Z | WARNING box1 below 85% busy for 34 readings in a row with jobs pending
 2026-12-28 03:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1508380 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +295,7 @@
 2026-12-28 11:35Z | box1: busy 18%, load1 3.95, workers 0, MemAvail 50 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-28 11:35Z | WARNING box1 below 85% busy for 128 readings in a row with jobs pending
 2026-12-28 11:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1536580 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-28 11:40Z | box1: busy 20%, load1 5.38, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-28 11:40Z | WARNING box1 below 85% busy for 129 readings in a row with jobs pending
+2026-12-28 11:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1536880 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-28 11:40Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
