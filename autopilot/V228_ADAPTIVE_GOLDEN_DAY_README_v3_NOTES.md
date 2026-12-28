@@ -1,0 +1,8 @@
+omitted: 12 of the 33 ON books without a per-signal ledger; example covers the NY AM books that traded on one day (7 of the 21 reconstructed books); points and contracts only; research-only; no source code.
+
+# GOLDEN-DAY REPLAY, NOTES FOR VERSION 3 (files unchanged: V228_PORT_GOLDEN_DAY_20260925_NYAM_REPLAY_v3.csv.gz, ee687d10...; this note updates how to read them after the relay's answers of 02:46Z)
+1. Visibility: the fills of second t are visible to the controls and to the next request from second t+1.
+2. Stop actions: the example's availability test uses the last print as a stand-in for the bid or ask; the rule is: exactly two ticks behind the bid (long) or ask (short) allowed, closer refused; test price at PROCESSING (the first print of a later second); a refused answer does not count toward six per trade or the one-per-second slot; in SHADOW nothing counts. The example's STOP availability is therefore an approximation (bid and ask are not in the database).
+3. Session end: the live flatten is a market order at the first print at or after the boundary plus the cancel round trip; the example's session-end rows (manager exit reason code 5) are the research path at the last print and do not carry that fill.
+4. Event code: the column event_type of the example is the decision database code; the strategy will carry ONE field with the event code; code 20 (28 rows, the resolution second) must be sent as 0; the example's code-20 rows are research labels. The artifact's expected outputs on those rows are outside its training set.
+5. Counts: HOLD, refused and not-scored seconds have no effect on the counts; the example's accepted_actions_so_far stays 0 throughout (reference HOLD policy).
