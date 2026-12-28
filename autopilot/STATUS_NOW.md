@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-28 03:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-28 03:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-28 03:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1506580 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-28 03:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1507481 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-28 03:15Z
+2026-12-28 03:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-28 03:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 49.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 6.87, 8.81, 9.80
+Server 1 (this box): MemAvail 35.5 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 9.41, 12.55, 12.38
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,6 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261228_0255Z_Josh-CLARIFICATION-width-policy-benchmark-LO-BOND-storage-inventory.md 20261228_0303Z_Josh-PRIORITY-DIAGNOSTIC-actual-winner-giveback.md 20261228_0308Z_Josh-METHODOLOGY-QUESTION-market-state-recognition-engine.md 20261228_0311Z_Josh-PRIORITY-reconcile-actual-giveback-with-management-architecture.md 20261228_0313Z_Josh-APPROVED-market-state-recognition-three-approaches.md
-- lead 03:09Z INBOX 20261228_0308Z_Josh-METHODOLOGY-QUESTION-market-state-recognition-engine.md received (auto-ack by inbox_watch.sh; the lead reads it next and
-- lead 03:12Z INBOX 20261228_0311Z_Josh-PRIORITY-reconcile-actual-giveback-with-management-architecture.md received (auto-ack by inbox_watch.sh; the lead reads 
-- lead 03:13Z INBOX 20261228_0313Z_Josh-APPROVED-market-state-recognition-three-approaches.md received (auto-ack by inbox_watch.sh; the lead reads it next and l
