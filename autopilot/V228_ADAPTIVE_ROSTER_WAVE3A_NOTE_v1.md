@@ -1,0 +1,17 @@
+omitted: 12 of the 33 ON books without a per-signal ledger; benchmark B incomplete (no model components, no checklist); off-book voters kolnb07 / kolnh07 / kolnb04 missing
+
+# ROSTER SELECTION, WAVE 3a NOTE (DESCRIPTIVE daily-series route; research only; points and contracts only; EXPLORATORY; NOT an executable test)
+Procedure addendum 2e822b8bde93089b088c9c4641a7454f1466e3c348861bf3cdab10db13c43f2a (hashed before any result). Each of the 301 class representatives of the voter pool (CLASS_REPRESENTATIVES_TIER1_v1.csv 5a5239ff...) was added alone to the 21-book E4 roster at matched peak stop exposure (E4 half and Cap-3 budgets; the list's exposure by upper bound: roster peak plus its own lots times its stop; the list's daily result scaled by contracts; haircut 0.75 and size extras charged per taken trade). The staged voter files are DAILY aggregates (no per-trade times): the matching is an upper bound and the intraday drawdown is NOT AVAILABLE; the executable route (wave 3b / the wave-4 pool) waits for per-trade files. Windows V2 = 2025-07-08 to 2025-12-31 and T2 = 2026-01-01 to 2026-10-16 (after the pool's fit screen which ends 2025-06-30). R += 13,639 lists screened upstream, 301 classes tested; BH family += 301. The random-list null: 999 lists drawn from the 13,100 non-passing lists with the same session mix, same evaluation.
+## Result (medians over lists of the change caused by adding the list, roster plus list minus roster alone, at matched exposure)
+| budget | window | group | median change in median week | median change in closing drawdown | median change in net | median change in net excl best 5% | share with higher median week | share with lower drawdown | share improving all three |
+|---|---|---|---|---|---|---|---|---|---|
+| half | V2 | 301 class representatives | 10 | -15 | 142 | 98 | 0.74 | 0.56 | 0.359 |
+| half | V2 | random non-passing lists (n=999) | 14 | -8 | 193 | 38 | 0.61 | 0.53 | 0.218 |
+| half | T2 | 301 class representatives | -282 | -725 | -14,559 | -9,405 | 0.00 | 0.99 | 0.000 |
+| half | T2 | random non-passing lists (n=999) | -270 | -538 | -15,061 | -10,755 | 0.00 | 0.95 | 0.000 |
+| cap3 | V2 | 301 class representatives | -381 | -670 | -5,861 | -2,548 | 0.05 | 0.95 | 0.000 |
+| cap3 | V2 | random non-passing lists (n=999) | -124 | -397 | -2,966 | -2,012 | 0.04 | 0.96 | 0.004 |
+| cap3 | T2 | 301 class representatives | -298 | -662 | -15,316 | -10,783 | 0.07 | 0.92 | 0.013 |
+| cap3 | T2 | random non-passing lists (n=999) | -253 | -458 | -14,891 | -10,591 | 0.13 | 0.80 | 0.009 |
+Reading: adding a class representative does NOT improve the 21-book roster at the same exposure: on T2 (E4 half budget) the median week falls by about 280 (random lists: 270) because the list uses part of the exposure budget (the roster's factor falls); closing drawdown falls by 725 (random lists: 538), a larger drop than for random lists but bought with income. The number of class representatives that raise the median week, do not raise the closing drawdown and do not lower the net excluding the best 5 percent of days in BOTH windows at BOTH budgets: 0 of 301 (random lists: 0 of 999). Correlation of the list daily results with the 21-book daily results in T2: median 0.10 (range -0.19 to 0.40): the lists are not duplicates of the 21 books. No class passes the falsification F2; the formal null p-values and the complementary null are not computed in route A (descriptive only).
+Files: outputs/p9_roster/out/wave3a_class_representatives.csv, wave3a_random_list_null.csv.
