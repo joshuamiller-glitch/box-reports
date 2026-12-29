@@ -1,6 +1,3 @@
-2026-12-29 06:30Z | WARNING box1 below 85% busy for 355 readings in a row with jobs pending
-2026-12-29 06:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1604680 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-29 06:30Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
 2026-12-29 06:35Z | box1: busy 16%, load1 5.87, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-29 06:35Z | WARNING box1 below 85% busy for 356 readings in a row with jobs pending
 2026-12-29 06:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1604980 s; ql_drivers alive before=31 restarted=[]; workers 0
@@ -298,3 +295,7 @@
 2026-12-29 14:25Z | box1: busy 16%, load1 3.90, workers 0, MemAvail 48 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-29 14:25Z | WARNING box1 below 85% busy for 450 readings in a row with jobs pending
 2026-12-29 14:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1633180 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-29 14:30Z | box1: busy 13%, load1 3.36, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-29 14:30Z | WARNING box1 below 85% busy for 451 readings in a row with jobs pending
+2026-12-29 14:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1633480 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-29 14:30Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
