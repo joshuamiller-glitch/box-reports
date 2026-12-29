@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-29 16:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-29 16:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-29 16:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1638880 s; ql_drivers alive before=31 restarted=[]; workers 1
+LATEST CORES.md LINE: 2026-12-29 16:15Z | box1: busy 91%, load1 54.13, workers 1, MemAvail 35 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 
 ## UTC TIME WRITTEN
-2026-12-29 16:00Z
+2026-12-29 16:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-29 16:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 42.4 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 1.7 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 10.37, 11.80, 12.75
-  by tag: REST quota 0 running 1 hungry False RSS 1.7 GB PSS 1.3 GB
+Server 1 (this box): MemAvail 34.4 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 2.7 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 54.13, 36.87, 23.50
+  by tag: REST quota 0 running 1 hungry False RSS 2.7 GB PSS 2.2 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261229_1501Z_Josh-requested-URGENT-max-safe-cores-and-confirm-portfolio-start.md 20261229_1517Z_Josh-requested-EXCLUSIVE-portfolio-priority-and-entry-coverage.md 20261229_1529Z_Josh-requested-portfolio-compute-affinity-root-cause.md 20261229_1541Z_Josh-requested-maximize-priority1-rack-throughput.md 20261229_1549Z_Josh-requested-P1-unrestricted-roster-and-cell-coverage.md
+20261229_1517Z_Josh-requested-EXCLUSIVE-portfolio-priority-and-entry-coverage.md 20261229_1529Z_Josh-requested-portfolio-compute-affinity-root-cause.md 20261229_1541Z_Josh-requested-maximize-priority1-rack-throughput.md 20261229_1549Z_Josh-requested-P1-unrestricted-roster-and-cell-coverage.md 20261229_1607Z_Josh-requested-session-end-exit-coverage.md
