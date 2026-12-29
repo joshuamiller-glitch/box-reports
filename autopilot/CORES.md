@@ -1,6 +1,3 @@
-2026-12-28 20:50Z | WARNING box1 below 85% busy for 239 readings in a row with jobs pending
-2026-12-28 20:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1569880 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-28 20:55Z | box1: busy 19%, load1 5.20, workers 0, MemAvail 48 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-28 20:55Z | WARNING box1 below 85% busy for 240 readings in a row with jobs pending
 2026-12-28 20:55Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1570180 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-28 21:00Z | box1: busy 15%, load1 4.03, workers 0, MemAvail 47 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -298,3 +295,6 @@
 2026-12-29 04:45Z | box1: busy 17%, load1 3.73, workers 0, MemAvail 50 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-29 04:45Z | WARNING box1 below 85% busy for 334 readings in a row with jobs pending
 2026-12-29 04:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1598380 s; ql_drivers alive before=31 restarted=[]; workers 0
+2026-12-29 04:50Z | box1: busy 13%, load1 3.11, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-29 04:50Z | WARNING box1 below 85% busy for 335 readings in a row with jobs pending
+2026-12-29 04:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1598680 s; ql_drivers alive before=31 restarted=[]; workers 0
