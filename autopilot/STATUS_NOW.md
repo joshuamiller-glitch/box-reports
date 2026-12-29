@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-29 17:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-29 17:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-29 17:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1643380 s; ql_drivers alive before=4 restarted=[]; workers 1
+LATEST CORES.md LINE: 2026-12-29 17:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1644280 s; ql_drivers alive before=4 restarted=[]; workers 1
 
 ## UTC TIME WRITTEN
-2026-12-29 17:15Z
+2026-12-29 17:30Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,9 +21,9 @@ LATEST CORES.md LINE: 2026-12-29 17:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 38.4 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 3.1 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 11.17, 14.66, 19.90
-  by tag: REST quota 0 running 1 hungry False RSS 3.1 GB PSS 2.7 GB
+Server 1 (this box): MemAvail 35.1 GB; live reservations 0 (0 GB); workers 1, of which TP-adopted 0 (RSS 0.0 GB) vs others 1 (RSS 3.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 11.48, 13.47, 15.95
+  by tag: REST quota 0 running 1 hungry False RSS 3.0 GB PSS 2.4 GB
   cell-months finished last hour (DONE markers): 
   top running jobs: 
 Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261229_1529Z_Josh-requested-portfolio-compute-affinity-root-cause.md 20261229_1541Z_Josh-requested-maximize-priority1-rack-throughput.md 20261229_1549Z_Josh-requested-P1-unrestricted-roster-and-cell-coverage.md 20261229_1607Z_Josh-requested-session-end-exit-coverage.md 20261229_1619Z_Josh-requested-P1-to-P5-continuous-research-and-delivery.md
+20261229_1541Z_Josh-requested-maximize-priority1-rack-throughput.md 20261229_1549Z_Josh-requested-P1-unrestricted-roster-and-cell-coverage.md 20261229_1607Z_Josh-requested-session-end-exit-coverage.md 20261229_1619Z_Josh-requested-P1-to-P5-continuous-research-and-delivery.md 20261229_1718Z_Josh-approved-P1-P5-local-continuity-quota.md
