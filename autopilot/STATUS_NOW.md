@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-29 00:00Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-29 00:15Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-29 00:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1581280 s; ql_drivers alive before=31 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-29 00:15Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1582180 s; ql_drivers alive before=31 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-29 00:00Z
+2026-12-29 00:15Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-29 00:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 46.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 7.51, 8.73, 9.05
+Server 1 (this box): MemAvail 47.2 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 8.55, 11.03, 10.94
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -35,4 +35,4 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 - 12:00Z 11-17: DS3_FLAT_VS_BOOK.md, DS3_JOINT_EXIT.md first table, DS3_REBUILD_S1.md first table.
 
 ## INBOX (last 5 received)
-20261228_1801Z_Josh-D9-002-data-handoff.md 20261228_1811Z_Josh-D9-urgent-handoff-followup.md 20261228_1817Z_Josh-PRIORITY-DIRECTIVE-003-D8-to-D9-Codex-handoff.md 20261228_2036Z_Josh-D9-independent-validation-01.md 20261228_2126Z_Josh-D9-cell-coverage-and-matched-series.md
+20261228_1811Z_Josh-D9-urgent-handoff-followup.md 20261228_1817Z_Josh-PRIORITY-DIRECTIVE-003-D8-to-D9-Codex-handoff.md 20261228_2036Z_Josh-D9-independent-validation-01.md 20261228_2126Z_Josh-D9-cell-coverage-and-matched-series.md 20261229_0003Z_Josh-requested-D9-validation-and-queue-recovery.md
