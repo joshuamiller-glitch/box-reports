@@ -1,9 +1,9 @@
-# STATUS_NOW (written 2026-12-29 22:30Z by status_now.py; judgment sections from STATUS_NOTES.md)
+# STATUS_NOW (written 2026-12-29 22:45Z by status_now.py; judgment sections from STATUS_NOTES.md)
 
-LATEST CORES.md LINE: 2026-12-29 22:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1662280 s; ql_drivers alive before=4 restarted=[]; workers 0
+LATEST CORES.md LINE: 2026-12-29 22:45Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1663180 s; ql_drivers alive before=4 restarted=[]; workers 0
 
 ## UTC TIME WRITTEN
-2026-12-29 22:30Z
+2026-12-29 22:45Z
 
 ## NEEDS HELP
 - Server 2: identity PASSED; first real jobs finished 18:48Z (T-REBUILD stage 0 raw books, K7 202610 92 s); ramp to knee running (cap 16 now); copy ~150/305 GB.
@@ -21,8 +21,8 @@ LATEST CORES.md LINE: 2026-12-29 22:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped a
 - Profit lines K7 lock / U7 tighten / M7 step: 43-month replay net negative and dead live by the line 1790 bug.
 
 ## EACH SERVER
-Server 1 (this box): MemAvail 86.3 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
-  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 1.16, 2.12, 3.24
+Server 1 (this box): MemAvail 78.6 GB; live reservations 0 (0 GB); workers 0, of which TP-adopted 0 (RSS 0.0 GB) vs others 0 (RSS 0.0 GB)
+  caps: WORKER_CAP=24 LOAD_CAP=40 | load1/5/15: 11.21, 8.00, 5.56
   by tag: 
   cell-months finished last hour (DONE markers): 
   top running jobs: 
@@ -36,4 +36,3 @@ Server 2 (rs4 metal): load / disk / tp_launch procs: released 1206
 
 ## INBOX (last 5 received)
 20261229_2014Z_Josh-requested-Asia-default-on-SIM.md 20261229_2055Z_Josh-requested-P1-serial-overhead-corrective-action.md 20261229_2156Z_Josh-requested-Asia-next-build-and-Mac-transfer-confirmation.md 20261229_2201Z_Josh-confirmed-exact-E4-baseline-Asia-only.md 20261229_2228Z_Josh-requested-Asia-active-SIM-portfolio-replacement.md
-- lead 22:29Z INBOX 20261229_2228Z_Josh-requested-Asia-active-SIM-portfolio-replacement.md received (auto-ack by inbox_watch.sh; the lead reads it next and logs
