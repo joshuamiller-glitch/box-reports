@@ -1,7 +1,3 @@
-2026-12-29 01:05Z | WARNING box1 below 85% busy for 290 readings in a row with jobs pending
-2026-12-29 01:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1585180 s; ql_drivers alive before=31 restarted=[]; workers 0
-2026-12-29 01:10Z | box1: busy 38%, load1 10.72, workers 0, MemAvail 44 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-29 01:10Z | WARNING box1 below 85% busy for 291 readings in a row with jobs pending
 2026-12-29 01:10Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1585480 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-29 01:15Z | box1: busy 30%, load1 8.23, workers 0, MemAvail 48 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-29 01:15Z | WARNING box1 below 85% busy for 292 readings in a row with jobs pending
@@ -299,3 +295,6 @@
 2026-12-29 09:00Z | WARNING box1 below 85% busy for 385 readings in a row with jobs pending
 2026-12-29 09:00Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1613680 s; ql_drivers alive before=31 restarted=[]; workers 0
 2026-12-29 09:00Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
+2026-12-29 09:05Z | box1: busy 18%, load1 5.66, workers 0, MemAvail 49 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-29 09:05Z | WARNING box1 below 85% busy for 386 readings in a row with jobs pending
+2026-12-29 09:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1613980 s; ql_drivers alive before=31 restarted=[]; workers 0
