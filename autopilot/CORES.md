@@ -1,5 +1,3 @@
-2026-12-30 19:35Z | box1: busy 13%, load1 1.98, workers 0, MemAvail 87 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-30 19:35Z | WARNING box1 below 85% busy for 4 readings in a row with jobs pending
 2026-12-30 19:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1738180 s; ql_drivers alive before=4 restarted=[]; workers 0
 2026-12-30 19:40Z | box1: busy 13%, load1 2.20, workers 0, MemAvail 87 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-30 19:40Z | WARNING box1 below 85% busy for 5 readings in a row with jobs pending
@@ -298,3 +296,5 @@
 2026-12-31 10:50Z | box1: busy 97%, load1 34.38, workers 0, MemAvail 83 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-31 10:55Z | box1: busy 79%, load1 27.05, workers 0, MemAvail 84 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-31 11:00Z | box1: busy 89%, load1 28.27, workers 0, MemAvail 81 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-31 11:05Z | box1: busy 75%, load1 17.93, workers 0, MemAvail 84 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-31 11:10Z | box1: busy 98%, load1 39.26, workers 0, MemAvail 82 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
