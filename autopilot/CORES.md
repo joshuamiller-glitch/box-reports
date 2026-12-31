@@ -1,5 +1,3 @@
-2026-12-30 17:40Z | box1: busy 30%, load1 6.76, workers 0, MemAvail 86 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
-2026-12-30 17:40Z | WARNING box1 below 85% busy for 19 readings in a row with jobs pending
 2026-12-30 17:40Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1731281 s; ql_drivers alive before=4 restarted=[]; workers 0
 2026-12-30 17:45Z | box1: busy 22%, load1 5.29, workers 0, MemAvail 86 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-30 17:45Z | WARNING box1 below 85% busy for 20 readings in a row with jobs pending
@@ -298,3 +296,5 @@
 2026-12-31 05:35Z | box1: busy 84%, load1 33.14, workers 0, MemAvail 84 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-31 05:40Z | box1: busy 89%, load1 36.10, workers 0, MemAvail 84 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2026-12-31 05:45Z | box1: busy 69%, load1 16.85, workers 0, MemAvail 86 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-31 05:50Z | box1: busy 87%, load1 30.83, workers 0, MemAvail 85 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2026-12-31 05:55Z | box1: busy 96%, load1 33.36, workers 0, MemAvail 85 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
