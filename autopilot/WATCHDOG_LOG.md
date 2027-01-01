@@ -6928,3 +6928,5 @@
 2027-01-01 01:22Z WATCHDOG L1 fired: B/E/F/G
 2027-01-01 01:34Z WATCHDOG L1 fired: B/E/F
 2027-01-01 01:44Z WATCHDOG L1 fired: B/E/F/G
+2027-01-01 01:56Z WATCHDOG L1 fired: B/E/F
+2027-01-01 02:00Z WATCHDOG L2: no lead response 15+ min after the first wake: Escape + wake line again (session b5)
