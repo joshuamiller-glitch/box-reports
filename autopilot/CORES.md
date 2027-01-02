@@ -1,6 +1,3 @@
-2027-01-01 14:25Z | WARNING box1 below 85% busy for 28 readings in a row with jobs pending
-2027-01-01 14:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1892380 s; ql_drivers alive before=4 restarted=[]; workers 0
-2027-01-01 14:30Z | box1: busy 13%, load1 3.79, workers 0, MemAvail 86 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-01 14:30Z | WARNING box1 below 85% busy for 29 readings in a row with jobs pending
 2027-01-01 14:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1892680 s; ql_drivers alive before=4 restarted=[]; workers 0
 2027-01-01 14:35Z | box1: busy 8%, load1 1.13, workers 0, MemAvail 87 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -298,3 +295,6 @@
 2027-01-01 23:50Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1926280 s; ql_drivers alive before=4 restarted=[]; workers 0
 2027-01-01 23:55Z | box1: busy 95%, load1 32.74, workers 0, MemAvail 81 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-02 00:00Z | box1: busy 66%, load1 16.21, workers 0, MemAvail 84 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2027-01-02 00:05Z | box1: busy 76%, load1 28.35, workers 0, MemAvail 80 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2027-01-02 00:05Z | WARNING box1 below 85% busy for 2 readings in a row with jobs pending
+2027-01-02 00:05Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1927180 s; ql_drivers alive before=4 restarted=[]; workers 0
