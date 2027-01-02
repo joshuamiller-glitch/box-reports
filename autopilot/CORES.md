@@ -1,4 +1,3 @@
-2027-01-01 17:30Z | box1: busy 86%, load1 32.66, workers 0, MemAvail 85 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-01 17:35Z | box1: busy 79%, load1 28.45, workers 0, MemAvail 85 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-01 17:40Z | box1: busy 91%, load1 36.60, workers 0, MemAvail 85 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-01 17:45Z | box1: busy 50%, load1 3.94, workers 0, MemAvail 87 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -298,3 +297,4 @@
 2027-01-02 04:10Z | box1: busy 97%, load1 36.57, workers 0, MemAvail 82 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-02 04:15Z | box1: busy 91%, load1 28.25, workers 0, MemAvail 83 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-02 04:20Z | box1: busy 96%, load1 32.49, workers 0, MemAvail 83 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2027-01-02 04:25Z | box1: busy 96%, load1 32.50, workers 0, MemAvail 83 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
