@@ -1,6 +1,3 @@
-2027-01-01 22:20Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1920880 s; ql_drivers alive before=4 restarted=[]; workers 0
-2027-01-01 22:20Z | HOST box1 PRODUCING NOTHING (unreachable (TimeoutExpired(['bash', '-c', 'G=/mnt/l2/l2vast/_grid/res; R=/mnt/l2/l2vast/_th_))
-2027-01-01 22:25Z | box1: busy 43%, load1 10.07, workers 0, MemAvail 86 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-01 22:25Z | WARNING box1 below 85% busy for 47 readings in a row with jobs pending
 2027-01-01 22:25Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1921180 s; ql_drivers alive before=4 restarted=[]; workers 0
 2027-01-01 22:30Z | box1: busy 7%, load1 1.75, workers 0, MemAvail 86 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
@@ -298,3 +295,6 @@
 2027-01-02 13:30Z | box1: busy 8%, load1 2.24, workers 0, MemAvail 87 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
 2027-01-02 13:30Z | WARNING box1 below 85% busy for 28 readings in a row with jobs pending
 2027-01-02 13:30Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1975480 s; ql_drivers alive before=4 restarted=[]; workers 0
+2027-01-02 13:35Z | box1: busy 8%, load1 1.19, workers 0, MemAvail 87 GB | server2: released 1206 (server2 gone) | pending box1-eligible 100 / server2-eligible 204 (shared queues count in both; unleased, not DONE) | serverC: unreachable
+2027-01-02 13:35Z | WARNING box1 below 85% busy for 29 readings in a row with jobs pending
+2027-01-02 13:35Z | box1 AUTO-FILL: SIGCONT of 0 stopped admission/launch/driver procs []; admit.log silent 1975780 s; ql_drivers alive before=4 restarted=[]; workers 0
